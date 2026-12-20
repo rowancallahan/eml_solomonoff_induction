@@ -1,0 +1,18 @@
+{"target": "exp(x)", "D": 2, "seed": 0, "secs": 11.0, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": true, "n_trees": 36, "expr": "exp(x)"}
+{"target": "exp(x)", "D": 2, "seed": 1, "secs": 2.5, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": true, "n_trees": 36, "expr": "exp(x)"}
+{"target": "exp(x)", "D": 2, "seed": 2, "secs": 2.0, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": true, "n_trees": 36, "expr": "exp(x)"}
+{"target": "e-ln(x)", "D": 2, "seed": 0, "secs": 2.0, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "E - log(x)"}
+{"target": "e-ln(x)", "D": 2, "seed": 1, "secs": 2.0, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "E - log(x)"}
+{"target": "e-ln(x)", "D": 2, "seed": 2, "secs": 2.5, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "E - log(x)"}
+{"target": "exp(x)-ln(x)", "D": 2, "seed": 0, "secs": 1.7, "top_w": 1.0, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(x) - log(x)"}
+{"target": "exp(x)-ln(x)", "D": 2, "seed": 1, "secs": 1.7, "top_w": 1.0, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(x) - log(x)"}
+{"target": "exp(x)-ln(x)", "D": 2, "seed": 2, "secs": 1.9, "top_w": 1.0, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(x) - log(x)"}
+{"target": "x", "D": 2, "seed": 0, "secs": 1.9, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": true, "n_trees": 36, "expr": "E - x"}
+{"target": "x", "D": 2, "seed": 1, "secs": 2.0, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "E - x"}
+{"target": "x", "D": 2, "seed": 2, "secs": 1.7, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "E - x"}
+{"target": "1/x", "D": 2, "seed": 0, "secs": 1.7, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(E)/x"}
+{"target": "1/x", "D": 2, "seed": 1, "secs": 1.8, "top_w": 0.667, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(E)/x"}
+{"target": "1/x", "D": 2, "seed": 2, "secs": 1.8, "top_w": 0.661, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(E)/x"}
+{"target": "exp(exp(x))", "D": 2, "seed": 0, "secs": 2.1, "top_w": 0.289, "recovered": true, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(exp(x))"}
+{"target": "exp(exp(x))", "D": 2, "seed": 1, "secs": 1.9, "top_w": 0.284, "recovered": false, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(exp(x)) - log(x)"}
+{"target": "exp(exp(x))", "D": 2, "seed": 2, "secs": 1.9, "top_w": 0.357, "recovered": false, "any_in_top5": true, "elbo_sel_recovered": false, "n_trees": 36, "expr": "exp(exp(x)) - log(x)"}
