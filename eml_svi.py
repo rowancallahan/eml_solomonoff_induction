@@ -49,10 +49,12 @@ def model(x, y, D, temp, alpha=1.0):
     numpyro.sample("y_im", dist.Normal(b * f.imag, sigma), obs=jnp.zeros_like(y))
 
 
-def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, search=0.5):
+def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, search=0.5,
+        init="uniform", init_scale=0.5):
     """`restarts` parallel SVI runs (vmapped). Temperature: flat at t_hi for `search` of the steps,
     then t_hi*(t_lo/t_hi)^(s^2) hardening. Returns guide, batched params of all restarts, losses."""
-    guide = autoguide.AutoNormal(model, init_scale=0.5)
+    init_fn = getattr(numpyro.infer, f"init_to_{init}")
+    guide = autoguide.AutoNormal(model, init_loc_fn=init_fn, init_scale=init_scale)
     svi = SVI(model, guide, numpyro.optim.Adam(lr), Trace_ELBO())
     s = np.clip((np.linspace(0, 1, steps) - search) / (1 - search), 0, 1)
     temps = jnp.asarray(t_hi * (t_lo / t_hi) ** (s ** 2))
@@ -81,12 +83,21 @@ def canonical(gs, ts, D):
     return tuple(map(tuple, G)) + tuple(map(tuple, T))
 
 
-def snap(guide, params, D, n=200, seed=1):
-    """Discrete trees from every restart's guide: sample u, gate = 1[u > 0], canonicalize, count."""
-    s = jax.vmap(lambda p: guide.sample_posterior(jax.random.PRNGKey(seed), p, sample_shape=(n,)))(params)
-    G = [np.asarray(s[f"g{d}"]).reshape(-1, 2 ** (d + 1)) > 0 for d in range(D - 1)]
-    T = [np.asarray(s[f"t{d}"]).reshape(-1, 2 ** (d + 1)) > 0 for d in range(D)]
-    return Counter(canonical([g[i] for g in G], [t[i] for t in T], D) for i in range(len(T[0])))
+def snap(params, D, n=200, seed=1):
+    """Discrete trees from every restart's AutoNormal guide: u ~ N(loc, scale), gate = 1[u > 0],
+    canonicalize, count."""
+    rng = np.random.default_rng(seed)
+    names = [f"g{d}" for d in range(D - 1)] + [f"t{d}" for d in range(D)]
+    u = [np.asarray(params[k + "_auto_loc"])[:, None] + np.asarray(params[k + "_auto_scale"])[:, None]
+         * rng.standard_normal((n,) + params[k + "_auto_loc"].shape[1:]) for k in names]
+    bits = np.concatenate([v.reshape(-1, v.shape[-1]) > 0 for v in u], 1)
+    rows, counts = np.unique(bits, axis=0, return_counts=True)
+    cuts = np.cumsum([2 ** (d + 1) for d in range(D - 1)] + [2 ** (d + 1) for d in range(D)])[:-1]
+    out = Counter()
+    for r, c in zip(rows, counts):
+        b = np.split(r, cuts)
+        out[canonical(b[:D - 1], b[D - 1:], D)] += c
+    return out
 
 
 def score(key, D, x, y):
@@ -103,9 +114,9 @@ def score(key, D, x, y):
     return -len(y) / 2 * np.log(rss / len(y) + 1e-300) - bits * np.log(2)
 
 
-def posterior(guide, params, x, y, D):
+def posterior(params, x, y, D):
     """Approximate posterior over trees pooled from all restarts, ranked by score."""
-    keys = list(snap(guide, params, D))
+    keys = list(snap(params, D))
     sc = np.array([score(k, D, np.asarray(x), np.asarray(y)) for k in keys])
     w = np.exp(sc - sc.max())
     order = np.argsort(-sc)
@@ -114,7 +125,7 @@ def posterior(guide, params, x, y, D):
 
 def key_tree(key, D, x):
     """Evaluate a snapped tree (complex)."""
-    return tree([jnp.asarray(k, float) for k in key[:D - 1]] + [None],
+    return jax.jit(tree)([jnp.asarray(k, float) for k in key[:D - 1]] + [None],
                 [jnp.asarray(k, float) for k in key[D - 1:]], jnp.asarray(x) + 0j)
 
 

@@ -36,10 +36,10 @@ def run(name, D, seed=0, **kw):
     y = 1.0 + 2.0 * (fx - fx.mean()) / fx.std() + rng.normal(0, NOISE, N)   # standardized signal
     t = time.time()
     guide, params, losses = fit(jnp.asarray(x), jnp.asarray(y), D, seed=seed, **kw)
-    top = posterior(guide, params, x, y, D)
+    top = posterior(params, x, y, D)
     k, w = top[0]
     best = int(np.nanargmin(losses[:, -200:].mean(1)))   # old selector: best final ELBO restart
-    kb = snap(guide, jax.tree.map(lambda p: p[best:best + 1], params), D).most_common(1)[0][0]
+    kb = snap(jax.tree.map(lambda p: p[best:best + 1], params), D).most_common(1)[0][0]
     return dict(target=name, D=D, seed=seed, secs=round(time.time() - t, 1), top_w=round(float(w), 3),
                 recovered=recovered(k, D, f), any_in_top5=any(recovered(kk, D, f) for kk, _ in top[:5]),
                 elbo_sel_recovered=recovered(kb, D, f), n_trees=len(top), expr=str(to_sympy(k, D)))

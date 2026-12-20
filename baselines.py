@@ -1,7 +1,7 @@
 """Baselines for Bayesian EML regression, same tree space / data / recovery test as eml_svi + bench.
 enum : exact posterior over ALL canonical trees of depth <= D (closed-form a,b; BIC; exact tree prior).
 paper: JAX port of the v16 trainer of arXiv 2603.21852 (softmax leaves, sigmoid gates, tau 2.5 -> 0.01).
-usage: python baselines.py enum 2 3 4 | python baselines.py paper 2 3 4 [strict]"""
+usage: python baselines.py enum 2 3 4 | python baselines.py paper 2 3 4 [strict] [vp]"""
 import sys, json, time
 import numpy as np, jax, jax.numpy as jnp
 from scipy.special import logsumexp
@@ -115,15 +115,17 @@ def ls_mse(f, y):
     c, fi, yc = c / sc, fi / sc, y - y.mean()
     return ((yc ** 2).sum() - (c @ yc) ** 2 / ((c ** 2).sum() + (fi ** 2).sum() + 1e-300)) / len(y)
 
-def paper_fit(x, y, D, seed, R=16, S=6000, H=2000, strict=False):
+def paper_fit(x, y, D, seed, R=16, S=6000, H=2000, strict=False, vp=False):
+    """vp=False: a, b are 2 extra params trained jointly by Adam (init 0, 1); vp=True: LS-profiled every step."""
     rng = np.random.default_rng(seed); nl = sum(2 ** (d + 2) for d in range(D)); ng = sum(2 ** (d + 1) for d in range(D - 1))
     L = rng.normal(size=(R, nl // 2, 2)); Gt = rng.normal(size=(R, ng)) + 4.0   # v16 inits, cycled over restarts
     strat = np.arange(R) % 4; L[strat == 0, :, 0] += 2; L[strat == 2, :, 1] += 1   # biased / uniform / x_biased
     hot = rng.integers(0, 2, L.shape[:2]); L[strat == 3] += 3 * np.eye(2)[hot[strat == 3]]  # random_hot
     Gt[strat == 3] -= 1 + 6 * (rng.random(Gt[strat == 3].shape) < 0.25)
-    P0 = jnp.asarray(np.concatenate([L.reshape(R, -1), Gt], 1)); xc = jnp.asarray(x) + 0j; y = jnp.asarray(y)
+    P0 = jnp.asarray(np.concatenate([L.reshape(R, -1), Gt, np.tile([0., 1.], (R, 1))], 1)); xc = jnp.asarray(x) + 0j; y = jnp.asarray(y)
     def loss(p, tau, lam):
-        f, inter, pr, s = soft_tree(p, xc, D, tau, strict); mse = ls_mse(f, y)
+        f, inter, pr, s = soft_tree(p, xc, D, tau, strict); a, b = p[-2], p[-1]
+        mse = ls_mse(f, y) if vp else jnp.mean((y - a - b * f.real) ** 2 + (b * f.imag) ** 2)
         inter_pen = jnp.mean(jnp.stack([jnp.mean(jax.nn.relu(jnp.abs(v) - 50) ** 2) for v in inter]))
         ent = jnp.mean(-(pr * jnp.log(pr + 1e-12)).sum(1) * jnp.clip((1 - pr.max(1)) / 0.5, 0, 1))
         bin_ = jnp.mean(s * (1 - s) * (1 - jnp.abs(2 * s - 1)))
@@ -150,10 +152,10 @@ def paper_fit(x, y, D, seed, R=16, S=6000, H=2000, strict=False):
     mses = [float(ls_mse(E.key_tree(k, D, x), y)) for k in keys]
     return keys, np.nan_to_num(mses, nan=np.inf)
 
-def run_paper(name, D, seed, strict=False):
+def run_paper(name, D, seed, strict=False, vp=False):
     x, y = data(name, seed); f = B.TARGETS[name][0]; t = time.time()
-    keys, mses = paper_fit(x, y, D, seed, strict=strict); b = int(np.argmin(mses))
-    return dict(target=name, D=D, seed=seed, strict=strict, secs=round(time.time() - t, 1), snap_mse=float(mses[b]),
+    keys, mses = paper_fit(x, y, D, seed, strict=strict, vp=vp); b = int(np.argmin(mses))
+    return dict(target=name, D=D, seed=seed, strict=strict, vp=vp, secs=round(time.time() - t, 1), snap_mse=float(mses[b]),
                 recovered=B.recovered(keys[b], D, f), any_restart_recovered=any(B.recovered(k, D, f) for k in keys),
                 expr=str(E.to_sympy(keys[b], D)))
 
@@ -166,4 +168,4 @@ if __name__ == "__main__":
                     if r["dmin"] <= D: print(json.dumps(r), flush=True)
             else:
                 for nm, (_, dmin) in B.TARGETS.items():
-                    if dmin <= D: print(json.dumps(run_paper(nm, D, seed, "strict" in sys.argv)), flush=True)
+                    if dmin <= D: print(json.dumps(run_paper(nm, D, seed, "strict" in sys.argv, "vp" in sys.argv)), flush=True)
