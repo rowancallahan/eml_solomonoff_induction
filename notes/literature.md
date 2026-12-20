@@ -132,6 +132,8 @@ Many d=5/6 failures hit the NaN-restart limit (30/64, 56/64 for random_hot).
   width layer, but it uses point estimates. https://arxiv.org/abs/2606.05942
 - v16 PyTorch code (Sec. 1b) is already bivariate at the leaves. OxiEML's README claims "SINDy-style
   ODE/PDE discovery" and multi-output SR (README only, unverified). https://docs.rs/crate/oxieml/latest
+- CORRECTION (see notes/nn_parallel.md Sec. 5): Erez arXiv:2605.02972 (May 2026) DOES use EML as a grammar for
+  reduced nonlinear ODEs (exhaustive enumeration, held-out MSE; not Bayesian).
 - Searches on alphaXiv and the web found NO paper on (i) sums or ensembles of EML trees with gating,
   (ii) EML for ODE discovery, or (iii) any Bayesian EML model with several variables.
 ### 4b. Width = sparse sum of trees (Bayesian precedents)
