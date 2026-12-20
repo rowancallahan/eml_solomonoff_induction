@@ -37,7 +37,7 @@ def run(name, D, seed=0, **kw):
     fx = f(x)
     y = 1.0 + 2.0 * (fx - fx.mean()) / fx.std() + rng.normal(0, NOISE, N)   # standardized signal
     t = time.time()
-    guide, params, losses = fit(jnp.asarray(x), jnp.asarray(y), D, seed=seed, **kw)
+    params, losses = fit(jnp.asarray(x), jnp.asarray(y), D, seed=seed, **kw)
     top = posterior(params, x, y, D)
     k, w = top[0]
     best = int(np.nanargmin(losses[:, -200:].mean(1)))   # old selector: best final ELBO restart
