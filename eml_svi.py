@@ -50,9 +50,10 @@ def model(x, y, D, temp, alpha=1.0):
 
 
 def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, search=0.5,
-        init="uniform", init_scale=0.5):
+        init="uniform", init_scale=0.5, checkpoints=1):
     """`restarts` parallel SVI runs (vmapped). Temperature: flat at t_hi for `search` of the steps,
-    then t_hi*(t_lo/t_hi)^(s^2) hardening. Returns guide, batched params of all restarts, losses."""
+    then t_hi*(t_lo/t_hi)^(s^2) hardening. Returns guide, params of shape (restarts, checkpoints, ...)
+    saved at `checkpoints` evenly spaced points of each run, and losses (restarts, steps)."""
     init_fn = getattr(numpyro.infer, f"init_to_{init}")
     guide = autoguide.AutoNormal(model, init_loc_fn=init_fn, init_scale=init_scale)
     svi = SVI(model, guide, numpyro.optim.Adam(lr), Trace_ELBO())
@@ -61,8 +62,11 @@ def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, 
 
     def run(key):
         state = svi.init(key, x, y, D, temps[0])
-        state, losses = jax.lax.scan(lambda st, T: svi.update(st, x, y, D, T), state, temps)
-        return svi.get_params(state), losses
+        def chunk(st, Ts):
+            st, loss = jax.lax.scan(lambda s_, T: svi.update(s_, x, y, D, T), st, Ts)
+            return st, (svi.get_params(st), loss)
+        _, (params, losses) = jax.lax.scan(chunk, state, temps.reshape(checkpoints, -1))
+        return params, losses.reshape(-1)
 
     params, losses = jax.jit(jax.vmap(run))(jax.random.split(jax.random.PRNGKey(seed), restarts))
     return guide, params, np.asarray(losses)
@@ -88,8 +92,9 @@ def snap(params, D, n=200, seed=1):
     canonicalize, count."""
     rng = np.random.default_rng(seed)
     names = [f"g{d}" for d in range(D - 1)] + [f"t{d}" for d in range(D)]
-    u = [np.asarray(params[k + "_auto_loc"])[:, None] + np.asarray(params[k + "_auto_scale"])[:, None]
-         * rng.standard_normal((n,) + params[k + "_auto_loc"].shape[1:]) for k in names]
+    loc, scale = ([np.asarray(params[k + p]).reshape(-1, 1, params[k + p].shape[-1]) for k in names]
+                  for p in ("_auto_loc", "_auto_scale"))
+    u = [m + s * rng.standard_normal((m.shape[0], n, m.shape[-1])) for m, s in zip(loc, scale)]
     bits = np.concatenate([v.reshape(-1, v.shape[-1]) > 0 for v in u], 1)
     rows, counts = np.unique(bits, axis=0, return_counts=True)
     cuts = np.cumsum([2 ** (d + 1) for d in range(D - 1)] + [2 ** (d + 1) for d in range(D)])[:-1]

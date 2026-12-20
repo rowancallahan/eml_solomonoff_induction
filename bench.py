@@ -13,6 +13,8 @@ TARGETS = {
     "exp(exp(x))": (lambda x: np.exp(np.exp(x)), 2),     # eml(eml(x,1),1)
     "ln(x)":       (np.log, 3),                          # eml(1, eml(eml(1,x),1))
     "exp(-x)":     (lambda x: np.exp(-x), 3),            # eml(eml(1, eml(x,1)), 1)
+    "ln(e-ln(x))": (lambda x: np.log(np.e - np.log(x)), 4),  # ln(z), z = eml(1,x)
+    "exp(-exp(x))": (lambda x: np.exp(-np.exp(x)), 4),   # exp(-z), z = eml(x,1)
 }
 LO, HI, N, NOISE = 0.2, 2.0, 200, 0.05
 
@@ -39,7 +41,7 @@ def run(name, D, seed=0, **kw):
     top = posterior(params, x, y, D)
     k, w = top[0]
     best = int(np.nanargmin(losses[:, -200:].mean(1)))   # old selector: best final ELBO restart
-    kb = snap(jax.tree.map(lambda p: p[best:best + 1], params), D).most_common(1)[0][0]
+    kb = snap(jax.tree.map(lambda p: p[best:best + 1, -1:], params), D).most_common(1)[0][0]
     return dict(target=name, D=D, seed=seed, secs=round(time.time() - t, 1), top_w=round(float(w), 3),
                 recovered=recovered(k, D, f), any_in_top5=any(recovered(kk, D, f) for kk, _ in top[:5]),
                 elbo_sel_recovered=recovered(kb, D, f), n_trees=len(top), expr=str(to_sympy(k, D)))
