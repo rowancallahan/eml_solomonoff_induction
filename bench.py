@@ -1,7 +1,7 @@
 """Benchmark: y = a + b f(x) + noise for f with known EML trees; does the top snapped tree recover f?"""
 import sys, time, json
-import numpy as np, jax.numpy as jnp
-from eml_svi import fit, snap, to_sympy, key_tree
+import numpy as np, jax, jax.numpy as jnp
+from eml_svi import fit, snap, posterior, to_sympy, key_tree
 
 # name: (f, minimal depth of an exact EML tree up to affine a + b f)
 TARGETS = {
@@ -35,17 +35,20 @@ def run(name, D, seed=0, **kw):
     fx = f(x)
     y = 1.0 + 2.0 * (fx - fx.mean()) / fx.std() + rng.normal(0, NOISE, N)   # standardized signal
     t = time.time()
-    guide, params, losses, final = fit(jnp.asarray(x), jnp.asarray(y), D, seed=seed, **kw)
-    top = snap(guide, params, D)
-    k, c = top[0]
-    return dict(target=name, D=D, seed=seed, secs=round(time.time() - t, 1), top_frac=c / sum(n for _, n in top),
+    guide, params, losses = fit(jnp.asarray(x), jnp.asarray(y), D, seed=seed, **kw)
+    top = posterior(guide, params, x, y, D)
+    k, w = top[0]
+    best = int(np.nanargmin(losses[:, -200:].mean(1)))   # old selector: best final ELBO restart
+    kb = snap(guide, jax.tree.map(lambda p: p[best:best + 1], params), D).most_common(1)[0][0]
+    return dict(target=name, D=D, seed=seed, secs=round(time.time() - t, 1), top_w=round(float(w), 3),
                 recovered=recovered(k, D, f), any_in_top5=any(recovered(kk, D, f) for kk, _ in top[:5]),
-                expr=str(to_sympy(k, D)), elbo=float(final.min()))
+                elbo_sel_recovered=recovered(kb, D, f), n_trees=len(top), expr=str(to_sympy(k, D)))
 
 
 if __name__ == "__main__":
-    D = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    D = int(sys.argv[1]) if len(sys.argv) > 1 else 3      # usage: python bench.py D [fit_kwarg=value ...]
+    kw = {k: json.loads(v) for k, v in (a.split("=") for a in sys.argv[2:])}
     for name, (_, dmin) in TARGETS.items():
         if dmin <= D:
             for seed in range(3):
-                print(json.dumps(run(name, D, seed)), flush=True)
+                print(json.dumps(run(name, D, seed, **kw)), flush=True)

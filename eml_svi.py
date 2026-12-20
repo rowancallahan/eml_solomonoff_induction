@@ -50,8 +50,8 @@ def model(x, y, D, temp, alpha=1.0):
 
 
 def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, search=0.5):
-    """`restarts` parallel SVI runs. Temperature: flat at t_hi for `search` of the steps, then
-    t_hi*(t_lo/t_hi)^(s^2) hardening. Returns the restart with the best final ELBO."""
+    """`restarts` parallel SVI runs (vmapped). Temperature: flat at t_hi for `search` of the steps,
+    then t_hi*(t_lo/t_hi)^(s^2) hardening. Returns guide, batched params of all restarts, losses."""
     guide = autoguide.AutoNormal(model, init_scale=0.5)
     svi = SVI(model, guide, numpyro.optim.Adam(lr), Trace_ELBO())
     s = np.clip((np.linspace(0, 1, steps) - search) / (1 - search), 0, 1)
@@ -63,10 +63,7 @@ def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, 
         return svi.get_params(state), losses
 
     params, losses = jax.jit(jax.vmap(run))(jax.random.split(jax.random.PRNGKey(seed), restarts))
-    final = np.asarray(losses[:, -200:].mean(1))
-    best = int(np.nanargmin(final))
-    assert np.isfinite(final[best]), "every restart diverged"
-    return guide, jax.tree.map(lambda p: p[best], params), losses[best], final
+    return guide, params, np.asarray(losses)
 
 
 def canonical(gs, ts, D):
@@ -84,12 +81,35 @@ def canonical(gs, ts, D):
     return tuple(map(tuple, G)) + tuple(map(tuple, T))
 
 
-def snap(guide, params, D, n=1000, seed=1):
-    """Posterior over discrete trees: sample u from the guide, gate = 1[u > 0], canonicalize, count."""
-    s = guide.sample_posterior(jax.random.PRNGKey(seed), params, sample_shape=(n,))
-    G = [np.asarray(s[f"g{d}"]) > 0 for d in range(D - 1)]
-    T = [np.asarray(s[f"t{d}"]) > 0 for d in range(D)]
-    return Counter(canonical([g[i] for g in G], [t[i] for t in T], D) for i in range(n)).most_common()
+def snap(guide, params, D, n=200, seed=1):
+    """Discrete trees from every restart's guide: sample u, gate = 1[u > 0], canonicalize, count."""
+    s = jax.vmap(lambda p: guide.sample_posterior(jax.random.PRNGKey(seed), p, sample_shape=(n,)))(params)
+    G = [np.asarray(s[f"g{d}"]).reshape(-1, 2 ** (d + 1)) > 0 for d in range(D - 1)]
+    T = [np.asarray(s[f"t{d}"]).reshape(-1, 2 ** (d + 1)) > 0 for d in range(D)]
+    return Counter(canonical([g[i] for g in G], [t[i] for t in T], D) for i in range(len(T[0])))
+
+
+def score(key, D, x, y):
+    """Laplace/BIC log evidence with a, b, sigma profiled out (same count for all trees, so dropped),
+    plus a 2^-bits description-length prior. Residual includes b*Im f, as in the model."""
+    f = np.asarray(key_tree(key, D, x))
+    if not np.all(np.isfinite(f)):
+        return -np.inf
+    A = np.block([[np.ones((len(y), 1)), f.real[:, None]], [np.zeros((len(y), 1)), f.imag[:, None]]])
+    rhs = np.concatenate([y, np.zeros_like(y)])
+    rss = np.sum((rhs - A @ np.linalg.lstsq(A, rhs, rcond=None)[0]) ** 2)
+    nodes = [1] + [sum(g) for g in key[:D - 1]]          # eml nodes per level
+    bits = 2 * sum(nodes[:-1]) + 2 * sum(nodes) - sum(nodes[1:])  # g bits + t bits of live slots
+    return -len(y) / 2 * np.log(rss / len(y) + 1e-300) - bits * np.log(2)
+
+
+def posterior(guide, params, x, y, D):
+    """Approximate posterior over trees pooled from all restarts, ranked by score."""
+    keys = list(snap(guide, params, D))
+    sc = np.array([score(k, D, np.asarray(x), np.asarray(y)) for k in keys])
+    w = np.exp(sc - sc.max())
+    order = np.argsort(-sc)
+    return [(keys[i], w[i] / w.sum()) for i in order]
 
 
 def key_tree(key, D, x):
