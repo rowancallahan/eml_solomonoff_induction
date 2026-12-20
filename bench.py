@@ -3,6 +3,13 @@ import sys, time, json
 import numpy as np, jax, jax.numpy as jnp
 from eml_svi import fit, snap, posterior, to_sympy, key_tree
 
+
+def tree_target(key):
+    """Target given by an EML tree key (random trees, 7-11 nodes, chosen so that every single-bit
+    neighbour differs from the target by > 4x the noise after an affine refit: locally identifiable)."""
+    return lambda x: np.asarray(key_tree(key, len(key) // 2 + 1, x)).real
+
+
 # name: (f, minimal depth of an exact EML tree up to affine a + b f)
 TARGETS = {
     "exp(x)":      (np.exp, 1),                          # eml(x,1)
@@ -15,6 +22,18 @@ TARGETS = {
     "exp(-x)":     (lambda x: np.exp(-x), 3),            # eml(eml(1, eml(x,1)), 1)
     "ln(e-ln(x))": (lambda x: np.log(np.e - np.log(x)), 4),  # ln(z), z = eml(1,x)
     "exp(-exp(x))": (lambda x: np.exp(-np.exp(x)), 4),   # exp(-z), z = eml(x,1)
+    "T4a (7 nodes)": (tree_target(((0, 1), (0, 0, 1, 1), (0, 0, 0, 0, 0, 1, 1, 1), (1, 0), (0, 0, 0, 0),
+                                   (0, 0, 0, 0, 1, 0, 0, 0), (0,) * 12 + (1, 0, 1, 0))), 4),
+    "T4b (8 nodes)": (tree_target(((1, 1), (0, 1, 0, 1), (0, 0, 1, 0, 0, 0, 1, 1), (0, 0), (0, 0, 1, 0),
+                                   (0,) * 8, (0, 0, 0, 0, 1) + (0,) * 7 + (1, 0, 1, 1))), 4),
+    "T4c (9 nodes)": (tree_target(((1, 1), (0, 1, 1, 1), (0, 0, 1, 0, 0, 1, 0, 1), (0, 0), (0, 0, 0, 0),
+                                   (0, 0, 0, 1, 0, 0, 1, 0), (0,) * 11 + (1, 0, 0, 0, 0))), 4),
+    "T5a (10 nodes)": (tree_target(((1, 0), (1, 1, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0), (0, 0, 1, 1, 0, 0, 1, 1) + (0,) * 8,
+                                    (0, 1), (0,) * 4, (1,) + (0,) * 7, (0,) * 16,
+                                    (0, 0, 0, 0, 1, 0, 0, 1) + (0,) * 7 + (1,) + (0,) * 16)), 5),
+    "T5b (11 nodes)": (tree_target(((1, 1), (0, 1, 1, 0), (0, 0, 1, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0),
+                                    (0, 0), (1, 0, 0, 0), (0, 0, 0, 1, 1, 0, 0, 0), (0,) * 16,
+                                    (0,) * 8 + (1, 0, 0, 1) + (0,) * 8 + (1, 0, 0, 1) + (0,) * 8)), 5),
 }
 LO, HI, N, NOISE = 0.2, 2.0, 200, 0.05
 
