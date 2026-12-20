@@ -1,0 +1,17 @@
+{"target": "x", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "x^2", "depth": 4, "rel_rms_complex_bruteforce": 0.01059347026866038}
+{"target": "x^3", "depth": 4, "rel_rms_complex_bruteforce": 0.006076224947569679}
+{"target": "sqrt(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.00280147551112717}
+{"target": "1/x", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "1/x^2", "depth": 4, "rel_rms_complex_bruteforce": 0.06734254341847788}
+{"target": "exp(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "exp(-x)", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "ln(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "x*ln(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.012269448583265945}
+{"target": "sin(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.0481607637929408}
+{"target": "cos(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.005317283075436435}
+{"target": "exp(-x^2)", "depth": 4, "rel_rms_complex_bruteforce": 0.020881941039121773}
+{"target": "logistic", "depth": 4, "rel_rms_complex_bruteforce": 0.01217479894905923}
+{"target": "tanh(x)", "depth": 4, "rel_rms_complex_bruteforce": 0.012388868648822287}
+{"target": "|x|", "depth": 4, "rel_rms_complex_bruteforce": 0.0}
+{"target": "x/(1+x)", "depth": 4, "rel_rms_complex_bruteforce": 0.007705244633667674}
