@@ -118,3 +118,60 @@ Many d=5/6 failures hit the NaN-restart limit (30/64, 56/64 for random_hot).
   decoding, 2023). PySR (Cranmer 2023) remains the strong GP baseline. LLM-guided SR is the 2026
   trend (LLM-SR, RISR 2610.11387, L2G-SR 2610.20685, GP + LLM 2612.26359).
 - DARTS relaxations give unstable discrete picks (Zela et al. 2020), as with the EML snap bottleneck.
+
+## 4. Width, multivariable, ODEs (Dec 2026)
+### 4a. EML with several variables / width / ODEs
+- Germany-Abdo-Bakarji 2606.23179: the W^{k,inf} universality proof is d-dimensional on (0,1]^d, but width
+  comes from INSIDE one deep tree (EML-built multivariate polynomials x approximate partition of unity, with
+  stated size/depth bounds). The experiments are univariate only (depth 3/4/5 = 42/90/186 params). No
+  sum-of-trees model, no Bayesian treatment. https://arxiv.org/abs/2606.23179
+- EML-CD 2606.05942: the ONLY EML model with several variables that we found. It is additive:
+  X_j = sum_{i in pa(j)} softplus(a_ji) T_ji(X_i) + eps, with one univariate depth-2/3 tree per edge (no
+  interactions). An "Interaction-EML" variant puts pairwise affine leaves in. Edges are chosen by greedy
+  R^2 with an acyclicity check; the Bayesian SCM is left as future work. This is the closest thing to our
+  width layer, but it uses point estimates. https://arxiv.org/abs/2606.05942
+- v16 PyTorch code (Sec. 1b) is already bivariate at the leaves. OxiEML's README claims "SINDy-style
+  ODE/PDE discovery" and multi-output SR (README only, unverified). https://docs.rs/crate/oxieml/latest
+- Searches on alphaXiv and the web found NO paper on (i) sums or ensembles of EML trees with gating,
+  (ii) EML for ODE discovery, or (iii) any Bayesian EML model with several variables.
+### 4b. Width = sparse sum of trees (Bayesian precedents)
+- BART (Chipman-George-McCulloch 2010): sum of m small trees, each kept small by a regularizing prior.
+  This is the template for "many shallow trees" (Infinite BART 2511.20087 puts a prior on m).
+  BSR (Jin 2019, Sec. 3) is the symbolic version: K trees + OLS head.
+- BGNLM (Hubin-Storvik-Frommlet, JAIR 2021) applied to SINDy (Hubin 2507.06776): spike-and-slab
+  gamma_jk ~ Bern(pi_k) over GENERATED nonlinear features (compositions, products, sin/cos, fractional
+  polynomials), Jeffreys prior on beta, genetic mode-jumping MCMC, median-probability model.
+  Tested on Lorenz / linear-3D / hybrid 3D, giving power/FDR vs noise curves. This is the nearest
+  non-EML analogue of our layer 2: a Bayesian gated sum of searched features.
+  https://arxiv.org/abs/2507.06776
+- Priors for how many trees: IBP (Griffiths-Ghahramani 2005); cumulative shrinkage process CUSP
+  (Legramanti-Durante-Dunson, Biometrika 2020), a spike-and-slab whose spike mass grows with the
+  column index; generalized CUSP 2303.00473. Ordered shrinkage = stick-breaking over tree slots.
+  Inherited local shrinkage for functional-form discovery 2611.06847.
+### 4c. Bayesian / sparse SINDy, SOTA
+- Hirsh-Barajas-Solano-Kutz, R. Soc. Open Sci. 2022: Bayesian SINDy with spike-and-slab and
+  regularized horseshoe, fit by MCMC on Lotka-Volterra (lynx-hare) and others. E-SINDy (Fasel et al.,
+  Proc. R. Soc. A 2022): bagging and inclusion probabilities. KBASS 2310.05387: kernel smoother +
+  spike-and-slab via EP-EM. Recovers VdP, Lorenz-96, Burgers, KS and Allen-Cahn from 10-12 points at up
+  to 20% noise, where SINDy needs 5-240x more data. https://arxiv.org/abs/2310.05387
+- 2026 work: Bayesian model averaging SINDy 2604.10854; PSI-SINDy (post-selection inference)
+  2610.11486; identifiability/UQ study 2612.22495; AC-SINDy 2604.18889 (an arithmetic-circuit
+  sum-of-products in place of the library, with gradient pruning; Lorenz coefficients only approximate).
+  SINDy-KANs 2603.18548; AutoSINDy 2605.09696. No hard-concrete gated SINDy turned up; EQL with L0
+  gates (Kim 2020) is the closest.
+- Dynamical SR: ODEFormer (ICLR 2024) introduced ODEBench (63 ODEs: 1-4D, 4 chaotic, 2 initial
+  conditions each). Metric: % with R^2 > 0.9 on reconstruction AND on a new initial condition.
+  ODEFormer has the best average, PySR wins only on clean data, and generalization accuracy is about
+  half of reconstruction for every method. All methods fail on chaotic systems. Benchmarks: MDBench
+  2509.20529, SysBio-SR 2611.34106. https://arxiv.org/abs/2310.05573
+### 4d. Exact-recovery numbers for positioning (not comparable across benchmarks)
+- SRBench 1.0 Feynman (116 problems): best was AI Feynman at about 56% symbolic solutions with no noise,
+  33% / 13% / 0.7% at higher noise. SRBench 2.0 (2505.03977) has 24 datasets; "no method dominates".
+- SRSD-Feynman, rerun in ParFam 2310.05537: PySR 90% (easy) / 62.5% (medium) vs uDSR 66.7% / 40%.
+  FastSRB 2508.14481: PySR goes from 26.7% to 44.7% on 120 SRSD problems with the better protocol;
+  TiSR reaches 69.4%.
+- LaSR 2409.09359: 66/100 Feynman vs PySR 59/100. LLM-SRBench 2504.10415 (LSR-Transform,
+  GPT-4o equivalence judge): LLM-SR 31.5%, LaSR 12.6%, PySR 8.1% symbolic accuracy.
+- Takeaway: the targets we care about (x^2, Newtonian gravity, LV, damped oscillator, logistic) are
+  "easy" tier. Report exact-recovery % against PySR plus SINDy/Bayesian SINDy on the same data, and on
+  ODEs add the ODEBench-style new-initial-condition test.
