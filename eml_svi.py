@@ -1,0 +1,109 @@
+"""Bayesian EML symbolic regression: relaxed-Bernoulli gated EML trees, fit by SVI in NumPyro.
+
+Tree of depth D: level d has 2^d eml nodes -> 2^(d+1) input slots. Each slot is
+    slot = g * child + (1 - g) * (t * x + (1 - t) * 1)
+g "expand this slot into a subtree" (levels above the bottom), prior P(g=1) = pi_d
+t "terminal is x rather than 1",                                prior P(t=1) = 1/2
+pi_d = prod_{l<=d} v_l, v_l ~ Beta(alpha, 1): stick-breaking cumulative shrinkage (IBP-style),
+deeper expansions are a priori rarer -> Solomonoff-like prior on tree size.
+Gates are relaxed Bernoulli: u ~ Logistic(logit p, 1), gate = sigmoid(u / temp); temp -> 0 gives
+gate = 1[u > 0] ~ Bernoulli(p). Likelihood: y ~ N(a + b Re f(x), sigma), and b Im f(x) ~ N(0, sigma).
+"""
+import jax, jax.numpy as jnp, numpy as np, sympy as sp
+import numpyro, numpyro.distributions as dist
+from numpyro.infer import SVI, Trace_ELBO, autoguide
+from collections import Counter
+
+jax.config.update("jax_enable_x64", True)
+CLIP = 300.0  # cap on Re(exp argument)
+
+
+def eml(l, r):
+    return jnp.exp(jnp.clip(l.real, -CLIP, CLIP) + 1j * l.imag) - jnp.log(r)
+
+
+def tree(gs, ts, x):
+    """gs[d], ts[d]: gate values for level d, shape (2^(d+1),); gs[D-1] is unused. x complex."""
+    child = None
+    for d in reversed(range(len(ts))):
+        t = ts[d][:, None]
+        inp = t * x + (1 - t)
+        if child is not None:
+            g = gs[d][:, None]  # blend re/im separately with real gates
+            inp = g * child.real + (1 - g) * inp.real + 1j * (g * child.imag + (1 - g) * inp.imag)
+        child = eml(inp[0::2], inp[1::2])
+    return child[0]
+
+
+def model(x, y, D, temp, alpha=1.0):
+    pi = jnp.cumprod(numpyro.sample("v", dist.Beta(alpha, 1.0).expand([D - 1])))
+    gate = lambda name, p, n: jax.nn.sigmoid(
+        numpyro.sample(name, dist.Logistic(jnp.log(p / (1 - p)), 1.0).expand([n])) / temp)
+    gs = [gate(f"g{d}", pi[d], 2 ** (d + 1)) for d in range(D - 1)] + [None]
+    ts = [gate(f"t{d}", 0.5, 2 ** (d + 1)) for d in range(D)]
+    f = jnp.nan_to_num(tree(gs, ts, x + 0j), nan=1e6, posinf=1e6, neginf=-1e6)
+    a = numpyro.sample("a", dist.Normal(0, 10))
+    b = numpyro.sample("b", dist.Normal(0, 10))
+    sigma = numpyro.sample("sigma", dist.HalfNormal(1.0))
+    numpyro.sample("y", dist.Normal(a + b * f.real, sigma), obs=y)
+    numpyro.sample("y_im", dist.Normal(b * f.imag, sigma), obs=jnp.zeros_like(y))
+
+
+def fit(x, y, D, seed=0, restarts=16, steps=6000, lr=0.02, t_hi=1.0, t_lo=0.02, search=0.5):
+    """`restarts` parallel SVI runs. Temperature: flat at t_hi for `search` of the steps, then
+    t_hi*(t_lo/t_hi)^(s^2) hardening. Returns the restart with the best final ELBO."""
+    guide = autoguide.AutoNormal(model, init_scale=0.5)
+    svi = SVI(model, guide, numpyro.optim.Adam(lr), Trace_ELBO())
+    s = np.clip((np.linspace(0, 1, steps) - search) / (1 - search), 0, 1)
+    temps = jnp.asarray(t_hi * (t_lo / t_hi) ** (s ** 2))
+
+    def run(key):
+        state = svi.init(key, x, y, D, temps[0])
+        state, losses = jax.lax.scan(lambda st, T: svi.update(st, x, y, D, T), state, temps)
+        return svi.get_params(state), losses
+
+    params, losses = jax.jit(jax.vmap(run))(jax.random.split(jax.random.PRNGKey(seed), restarts))
+    final = np.asarray(losses[:, -200:].mean(1))
+    best = int(np.nanargmin(final))
+    assert np.isfinite(final[best]), "every restart diverged"
+    return guide, jax.tree.map(lambda p: p[best], params), losses[best], final
+
+
+def canonical(gs, ts, D):
+    """Zero out bits that cannot affect the output, so equal trees get equal keys."""
+    G = [[0] * 2 ** (d + 1) for d in range(D - 1)]
+    T = [[0] * 2 ** (d + 1) for d in range(D)]
+    def visit(d, i):  # node i of level d is live
+        for k in (2 * i, 2 * i + 1):
+            if d < D - 1 and gs[d][k]:
+                G[d][k] = 1
+                visit(d + 1, k)
+            else:
+                T[d][k] = int(ts[d][k])
+    visit(0, 0)
+    return tuple(map(tuple, G)) + tuple(map(tuple, T))
+
+
+def snap(guide, params, D, n=1000, seed=1):
+    """Posterior over discrete trees: sample u from the guide, gate = 1[u > 0], canonicalize, count."""
+    s = guide.sample_posterior(jax.random.PRNGKey(seed), params, sample_shape=(n,))
+    G = [np.asarray(s[f"g{d}"]) > 0 for d in range(D - 1)]
+    T = [np.asarray(s[f"t{d}"]) > 0 for d in range(D)]
+    return Counter(canonical([g[i] for g in G], [t[i] for t in T], D) for i in range(n)).most_common()
+
+
+def key_tree(key, D, x):
+    """Evaluate a snapped tree (complex)."""
+    return tree([jnp.asarray(k, float) for k in key[:D - 1]] + [None],
+                [jnp.asarray(k, float) for k in key[D - 1:]], jnp.asarray(x) + 0j)
+
+
+def to_sympy(key, D):
+    X = sp.Symbol("x", positive=True)
+    def node(d, i):
+        def slot(k):
+            if d < D - 1 and key[d][k]:
+                return node(d + 1, k)
+            return X if key[D - 1 + d][k] else sp.Integer(1)
+        return sp.exp(slot(2 * i)) - sp.log(slot(2 * i + 1))
+    return sp.simplify(node(0, 0))
