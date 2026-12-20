@@ -75,17 +75,22 @@ def panel_example(ax, name="exp(-x)", D=4, seed=0):
 
 
 def panel_d5(ax):
-    rows = load("results/d5_*.jsonl")
-    if not rows:
-        ax.text(0.5, 0.5, "D=5 experiment pending", ha="center"); return
-    meths = sorted({r["method"] for r in rows})
-    for i, m in enumerate(meths[:4]):
-        rs = [r for r in rows if r["method"] == m]
-        B = sorted({r["budget"] for r in rs})
-        ax.semilogx(B, [np.mean([r["recovered"] for r in rs if r["budget"] == b]) for b in B],
-                    "o-", color=C[i], lw=2, ms=6, label=m)
-    ax.set_xlabel("trees scored (budget)"); ax.set_ylabel("exact recovery rate"); ax.set_ylim(0, 1.05)
-    ax.legend(frameon=False, fontsize=7); ax.set_title("D. Hard targets at D=5 (no enumeration)", loc="left")
+    """Hard set (T4a-c, T5a/b) at D=5: log-posterior gap between the true tree and the best tree found."""
+    hard = ("T4a", "T4b", "T4c", "T5a", "T5b")
+    names = {"prior": "prior sampling", "svi": "relaxed SVI (AutoNormal)", "cem": "adaptive IS (fwd KL)",
+             "reinforce": "REINFORCE (rev KL)"}
+    for i, m in enumerate(names):
+        rs = [r for r in load(f"results/d5_{m}_D5.jsonl") if r["target"].startswith(hard)]
+        grp = lambda r, c: r["kw"].get("restarts", c["budget"])  # SVI: group by #restarts, x = median budget
+        G = sorted({grp(r, c) for r in rs for c in r["curve"]})
+        sel = lambda g: [(c["budget"], max(r["true_score"] - c["best_score"], 0)) for r in rs for c in r["curve"] if grp(r, c) == g]
+        B = [np.median([b for b, _ in sel(g)]) for g in G]
+        gap = [np.median([v for _, v in sel(g)]) for g in G]
+        ax.semilogx(B, gap, "o-", color=C[i], lw=2, ms=6, label=names[m])
+    ax.axhline(0, color="#666666", lw=1)
+    ax.set_xlabel("distinct trees scored"); ax.set_ylabel("median log-posterior gap to truth (nats)")
+    ax.legend(frameon=False, fontsize=7)
+    ax.set_title("D. Hard targets at D=5 (4e12 trees): learned q vs sampling", loc="left")
 
 
 if __name__ == "__main__":
