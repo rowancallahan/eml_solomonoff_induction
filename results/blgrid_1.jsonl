@@ -86,3 +86,17 @@
 {"suite": "odd", "case": "x1x2/x3^2", "seed": 1, "method": "operon", "exact": 1, "r2": 0.9999894153654655, "secs": 11.5, "expr": "1.0025411367783*x1*x2/x3**2 - 0.008595418185", "r2_ext": 0.9991335757498114}
 {"suite": "wide", "case": "x^2|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.3, "expr": "x1**2"}
 {"suite": "wide", "case": "x^2|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.3, "expr": "x1**2"}
+{"suite": "wide", "case": "x^3|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1**3"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.6, "expr": "sqrt(x1)"}
+{"suite": "wide", "case": "sqrt(x)|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "sqrt(x1)"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999996805992032, "secs": 120.2, "expr": "2.00176864151618*x1**1.49888933919458"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 0.9999977952051614, "secs": 120.3, "expr": "3.00280714735063*exp(-2.00174448047132/x1)"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 0.9999219900806805, "secs": 120.9, "expr": "2.98928140658993*0.51270077194563**(2.98928140658993/x1)"}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.99999345465908, "secs": 120.5, "expr": "0.607593789103875**(x1**2)"}
+{"suite": "wide", "case": "sin(x)|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "sin(x1)"}
+{"suite": "wide", "case": "sin(x)|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "sin(x1)"}
+{"suite": "wide", "case": "x*y|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1*x2"}
+{"suite": "wide", "case": "x/y|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.5, "expr": "x1/x2"}
+{"suite": "wide", "case": "x/y|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1/x2"}
+{"suite": "wide", "case": "KE m v^2/2|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999997050444097, "secs": 120.2, "expr": "0.499820089078112*x1*x2**2"}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)|rel", "seed": 1, "method": "bms", "exact": 0, "r2": 0.9990729247834638, "secs": 120.3, "expr": "3.09977562176942/(5.802171952723*x2 + (4.82565957352484e-5*x1 + 0.999986941272103)**(48461.412310755/(x2 + 0.107949302287788)))**1.0922428257045 + 4.82565957352484e-5"}
