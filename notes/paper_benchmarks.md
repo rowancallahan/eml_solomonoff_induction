@@ -60,3 +60,48 @@ Lorenz 3/3, Lotka-Volterra 2/2, Roessler 3/3, Michaelis-Menten 1/1 (500 train / 
 | 0 | 402, 652, 772 | 385, 652, 776: 1 TP, 2 FP (6 s) | same MAP (440 s) | 652, 772: 2 TP, 0 FP (2 s) | 652, 772: 2 TP, 0 FP (14 s) |
 | 1 | 473, 613, 794 | 794: 1 TP, 0 FP (10 s) | same MAP (478 s) | 794: 1 TP, 0 FP (2 s) | 794: 1 TP, 0 FP (13 s) |
 No method recovers the exact support on either trait (the SNPs are in strong linkage disequilibrium with neighbours). The two R packages agree with each other and find more on trait 0 (2/3, no FP) than v2. Is the 25% chain agreement a mixing problem? v2's default run (4 chains, fast driver): all four chains reach the same best state (log posterior -1386.5 trait 0, -1001.04 trait 1; modal-state agreement 0.25 and 1.00). The long run (3x sweeps, no early stop) finds the same MAP, but only the two chains that start at the screen's best state stay there; the two chains started from the empty state remain at -1931.9 / -1953.8 (trait 0) and -1568.7 / -1599.9 (trait 1) after 120 sweeps, 550-950 nats worse, i.e. they have not mixed at all, so tripling the sweeps does not fix it. I did not score the true support under the v2 posterior, so it is not checked whether the truth outscores the found MAP. Time: v2 (6-10 s) is 3-5x slower than susieR (2 s) and about 1.5-2x faster than BoomSpikeSlab (13-14 s); v2 is less accurate than both on trait 0.
+
+## Score-gap diagnosis (diagnose.py, diagnose_chains.py; results/diag_*.jsonl; code fbadc8b, no new methods)
+**Correction to the previous section.** I wrote that the long N3finemapping run's odd chains "started from the empty state". They did not. With `stop=None` (my long run) `G.run` starts the odd chains at the END of the greedy path (80 overfitted roots, lp -1943 / -1592); only with `stop` set (the default `fast` driver) do they start empty. So the 550-950 nat stall is a stall of the overfitted start, not of the empty one (below).
+
+### 1. Truth vs MAP under v2's posterior
+`truth_lp` = `Model.state(top, true trees)` (constants Laplace-marginalised, then `polish`), same target and same data as the MAP's lp (the MAP is the polished `fit` result, fbadc8b, seed = run seed). For polynomials the cheapest of the encodings tried is used (x^4 = sq(sq x); x^5 = x * x^4 or x^2 * x^3; x^6 = cube(sq x) or sq(cube x)). Class: search miss (truth lp > MAP lp); prior miss (truth lp < MAP lp, truth log-evidence `lev` > MAP's); likelihood miss (both lower; `lev` includes the g-prior / Laplace Occam charge per coefficient). d = truth - MAP, in nats; bits = description length of the roots (`G.bits`).
+
+| target | numeric ok | class (3 seeds) | d lp | d lev | d prior | MAP form (bits) | true form (bits) |
+|---|---|---|---|---|---|---|---|
+| nguyen1 | 3/3 | prior | -0.5 | +0.2 | -0.7 | exp(x) + sin(x) + x (19.1) | cube + sq + x (20.1) |
+| nguyen2 | 0/3 | prior | -8.4 | +0.5 | -8.9 | sq(exp x) + x (15.0) | cube + sq(sq) + sq + x (29.4) |
+| nguyen3 | 0/3 | likelihood | -19.1 | -3.0 | -16.1 | sin(exp x) + x (16.0) | x, x^2, x^3, x^4, x^5 (42.2) |
+| nguyen4 | 0/3 | likelihood | -28.6 | -3.0 | -25.8 | exp(exp x) + x (11.8) | x ... x^6 (53.5) |
+| nguyen5 | 3/3 | prior | -5.1 | +3.9 | -9.0 | cos(c x) (13.3) | cos x * sin(x^2) (26.2) |
+| nguyen6 | 0/3 | prior | -4.9 | +2.5 | -7.5 | exp(cos(exp x)) + x (19.1) | sin(x + x^2) + sin x (29.3) |
+| nguyen7 | 0/3 | prior | -21.2 | +2.6 | -23.8 | x (3.1) | ln(1 + x^2) + ln(1 + x) (37.5) |
+| nguyen8, 9, 11 | 3/3 | tie (truth = MAP) | 0 | 0 | 0 | same | same |
+| nguyen10 | 1/3 | search (seeds 0, 1), tie (seed 2) | +4.5 / +4.8 / 0 | +3.8 / +4.1 / 0 | +0.7 | exp: ln(sin x) + x2^2 (22.6) | sin x * cos y (23.6) |
+| nguyen12 | 3/3 | prior | -3.4 | +0.5 | -3.9 | cos(exp x) + exp x + sq y + y (30.8) | x^4 - x^3 + ... (36.4) |
+Numeric failures (17 runs): 9 prior misses, 6 likelihood misses, 2 search misses (nguyen10 seeds 0, 1). Over all 36 runs: 18 prior, 16 likelihood (14 of them exact ties), 2 search.
+- **The suspicion is right: polynomials are expensive.** The true polynomial costs 20.1 / 29.4 / 42.2 / 53.5 bits for degree 3 / 4 / 5 / 6 (about +12 bits per extra power, since each power is another root with its own (K+1) and pointer charges), while v2's exp / sin form costs 11-19 bits. A power x^k that is not a root of a cheaper tree must be built from sq / cube / mul, and every root also pays the K! ordering term. The prior alone accounts for -8.9 (nguyen2), -16.1 (nguyen3), -25.8 (nguyen4) nats against the truth; in nguyen2 the truth even fits better (+0.5). With 100 points and 1% noise the data cannot pay that. Nguyen 3 and 4 are "likelihood" because the cheaper wrong form also has a smaller Occam charge (2 fewer coefficients), which dominates its slightly worse residual.
+- Nguyen7 is the extreme case: the MAP is plain `x` (3.1 bits), 23.8 nats of prior cheaper than the truth, which fits only 2.6 nats better on [0, 2] with 1% noise.
+- Only nguyen10 is a search miss: truth `sin(x) * cos(y)` scores 4.5-4.8 nats above the MAP `exp: ln(sin x) + y^2` (the sampler found a wrong exp-top state). That is a real sampler gap, in 2 of 3 seeds.
+- So the failures are mainly the prior (and, for nguyen3 and 4, the evidence Occam charge), not search.
+
+### N3finemapping, truth vs MAP
+| trait | MAP lp | truth {402, 652, 772} / {473, 613, 794} lp | d lp | d lev | d prior | class |
+|---|---|---|---|---|---|---|
+| 0 | -1386.5 ({385, 652, 776}) | -1387.7 | -1.2 | -1.2 | 0.0 | likelihood: a tie (1.2 nats; LD neighbours fit equally well) |
+| 1 | -1001.04 ({794}) | -1012.9 | -11.9 | +5.8 | -17.7 | prior: the 3-SNP truth fits 5.8 nats better, but two extra roots cost 17.7 nats (~8.9 nats = 12.8 bits each) |
+For trait 0, the susieR support {652, 772} scores -1388.8 (lev -1369.0, prior -19.8): also within 2.3 nats of the MAP. v2's MAP choice is posterior-consistent in both traits: the truth is not out-scored by search failure, it is not better supported (trait 0: tied under LD; trait 1: weak effects, the third root and the tiny coefficient of SNP 473, 0.037, are not worth 8.9 nats each).
+
+### 2. N3finemapping chains (stage 0: `informed` moves only; 20 sweeps x 10 steps, beta = 1, first 20 sweeps)
+- **Coverage.** The stage-0 pool is complete: `m.pt` has 1001 trees = 1001 leaves for p = 1001 (the `keep = 900` screen keeps every shallow entry, i.e. every leaf). `informed` scores all 1001 adds, every delete and all roots x 1001 swaps with the rank-1 table, so nothing is capped. The only cap is `T = 600` best trees for the pair / block tables, and those moves are not used in stage 0 (they appear in stage 2, over the chains' variables only).
+- **Moves accepted in 20 sweeps (200 steps; add / delete / swap / rejected):**
+
+| trait | start | add | delete | swap | rejected | K and lp after 20 sweeps |
+|---|---|---|---|---|---|---|
+| 0 | empty (K=0, lp -1409) | 7 | 4 | 136 | 53 | K=3, -1390.6 (K=3, -1387 already after 4 sweeps) |
+| 0 | greedy best (K=3) | 4 | 4 | 139 | 53 | K=3, -1390.6 (same trajectory) |
+| 0 | greedy end (K=80, lp -1943) | 0 | 2 | 197 | 1 | K=78, -1990 (worse, still falling) |
+| 1 | empty | 18 | 16 | 84 | 82 | K=2, -1003.3 (-1014 after 4 sweeps) |
+| 1 | greedy best (K=1) | 25 | 24 | 79 | 72 | K=2, -1003.3 |
+| 1 | greedy end (K=80, lp -1592) | 0 | 2 | 196 | 2 | K=78, -1619.5 |
+The chain from the empty state is fine: it adds three SNPs in the first sweeps and then mostly swaps SNPs (LD neighbours), i.e. it mixes among near-equivalent supports. The stalled chains are the ones started at the overfitted end of the greedy path: 197 of 200 accepted moves are swaps among 80 roots (80 x 1001 swap neighbours against 80 deletes), only 2 deletes in 20 sweeps, and the swaps keep lowering lp (-1943 -> -1990). Local informed moves cannot leave that region at this beta in a feasible run length, and the fast driver never uses that start (it starts odd chains empty). So: the "25% chain agreement" is not failed search; it is chains swapping among LD-equivalent supports (modal-state agreement is low where several supports tie within ~2 nats), while all chains reach the same best lp (-1386.5, -1001.04).
