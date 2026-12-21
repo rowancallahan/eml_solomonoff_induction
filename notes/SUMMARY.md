@@ -9,7 +9,7 @@ graph-v2 status: results for autofe, classic, linreg, odd, ode, poisson, single,
 | suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | classic | 206/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  | 64/104 | 40/123 |  | 211/240 | 72/152 | 166/198 | 125/240 | 84/240 | 193/240 |
-| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 88/108 | 8/14 |  | 92/108 | 70/108 |  |
+| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 88/108 | 40/88 | 88/108 | 92/108 | 70/108 | 84/108 |
 | autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 |  |  |  |  |  |  |
 | single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -75,11 +75,11 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 | suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.7 | 12.8 |  | 20.5 | 34.4 | 22.9 | 4.4 | 5.2 | 22.2 |
-| wide | 10.1 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 27.2 |  | 4.7 | 5.2 |  |
-| autofe | 11.4 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| linreg | 36.0 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 |  |  |  |  |  |  |
-| single | 4.5 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ode | 3.8 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| wide | 11.0 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 30.6 | 20.1 | 4.7 | 5.2 | 19.1 |
+| autofe | 16.9 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| linreg | 39.9 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 |  |  |  |  |  |  |
+| single | 5.2 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ode | 4.5 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 34.9 |  |  |  |  |  |  |  |  |  | 0.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | poisson | 20.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -160,22 +160,22 @@ Recovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5%
 | relativistic | 0/6 | 0/6 | 0/6 | 0/6 |  |  |
 
 ## Where we lose
-Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Only classic equations and autofe cells were diagnosed.
+Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
 
 | suite | case | v2 | best baseline | which | cause (score-gap) |
 |---|---|---|---|---|---|
 | classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior; search at large N (N=10000, median d_lp +16.9, 0/6 recovered) |
-| classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | not diagnosed |
+| classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | search |
 | classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.50 | pysr | prior |
 | classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro | tie |
 | classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.00 | 0.50 | pysr | search |
 | classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro | prior |
-| wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.50 | 1.00 | wide | not diagnosed |
-| wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide | not diagnosed |
-| wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide | not diagnosed |
+| wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.67 | 1.00 | wide | search |
+| wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide | search |
+| wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide | search |
 | autofe | lin+exp | 0.00 | 0.10 | sindy | likelihood |
-| linreg | p250 | 0.80 | 1.00 | operon | not diagnosed |
-| linreg | p250_int | 0.80 | 1.00 | susie | not diagnosed |
+| linreg | p250 | 0.80 | 1.00 | operon | likelihood |
+| linreg | p250_int | 0.80 | 1.00 | susie | likelihood |
 | linreg | p500_n50_int | 0.00 | 0.20 | ss | not diagnosed |
 
 See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).

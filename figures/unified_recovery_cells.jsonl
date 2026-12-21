@@ -1011,124 +1011,164 @@
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_pure", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "old", "rec": 3.0, "n": 6}
-{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "v2", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "v2", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "wide", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_base", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_flat", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_pure", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_std", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "v2", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_base", "rec": 4.0, "n": 6}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_eml", "rec": 1.0, "n": 5}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_flat", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "old", "rec": 3.0, "n": 6}
-{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "v2", "rec": 3.0, "n": 6}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "v2", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_base", "rec": 2.0, "n": 6}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_eml", "rec": 0.0, "n": 4}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_flat", "rec": 1.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "v2", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_base", "rec": 3.0, "n": 6}
+{"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_eml", "rec": 0.0, "n": 4}
+{"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_flat", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_flat", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_pure", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "old", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "v2", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)", "method": "wide", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "g_base", "rec": 4.0, "n": 6}
-{"suite": "wide", "case": "KE m v^2/2", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "KE m v^2/2", "method": "g_eml", "rec": 4.0, "n": 5}
+{"suite": "wide", "case": "KE m v^2/2", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "g_pure", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "g_pure0", "rec": 4.0, "n": 6}
+{"suite": "wide", "case": "KE m v^2/2", "method": "g_std", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE m v^2/2", "method": "wide", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "old", "rec": 1.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "KE+PE m v^2/2 + m g h", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_eml", "rec": 5.0, "n": 5}
+{"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "Kepler 2 a^1.5", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Kepler 2 a^1.5", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_base", "rec": 4.0, "n": 6}
-{"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_eml", "rec": 2.0, "n": 5}
+{"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "g_std", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "gravity G m1 m2/r^2", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "g_base", "rec": 5.0, "n": 6}
-{"suite": "wide", "case": "ideal gas P V/T", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "ideal gas P V/T", "method": "g_eml", "rec": 4.0, "n": 5}
+{"suite": "wide", "case": "ideal gas P V/T", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "ideal gas P V/T", "method": "g_std", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "ideal gas P V/T", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "sin(x)", "method": "g_eml", "rec": 0.0, "n": 1}
+{"suite": "wide", "case": "sin(x)", "method": "g_eml", "rec": 0.0, "n": 5}
+{"suite": "wide", "case": "sin(x)", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "g_pure", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "g_pure0", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "sin(x)", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sin(x)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "sqrt(x)", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "sqrt(x)", "method": "g_eml", "rec": 5.0, "n": 5}
+{"suite": "wide", "case": "sqrt(x)", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "sqrt(x)", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "sqrt(x)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "x*y", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "x*y", "method": "g_eml", "rec": 4.0, "n": 5}
+{"suite": "wide", "case": "x*y", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "x*y", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x*y", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "x/y", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "x/y", "method": "g_eml", "rec": 5.0, "n": 5}
+{"suite": "wide", "case": "x/y", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "x/y", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x/y", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "x^2", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "x^2", "method": "g_eml", "rec": 5.0, "n": 5}
+{"suite": "wide", "case": "x^2", "method": "g_flat", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "x^2", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^2", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "g_base", "rec": 6.0, "n": 6}
-{"suite": "wide", "case": "x^3", "method": "g_eml", "rec": 1.0, "n": 1}
+{"suite": "wide", "case": "x^3", "method": "g_eml", "rec": 5.0, "n": 5}
+{"suite": "wide", "case": "x^3", "method": "g_flat", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "g_pure", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "g_pure0", "rec": 6.0, "n": 6}
+{"suite": "wide", "case": "x^3", "method": "g_std", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "x^3", "method": "wide", "rec": 6.0, "n": 6}

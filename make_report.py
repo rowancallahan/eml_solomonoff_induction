@@ -142,6 +142,9 @@ def cause_v2(r): return "tie" if abs(r["d_lp_rerun"]) < .05 else "search" if r["
 CAUSE = {}  # (suite, case) -> majority cause over the diagnosed misses (score-gap notes of graph-ablation / autofe)
 for t in {r["target"] for r in J("graph-ablation", "score_gap_v2.jsonl")}: CAUSE["classic", t] = maj([cause_v2(r) for r in J("graph-ablation", "score_gap_v2.jsonl") if r["target"] == t])
 for t in {r["truth"] for r in J("autofe", "score_gap_autofe.jsonl")}: CAUSE["autofe", t] = maj([r.get("kind", "out of grammar") for r in J("autofe", "score_gap_autofe.jsonl") if r["truth"] == t])
+def cause_gap(d, dlev): return "tie" if abs(d) < .05 else "search" if d > 0 else ("prior" if dlev >= 0 else "likelihood")
+OT = J("graph-ablation", "score_gap_other.jsonl")  # wide / Doppler / linreg misses (score_gap_other.py)
+for k, t in {(r["kind"], r["target"]) for r in OT}: CAUSE[k, t] = maj([cause_gap(r["d_lp"], r["d_lev"]) for r in OT if (r["kind"], r["target"]) == (k, t)])
 NSR = J("graph-ablation", "n_scaling_v2.jsonl")
 def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered
     r = [x for x in NSR if t.startswith(x["eq"])]
@@ -202,7 +205,7 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 {t_fp}
 
 ## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right? **Pre-fix numbers** (g = N evidence, equivalent graphs counted separately). After the fix in calibration `de10e70` (Zellner-Siow, snapped/free forms of one structure merged; `notes/structure_mass.md`): Brier 0.080, ECE 0.096 (pre-fix state mass: Brier 0.131, ECE 0.159), copied from that note, not recomputed here.\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Where we lose
-Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Only classic equations and autofe cells were diagnosed.
+Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
 
 {t_lose}
 
