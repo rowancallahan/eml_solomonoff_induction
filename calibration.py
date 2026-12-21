@@ -284,4 +284,85 @@ def fix():
         for rows in pool.imap(fixone, [(N, l) for l in (.002, .005, .01, .02, .05, .1, .2, .5)] + [(n, .05) for n in (10, 20, 50, 100)]):
             for r in rows: f.write(json.dumps(r) + "\n"); print(r, flush=True)
 
+
+# ---------------------------------------------------------------- report: markdown tables (stdout) + figures/calibration.png
+def massrows():
+    """(source, reported top-structure probability, recovered) from every results file with a 'mass' field + the new runs."""
+    import subprocess, glob
+    out = [("new graph runs", r["mass"], r["recovered"]) for r in map(json.loads, open("results/calib_struct.jsonl"))]
+    out += [("linear MCMC (modal support)", r["mass_top"], r["exact"]) for r in map(json.loads, open("results/calib_linear.jsonl"))]
+    for su in ("sanity", "classic", "wide", "autofe", "single", "ode"):
+        for l in subprocess.run(["git", "show", f"origin/graph-model:results/unified_{su}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines():
+            r = json.loads(l); out.append((f"graph-model unified_{su}", r["mass"], r["recovered"] if "recovered" in r else r["passed"]))
+    for fn in sorted(glob.glob("results/classic_*.jsonl") + glob.glob("results/complex_*.jsonl")):
+        out += [("older pipelines (macro / wide / complex)", r["mass"], r["recovered"] if "recovered" in r else r["exact"]) for r in map(json.loads, open(fn)) if r.get("mass") is not None]
+    return out
+
+def report():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from collections import defaultdict as dd
+    L = lambda fn: [json.loads(l) for l in open(fn)]; C, F, LI, ST, NU = L("results/calib_const.jsonl"), L("results/calib_fix.jsonl"), L("results/calib_linear.jsonl"), L("results/calib_struct.jsonl"), L("results/calib_nuts.jsonl")
+    f3 = lambda x: f"{x:.3f}"; f2 = lambda x: f"{x:.2f}"; T = lambda h, rows: print("\n| " + " | ".join(h) + " |\n|" + "---|" * len(h) + "\n" + "\n".join("| " + " | ".join(map(str, r)) + " |" for r in rows))
+    par, pred = [r for r in C if r["kind"] == "par"], [r for r in C if r["kind"] == "pred"]; MS = ("laplace", "coded", "gN_lap", "gN_mcmc", "ref_mcmc")
+    print("## 1. Constants, fixed structure (22 equations x 200 datasets per noise level; mean coverage over parameters)")
+    def cell(m, lvl, typ=None, case=None):
+        v = [r for r in par if r["method"] == m and r["lvl"] == lvl and (typ is None or r["type"] in typ) and (case is None or r["case"] == case)]
+        return f"{np.mean([r['c90'] for r in v]):.3f} / {np.mean([r['c95'] for r in v]):.3f} ({len(v)}; w {np.median([r['width_ratio'] for r in v]):.2f})" if v else "-"
+    T(["method (90% / 95% coverage; (n parameters; interval width / sampling-sd width))"] + [f"{n} @ {int(100 * l)}%" for l in LVL for n in ("coefficients a, b", "inner constants th")],
+      [[m] + [cell(m, l, t) for l in LVL for t in ("ab", "th")] for m in MS])
+    T(["equation (90% coverage, all constants)"] + [f"{m} {int(100 * l)}%" for l in LVL for m in ("laplace", "coded", "gN_mcmc", "ref_mcmc")],
+      [[c] + [cell(m, l, None, c).split(" /")[0] for l in LVL for m in ("laplace", "coded", "gN_mcmc", "ref_mcmc")] for c in CASES])
+    sk = [(r["case"], r["par"], r["lvl"], r["c90"], r["below90"], r2["c90"]) for r in par for r2 in par if r["method"] == "laplace" and r2["method"] == "ref_mcmc" and (r["case"], r["par"], r["lvl"]) == (r2["case"], r2["par"], r2["lvl"]) and r["type"] == "th"]
+    T(["inner constants with the most one-sided Laplace misses", "noise", "laplace c90", "missed below / above", "ref_mcmc c90"], [[f"{c}: {p}", l, f3(a), f"{b:.3f} / {1 - a - b:.3f}", f3(d)] for c, p, l, a, b, d in sorted(sk, key=lambda t: -abs(2 * t[4] - (1 - t[3])))[:6]])
+    print("\n## 2. Predictions, fixed structure (20 held-out points per dataset; extrap = every input beyond the box by up to half its width)")
+    def pc(m, l, s, t): v = [r for r in pred if (r["method"], r["lvl"], r["set"], r["target"]) == (m, l, s, t)]; return f"{np.mean([r['c90'] for r in v]):.3f} / {np.mean([r['c95'] for r in v]):.3f} (w {np.median([r['width_vs_oracle'] for r in v]):.2f})"
+    for t, tn in (("new", "new observation y*; w = median 90% width / oracle width 2 x 1.645 sigma"), ("mean", "noiseless f(x*); w in units of the oracle noise width")):
+        T([f"method ({tn})"] + [f"{s} @ {int(100 * l)}%" for l in LVL for s in ("in", "extrap")], [[m] + [pc(m, l, s, t) for l in LVL for s in ("in", "extrap")] for m in ("laplace", "gN_lap", "gN_mcmc", "ref_mcmc", "gp", "bootols")])
+    print("\n## 3. Sparse linear regimes (90% intervals; nz = true non-zero coefficients, zero = true zeros)")
+    for reg in LIN:
+        R = [r for r in LI if r["reg"] == reg]; A = lambda m, k: np.mean([r["m"][m][k] for r in R], 0)
+        T([f"{reg}: {len(R)} datasets, exact support (median-prob) {np.mean([r['sel_exact'] for r in R]):.2f}", "coef nz", "coef zero", "width nz", "pred y* in", "pred y* extrap (3x)", "pred f in", "pred f extrap", "width y* in / oracle"],
+          [[m, f3(A(m, "nz")), f3(A(m, "zero")), f3(A(m, "w"))] + ([f3(A(m, "pred")[0, 1]), f3(A(m, "pred")[1, 1]), f3(A(m, "pred")[0, 0]), f3(A(m, "pred")[1, 0]), f2(A(m, "pw")[0, 1])] if "pred" in R[0]["m"][m] else ["-"] * 5) for m in R[0]["m"]])
+    pb, pt = np.sum([r["pip_bins"] for r in LI if r["reg"].startswith("weak")], 0), np.sum([r["pip_true"] for r in LI if r["reg"].startswith("weak")], 0)
+    T(["weak regime: inclusion probability bin"] + [f"{i / 10:.1f}-{(i + 1) / 10:.1f}" for i in range(10)], [["n coefficients"] + list(pb), ["fraction truly non-zero"] + [f2(a / b) if b else "-" for a, b in zip(pt, pb)]])
+    print("\n## 4. Structure probability: reported mass of the top structure vs empirical recovery")
+    MR = massrows(); bins = [0, .5, .8, .95, 1.0001]; src = sorted({m[0] for m in MR}); rel = {}
+    for s in src:
+        v = np.array([(m[1], m[2]) for m in MR if m[0] == s], float); rel[s] = [(v[(v[:, 0] >= lo) & (v[:, 0] < hi)]) for lo, hi in zip(bins, bins[1:])]
+    T(["source (n; mean reported mass -> recovery rate)"] + ["mass < .5", ".5 - .8", ".8 - .95", "> .95", "all"], [[f"{s} ({sum(len(b) for b in rel[s])})"] + [f"{b[:, 0].mean():.2f} -> {b[:, 1].mean():.2f} ({len(b)})" if len(b) else "-" for b in rel[s] + [np.concatenate(rel[s])]] for s in src])
+    T(["new graph runs: target", "noise", "n", "mean mass", "recovered", "chains agree"], [[t, l, len(v), f2(np.mean([r["mass"] for r in v])), f2(np.mean([r["recovered"] for r in v])), f2(np.mean([r["chains_agree"] for r in v]))]
+      for t in STRUCT for l in LVL for v in [[r for r in ST if r["target"] == t and r["noise"] == l]] if v])
+    print("\n## 5. Predictions after structure search (new graph runs; 90% intervals; coverage of y* / f, width of y* interval / oracle)")
+    for nm, sel in (("all runs", lambda r: True), ("recovered", lambda r: r["recovered"]), ("not recovered", lambda r: not r["recovered"])):
+        R = [r for r in ST if sel(r)]
+        if R: T([f"{nm} ({len(R)})", "in: y*", "in: f", "in: width", "extrap: y*", "extrap: f", "extrap: width (median)"], [[m] + [x for s in (0, 1) for x in (f3(np.mean([r["pred"][m][s][1][0] for r in R])), f3(np.mean([r["pred"][m][s][0][0] for r in R])), f2(np.nanmedian([r["pred"][m][s][1][1] for r in R])))] for m in ("map_gN", "map_ref", "bma_ref")])
+    print("\n## 6. The earlier NUTS posterior, re-measured (50 datasets per row; parameters a, b, th)")
+    T(["equation", "noise", "90% coverage per parameter", "95%", "mean 90%"], [[r["case"], r["lvl"], " ".join(map(f2, r["c90"])), " ".join(map(f2, r["c95"])), f3(np.mean(r["c90"]))] for r in NU])
+    print("\n## 7. Diagnosis: g and sigma (10 structures without inner constants x 200 datasets; 90% / 95% coverage of b; width / reference width)")
+    for hd, key, rows in (("noise level (N = 300)", "lvl", [r for r in F if r["n"] == N]), ("N (noise 5%)", "n", [r for r in F if r["n"] != N] + [r for r in F if r["n"] == N and r["lvl"] == .05])):
+        ks = sorted({r[key] for r in rows}); T([hd] + ks, [[m] + [next(f"{r['c90']:.3f} / {r['c95']:.3f} (w {r['width_vs_ref']:.2f})" for r in rows if r["method"] == m and r[key] == k) for k in ks] for m in ("coded", "gN", "plug", "zs", "ref")])
+    # figure (palette: dataviz reference slots 1-6, fixed per method; marker shape = secondary encoding)
+    ST_ = {"gN_mcmc": ("#257de0", "o", "model posterior, g = N"), "coded": ("#f47230", "s", "reported: g/(1+g) OLS, OLS sd"), "ref_mcmc": ("#00b894", "D", "fix: g = inf / Zellner-Siow"), "laplace": ("#f2a600", "^", "old Laplace"),
+           "gp": ("#ee7fac", "v", "GP baseline"), "bootols": ("#008a17", "P", "bootstrap OLS baseline")}; ST_["gN"], ST_["ref"], ST_["zs"] = ST_["gN_mcmc"], ST_["ref_mcmc"], ("#6a4ce2", "X", "Zellner-Siow")
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": .6, "axes.edgecolor": "#999999", "text.color": "#191919", "axes.labelcolor": "#191919"})
+    fig, ax = plt.subplots(2, 2, figsize=(11, 8.2)); a = ax[0, 0]; a.plot([.85, 1], [.85, 1], color="#999999", lw=1, zorder=1)
+    for m in ("gN_mcmc", "coded", "ref_mcmc", "laplace"):
+        for l, fill in zip(LVL, (False, True)):
+            v = [r for r in par if r["method"] == m and r["lvl"] == l]; c, mk, lab = ST_[m]
+            a.plot([.9, .95], [np.mean([r["c90"] for r in v]), np.mean([r["c95"] for r in v])], color=c, marker=mk, ms=8, lw=2, mfc=c if fill else "white", mec=c, label=f"{lab}, {int(100 * l)}% noise", zorder=3, clip_on=False)
+    a.set(xlabel="nominal coverage", ylabel="empirical coverage", title="Constants, fixed structure (22 equations x 200 datasets)", xticks=[.9, .95], xlim=(.88, .97), ylim=(0, 1.02)); a.legend(fontsize=7, frameon=False, loc="lower right", ncol=1)
+    a = ax[0, 1]; a.axhline(.9, color="#999999", lw=1)
+    for m in ("gN", "coded", "ref", "zs"):
+        v = sorted([r for r in F if r["n"] == N and r["method"] == m], key=lambda r: r["lvl"]); c, mk, lab = ST_[m]; a.plot([100 * r["lvl"] for r in v], [r["c90"] for r in v], color=c, marker=mk, ms=7, lw=2, mec="white", mew=1, label=lab)
+    a.set(xscale="log", xlabel="noise level, % of rms f (N = 300)", ylabel="coverage of 90% intervals (coefficients b)", title="Why: fixed g = N at high signal-to-noise", ylim=(0, 1.02)); a.legend(fontsize=7, frameon=False, loc="lower right")
+    a = ax[1, 0]; a.plot([0, 1], [0, 1], color="#999999", lw=1)
+    for s, (c, mk) in zip(src, (("#257de0", "o"), ("#f47230", "s"), ("#00b894", "D"), ("#f2a600", "^"), ("#ee7fac", "v"), ("#008a17", "P"), ("#6a4ce2", "X"), ("#ec4647", "*"), ("#666666", "h"))):
+        b = [x for x in rel[s] if len(x) >= 5]; a.plot([x[:, 0].mean() for x in b], [x[:, 1].mean() for x in b], color=c, marker=mk, ms=7, lw=1.5, mec="white", mew=1, label=f"{s} ({sum(len(x) for x in rel[s])})")
+    a.set(xlabel="reported probability of the top structure (bin mean)", ylabel="empirical recovery rate", title="Structure probability (bins with >= 5 runs)", xlim=(0, 1.02), ylim=(-.02, 1.02)); a.legend(fontsize=6.5, frameon=False, loc="upper left")
+    a = ax[1, 1]; a.axhline(.9, color="#999999", lw=1); xs = {("in", .01): 0, ("in", .05): 1, ("extrap", .01): 2, ("extrap", .05): 3}
+    for i, m in enumerate(("gN_mcmc", "ref_mcmc", "laplace", "gp", "bootols")):
+        c, mk, lab = ST_[m]; a.plot([x + (i - 2) * .12 for x in xs.values()], [np.mean([r["c90"] for r in pred if (r["method"], r["set"], r["lvl"], r["target"]) == (m, s, l, "new")]) for s, l in xs], color=c, marker=mk, ms=8, lw=0, mec="white", mew=1, label=lab)
+    a.set(xticks=range(4), xticklabels=["in box, 1%", "in box, 5%", "extrapolated, 1%", "extrapolated, 5%"], ylabel="coverage of 90% predictive intervals (y*)", title="Predictions, fixed structure", ylim=(0, 1.02)); a.legend(fontsize=7, frameon=False, loc="lower left")
+    fig.tight_layout(); fig.savefig("figures/calibration.png", dpi=150)
+
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
