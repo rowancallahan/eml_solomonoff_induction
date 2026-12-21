@@ -47,3 +47,4 @@ Deferred: everything else below, notably making rationals the *only* constants, 
 - **Baselines for auto feature engineering:** autofeat (Horn et al. 2019), SISSO (Ouyang et al. 2018), FFX (McConaghy 2011). This is the closest prior art for products, ratios and transforms followed by sparse selection.
 - **Pruning:** not needed (merging duplicates saves 1.04–1.4×); the macro layer replaces it. Optional: drop overflowing subtrees (86% at depth 4) if pure depth 5 is ever needed.
 - **NUTS priors:** too flat (99% coverage against a nominal 90%). Use weakly informative priors.
+- **Genetic programming over the EML graph** (e.g. Operon-style GP on subgraphs of the full network). It could serve as a proposal or seeding mechanism inside the Bayesian model. The Bayesian graph model stays primary because its objective is explicit.
