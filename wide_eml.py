@@ -130,8 +130,8 @@ def exact(S, link, Phi, y, lp, max_combo=81):
         sk = np.std(transform(y, link)[0]) / np.std(F[:, [i for i in range(len(S)) if i not in fixed]], 0)  # prior sd of b
         cost = sum(rat_bits(r) for r in fixed.values()) * np.log(2) + np.sum(np.log1p(sk ** 2 / sf ** 2) / 2 + bf ** 2 / (2 * (sk ** 2 + sf ** 2)))
         if JOINT_EVIDENCE and len(bf):  # exact Gaussian evidence with the joint LS covariance C (the line above uses diag C,
-            assert link == "id"         # which makes collinear extra columns cheap: they inflate the marginal sd's)
-            Mf = np.c_[np.ones(N), F[:, [i for i in range(len(S)) if i not in fixed]]]
+            # which makes collinear extra columns cheap: they inflate the marginal sd's). log link: Gauss-Newton J = mu * [1, F]
+            Mf = np.c_[np.ones(N), F[:, [i for i in range(len(S)) if i not in fixed]]] * (mu[:, None] if link == "log" else 1)
             C = rss / N * np.linalg.inv(Mf.T @ Mf)[1:, 1:]; Sk = np.diag(sk ** 2)
             cost = sum(rat_bits(r) for r in fixed.values()) * np.log(2) + np.linalg.slogdet(np.eye(len(bf)) + Sk @ np.linalg.inv(C))[1] / 2 \
                 + bf @ np.linalg.solve(Sk + C, bf) / 2

@@ -48,7 +48,7 @@ def close(mu, fg, term=np.inf):  # exact match, and no superfluous free term (re
 def run_wide(name, noise, seed, method):
     X, y, Xg, fg = data(name, noise, seed); p = X.shape[1]; t = time.time()
     lib = W.library(X, 3 if p == 1 else 2, mono=0 if method == "enum_nomono" else min(3, p))
-    post, ncand = W.posterior(X, y, lib, method="svi" if method == "svi" else "enum")
+    post, ncand = W.posterior(X, y, lib, method="svi" if method == "svi" else "enum")  # enum_joint -> enum
     rec = [close(mu, fg, term) for mu, term in (W.refit(e, lib, Xg, fg) for e in post[:10])]
     return dict(target=name, noise=noise, seed=seed, method=method, secs=round(time.time() - t, 1), K=len(lib["trees"]),
                 n_candidates=ncand, n_scored=len(post), top_score=round(post[0]["score"], 2), recovered=rec[0],
@@ -75,6 +75,7 @@ def run_gplearn(name, noise, seed):
 
 if __name__ == "__main__":
     method, names = sys.argv[1], sys.argv[2:] or list(T)
+    if method == "enum_joint": W.JOINT_EVIDENCE = True  # joint-covariance evidence (scoring-bug fix, notes/pde_ode.md)
     if method == "libsizes":
         for p in (1, 2, 3, 4):
             for D in (1, 2, 3):

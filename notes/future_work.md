@@ -37,3 +37,13 @@ Deferred: everything else below, notably making rationals the *only* constants, 
 - Trim core files back toward ~100 lines (infer.py 163, wide_eml.py 188, mcmc_eml.py 177).
 - PySR baseline once the Julia hosts are reachable.
 - Push the branch once GitHub access is restored.
+
+## 6. Added 2026-12-21
+- **Macro costs by library learning (DreamCoder-style).** A macro's definition cost is its Lean-proved pure-EML expansion, paid once per corpus. Each use costs about log2(#macros). This keeps the prior Solomonoff over (library + program).
+- **Wide data (RNA-seq, ~50K genes):**
+  1. Screen with SVI (horseshoe or spike-and-slab over linear terms) or sure-independence screening.
+  2. Exact search for special terms (ratios, interactions, library-size offset) on the top few hundred genes.
+  3. NUTS or closed-form posterior on the final structure.
+- **Baselines for auto feature engineering:** autofeat (Horn et al. 2019), SISSO (Ouyang et al. 2018), FFX (McConaghy 2011). This is the closest prior art for products, ratios and transforms followed by sparse selection.
+- **Pruning:** not needed (merging duplicates saves 1.04–1.4×); the macro layer replaces it. Optional: drop overflowing subtrees (86% at depth 4) if pure depth 5 is ever needed.
+- **NUTS priors:** too flat (99% coverage against a nominal 90%). Use weakly informative priors.
