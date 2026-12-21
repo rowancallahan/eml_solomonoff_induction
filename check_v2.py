@@ -1,4 +1,4 @@
-"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn | kraft > results/v2_NAME.jsonl"""
+"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn | kraft | pathcheck > results/v2_NAME.jsonl"""
 import sys, numpy as np
 from scipy.special import logsumexp
 import graph_eml as G
@@ -86,5 +86,11 @@ def kraft():
     X, y, _, _ = BC.data("damped exp(-0.3 t) cos(2 t)", .05, 0); S = [(0, [(("sin", ("sc", x)), None)]), (0, [(("exp", ("sc", x)), None), (x, None)]), (1, [(LNC, None)]), (0, [(("exp", ("sc", x)), None)] * 2)]
     a, b = G.Model(X, y), G.Model(X, y); b.build(); la = [a.state(*t).lp for t in S]; lb = [b.state(t, [(e, (9.9,) * G.nth(e)) for e, _ in it]).lp for t, it in S[::-1]][::-1]
     emit(dict(suite="kraft", rational_sum=R, constant_sum=const, node_sum=node, top_sum=top, lp_first=la, lp_other_order_and_starts=lb)); assert la == lb, (la, lb)
+
+def pathcheck():
+    """Regression: p > 12 with an empty greedy path in stage 2 (max(state, *[]) iterated the State and raised TypeError). Same MAP as with the path."""
+    rng = np.random.default_rng(0); X = rng.standard_normal((60, 13)); y = 1 + 2 * X[:, 0] - X[:, 3] + .3 * rng.standard_normal(60); g0 = G.Model.greedy; best = lambda m: key(max(m.cache.values(), key=lambda s: s.lp))
+    a = best(G.run(X, y, chains=2, sweeps=10)[0]); G.Model.greedy = lambda s, k: g0(s, k) if len(s.pt) == 13 else []; b = best(G.run(X, y, chains=2, sweeps=10)[0]); G.Model.greedy = g0
+    emit(dict(suite="pathcheck", with_path=a, empty_stage2_path=b)); assert a == b == "x1 + x4", (a, b)
 
 if __name__ == "__main__": globals()[sys.argv[1]]()
