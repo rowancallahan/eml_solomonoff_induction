@@ -90,35 +90,38 @@ def summary(r, extra):
                 atoms_used=r["atoms_used"], glm_degenerate=r["glm_degenerate"], chains_agree=r["chains_agree"], logZ=r["logZ"],
                 n_graphs=r["n_graphs"], secs=round(r["secs"], 1), lib_secs=round(r["at"]["secs"], 1), trace=[round(v, 2) for v in r["trace"][::5]])
 
+def shard(it):  # SHARD=k/n: this process takes every n-th job (parallelise with processes)
+    k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
+
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 
 # ---------------------------------------------------------------- suites
-def classic(names=None, seeds=(0,), lvls=(.01,)):
+def classic(names=None, seeds=(0, 1, 2), lvls=(.01, .05)):
     import bench_classic as BC
-    for name in names or list(BC.T):
-        for lvl, seed in itertools.product(lvls, seeds):
+    for name, lvl, seed in shard(itertools.product(names or list(BC.T), lvls, seeds)):
+        if 1:
             X, y, Xg, fg = BC.data(name, lvl, seed); t = time.time(); at = atoms(X, y); r = fit(X, y, at); r["secs"] = time.time() - t
             ok, info = check(r, Xg, fg, 1e-6); emit(summary(r, dict(suite="classic", target=name, noise=lvl, seed=seed, recovered=ok, refit=info)) | export(r, f"classic_{name}_{lvl}_{seed}", ok, info))
 
-def wide(names=None, seeds=(0,), noises=("rel", "abs")):
+def wide(names=None, seeds=(0, 1, 2), noises=("rel", "abs")):
     import bench_wide as BW
-    for name in names or list(BW.T):
-        for nz, seed in itertools.product(noises, seeds):
+    for name, nz, seed in shard(itertools.product(names or list(BW.T), noises, seeds)):
+        if 1:
             X, y, Xg, fg = BW.data(name, nz, seed); t = time.time(); at = atoms(X, y); r = fit(X, y, at); r["secs"] = time.time() - t
             ok, info = check(r, Xg, fg, 1e-8); emit(summary(r, dict(suite="wide", target=name, noise=nz, seed=seed, recovered=ok, refit=info)) | export(r, f"wide_{name}_{nz}_{seed}", ok, info))
 
-def autofe(truths=("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "gravity", "single-exp", "control"), ps=(5,), Ns=(1000,), snrs=(10,), seeds=(0, 1)):
+def autofe(truths=("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "gravity", "single-exp"), ps=(5,), Ns=(1000,), snrs=(10,), seeds=(0, 1, 2)):
     import bench_autofe as BA
-    for truth, p, N, snr, seed in itertools.product(truths, ps, Ns, snrs, seeds):
+    for truth, p, N, snr, seed in shard(itertools.product(truths, ps, Ns, snrs, seeds)):
         X, y, Xt, ft, yt, fam, true = BA.sim(truth, p, N, snr, seed); t = time.time(); at = atoms(X, y); r = fit(X, y, at, kmax=p + 2, widths=(6, 3))
         r["secs"] = time.time() - t; ok, info = check(r, Xt, ft, 1e-6)
         emit(summary(r, dict(suite="autofe", target=truth, p=p, N=N, snr=snr, seed=seed, recovered=ok, refit=info, true=list(true["keys"]))) | export(r, f"autofe_{truth}_{p}_{seed}", ok, info))
 
 def single(names=None, seeds=(0,)):
     import bench as B
-    for name in names or [k for k in B.TARGETS if isinstance(k, str)]:
+    for name, seed in shard(itertools.product(names or [k for k in B.TARGETS if isinstance(k, str)], seeds)):
         f, D = B.TARGETS[name]
-        for seed in seeds:
+        if 1:
             rng = np.random.default_rng(seed); x = rng.uniform(B.LO, B.HI, B.N); fx = f(x); y = 1 + 2 * (fx - fx.mean()) / fx.std() + rng.normal(0, B.NOISE, B.N)
             X, Xg = x[:, None], np.linspace(B.LO, B.HI, 1000)[:, None]; t = time.time(); at = atoms(X, y); r = fit(X, y, at); r["secs"] = time.time() - t
             ok, info = check(r, Xg, f(Xg[:, 0]), 1e-6); emit(summary(r, dict(suite="single", target=name, depth=D, seed=seed, recovered=ok, refit=info)) | export(r, f"single_{name}_{seed}", ok, info))
@@ -132,9 +135,9 @@ DEEP = {  # targets that need composition inside a term (name: f, box)
 def deep(names=None, seeds=(0,), lvl=.01, **kw):
     import bench_classic as BC
     T = dict(DEEP, **{k: (lambda k: (lambda X: BC.f_of(k, X), BC.T[k][2]))(k) for k in BC.T if k.split()[0] in ("Planck", "competitive", "Haldane", "Bateman")})
-    for name in names or list(T):
+    for name, seed in shard(itertools.product(names or list(T), seeds)):
         f, box = T[name]
-        for seed in seeds:
+        if 1:
             rng = np.random.default_rng(seed); lo, hi = np.array(box, float).T; X = rng.uniform(lo, hi, (300, len(box))); fx = f(X)
             y = fx + lvl * np.sqrt(np.mean(fx ** 2)) * rng.standard_normal(300); Xg = np.random.default_rng(seed + 1000).uniform(lo, hi, (2000, len(box)))
             t = time.time(); at = atoms(X, y); r = fit(X, y, at, **kw); r["secs"] = time.time() - t; ok, info = check(r, Xg, f(Xg), 1e-6)
@@ -144,7 +147,7 @@ def sanity(seeds=range(10)):
     """Must-pass: (1) linear regression, p = 3/5/10, sparse and dense, x ~ N(0,1) (negative values); (2) power laws, lognormal noise."""
     import statsmodels.api as sm
     cases = [("lin", p, dense) for p in (3, 5, 10) for dense in (False, True)] + [("allometric", 1, None), ("powlaw2", 2, None)]
-    for (kind, p, dense), seed in itertools.product(cases, seeds):
+    for (kind, p, dense), seed in shard(itertools.product(cases, seeds)):
         rng = np.random.default_rng([seed, p, int(bool(dense)), len(kind)])
         if kind == "lin":
             X = rng.standard_normal((200, p)); beta = np.where(np.arange(p) < (p if dense else min(3, p)), rng.choice([-1, 1], p) * rng.uniform(.5, 2, p), 0)
@@ -160,9 +163,10 @@ def sanity(seeds=range(10)):
         g_ = len(y); s2 = np.sum((z - D @ c) ** 2) / (len(y) - D.shape[1]); sd = np.sqrt(np.diag(s2 * g_ / (1 + g_) * np.linalg.inv(D.T @ D)))
         Xg = rng.standard_normal((2000, p)) if kind == "lin" else (rng.uniform(.5, 50, (2000, 1)) if p == 1 else rng.uniform(.5, 5, (2000, 2)))
         fg = 1 + Xg @ beta if kind == "lin" else 3.4 * np.prod(Xg ** beta, 1); fok = check(r, Xg, fg, 1e-6)[0] and len(keys) <= len(true)
-        emit(dict(suite="sanity", kind=kind, p=p, dense=dense, seed=seed, fam=r["fam"], key=r["key"], exact=keys == true, function_exact=fok, spurious=sorted(keys - true),
+        emit(dict(suite="sanity", kind=kind, p=p, dense=dense, seed=seed, fam=r["fam"], key=r["key"], exact=keys == true, function_exact=fok, passed=fok, spurious=sorted(keys - true),
                   missed=sorted(true - keys), mass=round(r["mass"], 4), coef=dict(zip([r["g"].expr(v, u) for v, u in r["g"].R], (g_ / (1 + g_) * c[1:]).tolist())),
                   sd=sd[1:].tolist(), true_beta=beta.tolist(), secs=round(r["secs"], 1), logZ=r["logZ"]) | ref)
+        assert fok, (kind, p, dense, seed, r["key"])  # pass = refit equals the true function with no more terms than the truth (a sparser reparametrisation such as ln(x2/x1^3) counts)
 
 # ---------------------------------------------------------------- exact export (sympy) + Lean JSON (extract_lean.py schema)
 def snap(v, sd):  # exact constant: small rational, or rational multiple of pi / e, else float (flagged)
