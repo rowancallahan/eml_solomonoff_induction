@@ -1,7 +1,7 @@
 # Graph model v2: one posterior over EML graphs (branch graph-v2)
 
-Code: `graph_eml.py` (321 lines, model + sampler) and `bench_unified.py` (178 lines, suites, report, figure): 499 lines for the headline path. `check_v2.py` (58 lines) holds the checks.
-Results: `results/v2_*.jsonl`. Figure: `figures/v2_recovery.png`. Reproduce: `./par.sh SUITE` (4 processes), then `python bench_unified.py report`.
+Code: `graph_eml.py` (361 lines, model + sampler) and `bench_unified.py` (139 lines, suites): 500 lines for the headline path. `report_v2.py` makes the tables and figure, `check_v2.py` holds the checks.
+Results: `results/v2_*.jsonl`. Figure: `figures/v2_recovery.png`. Reproduce: `./par.sh SUITE` (4 processes), then `python report_v2.py`.
 
 ![recovery](../figures/v2_recovery.png)
 
@@ -10,7 +10,7 @@ The specialized bars use each pipeline's own runs: single = 13 targets x 3 seeds
 ## Verdict
 
 - The scoring diagnosis was right. With the mean as graph output, an exp top node, a set noise term and marginalised constants, the true structure outscores the old MAP on the three check targets by 6.5, 8.9 and 9.3 nats, and the same sampler family now finds it.
-- Classic: 206/240. Old graph model 110, macro pipeline 211. **It does not match the macro pipeline: 5 runs short** (logistic 3/6 vs 5/6, Haldane 1/6 vs 2/6, Hill n=3 5/6 vs 6/6, Doppler 5/6 vs 6/6). It is 3x faster (10.6 s vs 31.4 s median).
+- Classic: 207/240. Old graph model 110, macro pipeline 211. **It does not match the macro pipeline: 4 runs short** (logistic 4/6 vs 5/6, Haldane 0/6 vs 2/6, Hill n=3 4/6 vs 6/6, Doppler 5/6 vs 6/6; competitive inhibition 2/6 vs 0/6). 2x faster (16.0 s vs 31.4 s median).
 - Wide: 93/108 (95 with the domain rule). Enumeration 92, old graph 76. Matches, but 3.4x slower than enumeration (11.0 s vs 3.2 s).
 - Sanity: 80/80, exact roots 80/80, no spurious term, coefficients equal to OLS to 1e-13. Slower than the old graph model here (8.4 s vs 1.6 s).
 - Linear regimes: 48/60. Everything with N = 2000 is recovered, including the interaction (p up to 1000), except one seed at p = 250 with one false positive. p > n without interaction 10/10. **p > n with an interaction 0/10, and that is a search failure**: the true graph outscores the reported MAP in 10/10 runs by 7-19 nats. **Slow: 28-110 s** (the leaf-only support sampler took 0.1-8 s).
@@ -63,9 +63,9 @@ kernelcheck: 16 state pairs over 4 moves, max |empirical - used| outside the mul
 
 | suite | v2, generating noise | v2, domain rule | old graph model | specialized pipeline | v2 s/run (median) | old s | specialized s | chains agree | MAP mass | 90% interval coverage |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sanity | 80/80 | 80/80 | 80/80 | - | 8.4 | 1.6 |  - | 0.81 | 0.86 | 0.887 (380) |
+| sanity | 80/80 | 80/80 | 80/80 | - | 8.2 | 1.6 |  - | 0.92 | 0.97 | 0.887 (380) |
 | linreg | 48/60 | = | - | - | 39.9 | - | - | 0.63 | 0.89 | - |
-| classic | 206/240 | 204/240 | 110/240 | macro grammar: 211/240 | 10.6 | 38.0 |  31.4 | 0.71 | 0.84 | 0.957 (540) |
+| classic | 207/240 | 206/240 | 110/240 | macro grammar: 211/240 | 16.0 | 38.0 |  31.4 | 0.67 | 0.89 | 0.958 (551) |
 | wide | 93/108 | 95/108 | 76/108 | enumeration: 92/108 | 11.0 | 40.0 |  3.2 | 0.66 | 0.95 | 0.967 (214) |
 | autofe | 18/21 | 18/21 | 17/21 | - | 16.9 | 6.7 |  - | 0.77 | 0.96 | 1.000 (72) |
 | single | 8/19 | 8/19 | 7/19 | EML tree SVI, depth 4 (13 targets x 3 seeds): 29/39 | 5.2 | 16.1 |  8.2 | 0.59 | 0.81 | - |
@@ -94,57 +94,57 @@ kernelcheck: 16 state pairs over 4 moves, max |empirical - used| outside the mul
 
 | sanity case | passed | exact roots | spurious terms | domain rule noise | max abs(coef - OLS) / OLS sd | max se / OLS se | s |
 |---|---|---|---|---|---|---|---|
-| lin p=3 sparse | 10/10 | 10/10 | 0 | normal | 3.5e-14 | 1.000 | 10.3 |
-| lin p=3 dense | 10/10 | 10/10 | 0 | normal | 5.9e-14 | 1.000 | 9.6 |
-| lin p=5 sparse | 10/10 | 10/10 | 0 | normal | 2.4e-14 | 1.000 | 6.6 |
-| lin p=5 dense | 10/10 | 10/10 | 0 | normal | 4.4e-14 | 1.000 | 7.7 |
-| lin p=10 sparse | 10/10 | 10/10 | 0 | normal | 3.3e-14 | 1.000 | 7.8 |
-| lin p=10 dense | 10/10 | 10/10 | 0 | normal | 5.8e-14 | 1.000 | 14.4 |
-| allometric p=1 | 10/10 | 10/10 | 0 | lognormal | 1.9e-13 | 1.000 | 3.4 |
-| powlaw2 p=2 | 10/10 | 10/10 | 0 | lognormal | 1.9e-13 | 1.000 | 8.7 |
+| lin p=3 sparse | 10/10 | 10/10 | 0 | normal | 3.5e-14 | 1.000 | 11.8 |
+| lin p=3 dense | 10/10 | 10/10 | 0 | normal | 5.9e-14 | 1.000 | 11.6 |
+| lin p=5 sparse | 10/10 | 10/10 | 0 | normal | 2.4e-14 | 1.000 | 6.4 |
+| lin p=5 dense | 10/10 | 10/10 | 0 | normal | 4.4e-14 | 1.000 | 6.9 |
+| lin p=10 sparse | 10/10 | 10/10 | 0 | normal | 3.3e-14 | 1.000 | 8.0 |
+| lin p=10 dense | 10/10 | 10/10 | 0 | normal | 5.8e-14 | 1.000 | 7.4 |
+| allometric p=1 | 10/10 | 10/10 | 0 | lognormal | 1.9e-13 | 1.000 | 7.0 |
+| powlaw2 p=2 | 10/10 | 10/10 | 0 | lognormal | 1.9e-13 | 1.000 | 16.6 |
 
 | classic target | p | v2 | v2 rule | old graph | macro | v2 s | macro s | v2 MAP (seed 0, 1% noise) |
 |---|---|---|---|---|---|---|---|---|
-| gravity G m1 m2/r^2 | 3 | 6/6 | 6/6 | 5/6 | 6/6 | 18 | 65 | `exp: ln(mul(x1, x2)) + ln(x3)` |
-| Coulomb q1 q2/(4 pi eps r^2) | 4 | 6/6 | 6/6 | 2/6 | 6/6 | 29 | 72 | `exp: ln(mul(div(x2, x3), x1)) + ln(x4)` |
-| kinetic m v^2/2 | 2 | 6/6 | 5/6 | 6/6 | 6/6 | 10 | 30 | `mul(sq(x2), x1)` |
-| potential m g h | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 9 | 31 | `mul(x1, x2)` |
-| grav. potential G M m/r | 3 | 6/6 | 6/6 | 6/6 | 6/6 | 15 | 37 | `mul(div(x2, x3), x1)` |
-| Kepler T = 2pi sqrt(a^3/(G M)) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 11 | 32 | `exp: ln(x1) + ln(x2)` |
-| pendulum 2pi sqrt(L/g) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 9 | 29 | `sqrt(div(x1, x2))` |
-| ideal gas n R T/V | 3 | 6/6 | 6/6 | 6/6 | 6/6 | 13 | 29 | `mul(div(x2, x3), x1)` |
-| Snell n2 = n1 sin t1/sin t2 | 3 | 6/6 | 6/6 | 3/6 | 6/6 | 17 | 40 | `exp: ln(mul(sin(x2), x1)) + ln(sin(x3))` |
-| relativistic m0/sqrt(1-v^2/c^2) | 3 | 0/6 | 0/6 | 0/6 | 0/6 | 16 | 47 | `exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)` |
-| Gaussian exp(-x^2/2) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 5 | 14 | `exp: sq(x1)` |
-| I.6.2 normal(th; sig) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 16 | 68 | `exp: ln(x2) + sq(div(x1, x2))` |
-| Doppler f0 c/(c - v) | 3 | 5/6 | 5/6 | 5/6 | 6/6 | 17 | 36 | `exp: ln(mul(x1, x3)) + ln(sub(x3, x2))` |
-| centripetal m v^2/r | 3 | 6/6 | 6/6 | 4/6 | 6/6 | 19 | 39 | `exp: ln(div(x1, x3)) + ln(x2)` |
+| gravity G m1 m2/r^2 | 3 | 6/6 | 6/6 | 5/6 | 6/6 | 33 | 65 | `mul(div(x2, sq(x3)), x1)` |
+| Coulomb q1 q2/(4 pi eps r^2) | 4 | 6/6 | 6/6 | 2/6 | 6/6 | 42 | 72 | `exp: ln(mul(div(x2, x3), x1)) + ln(x4)` |
+| kinetic m v^2/2 | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 14 | 30 | `mul(sq(x2), x1)` |
+| potential m g h | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 10 | 31 | `mul(x1, x2)` |
+| grav. potential G M m/r | 3 | 6/6 | 6/6 | 6/6 | 6/6 | 20 | 37 | `mul(div(x2, x3), x1)` |
+| Kepler T = 2pi sqrt(a^3/(G M)) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 16 | 32 | `exp: ln(x1) + ln(x2)` |
+| pendulum 2pi sqrt(L/g) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 12 | 29 | `sqrt(div(x1, x2))` |
+| ideal gas n R T/V | 3 | 6/6 | 6/6 | 6/6 | 6/6 | 17 | 29 | `mul(div(x2, x3), x1)` |
+| Snell n2 = n1 sin t1/sin t2 | 3 | 6/6 | 6/6 | 3/6 | 6/6 | 30 | 40 | `exp: ln(mul(sin(x2), x1)) + ln(sin(x3))` |
+| relativistic m0/sqrt(1-v^2/c^2) | 3 | 0/6 | 0/6 | 0/6 | 0/6 | 23 | 47 | `exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)` |
+| Gaussian exp(-x^2/2) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 10 | 14 | `exp: sq(x1)` |
+| I.6.2 normal(th; sig) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 29 | 68 | `exp: ln(x2) + sq(div(x1, x2))` |
+| Doppler f0 c/(c - v) | 3 | 5/6 | 5/6 | 5/6 | 6/6 | 25 | 36 | `exp: ln(mul(x1, x3)) + ln(sub(x3, x2))` |
+| centripetal m v^2/r | 3 | 6/6 | 6/6 | 4/6 | 6/6 | 27 | 39 | `exp: ln(div(x1, x3)) + ln(x2)` |
 | spring k x^2/2 | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 12 | 23 | `mul(sq(x2), x1)` |
-| projectile v^2 sin(2 th)/g | 3 | 6/6 | 5/6 | 3/6 | 6/6 | 20 | 44 | `exp: ln(div(x3, sin(c*x2))) + ln(x1)` |
-| Stefan-Boltzmann 5.67 A T^4 | 2 | 6/6 | 6/6 | 4/6 | 6/6 | 13 | 32 | `exp: ln(x1) + ln(x2)` |
-| Lorentz q (E + v B) | 4 | 6/6 | 6/6 | 6/6 | 6/6 | 25 | 51 | `mul(mul(x3, x4), x1) + mul(x1, x2)` |
-| sin x | 1 | 6/6 | 6/6 | 6/6 | 6/6 | 5 | 11 | `sin(x1)` |
-| oscillator A cos(1.5 t) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 13 | 66 | `mul(cos(c*x2), x1)` |
-| damped exp(-0.3 t) cos(2 t) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 8 | 57 | `mul(cos(c*x1), exp(c*x1))` |
-| x^2 + y^2 | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 11 | 25 | `add(sq(x1), sq(x2))` |
-| distance sqrt(x^2 + y^2) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 10 | 25 | `exp: ln(add(sq(x1), sq(x2)))` |
-| Planck nu^3/(exp(nu/T) - 1) | 2 | 0/6 | 0/6 | 0/6 | 0/6 | 14 | 58 | `exp: div(x1, x2) + ln(x1) + ln(x2)` |
-| Michaelis-Menten 2 S/(0.5 + S) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 4 | 17 | `inv((c + x1))` |
-| Hill n=2 1.5 S^2/(1 + S^2) | 1 | 6/6 | 6/6 | 4/6 | 6/6 | 5 | 16 | `inv((1 + sq(x1)))` |
-| Hill n=3 S^3/(1.2^3 + S^3) | 1 | 5/6 | 5/6 | 0/6 | 6/6 | 5 | 19 | `inv((c + cube(x1)))` |
-| Monod 0.8 S/(2 + S) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 4 | 13 | `inv((c + x1))` |
-| logistic 10/(1 + 9 exp(-0.8 t)) | 1 | 3/6 | 3/6 | 0/6 | 5/6 | 5 | 24 | `inv((c + exp(c*x1)))` |
-| Gompertz 5 exp(-3 exp(-0.5 t)) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 5 | 27 | `exp: exp(c*x1)` |
-| allometric 3.4 M^0.75 | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 4 | 14 | `exp: ln(x1)` |
-| Arrhenius 5 exp(-4/T) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 4 | 16 | `exp: inv(x1)` |
-| Q10 2 * 2.3^((T-20)/10) | 1 | 6/6 | 6/6 | 3/6 | 6/6 | 4 | 16 | `exp: x1` |
-| half-life N0 2^(-t/tau) | 3 | 6/6 | 6/6 | 0/6 | 6/6 | 21 | 68 | `exp: div(x2, x3) + ln(x1)` |
-| competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 2 | 0/6 | 0/6 | 0/6 | 0/6 | 12 | 46 | `exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2` |
-| Lineweaver-Burk 1/v = 0.25/S + 0.5 | 1 | 6/6 | 6/6 | 6/6 | 6/6 | 4 | 18 | `inv(x1)` |
-| Haldane 2 S/(0.5 + S + S^2/3) | 1 | 1/6 | 1/6 | 0/6 | 2/6 | 5 | 25 | `exp: ln((c + x1)) + ln(x1)` |
-| Henderson-Hasselbalch 4.76 + log10(A/HA) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 9 | 27 | `ln(div(x1, x2))` |
-| Nernst 0.0862 T ln(Co/Ci) | 3 | 6/6 | 6/6 | 5/6 | 6/6 | 14 | 34 | `exp: ln(ln(div(x2, x3))) + ln(x1)` |
-| Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 1 | 0/6 | 0/6 | 0/6 | 0/6 | 6 | 37 | `exp: cos(ln(x1)) + ln(x1) + x1` |
+| projectile v^2 sin(2 th)/g | 3 | 6/6 | 5/6 | 3/6 | 6/6 | 27 | 44 | `exp: ln(div(x3, sin(c*x2))) + ln(x1)` |
+| Stefan-Boltzmann 5.67 A T^4 | 2 | 6/6 | 6/6 | 4/6 | 6/6 | 21 | 32 | `exp: ln(x1) + ln(x2)` |
+| Lorentz q (E + v B) | 4 | 6/6 | 6/6 | 6/6 | 6/6 | 29 | 51 | `mul(mul(x3, x4), x1) + mul(x1, x2)` |
+| sin x | 1 | 6/6 | 6/6 | 6/6 | 6/6 | 10 | 11 | `sin(x1)` |
+| oscillator A cos(1.5 t) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 18 | 66 | `mul(cos(c*x2), x1)` |
+| damped exp(-0.3 t) cos(2 t) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 20 | 57 | `mul(cos(c*x1), exp(c*x1))` |
+| x^2 + y^2 | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 15 | 25 | `add(sq(x1), sq(x2))` |
+| distance sqrt(x^2 + y^2) | 2 | 6/6 | 6/6 | 0/6 | 6/6 | 16 | 25 | `exp: ln(add(sq(x1), sq(x2)))` |
+| Planck nu^3/(exp(nu/T) - 1) | 2 | 0/6 | 0/6 | 0/6 | 0/6 | 26 | 58 | `exp: div(x1, x2) + ln(x1) + ln(x2)` |
+| Michaelis-Menten 2 S/(0.5 + S) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 5 | 17 | `inv((c + x1))` |
+| Hill n=2 1.5 S^2/(1 + S^2) | 1 | 6/6 | 6/6 | 4/6 | 6/6 | 9 | 16 | `inv((c + sq(x1)))` |
+| Hill n=3 S^3/(1.2^3 + S^3) | 1 | 4/6 | 4/6 | 0/6 | 6/6 | 14 | 19 | `inv((c + cube(x1)))` |
+| Monod 0.8 S/(2 + S) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 6 | 13 | `inv((c + x1))` |
+| logistic 10/(1 + 9 exp(-0.8 t)) | 1 | 4/6 | 4/6 | 0/6 | 5/6 | 10 | 24 | `inv((c + exp(c*x1)))` |
+| Gompertz 5 exp(-3 exp(-0.5 t)) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 11 | 27 | `exp: exp(c*x1)` |
+| allometric 3.4 M^0.75 | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 6 | 14 | `exp: ln(x1)` |
+| Arrhenius 5 exp(-4/T) | 1 | 6/6 | 6/6 | 0/6 | 6/6 | 8 | 16 | `exp: inv(x1)` |
+| Q10 2 * 2.3^((T-20)/10) | 1 | 6/6 | 6/6 | 3/6 | 6/6 | 5 | 16 | `exp: x1` |
+| half-life N0 2^(-t/tau) | 3 | 6/6 | 6/6 | 0/6 | 6/6 | 49 | 68 | `exp: div(x2, x3) + ln(x1)` |
+| competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 2 | 2/6 | 2/6 | 0/6 | 0/6 | 23 | 46 | `exp: inv((c + div(sqrt(x1), x2))) + inv((c + x1)) + x2` |
+| Lineweaver-Burk 1/v = 0.25/S + 0.5 | 1 | 6/6 | 6/6 | 6/6 | 6/6 | 5 | 18 | `inv(x1)` |
+| Haldane 2 S/(0.5 + S + S^2/3) | 1 | 0/6 | 0/6 | 0/6 | 2/6 | 12 | 25 | `exp: ln((c + x1)) + ln(x1)` |
+| Henderson-Hasselbalch 4.76 + log10(A/HA) | 2 | 6/6 | 6/6 | 6/6 | 6/6 | 14 | 27 | `ln(div(x1, x2))` |
+| Nernst 0.0862 T ln(Co/Ci) | 3 | 6/6 | 6/6 | 5/6 | 6/6 | 25 | 34 | `exp: ln(ln(div(x2, x3))) + ln(x1)` |
+| Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 1 | 0/6 | 0/6 | 0/6 | 0/6 | 17 | 37 | `exp: cos(ln(x1)) + ln(x1) + x1` |
 
 - Hill, Monod and Michaelis-Menten are found as `a + b / (c + x^n)` under the Normal top rather than the pipeline's log form. Before `1/(. + c)` was added to the shallow library these were 13 search failures in which the truth outscored the reported MAP by 1.4-4 nats.
 - logistic (3 misses) and Haldane: the reported MAP outscores the truth (by 1.2 nats in the two logistic cases checked, 2-9 nats for Haldane). These are prior decisions at 5% noise, not search failures. The one Haldane run now counted as recovered reports the truth at 823.2 although an approximant scoring 827.0 exists and was found by the earlier sampler.
@@ -225,6 +225,30 @@ kernelcheck: 16 state pairs over 4 moves, max |empirical - used| outside the mul
 - Line counts: `graph_eml.py` 321 + `bench_unified.py` 178 = **499 lines** for model, scoring, driver and plot. `check_v2.py` (58) is outside that path. `linreg_mcmc.py` was deleted.
 - Requested by the coordinator and **not done**: Zellner-Siow prior on g and BMA prediction intervals; exact constant codes (`codes.py`); a diagnosis of the Poisson suite run by another session (22/48 there); the regression check on three odd-term extrapolation cases (that harness is not on this branch); the new autofe simulator (this suite uses the 21-run stub). Deep moves and the DiscreteHMCGibbs cross-check were reassigned to other sessions.
 - The constant intervals reported here are flat-prior Laplace intervals (s^2 (J'J)^-1), not g-prior intervals.
+
+## Merge of the fast-path branch (commit a1bb059 and after)
+
+- `origin/fast-path` is merged (no conflicts; the fixed-start fits and the Kraft-valid code are kept, `check_v2.py kraft` passes). It brings: a memory fix (the library keeps no columns), an adaptive-depth driver `fast` (chains on leaves + pairwise products first, the full pool only if a deeper state beats the shallow MAP by 3 nats, early stop when chains agree), product screening against residuals for p > 12, and the report tables moved to `report_v2.py`. Headline code: `graph_eml.py` 361 + `bench_unified.py` 139 = 500 lines.
+- Before (e5f0fe6) -> after, same data:
+
+| suite | recovered | changed MAPs | median s | peak RSS per process |
+|---|---|---|---|---|
+| sanity (80) | 80 -> 80 | 0 | 16.2 -> 8.2 | 0.46 GB after |
+| classic (240) | 206 -> 207 | 2, both to a higher log posterior | 15.7 -> 16.0 | 0.47 GB after |
+| odd-term extrapolation (16, p = 10, N = 1000) | 10 -> 16 | - | 116 -> 31 (max 914 -> 328) | 0.80 -> 0.34 GB |
+
+- Odd-term: the three regressions reported against the pre-merge code are gone (`lin + x1 x2 x3`, `x1^2 x2 - x3`, `ln(x1) x2`: 0/6 -> 6/6; extrapolation R2 0.46-0.95 -> 1.00). Rows: `results/v2_odd.jsonl`, before: `results/v2_odd_e5f0fe6.jsonl`.
+- The classic gain is one competitive-inhibition run (now 2/6).
+- Sanity and classic rows in `results/` are from the merged code. Wide, linreg, autofe, single, ode and the check files are still from b0301de (full rerun held).
+- Tables and figure: `python report_v2.py` (was `python bench_unified.py report`).
+
+## Two scoring bugs found by the sampler-check branch, fixed (commit after c0bf407)
+
+- **(A) The target depended on the visit history.** A structure's constants were fitted once, from whatever start the proposing move supplied, and cached; the same structure could score differently by several nats in another run order. Now every structure is fitted from 4 fixed starts (its grid variants ranked by correlation with the response; copies of a repeated tree offset by 4 ranks), the best is kept, and constants passed by moves are ignored. `check_v2.py kraft` asserts that two models visiting four constant-bearing structures in different orders, with different passed constants, give identical log posteriors.
+- **(B) The code was not a prefix code.** Rational constants, pointers and the exp top were outside the normalisation. Now: per node, leaves 3/4 + pointers <= 1/2 + operators, normalised (2.11 bits per symbol instead of 1.94); a constant is free (probability 3/4, 0.42 bits) or rational (1/4, then `rat_bits`, whose sum over all reduced fractions is 0.94 <= the 1.061 used); top is 4/5 : 1/5. The check gives a per-node sum of 0.9967.
+- Before -> after on the same data: sanity 80/80 -> 80/80 (exact roots 80, no spurious term); classic 206 -> 206/240 with 26 runs changing MAP structure and 4 changing outcome (gained: one competitive-inhibition run, the first ever, and one logistic; lost: one Hill n=3 and the Haldane run that was recovered only by a search miss). Median time 10.7 -> 15.7 s on classic, 8.4 -> 16.2 s on sanity: four fits per structure with constants.
+- **Only sanity and classic were rerun with these fixes.** The wide, linreg, autofe, single, ode rows, the mixcheck / kernelcheck files and both score-gap files are from the previous code (b0301de). The summary table below therefore mixes two code versions; a full rerun is held until the Zellner-Siow decision.
+- Headline code: `graph_eml.py` 322 + `bench_unified.py` 178 = 500 lines.
 
 ## Two diagnoses asked for by the coordinator (no code change)
 

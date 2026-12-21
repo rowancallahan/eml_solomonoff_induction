@@ -21,7 +21,8 @@ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
 COMM, RANK, DMAX = ("add", "mul"), 1e-5, 3
-OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(.75 + ZOP)  # Kraft sum of the symbol code: leaves x_j (1/2 in total), 1 (1/4), ops
+OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
+# Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 MOVES = dict(informed=.45, block=.25, edit=.2, wrap=.1)
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
@@ -36,7 +37,7 @@ def bits(trees, p):  # description length of the DAG under the Kraft-normalised 
         if e[0] in ("x", "1"): return LZ + (1 + np.log2(p) if e[0] == "x" else 2.)
         if e in seen: return LZ + 1 + np.log2(len(seen))
         if not nth(e): seen.add(e)
-        return LZ + BITS[e[0]] + (rat_bits(e[2]) if len(e) > 2 and e[0] in ("sc", "sh") else 0) + sum(b(c) for c in kids(e))
+        return LZ + BITS[e[0]] + (0 if e[0] not in ("sc", "sh") else CF if len(e) == 2 else CR + rat_bits(e[2])) + sum(b(c) for c in kids(e))
     return sum(b(e) for e in trees)
 def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
     o = e[0]
@@ -138,21 +139,21 @@ class Model:
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
-        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + BITS["exp"] * top + bits(trees, s.p))
-    def init(s, e, k=0):  # default constants of a tree: its grid variants ranked by correlation with the response; the k-th copy of a repeated tree takes the k-th
+        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
+    def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
             s.th0[e] = [V[i][1] for i in np.argsort(-np.array(c), kind="stable")]
-        return s.th0[e][k] if k < len(s.th0[e]) else None
+        return s.th0[e][k % len(s.th0[e])] if s.th0[e] else None
     def state(s, top, items):
-        """Cached exact log posterior of a structure. items: [(tree, constants or None)] in any order (canonical sorted multiset made here)."""
-        items = sorted(items, key=lambda t: repr(t[0])); trees = tuple(e for e, _ in items); k = (top, trees)
+        """Cached exact log posterior of a structure: a function of the structure only. The constants are fitted from NST fixed starts (start d: the j-th copy
+        of a tree takes its grid variant d + 4 j) and the best fit is kept; constants passed in `items` [(tree, constants)] are not used."""
+        trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
         if k not in s.cache:
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
-            for d in range(1, 7 if ok else 1):  # copies of a repeated tree without given constants start at grid variants d ranks apart, d = 1..6, until one start fits
-                th0 = [s.init(e, d * sum(t is None for f, t in items[:i] if f == e)) if th is None else th for i, (e, th) in enumerate(items)]
-                if all(th is not None for th in th0): lev, v, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float))
-                if lev > -INF or len(set(trees)) == len(trees): break
+            for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
+                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if None not in th0 else (-INF, None, None)
+                if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
         return s.cache[k]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
