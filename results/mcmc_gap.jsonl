@@ -1,0 +1,12 @@
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.01, "variant": "prior", "truth": 825.2, "best_visited": 803.0, "gap": 22.1, "best_is_true": false, "sweeps": 4875}
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.01, "variant": "dd", "truth": 825.2, "best_visited": 808.2, "gap": 16.9, "best_is_true": false, "sweeps": 446}
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.05, "variant": "prior", "truth": 749.4, "best_visited": 732.1, "gap": 17.3, "best_is_true": false, "sweeps": 5734}
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.05, "variant": "dd", "truth": 749.4, "best_visited": 738.6, "gap": 10.8, "best_is_true": false, "sweeps": 378}
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.2, "variant": "prior", "truth": 460.8, "best_visited": 457.4, "gap": 3.3, "best_is_true": false, "sweeps": 5463}
+{"target": "KE+PE m v^2/2 + m g h", "level": 0.2, "variant": "dd", "truth": 460.8, "best_visited": 458.0, "gap": 2.8, "best_is_true": false, "sweeps": 315}
+{"target": "T4a depth-4 tree", "level": 0.01, "variant": "prior", "truth": 826.0, "best_visited": 830.0, "gap": -4.0, "best_is_true": false, "sweeps": 12425}
+{"target": "T4a depth-4 tree", "level": 0.01, "variant": "dd", "truth": 826.0, "best_visited": 829.0, "gap": -3.0, "best_is_true": false, "sweeps": 6435}
+{"target": "T4a depth-4 tree", "level": 0.05, "variant": "prior", "truth": 750.7, "best_visited": 757.8, "gap": -7.1, "best_is_true": false, "sweeps": 11395}
+{"target": "T4a depth-4 tree", "level": 0.05, "variant": "dd", "truth": 750.7, "best_visited": 756.3, "gap": -5.6, "best_is_true": false, "sweeps": 7060}
+{"target": "T4a depth-4 tree", "level": 0.2, "variant": "prior", "truth": 461.7, "best_visited": 473.3, "gap": -11.6, "best_is_true": false, "sweeps": 12343}
+{"target": "T4a depth-4 tree", "level": 0.2, "variant": "dd", "truth": 461.7, "best_visited": 472.6, "gap": -11.0, "best_is_true": false, "sweeps": 5797}
