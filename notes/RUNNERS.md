@@ -38,3 +38,13 @@ and notes/<workstream>.md with a results table and plain verdict.
   Benchmarks may assume the right (or nearly right) noise term: report results with the generating noise, plus the domain-rule
   choice as a separate column.
   No separate link mechanism, no per-family pipelines.
+
+## Success criteria (current scope: regression)
+One parsimonious graph model that, on every regression suite (linear / sparse / interactions / p > n, classic physics-biology,
+feature engineering, wide, single-variable, ODE/PDE right-hand sides):
+1. recovers the symbolic equation (exact structure, snapped constants, Lean-certified extraction);
+2. is accurate (test error vs baselines, incl. extrapolation);
+3. has calibrated error bars (coverage of 90% / 95% intervals for constants and predictions, checked on simulations);
+4. is fast (wall time reported next to every baseline);
+5. stays parsimonious (posterior mass on the true structure; no spurious terms).
+Later, not now: more noise terms (negative binomial, ...), learned noise, a generative model, a full causal graph.
