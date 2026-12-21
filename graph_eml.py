@@ -38,7 +38,7 @@ class Graph:
         s.base = np.r_[np.outer(CONSTS, np.ones(N)), X.T, A]; s.names = [f"{c:.4g}" for c in CONSTS] + [f"x{j + 1}" for j in range(p)] + list(names)
         w, z, s.c0 = np.ones(N), (np.log(y) if fam == "lognormal" else y).astype(float), -np.log(y).sum() if fam == "lognormal" else 0.
         if fam == "poisson":  # Laplace: weighted LS on IRLS pseudo-data at the pilot mean (default: constant rate x exposure)
-            mu = np.exp(offset) * y.mean() / np.mean(np.exp(offset)) if pilot is None else pilot; w, z = mu, np.log(mu) + (y - mu) / mu - offset
+            mu = np.exp(offset) * y.mean() / np.mean(np.exp(offset)) * np.ones(N) if pilot is None else pilot; w, z = mu, np.log(mu) + (y - mu) / mu - offset
         s.sw, s.wm = np.sqrt(w), w / w.sum(); s.yc = s.sw * (z - z @ s.wm); s.yy = s.yc @ s.yc
         if fam != "poisson": s.c0 += lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi * s.yy) - np.log(N) / 2  # full constant (+ Jacobian): families comparable
         sb = np.r_[np.full(s.nc + p, 1 + np.log2(s.nc + p)), 1 + np.asarray(abits, float)]

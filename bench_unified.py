@@ -62,7 +62,7 @@ def fit(X, y, at, sweeps=40, chains=3, widths=(6, 3), kmax=4, fams=None, mv=G.MO
     z = np.log(y) if fam == "lognormal" else y; cand = []
     for k, d in best.items():  # each structure: grid constants (exact rationals) vs freed constants at 1/2 log2 N bits each
         F, th0, cs, la = evaluator(g, d["state"], at); g.set(d["state"]); prior = d["lm"] - g.LL; cand.append((d["lm"], k, d, th0, False))
-        if len(th0):
+        if len(th0) and fam != "poisson":
             th, c, mu = lsfit(F, X, z, th0)
             if mu is not None and np.isfinite(mu).all():
                 lev = g.lev(g.yy - np.sum((z - mu) ** 2), len(d["state"][2])); cand.append((lev + prior - len(th0) / 2 * np.log(len(y)), k, d, th, True))
@@ -78,7 +78,7 @@ def fit(X, y, at, sweeps=40, chains=3, widths=(6, 3), kmax=4, fams=None, mv=G.MO
 def check(r, Xg, fg, tol, Xtr=None):
     """Refit the MAP structure (all constants free) to the noiseless target; exact match + no root refitting to ~0."""
     F, th0, _, _ = evaluator(r["g"], r["state"], r["at"]); th0 = r["th"] if len(r["th"]) == len(th0) else th0
-    th, c, mu = lsfit(F, Xg, fg, th0, log_out=r["fam"] == "lognormal", tol=1e-15)
+    th, c, mu = lsfit(F, Xg, fg, th0, log_out=r["fam"] != "gaussian", tol=1e-15)
     if mu is None: return False, None
     Fv = F(Xg, th); term = np.min(np.abs(c[1:]) * np.std(Fv, 1)) / np.std(fg if r["fam"] == "gaussian" else np.log(fg))
     big = np.max(np.abs(c[1:]) * np.std(Fv, 1)) / np.std(fg if r["fam"] == "gaussian" else np.log(fg))  # cancelling near-duplicate roots
@@ -110,12 +110,13 @@ def wide(names=None, seeds=(0, 1, 2), noises=("rel", "abs")):
             X, y, Xg, fg = BW.data(name, nz, seed); t = time.time(); at = atoms(X, y); r = fit(X, y, at); r["secs"] = time.time() - t
             ok, info = check(r, Xg, fg, 1e-8); emit(summary(r, dict(suite="wide", target=name, noise=nz, seed=seed, recovered=ok, refit=info)) | export(r, f"wide_{name}_{nz}_{seed}", ok, info))
 
-def autofe(truths=("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "gravity", "single-exp"), ps=(5,), Ns=(1000,), snrs=(10,), seeds=(0, 1, 2)):
+def autofe(truths=("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "single-exp", "poisson-size", "gravity", "control", "single-exp-sat"), ps=(5,), Ns=(1000,), snrs=(10,), seeds=(0, 1, 2)):
     import bench_autofe as BA
     for truth, p, N, snr, seed in shard(itertools.product(truths, ps, Ns, snrs, seeds)):
-        X, y, Xt, ft, yt, fam, true = BA.sim(truth, p, N, snr, seed); t = time.time(); at = atoms(X, y); r = fit(X, y, at, kmax=p + 2, widths=(6, 3))
+        X, y, Xt, ft, yt, fam, true = BA.sim(truth, p, N, snr, seed); assert X.shape == (N, p) and Xt.shape == (2000, p) and ft.shape == (2000,) and fam in ("gaussian", "poisson"), (X.shape, Xt.shape, fam)
+        t = time.time(); at = atoms(X, y); r = fit(X, y, at, kmax=p + 2, widths=(6, 3), fams=("poisson",) if fam == "poisson" else None)
         r["secs"] = time.time() - t; ok, info = check(r, Xt, ft, 1e-6)
-        emit(summary(r, dict(suite="autofe", target=truth, p=p, N=N, snr=snr, seed=seed, recovered=ok, refit=info, true=list(true["keys"]))) | export(r, f"autofe_{truth}_{p}_{seed}", ok, info))
+        emit(summary(r, dict(suite="autofe", target=truth, p=p, N=N, snr=snr, seed=seed, recovered=ok, refit=info, true=list(true["keys"]), true_fam=fam)) | export(r, f"autofe_{truth}_{p}_{seed}", ok, info))
 
 def single(names=None, seeds=(0,)):
     import bench as B
@@ -209,8 +210,8 @@ def export(r, name, ok, info):
             e = [lambda a, b: sp.exp(a) - sp.log(b), sp.Add, lambda a, b: a - b, sp.Mul, lambda a, b: a / b][g.op[q]](a, b)
         return [lambda e: e, sp.log, sp.exp, lambda e: e ** 2, sp.sqrt, lambda e: 1 / e, lambda e: -e, sp.sin, sp.cos][u](e)
     sn = [snap(cv, 1e-4 * (1 + abs(cv))) for cv in coef]; bs = [sp.nsimplify(s, rational=True) for s, _ in sn]; flt = [s for s, e in sn if not e]
-    Rx = [S(v, u) for v, u in g.R]; eta = bs[0] + sum(b * e for b, e in zip(bs[1:], Rx)); eq = sp.exp(eta) if r["fam"] == "lognormal" else eta
-    js = to_lean_json(g, r["fam"], bs, Rx)
+    Rx = [S(v, u) for v, u in g.R]; eta = bs[0] + sum(b * e for b, e in zip(bs[1:], Rx)); eq = sp.exp(eta) if r["fam"] != "gaussian" else eta
+    js = to_lean_json(g, "lognormal" if r["fam"] != "gaussian" else "gaussian", bs, Rx)
     if js is not None:
         os.makedirs("results/graph_models", exist_ok=True); fn = "".join(ch if ch.isalnum() else "_" for ch in name)[:80]
         js["name"] = fn; json.dump(js, open(f"results/graph_models/{fn}.json", "w"), indent=1)
