@@ -77,3 +77,21 @@ v2 recovers 12/16 (v1: 12/16) but different ones: v2 fixes exp(.5x1)+x2x3 (free 
 | macro (train box) | 0.010 | 0.058 | 0.997 | 83% | 64% |
 | graph v2 | 0.011 | 0.074 | 0.994 | 81% | 62% |
 v2 recovers the structure in 88/120 runs (median 19 s per run). It has lower extrapolation NRMSE than the macro pipeline in 43% of runs and than TabPFN in 95%. So v2 is about equal to the macro grammar on classic extrapolation (slightly worse), far ahead of TabPFN; on the odd-term suite it is better on non-grid constants and multi-root truths and worse on the three-way product and ln/x1^2 products.
+
+## Real / paper datasets: TabPFN vs graph v2 (`python fm_tabpfn.py real`, `table_real`; `results/fm_tabpfn_real.jsonl`)
+Data: origin/paper-benchmarks `data_papers.py` (only edit: `D` pointed to /tmp/pb/data/papers; srbench files fetched with its URLs). 20 Feynman sets = every 6th name of `srbench_names.txt` (includes feynman_test_5/12/18), subsampled to N=1000; all 14 Strogatz sets (N=400); diabetes, prostate. riboflavin (p=4088) **not run**. v2 = origin/graph-v2 fa6b1a6, `bench_unified.fit`, domain rule, fit on the training part only.
+- **In-range**: random 80/20 split of the (sub)sample, test R2. **Only split 0 was run for all 36 datasets (plus split 1 for 5 of them), not 5 splits**: v2 peaks at ~13 GB RSS on p=4, N=1000 (the box has 15 GB), so v2 jobs ran one at a time (median 45 s per fit, up to 840 s; TabPFN 3 s, 1 GB). Medians below are over the finished splits.
+- **Extrapolation** (truth sets only, 34): train N points sampled through the truth formula in the lower 70% of each input range (min/max of the dataset), test 2000 points in the upper 30%; noiseless. One run per dataset.
+Winner = higher R2 by more than 0.01; ties otherwise.
+| | datasets | TabPFN wins | tie | v2 wins | median R2 TabPFN / v2 |
+|---|---|---|---|---|---|
+| extrapolation, Feynman | 20 | 2 | 1 | 17 | 0.62 / 1.00 |
+| extrapolation, Strogatz | 14 | 1 | 1 | 12 | -1.20 / 1.00 |
+| in-range, Feynman | 20 | 3 | 13 | 4 | 1.00 / 1.00 |
+| in-range, Strogatz | 14 | 1 | 9 | 4 | 0.998 / 1.00 |
+| in-range, diabetes + prostate | 2 | 2 | 0 | 0 | 0.51 / 0.42 |
+Per-dataset table: `python fm_tabpfn.py table_real`.
+- Where TabPFN wins on extrapolation: feynman_I_6_2b (Gaussian pdf: v2 returns a wrong 8-term structure, R2 -34; TabPFN 0.95), feynman_test_18 and strogatz_bacres1 (v2 wrong / approximate, R2 -0.41 / 0.85 vs TabPFN 0.95 / 0.93); strogatz_predprey1 both fail (-0.74 v2, -2.8 TabPFN). v2 is also poor on feynman_II_35_21 (0.69; TabPFN 0.03) and feynman_III_10_19 (0.88; TabPFN -11.5).
+- In-range both are at the noise-free ceiling on almost every truth set (13/20 and 9/14 ties). TabPFN is clearly ahead on diabetes (0.34 vs 0.25) and prostate (0.68 vs 0.59) (v2 returns a 1-term model on prostate): on real noisy data without a closed form TabPFN is the better predictor, as expected. v2 is ahead in-range where the formula has a sharp feature the net smooths (strogatz_shearflow1 0.55 vs 1.0, feynman_I_30_3, I_39_22, III_15_27, III_7_38 by 2-5 points).
+- Cost: v2 is 15x slower than TabPFN in range (45 s vs 3 s median) and needs up to 13 GB of memory.
+- Verdict: on datasets with a closed form, v2 extrapolates where TabPFN cannot (29/34 wins), but it is not a uniformly better predictor: 4/34 extrapolation losses from wrong structure, and on real data without a closed form TabPFN wins. Few-split caveat above.
