@@ -40,3 +40,47 @@ Masses: `mass` = MAP state over every scored state (as bench_unified); `mass_fam
   ZS makes the search misses visible: every one is a truth the screen never offers. Calibration of the top bin needs pair-aware screening
   (pool entries scored jointly with the current roots, or screened against the chains' residuals as stage 2 already does for p > 12).
   No post-hoc recalibration was used.
+
+# Part 2: heteroscedastic intervals and the outlier domain-rule pick (stress branch 808ba69)
+
+Code: `calib_hetero.py` (60 lines). Note: stress.md's "90% cov" is coverage of the true *coefficients*, not prediction intervals; both are checked here.
+Data = stress.py `hetero` (sd ∝ |f|) on the true 5-input support, 400 seeds per N (the stress cell has 25 intervals, se ~.07). v2 found the exact support
+in 5/5 hetero runs at p500_n50, and its interval for a linear top-0 graph is exactly the OLS interval, so the true support reproduces v2's intervals.
+
+| noise | N | ols = v2 | exact g = N posterior | HC3 sandwich | variance root | pred. ols | pred. var | pred. ols, top third of mu | pred. var, top third | var model chosen (log BF > 0) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sd ∝ abs(f) (stress) | 50 | 0.84 | 0.98 | 0.91 | 0.86 | 0.89 | 0.87 | 0.73 | 0.87 | 0.97 (median +17) |
+| sd ∝ abs(f) (stress) | 2000 | 0.84 | 0.85 | 0.90 | **0.58** | 0.91 | 0.90 | 0.74 | 0.90 | 1.00 (+1251) |
+| sd ∝ sqrt(f² + rms²/4) | 50 | 0.85 | 0.98 | 0.91 | 0.84 | 0.90 | 0.86 | 0.75 | 0.88 | 0.36 (-2) |
+| sd ∝ sqrt(f² + rms²/4) | 2000 | 0.86 | 0.87 | 0.90 | 0.89 | 0.91 | 0.90 | 0.77 | 0.90 | 1.00 (+430) |
+| constant (control) | 50 | 0.90 | 0.99 | 0.91 | 0.87 | 0.89 | 0.86 | 0.89 | 0.88 | 0.00 (-13) |
+| constant (control) | 2000 | 0.89 | 0.90 | 0.89 | 0.89 | 0.90 | 0.90 | 0.90 | 0.90 | 0.00 (-14) |
+
+Variance root: Normal(mu, e^{2a} (c + mu²)), i.e. log sd = a + ln(c + sq(mu)) / 2: one extra EML root on the output with one free constant (its bits and a
+1/2 log N charge are subtracted in the log BF), MLE + Laplace. Numbers: `python calib_hetero.py hetero [FLOOR]` with FLOOR 0, .25, 1e6.
+
+- Cause: the constant-variance likelihood. Not the structure (true support gives the same 0.84) and not Laplace (linear Normal graph: Laplace = OLS).
+  The stress 0.72 at p500_n50 is 0.84 plus small-sample noise (25 intervals). Marginal prediction coverage is fine (0.89-0.91); the misses are conditional:
+  0.73-0.77 where |mu| is large.
+- Fix inside the posterior: a variance root log sd = a + ln(c + mu²)/2. The evidence picks it when the data are heteroscedastic (N = 2000: 400/400)
+  and never on constant noise (0/800). It fixes the conditional prediction intervals (top third 0.74 -> 0.90) and, when the noise has a floor, the
+  coefficients (0.86 -> 0.89, as good as HC3 without a sandwich). At N = 50 the evidence is undecided for the floored case and coverage stays ~0.85.
+- Not fixed: the stress generator sd ∝ abs(f) is degenerate (zero noise on the plane f = 0). There the variance model draws information about b from the
+  noise scale near f = 0, the posterior of b is far from Gaussian, and Laplace intervals cover 0.58 (0.57 even when the optimiser starts at the truth;
+  multi-start was needed because the likelihood is multimodal). An exact sampler over (b, a, c) would be needed; HC3 gets 0.90 but is not a posterior.
+- Side finding: the exact g = N posterior over-covers at N = 50 (0.98-0.99 even on constant noise): its scale includes zz / (1 + g), which is large at
+  small N. v2 reports the OLS / Laplace se, not this.
+- Proposal (graph-v2 / noise workstream, "learned noise" is later work by the standing decisions): an optional `normal_var` noise term with the
+  variance root above; evidence compared like the other families.
+
+## Outliers: LogNormal chosen in 1/5 (outliers+pos, p500_n50, seed 3)  (`python calib_hetero.py rule`)
+| family | MAP | max log-lik on y (scipy) | lev | logZ |
+|---|---|---|---|---|
+| Normal | empty graph (support lost to 4 outliers of ±5 sd(f)) | -144.57 | -144.81 | -145.15 |
+| LogNormal | inv(x462) + x403 (spurious) | -115.38 | -124.24 | -144.79 |
+
+- The comparison is correct. The Jacobian -sum ln y is in `Model.c0`, and lev_LN(exp(a + b roots)) = lev_N(ln y, same roots) - sum ln y holds to 0.0.
+  Both evidences are on the y scale and sit below the scipy maximum log-likelihood on y by a plausible Occam charge.
+- The pick is a 0.36-nat near-tie between two wrong models: neither Normal nor LogNormal describes ±5 sd outliers at N = 50, and both lose the true support.
+  After the +pos shift the negative outlier sits at y = 1, so LogNormal explains it with one spurious root. That is a failure of the noise set (no
+  heavy-tailed family), not of the evidence comparison. A Student-t family would be the principled fix.
