@@ -28,6 +28,6 @@ def report():
         p = np.array([r[k] for r in R]); b = np.digitize(p, E) - 1; ece = sum((b == i).sum() * abs(p[b == i].mean() - y[b == i].mean()) for i in range(6) if (b == i).any()) / len(p)
         G_ = collections.defaultdict(list); [G_[(r["target"], r["lvl"])].append(r[k]) for r in R]; sd = np.median([np.std(v, ddof=1) for v in G_.values() if len(v) > 1])
         print(f"| {k} | {p.mean():.3f} | {np.mean((p - y) ** 2):.3f} | {ece:.3f} | {sd:.3f} | " + ", ".join(f"{p[b == i].mean():.2f}->{y[b == i].mean():.2f} ({(b == i).sum()})" for i in range(6) if (b == i).any()) + " |")
-    a, b = np.array([r["test_rmse_map"] for r in R]), np.array([r["test_rmse_rb"] for r in R]); print(f"test rel. RMSE: MAP median {np.median(a):.2e}, RB mixture median {np.median(b):.2e}, RB better in {np.mean(b < a):.2f} of runs")
+    a, b = np.array([r["test_rmse_map"] for r in R]), np.array([r["test_rmse_rb"] for r in R]); print(f"test rel. RMSE: MAP median {np.median(a):.2e}, RB mixture median {np.nanmedian(b):.2e}, RB better in {np.mean(b < a):.2f} of runs ({np.isnan(b).sum()} runs nan: a state infinite on the test grid)")
 
 if __name__ == "__main__": run() if sys.argv[1] == "run" else report()

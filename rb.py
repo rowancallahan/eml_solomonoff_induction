@@ -38,5 +38,5 @@ def rb(m, tr, R=None, burn=0):
 
 def predictive(M, X):  # mixture posterior mean at X over the RB masses (states with a fit)
     from bench_unified import pred
-    S = [(s, w) for s, w in M.items() if w > 0 and s.v is not None and np.isfinite(s.lp)]; W = sum(w for _, w in S)
-    return sum(w * pred(s, X) for s, w in S) / W
+    S = [(w, pred(s, X)) for s, w in M.items() if w > 0 and s.v is not None and np.isfinite(s.lp)]; S = [(w, f) for w, f in S if np.isfinite(f).all()]  # states finite on X
+    return sum(w * f for w, f in S) / sum(w for w, _ in S)
