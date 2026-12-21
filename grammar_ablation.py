@@ -71,7 +71,48 @@ def jobs(suite, v):
     import bench_autofe as A  # p = 5 only (the macro grammar has <= 4 columns), Gaussian truths only, 3 seeds
     return [(suite, v, n, (5, N, snr), s) for s in range(3) for N in (200, 1000) for snr in (10, 2) for n in A.TRUTHS if n != "poisson-size"]
 
+VARS = ["base", "eml", "std", "flat", "pure", "pure0"]
+def load(suite):
+    R = {v: {(r["target"], r["level"], r["seed"]): r for r in map(json.loads, open(f"results/gram_{suite}_{v}.jsonl"))}
+         for v in VARS if os.path.exists(f"results/gram_{suite}_{v}.jsonl")}
+    keys = set.intersection(*[set(r) for r in R.values()]); return R, sorted(keys)
+
+def report(suite):
+    R, keys = load(suite); vs = list(R); print(f"\n### {suite}: {len(keys)} runs common to all variants {vs}\n")
+    print("| variant | recovered | exact fit but extra zero term | runs with a false term | top formula has >= 1 column | median s |\n|---|---|---|---|---|---|")
+    for v in vs:
+        r = [R[v][k] for k in keys]
+        print(f"| {v} | {sum(x['recovered'] for x in r)} | {sum(x['exact_fit'] and not x['recovered'] for x in r)} | {sum(x['false_terms'] > 0 for x in r)} | "
+              f"{sum(x.get('ncols', 1) > 0 for x in r)} | {np.median([x['secs'] for x in r]):.0f} |")
+    T = sorted({k[0] for k in keys}); print("\n| target | " + " | ".join(vs) + " |\n|---|" + "---|" * len(vs))
+    for t in T:
+        n = {v: sum(R[v][k]["recovered"] for k in keys if k[0] == t) for v in vs}
+        if len(set(n.values())) > 1: print(f"| {t} (/{sum(k[0] == t for k in keys)}) | " + " | ".join(str(n[v]) for v in vs) + " |")
+    print("\nflips vs base (one example run per target and variant; dloglik = loglik+Occam(C) - (T), prior bits under the variant's pricing)\n")
+    print("| target | run | variant | truth T (recovered by) | competitor C (top of failing) | dloglik C-T | bits T / C (variant) | bits T / C (base) |\n|---|---|---|---|---|---|---|---|")
+    for v in [x for x in vs if x in ("eml", "std", "flat")]:
+        seen = set()
+        for k in keys:
+            a, b = R["base"][k], R[v][k]
+            if a["recovered"] == b["recovered"] or (k[0], a["recovered"]) in seen: continue
+            seen.add((k[0], a["recovered"])); T, Cc = (a, b) if a["recovered"] else (b, a); p = T["p"]
+            bt = {}
+            for w in (v, "base"):
+                set_variant(w, p); bt[w] = [sum(cols_bits([tup(c) for c in x["top"][0]["cols"]], p)) for x in (T, Cc)]
+            dl = (Cc["top"][0]["score"] - Cc["top"][0]["lp"]) - (T["top"][0]["score"] - T["top"][0]["lp"])
+            print(f"| {k[0][:28]} | {k[1]}/s{k[2]} | {v} ({'lost' if a['recovered'] else 'won'}) | {T['expr'][:48]} | {Cc['expr'][:48]} | {dl:.1f} | "
+                  f"{bt[v][0]:.0f} / {bt[v][1]:.0f} | {bt['base'][0]:.0f} / {bt['base'][1]:.0f} |")
+
+def plot():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 3, figsize=(12, 3))
+    for a, s in zip(ax, ("classic", "wide", "autofe")):
+        R, keys = load(s); a.bar(list(R), [sum(R[v][k]["recovered"] for k in keys) / len(keys) for v in R]); a.set_title(f"{s} ({len(keys)} runs)"); a.set_ylabel("recovered")
+    fig.savefig("figures/grammar_ablation.png")
+
 if __name__ == "__main__":
+    if sys.argv[1] == "report": [report(s) for s in sys.argv[2:] or ("classic", "wide", "autofe")]
+    if sys.argv[1] == "plot": plot()
     if sys.argv[1] == "run":
         import multiprocessing as mp
         with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
