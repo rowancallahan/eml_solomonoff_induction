@@ -115,5 +115,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "plot": plot()
     if sys.argv[1] == "run":
         import multiprocessing as mp
-        with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
-            for line in pool.imap(job, jobs(*sys.argv[2:4])): print(line, flush=True)
+        f = f"results/gram_{sys.argv[2]}_{sys.argv[3]}.jsonl"  # resume: skip runs already in the file, append the rest
+        done = {(r["target"], r["level"], r["seed"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
+        todo = [j for j in jobs(*sys.argv[2:4]) if (j[2], str(j[3]), j[4]) not in done]
+        with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool, open(f, "a") as out:
+            for line in pool.imap(job, todo): print(line, file=out, flush=True)
