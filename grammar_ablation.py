@@ -9,6 +9,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import macro_eml as M, bench_classic as C, bench_wide as BW
 
 NSYM = dict(sq=2, cube=2, inv=2, neg=2)  # pow+const, pow+const, div+1, sub 0 / mul -1; everything else is one symbol
+GRAMMAR = M.grammar
 V = {}  # current variant tables: fixed bits per op, argument multiplicities, leaf i, column cap
 
 def set_variant(v, p):
@@ -26,6 +27,8 @@ def set_variant(v, p):
     V.update(variant=v, fixed=fixed, mult=mult, ib=ib)
     d = 0 if v == "flat" else fixed["ln"] - M.BITS["ln"]  # the ln column wrapper is the ln macro
     M.WRAP.update(id=0.0, ln=1.0 + d, lnc=3.0 + d) if v != "flat" else M.WRAP.update(id=0., ln=0., lnc=0.)
+    M.grammar = GRAMMAR  # noconst: base pricing, no inner constants c*x / ln(G + c) (prior 2^-2000 = excluded); linear coefficients stay free
+    if v == "noconst": M.WRAP["lnc"] = 2000.; M.grammar = lambda p, trig=True: [e for e in GRAMMAR(p, trig) if M.ncon(e) == 0]
 
 def bits(e, p):
     if V["variant"] == "flat": return 12.0
@@ -74,7 +77,7 @@ def jobs(suite, v):
     import bench_autofe as A  # p = 5 only (the macro grammar has <= 4 columns), Gaussian truths only, 3 seeds
     return [(suite, v, n, (5, N, snr), s) for s in range(3) for N in (200,) for snr in (10, 2) for n in A.TRUTHS if n != "poisson-size"]  # N = 1000 needs > 3 GB per worker: N = 200 only
 
-VARS = ["base", "eml", "std", "flat", "pure", "pure0"]
+VARS = ["base", "eml", "std", "flat", "noconst", "pure", "pure0"]
 def load(suite):
     R = {v: {(r["target"], r["level"], r["seed"]): r for r in map(json.loads, open(f"results/gram_{suite}_{v}.jsonl"))}
          for v in VARS if os.path.exists(f"results/gram_{suite}_{v}.jsonl")}
@@ -82,18 +85,18 @@ def load(suite):
 
 def report(suite):
     R, keys = load(suite); vs = list(R); print(f"\n### {suite}: {len(keys)} runs common to all variants {vs}\n")
-    print("| variant | recovered | exact fit but extra zero term | runs with a false term | top formula has >= 1 column | median s |\n|---|---|---|---|---|---|")
+    print("| variant | recovered | exact fit but extra zero term | runs with a false term | median s |\n|---|---|---|---|---|")
     for v in vs:
         r = [R[v][k] for k in keys]
         print(f"| {v} | {sum(x['recovered'] for x in r)} | {sum(x['exact_fit'] and not x['recovered'] for x in r)} | {sum(x['false_terms'] > 0 for x in r)} | "
-              f"{sum(x.get('ncols', 1) > 0 for x in r)} | {np.median([x['secs'] for x in r]):.0f} |")
+              f"{np.median([x['secs'] for x in r]):.0f} |")
     T = sorted({k[0] for k in keys}); print("\n| target | " + " | ".join(vs) + " |\n|---|" + "---|" * len(vs))
     for t in T:
         n = {v: sum(R[v][k]["recovered"] for k in keys if k[0] == t) for v in vs}
         if len(set(n.values())) > 1: print(f"| {t} (/{sum(k[0] == t for k in keys)}) | " + " | ".join(str(n[v]) for v in vs) + " |")
     print("\nflips vs base (one example run per target and variant; dloglik = loglik+Occam(C) - (T), prior bits under the variant's pricing)\n")
     print("| target | run | variant | truth T (recovered by) | competitor C (top of failing) | dloglik C-T | bits T / C (variant) | bits T / C (base) |\n|---|---|---|---|---|---|---|---|")
-    for v in [x for x in vs if x in ("eml", "std", "flat")]:
+    for v in [x for x in vs if x in ("eml", "std", "flat", "noconst")]:
         seen = set()
         for k in keys:
             a, b = R["base"][k], R[v][k]
