@@ -143,6 +143,22 @@ def deep(names=None, seeds=(0,), lvl=.01, **kw):
             t = time.time(); at = atoms(X, y); r = fit(X, y, at, **kw); r["secs"] = time.time() - t; ok, info = check(r, Xg, f(Xg), 1e-6)
             emit(summary(r, dict(suite="deep", target=name, noise=lvl, seed=seed, recovered=ok, refit=info, cfg=str(kw))) | export(r, f"deep_{name}_{seed}", ok, info))
 
+ODES = {  # name: (state names, rhs strings, z0, test z0, T); same systems / derivative estimator as pde_ode.py (SG w=31 cubic, stride 10, 1% noise)
+    "exp decay": (["x"], ["-0.7*x"], [2.], [8.], 5), "logistic": (["x"], ["1.3*x - 0.13*x**2"], [.5], [15.], 8),
+    "damped oscillator": (["x", "v"], ["v", "-4*x - 0.3*v"], [2., 0.], [-1., 3.], 10),
+    "Lotka-Volterra": (["x", "y"], ["2/3*x - 4/3*x*y", "x*y - y"], [2., 1.], [.5, 1.5], 15), "pendulum": (["th", "w"], ["w", "-9.81*sin(th)"], [2., 0.], [2.6, 0.], 8)}
+def ode(names=None, noise=.01):
+    from scipy.integrate import solve_ivp
+    from scipy.signal import savgol_filter as sg
+    for name in shard(names or list(ODES)):
+        sn, rhs, z0, z1, T = ODES[name]; syms = sp.symbols(sn, real=True); F = sp.lambdify(syms, [sp.sympify(r, locals=dict(zip(sn, syms))) for r in rhs]); t = np.linspace(0, T, 1000)
+        sim = lambda z: solve_ivp(lambda _, z: F(*z), t[[0, -1]], z, t_eval=t, rtol=1e-9, atol=1e-9).y.T
+        Z = sim(z0); Zn = Z + noise * Z.std(0) * np.random.default_rng(0).standard_normal(Z.shape)
+        Zs, dZ = sg(Zn, 31, 3, axis=0)[15:-15:10], sg(Zn, 31, 3, deriv=1, delta=t[1], axis=0)[15:-15:10]; Xg = np.r_[Z, sim(z1)][::5]; fgs = np.array([F(*z) for z in Xg], float)
+        for i, v in enumerate(sn):
+            t0 = time.time(); at = atoms(Zs, dZ[:, i]); r = fit(Zs, dZ[:, i], at); r["secs"] = time.time() - t0; ok, info = check(r, Xg, fgs[:, i], 1e-6)
+            emit(summary(r, dict(suite="ode", target=f"{name}: d{v}/dt = {rhs[i]}", system=name, seed=0, noise=noise, recovered=ok, refit=info)) | export(r, f"ode_{name}_{v}", ok, info))
+
 def sanity(seeds=range(10)):
     """Must-pass: (1) linear regression, p = 3/5/10, sparse and dense, x ~ N(0,1) (negative values); (2) power laws, lognormal noise."""
     import statsmodels.api as sm
