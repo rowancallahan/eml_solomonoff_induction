@@ -1,4 +1,4 @@
-"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck > results/v2_NAME.jsonl"""
+"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn > results/v2_NAME.jsonl"""
 import sys, numpy as np
 from scipy.special import logsumexp
 import graph_eml as G
@@ -45,5 +45,14 @@ def kernelcheck(n=20000):
             Q = props(x2, mv, 2); emp = float(np.log(Q[x0][0] / P[x2][0])); used = (min(P[x2][1]), max(P[x2][1])); se = float(np.sqrt(1 / (n * Q[x0][0]) + 1 / (n * P[x2][0])))
             emit(dict(suite="kernelcheck", move=mv, x=key(x0), x2=key(x2), q_fwd=round(P[x2][0], 4), q_rev=round(Q[x0][0], 4), log_ratio_empirical=round(emp, 3), log_ratio_used=np.round(used, 3).tolist(), se=round(se, 3)))
             assert used[0] - 4 * se - 1e-9 <= emp <= used[1] + 4 * se + 1e-9, (mv, key(x2), emp, used, se)
+
+def gap_pn():
+    """p > n with one interaction (bench_linreg, N = 50): exact log posterior of the true graph (5 inputs + the product) vs the reported MAP, the empty graph and the main effects alone."""
+    import json, bench_linreg as BL
+    rows = {(r["regime"], r["seed"]): r for r in map(json.loads, open("results/v2_linreg.jsonl"))}
+    for name, seed in [(n, s) for n in ("p500_n50_int", "p1000_n50_int") for s in range(5)]:
+        X, y, _, _, beta, g = BL.sim(seed=seed, **BL.REGIMES[name]); m = G.Model(X, y); T = [(("x", int(j)), None) for j in np.flatnonzero(beta)]
+        e, a, b = m.state(0, []), m.state(0, T), m.state(0, T + [(G.canon(("mul", ("x", g[0]), ("x", g[1]))), None)]); r = rows[name, seed]
+        emit(dict(suite="gap_pn", regime=name, seed=seed, map_lp=r["lp"], map_K=r["K"], empty_lp=round(e.lp, 1), main_effects_lp=round(a.lp, 1), truth_lp=round(b.lp, 1), truth_minus_map=round(b.lp - r["lp"], 1)))
 
 if __name__ == "__main__": globals()[sys.argv[1]]()

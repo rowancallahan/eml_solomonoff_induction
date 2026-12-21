@@ -1,0 +1,10 @@
+{"suite": "gap_pn", "regime": "p500_n50_int", "seed": 0, "map_lp": -141.79, "map_K": 0, "empty_lp": -141.8, "main_effects_lp": -146.2, "truth_lp": -122.4, "truth_minus_map": 19.3}
+{"suite": "gap_pn", "regime": "p500_n50_int", "seed": 1, "map_lp": -125.23, "map_K": 1, "empty_lp": -127.1, "main_effects_lp": -136.7, "truth_lp": -109.7, "truth_minus_map": 15.5}
+{"suite": "gap_pn", "regime": "p500_n50_int", "seed": 2, "map_lp": -119.38, "map_K": 1, "empty_lp": -130.2, "main_effects_lp": -145.5, "truth_lp": -110.9, "truth_minus_map": 8.5}
+{"suite": "gap_pn", "regime": "p500_n50_int", "seed": 3, "map_lp": -106.41, "map_K": 3, "empty_lp": -115.0, "main_effects_lp": -109.9, "truth_lp": -96.9, "truth_minus_map": 9.5}
+{"suite": "gap_pn", "regime": "p500_n50_int", "seed": 4, "map_lp": -124.59, "map_K": 3, "empty_lp": -133.3, "main_effects_lp": -136.6, "truth_lp": -114.3, "truth_minus_map": 10.3}
+{"suite": "gap_pn", "regime": "p1000_n50_int", "seed": 0, "map_lp": -140.42, "map_K": 0, "empty_lp": -140.4, "main_effects_lp": -163.5, "truth_lp": -129.0, "truth_minus_map": 11.4}
+{"suite": "gap_pn", "regime": "p1000_n50_int", "seed": 1, "map_lp": -131.38, "map_K": 0, "empty_lp": -131.4, "main_effects_lp": -164.4, "truth_lp": -116.1, "truth_minus_map": 15.3}
+{"suite": "gap_pn", "regime": "p1000_n50_int", "seed": 2, "map_lp": -112.43, "map_K": 0, "empty_lp": -112.4, "main_effects_lp": -124.4, "truth_lp": -98.2, "truth_minus_map": 14.2}
+{"suite": "gap_pn", "regime": "p1000_n50_int", "seed": 3, "map_lp": -113.46, "map_K": 2, "empty_lp": -117.7, "main_effects_lp": -129.1, "truth_lp": -106.4, "truth_minus_map": 7.1}
+{"suite": "gap_pn", "regime": "p1000_n50_int", "seed": 4, "map_lp": -131.61, "map_K": 0, "empty_lp": -131.6, "main_effects_lp": -144.1, "truth_lp": -119.2, "truth_minus_map": 12.4}
