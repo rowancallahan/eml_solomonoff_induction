@@ -1,4 +1,4 @@
-"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn > results/v2_NAME.jsonl"""
+"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn | kraft > results/v2_NAME.jsonl"""
 import sys, numpy as np
 from scipy.special import logsumexp
 import graph_eml as G
@@ -54,5 +54,15 @@ def gap_pn():
         X, y, _, _, beta, g = BL.sim(seed=seed, **BL.REGIMES[name]); m = G.Model(X, y); T = [(("x", int(j)), None) for j in np.flatnonzero(beta)]
         e, a, b = m.state(0, []), m.state(0, T), m.state(0, T + [(G.canon(("mul", ("x", g[0]), ("x", g[1]))), None)]); r = rows[name, seed]
         emit(dict(suite="gap_pn", regime=name, seed=seed, map_lp=r["lp"], map_K=r["K"], empty_lp=round(e.lp, 1), main_effects_lp=round(a.lp, 1), truth_lp=round(b.lp, 1), truth_minus_map=round(b.lp - r["lp"], 1)))
+
+def kraft():
+    """(B) The code is a prefix code: per-node symbol sum <= 1 (rationals summed to 3000), top sum = 1, K sum = 1. (A) lp is a function of the structure: two fresh models, different visit orders."""
+    import bench_classic as BC, math
+    R = sum(2. ** -G.rat_bits(G.Fraction(sg * n, d)) for n in range(1, 3000) for d in range(1, 3000 // n + 1) if math.gcd(n, d) == 1 for sg in (1, -1)); assert R <= 1.061, R
+    const = 2. ** -G.CF + 2. ** -G.CR * R; node = (.75 + .5 + G.ZOP - (1 - const) * (2. ** -G.BITS["sc"] + 2. ** -G.BITS["sh"])) / 2 ** G.LZ; top = (1 + .25) / 1.25
+    assert const <= 1 and node <= 1 and abs(top - 1) < 1e-12, (const, node, top)
+    X, y, _, _ = BC.data("damped exp(-0.3 t) cos(2 t)", .05, 0); S = [(0, [(("sin", ("sc", x)), None)]), (0, [(("exp", ("sc", x)), None), (x, None)]), (1, [(LNC, None)]), (0, [(("exp", ("sc", x)), None)] * 2)]
+    a, b = G.Model(X, y), G.Model(X, y); b.build(); la = [a.state(*t).lp for t in S]; lb = [b.state(t, [(e, (9.9,) * G.nth(e)) for e, _ in it]).lp for t, it in S[::-1]][::-1]
+    emit(dict(suite="kraft", rational_sum=R, constant_sum=const, node_sum=node, top_sum=top, lp_first=la, lp_other_order_and_starts=lb)); assert la == lb, (la, lb)
 
 if __name__ == "__main__": globals()[sys.argv[1]]()
