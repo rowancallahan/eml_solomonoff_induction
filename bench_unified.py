@@ -262,7 +262,7 @@ def to_lean_json(g, fam, bs, R):
     a/b and powers likewise; constants scale affinely; the linear part s of the output = e - eml(1, eml(s, 1)) (depth-2 GLM).
     Returns None for what this compiler does not express (sin, cos, complex values, other functions)."""
     eta = bs[0] + sum(b * e for b, e in zip(bs[1:], R))
-    if eta.has(sp.I, sp.re, sp.im) or any(f.func not in (sp.exp, sp.log) for f in eta.atoms(sp.Function)): return None
+    if eta.has(sp.I, sp.re, sp.im) or any(f.func not in (sp.exp, sp.log, sp.sin, sp.cos) for f in eta.atoms(sp.Function)): return None
     nodes = []
     def node(L, R_): nodes.append(dict(id=f"n{len(nodes)}", left=slot(L), right=slot(R_))); return {f"n{len(nodes) - 1}": sp.Integer(1)}
     def slot(a): return {"c": str(a.get("1", 0)), "w": {k: str(v) for k, v in a.items() if k != "1" and v != 0}}
@@ -283,8 +283,18 @@ def to_lean_json(g, fam, bs, R):
             if len(rest) == 1: return lin((cst, sym(rest[0])))
             return lin((cst, EXP(lin(*[(1, LN(sym(t))) for t in rest]))))
         if e.is_Pow: return EXP(lin((e.args[1], LN(sym(e.args[0])))))
+        if e.func in (sp.sin, sp.cos):  # exact complex value: cos u = (e^{iu} + e^{-iu})/2, sin u = (e^{iu} - e^{-iu})/(2i); the argument must be affine
+            u = sym(e.args[0]); iu, mu = EXP(lin((sp.I, u))), EXP(lin((-sp.I, u))); return lin((sp.Rational(1, 2), iu), (sp.Rational(1, 2), mu)) if e.func == sp.cos else lin((-sp.I / 2, iu), (sp.I / 2, mu))
         return EXP(sym(e.args[0])) if e.func == sp.exp else LN(sym(e.args[0]))
-    tot = sym(sp.expand(eta, deep=False)); xl = {k: v for k, v in tot.items() if k.startswith("x") and v != 0}
+    def top(t):  # one additive term of the output; the output takes Re(b node), so cst * R * trig(u) = Re(cst' * exp(i u + ln R)) with ONE node
+        tr = [f for f in sp.Mul.make_args(t) if f.func in (sp.sin, sp.cos)]
+        if t.func is sp.Mul or t in tr:
+            if len(tr) == 1 and all(not f.has(sp.sin, sp.cos) for f in sp.Mul.make_args(t) if f not in tr):
+                f = tr[0]; cst = sp.Mul(*[q for q in sp.Mul.make_args(t) if q.is_number]); rest = [q for q in sp.Mul.make_args(t) if not q.is_number and q is not f]
+                ex = [(1, sym(q.args[0])) if q.func == sp.exp else (q.args[1], LN(sym(q.args[0]))) if q.is_Pow else (1, LN(sym(q))) for q in rest]
+                return lin((cst * (1 if f.func == sp.cos else -sp.I), EXP(lin((sp.I, sym(f.args[0])), *ex))))
+        return sym(t)
+    tot = lin(*[(1, top(t)) for t in sp.Add.make_args(sp.expand(eta, deep=False))]); xl = {k: v for k, v in tot.items() if k.startswith("x") and v != 0}
     if xl: tot = lin((1, {k: v for k, v in tot.items() if not k.startswith("x")}), (1, {"1": sp.E}), (-1, node({"1": 1}, EXP(xl))))
     roots = [{"b": str(v), "node": k} for k, v in tot.items() if k.startswith("n") and v != 0]
     pos = g.base[g.nc:g.nc + g.p].min(1) > 0

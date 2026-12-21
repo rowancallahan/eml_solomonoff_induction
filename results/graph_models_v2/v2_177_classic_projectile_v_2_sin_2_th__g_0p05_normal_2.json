@@ -1,0 +1,63 @@
+{
+ "p": 3,
+ "link": "identity",
+ "domain": {
+  "x0": "pos",
+  "x1": "pos",
+  "x2": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x2": "1"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "left": {
+    "c": "E",
+    "w": {
+     "x1": "2*I",
+     "n0": "-2",
+     "n1": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "-I",
+   "node": "n2"
+  }
+ ],
+ "equation": "x0**2*sin(2*x1)/x2",
+ "name": "v2_177_classic_projectile_v_2_sin_2_th__g_0p05_normal_2",
+ "assume": [],
+ "assume_holds_on_box": true
+}

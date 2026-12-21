@@ -23,9 +23,15 @@ lemma exp_mul_log (c x : ℝ) (hx : 0 < x) : Real.exp (Real.log x * c) = x ^ c :
 lemma exp_mul_log' (c x : ℝ) (hx : 0 < x) : Real.exp (c * Real.log x) = x ^ c := by
   rw [Real.rpow_def_of_pos hx, mul_comm]
 
-set_option hygiene false in
-/-- positivity, else one of the side conditions c0..c7 of the generated theorem (up to ring-normalisation of the argument) -/
-macro "eml_pos" : tactic => `(tactic| first | positivity | linarith | exact lt_of_lt_of_eq c0 (by ring) | exact lt_of_lt_of_eq c1 (by ring) | exact lt_of_lt_of_eq c2 (by ring) | exact lt_of_lt_of_eq c3 (by ring) | exact lt_of_lt_of_eq c4 (by ring) | exact lt_of_lt_of_eq c5 (by ring) | exact lt_of_lt_of_eq c6 (by ring) | exact lt_of_lt_of_eq c7 (by ring))
+/-- extended per generated file (one rule per side condition `c_i`): close `0 < A` from `c_i : 0 < B` when `A = B` by ring -/
+syntax "eml_pos_hyp" : tactic
+macro "eml_pos" : tactic => `(tactic| first | positivity | linarith | eml_pos_hyp)
+
+lemma eml_one_re (x : ℝ) (h : 0 < x) : (eml 1 (x : ℂ)).re = Real.exp 1 - Real.log x := by
+  have := Slot.eml_ofReal 1 x h; simp only [Complex.ofReal_one] at this; rw [this]; exact Complex.ofReal_re _
+
+lemma eml_one_im (x : ℝ) (h : 0 < x) : (eml 1 (x : ℂ)).im = 0 := by
+  have := Slot.eml_ofReal 1 x h; simp only [Complex.ofReal_one] at this; rw [this]; exact Complex.ofReal_im _
 
 /-- Prove `Model.Ok` for a concrete graph `G` (pass its definition). -/
 syntax "eml_ok" "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic

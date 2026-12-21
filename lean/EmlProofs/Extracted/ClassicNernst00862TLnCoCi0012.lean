@@ -6,6 +6,9 @@ open Eml Graph Complex
 
 set_option linter.unusedSimpArgs false
 
+set_option hygiene false in
+macro_rules | `(tactic| eml_pos_hyp) => `(tactic| (refine lt_of_lt_of_eq c0 ?_; ring1))
+
 namespace Eml.Extracted.ClassicNernst00862TLnCoCi0012
 
 noncomputable def G : Model (Fin 3) := ⟨(0 : ℝ),

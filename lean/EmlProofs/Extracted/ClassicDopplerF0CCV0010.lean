@@ -6,6 +6,15 @@ open Eml Graph Complex
 
 set_option linter.unusedSimpArgs false
 
+set_option hygiene false in
+macro_rules | `(tactic| eml_pos_hyp) => `(tactic| (refine lt_of_lt_of_eq c0 ?_; ring1))
+
+set_option hygiene false in
+macro_rules | `(tactic| eml_pos_hyp) => `(tactic| (refine lt_of_lt_of_eq c1 ?_; ring1))
+
+set_option hygiene false in
+macro_rules | `(tactic| eml_pos_hyp) => `(tactic| (refine lt_of_lt_of_eq c2 ?_; ring1))
+
 namespace Eml.Extracted.ClassicDopplerF0CCV0010
 
 noncomputable def G : Model (Fin 3) := ⟨((2 : ℝ) * Real.exp 1),

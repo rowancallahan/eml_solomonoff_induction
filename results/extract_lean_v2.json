@@ -96,6 +96,22 @@
   "reason": ""
  },
  {
+  "name": "v2_013_classic_Snell_n2___n1_sin_t1_sin_t2_0p01_normal_0",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2013ClassicSnellN2N1SinT1SinT20p01Normal0.lean:15:74: error: unsolved goals"
+ },
+ {
+  "name": "v2_014_classic_Snell_n2___n1_sin_t1_sin_t2_0p05_normal_1",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2014ClassicSnellN2N1SinT1SinT20p05Normal1.lean:15:74: error: unsolved goals"
+ },
+ {
   "name": "v2_015_classic_Gaussian_exp__x_2_2__0p01_normal_0",
   "ok": true,
   "equation": "exp(-x0**2/2)",
@@ -160,6 +176,14 @@
   "reason": ""
  },
  {
+  "name": "v2_023_classic_projectile_v_2_sin_2_th__g_0p01_normal_2",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_024_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_0",
   "ok": true,
   "equation": "x0*x1**4*exp(19/11)",
@@ -181,6 +205,46 @@
   "equation": "x0*x1 + x0*x2*x3",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_027_classic_sin_x_0p01_normal_0",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_028_classic_sin_x_0p05_normal_1",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_029_classic_oscillator_A_cos_1_5_t__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_030_classic_damped_exp__0_3_t__cos_2_t__0p01_normal_0",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_031_classic_damped_exp__0_3_t__cos_2_t__0p05_normal_1",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
@@ -448,6 +512,22 @@
   "reason": ""
  },
  {
+  "name": "v2_065_classic_Snell_n2___n1_sin_t1_sin_t2_0p01_normal_1",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2065ClassicSnellN2N1SinT1SinT20p01Normal1.lean:15:74: error: unsolved goals"
+ },
+ {
+  "name": "v2_066_classic_Snell_n2___n1_sin_t1_sin_t2_0p05_normal_2",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2066ClassicSnellN2N1SinT1SinT20p05Normal2.lean:15:74: error: unsolved goals"
+ },
+ {
   "name": "v2_067_classic_Gaussian_exp__x_2_2__0p01_normal_1",
   "ok": true,
   "equation": "exp(-x0**2/2)",
@@ -504,6 +584,14 @@
   "reason": ""
  },
  {
+  "name": "v2_074_classic_projectile_v_2_sin_2_th__g_0p05_normal_0",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_075_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_1",
   "ok": true,
   "equation": "x0*x1**4*exp(19/11)",
@@ -525,6 +613,46 @@
   "equation": "x0*x1 + x0*x2*x3",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_078_classic_sin_x_0p01_normal_1",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_079_classic_sin_x_0p05_normal_2",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_080_classic_oscillator_A_cos_1_5_t__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_081_classic_damped_exp__0_3_t__cos_2_t__0p01_normal_1",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_082_classic_damped_exp__0_3_t__cos_2_t__0p05_normal_2",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
@@ -792,6 +920,14 @@
   "reason": ""
  },
  {
+  "name": "v2_116_classic_Snell_n2___n1_sin_t1_sin_t2_0p01_normal_2",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2116ClassicSnellN2N1SinT1SinT20p01Normal2.lean:15:74: error: unsolved goals"
+ },
+ {
   "name": "v2_117_classic_Gaussian_exp__x_2_2__0p01_normal_2",
   "ok": true,
   "equation": "exp(-x0**2/2)",
@@ -848,6 +984,22 @@
   "reason": ""
  },
  {
+  "name": "v2_124_classic_projectile_v_2_sin_2_th__g_0p01_normal_0",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_125_classic_projectile_v_2_sin_2_th__g_0p05_normal_1",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_126_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_2",
   "ok": true,
   "equation": "x0*x1**4*exp(26/15)",
@@ -869,6 +1021,38 @@
   "equation": "x0*x1 + x0*x2*x3",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_129_classic_sin_x_0p01_normal_2",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_130_classic_oscillator_A_cos_1_5_t__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_131_classic_oscillator_A_cos_1_5_t__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_132_classic_damped_exp__0_3_t__cos_2_t__0p01_normal_2",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
@@ -1152,6 +1336,14 @@
   "reason": ""
  },
  {
+  "name": "v2_168_classic_Snell_n2___n1_sin_t1_sin_t2_0p05_normal_0",
+  "ok": false,
+  "equation": "x0*sin(x1)/sin(x2)",
+  "floats": [],
+  "complex": true,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/V2168ClassicSnellN2N1SinT1SinT20p05Normal0.lean:15:74: error: unsolved goals"
+ },
+ {
   "name": "v2_169_classic_Gaussian_exp__x_2_2__0p05_normal_0",
   "ok": true,
   "equation": "exp(-x0**2/2)",
@@ -1208,6 +1400,22 @@
   "reason": ""
  },
  {
+  "name": "v2_176_classic_projectile_v_2_sin_2_th__g_0p01_normal_1",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_177_classic_projectile_v_2_sin_2_th__g_0p05_normal_2",
+  "ok": true,
+  "equation": "x0**2*sin(2*x1)/x2",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_178_classic_Stefan_Boltzmann_5_67_A_T_4_0p05_normal_0",
   "ok": true,
   "equation": "x0*x1**4*exp(7/4)",
@@ -1229,6 +1437,38 @@
   "equation": "x0*(x1 + x2*x3)",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_181_classic_sin_x_0p05_normal_0",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_182_classic_oscillator_A_cos_1_5_t__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_183_classic_oscillator_A_cos_1_5_t__0p05_normal_2",
+  "ok": true,
+  "equation": "x0*cos(3*x1/2)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_184_classic_damped_exp__0_3_t__cos_2_t__0p05_normal_0",
+  "ok": true,
+  "equation": "exp(-3*x0/10)*cos(2*x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
@@ -1472,6 +1712,22 @@
   "reason": ""
  },
  {
+  "name": "v2_215_wide_sin_x__rel_lognormal_0",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_216_wide_sin_x__abs_normal_1",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_217_wide_x_y_rel_lognormal_2",
   "ok": true,
   "equation": "x0*x1",
@@ -1648,6 +1904,22 @@
   "reason": ""
  },
  {
+  "name": "v2_239_wide_sin_x__rel_lognormal_1",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "v2_240_wide_sin_x__abs_normal_2",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
   "name": "v2_241_wide_x_y_abs_normal_0",
   "ok": true,
   "equation": "x0*x1",
@@ -1805,6 +2077,14 @@
   "equation": "exp(-x0**2/2)",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_261_wide_sin_x__rel_lognormal_2",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
@@ -1989,6 +2269,14 @@
   "equation": "exp(-x0**2/2)",
   "floats": [],
   "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_285_wide_sin_x__abs_normal_0",
+  "ok": true,
+  "equation": "sin(x0)",
+  "floats": [],
+  "complex": true,
   "reason": ""
  },
  {
