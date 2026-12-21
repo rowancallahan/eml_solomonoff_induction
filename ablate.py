@@ -13,13 +13,14 @@ CLASSIC = ["relativistic m0/sqrt(1-v^2/c^2)", "Planck nu^3/(exp(nu/T) - 1)", "co
            "kinetic m v^2/2", "logistic 10/(1 + 9 exp(-0.8 t))", "damped exp(-0.3 t) cos(2 t)"]
 SANITY = [("lin", 3, False), ("lin", 5, True), ("allometric", 1, None), ("powlaw2", 2, None)]
 SEEDS = (0, 1, 2)
-D = dict(mv=G.MOVES, sweeps=40, chains=3, widths=(6, 3), kmax=4, scale=1., ratcode=False, fbits=.5, freed=True)  # the current default
+D = dict(mv=G.MOVES, sweeps=40, chains=3, widths=(6, 3), kmax=4, scale=1., ratcode=False, fbits=.5, freed=True, atoms=True)  # the current default
 ALLM = G.MOVES
 CFG = {"moves": {"all": {}, "gibbs only": dict(mv=dict(gibbs=1.)), **{f"-{m}": dict(mv={k: v for k, v in ALLM.items() if k != m}) for m in ALLM}},
        "budget": {f"s{s}xc{c}": dict(sweeps=s, chains=c) for s in (20, 40, 80) for c in (1, 3, 6)},
        "prior": {"structure bits x0.5": dict(scale=.5), "structure bits x2": dict(scale=2.), "kmax 2": dict(kmax=2), "kmax 6": dict(kmax=6),
                  "float leaf log2 N": dict(fbits=1.), "no floats (rationals only)": dict(freed=False), "rational code length": dict(ratcode=True),
                  "rational code, no floats": dict(ratcode=True, freed=False)},
+       "atoms": {**{f"atoms off {m}x": dict(atoms=False, sweeps=40 * m) for m in (1, 2, 4)}, "atoms on 4x": dict(sweeps=160)},
        "widths": {"(6,3)": dict(widths=(6, 3)), "(12,4)": dict(widths=(12, 4)), "(24,8,3)": dict(widths=(24, 8, 3))}}
 O = (G.OPB.copy(), G.UNB.copy())
 
@@ -66,12 +67,14 @@ def sanity(kind, p, dense, seed):
     return X, y, true
 
 def atoms(tag, X, y, **kw):  # library build is config independent: cache on disk
+    if not ATOMS_ON[0]: return dict(A=None, bits=(), names=(), spec=[], secs=0.)
     import pickle; os.makedirs("/tmp/ablate_cache", exist_ok=True); fn = f"/tmp/ablate_cache/{abs(hash(tag)) % 10**12}.pkl"
     if os.path.exists(fn): return pickle.load(open(fn, "rb"))
     at = B.atoms(X, y, **kw); pickle.dump(at, open(fn, "wb")); return at
 
+ATOMS_ON = [True]
 def job(a):
-    grp, name, target, seed = a; c = dict(D, **CFG[grp][name]); apply(c); t = time.time()
+    grp, name, target, seed = a; c = dict(D, **CFG[grp][name]); apply(c); ATOMS_ON[0] = c["atoms"]; t = time.time()
     if isinstance(target, str):
         X, y, Xg, fg = BC.data(target, .01, seed); at = atoms(('c', target, seed), X, y); r = fit2(X, y, at, c, seed); ok = B.check(r, Xg, fg, 1e-6)[0]; kind = "classic"
     else:
