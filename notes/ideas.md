@@ -3,9 +3,8 @@
 Nothing here was run. No code was changed. Citations are keys into `notes/ideas.bib`; every entry there was checked against alphaXiv or a web search
 (entries that could not be confirmed carry `note = {UNVERIFIED ...}` and are flagged in the text).
 
-**UNVERIFIED fields (12 entries; the paper itself was confirmed in every case).** DOI not shown by any source: `kaufman1975varpro`, `tate2009eqsat`, `wallace1987mml`,
-`madigan1994occam`, `jorgensen1987edm`, `lange1989robust`, `koiran1999closed`, `nelder1987eql`, `good1953population`. Journal / volume not shown: `christen2005delayed`.
-Co-author not confirmed: `gupta2026recoverability` (LaGrow). Dropped: arXiv 2512.10849 (cited in literature.md; could not be identified by any search).
+**UNVERIFIED fields (11 entries; the paper itself was confirmed in every case).** DOI not shown by any source: `kaufman1975varpro`, `tate2009eqsat`, `wallace1987mml`,
+`madigan1994occam`, `jorgensen1987edm`, `lange1989robust`, `koiran1999closed`, `nelder1987eql`, `good1953population`. Co-author not confirmed: `gupta2026recoverability` (LaGrow). Dropped: arXiv 2512.10849 (cited in literature.md; could not be identified by any search).
 Verification read search-result records; DOIs were not resolved (crossref and arxiv APIs are blocked here). Venues of arXiv-only entries and some first names were not tool-confirmed.
 
 **Format per idea.** *What* / *Code* (where it lands in `graph_eml.py`, to be done by the owning runner, not here) / *Effect, cost* (my guess, not a measurement) /
@@ -25,7 +24,7 @@ case, always with an A/A control (same code, other chain seed): the A/A spread t
 
 ## 1. Time: exact LM rescoring is ~60% of a fit; p = 100 LogNormal / Poisson needs 6-10 GB
 
-**S1. Delayed acceptance on the fast score.**
+**S1. Delayed acceptance on the fast score.** (ours, builds on \cite{christen2005delayed})
 *What*: two-stage Metropolis-Hastings. Stage 1 accepts or rejects with the fast (working-response) evidence; only survivors get the exact LM fit, and stage 2 corrects
 with the ratio exact / fast. The chain keeps the exact posterior \cite{christen2005delayed}.
 *Code*: `Chain.mh` and the callers that now go `state -> fit` for every proposal (`informed`, `block`, `wrap`); stage 1 uses `dfast` / `pre`.
@@ -34,7 +33,7 @@ raises the acceptance rate, so it loses where fast and exact scores disagree (fr
 *Test*: mini-set; log exact fits per accepted move and time to within 0.5 nat of the best lp. Also the correlation of fast and exact log ratios per move type: below ~0.8 the idea is dead for that move.
 *Cites*: \cite{christen2005delayed}.
 
-**S2. Race the LM fits (successive halving).**
+**S2. Race the LM fits (successive halving).** (ours, builds on \cite{jamieson2016nonstochastic})
 *What*: speed.md shows 28-43% of fits hit `max_nfev` and take ~85% of LM time, half of them ending rank-deficient. Treat the candidate structures of one pool build as
 arms: give each one LM chunk, keep the best half by current evidence, repeat \cite{jamieson2016nonstochastic,li2018hyperband}.
 *Code*: `Model.build` (refit of singles / pairs) and `Model.state` (the NST = 4 starts are 4 arms). Extends the "LM in chunks of 10" variant of `fitfast.patch`.
@@ -67,7 +66,8 @@ far lower cost, also for GLMs \cite{fan2008sis,fan2010sisglm}. Build pair tables
 *Test*: stress `p100` LogNormal and Poisson, 2 DEV seeds: peak RSS, time, exact support. Not in the mini-set (too small p).
 *Cites*: \cite{fan2008sis,fan2010sisglm}.
 
-**S6. Data tempering: score on few rows first.** See D2 (SMC). The `rows` patch already showed that 300 rows are enough for screening.
+**S6. Data tempering: score on few rows first.** Ours, builds on \cite{delmoral2006smc}: anneal over the number of rows, as the structure-discovery sampler of \cite{saad2023smc} does; details under D2. The `rows` patch already showed that 300 rows are enough for screening.
+*Cites*: \cite{delmoral2006smc,saad2023smc,neal2001ais}.
 
 ## 2. Search: misses at depth >= 3 and at p > 12; the exp top never flips in fast phase 1; Coulomb needs a 2-step move
 
@@ -89,7 +89,7 @@ estimate and structure masses that do not depend on one chain mixing.
 *Test*: mini-set at equal wall time: strict recovery, and Brier of family mass on the 20 classic cases.
 *Cites*: \cite{delmoral2006smc,neal2001ais,saad2023smc,saad2019synthesis}.
 
-**D3. A reversible top-flip move with a matched root proposal.**
+**D3. A reversible top-flip move with a matched root proposal.** (ours, builds on \cite{green1995rjmcmc})
 *What*: flipping the top alone almost always lowers lp because the roots were fitted for the other link. Propose (top', roots') jointly: roots' drawn from top'-space
 pool tables given nothing (an independence proposal from the other top's greedy path), reverse probability from the current top's tables, exact MH. This is a
 dimension-changing move in the sense of \cite{green1995rjmcmc}; the grow / prune / change design of Bayesian CART is the template \cite{chipman1998cart}.
@@ -116,7 +116,7 @@ local swaps \cite{hazimeh2020fast}, or mixed-integer best subset for small k \ci
 *Test*: sweep cells `p500_n50` LogNormal / Poisson SNR 10 and 50, DEV seeds 0-1: exact support, lp of start vs lp of truth.
 *Cites*: \cite{hazimeh2020fast,bertsimas2016best,wang2020susie,bien2013hierarchical,cozad2018global,austel2017globally}.
 
-**D6. Decompose before searching (separability tests on a smooth surrogate).**
+**D6. Decompose before searching (separability tests on a smooth surrogate).** (ours, builds on \cite{udrescu2020aifeynman})
 *What*: AI Feynman fits a neural net and tests it for additive / multiplicative separability, symmetry and compositionality, then recurses on smaller
 problems \cite{udrescu2020aifeynman,udrescu2020aifeynman2}. Depth >= 3 targets are often products of shallow parts. Use TabPFN as the surrogate (in-distribution NRMSE 0.03, no training) \cite{hollmann2025tabpfn}.
 *Code*: a pre-pass that proposes sub-problems; their MAP roots are added to the pool (`Model.build(keep=...)`). Scores unchanged.
@@ -156,7 +156,7 @@ is closed-form and meets the stated criteria \cite{bayarri2012criteria}. Empiric
 *Test*: classic at 1% and 5%: number of failures where truth < MAP in lev (22/30 under g = N, 12/28 under ZS); Brier of family mass.
 *Cites*: \cite{liang2008mixtures,bayarri2012criteria,george2000calibration,li2018mixtures,zellner1980posterior,fernandez2001benchmark}.
 
-**N2. Price a constant by the precision the data support, then snap when a short code is cheaper.**
+**N2. Price a constant by the precision the data support, then snap when a short code is cheaper.** (ours, builds on \cite{wallace1987mml} and \cite{rissanen1983integers})
 *What*: a float costs 0.5 log2 N bits whatever its Fisher information. The minimum-message-length cost of a real is about log2(prior range / posterior sd) \cite{wallace1987mml};
 MDL gives the same first-order term \cite{rissanen1978mdl,barron1998mdl}. A rational p/q costs a universal integer code for p and q \cite{elias1975universal,rissanen1983integers}.
 Snap when code(p/q) + misfit < float cost. AI Feynman 2.0 snaps by description length this way \cite{udrescu2020aifeynman2}.
@@ -241,7 +241,7 @@ linearly \cite{xu2021extrapolate}; equation learners were built to do better but
 *Test*: as E1, plus classic recovery must not drop.
 *Cites*: \cite{li2019asymptotic,xu2021extrapolate,sahoo2018eql,martius2016eql}.
 
-**E4. Extrapolation-directed evidence.**
+**E4. Extrapolation-directed evidence.** (ours, builds on \cite{fong2020marginal})
 *What*: the log marginal likelihood is an average of leave-p-out scores over all orderings \cite{fong2020marginal}. Order the rows by distance from the box centre and
 count only the last 30%: the same evidence machinery, aimed at the edge. Importance weighting toward the test region is the classical alternative \cite{shimodaira2000covariate}.
 *Code*: `Model.lev` on two row sets (difference of two evidences); no new fits if done on the top-k states only.
@@ -273,7 +273,7 @@ general \cite{richardson1968undecidable}, so the merge is a lower bound on the c
 *Test*: classic 240 cached runs: Brier / ECE of merged mass, e-graph vs numeric.
 *Cites*: \cite{willsey2021egg,tate2009eqsat,defranca2025reggression,defranca2025eggp,richardson1968undecidable}.
 
-**C2. Estimate the mass of structures never scored.**
+**C2. Estimate the mass of structures never scored.** (ours, builds on \cite{clyde2011bas})
 *What*: `mass` normalises over scored states, so a missed truth has mass 0 and the top bin is over-confident. The Good-Turing estimate of unseen mass is the share of
 visits to states seen once \cite{good1953population} (DOI UNVERIFIED); sampling without replacement with a bound on the remainder is the model-space version \cite{clyde2011bas}.
 *Code*: post-processing of the chain's visit counts (not the cache).
@@ -314,7 +314,7 @@ dimension with exponential decay give the right contraction rates in sparse regr
 bottleneck and the test problems come from the training prior. On the mini-set only 2 of 38 cases were search misses, so there was no room; and at depth >= 3, where
 there is room, the net's top-40 held the true root as rarely as v2's own pool (0.35). The net learned the easy part of the prior.
 
-**A1. Use the heads, not the tree decoder.**
+**A1. Use the heads, not the tree decoder.** (ours, builds on \cite{muller2022pfn})
 *What*: the exp-top head was 0.90-0.92 accurate. Use it (and a noise-family head) to choose the starting top per chain, in the spirit of amortised posterior
 approximation \cite{muller2022pfn,hollmann2025tabpfn}.
 *Code*: `fast(...)` initialisation only; proposals and scores unchanged.
@@ -365,7 +365,7 @@ outside the class and a rate for truths inside it. That is the precise form of "
 *Test*: fit on an outside corpus; classic DEV recovery and prior-draw recovery (which must drop: the code no longer matches the generator).
 *Cites*: \cite{guimera2020bms,bartlett2023priors,hansen2001mdl}.
 
-**T1. Tie the budget schedule to Levin search.**
+**T1. Tie the budget schedule to Levin search.** (ours, builds on \cite{levin1973universal} and \cite{schmidhuber2002speed})
 *What*: Levin's universal search gives programs time in proportion to 2^-length \cite{levin1973universal}; the Speed Prior and OOPS turn this into a prior and an
 incremental solver \cite{schmidhuber2002speed,schmidhuber2004oops}, with loss bounds in \cite{filan2016speed}. The fast path's adaptive depth is the same shape.
 Make it explicit: phase k may spend 2^k time units on states of at most k bits.
@@ -387,7 +387,7 @@ iterated / ODE extension (`pde_ode.py`), not deeper static graphs. EML constants
 random programs produce simple outputs exponentially more often \cite{dingle2018simplicity}. Use these three for the motivation paragraph.
 *Cites*: \cite{wolpert1997nfl,lattimore2013nfl,dingle2018simplicity}.
 
-**T4. Explicit vs amortised universal priors.**
+**T4. Explicit vs amortised universal priors.** (ours, builds on \cite{muller2022pfn})
 *What*: transformers trained on draws from a prior approximate its posterior predictive \cite{muller2022pfn}; TabPFN does this for a causal-model prior \cite{hollmann2025tabpfn},
 and \cite{graumoya2024universal} for data from a universal machine. Ours computes the posterior under an explicit code and returns the program. Cross-prior
 experiment: v2 on TabPFN-style prior draws and TabPFN on EML-prior draws, in-distribution and extrapolation.
@@ -402,7 +402,7 @@ experiment: v2 on TabPFN-style prior draws and TabPFN on EML-prior draws, in-dis
 **V2. Certified domain on a box.** E1 with the interval bound proved in Lean instead of computed in floats: turns `assume_holds_on_box` into a theorem for the declared box.
 *Cites*: \cite{demoura2021lean4,keijzer2003interval,bladek2019formal}.
 
-**V3. Proved rewrite rules feed the e-graph.** Rules with division and ln are unsound without side conditions; using only Lean-proved R1-R8 in C1 / N4 makes every merge a theorem.
+**V3. Proved rewrite rules feed the e-graph.** (ours, builds on \cite{willsey2021egg}) Rules with division and ln are unsound without side conditions; using only Lean-proved R1-R8 in C1 / N4 makes every merge a theorem.
 *Cites*: \cite{willsey2021egg,mathlib2020,richardson1968undecidable}.
 
 **V4. Positioning against derivability checks.** AI Descartes and AI Hilbert verify a formula against background axioms \cite{cornelio2023aidescartes,corywright2024aihilbert};
@@ -429,3 +429,9 @@ Ranking is judgment from the notes, not measurement. "Gain" is on the weakness n
 
 Next five, not ranked: D2 (SMC), D6 (separability pre-pass), T1 (Levin schedule), C3 (SBC diagnostic), P1/T2 (theory text; no code, should be done regardless).
 Not recommended now: A3, A4, A5, S4, L3, E6.
+
+## 10. Dropped ideas and citations
+
+- No idea was dropped for lack of a verified citation: `python notes/check_ideas.py` asserts that every idea block has at least one key whose entry has a DOI or arXiv id and no UNVERIFIED field.
+- Ideas marked "(ours, builds on ...)" have no direct source; the key is the closest prior work.
+- Citations dropped: arXiv 2512.10849 (from literature.md; not identifiable); TRANSIT (PLDI 2013), considered for D9, because sources disagree on its DOI.
