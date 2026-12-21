@@ -100,3 +100,17 @@
 {"suite": "wide", "case": "x/y|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1/x2"}
 {"suite": "wide", "case": "KE m v^2/2|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999997050444097, "secs": 120.2, "expr": "0.499820089078112*x1*x2**2"}
 {"suite": "wide", "case": "I.6.2 normal(th; sig)|rel", "seed": 1, "method": "bms", "exact": 0, "r2": 0.9990729247834638, "secs": 120.3, "expr": "3.09977562176942/(5.802171952723*x2 + (4.82565957352484e-5*x1 + 0.999986941272103)**(48461.412310755/(x2 + 0.107949302287788)))**1.0922428257045 + 4.82565957352484e-5"}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)|abs", "seed": 2, "method": "bms", "exact": 0, "r2": 0.9775565555932991, "secs": 120.4, "expr": "1.95228796670871*(0.251798208525611*x2)**x1*(0.43563182166279*x1**0.251798208525611)**x2"}
+{"suite": "wide", "case": "gravity G m1 m2/r^2|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999999527782152, "secs": 120.5, "expr": "6.67297975461656*x1*x2/x3**2"}
+{"suite": "wide", "case": "ideal gas P V/T|rel", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1*x2/x3"}
+{"suite": "wide", "case": "ideal gas P V/T|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.1, "expr": "x1*x2/x3"}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h|abs", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999999732498867, "secs": 120.3, "expr": "9.81062797547312*x1*(0.0509108540819651*x2**2 + x3)"}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)|rel", "seed": 1, "method": "bms", "exact": 0, "r2": 0.9999423458738634, "secs": 120.1, "expr": "0.968913850400872*1.02479601255583**(1.00711116114954**(x2*(x3 + 547.412094394227/x3)))*x1"}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)|abs", "seed": 2, "method": "bms", "exact": 0, "r2": 0.9999131375033726, "secs": 120.2, "expr": "x1/(1.04932383513153 - 0.0381775716906637*22.0904814634977**(x2/x3))"}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs", "seed": 0, "method": "bms", "exact": 0, "r2": 0.999572242507638, "secs": 120.2, "expr": "x1*(0.0789135178742296*x2 + 0.00622734330328636)/(x3*x4**2)"}
+{"suite": "wide", "case": "I.34.8 q v B/p|rel", "seed": 1, "method": "bms", "exact": 0, "r2": 0.9995373192370248, "secs": 121.0, "expr": "x1*(x2*x3/(x4 + (1.87057847149352e-9*x4)**((x4 - 0.382607058074783)**x2)) + 1.87057847149352e-9)"}
+{"suite": "wide", "case": "I.34.8 q v B/p|abs", "seed": 2, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1*x2*x3/x4"}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)|abs", "seed": 0, "method": "bms", "exact": 0, "r2": 0.9996029946291066, "secs": 120.1, "expr": "x1*x2*(0.425700175080063*x3 - 3.403110399362 + 6.67102640723826/x4)"}
+{"suite": "single", "case": "e-ln(x)", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999926996819926, "secs": 120.1, "expr": "-3.28886799768998*log(0.73367522561227*x1)"}
+{"suite": "single", "case": "exp(exp(x))", "seed": 0, "method": "bms", "exact": 1, "r2": 0.9999862693164883, "secs": 120.1, "expr": "0.0058219725498255*2.71749212901551**exp(x1) - 0.150208421610501"}
+{"suite": "single", "case": "exp(-exp(x))", "seed": 0, "method": "bms", "exact": 0, "r2": 0.9999664070462181, "secs": 120.2, "expr": "2835.00448751127/(4.76980265246042**x1 + 4.76980265246042)**3.33518951800605 - 0.798904187194192"}
