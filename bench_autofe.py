@@ -160,6 +160,15 @@ def plot():
     ax[3].set_title("(d) Poisson, size offset (p=10, N=1000, median count 4)\n" + A.describe(m).replace(" + ", "\n + ", 3)[:220], fontsize=8); ax[3].legend(frameon=False)
     fig.tight_layout(); fig.savefig("figures/autofe.png", dpi=130)
 
+def check():  # clean cases: the exp special with its true rate must have the top evidence, ahead of every other special set
+    for truth, snr, c in [("single-exp", 1000, .8), ("lin+exp", 100, -.7), ("lin+exp", 1000, -.7)]:
+        X, y, Xt, ft, yt, fam, true = sim(truth, 5, 1000, snr, 0); o = A.fit(X, y, fam); best = {}
+        for q in o["all"]: k = tuple(sorted(A.key(s) for s in q["feats"] if s["kind"] != "x")); best[k] = max(best.get(k, -np.inf), q["lp"])
+        tk = tuple(sorted(k for k in true["keys"] if not (k[0] == "x" and k[1:].isdigit()))); m = o["models"][0]; cs = [s["c"] for s in m["feats"] if s["kind"] == "exp"]
+        assert tuple(sorted(A.key(s) for s in m["feats"] if s["kind"] != "x")) == tk, (truth, snr, m["keys"])
+        assert all(best[tk] > v for k, v in best.items() if k != tk), (truth, snr, sorted(best.items(), key=lambda kv: -kv[1])[:3])
+        assert abs(cs[0] - c) < .05 * abs(c), (truth, snr, cs); print("ok", truth, snr, f"c={cs[0]:.3f}", f"margin over runner-up {best[tk] - max(v for k, v in best.items() if k != tk):.1f} nats")
 if __name__ == "__main__":
+    if sys.argv[1] == "check": check()
     if sys.argv[1] in ("table", "plot"): globals()[sys.argv[1]]()
     if sys.argv[1] == "run": run(sys.argv[2], *([(int(sys.argv[3]),), (int(sys.argv[4]),)] if len(sys.argv) > 3 else []))
