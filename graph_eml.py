@@ -264,6 +264,7 @@ class Model:
         if st2.lev > -INF: ch.mh(st2, lq(old) - lq(new) + lc(st2, [st2.trees.index(s.pt[Tt[a]]) for a in new]) - lc(st, out))
     def dec(s, i, t):  # index into top t's screen tables (singles, then pairs) -> (top, items)
         Tt, en, _, _ = s.I[t]; return t, [(s.pt[Tt[a]], s.pth[en[a]]) for a in ([i] if i < len(Tt) else divmod(i - len(Tt), len(Tt)))]
+    def flip(s, ch): return ch.mh(s.state(1 - ch.st.top, ch.st.items()), 0.) if 1 - ch.st.top in s.tops else None  # toggle the exp top (symmetric)
     def wrap(s, ch):  # wrap / unwrap the output in the exp node (top), or any node of a root in a unary node (U, or c * . / c + . with a free constant)
         st, rng = ch.st, ch.rng; K = len(st.trees); k, up = int(rng.integers(K + 1)), rng.random() < .5; W = [*U, "sc", "sh"]
         if k == K: return ch.mh(s.state(1 - st.top, st.items()), 0.) if up != st.top and 1 - st.top in s.tops else None
@@ -364,7 +365,7 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
     for stage in range(1 + big):
         cold = [l[0].st for l in L] if L else []; K = [len(c.trees) for c in cold]
         if not keep: m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(kw, vs=sorted(set().union(*[xvars(e) for c in cold for e in c.trees])), res=[m.res(c.top, m.design(c.trees, c.v[1 + k:]) @ c.v[:1 + k]) for c, k in zip(cold, K) if c.top == 0])))
-        if big and stage == 0: names, pm = ["informed"], np.ones(1)
+        if big and stage == 0: names = [k for k in mv if k in ("informed", "flip")]; pm = np.array([mv[k] for k in names]) / sum(mv[k] for k in names)
         else: names, pm = list(mv), np.array(list(mv.values())) / sum(mv.values())
         path = m.greedy(min(len(y) // 4, 80)) if big else None  # p > 12: even chains start at the best prefix of a greedy path, odd ones at its (overfitted) end; stage 2: a new path on the larger pool
         start = [init or ((max(path, key=lambda st: st.lp), m.state(0, []) if stop else path[-1]) if path else (m.best, m.state(0, [])))[c % 2] for c in range(chains)]
@@ -387,7 +388,7 @@ def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x
 def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
-    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=.9, flip=.1), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:

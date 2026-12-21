@@ -39,7 +39,7 @@ def kernelcheck(n=20000):
         def mh(s, st2, lq): s.log.append((st2, lq))
     def props(st, mv, seed):
         ch = Rec(st, 1., seed); ch.log = []; [getattr(m, mv)(ch) for _ in range(n)]; c = collections.Counter(s for s, _ in ch.log); return {s: (c[s] / n, [l for s2, l in ch.log if s2 is s]) for s in c}
-    for mv in G.MOVES:
+    for mv in [*G.MOVES, "flip"]:
         x0 = m.state(0, [(ln, None)] + [(x, None)] * (mv == "block")); P = props(x0, mv, 1)
         for x2 in sorted([s for s in P if s is not x0 and np.isfinite(s.lev)], key=lambda s: -P[s][0])[:4]:
             Q = props(x2, mv, 2); emp = float(np.log(Q[x0][0] / P[x2][0])); used = (min(P[x2][1]), max(P[x2][1])); se = float(np.sqrt(1 / (n * Q[x0][0]) + 1 / (n * P[x2][0])))
