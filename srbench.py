@@ -116,10 +116,11 @@ def diag(name):  # v2b: the noise-0 MAP structure re-scored on the noisy data vs
 
 def table():
     R = pd.DataFrame([json.loads(l) for f in os.listdir("results") if f.startswith("srb_") for l in open(f"results/{f}")])
-    R = R[R.problem.isin(SUBSET) & (R.seed == 0)].drop_duplicates(["method", "problem", "noise"], keep="last")  # the reduced scope
+    R = R[R.problem.isin(SUBSET) & (R.seed == 0)]  # 120 s and 600 s rows are separate groups (budget column)
+    R = R.drop_duplicates(["method", "problem", "noise", "budget"], keep="last")  # the reduced scope
     R["sol"] = R.solved.fillna(False).astype(float); R["solc"] = R.solved_clean.fillna(False).astype(float); R["acc"] = R.acc.astype(float); R["err"] = R.error.notna() if "error" in R else False; R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
-    print(R.groupby(["method", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean"), no_result=("err", "sum")).round(3).reset_index().to_markdown(index=False))
-    print(R.groupby(["method", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).reset_index().to_markdown(index=False))
+    print(R.groupby(["method", "budget", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean"), no_result=("err", "sum")).round(3).reset_index().to_markdown(index=False))
+    print(R.groupby(["method", "budget", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).reset_index().to_markdown(index=False))
 
 def published():  # SRBench 2021 (v2.0) published ground-truth results (not rerun): 130 problems, 10k rows, 8 h budget, 10 seeds; PySR is not in that file
     P = pd.read_csv("results/srbpub_published_2021.csv"); P["s"], P["a"] = P.solution_rate * P.runs, P.accuracy_rate * P.runs
