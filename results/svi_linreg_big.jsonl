@@ -1,0 +1,2 @@
+{"suite": "linreg", "p": 10000, "seed": 0, "N": 2000, "inter": false, "method": "svi", "secs": 1041.2603890895844, "rss_gb": 2.5288162231445312, "k": 5, "tp": 0, "fp": 0, "missed": 5, "interaction": null, "max_err": null}
+{"suite": "linreg", "p": 50000, "seed": 0, "N": 2000, "inter": false, "method": "svi", "secs": 1931.5654196739197, "rss_gb": 9.702018737792969, "k": 5, "tp": 0, "fp": 0, "missed": 5, "interaction": null, "max_err": null}
