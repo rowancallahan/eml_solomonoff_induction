@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 data/papers/srbench/
 outputs/
+data/papers/pmlb/
+data/papers/openml/
