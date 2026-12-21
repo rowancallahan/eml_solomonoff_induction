@@ -98,3 +98,47 @@
 {"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 49.2}
 {"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: div(x2, x3) + exp(exp(div(x2, x3))) + ln(x1)", "secs": 47.6}
 {"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 58.9}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "cos(x2) + ln(x1) + mul(cos(c*x2), sq(x1)) + mul(cos(x2), cube(x1)) + x1", "secs": 63.0}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: add(x1, x2) + ln((c + div(x2, x1))) + sqrt(inv(add(x1, x2)))", "secs": 39.6}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x1, (c + x2))))", "secs": 54.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "cos(x2) + mul(cos(x1), x2) + sq(mul(x1, x2)) + x1", "secs": 71.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 22.6}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 28.7}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 26.1}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: inv(add(sqrt(x2), x1)) + ln((c + div(x2, x1)))", "secs": 54.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 13.6}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 15.5}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "mul(div(x2, sq(x3)), x1)", "secs": 69.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 15.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 70.8}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 15.2}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 15.2}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 66.6}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 14.0}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 23.0}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 23.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 51.9}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 53.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 52.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 25.2}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 28.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 29.5}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 36.8}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 21.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 18.2}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 10.1}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 22.2}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 12.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 12.8}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 19.1}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 21.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 25.1}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 23.6}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 19.8}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 20.4}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 14.5}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 14.3}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 11.9}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 27.5}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 29.8}
+{"group": "budget", "config": "4x sweeps (160)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 31.2}
