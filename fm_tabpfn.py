@@ -117,7 +117,27 @@ def run_odd(seeds):
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
         for line in pool.imap_unordered(job_odd, [(t, s) for s in seeds for t in O.TRUTHS]): print(line, flush=True)
 
+GM2 = "/tmp/gm_v2"  # origin/graph-v2 fa6b1a6: graph_eml.py, bench_unified.py, macro_eml.py extracted unedited (git show origin/graph-v2:FILE)
+def v2_fit(X, y, Xg, fg, Xs, **kw):  # v2 on train data only; domain rule (higher marginal likelihood of normal / lognormal); -> preds on Xs, recovered, key, secs
+    sys.path.insert(0, GM2); import bench_unified as BU
+    t = time.time(); _, d = BU.fit(X, y, "normal", **kw); ok, _ = BU.check(d, Xg, fg, 1e-6)
+    return [np.broadcast_to(BU.pred(d["st"], Z), (len(Z),)) for Z in Xs], ok, BU.key(d["st"]), time.time() - t
+def job_odd_v2(a):
+    import bench_odd as O; truth, seed = a; d = O.sim(truth, seed); (pi, pe), ok, k, secs = v2_fit(d["X"], d["y"], d["Xg"], d["fg"], [d["Xi"], d["Xe"]], seed=seed)
+    return json.dumps(dict(bench="odd_v2", target=truth, seed=seed, secs_v2=secs, recovered_v2=ok, key_v2=k, **metrics(pi, d["fi"], "in_v2"), **metrics(pe, d["fe"], "ext_v2")), default=float)
+def job_classic_v2(a):
+    seed, name = a; _, fn, box = BC.T[name]; lo, hi = np.array(box, float).T; rng = np.random.default_rng(seed)
+    X = boxes(lo, hi, 300, rng, False); Xi = boxes(lo, hi, 2000, rng, False); Xe = boxes(lo, hi, 2000, rng, True); f = fn(*X.T)
+    y = f + .05 * np.sqrt(np.mean(f ** 2)) * rng.standard_normal(300); Xg = boxes(lo, hi, 2000, np.random.default_rng(seed + 1000), False)
+    (pi, pe), ok, k, secs = v2_fit(X, y, Xg, fn(*Xg.T), [Xi, Xe], seed=seed)
+    return json.dumps(dict(bench="classic_v2", target=name, seed=seed, secs_v2=secs, recovered_v2=ok, key_v2=k, **metrics(pi, fn(*Xi.T), "in_v2"), **metrics(pe, fn(*Xe.T), "ext_v2")), default=float)
+def run_v2(which, seeds):
+    import multiprocessing as mp, bench_odd as O
+    jobs = [(t, s) for s in seeds for t in O.TRUTHS] if which == "odd" else [(s, n) for s in seeds for n in BC.T]
+    with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
+        for line in pool.imap_unordered(job_odd_v2 if which == "odd" else job_classic_v2, jobs): print(line, flush=True)
+
 if __name__ == "__main__":
     cmd = sys.argv[1]; seeds = range(int(sys.argv[2]) if sys.argv[2:3] and sys.argv[2].isdigit() else 3)
     if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
-    dict(odd=run_odd, macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
+    dict(odd_v2=lambda sd: run_v2("odd", sd), classic_v2=lambda sd: run_v2("classic", sd), odd=run_odd, macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)

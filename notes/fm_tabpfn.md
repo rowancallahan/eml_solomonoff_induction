@@ -55,3 +55,25 @@ Recovered = (ours) MAP structure refit to the noiseless train-box target within 
 - Ours: exact structure 12/16 and extrapolation R2 >= 0.99 on 5 of 8 truths. Misses: exp(.5 x1)+x2x3 (finds `x2 x3 + x1^2 + x1`, a polynomial stand-in, R2 0.99 but NRMSE 0.10-0.11 and would degrade further out; non-grid constant 0.5 inside exp) and 3lin+2inter (5 roots needed, kmax = 4 — likely cause, not tested; R2 0.83/0.97).
 - Lasso with pairwise products is the right tool only when the truth lives in its library: it gets R2 0.99 on lin+1.5x1x2 and 3lin+2inter, but never recovers the exact support (non-zero spurious terms, ~16), and fails (R2 -0.5 .. 0.9) on ratio, ln, x1^2 x2, three-way and gravity truths.
 - TabPFN: negative extrapolation R2 on 6/8 truths, best 0.86 on the ratio and 0.73 on 3lin+2inter. Seconds per run: TabPFN ~100, ours 7-18, lasso < 0.1 (4 procs in parallel, 1 thread each).
+
+## graph v2 column (origin/graph-v2 fa6b1a6; `bench_unified.fit`, domain rule normal/lognormal, OMP_NUM_THREADS=1, fit on train box only)
+`python fm_tabpfn.py odd_v2 2` / `classic_v2 3` -> `results/fm_tabpfn_{odd,classic}_v2.jsonl`. Same data, split and seeds as above. v1 = graph-model fab39fe.
+**Odd-term suite** (seeds 0/1; recovery = structure check on noiseless train-box target):
+| truth | ext R2 ours v1 | ext R2 ours v2 | ext NRMSE v1 / v2 | recovered v1 / v2 | s v1 / v2 |
+|---|---|---|---|---|---|
+| exp(.5x1)+x2x3 | 0.990/0.987 | 1.000/0.999 | 0.108 / 0.020 | 0/2 / 2/2 | 18 / 29 |
+| lin+1.5x1x2 | 1.000/0.996 | 1.000/0.996 | 0.040 / 0.040 | 2/2 / 2/2 | 17 / 42 |
+| x1/x2+x3 | 1.000/0.994 | 1.000/0.994 | 0.047 / 0.047 | 2/2 / 2/2 | 17 / 25 |
+| lin+x1x2x3 | 0.999/1.000 | 0.522/0.365 | 0.019 / 0.744 | 2/2 / 0/2 | 16 / 155 |
+| x1^2*x2-x3 | 1.000/1.000 | 0.980/1.000 | 0.005 / 0.072 | 2/2 / 1/2 | 8 / 119 |
+| x1x2/x3^2 | 1.000/0.999 | 1.000/0.999 | 0.016 / 0.024 | 2/2 / 2/2 | 8 / 17 |
+| ln(x1)*x2 | 1.000/1.000 | 0.286/1.000 | 0.010 / 0.431 | 2/2 / 1/2 | 9 / 23 |
+| 3lin+2inter | 0.828/0.968 | 0.998/1.000 | 0.297 / 0.026 | 0/2 / 2/2 | 8 / 48 |
+v2 recovers 12/16 (v1: 12/16) but different ones: v2 fixes exp(.5x1)+x2x3 (free constants: exp(c x1)) and 3lin+2inter (more roots), and loses lin+x1x2x3 (0/2: returns sum of pairwise products + extra terms, extrapolation R2 0.52 / 0.37), ln(x1)*x2 seed 0 and x1^2*x2-x3 seed 0 (wrong structures that fit in-range). Costs 17-155 s per run (v1 8-18 s).
+**Classic extrapolation, 120 runs, train box only** (same split as the macro rerun):
+| | in-dist NRMSE | extrap NRMSE | extrap median R2 | R2 > 0.9 | NRMSE < 0.1 |
+|---|---|---|---|---|---|
+| TabPFN v2 | 0.030 | 1.59 | -1.54 | 8% | 0% |
+| macro (train box) | 0.010 | 0.058 | 0.997 | 83% | 64% |
+| graph v2 | 0.011 | 0.074 | 0.994 | 81% | 62% |
+v2 recovers the structure in 88/120 runs (median 19 s per run). It has lower extrapolation NRMSE than the macro pipeline in 43% of runs and than TabPFN in 95%. So v2 is about equal to the macro grammar on classic extrapolation (slightly worse), far ahead of TabPFN; on the odd-term suite it is better on non-grid constants and multi-root truths and worse on the three-way product and ln/x1^2 products.
