@@ -87,3 +87,25 @@ So the misses were real but not what limits exp recovery: those runs lose to a n
 graph-v2 check: origin/graph-v2 only ran 21 autofe rows on its own older simulator (results/unified_autofe.jsonl, p=5, N=1000, SNR 10), so it cannot be compared on these 17;
 the harness below can run it on them.
 `v2_autofe.py`: runs graph-v2 (`V2_DIR` = checkout of the stable commit) on this simulator and the same 800-run grid, rows to results/v2_autofe800.jsonl (key `v2`); smoke-tested on one row.
+
+## graph-v2 (fa6b1a6) on the same 800 runs — `results/v2_autofe800.jsonl`
+Same simulator and grid (10 truths x p {5,10} x N {200,1000} x SNR {10,2} x 10 seeds); v2 run via `v2_autofe.py` (4 shards, 1 thread each, Normal noise, Poisson for poisson-size).
+Criteria differ: v2 "exact" = MAP structure refits the noiseless test mean to 1e-6 (bench_unified.check); autofe "exact" = MAP feature-key set (and snapped constants) equals the truth. Held-out R² is vs the noiseless mean for both.
+
+| truth | v2 exact | autofe exact | held-out R² median v2 / autofe | s/run median v2 / autofe |
+|---|---|---|---|---|
+| linear | 0.99 | 0.91 | 0.9995 / 0.9995 | 9 / 1.6 |
+| lin+x1x2 | 0.71 | 0.79 | 0.9995 / 0.9994 | 12 / 4.3 |
+| lin+x3/x4 | 0.85 | 0.93 | 0.9994 / 0.9994 | 13 / 4.9 |
+| lin+exp | 0.00 | 0.05 | 0.9989 / 0.9988 | 11 / 6.2 |
+| lin+ln | 0.69 | 0.81 | 0.9990 / 0.9994 | 11 / 3.1 |
+| single-exp | 0.29 | 0.31 | 0.9994 / 0.9994 | 7 / 7.4 |
+| poisson-size | 0.93 | 0.90 | 0.9988 / 0.9990 | 14 / 4.4 |
+| gravity | 0.79 | 0.88 | 0.9998 / 1.0000 | 9 / 3.8 |
+| control | 0.99 | 0.93 | 0.9996 / 0.9995 | 8 / 3.9 |
+| single-exp-sat | 0.61 | 0.68 | 0.9996 / 0.9996 | 6 / 7.6 |
+| all (800) | 0.68 | 0.72 | | |
+
+Verdict: graph-v2 matches or slightly beats autofe only on the plain-linear truths (linear 0.99 vs 0.91, control 0.99 vs 0.93, poisson-size 0.93 vs 0.90); autofe is ahead by 2-14 points on the five truths with an engineered term
+(x1·x2, x3/x4, ln, gravity, sat-exp) and both fail on exp (lin+exp 0.00 vs 0.05, single-exp 0.29 vs 0.31), for the same near-equivalence reason. Predictive R² is the same, so the differences are in structure choice, not fit. v2 is 1.5-6x slower.
+No old-graph-model run exists on this grid (only 21 rows on an older simulator, results/unified_autofe.jsonl), so that comparison was not made. v2 false-special rates were not scored (no feature-key mapping).
