@@ -29,7 +29,7 @@ Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `f
 | operon | 0.259 | 0.389 | 0.537 | 118.7 | 0 |
 | gplearn | 0.111 | 0.111 | 0.130 | 121.0 | 2 |
 
-Feynman (40) / Strogatz (14), strict solution / accuracy: v2 0.325 / 0.475 and see jsonl; macro 0.15 / 0.50 and 0.50 / 0.71; operon 0.325 / 0.575 and 0.07 / 0.43;
+Feynman (40) / Strogatz (14), strict solution / accuracy: v2 0.325 / 0.475 and 0.50 / 1.00; macro 0.15 / 0.50 and 0.50 / 0.71; operon 0.325 / 0.575 and 0.07 / 0.43;
 bms 0.375 / 0.60 and 0.29 / 0.50; gplearn 0.125 / 0.15 and 0.07 / 0.07 (`python srbench.py table` prints all).
 By input count (strict solution): v2 .56 (p<=2), .46 (p=3), .17 (p>=4); macro .56 / .33 / .00; bms .33 / .38 / .35; operon .22 / .31 / .26.
 (Runs that hit the cap are counted in the p>=4 bucket; most are p >= 4.)
