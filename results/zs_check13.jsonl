@@ -1,0 +1,3 @@
+{"suite": "check13", "target": "allometric 3.4 M^0.75", "truth_lp": -185.06, "old_map_lp": -208.2, "truth_minus_old": 23.14, "truth_fit": [1.226686126411272, 0.7491593893187718]}
+{"suite": "check13", "target": "Michaelis-Menten 2 S/(0.5 + S)", "truth_lp": 789.61, "old_map_lp": 774.31, "truth_minus_old": 15.3, "truth_fit": [1.3844430211324548, -0.997915211308674, 2.0]}
+{"suite": "check13", "target": "Arrhenius 5 exp(-4/T)", "truth_lp": 817.31, "old_map_lp": 791.19, "truth_minus_old": 26.12, "truth_fit": [1.608214810825506, -3.9956794739559047]}
