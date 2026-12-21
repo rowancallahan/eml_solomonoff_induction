@@ -19,9 +19,9 @@ class Hook:
     def propose(s, m, b):  # ask on y (inputs of the shallow MAP first) and on the residual of the shallow MAP
         K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K]; r = m.y - (np.exp(eta) if b.top else eta); w = np.abs(b.v[1:1 + K]) * m.design(b.trees, b.v[1 + K:])[:, 1:].std(0)
         s.A, s.tl = ask(s.name, m.X, m.y, m.noise, slots(m, r if K else m.y, [j for k in np.argsort(-w) for j in sorted(G.xvars(b.trees[k]))])); s.B = ask(s.name, m.X, r, "normal", slots(m, r))[0] if K and r.std() > 1e-9 * m.y.std() else []
+        if "tilt" in s.mode: [m.q.__setitem__(e, max(m.q.get(e, 0), TLT * np.clip(l + np.log(1e4), 0, 8))) for e, l in s.A + s.B]  # build() turns it into one weight per pool tree
         if {"pool", "small"} & set(s.mode): m.extra = list(dict.fromkeys(e for e, _ in s.A + s.B))
     def seed(s, m, b):
-        if "tilt" in s.mode: q = {}; [q.__setitem__(e, max(q.get(e, 0), TLT * np.clip(l + np.log(1e4), 0, 8))) for e, l in s.A + s.B]; m.tilt = np.array([q.get(e, 0.) for e in m.pt])
         if "seed" not in s.mode: return
         rep = lambda e: e if G.nth(e) else m.rep.get(G.fkey(G.ev(e, m.Pf, None)), e); A, B = (list(dict.fromkeys(rep(e) for e, _ in L)) for L in (s.A, s.B)); add = lambda st, L: [m.state(st.top, st.items() + [(e, None)]) for e in L if e not in st.trees]
         beam = [m.state(t, []) for t in m.tops] + [b]

@@ -3,35 +3,32 @@ usage: python bench_mini.py VARIANT [BUDGET [A B]] > results/mini_VARIANT.jsonl 
 Row: strict / numeric recovery of the best scored state at the deadline, its exact lp, and the trace [(seconds, best lp)] (time-to-MAP = first time within .5 nat of the best lp of any variant)."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
-import sys, json, time, numpy as np
-from multiprocessing import get_context
+import sys, json, time, subprocess, numpy as np
+from multiprocessing.pool import ThreadPool as Pool
 import graph_eml as G, bench_unified as U, bench_classic as BC, bench_rand as BR
 CL = list(BC.T)[::2]  # 20 of the 40 laws, fixed before any run
 assert len(CL) == 20; MINI = [("rand", s) for s in range(50000, 50040)] + [("classic", n) for n in CL]
 
-def case(a):
-    (suite, k), var, bud = a
+def case(i, var, bud):  # one process per case: the deadline is enforced inside Model.state (every score passes there), then it reports and exits; a crash leaves no row
+    suite, k = MINI[i] if i < 10 ** 6 else ("rand", i - 10 ** 6)
     if suite == "rand": Z = BR.draw(k); X, y, Xt, ft, nz, nt, fam, seed = Z["X"], Z["y"], Z["Xt"], Z["ft"], BR.FIT[Z["meta"]["noise_family"]], len(Z["terms"]), Z["meta"]["fam"], k
     else: X, y, Xt, ft = BC.data(k, .01, 0); nz, nt, fam, seed = "normal", 99, "classic", 0
-    r, w = os.pipe()
-    if (pid := os.fork()) == 0:  # child: the deadline is enforced inside Model.state (every score passes there), then it reports and exits
-        os.close(r); t0, tr, best, S0, on = time.time(), [], [None], G.Model.state, [True]
-        def end(m):
-            on[0] = False; st = m.polish(best[0]); ok, info = U.check(dict(st=st, m=m), Xt, ft, 1e-6); strict = bool(ok and (fam in ("law", "classic") or len(st.trees) <= nt))
-            os.write(w, json.dumps(dict(suite=suite, case=k, var=var, fam=fam, N=len(X), p=X.shape[1], strict=strict, numeric=bool(info and info["maxerr"] < .01), lp=float(st.lp), K=len(st.trees), depth=max([0] + [dep(e) for e in st.trees]), key=U.key(st)[:200], n=len(m.cache), secs=round(time.time() - t0, 1), done=time.time() - t0 < bud, tr=tr)).encode()); os._exit(0)
-        def state(m, top, items):
-            st = S0(m, top, items)
-            if on[0]:
-                if np.isfinite(st.lp) and (best[0] is None or st.lp > best[0].lp + 1e-9): best[0] = st; tr.append((round(time.time() - t0, 2), round(float(st.lp), 2)))
-                if time.time() - t0 > bud: end(m)
-            return st
-        dep = lambda e: 1 + max(map(dep, G.kids(e))) if G.kids(e) else 0; G.Model.state = state
-        if var == "base": m, _ = G.fast(X, y, nz, seed=seed)
-        else: import neural_hook as H; m, _ = H.fast(X, y, nz, seed, var)
-        end(m)
-    os.close(w); b = b""
-    while (c := os.read(r, 65536)): b += c
-    os.waitpid(pid, 0); return b.decode() or json.dumps(dict(suite=suite, case=k, var=var, fam=fam, N=len(X), p=X.shape[1], strict=False, numeric=False, lp=None, tr=[], crash=True))
+    if ":" in var: import neural_hook as H; H.net(var.split(":")[0])  # loading time is not counted, inference is
+    t0, tr, best, S0, on = time.time(), [], [None], G.Model.state, [True]; dep = lambda e: 1 + max(map(dep, G.kids(e))) if G.kids(e) else 0
+    def end(m):
+        on[0] = False; secs = time.time() - t0; st = m.polish(best[0]); ok, info = U.check(dict(st=st, m=m), Xt, ft, 1e-6); strict = bool(ok and (fam in ("law", "classic") or len(st.trees) <= nt))
+        U.emit(dict(suite=suite, case=k, var=var, fam=fam, N=len(X), p=X.shape[1], strict=strict, numeric=bool(info and info["maxerr"] < .01), lp=float(st.lp), K=len(st.trees), depth=max([0] + [dep(e) for e in st.trees]), key=U.key(st)[:200], n=len(m.cache), secs=round(secs, 1), done=secs < bud, tr=tr)); os._exit(0)
+    def state(m, top, items):
+        st = S0(m, top, items)
+        if on[0]:
+            if np.isfinite(st.lp) and (best[0] is None or st.lp > best[0].lp + 1e-9): best[0] = st; tr.append((round(time.time() - t0, 2), round(float(st.lp), 2)))
+            if time.time() - t0 > bud: end(m)
+        return st
+    G.Model.state = state; end((G.fast(X, y, nz, seed=seed + 7 * (var == "base2")) if ":" not in var else H.fast(X, y, nz, seed, var))[0])  # base2: A/A control, another chain seed
+
+def job(a):
+    i, var, bud = a; r = subprocess.run([sys.executable, "bench_mini.py", "one", str(i), var, str(bud)], capture_output=True, text=True); sys.stderr.write(r.stderr)
+    return r.stdout.strip() or json.dumps(dict(suite=MINI[i][0] if i < 10 ** 6 else "rand", case=MINI[i][1] if i < 10 ** 6 else i - 10 ** 6, var=var, strict=False, numeric=False, lp=None, tr=[], crash=True))
 
 def table(vs):
     R = {v: {(r["suite"], r["case"]): r for r in map(json.loads, open(f"results/mini_{v}.jsonl"))} for v in vs}; K = set.intersection(*[set(R[v]) for v in vs]); best = {k: max([R[v][k]["lp"] or -1e300 for v in vs]) for k in K}
@@ -42,6 +39,7 @@ def table(vs):
 
 if __name__ == "__main__":
     if sys.argv[1] == "table": table(sys.argv[2:])
+    elif sys.argv[1] == "one": case(int(sys.argv[2]), sys.argv[3], float(sys.argv[4]))
     else:
-        var, bud = sys.argv[1], float((sys.argv + [30])[2]); C = MINI if len(sys.argv) < 5 else [("rand", s) for s in range(int(sys.argv[3]), int(sys.argv[4]))]
-        with get_context("fork").Pool(4) as po: [print(r, flush=True) for r in po.imap_unordered(case, [(c, var, bud) for c in C])]
+        var, bud = sys.argv[1], float((sys.argv + [30])[2]); I = range(60) if len(sys.argv) < 5 else [10 ** 6 + s for s in range(int(sys.argv[3]), int(sys.argv[4]))]
+        with Pool(4) as po: [print(r, flush=True) for r in po.imap_unordered(job, [(i, var, bud) for i in I])]
