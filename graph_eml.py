@@ -141,18 +141,20 @@ class Model:
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + BITS["exp"] * top + bits(trees, s.p))
-    def init(s, e):  # default constants of a tree: the grid variant most correlated with the response
+    def init(s, e, k=0):  # default constants of a tree: its grid variants ranked by correlation with the response; the k-th copy of a repeated tree takes the k-th
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
-            s.th0[e] = V[int(np.argmax(c))][1] if V else None
-        return s.th0[e]
+            s.th0[e] = [V[i][1] for i in np.argsort(-np.array(c), kind="stable")]
+        return s.th0[e][k] if k < len(s.th0[e]) else None
     def state(s, top, items):
         """Cached exact log posterior of a structure. items: [(tree, constants or None)] in any order (canonical sorted multiset made here)."""
         items = sorted(items, key=lambda t: repr(t[0])); trees = tuple(e for e, _ in items); k = (top, trees)
         if k not in s.cache:
-            th0 = [s.init(e) if th is None else th for e, th in items]  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
-            ok = all(th is not None for th in th0) and all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees)
-            lev, v, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if ok else (-INF, None, None)
+            ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+            for d in range(1, 7 if ok else 1):  # copies of a repeated tree without given constants start at grid variants d ranks apart, d = 1..6, until one start fits
+                th0 = [s.init(e, d * sum(t is None for f, t in items[:i] if f == e)) if th is None else th for i, (e, th) in enumerate(items)]
+                if all(th is not None for th in th0): lev, v, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float))
+                if lev > -INF or len(set(trees)) == len(trees): break
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
         return s.cache[k]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
