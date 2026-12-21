@@ -111,7 +111,7 @@ sym = []
 for s in SUITES:
     b = best_other(s); fo, fv = frac(s, "old"), frac(s, "v2")
     sym.append(f"- **{s}**: old graph {'%d/%d' % tot(s, 'old') if fo is not None else 'n/a'}; graph-v2 {'%d/%d' % tot(s, 'v2') if fv is not None else 'not yet pushed'}; best baseline "
-               + (f"{b[1]} {b[0][0]}/{b[0][1]}" if b else "n/a") + (" (baseline ahead)" if b and fo is not None and b[0][0] / b[0][1] > max(fo, fv or 0) else ""))
+               + (f"{b[1]} {b[0][0]}/{b[0][1]}" if b else "n/a") + (" **(baseline ahead of graph-v2)**" if b and fv is not None and b[0][0] / b[0][1] > fv else ""))
 lap = [r for r in C if r["method"] == "laplace"]
 cal_p = np.mean([r["c90"] for r in lap if r["kind"] == "pred"]) if lap else np.nan; cal_c = np.mean([r["c90"] for r in lap if r["kind"] == "par"]) if lap else np.nan
 bad = np.mean([r["c90"] < .85 for r in lap if r["kind"] == "par"]) if lap else np.nan

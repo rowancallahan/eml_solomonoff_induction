@@ -44,10 +44,10 @@ Per suite:
 - **linreg**: old graph n/a; graph-v2 51/60; best baseline boom 49.0/60
 - **single**: old graph 7/19; graph-v2 9/19; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline n/a
-- **srbench**: old graph n/a; graph-v2 25/92; best baseline bms 37.0/105
+- **srbench**: old graph n/a; graph-v2 25/92; best baseline bms 37.0/105 **(baseline ahead of graph-v2)**
 - **odd**: old graph n/a; graph-v2 15/16; best baseline lasso 0.0/16
 - **poisson**: old graph n/a; graph-v2 22/48; best baseline n/a
-- **nguyen**: old graph n/a; graph-v2 19/36; best baseline pysr 31.0/36
+- **nguyen**: old graph n/a; graph-v2 19/36; best baseline pysr 31.0/36 **(baseline ahead of graph-v2)**
 - **sindy-rhs**: old graph n/a; graph-v2 9/9; best baseline n/a
 - **N3finemap**: old graph n/a; graph-v2 0/2; best baseline susier 0.0/2
 
