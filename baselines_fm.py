@@ -346,7 +346,7 @@ def run_lin(methods):
     import multiprocessing as mp, bench_linreg as L
     done = {(r["method"], r["regime"], r["seed"]) for r in load("results/fm_linreg.jsonl")}
     big = lambda g: L.REGIMES[g]["p"] >= 500 and L.REGIMES[g].get("N", 2000) > 50
-    skip = lambda m, g: (m in ("susie_pairs", "ss") and big(g)) or (m == "bms" and L.REGIMES[g]["p"] >= 1000)  # not run: pair matrix > 2 GB / too slow / BMS far over budget
+    skip = lambda m, g: (m in ("susie_pairs", "ss") and big(g)) or (m == "susie_pairs" and L.REGIMES[g]["p"] >= 1000) or (m == "bms" and L.REGIMES[g]["p"] >= 1000)  # not run: pair matrix > 2 GB / too slow / BMS far over budget
     jobs = [(m, g, s) for m in methods for g in L.REGIMES for s in range(5) if (m, g, s) not in done and not skip(m, g)]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
         for line in pool.imap_unordered(job_lin, jobs): print(line, flush=True)
