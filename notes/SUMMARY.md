@@ -73,4 +73,4 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 | ols_oracle | 60 | 0.00 | 1.00 |
 | operon | 50 | 11.96 | 0.50 |
 | susie | 60 | 2.90 | 0.65 |
-| susie_pairs | 25 | 2.20 | 0.76 |
+| susie_pairs | 34 | 12.26 | 0.59 |
