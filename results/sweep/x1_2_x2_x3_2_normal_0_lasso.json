@@ -1,0 +1,1 @@
+{"data": "x1^2*x2-x3", "snr": 2, "fam": "normal", "seed": 0, "method": "lasso", "nsel": 9, "exact": null, "chosen": null, "r2": -4.239346397789862, "secs": 0.6083247661590576}

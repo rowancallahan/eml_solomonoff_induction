@@ -1,0 +1,1 @@
+{"data": "x1^2*x2-x3", "snr": 2, "fam": "poisson", "seed": 0, "method": "ss", "nsel": 2, "exact": null, "chosen": null, "r2": -1.1981782688954667, "secs": 12.625377893447876, "dev": 56.516481990841356}

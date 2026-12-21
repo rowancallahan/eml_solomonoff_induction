@@ -1,0 +1,1 @@
+{"data": "p100_int", "snr": 50, "fam": "poisson", "seed": 1, "method": "lasso", "nsel": 8, "fp": 3, "tp": 5, "k": 5, "exact": null, "chosen": null, "r2": 0.5930669615949244, "secs": 1.3352813720703125, "dev": 4.881299561636712}

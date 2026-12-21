@@ -1,0 +1,1 @@
+{"data": "p100_int", "snr": 2, "fam": "normal", "seed": 0, "method": "v2", "nsel": 6, "fp": 0, "tp": 5, "k": 5, "cov": [false, true, true, true, true], "exact": true, "chosen": "normal", "r2": 0.9990759420638426, "secs": 2.6299736499786377}

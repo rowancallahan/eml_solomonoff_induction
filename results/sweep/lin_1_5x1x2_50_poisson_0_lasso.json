@@ -1,0 +1,1 @@
+{"data": "lin+1.5x1x2", "snr": 50, "fam": "poisson", "seed": 0, "method": "lasso", "nsel": 8, "exact": null, "chosen": null, "r2": -4.565115605394066, "secs": 0.7334415912628174, "dev": 878.8315901759497}

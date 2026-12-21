@@ -1,0 +1,1 @@
+{"data": "3lin+2inter", "snr": 50, "fam": "het2", "seed": 0, "method": "lasso", "nsel": 10, "exact": null, "chosen": null, "r2": 0.6746268167585625, "secs": 0.5441951751708984}

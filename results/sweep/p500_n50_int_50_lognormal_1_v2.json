@@ -1,0 +1,1 @@
+{"data": "p500_n50_int", "snr": 50, "fam": "lognormal", "seed": 1, "method": "v2", "nsel": 1, "fp": 0, "tp": 1, "k": 5, "cov": [true], "exact": false, "chosen": "lognormal", "r2": 0.09929035051069146, "secs": 6.444425821304321}

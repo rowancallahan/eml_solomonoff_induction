@@ -1,0 +1,1 @@
+{"data": "p100", "snr": 2, "fam": "lognormal", "seed": 0, "method": "lasso", "nsel": 13, "fp": 8, "tp": 5, "k": 5, "exact": false, "chosen": null, "r2": 0.9881136586886693, "secs": 0.5208084583282471}

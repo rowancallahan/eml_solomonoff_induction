@@ -1,0 +1,1 @@
+{"data": "x1/x2+x3", "snr": 50, "fam": "t3", "seed": 1, "method": "lasso", "nsel": 5, "exact": null, "chosen": null, "r2": 0.610166041884872, "secs": 0.7052304744720459}

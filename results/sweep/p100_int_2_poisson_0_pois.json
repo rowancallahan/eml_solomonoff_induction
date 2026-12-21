@@ -1,0 +1,1 @@
+{"data": "p100_int", "snr": 2, "fam": "poisson", "seed": 0, "method": "pois", "nsel": 100, "exact": null, "chosen": null, "r2": 0.5463327911951201, "secs": 0.4870574474334717, "dev": 1.209762597940063}

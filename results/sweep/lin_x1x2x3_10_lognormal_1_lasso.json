@@ -1,0 +1,1 @@
+{"data": "lin+x1x2x3", "snr": 10, "fam": "lognormal", "seed": 1, "method": "lasso", "nsel": 8, "exact": null, "chosen": null, "r2": -0.29752044184378446, "secs": 1.8071916103363037}

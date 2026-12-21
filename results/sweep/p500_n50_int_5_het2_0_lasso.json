@@ -1,0 +1,1 @@
+{"data": "p500_n50_int", "snr": 5, "fam": "het2", "seed": 0, "method": "lasso", "nsel": 23, "fp": 19, "tp": 4, "k": 5, "exact": null, "chosen": null, "r2": 0.619844016779198, "secs": 0.571815013885498}

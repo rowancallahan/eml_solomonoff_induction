@@ -1,0 +1,1 @@
+{"data": "p100", "snr": 2, "fam": "t3", "seed": 1, "method": "susie", "nsel": 5, "fp": 0, "tp": 5, "k": 5, "exact": true, "chosen": null, "r2": 0.9995568105582332, "secs": 0.03616046905517578}

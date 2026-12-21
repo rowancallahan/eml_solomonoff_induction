@@ -1,0 +1,1 @@
+{"data": "p100", "snr": 10, "fam": "het2", "seed": 0, "method": "lasso", "nsel": 10, "fp": 5, "tp": 5, "k": 5, "exact": false, "chosen": null, "r2": 0.9999067425257877, "secs": 0.5292444229125977}

@@ -1,0 +1,1 @@
+{"data": "exp(.5x1)+x2x3", "snr": 5, "fam": "poisson", "seed": 0, "method": "susie", "nsel": 9, "exact": null, "chosen": null, "r2": -3.883569908813019, "secs": 0.0028700828552246094, "dev": 154.4638304744411}

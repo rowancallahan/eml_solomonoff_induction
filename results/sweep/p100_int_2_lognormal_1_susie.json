@@ -1,0 +1,1 @@
+{"data": "p100_int", "snr": 2, "fam": "lognormal", "seed": 1, "method": "susie", "nsel": 5, "fp": 0, "tp": 5, "k": 5, "exact": null, "chosen": null, "r2": 0.1368269964033918, "secs": 0.05148887634277344}

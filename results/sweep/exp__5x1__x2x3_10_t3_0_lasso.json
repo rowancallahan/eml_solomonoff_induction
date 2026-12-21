@@ -1,0 +1,1 @@
+{"data": "exp(.5x1)+x2x3", "snr": 10, "fam": "t3", "seed": 0, "method": "lasso", "nsel": 8, "exact": null, "chosen": null, "r2": -4.03552876723172, "secs": 0.5196549892425537}

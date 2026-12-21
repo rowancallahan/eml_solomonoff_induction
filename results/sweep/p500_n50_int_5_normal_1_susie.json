@@ -1,0 +1,1 @@
+{"data": "p500_n50_int", "snr": 5, "fam": "normal", "seed": 1, "method": "susie", "nsel": 4, "fp": 0, "tp": 4, "k": 5, "exact": null, "chosen": null, "r2": 0.4851837591558025, "secs": 0.34517908096313477}
