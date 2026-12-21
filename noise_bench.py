@@ -42,10 +42,17 @@ def af_sim(truth, p, N, snr, seed, Nt=2000):  # origin/autofe bench_autofe.sim, 
     lin = lambda k, lo, hi: {j: float(r.choice([-1, 1]) * r.uniform(lo, hi)) for j in r.choice(p, k, replace=False)}
     sp_ = {"lin+x1x2": lambda X: 1.5 * X[:, 0] * X[:, 1], "lin+x3/x4": lambda X: 2 * X[:, 2] / X[:, 3], "lin+exp": lambda X: 2 * np.exp(-.7 * X[:, 4]), "lin+ln": lambda X: 2 * np.log(X[:, 1]), "single-exp": lambda X: 2 * np.exp(.8 * X[:, 0])}
     c = {} if truth == "single-exp" else lin(3 if p == 5 else 5, .5, 1.5); f = 1. + sum(v * X[:, j] for j, v in c.items()) + (sp_[truth](X) if truth in sp_ else 0); y = f + r.normal(0, f[:N].std() / snr, n)
-    return X[:N], y[:N], X[N:], f[N:]
+    return X[:N], y[:N], X[N:], f[N:], [("x", int(j)) for j in c] + {"lin+x1x2": [("mul", ("x", 0), ("x", 1))], "lin+ln": [("ln", ("x", 1))], "single-exp": [("exp", ("sc", ("x", 0)))]}.get(truth, [])
+def gap(truth, p, N, snr, seed):
+    """Score gap of an autofe miss: truth (hand-built graph, polished) minus MAP, split into evidence and prior; and for the weakest true root the evidence it adds against what it costs (g charge inside lev, bits in lpr)."""
+    import bench_unified as U, graph_eml as G
+    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft, T = af_sim(truth, p, N, snr, seed); r = U.fit1(X, y, "normal"); m, st = r["m"], r["st"]; tr = m.polish(m.state(0, [(e, None) for e in T]))
+    drop = [m.state(0, [(e, None) for j, e in enumerate(T) if j != k]) for k in range(len(T))]; w = min(range(len(T)), key=lambda k: tr.lp - drop[k].lp)
+    U.emit(dict(suite="gap", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", ok=U.check(r, Xt, ft, 1e-6)[0], key=U.key(st), truth_key=U.key(tr), d_lp=tr.lp - st.lp, d_lev=tr.lev - st.lev, d_lpr=tr.lpr - st.lpr,
+                weakest=G.show(T[w]), weak_d_lev=tr.lev - drop[w].lev, weak_d_lpr=tr.lpr - drop[w].lpr, charge=.5 * float(np.log1p(N))))
 def af(truth, p, N, snr, seed):
     import bench_unified as U
-    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft = af_sim(truth, p, N, snr, seed); g, d = U.fit(X, y, "normal"); ok, info = U.check(g, Xt, ft, 1e-6); st = g["st"]
+    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft, _ = af_sim(truth, p, N, snr, seed); g, d = U.fit(X, y, "normal"); ok, info = U.check(g, Xt, ft, 1e-6); st = g["st"]
     U.emit(dict(suite="af", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", snr=snr, ok=bool(ok), key=U.key(st), mass=g["mass"], mass_fam=g["mass_fam"], secs=round(g["secs"], 1), cov=info and info["covered90"], cov_hc3=info and info["covered90_hc3"], r2=float(1 - np.mean((U.pred(st, Xt) - ft) ** 2) / np.var(ft))))
 
 def jobs(SET, out):
