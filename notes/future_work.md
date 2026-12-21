@@ -77,3 +77,12 @@ Deferred: everything else below, notably making rationals the *only* constants, 
   frequencies across long runs), R-hat / ESS per second, and Kolmogorov-Smirnov on coefficient marginals.
 - Possible partial proofs: detailed balance of each move kernel w.r.t. the 2^-bits prior times the (abstract, real-valued) evidence,
   stated over pure functions, not floats.
+
+## Polishing phase (after the single graph model works on every suite)
+1. Faster inference (profile; cheaper evidence, better proposals, warm starts), within the review budget.
+2. Larger held-out test set, generated fresh and only run once at the end (new seeds, new equations not used for tuning:
+   e.g. a further Feynman / SRBench / biology subset), to check we are not overfitting the benchmark.
+3. Brainstorm missing comparison methods (e.g. PySR via a reachable Julia host, AI Feynman, DSR / uDSR, NeSymReS / E2E
+   transformers, SINDy variants, Bayesian variable selection packages, GAMs / EBMs for regression).
+4. Short literature read on what the combination (exact formula + calibrated posterior + universal approximation) buys over
+   each line of prior work; feeds the blog post.
