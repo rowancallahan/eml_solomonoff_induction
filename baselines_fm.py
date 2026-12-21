@@ -165,7 +165,7 @@ def job_classic(a):
 def run_classic(methods):
     import bench_classic as BC, multiprocessing as mp
     done = {(r["method"], r["target"], r["noise"], r["seed"]) for r in load("results/fm_classic.jsonl")}  # resume
-    jobs = [(m, n, l, s) for m in methods for s in range(3) for l in BC.LVL for n in BC.T if (m != "bms" or (l, s) == (.05, 0)) and (m, n, l, s) not in done]
+    jobs = [(m, n, l, s) for m in methods for s in range(3) for l in BC.LVL for n in BC.T if (m != "bms" or os.environ.get("BMS_FULL") or (l, s) == (.05, 0)) and (m, n, l, s) not in done]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
         for line in pool.imap_unordered(job_classic, jobs): print(line, flush=True)
 
