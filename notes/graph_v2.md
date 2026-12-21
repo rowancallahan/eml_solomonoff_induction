@@ -13,9 +13,9 @@ The specialized bars use each pipeline's own runs: single = 13 targets x 3 seeds
 - Wide: 95/108 (96 with the domain rule). Enumeration 92, old graph 76. 6x slower than enumeration (19.8 s vs 3.2 s).
 - Sanity: 80/80, exact roots 80/80, no spurious term.
 - Linear regimes: 51/60, median 2.9 s (p = 1000: 15 s). All N = 2000 regimes recovered except one seed at p = 250 (one false positive), with and without the interaction. p > n: 10/10 without interaction, 3/5 at p = 500 and 0/5 at p = 1000 with it.
-- Odd-term extrapolation: 15/16. ODE 8/8. Autofe 18/21 on the 21-run stub (the 800-run grid of the autofe branch was not run); all three misses are lin+exp.
+- Odd-term extrapolation: 15/16. ODE 8/8. Autofe: 18/21 on the old 21-run stub; **125/200 on a stratified subset of the autofe branch's 800-run grid** (81/100 at SNR 10, 44/100 at SNR 2; lin+exp 0/20). The full grid would have taken about 4 hours and was not run.
 - Single-variable: 9/19. Still well below the EML-tree SVI on its own targets (29/39 over 13 targets x 3 seeds); 9 of the 10 misses are random pure-EML trees.
-- Poisson: 18/48 exact (6/24 at N = 100, 12/24 at N = 1000). An earlier score-gap on this simulator found 26 of 27 misses to be score decisions, not search failures; that was on the previous code (21/48) and was not repeated.
+- Poisson: 18/48 exact (6/24 at N = 100, 12/24 at N = 1000), down from 21/48 before the merge. The three lost runs are search misses of the `fast` driver's first phase (truth ahead by 14-44 nats; a full run recovers all three). On the earlier code 26 of 27 misses were score decisions.
 - Error bars: 90% Laplace intervals cover the noiseless-refit constants 95.8% (classic, 547), 97.1% (wide, 210), 88.7% (sanity, 380).
 - Chains agree in 0.65 (classic), 0.64 (wide), 0.47 (single) of chain-runs; 0.91-0.97 on sanity, linreg, ode. Mixing on the nonlinear suites is the weakest part.
 - Peak memory per process 0.4-3.5 GB (largest on odd-term).
@@ -220,6 +220,27 @@ Poisson suite (simulator from branch `poisson`, 3 seeds per cell, exact recovery
 | linoff | 3/3 | 3/3 |
 | sp50a | 0/3 | 1/3 |
 | sp50b | 0/3 | 0/3 |
+
+## Autofe grid, 200-run stratified subset (`results/v2_autofe200.jsonl`)
+
+Simulator and harness from branch `autofe` (`bench_autofe.py`, `v2_autofe.py`; 10 truths x p in {5, 10} x N in {200, 1000} x SNR in {10, 2}). The full 800-run grid was started and stopped: after 27 minutes it had 170 runs and was slowing to about 3 runs per minute (about 4 hours in total). The subset is seeds 0-2 for the p = 5 cells and seeds 0-1 for the p = 10 cells, 20 runs per truth. Exact = the MAP structure refits the noiseless test mean.
+
+| truth | exact | SNR 10 | SNR 2 | N=200 | N=1000 | median R2 | median s |
+|---|---|---|---|---|---|---|---|
+| linear | 19/20 | 10/10 | 9/10 | 10/10 | 9/10 | 0.9995 | 8 |
+| lin+x1x2 | 13/20 | 10/10 | 3/10 | 5/10 | 8/10 | 0.9995 | 17 |
+| lin+x3/x4 | 19/20 | 10/10 | 9/10 | 9/10 | 10/10 | 0.9993 | 58 |
+| lin+exp | 0/20 | 0/10 | 0/10 | 0/10 | 0/10 | 0.9982 | 16 |
+| lin+ln | 12/20 | 8/10 | 4/10 | 6/10 | 6/10 | 0.9986 | 35 |
+| single-exp | 6/20 | 6/10 | 0/10 | 1/10 | 5/10 | 0.9994 | 21 |
+| poisson-size | 11/20 | 7/10 | 4/10 | 6/10 | 5/10 | 0.9972 | 60 |
+| gravity | 14/20 | 10/10 | 4/10 | 6/10 | 8/10 | 0.9997 | 97 |
+| control | 20/20 | 10/10 | 10/10 | 10/10 | 10/10 | 0.9997 | 9 |
+| single-exp-sat | 11/20 | 10/10 | 1/10 | 5/10 | 6/10 | 0.9990 | 21 |
+
+- **125/200 exact**: 81/100 at SNR 10, 44/100 at SNR 2. Median 22 s per run. Prediction is good everywhere (median R2 >= 0.997), so most misses are near-equivalent structures.
+- lin+exp is 0/20 at every setting, including SNR 10 and N = 1000. Not diagnosed here; the autofe branch's score-gap on earlier code found the truth losing on evidence and bits to one-variable surrogates (ln, cube, sqrt).
+- The control (pure linear, no special term) is 20/20: no invented special terms.
 
 ## Why Poisson fell from 21/48 to 18/48 (`results/v2_poisson_lost.jsonl`)
 
