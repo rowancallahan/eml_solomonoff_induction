@@ -1,5 +1,5 @@
 """Plugs the net (neural_net.py) into graph_eml.fast. The target is untouched: the net only (seed) picks states that are then scored exactly, (pool) forces trees into the proposal pool,
-(tilt) adds a FIXED weight per pool tree to the informed proposal, used by the forward and the reverse move alike. VARIANT = arch:mode[+mode..], e.g. deepcorr:seed+pool."""
+(small) replaces v2's depth-2 library by the depth-1 one (p <= 4; use with pool), (tilt) adds a FIXED weight per pool tree to the informed proposal, used by the forward and the reverse move alike. VARIANT = arch:mode[+mode..], e.g. deepcorr:seed+pool."""
 import numpy as np, functools
 import graph_eml as G, neural_net as NN
 from prior_data import TAU, S, points, ren, NOISES
@@ -15,11 +15,11 @@ def ask(name, X, y, noise, vs, n=NTOP):  # -> [(tree over the real inputs, log q
     f = lo[0] - G.logsumexp(lo[0]); return [(G.canon(ren(NN.SH[NN.VS[i]], dict(enumerate(np.array(vs)[list(TAU[NN.VT[i]])].tolist())))), float(f[i])) for i in np.argsort(-f)[:n]], float(tl[0])
 
 class Hook:
-    def __init__(s, var): s.name, mode = var.split(":"); s.mode = mode.split("+")
+    def __init__(s, var): s.name, mode = var.split(":"); s.mode = mode.split("+"); s.level = 1 if "small" in s.mode else None
     def propose(s, m, b):  # ask on y (inputs of the shallow MAP first) and on the residual of the shallow MAP
         K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K]; r = m.y - (np.exp(eta) if b.top else eta); w = np.abs(b.v[1:1 + K]) * m.design(b.trees, b.v[1 + K:])[:, 1:].std(0)
         s.A, s.tl = ask(s.name, m.X, m.y, m.noise, slots(m, r if K else m.y, [j for k in np.argsort(-w) for j in sorted(G.xvars(b.trees[k]))])); s.B = ask(s.name, m.X, r, "normal", slots(m, r))[0] if K and r.std() > 1e-9 * m.y.std() else []
-        if "pool" in s.mode: m.extra = list(dict.fromkeys(e for e, _ in s.A + s.B))
+        if {"pool", "small"} & set(s.mode): m.extra = list(dict.fromkeys(e for e, _ in s.A + s.B))
     def seed(s, m, b):
         if "tilt" in s.mode: q = {}; [q.__setitem__(e, max(q.get(e, 0), TLT * np.clip(l + np.log(1e4), 0, 8))) for e, l in s.A + s.B]; m.tilt = np.array([q.get(e, 0.) for e in m.pt])
         if "seed" not in s.mode: return
