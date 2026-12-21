@@ -96,5 +96,6 @@ trying root permutations and accepting a rebuild only if it matches the noiseles
 | total | 342 | 342 | **340/342** |
 
 20 models carry `assume` conditions; 17 hold on the whole sampling box, 3 do not (certificate covers a sub-domain). Not exported: sanity, linreg, odd, poisson, gap rows (no equation / no simulator wired in; not attempted).
-**Failures (2): relativistic `x0/sqrt(1 - x1^2/x2^2)` (classic seed 0, 1% noise; wide I.10.7 abs seed 0).** The recorded side condition is `0 < 1 - x1^2/x2^2`, but the proof's `Model.Ok` goal for the log node reduces to
-`2 ln x1 - 2 ln x2 < 0`; the step between them (log monotonicity on x1^2/x2^2 < 1) is not in `eml_pos`. Other seeds of the same equation certify, because their snapped graph has a different node shape. v1 was not rerun (generator unchanged since its last 197/197).
+**Failures: none after the follow-up -> 342/342 (v1 197/197 rerun).** The two relativistic failures (`x0/sqrt(1 - x1^2/x2^2)`: recorded condition `0 < 1 - x1^2/x2^2`, proof goal `2 ln x1 - 2 ln x2 < 0`) needed log monotonicity:
+`log_lt_of_sq_div` (0 < a, 0 < b, 0 < 1 - a^2/b^2 -> ln a < ln b, via `Real.log_lt_log`) in Extract.lean, and `extract_lean.py` adds a `linarith [log_lt_of_sq_div ..]` rule to `eml_pos_hyp` for every condition of the form `1 - x_j^2/x_k^2`. No sorry.
+`v2_to_lean.from_key` (rebuild of the classic mean from key + refit est) is kept and checked against the noiseless grid at 5% of max |f| (a rebuild that misses is not exported). bench_unified.py is not touched for this (graph-v2 owns its copy).

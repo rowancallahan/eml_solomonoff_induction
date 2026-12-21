@@ -52,6 +52,16 @@ lemma sin_cast (x : ℝ) : Complex.sin (x : ℂ) = ((Real.sin x : ℝ) : ℂ) :=
 
 lemma cexp_one_cast : cexp 1 = ((Real.exp 1 : ℝ) : ℂ) := by rw [Complex.ofReal_exp]; simp
 
+lemma log_lt_of_sq_div (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (h : 0 < 1 + -1 * a ^ 2 * (b ^ 2)⁻¹) : Real.log a < Real.log b := by
+  have hb2 : 0 < b ^ 2 := by positivity
+  have h2 : a ^ 2 * (b ^ 2)⁻¹ < 1 := by linarith
+  have h3 : a ^ 2 < b ^ 2 := by
+    have := mul_lt_mul_of_pos_right h2 hb2
+    rwa [one_mul, mul_assoc, inv_mul_cancel₀ hb2.ne', mul_one] at this
+  have h4 : a < b := by
+    by_contra hh; push Not at hh; nlinarith
+  exact Real.log_lt_log ha h4
+
 /-- Prove `Model.Ok` for a concrete graph `G` (pass its definition). -/
 syntax "eml_ok" "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic
 macro_rules
