@@ -130,9 +130,11 @@ def keyset(expr, truth, p):
 
 def run_fe(truth, methods, seeds=range(3)):
     import bench_autofe as B
+    done = {(r["truth"], r["p"], r["N"], r["snr"], r["seed"], r["method"]) for f in glob.glob("results/fm_autofe*.jsonl") for r in load(f)}  # resume
     for p, N, snr, seed in itertools.product((5, 10), (200, 1000), (10, 2), seeds):
         X, y, Xt, ft, yt, fam, true = B.sim(truth, p, N, snr, seed)
         for m in methods:
+            if (truth, p, N, snr, seed, m) in done: continue
             if m == "autofeat" and (p, N) == (10, 1000) and seed > 0: continue  # ~3 min per run
             if m == "bms" and (p, N, snr, seed) != (5, 200, 10, 0): continue
             t = time.time(); e, f = METH[m](X, y); secs = time.time() - t; ks = keyset(e, truth, p)
@@ -161,7 +163,8 @@ def job_classic(a):
 
 def run_classic(methods):
     import bench_classic as BC, multiprocessing as mp
-    jobs = [(m, n, l, s) for m in methods for s in range(3) for l in BC.LVL for n in BC.T if m != "bms" or (l, s) == (.05, 0)]
+    done = {(r["method"], r["target"], r["noise"], r["seed"]) for r in load("results/fm_classic.jsonl")}  # resume
+    jobs = [(m, n, l, s) for m in methods for s in range(3) for l in BC.LVL for n in BC.T if (m != "bms" or (l, s) == (.05, 0)) and (m, n, l, s) not in done]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
         for line in pool.imap_unordered(job_classic, jobs): print(line, flush=True)
 
@@ -319,7 +322,7 @@ def plot():
         for k, m in enumerate(("ours", "chronos_s5")): ax[3].plot(tf, np.array(e[m])[:len(tf), 0], "--", color=C4[k], lw=1.6, label=m)
         ax[3].axvline(t[nc - 1], c="gray", lw=.8); ax[3].set(xlabel="t", ylabel="prey x", title=f"(d) Lotka-Volterra, seed 0; learned: {'; '.join(ex[0]['eqs'])}"[:110])
         ax[3].legend(fontsize=7, frameon=False)
-    fig.tight_layout(); fig.savefig("figures/fm_baselines.png", dpi=120)
+    fig.tight_layout(); fig.savefig("figures/baselines_fm.png", dpi=120)
 
 if __name__ == "__main__":
     c = sys.argv[1]
