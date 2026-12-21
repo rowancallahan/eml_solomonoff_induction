@@ -41,5 +41,14 @@ def gap(deep="0"):
         if "Doppler" in name: X, y, Xg, fg = BC.data(name, .05, seed); row("gap", X, y, "normal", Xg, fg, 1e-6, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
         else: X, y, Xg, fg = BW.data(name, "abs", seed); row("gap", X, y, "normal", Xg, fg, 1e-8, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
 
+def ablate(variant="full"):
+    """Classic suite with graph_eml.deep in the expanded phase. variant: full (v2 moves + deep), noedit (edit removed), flip (wrap reduced to the exp-top flip), both."""
+    import bench_classic as BC; v = variant[0] if isinstance(variant, list) else variant; M = dict(G.MOVES)
+    G.Model.flip = lambda s, ch: ch.mh(s.state(1 - ch.st.top, ch.st.items()), 0.) if 1 - ch.st.top in s.tops else None
+    if v in ("noedit", "both"): M.pop("edit")
+    if v in ("flip", "both"): M = {("flip" if k == "wrap" else k): w for k, w in M.items()}
+    for name, lvl, seed in shard(itertools.product(list(BC.T), (.01, .05), (0, 1, 2))):
+        X, y, Xg, fg = BC.data(name, lvl, seed); row("ablate_" + v, X, y, "normal", Xg, fg, 1e-6, dict(target=name, lvl=lvl, seed=seed, p=X.shape[1]), seed=seed, mv=M)
+
 if __name__ == "__main__":
     globals()[sys.argv[1]](*([sys.argv[2:]] if len(sys.argv) > 2 else []))

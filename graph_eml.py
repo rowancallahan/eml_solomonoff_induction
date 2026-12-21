@@ -10,7 +10,8 @@
 Inference (all MH on the exact target above; fast closed-form scores only build proposals and the starting state):
   informed add / delete / swap of a root over a screened pool of shallow trees (rank-1 updates, Barker weights), block moves (1 or 2 roots <-> a pair),
   subtree regrow from the prior, unary wrap of a node or exp wrap of the output, parallel tempering, several chains. notes/graph_v2.md."""
-import numpy as np
+import numpy as np, functools
+from collections import Counter
 from math import log, lgamma, comb
 from types import SimpleNamespace as NS
 from fractions import Fraction
@@ -23,7 +24,7 @@ B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda
 COMM, RANK, DMAX = ("add", "mul"), 1e-5, 3
 OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
-MOVES = dict(informed=.45, block=.25, edit=.2, wrap=.1)
+MOVES = dict(informed=.45, block=.25, edit=.2, wrap=.1, deep=.04)
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
@@ -305,6 +306,86 @@ class Model:
         lw = log(sum(canon(sub(lo, q, (u, sub(lo, q)))) == hi for q in nodes(lo) for u in W) / len(nodes(lo)) / len(W)); lu = log(sum(canon(sub(hi, q, sub(hi, q)[1])) == lo for q in un(hi)) / len(un(hi)))
         st2 = s.state(st.top, [x if j != k else (e2, None) for j, x in enumerate(st.items())]); ch.mh(st2, log(st2.trees.count(e2) / st.trees.count(e)) + (lu - lw if up else lw - lu))
 
+# ---------------- deep move (notes/deep_search.md): one informed label = wrap / unwrap / swap a context around any subtree, add a root (leaf, context, clone of a root
+# at other constants), or delete a root. A label is drawn ~ sqrt of its fast posterior ratio; the MH ratio sums the weights of every label that builds the state, both ways.
+NMAX, KMAX, DREP, NODE, SUB, UN, ONE = 14, 8, 3, 4.4, 100, list(U), ("1",)  # node cap per root, root cap, levels a label may replace, ~bits per node (weights), rows for the fast scores
+def frz(e, it):  # attach the fitted free constants as floats: a frozen tree evaluates with th = None; rationals stay
+    if free(e): c = float(next(it)); return (e[0], frz(e[1], it), c)
+    return (e[0], *[frz(c, it) if isinstance(c, tuple) else c for c in e[1:]])
+def split(e):  # frozen tree -> (canonical free tree, its constants in ev order)
+    if e[0] in ("x", "1"): return e, ()
+    if e[0] in ("sc", "sh"): t, th = split(e[1]); return ((e[0], t), (e[2],) + th) if isinstance(e[2], float) else ((e[0], t, e[2]), th)
+    a = [split(c) for c in e[1:]]; a = sorted(a, key=lambda x: repr(x[0])) if e[0] in COMM else a; return (e[0], *[t for t, _ in a]), tuple(c for _, th in a for c in th)
+def nfl(e): return sum(isinstance(c, float) for c in e[1:]) + sum(nfl(c) for c in kids(e))
+def up(e, q, V, X):  # rows: value of the frozen tree e with the subtree at path q replaced by each row of V
+    if not q: return V
+    a = [up(c, q[1:], V, X) if i == q[0] else ev(c, X, None) for i, c in enumerate(e[1:], 1) if isinstance(c, tuple)]
+    return (float(e[2]) * a[0] if e[0] == "sc" else float(e[2]) + a[0]) if e[0] in ("sc", "sh") else U[e[0]](a[0]) if e[0] in U else B[e[0]](*a)
+def grow(s, v, T0):
+    """Contexts around frozen subtree s (column v): u(s), u(a(s)), u(a(u'(s))), a(s) (a: +1, -1, 1 - .), c + s, u(c + s), exp / sin / cos(c s) (c on a grid), s op x_j, s + c t."""
+    S = [(s, v, 0, 0)]; un = lambda C, us=UN: [((u, t), U[u](w), c, n + 1) for t, w, c, n in C for u in us]; A1 = un(S); r, md, lo = np.ptp(v) + 1e-12, np.median(np.abs(v)) + 1e-12, v.min()
+    fx = [(e, w2, 0, n + a) for t, w, _, n in S + A1 for e, w2, a in ((("sh", t, Fraction(1)), w + 1, 1), (("sh", t, Fraction(-1)), w - 1, 1), (("sub", ONE, t), 1 - w, 2))]
+    sh = [(("sh", s, float(c)), v + c, 1, 1) for c in [k * md for k in (.01, .03, .1, .3, 1, 3, 10)] + [-k * lo for k in (.3, .6, .9, .97) if lo > 0]]
+    sc = lambda cs: [(("sc", s, float(c)), c * v, 1, 1) for c in cs]; rate = [g * k / r for g in (1, -1) for k in (.25, .5, 1, 2, 4, 8)]; freq = np.arange(.5, 8.01, .5) * np.pi / r
+    bi = [(e, B[o](*((v, w) if e[1] is s else (w, v))), 0, 1 + n) for t, w, n in T0 if t[0] == "x" and t != s for o in B for e in [(o, s, t)] + [(o, t, s)] * (o not in COMM)]
+    lin = [(("add", s, ("sc", t, float(c))), v + c * w, 1, 2 + n) for t, w, n in T0 if t != s for c in md / (np.median(np.abs(w)) + 1e-12) * np.array([-3, -1, -.3, -.1, .1, .3, 1, 3.])]
+    C = A1 + fx[:3] + un(A1 + fx[3:]) + sh + un(sh, [u for u in UN if u not in ("exp", "neg")]) + un(sc(rate), [u for u in UN if u == "exp"]) + un(sc(freq), [u for u in UN if u in ("sin", "cos")]) + bi + lin
+    return C, np.array([c[1] for c in C], float).reshape(len(C), len(v)), np.array([c[2] for c in C], int), np.array([c[3] for c in C], int)
+def prep(m, t, F):  # projection onto [1, rows of F] in the working space of top t, on the <= SUB data rows used by the fast scores
+    ix, sw, wm, tc, zz = m.fs[t]; Fc = (F - (F @ wm)[..., None]) * sw; Q = np.linalg.qr(Fc.T)[0] if len(F) else np.zeros((len(ix), 0)); r = tc - Q @ (Q.T @ tc); return Q, r, zz - r @ r
+def dfast(m, t, pr, C, d):
+    """Fast log evidence (working response of top t) of the mean a + b . F + b' * (one row of C), per row of C;  C = None: of a + b . F alone.  pr = prep(m, t, F)."""
+    ix, sw, wm, tc, zz = m.fs[t]; Q, r, R0 = pr; sc = m.W[t].zz / zz
+    if C is None: return m.pre(t, sc * R0, d)
+    Cc = (C - (C @ wm)[..., None]) * sw; Cp = Cc - (Cc @ Q) @ Q.T; n2 = (Cp ** 2).sum(1)
+    return np.nan_to_num(m.pre(t, sc * (R0 + np.where(n2 > 1e-8 * (Cc ** 2).sum(1), (Cp @ r) ** 2 / n2, np.nan)), d), nan=-INF)
+OPI = {o: i for i, o in enumerate([*BITS, "x", "1"])}
+@functools.lru_cache(maxsize=256)
+def table(m, st):
+    """Labels (root k or -1 = new, path, new subtree or None = delete) with fast scores `gain` and size penalties `pen`: swap the top <= DREP levels of any subtree for a context
+    around one of its sub-subtrees (wrap / unwrap / swap); add a leaf, a context around a leaf, or a clone of a root at other constants; delete a root."""
+    if "fs" not in m.__dict__:  # the data rows used by the fast scores; memo of grow()
+        ix = np.linspace(0, m.N - 1, min(m.N, SUB)).astype(int); m.Xs, m.fs, m.gm = m.X[ix], {}, {}
+        for t_, W in m.W.items(): sw = W.sw[ix]; wm = sw ** 2 / (sw ** 2).sum(); r = W.tc[ix] / sw; tc = (r - r @ wm) * sw; m.fs[t_] = (ix, sw, wm, tc, tc @ tc)
+    t, K, X = st.top, len(st.trees), m.Xs; it = st.items(); fz = [frz(e, iter(th)) for e, th in it]; nt = [len(th) for _, th in it]; n0 = sum(nt); F = np.array([ev(e, X, None) for e in fz]).reshape(K, len(X))
+    T0 = [(("x", j), X[:, j], 1) for j in range(m.p)]; T0 += [((u, a), U[u](w), 2) for u in UN for a, w, _ in T0]; pr = {k: prep(m, t, np.delete(F, k, 0)) for k in range(K)} | {-1: prep(m, t, F)}
+    blocks, lev, nn, ks, pen, nc, op = [], [], [], [], [], [], []
+    def add(k, q, G_, c0, n_old, n_new, extra=()):  # G_ = grow(...): contexts placed at path q of root k (k = -1: a new root); c0: constants of the rest of the root; extra: one more (subtree, column)
+        C, V, cn, nd = G_
+        if extra: C, V, cn, nd = C + [extra], np.r_[V, extra[1][None]], np.r_[cn, 0], np.r_[nd, 0]
+        V = up(fz[k], q, V, X) if k >= 0 else V; ok = np.isfinite(V).all(1) & (np.abs(V).max(1, initial=0) < 1e12); ix = np.flatnonzero(ok); n = n_new + nd[ix]; c = c0 + cn[ix]
+        blocks.append((k, q, C, ix)); nn.append(n); ks.append(np.full(len(ix), k)); nc.append(c); op.append([OPI[C[i][0][0]] for i in ix] if not q else np.full(len(ix), OPI[fz[k][0]])); pen.append(LN2 * NODE * (n - n_old))
+        lev.append(np.where((n <= NMAX) & (k >= 0 or K < KMAX), dfast(m, t, pr[k], V[ix], K + (k < 0) + n0 - (nt[k] if k >= 0 else 0) + c), -INF))
+    def gr(s):
+        if s not in m.gm:
+            if len(m.gm) > 300: m.gm.clear()
+            m.gm[s] = grow(s, ev(s, X, None), T0)
+        return m.gm[s]
+    for k, e in enumerate(fz):
+        for q in nodes(e):
+            s = sub(e, q)
+            for r in [r for r in nodes(s) if len(r) <= DREP]:
+                s2 = sub(s, r); add(k, q, gr(s2), nt[k] - nfl(s) + nfl(s2), len(nodes(e)), len(nodes(e)) - len(nodes(s)) + len(nodes(s2)), (s2, ev(s2, X, None)) if r else ())
+        if nt[k] and (V := variants(st.trees[k], X)):
+            add(-1, (), ([(frz(st.trees[k], iter(th)),) for _, th in V], np.array([v for v, _ in V]), np.full(len(V), nt[k]), np.full(len(V), len(nodes(e)) - 1)), 0, 0, 1)
+        blocks.append((k, (), [(None,)], [0])); nn.append([0]); ks.append([k]); nc.append([0]); op.append([-1]); lev.append([dfast(m, t, pr[k], None, K - 1 + n0 - nt[k])]); pen.append([-LN2 * NODE * len(nodes(e))])
+    for a, w, _ in T0[:m.p]: add(-1, (), gr(a), 0, 0, 1, (a, w))
+    cat = np.concatenate; return NS(gain=cat(lev) - dfast(m, t, pr[-1], None, K + n0), pen=cat(pen), blocks=blocks, off=np.cumsum([0] + [len(b[3]) for b in blocks]), nn=cat(nn), k=cat(ks), nc=cat(nc), op=cat(op), it=it, fz=fz)
+def lw(T, beta): return (beta * T.gain - T.pen) / 2  # locally balanced: sqrt of the (fast, tempered) posterior ratio
+def build(T, i):  # items of the state that label i of table T proposes
+    b = int(np.searchsorted(T.off, i, "right")) - 1; k, q, C, ix = T.blocks[b]; c = C[ix[i - T.off[b]]][0]
+    return [x for j, x in enumerate(T.it) if j != k] + ([split(sub(T.fz[k], q, c) if k >= 0 else c)] if c else [])
+def qto(st, T, tgt, beta):  # log prob that the deep proposal at st gives tgt: sum over every label that builds it (found by root, size, constants, top node; then built)
+    a, b = Counter(st.trees), Counter(tgt.trees); rem, new = list((a - b).elements()), list((b - a).elements()); w = lw(T, beta)
+    if len(rem) > 1 or len(new) > 1 or not rem + new or st.top != tgt.top: return -INF
+    ok = np.isin(T.k, [k for k, e in enumerate(st.trees) if e in rem] or [-1]) & np.isfinite(w) & ((T.nn == len(nodes(new[0]))) & (T.nc == nth(new[0])) & (T.op == OPI[new[0][0]]) if new else T.nn == 0)
+    idx = [i for i in np.flatnonzero(ok) if sorted(e for e, _ in build(T, i)) == sorted(tgt.trees)]; return logsumexp(w[idx]) - logsumexp(w) if idx else -INF
+def deep(s, ch):  # the reverse table is only built when the forward part of the MH ratio could accept (log q(y -> x) <= 0)
+    x, b = ch.st, ch.beta; T = table(s, x); y = s.state(x.top, build(T, sample(ch.rng, lw(T, b)))); lu = log(ch.rng.random())
+    if y.lev == -INF or y is x: return
+    a = b * (y.lev - x.lev) + y.lpr - x.lpr - qto(x, T, y, b)
+    if lu < a and lu < a + qto(y, table(s, y), x, b): ch.st = y; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
+Model.deep = deep
 class Chain:
     def __init__(s, st, beta, seed): s.st, s.beta, s.rng, s.acc, s.mv = st, beta, np.random.default_rng(seed), {}, None
     def mh(s, st2, lq):
