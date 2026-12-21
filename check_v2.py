@@ -55,6 +55,27 @@ def gap_pn():
         e, a, b = m.state(0, []), m.state(0, T), m.state(0, T + [(G.canon(("mul", ("x", g[0]), ("x", g[1]))), None)]); r = rows[name, seed]
         emit(dict(suite="gap_pn", regime=name, seed=seed, map_lp=r["lp"], map_K=r["K"], empty_lp=round(e.lp, 1), main_effects_lp=round(a.lp, 1), truth_lp=round(b.lp, 1), truth_minus_map=round(b.lp - r["lp"], 1)))
 
+def deepcheck(steps=40000):
+    """graph_eml.deep on a tiny space (p = 1, N = 40, unaries exp / ln, <= 3 nodes per root, <= 2 roots), closed under the move by enumeration: (1) qto() (summed label
+    weights) equals the proposal's actual distribution over states; (2) the exact transition matrix of the deep kernel is in detailed balance with the posterior."""
+    G.UN, G.NMAX, G.KMAX = ["exp", "ln"], 3, 2; G.table.cache_clear(); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
+    m = G.Model(X, np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40)); m.build(level=0); S, Q, todo = {}, {}, [m.state(0, [])]
+    while todo:
+        x = todo.pop()
+        if x in S: continue
+        S[x] = len(S); T = G.table(m, x); w = G.lw(T, 1.); w = np.exp(w - logsumexp(w)); Q[x] = {}
+        for i in np.flatnonzero(w > 0): z = m.state(x.top, G.build(T, i)); Q[x][z] = Q[x].get(z, 0) + w[i]
+        todo += [z for z in Q[x] if z.lev > -G.INF]
+    pi = np.array([x.lp for x in S]); pi = np.exp(pi - logsumexp(pi)); P = np.zeros((len(S), len(S))); nq = 0
+    for x, i in S.items():
+        for z, q in Q[x].items():
+            if z in S and z is not x: nq += 1; assert abs(np.exp(G.qto(x, G.table(m, x), z, 1.)) - q) < 1e-9 * q; P[i, S[z]] = q * min(1, pi[S[z]] * Q[z].get(x, 0) / (pi[i] * q))
+    P[np.diag_indices(len(S))] = 1 - P.sum(1); fl = pi[:, None] * P; db = np.abs(fl - fl.T).max()
+    ch = G.Chain(m.state(0, []), 1., 0); ch.mv = "deep"; cnt = np.zeros(len(S))  # the real kernel (two-stage accept included): visit frequencies vs pi
+    for _ in range(steps): m.deep(ch); cnt[S[ch.st]] += 1
+    emit(dict(suite="deepcheck", states=len(S), state_pairs=nq, max_db_violation=db, max_stationarity_violation=np.abs(pi @ P - pi).max(), steps=steps, max_visit_minus_pi=np.abs(cnt / steps - pi).max()))
+    assert db < 1e-12 and P.min() >= -1e-12 and np.abs(cnt / steps - pi).max() < .02
+
 def kraft():
     """(B) The code is a prefix code: per-node symbol sum <= 1 (rationals summed to 3000), top sum = 1, K sum = 1. (A) lp is a function of the structure: two fresh models, different visit orders."""
     import bench_classic as BC, math
