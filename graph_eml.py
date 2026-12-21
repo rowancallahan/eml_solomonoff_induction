@@ -168,8 +168,13 @@ class Model:
                         e3 = rep(canon(e2)); C.append(mk(its[:k] + [(e3, th[:i] + th[i + 1:] if e3 == e2 else None, r)] + its[k + 1:], a))
                 if r is None: C += [mk(its[:k] + [(e, th, r2)] + its[k + 1:], a) for r2 in near(st.v[1 + k])]
             best = max([st] + C, key=lambda x: x.lp)
-            if best is st: return st
+            if best is st: break
             st = best
+        while st.fix:  # a coefficient stays snapped only on strong evidence: freeing it alone must cost T_SNAP nats (Bayes factor 10); the weakest is freed first
+            d, o = min(((st.lp - (o := s.state(st.top, st.items(), tuple(f for f in st.fix if f != x))).lp, o) for x in st.fix), key=lambda t: t[0])
+            if d >= T_SNAP: break
+            st = o
+        return st
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
@@ -393,7 +398,7 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
             if stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break
     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
 
-LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
+LIN, M_STOP, T_BF, T_SNAP = -.5, 10, 3., log(10)  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
 def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
