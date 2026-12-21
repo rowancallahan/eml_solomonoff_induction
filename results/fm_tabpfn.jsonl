@@ -1,7 +1,0 @@
-{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "tabpfn", "secs": 3.826965808868408, "r2_in": 0.996982917690039, "r2_ext": 0.8162604777022939}
-{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "sisso", "secs": 1.257725477218628, "r2_in": 0.9996785386280598, "r2_ext": 0.99008854726218}
-{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "operon", "secs": 6.114231586456299, "r2_in": 0.9999827676571922, "r2_ext": 0.9998903773595715}
-{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "ours", "secs": 27.497821807861328, "r2_in": 0.9999484226274191, "r2_ext": 0.9958460272521547}
-{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "tabpfn", "secs": 0.10881328582763672, "r2_in": 0.9778445848468666, "r2_ext": -9.104266174046636}
-{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "sisso", "secs": 1.0636394023895264, "r2_in": 0.9990390615208117, "r2_ext": 0.10350549255869079}
-{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "operon", "secs": 6.354157447814941, "r2_in": 0.2866723828378104, "r2_ext": -54.932132230874274}

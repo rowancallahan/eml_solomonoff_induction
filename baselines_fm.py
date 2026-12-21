@@ -345,6 +345,18 @@ def table():
             print(f"| {part} | {s} | " + " | ".join(f"{m}: " + " ".join(f"{np.median([r[part][m][str(h)] for r in g]):.2g}" for h in HFRAC) for m in g[0][part]) + " |")
         print()
 
+def lin_table():
+    L = load("results/fm_linreg.jsonl"); ms = list(dict.fromkeys(r["method"] for r in L)); regs = list(dict.fromkeys(r["regime"] for r in L))
+    print("## linreg: per regime, per method: exact-support runs / runs; mean FP; mean missed; interaction found; median test R^2  (budget %s s)" % LIN_BUDGET)
+    print("| regime | " + " | ".join(ms) + " |\n" + "|---" * (len(ms) + 1) + "|")
+    for g in regs:
+        def cell(m):
+            q = [r for r in L if r["regime"] == g and r["method"] == m]
+            if not q: return "–"
+            it = [r["interaction"] for r in q if r["interaction"] is not None]
+            return f"{sum(r['fp'] == 0 and r['missed'] == 0 for r in q)}/{len(q)}, fp {np.mean([r['fp'] for r in q]):.1f}, miss {np.mean([r['missed'] for r in q]):.1f}" + (f", int {sum(it)}/{len(it)}" if it else "") + f", R2 {np.median([r['r2_test'] for r in q]):.3f}"
+        print(f"| {g} | " + " | ".join(cell(m) for m in ms) + " |")
+
 def recovery():
     """Per-equation recovered counts (classic_recovery.png layout: runs of 6 = 2 noise x 3 seeds; BMS only 1 run) -> csv + heatmap."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -399,7 +411,7 @@ def plot():
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    if c in ("table", "plot", "recovery", "run_tab", "run_ts"): globals()[c]()
+    if c in ("table", "plot", "recovery", "lin_table", "run_tab", "run_ts"): globals()[c]()
     elif c == "fe": run_fe(sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else ["sisso", "autofeat", "operon", "bms"])
     elif c == "classic": run_classic(sys.argv[2].split(",") if len(sys.argv) > 2 else ["sisso", "autofeat", "operon"])
     elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "enet", "ols_oracle", "operon", "gplearn", "bms"])
