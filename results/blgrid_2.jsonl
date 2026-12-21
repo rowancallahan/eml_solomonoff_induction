@@ -10,3 +10,17 @@
 {"suite": "wide", "case": "sin(x)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9999842275132845, "secs": 120.2, "expr": "(0.20077461*(x1 - 1.569922)**2 - 1.2474245)**2 - 0.5563132"}
 {"suite": "wide", "case": "x*y|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "x1*x2"}
 {"suite": "wide", "case": "x*y|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "x1*x2"}
+{"suite": "wide", "case": "x/y|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "x1/x2"}
+{"suite": "wide", "case": "KE m v^2/2|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999993326517842, "secs": 120.3, "expr": "0.49972938275716*x1*x2**2"}
+{"suite": "wide", "case": "KE m v^2/2|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999995129401814, "secs": 120.4, "expr": "0.49976713275241*x1*x2**2"}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 0.9999967277589175, "secs": 120.2, "expr": "0.3984899*exp(-x1**2/(2*x2**2))/x2"}
+{"suite": "wide", "case": "gravity G m1 m2/r^2|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999922091061326, "secs": 120.4, "expr": "6.6608953*x1*x2/x3**2"}
+{"suite": "wide", "case": "gravity G m1 m2/r^2|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999999963559656, "secs": 120.3, "expr": "6.6737195252445*x1*x2/x3**2"}
+{"suite": "wide", "case": "ideal gas P V/T|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.3, "expr": "x1*x2/x3"}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999994873793516, "secs": 120.3, "expr": "x1*(0.4977339*x2**2 + 9.812384*x3)"}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.999999987343754, "secs": 120.4, "expr": "x1*(0.49978527*x2**2 + 9.809874*x3)"}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9996333222163708, "secs": 120.2, "expr": "x1*(-0.17688514*x3/(x2 - x3) + 0.8005478)"}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.999999975469152, "secs": 120.2, "expr": "0.0795679713771728*x1*x2/(x3*x4**2)"}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9994714830052056, "secs": 120.3, "expr": "0.08097484889664*x1*x2/(x3*x4**2)"}
+{"suite": "wide", "case": "I.34.8 q v B/p|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.5, "expr": "x1*x2*x3/x4"}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999886181718436, "secs": 120.5, "expr": "x1*x2*(6.6406627/x4 - 6.5869174/x3)"}
