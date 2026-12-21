@@ -116,8 +116,14 @@ def m_pysr(X, y, budget=120):  # reference PySR (pip pysr), same operators as Op
                       timeout_in_seconds=budget, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False).fit(X, y, variable_names=names)
     return m.sympy().subs(dict(zip(sp.symbols(names), SYM(p)))), lambda Xt: m.predict(Xt)
 
-METH = dict(sisso=m_sisso, autofeat=m_autofeat, operon=m_operon, bms=m_bms, pysr=m_pysr)
-LABEL = dict(ours="ours (autofe / macro)", sisso="SISSO-style (ours)", autofeat="autofeat", operon="Operon", bms="BMS (Guimerà)", pysr="PySR", tabpfn="TabPFN v2")
+def m_sissopp(X, y):  # reference SISSO++ 1.2.6 (conda-forge sissopp), worker sisso_ref.py in the conda env `ref`
+    import subprocess, tempfile; d = tempfile.mkdtemp(); np.save(f"{d}/X.npy", X); np.save(f"{d}/y.npy", y)
+    out = subprocess.run([os.path.expanduser("~/miniconda/envs/ref/bin/python"), "sisso_ref.py", f"{d}/X.npy", f"{d}/y.npy"], check=True, capture_output=True, text=True, timeout=600).stdout
+    p = X.shape[1]; e = sp.sympify(out.strip().splitlines()[-1], locals={f"x{j + 1}": s for j, s in enumerate(SYM(p))} | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp))
+    return e, sp.lambdify(SYM(p), e, "numpy") and (lambda Xt, f=sp.lambdify(SYM(p), e, "numpy"): np.broadcast_to(f(*Xt.T), len(Xt)).astype(float))
+
+METH = dict(sisso=m_sisso, autofeat=m_autofeat, operon=m_operon, bms=m_bms, pysr=m_pysr, sissopp=m_sissopp)
+LABEL = dict(ours="ours (autofe / macro)", sisso="SISSO-style (ours)", autofeat="autofeat", operon="Operon", bms="BMS (Guimerà)", pysr="PySR", sissopp="SISSO++", tabpfn="TabPFN v2")
 
 # ---------------------------------------------------------------- autofe truths: same keys / score as bench_autofe
 def keyset(expr, truth, p):
