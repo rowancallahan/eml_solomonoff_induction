@@ -121,3 +121,10 @@ Ideas not tried: a move that changes `top` together with the roots (Planck seeds
 - Since 11f35fc, Planck at 1 % (seeds 1, 2) often stays in a top-0 state 35-43 nats below the truth with v2's own moves (before the merge the
   chains reached the Wien-type MAP, truth − MAP = +2). The deep moves do not change `top`, so they inherit this.
 - `bench_unified.deep` does not exist on graph-v2 yet; the deep suite was not run.
+
+Queued after items 1-3 (coordinator, relaying an owner request; not started): `fast-path` — adaptive depth with early stopping inside the same posterior.
+Start chains on the shallow space (linear roots + pairwise products); expand to deeper subgraphs only on evidence (a deep / screen proposal beating the MAP
+by a fixed Bayes-factor threshold, or a fixed residual test); stop when all chains agree and no deeper proposal was accepted in M sweeps; thresholds fixed once.
+State what is approximate (the stopping rule truncates the chain, not the prior) and report the posterior mass the deep moves would add.
+Targets: linreg regimes in ~1-10 s with the same exact-support counts; classic and odd-term recovery unchanged against fa6b1a6. Report time and recovery
+for linreg, classic, odd-term. Requested branch: `fast-path` cut from the latest graph-v2 (this session may only push to `deep-search`; needs the owner's OK).
