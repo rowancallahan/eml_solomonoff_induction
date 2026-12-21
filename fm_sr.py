@@ -34,7 +34,15 @@ def m_sindy(X, y, fourier=False):  # pde_ode.fit_sindy: STLSQ threshold .05, alp
     e = sum((sp.Float(ci) * sp.sympify(fix(n), locals=loc) for ci, n in zip(c, lib.get_feature_names(names)) if ci), sp.Integer(0))
     return e, lambda Xt: np.asarray(lib.transform(Xt)) @ c
 
-METH = dict(operon=m_operon, bms=m_bms, sisso=m_sisso, gplearn=m_gplearn, sindy=m_sindy, sindy_fourier=lambda X, y: m_sindy(X, y, True))
+def m_operon_bic(X, y, seed=0):  # same Operon run as baselines_fm.m_operon, but the Pareto-front member with the lowest BIC (m_operon returns model_, which is the shortest-ish)
+    from pyoperon.sklearn import SymbolicRegressor
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,constant,variable", objectives=["r2", "length"],
+                          max_length=30, optimizer_iterations=10, max_evaluations=500000, max_time=60, n_threads=1, random_state=seed).fit(X, y)
+    m = min(o.pareto_front_, key=lambda m: m["bayesian_information_criterion"]); p = X.shape[1]
+    loc = {f"X{j + 1}": s for j, s in enumerate(SYM(p))} | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp)
+    return sp.sympify(o.get_model_string(m["tree"], 12), locals=loc), lambda Xt: o.evaluate_model(m["tree"], Xt)
+
+METH = dict(operon_bic=m_operon_bic, operon=m_operon, bms=m_bms, sisso=m_sisso, gplearn=m_gplearn, sindy=m_sindy, sindy_fourier=lambda X, y: m_sindy(X, y, True))
 
 def refit(e, p, Xg, fg, tol):  # all floats free, LM on the noiseless target: (recovered, max rel. error, smallest additive term's sd / sd(f), smallest |constant|)
     k = sorted(e.atoms(sp.Float), key=str); cs = sp.symbols(f"k0:{len(k) + 1}"); T = e.subs(dict(zip(k, cs))); xs = SYM(p)
@@ -90,7 +98,7 @@ def job(a):
     elif suite == "pde": X, y, Xg, fg = data_pde(name, seed); tol = 1e-6; tgt = dict(target=f"PDE {name}", system=name)
     else:
         import bench_wide as BW; X, y, Xg, fg = BW.data(name, extra, seed); tol = 1e-8; tgt = dict(target=name, noise=extra)
-    fn = METH[m]; e, f = fn(X, y, seed) if m in ("operon", "gplearn") else fn(X, y); secs = time.time() - t0
+    fn = METH[m]; e, f = fn(X, y, seed) if m in ("operon", "operon_bic", "gplearn") else fn(X, y); secs = time.time() - t0
     rec, err, term, zmin = refit(e, X.shape[1], Xg, fg, tol)
     with np.errstate(all="ignore"): pr = np.asarray(f(Xg), float); r2 = float(1 - np.mean((pr - fg) ** 2) / np.var(fg))
     return json.dumps(dict(suite=suite, **tgt, method=m, seed=seed, recovered=rec, refit_err=err, min_term=term, min_const=zmin if np.isfinite(zmin) else None, r2_grid=r2 if np.isfinite(r2) else None, secs=round(secs, 1), expr=str(e)[:400]))
@@ -109,7 +117,7 @@ def key(r): return (r["suite"], r["method"], r["target"], r["seed"], r.get("nois
 
 if __name__ == "__main__":
     which = sys.argv[1]; sel = sys.argv[2].split(",") if len(sys.argv) > 2 else None
-    dm = dict(ode=["sisso", "sindy", "sindy_fourier", "gplearn", "operon", "bms"], single=["sisso", "gplearn", "operon", "bms"], wide=["operon", "bms"])
+    dm = dict(ode=["sisso", "sindy", "sindy_fourier", "gplearn", "operon", "operon_bic", "bms"], single=["sisso", "gplearn", "operon", "operon_bic", "bms"], wide=["operon", "operon_bic", "bms"])
     J = jobs(which, {k: [m for m in v if sel is None or m in sel] for k, v in dm.items()}); files = {"ode": OUT["ode"], "pde": OUT["ode"], "single": OUT["single"], "wide": OUT["wide"]}
     done = {}
     for f in set(files.values()):
