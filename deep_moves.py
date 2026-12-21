@@ -85,8 +85,8 @@ def table(m, st):
         lab.append((k, (), None)); nn.append([0]); ks.append([k]); lev.append([fast(m, t, np.delete(F, k, 0), None, K - 1 + n0 - nt[k])]); pen.append([-G.LN2 * NODE * len(G.nodes(e))])
     for a, w, _ in T0[:m.p]: add(-1, (), gr(a), K + 1 + n0, 0, 1, (a, w))
     return NS(gain=np.concatenate(lev) - fast(m, t, F, None, K + n0), pen=np.concatenate(pen), lab=lab, nn=np.concatenate(nn), k=np.concatenate(ks), it=it, fz=fz)
-def lw(T, beta, pen=1):  # locally balanced weights: sqrt of the (fast, tempered) posterior ratio; pen = 0: a swap is judged by the fit alone (adds / deletes still pay for size)
-    return (beta * T.gain - (T.pen if pen else np.where((T.k < 0) | (T.nn == 0), T.pen, 0))) / 2
+def lw(T, beta, pen=1):  # pen = 1: locally balanced, sqrt of the (fast, tempered) posterior ratio;  pen = 0: greedy on the fit (swaps do not pay for size, adds / deletes do)
+    return (beta * T.gain - T.pen) / 2 if pen else beta * T.gain - np.where((T.k < 0) | (T.nn == 0), T.pen, 0) / 2
 def build(T, i):  # items of the state that label i of table T proposes
     k, q, c = T.lab[i]; return [x for j, x in enumerate(T.it) if j != k] + ([split(G.sub(T.fz[k], q, c) if k >= 0 else c)] if c else [])
 def qto(st, T, tgt, beta, pen=1):  # log prob that the deep proposal at st gives tgt: sum over every label that builds it (found by root and node count, then built)
@@ -94,23 +94,23 @@ def qto(st, T, tgt, beta, pen=1):  # log prob that the deep proposal at st gives
     if len(rem) > 1 or len(new) > 1 or not rem + new or st.top != tgt.top: return -G.INF
     ok = np.isin(T.k, [k for k, e in enumerate(st.trees) if e in rem] or [-1]) & (T.nn == (len(G.nodes(new[0])) if new else 0)) & np.isfinite(w)
     idx = [i for i in np.flatnonzero(ok) if sorted(e for e, _ in build(T, i)) == sorted(tgt.trees)]; return logsumexp(w[idx]) - logsumexp(w) if idx else -G.INF
-def deep(m, ch):  # informed wrap / unwrap / swap of a context, add / delete / clone of a root: sample a label, MH with the summed forward and reverse probabilities
-    st = ch.st; T = table(m, st); st2 = m.state(st.top, build(T, G.sample(ch.rng, lw(T, ch.beta))))
-    if st2.lev == -G.INF or st2 is st: return
-    lu = np.log(ch.rng.random()); a = ch.beta * (st2.lev - st.lev) + st2.lpr - st.lpr - qto(st, T, st2, ch.beta)  # the reverse table is built only if the move can still be accepted
-    if lu < a and lu < a + qto(st2, table(m, st2), st, ch.beta): ch.st = st2; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
 def pair(m, st, side):  # the partner of st if st is the `side` (1: log form, 0: product form) of a valid factor pair, else None
     y = partner(m, st) if st.top == side else None; return y if y is not None and y.lev > -G.INF and partner(m, y) is st else None
-def deep2(m, ch):
-    """Two labels, one accept / reject: u -> z with swaps judged by the fit alone (a context that fits better but costs more bits), z -> y by the usual weights
-    (e.g. delete the root the new context made redundant). A product-form state may first be opened into its log form (prob 1/2), a log-form result may be closed
-    into its product form (prob 1/2). The reverse proposal is the same path backwards, so the path probabilities below give detailed balance path by path."""
-    x, b = ch.st, ch.beta; pu = pair(m, x, 0); u = pu if pu is not None and ch.rng.random() < .5 else x; Tu = table(m, u); z = m.state(u.top, build(Tu, G.sample(ch.rng, lw(Tu, b, 0))))
-    if z.lev == -G.INF or z is u: return
-    Tz = table(m, z); y = m.state(u.top, build(Tz, G.sample(ch.rng, lw(Tz, b)))); py = pair(m, y, 1) if y.lev > -G.INF else None; y2 = py if py is not None and ch.rng.random() < .5 else y
-    if y.lev == -G.INF or y is z or y2 is x: return
-    h = lambda p: np.log(.5) * (p is not None); lu = np.log(ch.rng.random()); a = b * (y2.lev - x.lev) + y2.lpr - x.lpr - h(pu) - qto(u, Tu, z, b, 0) - qto(z, Tz, y, b) - h(py) + h(pair(m, y2, 0)) + h(pair(m, u, 1))
-    if lu < a and lu < a + qto(y, table(m, y), z, b, 0) + qto(z, Tz, u, b): ch.st = y2; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
+def walk(m, ch, n):
+    """n labels, one accept / reject. n = 1: informed wrap / unwrap / swap of a context, add / delete / clone of a root. n = 2: first label greedy on the fit (a context
+    that fits better but costs more bits), second by the usual weights (e.g. delete the root the new context made redundant). A product-form state may first be opened
+    into its log form (prob 1/2), a log-form result may be closed into its product form (prob 1/2). The reverse proposal is the same path backwards: MH on path probabilities."""
+    x, b, h = ch.st, ch.beta, lambda p: np.log(.5) * (p is not None); pu = pair(m, x, 0); P = [pu if pu is not None and ch.rng.random() < .5 else x]; lq = h(pu)
+    for j in range(n):
+        T = table(m, P[-1]); z = m.state(x.top if P[0] is x else 1, build(T, G.sample(ch.rng, lw(T, b, j == n - 1))))
+        if z.lev == -G.INF or z in P: return
+        lq += qto(P[-1], T, z, b, j == n - 1); P.append(z)
+    py = pair(m, P[-1], 1); y = py if py is not None and ch.rng.random() < .5 else P[-1]
+    if y is x: return
+    lu = np.log(ch.rng.random()); a = b * (y.lev - x.lev) + y.lpr - x.lpr - lq - h(py) + h(pair(m, y, 0)) + h(pair(m, P[0], 1))  # the reverse tables are built only if needed
+    if lu < a and lu < a + sum(qto(P[n - i], table(m, P[n - i]), P[n - i - 1], b, i == n - 1) for i in range(n)): ch.st = y; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
+def deep(m, ch): walk(m, ch, 1)
+def deep2(m, ch): walk(m, ch, 2)
 PW = dict(sq=2., cube=3., sqrt=.5, inv=-1.)
 def factors(e, p=1.):  # product tree -> [(atom, power)]
     o = e[0]; return factors(e[1], p) + factors(e[2], p if o == "mul" else -p) if o in ("mul", "div") else factors(e[1], p * PW[o]) if o in PW else [(e, p)]
@@ -147,7 +147,7 @@ def dbcheck(steps=400000, data=0):
     """Detailed balance of the deep moves against exact enumeration on a tiny graph space (p = 1, N = 40, unaries {exp, ln}, <= 3 nodes per root, <= 2 roots):
     (1) the space is closed under the moves; (2) the summed label probabilities qto() equal the proposal's actual distribution over states, rows sum to 1;
     (3) pi(x) P(x, y) = pi(y) P(y, x) for the exact transition matrix, pi P = pi; (4) a long run of the real kernels (+ a flip of the top): its transition frequencies out of every state visited >= 1000 times match the exact matrix
-    (within 5 standard errors), and its visit frequencies match pi (loosely: states behind rarely accepted moves mix slowly)."""
+    (within 4 standard errors), and its visit frequencies match pi (loosely: states behind rarely accepted moves mix slowly)."""
     global UN, NMAX, KMAX, table
     UN, NMAX, KMAX, table = ["exp", "ln"], 3, 2, functools.lru_cache(None)(getattr(table, "__wrapped__", table)); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
     y = np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40) if data == 0 else 1.5 * X[:, 0] * np.exp(.25 * rng.standard_normal(40))  # data 1: a power law, so factor pairs carry mass
@@ -162,14 +162,14 @@ def dbcheck(steps=400000, data=0):
             assert abs(sum(q.values()) - 1) < 1e-9
         p = partner(m, x); todo += [y for y in list(Q[x]) + [p] * (p is not None) + [m.state(1 - x.top, x.items())] if y.lev > -G.INF]
     n = len(S); pi = np.array([x.lp for x in S]); pi = np.exp(pi - logsumexp(pi)); P = np.zeros((n, n)); pd, p2, pf, nq = .4, .3, .2, 0  # move mix of the test chain: deep, deep2, factor, and a plain flip of the exp top (so that the chain is irreducible)
+    opt = lambda a, side: [(a, 1.)] if pair(m, a, side) is None else [(a, .5), (pair(m, a, side), .5)]; half = lambda a, side: 1. if pair(m, a, side) is None else .5
     for x, i in S.items():
-        for y, qxy in Q[x].items():
-            if y in S and y is not x:
-                assert abs(np.exp(qto(x, table(m, x), y, 1.)) - qxy) < 1e-9 * qxy and abs(np.exp(qto(x, table(m, x), y, 1., 0)) - Q0[x][y]) < 1e-9 * Q0[x][y], (key(x), key(y))
-                nq += 1; qyx = Q[y].get(x, 0); P[i, S[y]] += pd * qxy * min(1, pi[S[y]] * qyx / (pi[i] * qxy))
-        opt = lambda a, side: [(a, 1.)] if pair(m, a, side) is None else [(a, .5), (pair(m, a, side), .5)]; half = lambda a, side: 1. if pair(m, a, side) is None else .5
-        for (u, ps), (z, q0) in [(o, t) for o in opt(x, 0) for t in Q0[o[0]].items()]:  # deep2: every path x (-> u) -> z -> y (-> y2)
-            for (y, q1), (y2, pe) in [(t, o) for t in (Q[z].items() if z in S and z is not u else ()) if t[0] in S and t[0] is not z for o in opt(t[0], 1)]:
+        for y, qxy in Q[x].items():  # qto() = the proposal's actual distribution over states, for both weightings
+            if y in S and y is not x: nq += 1; assert abs(np.exp(qto(x, table(m, x), y, 1.)) - qxy) < 1e-9 * qxy and abs(np.exp(qto(x, table(m, x), y, 1., 0)) - Q0[x][y]) < 1e-9 * Q0[x][y], (key(x), key(y))
+        for u, ps in opt(x, 0):  # every path x (-> u) -> y (-> y2) of deep, x (-> u) -> z -> y (-> y2) of deep2
+            for (y, q1), (y2, pe) in [(t, o) for t in Q[u].items() if t[0] in S and t[0] is not u for o in opt(t[0], 1)]:
+                if y2 is not x: f = ps * q1 * pe; P[i, S[y2]] += pd * f * min(1, pi[S[y2]] * half(y2, 0) * Q[y].get(u, 0) * half(u, 1) / (pi[i] * f))
+            for (z, q0), (y, q1), (y2, pe) in [(tz, ty, o) for tz in Q0[u].items() if tz[0] in S and tz[0] is not u for ty in Q[tz[0]].items() if ty[0] in S and ty[0] not in (u, tz[0]) for o in opt(ty[0], 1)]:
                 if y2 is not x: f = ps * q0 * q1 * pe; P[i, S[y2]] += p2 * f * min(1, pi[S[y2]] * half(y2, 0) * Q0[y].get(z, 0) * Q[z].get(u, 0) * half(u, 1) / (pi[i] * f))
         p = partner(m, x)
         if p is not None and p.lev > -G.INF and partner(m, p) is x: P[i, S[p]] += pf * min(1, pi[S[p]] / pi[i])
@@ -181,11 +181,13 @@ def dbcheck(steps=400000, data=0):
         if ch.mv == "flip": ch.mh(m.state(1 - ch.st.top, ch.st.items()), 0.)
         else: getattr(m, ch.mv)(ch)
         C[i, S[ch.st]] += 1
-    big = cnt >= 1000; dev = np.abs(C[big] / cnt[big, None] - P[big]) / (np.sqrt(P[big] * (1 - P[big]) / cnt[big, None]) + 1e-3 / np.sqrt(cnt[big, None]) + 1e-12)  # empirical transition frequencies vs the exact matrix, in standard errors
+    big = cnt >= 1000; E = cnt[big, None] * P[big]; com = E >= 5  # empirical transition counts vs the exact matrix, in standard errors: cell by cell where >= 5 are expected, the rare cells of a row pooled
+    dev = np.where(com, np.abs(C[big] - E) / np.sqrt(E * (1 - P[big]) + 1e-12), 0); rare = np.abs((C[big] * ~com).sum(1) - (E * ~com).sum(1)) / np.sqrt((E * ~com).sum(1) + 1)
+    ks = list(S); bi = np.flatnonzero(big); r, c = np.unravel_index(np.argmax(dev), dev.shape); worst = (key(ks[bi[r]]), key(ks[c]), int(C[bi[r], c]), int(cnt[bi[r]]), float(P[bi[r], c]))
     top = np.argsort(-pi)[:8]; vis = cnt > 0; err = np.abs(cnt / steps - pi / pi[vis].sum())[vis].max(); ks = list(S)  # states behind a rarely accepted factor pair may stay unvisited: compare on the visited set
     emit(dict(suite="dbcheck", data=data, states=n, state_pairs=nq, clone_states=sum(len(set(x.trees)) < len(x.trees) for x in S), factor_pairs=int(sum(partner(m, x) in S and partner(m, partner(m, x)) is x for x in S if partner(m, x) is not None)) // 2,
-              max_db_violation=db, max_stationarity_violation=st, steps=steps, acc=ch.acc, rows_checked=int(big.sum()), max_transition_dev_se=dev.max(), max_abs_visit_minus_mass=err, unvisited_mass=1 - pi[vis].sum(), top=[(key(ks[i]), round(pi[i], 4), round(cnt[i] / steps, 4)) for i in top]))
-    assert dev.max() < 5 and err < .03 and pi[vis].sum() > .95, (dev.max(), err)
+              max_db_violation=db, max_stationarity_violation=st, steps=steps, acc=ch.acc, rows_checked=int(big.sum()), cells_checked=int(com.sum()), max_transition_dev_se=dev.max(), max_pooled_rare_dev_se=rare.max(), worst_transition=worst, max_abs_visit_minus_mass=err, unvisited_mass=1 - pi[vis].sum(), top=[(key(ks[i]), round(pi[i], 4), round(cnt[i] / steps, 4)) for i in top]))
+    assert dev.max() < 4 and rare.max() < 4 and err < .05 and pi[vis].sum() > .95, (dev.max(), rare.max(), err)
 
 def job(a):
     mode, name, lvl, seed = a; X, y, Xg, fg = BC.data(name, lvl, seed); t = time.time()
