@@ -226,6 +226,13 @@ kernelcheck: 16 state pairs over 4 moves, max |empirical - used| outside the mul
 - Requested by the coordinator and **not done**: Zellner-Siow prior on g and BMA prediction intervals; exact constant codes (`codes.py`); a diagnosis of the Poisson suite run by another session (22/48 there); the regression check on three odd-term extrapolation cases (that harness is not on this branch); the new autofe simulator (this suite uses the 21-run stub). Deep moves and the DiscreteHMCGibbs cross-check were reassigned to other sessions.
 - The constant intervals reported here are flat-prior Laplace intervals (s^2 (J'J)^-1), not g-prior intervals.
 
+## Second fast-path merge (commit fbadc8b): current code
+
+- `origin/fast-path` 65bad79 merged with a merge commit. It puts a `deep` move (context swap around a sub-subtree) into the headline sampler, removes the subtree-regrow move `edit`, and moves the wide / autofe / single / ode drivers to `bench_suites.py`. Headline code: `graph_eml.py` 401 + `bench_unified.py` 99 = 500 lines. The fixed-start fits and the Kraft-valid code are unchanged (`check_v2.py kraft` passes).
+- That branch's own rows on this code (`results/final_*.jsonl`): sanity 80/80, **classic 212/240** (macro pipeline 211), odd-term 15/16. Verified here on the merged commit: all 80 sanity runs and a 60-run classic spot check (20 targets) reproduce their MAP and log posterior exactly.
+- `results/v2_sanity.jsonl` and `results/v2_classic.jsonl` (207/240) and every number below are from the code before this merge; the other suites are older still. The full rerun on this code is held for the Zellner-Siow decision.
+- With `edit` gone, trees outside the shallow pool are reached only by `deep` and `wrap`; the sampler's reach beyond the pool was not re-examined here.
+
 ## Merge of the fast-path branch (commit a1bb059 and after)
 
 - `origin/fast-path` is merged (no conflicts; the fixed-start fits and the Kraft-valid code are kept, `check_v2.py kraft` passes). It brings: a memory fix (the library keeps no columns), an adaptive-depth driver `fast` (chains on leaves + pairwise products first, the full pool only if a deeper state beats the shallow MAP by 3 nats, early stop when chains agree), product screening against residuals for p > 12, and the report tables moved to `report_v2.py`. Headline code: `graph_eml.py` 361 + `bench_unified.py` 139 = 500 lines.
