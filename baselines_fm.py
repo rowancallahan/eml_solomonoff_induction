@@ -290,6 +290,28 @@ def susie(X, y, L=10, iters=200, V0=.2):
         if np.abs(A - A0).max() < 1e-5: break
     assert np.isfinite(B).all(); return B.sum(0) / sd, 1 - np.prod(1 - A, 0)
 
+def susie_pairs(X, y):
+    """SuSiE on [x_j, all x_a x_b] (no screening by y). Returns (beta_hat over x_j, interaction (a, b, coef) or None, # other selected products)."""
+    N, p = X.shape; ia, ib = np.triu_indices(p, 1); M = np.c_[X, X[:, ia] * X[:, ib]]; coef, pip = susie(M, y, L=max(10, p // 10)); keep = pip > .5
+    bh = np.where(keep[:p], coef[:p], 0.); sel = np.flatnonzero(keep[p:]); sel = sel[np.argsort(-np.abs(coef[p:][sel]))]
+    return bh, (int(ia[sel[0]]), int(ib[sel[0]]), float(coef[p + sel[0]])) if len(sel) else None, max(0, len(sel) - 1)
+
+def spike_slab(X, y, seed, warmup=300, samples=300):
+    """Spike-and-slab BVS in NumPyro: z_j ~ Bernoulli(pi), w_j ~ N(0, 2^2), beta = z w, pi ~ Beta(1, p/5), sigma ~ HalfNormal(sd y);
+    NUTS on (w, sigma, pi) + DiscreteHMCGibbs on z, 1 chain, `warmup` + `samples` iterations (the fixed budget). Support = PIP > .5."""
+    import jax, numpyro, numpyro.distributions as dist
+    from numpyro.infer import MCMC, NUTS, DiscreteHMCGibbs
+    N, p = X.shape; Xc, yc = X - X.mean(0), y - y.mean()
+    def model(X, y):
+        pi = numpyro.sample("pi", dist.Beta(1., p / 5.))
+        with numpyro.plate("p", p):
+            z = numpyro.sample("z", dist.Bernoulli(pi)); w = numpyro.sample("w", dist.Normal(0., 2.))
+        sigma = numpyro.sample("sigma", dist.HalfNormal(float(yc.std())))
+        with numpyro.plate("n", N): numpyro.sample("y", dist.Normal(X @ (z * w), sigma), obs=y)
+    m = MCMC(DiscreteHMCGibbs(NUTS(model)), num_warmup=warmup, num_samples=samples, progress_bar=False); m.run(jax.random.PRNGKey(seed), Xc, yc)
+    s = m.get_samples(); z, w = np.asarray(s["z"], float), np.asarray(s["w"]); pip = z.mean(0); assert np.isfinite(w).all()
+    return np.where(pip > .5, (z * w).sum(0) / np.maximum(z.sum(0), 1), 0.), pip
+
 def lasso_variants(m, X, y, seed):
     from sklearn.linear_model import LassoCV, Lasso, lasso_path
     cv = LassoCV(cv=5, n_jobs=1, random_state=seed).fit(X, y)
@@ -309,6 +331,8 @@ def job_lin(a):
     elif m == "enet": bh = ElasticNetCV(l1_ratio=[.1, .5, .9, .99], cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
     elif m in ("lasso_1se", "lasso_stab"): bh = lasso_variants("lasso_1se" if m == "lasso_1se" else m, X, y, seed)
     elif m == "susie": bh, pip = susie(X, y, L=max(10, p // 10)); bh = np.where(pip > .5, bh, 0.)  # support = PIP > .5
+    elif m == "susie_pairs": bh, gh, nl = susie_pairs(X, y)
+    elif m == "ss": bh, pip = spike_slab(X, y, seed)
     elif m == "ols_oracle":  # oracle: true support (+ the true interaction feature)
         S = np.flatnonzero(beta); Z = lambda X: np.c_[np.ones(len(X)), X[:, S]] if gamma is None else np.c_[np.ones(len(X)), X[:, S], X[:, gamma[0]] * X[:, gamma[1]]]
         w = np.linalg.lstsq(Z(X), y, rcond=None)[0]; bh = np.zeros(p); bh[S] = w[1:1 + len(S)]; gh = None if gamma is None else (gamma[0], gamma[1], w[-1])
@@ -321,7 +345,9 @@ def job_lin(a):
 def run_lin(methods):
     import multiprocessing as mp, bench_linreg as L
     done = {(r["method"], r["regime"], r["seed"]) for r in load("results/fm_linreg.jsonl")}
-    jobs = [(m, g, s) for m in methods for g in L.REGIMES for s in range(5) if (m, g, s) not in done]
+    big = lambda g: L.REGIMES[g]["p"] >= 500 and L.REGIMES[g].get("N", 2000) > 50
+    skip = lambda m, g: (m in ("susie_pairs", "ss") and big(g)) or (m == "bms" and L.REGIMES[g]["p"] >= 1000)  # not run: pair matrix > 2 GB / too slow / BMS far over budget
+    jobs = [(m, g, s) for m in methods for g in L.REGIMES for s in range(5) if (m, g, s) not in done and not skip(m, g)]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
         for line in pool.imap_unordered(job_lin, jobs): print(line, flush=True)
 
