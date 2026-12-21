@@ -1,0 +1,25 @@
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "div(mul(x1, x2), sub(x2, x3)) + x1", "fam": "gaussian", "secs": 34.2}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "ln(cos(div(x2, x3)) + c) + ln(x1)", "fam": "lognormal", "secs": 35.1}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "div(mul(x1, x2), sub(x2, x3)) + x1", "fam": "gaussian", "secs": 43.8}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "div(x1, x2) + ln(add(x1, x2)) + ln(x1)", "fam": "lognormal", "secs": 45.0}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2)", "fam": "lognormal", "secs": 40.6}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "ln(add(c*x2, sq(x1))) + ln(div(x2, sqrt(x1)) + c) + ln(x1 + c)", "fam": "gaussian", "secs": 30.1}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2 + c)", "fam": "lognormal", "secs": 43.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 38.3}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 39.6}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "ln(x1) + sqrt(x1)", "fam": "lognormal", "secs": 40.1}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln(exp(x1) + c) + x1", "fam": "lognormal", "secs": 42.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "ln(x1) + sqrt(x1)", "fam": "lognormal", "secs": 39.8}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": false, "key": "ln(add(c*x3, mul(x1, x2))) + ln(x3)", "fam": "lognormal", "secs": 36.6}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "ln(mul(x1, x2)) + ln(x3)", "fam": "lognormal", "secs": 39.3}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "ln(mul(x1, x2)) + ln(x3)", "fam": "lognormal", "secs": 44.3}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 45.6}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": false, "key": "ln(cube(x1) + c)", "fam": "gaussian", "secs": 32.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 47.0}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 46.2}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": false, "key": "div(x1, exp(x1)) + x1", "fam": "gaussian", "secs": 34.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 22.3}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 21.4}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 26.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": false, "key": "div(x1, exp(x1)) + x1", "fam": "gaussian", "secs": 35.5}
+{"group": "widths", "config": "(6,3)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 15.2}
