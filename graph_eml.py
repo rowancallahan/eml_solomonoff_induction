@@ -13,6 +13,7 @@ Inference (all MH on the exact target above; fast closed-form scores only build 
   prior, exp / unary wrap of a root or of the output, parallel tempering, several chains. notes/graph_v2.md."""
 import numpy as np
 from math import log, lgamma, comb
+from types import SimpleNamespace as NS
 from fractions import Fraction
 from scipy.optimize import least_squares
 from scipy.special import xlogy, gammaln, logsumexp
@@ -20,20 +21,23 @@ np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
-COMM, RANK, EPS = ("add", "mul"), 1e-5, .2
+COMM, RANK, EPS, DMAX = ("add", "mul"), 1e-5, .2, 3
+OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(.75 + ZOP)  # Kraft sum of the symbol code: leaves x_j (1/2 in total), 1 (1/4), ops
+MOVES = dict(informed=.35, block=.15, screen=.1, indep=.1, edit=.2, wrap=.1)
 rat_bits = lambda r: 1 + 2 * np.log2(abs(Fraction(r).numerator) + 1) + 2 * np.log2(Fraction(r).denominator)
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
 
+def skel(e): return e if e[0] in ("x", "1") else (e[0], *[skel(c) for c in kids(e)])  # structure with every constant freed
 def nth(e): return free(e) + sum(nth(c) for c in kids(e))
 def canon(e): return e if e[0] in ("x", "1") else (e[0], *(sorted(a, key=repr) if e[0] in COMM else a)) if (a := [canon(c) if isinstance(c, tuple) else c for c in e[1:]]) else e
-def bits(trees, p):  # description length of the DAG: a constant-free subgraph seen before costs a pointer
+def bits(trees, p):  # description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
     seen = set()
     def b(e):
-        if e[0] in ("x", "1"): return 1 + np.log2(p) if e[0] == "x" else 2.
-        if e in seen: return 1 + np.log2(len(seen))
+        if e[0] in ("x", "1"): return LZ + (1 + np.log2(p) if e[0] == "x" else 2.)
+        if e in seen: return LZ + 1 + np.log2(len(seen))
         if not nth(e): seen.add(e)
-        return BITS[e[0]] + (rat_bits(e[2]) if len(e) > 2 and e[0] in ("sc", "sh") else 0) + sum(b(c) for c in kids(e))
+        return LZ + BITS[e[0]] + (rat_bits(e[2]) if len(e) > 2 and e[0] in ("sc", "sh") else 0) + sum(b(c) for c in kids(e))
     return sum(b(e) for e in trees)
 def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
     o = e[0]
@@ -51,25 +55,27 @@ def sample(rng, w):
     assert not np.isnan(w).any() and np.isfinite(w).any(), w
     c = np.cumsum(np.exp(w - w.max())); return min(int(np.searchsorted(c, rng.random() * c[-1], side="right")), len(w) - 1)
 
-def variants(e, X, ctx=None, cap=16):
+def variants(e, X, ctx=None, cap=16, memo=None):
     """[(values, theta)]: every free constant of e on a small grid chosen by its context (frequency under sin / cos, rate under exp, shift keeping the argument positive)."""
-    o = e[0]
-    if o in ("x", "1"): return [(ev(e, X, None), ())]
-    if o in B: out = [(B[o](a, b), ta + tb) for a, ta in variants(e[1], X, o, cap) for b, tb in variants(e[2], X, o, cap)]
-    elif not free(e): out = [(U[o](v) if o in U else float(e[2]) * v if o == "sc" else float(e[2]) + v, th) for v, th in variants(e[1], X, o, cap)]
+    o = e[0]; memo = {} if memo is None else memo; rec = lambda c, ctx: variants(c, X, ctx, cap, memo)
+    if (e, ctx) in memo: return memo[e, ctx]
+    if o in ("x", "1"): out = [(ev(e, X, None), ())]
+    elif o in B: out = [(B[o](a, b), ta + tb) for a, ta in rec(e[1], o) for b, tb in rec(e[2], o)]
+    elif not free(e): out = [(U[o](v) if o in U else float(e[2]) * v if o == "sc" else float(e[2]) + v, th) for v, th in rec(e[1], o)]
     else:
         out = []
-        for v, th in variants(e[1], X, ctx, cap):
+        for v, th in rec(e[1], ctx):
             r, m = np.ptp(v) + 1e-12, np.median(np.abs(v)) + 1e-12
             cs = [k * m for k in (.01, .03, .1, .2, .3, .5, 1, 2, 3, 10)] + [-k * v.min() for k in (.3, .6, .9, .97) if v.min() > 0] if o == "sh" else \
                 np.arange(.25, 8.01, .25) * np.pi / r if ctx in ("sin", "cos") else [s * k / r for s in (1, -1) for k in (.25, .5, 1, 2, 4, 8)] if ctx == "exp" else [s * k for s in (1, -1) for k in (.1, .3, 1, 3)]
             out += [(c * v, (c, *th)) if o == "sc" else (c + v, (c, *th)) for c in cs if o == "sc" or (v + c > 0).all()]
     out = [(v, th) for v, th in out if np.isfinite(v).all() and np.abs(v).max() < 1e12]
-    return out if len(out) <= cap else [out[i] for i in sorted(np.random.default_rng(len(out)).choice(len(out), cap, replace=False))]
+    memo[e, ctx] = out if len(out) <= cap else [out[i] for i in sorted(np.random.default_rng(len(out)).choice(len(out), cap, replace=False))]; return memo[e, ctx]
 
 def grammar(vs, level):
-    """Shallow trees from the graph's own node types over variables vs. level 0: unary + products; 1: depth 1; 2: depth 2; levels 1, 2 add ln(.) and ln(. + c) on top."""
+    """Shallow trees from the graph's own node types over variables vs. level -1: leaves; 0: unary + products; 1: depth 1; 2: depth 2; levels 1, 2 add ln(.) and ln(. + c) on top."""
     L0 = [("x", j) for j in vs]; C0 = [("sc", a) for a in L0]; A = ("add", "sub", "mul", "div")
+    if level < 0: return L0
     pair = lambda b, P, Q: [(b, a, c) for a in P for c in Q if (repr(a) < repr(c) if b in COMM else a != c)]
     L1u = [(u, a) for u in U for a in L0] + [(u, c) for u in ("sin", "cos", "exp") for c in C0]
     if level == 0: return L0 + L1u + pair("mul", L0, L0)
@@ -80,14 +86,17 @@ def grammar(vs, level):
     G = G + [("ln", g) for g in G if g[0] != "exp"] + [("ln", ("sh", g)) for g in G]
     return [e for e in dict.fromkeys(map(canon, G)) if nth(e) <= 2]
 
+def fkey(v):  # fingerprint of a column up to a + b * column (None: constant or not finite)
+    f = v - v.mean(); m = f[np.argmax(np.abs(f))]; return np.round(f / m, 7).tobytes() if np.isfinite(v).all() and abs(m) > 1e-9 * (1 + np.abs(v).max()) else None
 def library(X, vs, level, cap):
-    """Every grammar tree x constant grid, finite on the data, deduped up to a + b * column on data + 16 extra points (cheapest kept). -> [(tree, theta, column, bits)]"""
+    """Every grammar tree x constant grid, finite on the data, deduped up to a + b * column on 32 data + 16 extra points (cheapest kept).
+    -> [(tree, theta, column, bits)], {fingerprint: cheapest constant-free tree}, the fingerprint points"""
     N, p = X.shape; P = np.r_[X, np.random.default_rng(0).uniform(X.min(0), X.max(0), (16, p))]; keep = {}; fp = np.r_[:min(N, 32), N:N + 16]
+    memo = {}
     for b, e in sorted(((bits([e], p), e) for e in grammar(vs, level)), key=lambda t: t[0]):
-        for v, th in variants(e, P, cap=cap):
-            f = v[fp] - v[fp].mean(); m = f[np.argmax(np.abs(f))]
-            if abs(m) > 1e-9 * (1 + np.abs(v).max()): keep.setdefault(np.round(f / m, 7).tobytes(), (e, th, v[:N], b))
-    return list(keep.values())
+        for v, th in variants(e, P, None, cap, memo):
+            if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, v[:N], b))
+    return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
 
 class State:
     def __init__(s, top, trees, lev, lpr, v): s.top, s.trees, s.lev, s.lpr, s.v, s.lp = top, trees, lev, lpr, v, lev + lpr
@@ -96,16 +105,16 @@ class State:
 
 class Model:
     def __init__(s, X, y, noise="normal"):
-        s.X, s.y, s.noise, s.cache, s.th0 = X, np.asarray(y, float), noise, {}, {}; s.N, s.p = N, p = X.shape
+        s.X, s.y, s.noise, s.cache, s.th0, s.rep = X, np.asarray(y, float), noise, {}, {}, {}; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
             lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi * s.zz) - np.log(N) / 2 - (np.log(s.y).sum() if noise == "lognormal" else 0)
     # ---------------- exact target: log evidence of a structure (closed form or LM + Laplace), log prior, cache
-    def work(s, top):  # weights and working response in which the mean is (nearly) linear: fast scores and LM starts
-        y = s.y; m = np.maximum(y, 1e-6 * np.abs(y).max()) if s.noise == "normal" else y + .5 * (s.noise == "poisson")
-        w, t = {("normal", 0): (1 + 0 * y, y), ("normal", 1): (m * m, np.log(m)), ("lognormal", 0): (y ** -2., y), ("lognormal", 1): (1 + 0 * y, s.z),
-                ("poisson", 0): (1 / m, y), ("poisson", 1): (m, np.log(m))}[s.noise, top]; return w, t
+    def work(s, top, mu=None):  # IRLS weights and working response around a pilot mean (default: y itself): there the mean is linear; fast scores, LM starts
+        y = s.y; m = np.maximum(y if mu is None else mu, 1e-6 * np.abs(y).max()) if s.noise == "normal" else (y + .5 * (s.noise == "poisson") if mu is None else mu)
+        return {("normal", 0): (1 + 0 * y, y), ("normal", 1): (m * m, np.log(m) + (y - m) / m), ("lognormal", 0): (m ** -2., m * (1 + s.z - np.log(m))),
+                ("lognormal", 1): (1 + 0 * y, s.z), ("poisson", 0): (1 / m, y), ("poisson", 1): (m, np.log(m) + (y - m) / m)}[s.noise, top]
     def res(s, top, eta):
         mu = np.exp(np.minimum(eta, 700)) if top else eta
         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
@@ -113,16 +122,23 @@ class Model:
     def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
-    def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.c_[np.ones(len(X)), *[ev(e, X, it) for e in trees]]
-    def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian
-        K = len(trees); D0 = s.design(trees, th0); f = lambda v: s.res(top, s.design(trees, v[1 + K:]) @ v[:1 + K])
-        if not (np.isfinite(D0).all() and np.abs(D0).max() < 1e12): return -INF, None, None
-        w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D0 * sw[:, None], t * sw, rcond=None)[0], th0]; J = D0
-        if len(th0) or (s.noise, top) not in (("normal", 0), ("lognormal", 1)):
-            r = least_squares(f, v, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)); v, J = r.x, r.jac
-        rr = f(v); nJ = np.linalg.norm(J, axis=0)
+    def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
+    def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
+        K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
+        if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
+        def des(th):  # only the columns with free constants change
+            for k in var: D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
+            return D
+        f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
+        def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
+            c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
+            for i in range(n): t2 = th.copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i] += hi; J[:, 1 + K + i] = g * (des(t2) @ c - eta) / hi
+            return J
+        w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
+        if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
+        rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + len(th0)) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + BITS["exp"] * top + bits(trees, s.p))
     def init(s, e):  # default constants of a tree: the grid variant most correlated with the response
@@ -134,7 +150,177 @@ class Model:
         """Cached exact log posterior of a structure. items: [(tree, constants or None)] in any order (canonical sorted multiset made here)."""
         items = sorted(items, key=lambda t: repr(t[0])); trees = tuple(e for e, _ in items); k = (top, trees)
         if k not in s.cache:
-            th0 = [s.init(e) if th is None else th for e, th in items]
-            lev, v, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if all(th is not None for th in th0) else (-INF, None, None)
+            th0 = [s.init(e) if th is None else th for e, th in items]  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+            ok = all(th is not None for th in th0) and all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees)
+            lev, v, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if ok else (-INF, None, None)
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
         return s.cache[k]
+    def polish(s, st):  # greedy: replace a free constant by a nearby small rational where that raises the exact log posterior
+        while True:
+            best, it = st, st.items()
+            for k, (e, th) in enumerate(it):
+                for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
+                    for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0}:
+                        if abs(r - th[i]) < .05 * abs(th[i]):
+                            e2 = sub(e, q, (*sub(e, q), r)); c = s.state(st.top, [x if j != k else (canon(e2), th[:i] + th[i + 1:] if canon(e2) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
+            if best is st: return st
+            st = best
+    # ---------------- pool of shallow trees (leaves + screened library) and working-space Grams: fast scores for proposals only
+    def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
+    def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
+        if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
+        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+    def build(s, vs=None, level=None, keep=600, T=300):
+        p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level
+        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+        s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .9 else (0,)), {}, T; Phi, lb = np.array([l[2] for l in ents]), np.array([l[3] for l in ents])
+        def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
+        def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
+        [space(t) for t in s.tops]
+        sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist())
+        for t in s.tops if len(ents) > keep else ():  # screen: best |corr| with the working response and with residuals after strong / cheap single columns
+            A = s.cen(t, Phi); A /= np.linalg.norm(A, axis=1)[:, None] + 1e-300; r0 = s.W[t].tc; c0 = A @ r0; per, n = {}, 0
+            R = [r0] + [r0 - c0[j] * A[j] for j in [*np.argsort(-np.abs(c0))[:20], *np.argsort(lb, kind="stable")[:30]]]
+            for i in np.argsort(-(np.max([np.abs(A @ (r / np.linalg.norm(r))) for r in R], 0) * np.sqrt(s.N) - LN2 * lb / 4)):
+                per[ents[i][0]] = per.get(ents[i][0], 0) + 1
+                if per[ents[i][0]] <= 4: sel.add(int(i)); n += 1
+                if n >= keep // 3: break
+        E = [ents[i] for i in sorted(sel)]; n0 = len(E)
+        for t in s.tops:  # one refined variant per tree with constants and top: the constants of its exact single-root fit (fast scores of singles become near exact)
+            Pc = s.cen(t, np.array([l[2] for l in E[:n0]])); g = np.nan_to_num((Pc @ s.W[t].tc) ** 2 / (Pc ** 2).sum(1)); best = {}
+            for i in np.argsort(g): best[E[i][0]] = i
+            for e, i in best.items():
+                if E[i][1] and np.isfinite((st := s.state(t, [(e, E[i][1])])).lev): th = tuple(st.v[2:]); E.append((e, th, ev(e, s.X, iter(th)), E[i][3]))
+        E.sort(key=lambda l: repr(l[0])); Phi, lb = np.array([l[2] for l in E]), np.array([l[3] for l in E]); o = slice(None)
+        s.pt = list(dict.fromkeys(l[0] for l in E)); s.tix = {e: j for j, e in enumerate(s.pt)}; s.tid = np.array([s.tix[l[0]] for l in E])
+        s.starts = np.searchsorted(s.tid, np.arange(len(s.pt))); s.ends = np.r_[s.starts[1:], len(E)]
+        s.pth, s.bE, s.nE = [l[1] for l in E], lb, np.array([len(l[1]) for l in E]); s.eix = {e: int(s.starts[j]) for e, j in s.tix.items() if not nth(e)}
+        s.I, Iw = {}, []
+        for t in s.tops:  # screen per top: fast scores of singles and pairs; second pass around the best exact fit (IRLS pilot); best entries rescored exactly
+            for pas in (1,) if (s.noise, t) in (("normal", 0), ("lognormal", 1)) else (0, 1):
+                gram(t); s.I[t] = I = s.tables(t, s.state(t, []), 1.); w = np.r_[I[2], I[3].ravel()]; top = np.r_[np.argsort(-I[2])[:20], len(I[2]) + np.argsort(-I[3].ravel())[:20]]
+                ex = [s.state(*s.dec(i, t)) for i in top]; b = max(ex, key=lambda st: st.lp); K = len(b.trees)
+                eta = s.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K] if np.isfinite(b.lp) else None  # refresh the pilot only if it fits well (IRLS is local)
+                if pas == 0 and eta is not None and (r := s.res(t, eta)) @ r < .01 * s.zz * (1 if s.noise != "poisson" else s.N / s.zz): space(t, np.exp(np.minimum(eta, 700)) if t else eta)
+            lp = np.array([st.lp for st in ex]); ok = np.isfinite(lp); w = w + (np.median((lp - w[top])[ok]) if ok.any() else 0); w[top] = np.where(ok, lp, -INF); Iw.append(w)
+        s.Iw = np.concatenate(Iw); s.Ioff = dict(zip(s.tops, np.cumsum([0] + [len(w) for w in Iw])))
+        s.Ipos = {t: {s.pt[j]: a for a, j in enumerate(I[0])} for t, I in s.I.items()}
+    def proj(s, t, st):  # rank-1 statistics of every pool entry against the current roots (columns at their fitted constants)
+        W, K = s.W[t], len(st.trees); ix = [s.eix.get(e, -1) for e in st.trees]
+        if K and min(ix) >= 0: PF, A, fz = W.G[:, ix], W.G[np.ix_(ix, ix)], W.xy[ix]  # constant-free pool roots: Gram lookups
+        else: Fc = s.cen(t, s.design(st.trees, st.v[1 + K:])[:, 1:].T); PF, A, fz = W.Pc @ Fc.T, Fc @ Fc.T, Fc @ W.tc
+        Ai = np.linalg.inv(A); b = Ai @ fz; U = PF @ Ai; c = W.xy - PF @ b; d = W.gd - (U * PF).sum(1)
+        return fz @ b, b, np.diag(Ai), U, c, np.where(d > 1e-8 * W.gd, d, np.nan), PF
+    def nbr(s, st, beta):
+        """Fast log scores of every neighbour: add a pool tree (nT), delete a pool root (Kp), swap a pool root for a pool tree (Kp x nT); best grid variant per tree."""
+        t, K = st.top, len(st.trees); n0 = len(st.v) - 1 - K; R, b, ai, U, c, d, _ = s.proj(t, st); g = c * c / d
+        kp = [k for k, e in enumerate(st.trees) if e in s.tix and st.trees.count(e) == 1]; bk, nk = s.bE[s.starts[[s.tix[st.trees[k]] for k in kp]]] if kp else np.zeros(0), np.array([nth(st.trees[k]) for k in kp])
+        pr = lambda dK, db: gammaln(K + dK + 1) - LN2 * (K + dK + db)
+        add = beta * s.pre(t, R + g, K + 1 + n0 + s.nE) + pr(1, s.bE)
+        dele = beta * s.pre(t, R - b[kp] ** 2 / ai[kp], K - 1 + n0 - nk) + pr(-1, -bk)
+        sw = beta * s.pre(t, R + g[:, None] - (b[kp] - U[:, kp] * (c / d)[:, None]) ** 2 / (ai[kp] + U[:, kp] ** 2 / d[:, None]), K + n0 + s.nE[:, None] - nk) + pr(0, s.bE[:, None] - bk)
+        E = np.nan_to_num(np.c_[add, sw], nan=-INF); E[np.isin(s.tid, [s.tix[e] for e in st.trees if e in s.tix])] = -INF; Tm = np.maximum.reduceat(E, s.starts, 0)
+        return np.r_[Tm[:, 0], np.nan_to_num(dele, nan=-INF), Tm[:, 1:].T.ravel()], beta * s.pre(t, R, K + n0) + pr(0, 0), E, kp
+    def tables(s, t, rest, beta):
+        """Fast scores of every single tree (s1) and pair (s2) among the T best pool trees to join the roots `rest`. -> tree ids, entry ids, s1, s2"""
+        K = len(rest.trees); n0 = len(rest.v) - 1 - K; R, b, ai, U, c, d, PF = s.proj(t, rest)
+        e1 = np.nan_to_num(beta * s.pre(t, R + c * c / d, K + 1 + n0 + s.nE) - LN2 * s.bE, nan=-INF); e1[np.isin(s.tid, [s.tix[e] for e in rest.trees if e in s.tix])] = -INF
+        m1 = np.maximum.reduceat(e1, s.starts); Tt = np.sort(np.argsort(-m1)[:s.T]); Tt = Tt[np.isfinite(m1[Tt])]; en = np.array([s.starts[j] + np.argmax(e1[s.starts[j]:s.ends[j]]) for j in Tt], int)
+        C = s.W[t].G[np.ix_(en, en)] - U[en] @ PF[en].T; dg, cc = d[en], c[en]; den = np.outer(dg, dg) - C * C
+        Ex = (np.outer(cc * cc, dg) + np.outer(dg, cc * cc) - 2 * np.outer(cc, cc) * C) / den; nb = s.nE[en][:, None] + s.nE[en], s.bE[en][:, None] + s.bE[en]
+        s2 = beta * s.pre(t, R + Ex, K + 2 + n0 + nb[0]) - LN2 * nb[1] + lgamma(K + 3) - LN2 * (K + 3); s2[~(den > 1e-6 * np.outer(dg, dg)) | np.tri(len(en), dtype=bool)] = -INF
+        return Tt, en, m1[Tt] + lgamma(K + 2) - LN2 * (K + 2), np.nan_to_num(s2, nan=-INF)
+    # ---------------- moves (each an MH kernel on the exact target; ch.mh takes log q(reverse) - log q(forward))
+    def informed(s, ch):  # locally informed add / delete / swap over the pool (Barker weights of the fast scores)
+        st, be = ch.st, ch.beta; nb, cur, E, kp = s.nbr(st, be); lw = -np.logaddexp(0, cur - nb); nT, Kp = len(s.pt), len(kp)
+        if not np.isfinite(lw).any(): return
+        i = sample(ch.rng, lw); j, col, out = (i, 0, None) if i < nT else (None, 0, kp[i - nT]) if i < nT + Kp else ((i - nT - Kp) % nT, 1 + (i - nT - Kp) // nT, kp[(i - nT - Kp) // nT])
+        new = [x for k, x in enumerate(st.items()) if k != out]
+        if j is not None: new.append((s.pt[j], s.pth[s.starts[j] + int(np.argmax(E[s.starts[j]:s.ends[j], col]))]))
+        st2 = s.state(st.top, new)
+        if st2.lev == -INF: return
+        nb2, cur2, _, kp2 = s.nbr(st2, be); lw2 = -np.logaddexp(0, cur2 - nb2); jo = s.tix[st.trees[out]] if out is not None else None
+        r2 = [st2.trees[k] for k in kp2].index(s.pt[j]) if j is not None else None; i2 = jo if j is None else nT + r2 if out is None else nT + len(kp2) + r2 * nT + jo
+        ch.mh(st2, lw2[i2] - logsumexp(lw2) - lw[i] + logsumexp(lw))
+    def block(s, ch):  # replace 2 pool roots by a pair, 1 by a pair, or 2 by 1, drawn from the fast pair / single table given the other roots
+        st = ch.st; r, z = [(2, 2), (1, 2), (2, 1)][ch.rng.integers(3)]; kp = [k for k, e in enumerate(st.trees) if e in s.tix and st.trees.count(e) == 1]
+        if len(kp) < r: return
+        out = ch.rng.choice(kp, r, replace=False); rest = s.state(st.top, [x for k, x in enumerate(st.items()) if k not in out])
+        if rest.lev == -INF: return
+        Tt, en, s1, s2 = s.tables(st.top, rest, ch.beta); pos = {int(j): a for a, j in enumerate(Tt)}; old = sorted(pos.get(s.tix[st.trees[k]], -1) for k in out)
+        lq = lambda a: s1[a[0]] - logsumexp(s1) if len(a) == 1 else s2[a[0], a[1]] - logsumexp(s2); tab = s1 if z == 1 else s2.ravel()
+        if old[0] < 0 or not np.isfinite(tab).any(): return
+        i = sample(ch.rng, tab); new = [i] if z == 1 else sorted(divmod(i, len(Tt))); st2 = s.state(st.top, rest.items() + [(s.pt[Tt[a]], s.pth[en[a]]) for a in new])
+        ch.mh(st2, lq(old) - lq(new) + log(comb(len(kp), r)) - log(comb(len(kp) - r + z, z)))
+    def screen(s, ch):  # independence proposal of a whole state: (1 - EPS) the precomputed screen over (top, 1 or 2 pool roots) + EPS the prior
+        st, rng = ch.st, ch.rng; Z = logsumexp(s.Iw)
+        def q(x):
+            a = sorted(s.Ipos[x.top].get(e, -1) for e in x.trees); n = len(s.I[x.top][0]); K = len(a)
+            lw = s.Iw[s.Ioff[x.top] + (a[0] if K == 1 else n + a[0] * n + a[1])] - Z if K in (1, 2) and a[0] >= 0 else -INF
+            return np.logaddexp(log(1 - EPS) + lw, log(EPS) - log(len(s.tops)) - LN2 * (K + 1) + lgamma(K + 1) - sum(lgamma(x.trees.count(e) + 1) for e in set(x.trees)) + sum(s.lp0(e, DMAX) for e in x.trees))
+        st2 = s.state(s.tops[rng.integers(len(s.tops))], [(canon(s.draw0(rng, DMAX)), None) for _ in range(rng.geometric(.5) - 1)]) if rng.random() < EPS else s.state(*s.dec(sample(rng, s.Iw)))
+        ch.mh(st2, q(st) - q(st2))
+    def dec(s, i, t=None):  # screen index (global, or local to top t) -> (top, items)
+        if t is None: t = max(t for t in s.tops if s.Ioff[t] <= i); i -= s.Ioff[t]
+        Tt, en, _, _ = s.I[t]
+        return t, [(s.pt[Tt[a]], s.pth[en[a]]) for a in ([i] if i < len(Tt) else divmod(i - len(Tt), len(Tt)))]
+    def lp0(s, e, d):  # log density of the proper tree prior used as a proposal: symbols ~ 2^-bits, leaves only at depth budget 0; canonical class
+        o, Z = e[0], .75 + ZOP * (d > 0)
+        if o in ("x", "1"): return log(.5 / s.p / Z) if o == "x" else log(.25 / Z)
+        if d == 0 or len(e) > 2 and o in ("sc", "sh"): return -INF
+        return -LN2 * BITS[o] - log(Z) + sum(s.lp0(c, d - 1) for c in kids(e)) + LN2 * (o in COMM and e[1] != e[2])
+    def draw0(s, rng, d):
+        u = rng.random() * (.75 + ZOP * (d > 0))
+        if u < .75: return ("x", int(rng.integers(s.p))) if u < .5 else ("1",)
+        o = OPS[sample(rng, np.array([-LN2 * BITS[o] for o in OPS]))]; return (o, *[s.draw0(rng, d - 1) for _ in range(2 if o in B else 1)])
+    def indep(s, ch):  # replace / add / delete one root; new root ~ (1 - EPS) screen + EPS prior: the library is a proposal, not a truncation
+        st, rng = ch.st, ch.rng; K = len(st.trees); Tt, en, s1, _ = s.I[st.top]; L = s1 - logsumexp(s1); P = s.Ipos[st.top]; mode = rng.integers(3)
+        q = lambda e: np.logaddexp(log(1 - EPS) + (L[P[e]] if e in P else -INF), log(EPS) + s.lp0(e, DMAX))
+        if K == 0 and mode != 1: return
+        k = int(rng.integers(K)) if mode != 1 else None; old = st.trees[k] if mode != 1 else None; new = [x for j, x in enumerate(st.items()) if j != k]
+        if mode < 2:
+            a = None if rng.random() < EPS else sample(rng, L); e, th = (canon(s.draw0(rng, DMAX)), None) if a is None else (s.pt[Tt[a]], s.pth[en[a]]); new.append((e, th))
+        st2 = s.state(st.top, new); c, c2 = st.trees.count, st2.trees.count
+        ch.mh(st2, log(c2(e)) + q(old) - log(c(old)) - q(e) if mode == 0 else log(c2(e) / (K + 1)) - q(e) if mode == 1 else q(old) - log(c(old) / K))
+    def qedit(s, e, e2):  # log prob that regrowing one subtree of e (uniform node, new subtree from the prior) gives the canonical tree e2
+        P = nodes(e); X = {sub(e2, q) for q in nodes(e2)}
+        return logsumexp([s.lp0(x, DMAX - len(q)) for q in P for x in X if canon(sub(e, q, x)) == e2] or [-INF]) - log(len(P))
+    def edit(s, ch):  # regrow a random subtree of a random root from the prior
+        st, rng = ch.st, ch.rng; K = len(st.trees)
+        if K == 0: return
+        k = int(rng.integers(K)); e = st.trees[k]; P = nodes(e); q = P[rng.integers(len(P))]
+        if len(q) > DMAX: return
+        e2 = canon(sub(e, q, s.draw0(rng, DMAX - len(q)))); st2 = s.state(st.top, [x if j != k else (e2, None) for j, x in enumerate(st.items())])
+        ch.mh(st2, log(st2.trees.count(e2)) + s.qedit(e2, e) - log(st.trees.count(e)) - s.qedit(e, e2))
+    def wrap(s, ch):  # wrap / unwrap the output in the exp node (top), or any node of a root in a unary node
+        st, rng = ch.st, ch.rng; K = len(st.trees); k, up = int(rng.integers(K + 1)), rng.random() < .5
+        if k == K: return ch.mh(s.state(1 - st.top, st.items()), 0.) if up != st.top and 1 - st.top in s.tops else None
+        e = st.trees[k]; un = lambda e: [q for q in nodes(e) if sub(e, q)[0] in U]; Q = nodes(e) if up else un(e)
+        if not Q: return
+        q = Q[rng.integers(len(Q))]; e2 = canon(sub(e, q, (list(U)[rng.integers(len(U))], sub(e, q)) if up else sub(e, q)[1])); lo, hi = (e, e2) if up else (e2, e)
+        lw = log(sum(canon(sub(lo, q, (u, sub(lo, q)))) == hi for q in nodes(lo) for u in U) / len(nodes(lo)) / len(U)); lu = log(sum(canon(sub(hi, q, sub(hi, q)[1])) == lo for q in un(hi)) / len(un(hi)))
+        st2 = s.state(st.top, [x if j != k else (e2, None) for j, x in enumerate(st.items())]); ch.mh(st2, log(st2.trees.count(e2) / st.trees.count(e)) + (lu - lw if up else lw - lu))
+
+class Chain:
+    def __init__(s, st, beta, seed): s.st, s.beta, s.rng, s.acc, s.mv = st, beta, np.random.default_rng(seed), {}, None
+    def mh(s, st2, lq):
+        ok = np.log(s.rng.random()) < s.beta * (st2.lev - s.st.lev) + st2.lpr - s.st.lpr + lq; s.acc[s.mv] = s.acc.get(s.mv, 0) + (ok and st2 is not s.st)
+        if ok: s.st = st2
+
+def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
+
+def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=5, seed=0, mv=MOVES, init=None, **kw):
+    """-> model (cache = every scored structure), per-chain traces of the cold state. Even chains start at the screen's best state, odd ones at the empty graph.
+    p > 12: stage 1 on the leaves only, stage 2 adds the shallow library over the variables in the chains' states (the pool is a proposal; the target never changes)."""
+    m = Model(X, y, noise); names, pm = list(mv), np.array(list(mv.values())) / sum(mv.values()); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12
+    for stage in range(1 + big):
+        m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(vs=sorted(set().union(*[xvars(e) for l in L for e in l[0].st.trees])))))
+        L = L or [[Chain(init or (m.state(*m.dec(int(np.argmax(m.Iw)))) if c % 2 == 0 else m.state(0, [])), b, (seed, c, i)) for i, b in enumerate(betas)] for c in range(chains)]
+        for c, l in enumerate(L):
+            for it in range(sweeps):
+                for ch in l:
+                    for _ in range(steps): ch.mv = names[ch.rng.choice(len(names), p=pm)]; getattr(m, ch.mv)(ch)
+                for i in range(len(l) - 1):
+                    if np.log(l[0].rng.random()) < (l[i].beta - l[i + 1].beta) * (l[i + 1].st.lev - l[i].st.lev): l[i].st, l[i + 1].st = l[i + 1].st, l[i].st
+                tr[c].append(l[0].st)
+    m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; return m, tr

@@ -1,3 +1,3 @@
-{"suite": "check13", "target": "allometric 3.4 M^0.75", "truth_lp": -462.4, "old_map_lp": -467.6, "truth_minus_old": 5.2, "truth_fit": [1.226686126438254, 0.7491593893115003]}
-{"suite": "check13", "target": "Michaelis-Menten 2 S/(0.5 + S)", "truth_lp": 659.8, "old_map_lp": 653.6, "truth_minus_old": 6.2, "truth_fit": [1.384836996888489, -0.9980964762307803, 2.0005616060344535]}
-{"suite": "check13", "target": "Arrhenius 5 exp(-4/T)", "truth_lp": 517.04, "old_map_lp": 510.45, "truth_minus_old": 6.59, "truth_fit": [1.6082148107542558, -3.9956794736761077]}
+{"suite": "check13", "target": "allometric 3.4 M^0.75", "truth_lp": -465.09, "old_map_lp": -471.63, "truth_minus_old": 6.54, "truth_fit": [1.226686126411272, 0.7491593893187718]}
+{"suite": "check13", "target": "Michaelis-Menten 2 S/(0.5 + S)", "truth_lp": 654.42, "old_map_lp": 645.54, "truth_minus_old": 8.89, "truth_fit": [1.3848370360301279, -0.9980964944841413, 2.0005616613043475]}
+{"suite": "check13", "target": "Arrhenius 5 exp(-4/T)", "truth_lp": 514.35, "old_map_lp": 505.07, "truth_minus_old": 9.28, "truth_fit": [1.608214810825506, -3.9956794739559047]}
