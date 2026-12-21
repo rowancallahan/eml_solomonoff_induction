@@ -299,3 +299,12 @@
 {"suite": "poisson", "case": "exp1|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.9030149657360794, "secs": 131.0, "expr": "4.0744828503387*x1"}
 {"suite": "poisson", "case": "exp1|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.768471640609732, "secs": 120.9, "expr": "exp(x1)"}
 {"suite": "poisson", "case": "exp2|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.2508200422984961, "secs": 120.8, "expr": "2.6062384 - x2"}
+{"suite": "poisson", "case": "exp2|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.7802672459677453, "secs": 120.8, "expr": "exp(x1*exp(-x2))"}
+{"suite": "poisson", "case": "inter|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.565561351592841, "secs": 120.4, "expr": "exp(sqrt(x1)*x2)"}
+{"suite": "poisson", "case": "inter|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.8628909487021367, "secs": 121.3, "expr": "exp(sqrt(x1)*sqrt(x2))"}
+{"suite": "poisson", "case": "mm|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.8480957281197898, "secs": 120.4, "expr": "x1 + 2.736345"}
+{"suite": "poisson", "case": "mm|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.8142998803995181, "secs": 120.8, "expr": "x1 + 2.6646013"}
+{"suite": "poisson", "case": "hill2|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.9753749081986511, "secs": 120.4, "expr": "x1*(6.044153 - x1)"}
+{"suite": "poisson", "case": "hill2|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.7223483580877939, "secs": 121.0, "expr": "3.3003974*x1"}
+{"suite": "poisson", "case": "linoff|100", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.9351046501721526, "secs": 120.4, "expr": "exp(x1) + 1.6685663"}
+{"suite": "poisson", "case": "linoff|1000", "seed": 0, "method": "pysr_pois", "exact": 0, "r2": 0.9279382269249508, "secs": 121.0, "expr": "exp(x1) + 1.9538625"}

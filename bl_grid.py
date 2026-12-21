@@ -118,9 +118,6 @@ def run(shard):
     only = os.environ.get("ONLY", "").split(",")  # ONLY=m1,m2 restricts the worker to these methods (macro needs 4-20 GB: run it alone)
     for j in [j for i, j in enumerate(jobs) if i % n == k and j not in done and (only == [""] or j[3] in only)]: print(json.dumps(job(*j)), flush=True)
 
-if __name__ == "__main__":
-    if sys.argv[1] == "run": run(sys.argv[2])
-    else: globals()[sys.argv[1]]()
 
 def table():  # markdown: per suite, rows = cases (seeds pooled), cell = exact/runs and median test R^2; last row = suite total and median secs
     import pandas as pd
@@ -130,3 +127,7 @@ def table():  # markdown: per suite, rows = cases (seeds pooled), cell = exact/r
         cell = lambda g: f"{g.exact.sum()}/{len(g)}, {g.r2.median():.3f}"
         for c, g in d.groupby("case", sort=False): print(f"| {c} | " + " | ".join(cell(g[g.method == m]) if (g.method == m).any() else "–" for m in ms) + " |")
         print("| **total** | " + " | ".join(f"**{cell(d[d.method == m])}**, {d[d.method == m].secs.median():.0f} s" for m in ms) + " |")
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run": run(sys.argv[2])
+    else: globals()[sys.argv[1]]()
