@@ -13,9 +13,9 @@ noncomputable def G : Model (Fin 2) := ⟨(((-23 : ℝ) / 25) + ((-1 : ℝ) * Re
     (((((-1 : ℝ) / 2) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-2 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((2 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
-    G.evalLog x = ((x 1 ^ (1 : ℕ))⁻¹ * Real.exp (((-23 : ℝ) / 25) + (((-1 : ℝ) / 2) * (x 0 ^ (2 : ℕ)) * (x 1 ^ (2 : ℕ))⁻¹))) := by
+    G.evalLog x = ((x 1 ^ (1 : ℕ))⁻¹ * Real.exp ((((-23 : ℝ) / 25) + (((-1 : ℝ) / 2) * (x 0 ^ (2 : ℕ)) * (x 1 ^ (2 : ℕ))⁻¹)))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.WideI62NormalThSigRel0

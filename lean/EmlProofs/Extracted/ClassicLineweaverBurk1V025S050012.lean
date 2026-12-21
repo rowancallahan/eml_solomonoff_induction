@@ -13,9 +13,9 @@ noncomputable def G : Model (Fin 1) := ⟨((-2 : ℝ) / 3),
     ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin ((((1 : ℝ) / 2) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalLog x = ((x 0 ^ (1 : ℕ))⁻¹ * (((1 : ℝ) / 2) + x 0) * Real.exp ((-2 : ℝ) / 3)) := by
+    G.evalLog x = ((x 0 ^ (1 : ℕ))⁻¹ * (((1 : ℝ) / 2) + x 0) * Real.exp (((-2 : ℝ) / 3))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.ClassicLineweaverBurk1V025S050012

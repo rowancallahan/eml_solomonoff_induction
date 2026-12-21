@@ -1,24 +1,9 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:52: error: Application type mismatch: The argument
-  x
-has type
-  Fin 3 → ℝ
-but is expected to have type
-  ℝ
-in the application
-  Real.log x
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:92: error: Application type mismatch: The argument
-  x
-has type
-  Fin 3 → ℝ
-but is expected to have type
-  ℝ
-in the application
-  Real.log x
 /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness
 /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:101: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:105: error: unsolved goals
 x : Fin 3 → ℝ
 h0 : 0 < x 0
 h1 : 0 < x 1
 h2 : 0 < x 2
-⊢ -(Real.exp (Real.log (Real.log (x 2))) * 6348) + Real.exp (Real.log (Real.log (x 1))) * 6624 = sorry () * 276
+⊢ -(Real.exp (Real.log (Real.log (x 2))) * 23) + Real.exp (Real.log (Real.log (x 1))) * 24 =
+    -(Real.log (x 2) * 23) + Real.log (x 1) * 24

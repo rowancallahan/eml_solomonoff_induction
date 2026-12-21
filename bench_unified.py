@@ -265,7 +265,7 @@ def to_lean_json(g, fam, bs, R):
     def lin(*ts):
         o = {}
         for c, a in ts:
-            for k, v in a.items(): o[k] = sp.nsimplify(o.get(k, 0) + c * v)
+            for k, v in a.items(): o[k] = sp.expand(o.get(k, 0) + c * v)  # (nsimplify rewrote rational multiples of E as products of prime powers)
         return o
     isc = lambda a: set(a) <= {"1"}
     EXP = lambda a: node(a, {"1": 1})

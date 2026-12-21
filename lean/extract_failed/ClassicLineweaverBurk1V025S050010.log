@@ -1,6 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLineweaverBurk1V025S050010.lean:16:118: error: unsolved goals
-x : Fin 1 → ℝ
-h0 : 0 < x 0
-⊢ Real.exp (Real.exp 1 * (12 / 13)) *
-      Real.exp (2 ^ (173 / 804) * 3 ^ (79 / 402) * 5 ^ (160 / 201) * 7 ^ (715 / 804) * (-3 / 35)) =
-    1

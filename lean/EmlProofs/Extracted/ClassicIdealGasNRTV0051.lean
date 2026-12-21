@@ -15,6 +15,6 @@ theorem cert (x : Fin 3 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) :
     G.evalId x = (((25 : ℝ) / 3) * x 0 * x 1 * (x 2 ^ (1 : ℕ))⁻¹) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.ClassicIdealGasNRTV0051

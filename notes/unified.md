@@ -40,9 +40,16 @@ Per equation: figures/unified_recovery.png.
 Every recovered model is exported to results/graph_models/*.json (re-export: `REEXPORT=SUITE OUTSUF=_reexport ./par.sh SUITE`, seeded so identical runs; rows in results/unified_*_reexport.jsonl).
 Constants are now snapped to the simplest rational inside the 95% Laplace interval of the noisy-data refit (`laplace_snap` / `rat` in bench_unified.py: J'J of the structure + coefficients, s2 = SSE/(N-k), `limit_denominator` bound 1..2000).
 - **Before (float constants from the noiseless refit): 117/198 certified; 77 of 81 failures had unsnapped 12-digit decimals.**
-- **After: 151/197 certified, 0 floats left in any exported model.** classic 71/98, wide 58/64, autofe 15/18, deep 3/3, single 1/7, ode 3/7.
+- **After snapping: 151/197 certified, 0 floats left in any exported model. After generator fixes: 187/197.**
   (Poisson models are not Laplace-snapped; none were recovered.) 
-- Remaining 46 failures are in the proof generator, not the models: 36 "unsolved goals", 22 type mismatches, positivity side goals (ln / sqrt / sin-cos forms).
+- **Generator fixes (extract_lean.py, 4 small edits; no sorry, no new axioms): 151 -> 187/197.** Causes of the 46 failures:
+  (1) printer precedence, `Real.log x 0` / `Real.sqrt x 0` instead of `Real.log (x 0)` (20 files: every ln/sqrt target);
+  (2) `eml_close` run on a goal `simp` had already closed -> `all_goals eml_close` (9);
+  (3) `log(a/b)` not split, which the closer cannot prove -> `sp.expand_log` on the target equation (12, incl. Henderson-Hasselbalch);
+  (4) exporter bug in bench_unified.to_lean_json: `nsimplify` rewrote rational multiples of E as products of prime powers (2: Kepler, Lineweaver-Burk) -> `expand`.
+- **10 left, not fixable in the generator:** Doppler `x0 x2/(x2 - x1)` (5) and Nernst `x0 (ln x1 - ln x2)` (5) are equal to their graphs only under a side condition on the
+  inputs (c > v, Co > Ci: the log argument of the graph must be positive). The theorem has no such hypothesis, so it is false as stated on all of R+^p.
+  Adding "assume" hypotheses to the JSON schema and having `positivity` use them is the fix; not done.
 - Caveat: a snapped model is the simplest rational equation consistent with the *noisy* data, e.g. `5*x0/7` where the truth is a random real; the certificate is that the graph equals that equation, not that it equals the truth.
 - single and ode lose models where sin / cos / non-exp-log functions appear (`to_lean_json` returns None).
 

@@ -54,7 +54,7 @@ def lean_real(e):
     if e.is_Pow:
         b, n = e.args
         if n == sp.Rational(1, 2):
-            return f"Real.sqrt {lean_real(b)}"
+            return f"Real.sqrt ({lean_real(b)})"
         if n.is_Integer and n > 0:
             return f"({lean_real(b)} ^ ({n} : ℕ))"
         if n.is_Integer and n < 0:
@@ -62,7 +62,7 @@ def lean_real(e):
         return f"({lean_real(b)} ^ {lean_real(n)})"
     fn = {sp.exp: "Real.exp", sp.log: "Real.log", sp.sin: "Real.sin", sp.cos: "Real.cos"}
     if e.func in fn:
-        return f"{fn[e.func]} {lean_real(e.args[0])}"
+        return f"{fn[e.func]} ({lean_real(e.args[0])})"
     raise ValueError(f"no Lean printer for {e}")
 
 
@@ -118,6 +118,7 @@ def build(m):
         assert real, "complex weights: give `equation`"
         g = sp.exp(f) if m["link"] == "log" else f
         eq = sp.simplify(sp.powsimp(sp.expand_log(g, force=True), force=True))
+    eq = sp.expand_log(eq)  # log(a/b) -> log a - log b under the positive-domain assumptions
     return dict(roots=roots, a=lean_real(const(m["a"], [])), eq=eq, real=real, floats=floats, pos=pos)
 
 
@@ -128,7 +129,7 @@ def lean_file(m, b):
     ev = "evalLog" if m["link"] == "log" else "evalId"
     if b["real"]:
         proof = (f"  rw [Model.{ev}, Model.pred_eq _ _ (by eml_ok [G])]\n"
-                 f"  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]\n  eml_close")
+                 f"  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]\n  all_goals eml_close")
     else:
         proof = (f"  simp [Model.{ev}, Model.pred, G, Slot.eval, Slot.const, Slot.var, eml_x_one, Complex.exp_re,\n"
                  f"    Complex.exp_im, Complex.mul_re, Complex.mul_im]\n  ring_nf")

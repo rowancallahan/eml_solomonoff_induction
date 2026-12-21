@@ -1,7 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicKeplerT2piSqrtA3GM0011.lean:15:102: error: unsolved goals
-x : Fin 2 → ℝ
-h0 : 0 < x 0
-h1 : 0 < x 1
-⊢ Real.exp (2 ^ (4 / 275) * 3 ^ (26 / 55) * 5 ^ (111 / 275) * 7 ^ (221 / 275) * (-54 / 1715)) *
-      Real.exp (Real.exp 1 * (56 / 111)) =
-    Real.exp (15 / 17)

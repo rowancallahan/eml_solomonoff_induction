@@ -16,6 +16,6 @@ theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
     G.evalId x = ((((2 : ℝ) / 3) * x 0) + (((-4 : ℝ) / 3) * x 0 * x 1)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.OdeLotkaVolterraX

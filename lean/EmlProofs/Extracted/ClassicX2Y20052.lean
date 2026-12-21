@@ -16,6 +16,6 @@ theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
     G.evalId x = ((x 0 ^ (2 : ℕ)) + (x 1 ^ (2 : ℕ))) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.ClassicX2Y20052

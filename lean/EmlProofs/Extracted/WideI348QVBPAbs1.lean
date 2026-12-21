@@ -13,9 +13,9 @@ noncomputable def G : Model (Fin 4) := ⟨(((-1 : ℝ) / 45) + (((5861 : ℝ) / 
     (((((-127 : ℝ) / 126) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.plus (Slot.plus (Slot.const ((((3 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-1 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {3} (fun j => if j = 3 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 4 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h3 : 0 < x 3) :
-    G.evalLog x = ((x 0 ^ ((127 : ℝ) / 126)) * (x 1 ^ ((127 : ℝ) / 126)) * (x 2 ^ ((70 : ℝ) / 69)) * (x 3 ^ ((-127 : ℝ) / 126)) * Real.exp ((-1 : ℝ) / 45)) := by
+    G.evalLog x = ((x 0 ^ ((127 : ℝ) / 126)) * (x 1 ^ ((127 : ℝ) / 126)) * (x 2 ^ ((70 : ℝ) / 69)) * (x 3 ^ ((-127 : ℝ) / 126)) * Real.exp (((-1 : ℝ) / 45))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.WideI348QVBPAbs1

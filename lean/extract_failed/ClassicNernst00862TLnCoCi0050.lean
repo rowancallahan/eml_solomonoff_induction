@@ -13,9 +13,9 @@ noncomputable def G : Model (Fin 3) := ⟨(0 : ℝ),
     (((((2 : ℝ) / 23) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const ((Real.exp 1 : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 3 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) :
-    G.evalId x = ((((-1 : ℝ) / 12) * x 0 * Real.log x 2) + (((2 : ℝ) / 23) * x 0 * Real.log x 1)) := by
+    G.evalId x = ((((-1 : ℝ) / 12) * x 0 * Real.log (x 2)) + (((2 : ℝ) / 23) * x 0 * Real.log (x 1))) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.ClassicNernst00862TLnCoCi0050

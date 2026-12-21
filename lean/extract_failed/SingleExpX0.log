@@ -1,9 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpX0.lean:15:65: error: Application type mismatch: The argument
-  x
-has type
-  Fin 1 → ℝ
-but is expected to have type
-  ℝ
-in the application
-  Real.exp x
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpX0.lean:18:2: error: `ring_nf` made no progress on the goal

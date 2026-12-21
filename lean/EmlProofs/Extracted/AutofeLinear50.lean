@@ -15,6 +15,6 @@ theorem cert (x : Fin 5 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h
     G.evalId x = ((1 : ℝ) + (((4 : ℝ) / 3) * x 2) + (((5 : ℝ) / 7) * x 0) + (((7 : ℝ) / 5) * x 3)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.AutofeLinear50

@@ -1,7 +1,7 @@
 /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:16:91: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:16:105: error: unsolved goals
 x : Fin 3 → ℝ
 h0 : 0 < x 0
 h1 : 0 < x 1
 h2 : 0 < x 2
-⊢ Real.exp (Real.log (Real.log (x 1) - Real.log (x 2))) = Real.log (x 1 * (x 2)⁻¹)
+⊢ Real.exp (Real.log (Real.log (x 1) - Real.log (x 2))) = Real.log (x 1) - Real.log (x 2)

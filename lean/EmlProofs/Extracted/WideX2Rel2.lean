@@ -15,6 +15,6 @@ theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
     G.evalLog x = (x 0 ^ (2 : ℕ)) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.WideX2Rel2

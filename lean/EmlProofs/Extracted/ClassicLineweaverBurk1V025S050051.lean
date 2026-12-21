@@ -15,6 +15,6 @@ theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
     G.evalId x = (((1 : ℝ) / 2) + (((1 : ℝ) / 4) * (x 0 ^ (1 : ℕ))⁻¹)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
-  eml_close
+  all_goals eml_close
 
 end Eml.Extracted.ClassicLineweaverBurk1V025S050051
