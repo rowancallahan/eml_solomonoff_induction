@@ -69,7 +69,7 @@ def jobs(suite, v):
     if suite == "classic": return [(suite, v, n, l, s) for s in range(3) for l in C.LVL for n in C.T]
     if suite == "wide": return [(suite, v, n, l, s) for s in range(3) for l in ("rel", "abs") for n in BW.T]
     import bench_autofe as A  # p = 5 only (the macro grammar has <= 4 columns), Gaussian truths only, 3 seeds
-    return [(suite, v, n, (5, N, snr), s) for s in range(3) for N in (200, 1000) for snr in (10, 2) for n in A.TRUTHS if n != "poisson-size"]
+    return [(suite, v, n, (5, N, snr), s) for s in range(3) for N in (200,) for snr in (10, 2) for n in A.TRUTHS if n != "poisson-size"]  # N = 1000 needs > 3 GB per worker: N = 200 only
 
 VARS = ["base", "eml", "std", "flat", "pure", "pure0"]
 def load(suite):
