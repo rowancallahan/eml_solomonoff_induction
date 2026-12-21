@@ -221,6 +221,12 @@ Poisson suite (simulator from branch `poisson`, 3 seeds per cell, exact recovery
 | sp50a | 0/3 | 1/3 |
 | sp50b | 0/3 | 0/3 |
 
+## Why Poisson fell from 21/48 to 18/48 (`results/v2_poisson_lost.jsonl`)
+
+- Three runs were lost, all p = 50, N = 1000: sp50a seed 2, sp50b seeds 1 and 2. In each the true graph (exp top, three leaves) outscores the reported MAP, by 27.3, 13.6 and 44.2 nats: **search misses**.
+- Cause: the `fast` driver. Its first phase (leaves + pairwise products, informed moves only, one temperature, early stop when the chains agree) stopped at `exp: mul(x1, x2) + x1 + x3`, `exp: mul(x22, x8) + x39` and `exp: x39 + x8`, and no deeper state beat those by 3 nats, so the second phase never ran. A full run (`graph_eml.run`, all moves, two temperatures, 40 sweeps) on the same data returns the truth in all three, with or without the `deep` move. `deep` plays no part.
+- The truth here is itself in the first phase's space, so this is the early stop and the single temperature, not the depth truncation.
+
 # History (earlier code versions; numbers in these sections are not the current ones)
 
 ## Reproducibility and review budget
