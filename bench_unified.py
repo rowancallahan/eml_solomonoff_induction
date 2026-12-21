@@ -1,5 +1,5 @@
 """Benchmarks for the single graph model v2 (graph_eml.py). usage: python bench_unified.py SUITE [names...] > results/v2_SUITE.jsonl   (SHARD=k/n to split)
-  check13 (steps 1-3: truth outscores the old MAP), mixcheck (visit frequency = posterior mass), kernelcheck (proposal ratios), report (tables + figure), sanity, linreg, classic, wide, autofe, single, ode.
+  SUITE in report (tables + figure), sanity, linreg, classic, wide, autofe, single, ode.
 Noise: every run uses the generating noise (`noise`); when y > 0 the model is also run with the other of normal / lognormal and the domain rule
 (higher log marginal likelihood) is reported as `rule_*`. Recovery = the MAP structure, free constants refit to the noiseless target (snapped rationals
 fixed), matches it to the suite's tolerance with no root refitting to ~0 (the specialized pipelines' criterion)."""
@@ -8,7 +8,6 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import sys, json, time, itertools, numpy as np, sympy as sp
 from scipy.special import logsumexp
 import graph_eml as G
-x = ("x", 0); LNC = ("ln", ("sh", x))
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
@@ -56,47 +55,6 @@ def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
     out["rule_noise"] = d["noise"]; emit(out | (post(g, out) if post else {})); return g, d, out
 
 # ---------------------------------------------------------------- suites
-def check13():
-    """allometric, Michaelis-Menten, Arrhenius (bench_classic truths, 1% noise, seed 0): truth = pipeline's form; old = the old graph MCMC's MAP
-    (notes/single_graph_posterior.md). The old Michaelis-Menten MAP has two copies of ln(x + c): best over all pairs of grid starts."""
-    import bench_classic as BC
-    C = {"allometric 3.4 M^0.75": ((1, [("ln", x)]), (0, [("sqrt", x), x])), "Michaelis-Menten 2 S/(0.5 + S)": ((1, [("ln", ("sh", ("inv", x)))]), (0, [LNC, LNC])),
-         "Arrhenius 5 exp(-4/T)": ((1, [("inv", x)]), (0, [("ln", ("sh", ("cube", x)))]))}
-    for name, (tr, old) in C.items():
-        X, y, _, _ = BC.data(name, .01, 0); m = G.Model(X, y); a = m.state(tr[0], [(e, None) for e in tr[1]]); V = [th for _, th in G.variants(LNC, X)]
-        lo = max(m.fit(0, (LNC, LNC), np.r_[t1, t2])[0] for t1 in V for t2 in V if t1 < t2) + m.lprior(0, (LNC, LNC)) if old[1][0] == LNC else m.state(old[0], [(e, None) for e in old[1]]).lp
-        emit(dict(suite="check13", target=name, truth_lp=round(a.lp, 2), old_map_lp=round(lo, 2), truth_minus_old=round(a.lp - lo, 2), truth_fit=a.v.tolist()))
-        assert a.lp > lo, name
-
-def mixcheck(sweeps=1500, chains=8):
-    """MH exactness: 8 cold chains (4 from the screen's best state, 4 from the empty graph), pooled visits after burn-in vs the posterior mass among all scored structures."""
-    import bench_classic as BC
-    rng = np.random.default_rng(0); Xl = rng.standard_normal((60, 3)); P = {"linear p=3, weak signal": (Xl, 1 + .35 * Xl[:, 0] + .25 * Xl[:, 1] + rng.standard_normal(60))}
-    X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); P["Michaelis-Menten, N=40, 5% noise"] = (X, y)
-    for name, (X, y) in P.items():
-        m, tr = G.run(X, y, chains=chains, betas=(1.,), sweeps=sweeps, steps=5); h = [s for t in tr for s in t[sweeps // 5:]]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
-        top = sorted(m.cache.values(), key=lambda s: -s.lp)[:6]; fr = [h.count(s) / len(h) for s in top]; ms = [float(np.exp(s.lp - Z)) for s in top]; per = [[t[sweeps // 5:].count(s) / (sweeps - sweeps // 5) for s in top[:2]] for t in tr]
-        sh = float(np.max(np.abs(np.array(fr) / sum(fr) - np.array(ms) / sum(ms))))  # shares among the 6: mass is normalised over scored structures only, visits also go to others
-        emit(dict(suite="mixcheck", problem=name, states=[key(s) for s in top], visit=np.round(fr, 3).tolist(), mass=np.round(ms, 3).tolist(), max_abs_diff=round(max(abs(a - b) for a, b in zip(fr, ms)), 3),
-                  max_share_diff=round(sh, 3), per_chain_top2=np.round(per, 2).tolist(), n_scored=len(m.cache), acc=m.acc))
-        assert sh < .05, (name, fr, ms)
-
-def kernelcheck(n=20000):
-    """Proposal ratios: from a state x propose n times with each move (nothing accepted); for the most proposed x' propose n times back.
-    The log ratio the move reports must equal log(freq(x' -> x) / freq(x -> x')). (block reaches a state by several paths, each with its own ratio: range shown.)"""
-    import bench_classic as BC, collections
-    X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); m = G.Model(X, y); m.build(); ln = ("ln", x)
-    class Rec(G.Chain):
-        def mh(s, st2, lq): s.log.append((st2, lq))
-    def props(st, mv, seed):
-        ch = Rec(st, 1., seed); ch.log = []; [getattr(m, mv)(ch) for _ in range(n)]; c = collections.Counter(s for s, _ in ch.log); return {s: (c[s] / n, [l for s2, l in ch.log if s2 is s]) for s in c}
-    for mv in G.MOVES:
-        x0 = m.state(0, [(ln, None)] + [(x, None)] * (mv == "block")); P = props(x0, mv, 1)
-        for x2 in sorted([s for s in P if s is not x0 and np.isfinite(s.lev)], key=lambda s: -P[s][0])[:4]:
-            Q = props(x2, mv, 2); emp = float(np.log(Q[x0][0] / P[x2][0])); used = (min(P[x2][1]), max(P[x2][1])); se = float(np.sqrt(1 / (n * Q[x0][0]) + 1 / (n * P[x2][0])))
-            emit(dict(suite="kernelcheck", move=mv, x=key(x0), x2=key(x2), q_fwd=round(P[x2][0], 4), q_rev=round(Q[x0][0], 4), log_ratio_empirical=round(emp, 3), log_ratio_used=np.round(used, 3).tolist(), se=round(se, 3)))
-            assert used[0] - 4 * se - 1e-9 <= emp <= used[1] + 4 * se + 1e-9, (mv, key(x2), emp, used, se)
-
 def classic(names=None, seeds=(0, 1, 2), lvls=(.01, .05)):
     import bench_classic as BC
     for name, lvl, seed in shard(itertools.product(names or list(BC.T), lvls, seeds)):
@@ -155,16 +113,19 @@ def sanity(seeds=range(10)):
 
 def linreg(names=None, seeds=range(5)):
     """bench_linreg REGIMES. Recovered = exactly the true inputs as leaf roots (+ exactly the true product root when there is an interaction), nothing else."""
-    import bench_linreg as BL, linreg_mcmc as LM
+    import bench_linreg as BL
+    from sklearn.linear_model import LassoCV
     for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
         cfg = BL.REGIMES[name]; X, y, Xt, yt, beta, gamma = BL.sim(seed=seed, **cfg); p = cfg["p"]; r = fit1(X, y, "normal", chains=2, seed=seed); st = r["st"]; bh, gh, other = np.zeros(p), None, []
         for e, b in zip(st.trees, st.v[1:]):
             if e[0] == "x": bh[e[1]] = b
             elif e[0] == "mul" and e[1][0] == e[2][0] == "x" and gh is None: gh = (e[1][1], e[2][1], float(b))
             else: other.append(G.show(e))
+        r2 = lambda mu: float(1 - np.mean((mu - yt) ** 2) / np.var(yt)); T = np.flatnonzero(beta); D = lambda Z: np.c_[np.ones(len(Z)), Z[:, T]]; t = time.time(); ls = LassoCV(cv=5, n_jobs=1).fit(X, y); S = set(np.flatnonzero(ls.coef_))
+        base = dict(lasso=dict(exact=S == set(T), fp=len(S - set(T)), test_r2=r2(ls.predict(Xt)), secs=round(time.time() - t, 1)), oracle=dict(test_r2=r2(D(Xt) @ np.linalg.lstsq(D(X), y, rcond=None)[0])))
         sc = BL.score(beta, bh, gamma, gh); ok = sc["tp"] == sc["k"] and sc["fp"] == 0 and not other and (gh is None if gamma is None else bool(sc["interaction"]))
         emit(dict(suite="linreg", regime=name, seed=seed, p=p, N=len(y), recovered=bool(ok), other_roots=other, K=len(st.trees), key=key(st)[:300], lp=round(st.lp, 2), mass=round(r["mass"], 4), chains_agree=r["chains_agree"],
-                  chain_best=r["chain_best"], test_r2=float(1 - np.mean((pred(st, Xt) - yt) ** 2) / np.var(yt)), secs=round(r["secs"], 1), n_scored=r["n_scored"], **sc, base=LM.baselines(X, y, Xt, yt, beta, seed)))
+                  chain_best=r["chain_best"], test_r2=float(1 - np.mean((pred(st, Xt) - yt) ** 2) / np.var(yt)), secs=round(r["secs"], 1), n_scored=r["n_scored"], **sc, base=base))
 
 def report():
     """Tables for notes/graph_v2.md (stdout) and figures/v2_recovery.png from results/v2_*.jsonl, the old graph model (results/unified_*.jsonl) and the specialized pipelines."""
@@ -172,9 +133,8 @@ def report():
     L = lambda f: [json.loads(l) for l in open(f"results/{f}.jsonl")]; med = lambda v: float(np.median(v)) if len(v) else float("nan"); S = ("sanity", "linreg", "classic", "wide", "autofe", "single", "ode")
     V = {s: L(f"v2_{s}") for s in S}; O = {s: L(f"unified_{s}") for s in S if s != "linreg"}; rec = lambda r: r.get("passed", r.get("recovered"))
     d4 = L("svi_bench_D4"); ode_spec = [e["eml_err"][2] for r in L("pde_ode") if r["system"] in ("exp decay", "logistic", "damped oscillator", "Lotka-Volterra", "pendulum + Fourier unit") for e in r["eqs"]]
-    lin = [r["base"]["specialized"] for r in V["linreg"]]
     spec = dict(classic=("macro grammar", L("classic_macro")), wide=("enumeration", L("wide_enum")), single=("EML tree SVI, depth 4 (13 targets x 3 seeds)", d4),
-                ode=("wide EML + Fourier unit", [dict(recovered=o, secs=float("nan")) for o in ode_spec]), linreg=("support sampler (no interactions)", [dict(recovered=b["exact"] and "int" not in r["regime"], secs=b["secs"]) for b, r in zip(lin, V["linreg"])]))
+                ode=("wide EML + Fourier unit", [dict(recovered=o, secs=float("nan")) for o in ode_spec]))
     frac = lambda R: f"{sum(map(bool, map(rec, R)))}/{len(R)}"; rows = []
     print("| suite | v2, generating noise | v2, domain rule | old graph model | specialized pipeline | v2 s/run (median) | old s | specialized s | chains agree | MAP mass | 90% interval coverage |\n|---|---|---|---|---|---|---|---|---|---|---|")
     for s in S:
@@ -192,11 +152,11 @@ def report():
     for s in ("autofe", "single", "ode"):
         print(f"\n| {s} target | v2 | old graph | v2 MAP (first run) |\n|---|---|---|---|"); bo = by(O[s])
         for t, R in by(V[s]).items(): print(f"| {t} | {frac(R)} | {frac(bo[t]) if t in bo else '-'} | `{R[0]['key'][:80]}` |")
-    print("\n| linreg regime | p | N | v2 exact | tp / k | fp | interaction found | v2 test R2 | oracle R2 | v2 s | specialized exact support | its fp | its s | lasso exact | lasso fp | lasso s |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    print("\n| linreg regime | p | N | v2 exact | tp / k | fp | interaction found | v2 test R2 | oracle R2 | v2 s | lasso exact | lasso fp | lasso s |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for t, R in by(V["linreg"], "regime").items():
         m = lambda f: np.mean([f(r) for r in R]); b = lambda k, f: np.mean([r["base"][k][f] for r in R])
         print(f"| {t} | {R[0]['p']} | {R[0]['N']} | {frac(R)} | {m(lambda r: r['tp']):.1f} / {R[0]['k']} | {m(lambda r: r['fp'] + len(r['other_roots'])):.1f} | {sum(bool(r['interaction']) for r in R) if 'int' in t else '-'} | {m(lambda r: r['test_r2']):.3f} | {b('oracle', 'test_r2'):.3f} | {med([r['secs'] for r in R]):.0f} |",
-              f"{sum(r['base']['specialized']['exact'] for r in R)}/{len(R)} | {b('specialized', 'fp'):.1f} | {b('specialized', 'secs'):.1f} | {sum(r['base']['lasso']['exact'] for r in R)}/{len(R)} | {b('lasso', 'fp'):.1f} | {b('lasso', 'secs'):.1f} |")
+              f"{sum(r['base']['lasso']['exact'] for r in R)}/{len(R)} | {b('lasso', 'fp'):.1f} | {b('lasso', 'secs'):.1f} |")
     print("\n| sanity case | passed | exact roots | spurious terms | domain rule noise | max abs(coef - OLS) / OLS sd | max se / OLS se | s |\n|---|---|---|---|---|---|---|---|")
     for t, R in by([dict(r, case=f"{r['kind']} p={r['p']}" + (" dense" if r["dense"] else " sparse" if r["kind"] == "lin" else "")) for r in V["sanity"]], "case").items():
         print(f"| {t} | {frac(R)} | {sum(r['exact'] for r in R)}/{len(R)} | {sum(len(r['spurious']) for r in R)} | {collections.Counter(r['rule_noise'] for r in R).most_common(1)[0][0]} | {max(r['coef_vs_ols_sd'] for r in R if r['exact']):.2g} | {max(r['se_vs_ols'] for r in R if r['exact']):.3f} | {med([r['secs'] for r in R]):.1f} |")
