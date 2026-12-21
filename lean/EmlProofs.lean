@@ -8,3 +8,4 @@ import EmlProofs.ComplexWeights
 import EmlProofs.Graph
 import EmlProofs.Extract
 import EmlProofs.Extracted
+import EmlProofs.MHBalance
