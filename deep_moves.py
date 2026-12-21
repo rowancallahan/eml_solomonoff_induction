@@ -85,7 +85,8 @@ def table(m, st):
         lab.append((k, (), None)); nn.append([0]); ks.append([k]); lev.append([fast(m, t, np.delete(F, k, 0), None, K - 1 + n0 - nt[k])]); pen.append([-G.LN2 * NODE * len(G.nodes(e))])
     for a, w, _ in T0[:m.p]: add(-1, (), gr(a), K + 1 + n0, 0, 1, (a, w))
     return NS(gain=np.concatenate(lev) - fast(m, t, F, None, K + n0), pen=np.concatenate(pen), lab=lab, nn=np.concatenate(nn), k=np.concatenate(ks), it=it, fz=fz)
-def lw(T, beta, pen=1): return (beta * T.gain - pen * T.pen) / 2  # locally balanced weights: sqrt of the (fast, tempered) posterior ratio; pen = 0: of the fit alone
+def lw(T, beta, pen=1):  # locally balanced weights: sqrt of the (fast, tempered) posterior ratio; pen = 0: a swap is judged by the fit alone (adds / deletes still pay for size)
+    return (beta * T.gain - (T.pen if pen else np.where((T.k < 0) | (T.nn == 0), T.pen, 0))) / 2
 def build(T, i):  # items of the state that label i of table T proposes
     k, q, c = T.lab[i]; return [x for j, x in enumerate(T.it) if j != k] + ([split(G.sub(T.fz[k], q, c) if k >= 0 else c)] if c else [])
 def qto(st, T, tgt, beta, pen=1):  # log prob that the deep proposal at st gives tgt: sum over every label that builds it (found by root and node count, then built)
@@ -98,15 +99,18 @@ def deep(m, ch):  # informed wrap / unwrap / swap of a context, add / delete / c
     if st2.lev == -G.INF or st2 is st: return
     lu = np.log(ch.rng.random()); a = ch.beta * (st2.lev - st.lev) + st2.lpr - st.lpr - qto(st, T, st2, ch.beta)  # the reverse table is built only if the move can still be accepted
     if lu < a and lu < a + qto(st2, table(m, st2), st, ch.beta): ch.st = st2; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
+def pair(m, st, side):  # the partner of st if st is the `side` (1: log form, 0: product form) of a valid factor pair, else None
+    y = partner(m, st) if st.top == side else None; return y if y is not None and y.lev > -G.INF and partner(m, y) is st else None
 def deep2(m, ch):
-    """Two labels, one accept / reject: x -> z by the fit alone (a context that fits better but costs more bits), z -> y by the usual weights (e.g. delete the root
-    the new context made redundant). The reverse proposal goes through the same z, so pi(x) q0(x, z) q(z, y) a = pi(y) q0(y, z) q(z, x) a' path by path."""
-    x, b = ch.st, ch.beta; Tx = table(m, x); z = m.state(x.top, build(Tx, G.sample(ch.rng, lw(Tx, b, 0))))
-    if z.lev == -G.INF or z is x: return
-    Tz = table(m, z); y = m.state(x.top, build(Tz, G.sample(ch.rng, lw(Tz, b))))
-    if y.lev == -G.INF or y is z or y is x: return
-    lu = np.log(ch.rng.random()); a = b * (y.lev - x.lev) + y.lpr - x.lpr - qto(x, Tx, z, b, 0) - qto(z, Tz, y, b)
-    if lu < a and lu < a + qto(y, table(m, y), z, b, 0) + qto(z, Tz, x, b): ch.st = y; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
+    """Two labels, one accept / reject: u -> z with swaps judged by the fit alone (a context that fits better but costs more bits), z -> y by the usual weights
+    (e.g. delete the root the new context made redundant). A product-form state may first be opened into its log form (prob 1/2), a log-form result may be closed
+    into its product form (prob 1/2). The reverse proposal is the same path backwards, so the path probabilities below give detailed balance path by path."""
+    x, b = ch.st, ch.beta; pu = pair(m, x, 0); u = pu if pu is not None and ch.rng.random() < .5 else x; Tu = table(m, u); z = m.state(u.top, build(Tu, G.sample(ch.rng, lw(Tu, b, 0))))
+    if z.lev == -G.INF or z is u: return
+    Tz = table(m, z); y = m.state(u.top, build(Tz, G.sample(ch.rng, lw(Tz, b)))); py = pair(m, y, 1) if y.lev > -G.INF else None; y2 = py if py is not None and ch.rng.random() < .5 else y
+    if y.lev == -G.INF or y is z or y2 is x: return
+    h = lambda p: np.log(.5) * (p is not None); lu = np.log(ch.rng.random()); a = b * (y2.lev - x.lev) + y2.lpr - x.lpr - h(pu) - qto(u, Tu, z, b, 0) - qto(z, Tz, y, b) - h(py) + h(pair(m, y2, 0)) + h(pair(m, u, 1))
+    if lu < a and lu < a + qto(y, table(m, y), z, b, 0) + qto(z, Tz, u, b): ch.st = y2; ch.acc[ch.mv] = ch.acc.get(ch.mv, 0) + 1
 PW = dict(sq=2., cube=3., sqrt=.5, inv=-1.)
 def factors(e, p=1.):  # product tree -> [(atom, power)]
     o = e[0]; return factors(e[1], p) + factors(e[2], p if o == "mul" else -p) if o in ("mul", "div") else factors(e[1], p * PW[o]) if o in PW else [(e, p)]
@@ -139,13 +143,15 @@ def recovered(m, st, Xg, fg, tol=1e-6):  # bench_unified.check's criterion
     eta = M2.design(st.trees, v[1 + K:]) @ v[:1 + K]; mu = np.exp(eta) if st.top else eta; sc = np.abs(v[1:1 + K]) * M2.design(st.trees, v[1 + K:])[:, 1:].std(0) / np.std(np.log(fg) if st.top else fg)
     return bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
 
-def dbcheck(steps=400000):
+def dbcheck(steps=400000, data=0):
     """Detailed balance of the deep moves against exact enumeration on a tiny graph space (p = 1, N = 40, unaries {exp, ln}, <= 3 nodes per root, <= 2 roots):
     (1) the space is closed under the moves; (2) the summed label probabilities qto() equal the proposal's actual distribution over states, rows sum to 1;
-    (3) pi(x) P(x, y) = pi(y) P(y, x) for the exact transition matrix, pi P = pi; (4) a long run of the real kernels (+ a flip of the top) visits states with frequency pi."""
+    (3) pi(x) P(x, y) = pi(y) P(y, x) for the exact transition matrix, pi P = pi; (4) a long run of the real kernels (+ a flip of the top): its transition frequencies out of every state visited >= 1000 times match the exact matrix
+    (within 5 standard errors), and its visit frequencies match pi (loosely: states behind rarely accepted moves mix slowly)."""
     global UN, NMAX, KMAX, table
-    UN, NMAX, KMAX, table = ["exp", "ln"], 3, 2, functools.lru_cache(None)(table.__wrapped__); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
-    m = G.Model(X, np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40)); m.build(level=0); S, Q, Q0, todo = {}, {}, {}, [m.state(0, [])]
+    UN, NMAX, KMAX, table = ["exp", "ln"], 3, 2, functools.lru_cache(None)(getattr(table, "__wrapped__", table)); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
+    y = np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40) if data == 0 else 1.5 * X[:, 0] * np.exp(.25 * rng.standard_normal(40))  # data 1: a power law, so factor pairs carry mass
+    m = G.Model(X, y); m.build(level=0); S, Q, Q0, todo = {}, {}, {}, [m.state(0, [])]
     while todo:  # closure; Q[x][y] = proposal probability of the deep move, accumulated label by label
         x = todo.pop()
         if x in S: continue
@@ -161,26 +167,29 @@ def dbcheck(steps=400000):
             if y in S and y is not x:
                 assert abs(np.exp(qto(x, table(m, x), y, 1.)) - qxy) < 1e-9 * qxy and abs(np.exp(qto(x, table(m, x), y, 1., 0)) - Q0[x][y]) < 1e-9 * Q0[x][y], (key(x), key(y))
                 nq += 1; qyx = Q[y].get(x, 0); P[i, S[y]] += pd * qxy * min(1, pi[S[y]] * qyx / (pi[i] * qxy))
-        for z, q0 in Q0[x].items():  # deep2: every path x -> z -> y
-            for y, q1 in Q[z].items() if z in S and z is not x else ():
-                if y in S and y is not z and y is not x: P[i, S[y]] += p2 * q0 * q1 * min(1, pi[S[y]] * Q0[y].get(z, 0) * Q[z].get(x, 0) / (pi[i] * q0 * q1))
+        opt = lambda a, side: [(a, 1.)] if pair(m, a, side) is None else [(a, .5), (pair(m, a, side), .5)]; half = lambda a, side: 1. if pair(m, a, side) is None else .5
+        for (u, ps), (z, q0) in [(o, t) for o in opt(x, 0) for t in Q0[o[0]].items()]:  # deep2: every path x (-> u) -> z -> y (-> y2)
+            for (y, q1), (y2, pe) in [(t, o) for t in (Q[z].items() if z in S and z is not u else ()) if t[0] in S and t[0] is not z for o in opt(t[0], 1)]:
+                if y2 is not x: f = ps * q0 * q1 * pe; P[i, S[y2]] += p2 * f * min(1, pi[S[y2]] * half(y2, 0) * Q0[y].get(z, 0) * Q[z].get(u, 0) * half(u, 1) / (pi[i] * f))
         p = partner(m, x)
         if p is not None and p.lev > -G.INF and partner(m, p) is x: P[i, S[p]] += pf * min(1, pi[S[p]] / pi[i])
         if (f := m.state(1 - x.top, x.items())) in S: P[i, S[f]] += (1 - pd - p2 - pf) * min(1, pi[S[f]] / pi[i])
     P[np.diag_indices(n)] = 1 - P.sum(1); flow = pi[:, None] * P; db = np.abs(flow - flow.T).max(); st = np.abs(pi @ P - pi).max(); assert db < 1e-12 and st < 1e-12 and P.min() >= 0, (db, st)
-    ch = G.Chain(m.state(0, []), 1., 0); cnt = np.zeros(n)
+    ch = G.Chain(m.state(0, []), 1., 0); cnt, C = np.zeros(n), np.zeros((n, n))
     for _ in range(steps):
-        ch.mv = ("deep", "deep2", "factor", "flip")[ch.rng.choice(4, p=(pd, p2, pf, 1 - pd - p2 - pf))]; cnt[S[ch.st]] += 1
+        ch.mv = ("deep", "deep2", "factor", "flip")[ch.rng.choice(4, p=(pd, p2, pf, 1 - pd - p2 - pf))]; i = S[ch.st]; cnt[i] += 1
         if ch.mv == "flip": ch.mh(m.state(1 - ch.st.top, ch.st.items()), 0.)
         else: getattr(m, ch.mv)(ch)
+        C[i, S[ch.st]] += 1
+    big = cnt >= 1000; dev = np.abs(C[big] / cnt[big, None] - P[big]) / (np.sqrt(P[big] * (1 - P[big]) / cnt[big, None]) + 1e-3 / np.sqrt(cnt[big, None]) + 1e-12)  # empirical transition frequencies vs the exact matrix, in standard errors
     top = np.argsort(-pi)[:8]; vis = cnt > 0; err = np.abs(cnt / steps - pi / pi[vis].sum())[vis].max(); ks = list(S)  # states behind a rarely accepted factor pair may stay unvisited: compare on the visited set
-    emit(dict(suite="dbcheck", states=n, state_pairs=nq, clone_states=sum(len(set(x.trees)) < len(x.trees) for x in S), factor_pairs=int(sum(partner(m, x) in S and partner(m, partner(m, x)) is x for x in S if partner(m, x) is not None)) // 2,
-              max_db_violation=db, max_stationarity_violation=st, steps=steps, acc=ch.acc, max_abs_visit_minus_mass=err, unvisited_mass=1 - pi[vis].sum(), top=[(key(ks[i]), round(pi[i], 4), round(cnt[i] / steps, 4)) for i in top]))
-    assert err < .01 and pi[vis].sum() > .95, err
+    emit(dict(suite="dbcheck", data=data, states=n, state_pairs=nq, clone_states=sum(len(set(x.trees)) < len(x.trees) for x in S), factor_pairs=int(sum(partner(m, x) in S and partner(m, partner(m, x)) is x for x in S if partner(m, x) is not None)) // 2,
+              max_db_violation=db, max_stationarity_violation=st, steps=steps, acc=ch.acc, rows_checked=int(big.sum()), max_transition_dev_se=dev.max(), max_abs_visit_minus_mass=err, unvisited_mass=1 - pi[vis].sum(), top=[(key(ks[i]), round(pi[i], 4), round(cnt[i] / steps, 4)) for i in top]))
+    assert dev.max() < 5 and err < .03 and pi[vis].sum() > .95, (dev.max(), err)
 
 def job(a):
     mode, name, lvl, seed = a; X, y, Xg, fg = BC.data(name, lvl, seed); t = time.time()
-    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); secs = time.time() - t
+    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES, sweeps=int(os.environ.get("SWEEPS", 40))); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); secs = time.time() - t
     tru = m.polish(truth(m, name)); rec = recovered(m, st, Xg, fg)
     return dict(mode=mode, target=name, lvl=lvl, seed=seed, recovered=rec, map=key(st), map_lp=round(st.lp, 2), map_lev=round(st.lev, 2), map_lpr=round(st.lpr, 2), truth=key(tru), truth_lp=round(tru.lp, 2),
                 truth_lev=round(tru.lev, 2), truth_lpr=round(tru.lpr, 2), truth_minus_map=round(tru.lp - st.lp, 2), verdict="recovered" if rec else "search" if tru.lp > st.lp + 1e-6 else "score",
@@ -189,7 +198,7 @@ def job(a):
 if __name__ == "__main__":
     import multiprocessing as mp
     mode, names = sys.argv[1], sys.argv[2:] or list(TRUTH)
-    if mode == "dbcheck": dbcheck(); sys.exit()
+    if mode == "dbcheck": dbcheck(data=0); dbcheck(data=1); sys.exit()
     jobs = [(mode, n, l, s) for s in range(3) for l in BC.LVL for n in names]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
         for r in pool.imap(job, jobs): emit(r)
