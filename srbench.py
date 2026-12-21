@@ -95,14 +95,19 @@ def one(method, name, seed, noise):
 
 def table():
     R = pd.DataFrame([json.loads(l) for f in os.listdir("results") if f.startswith("srb_") for l in open(f"results/{f}")])
-    R["sol"] = R.solved.fillna(False).astype(float); R["solc"] = R.solved_clean.fillna(False).astype(float); R["acc"] = R.acc.astype(float); R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
-    print(R.groupby(["method", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean")).round(3).to_markdown())
-    print(R.groupby(["method", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).to_markdown())
+    R["sol"] = R.solved.fillna(False).astype(float); R["solc"] = R.solved_clean.fillna(False).astype(float); R["acc"] = R.acc.astype(float); R["err"] = R.error.notna() if "error" in R else False; R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
+    print(R.groupby(["method", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean"), no_result=("err", "sum")).round(3).reset_index().to_markdown(index=False))
+    print(R.groupby(["method", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).reset_index().to_markdown(index=False))
+
+def published():  # SRBench 2021 (v2.0) published ground-truth results (not rerun): 130 problems, 10k rows, 8 h budget, 10 seeds; PySR is not in that file
+    P = pd.read_csv("results/srbpub_published_2021.csv"); P["s"], P["a"] = P.solution_rate * P.runs, P.accuracy_rate * P.runs
+    g = P[P.algorithm.isin(["Operon", "gplearn", "AIFeynman", "DSR", "GP-GOMEA", "AFP_FE"])].groupby(["algorithm", "target_noise"])[["s", "a", "runs"]].sum()
+    print((g[["s", "a"]].div(g.runs, axis=0)).round(3).rename(columns=dict(s="solution_rate", a="accuracy_rate")).reset_index().to_markdown(index=False))
 
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "fetch": fetch()
-    elif c == "table": table()
+    elif c == "table": table(); published()
     elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
     elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure
         ms, seeds, noises = sys.argv[2].split(","), [int(v) for v in sys.argv[3].split(",")], [float(v) for v in sys.argv[4].split(",")]
