@@ -1,12 +1,12 @@
 # SRBench ground-truth problems (Feynman + Strogatz)
 
 Code: `srbench.py` (one file; `python srbench.py run METHODS SEEDS NOISES subset`, `table`). Per-run rows: `results/srb_run.jsonl`.
-Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `figures/srbench_noise0.png`.
+Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `figures/srbench_noise0_001.png`.
 
 ## Scope actually run (reduced; the full 133 x 4 noise x 3 seed plan was ~6 h per cell and did not fit)
-- 54 problems: every 3rd of the 119 PMLB Feynman problems (40) + all 14 Strogatz. **Seed 0, noise 0 only.** Noise 0.001 / 0.01 / 0.1 and more seeds: NOT run.
+- 54 problems: every 3rd of the 119 PMLB Feynman problems (40) + all 14 Strogatz. **Seed 0, noise 0 and 0.01 only.** Noise 0.001 / 0.1 and more seeds: NOT run.
   (A few rows from the earlier full sweep exist in the jsonl for other problems / noise; they are excluded from the table.)
-- Data: PMLB (real files), 1000 sampled rows (SRBench: 10 000), 75/25 split. Noise protocol is implemented (`y += noise * rms(y) * N(0,1)`) but only noise 0 was run.
+- Data: PMLB (real files), 1000 sampled rows (SRBench: 10 000), 75/25 split. Noise: `y += noise * rms(y) * N(0,1)`; levels 0 and 0.01 run.
 - Budget: **120 s wall clock per problem for every method**, 1 thread, hard cap (120 s + 5 s). A run that does not return by the cap
   has no model: it counts as unsolved / inaccurate (`no_result` column). Macro and v2 cannot stop early on their own, so the cap hits them
   on larger problems; Operon/BMS/gplearn use the full budget by design.
@@ -20,7 +20,8 @@ Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `f
 - PySR: `pip install pysr` works but needs Julia from julialang-s3.julialang.org, which the sandbox proxy blocks (403). Not run. It is also absent from the
   published 2021 ground-truth results, so there is no PySR reference column.
 
-## Results (54 problems, noise 0, seed 0, 120 s)
+## Results (54 problems, seed 0, 120 s)
+### noise 0
 | method | solution rate (strict) | solution rate (clean) | accuracy rate R^2>0.999 | mean secs | no result (cap / crash) |
 |:--|--:|--:|--:|--:|--:|
 | v2 (graph model) | 0.370 | 0.352 | 0.611 | 50.6 | 13 |
@@ -29,7 +30,16 @@ Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `f
 | operon | 0.259 | 0.389 | 0.537 | 118.7 | 0 |
 | gplearn | 0.111 | 0.111 | 0.130 | 121.0 | 2 |
 
-Feynman (40) / Strogatz (14), strict solution / accuracy: v2 0.325 / 0.475 and 0.50 / 1.00; macro 0.15 / 0.50 and 0.50 / 0.71; operon 0.325 / 0.575 and 0.07 / 0.43;
+### noise 0.01 (same problems, same budget)
+| method | solution (strict) | solution (clean) | accuracy | mean secs | no result |
+|:--|--:|--:|--:|--:|--:|
+| v2 (graph model) | 0.148 | 0.130 | 0.593 | 50.3 | 7 |
+| bms | 0.315 | 0.315 | 0.463 | 120.9 | 0 |
+| macro (ours) | 0.130 | 0.278 | 0.519 | 62.0 | 7 |
+| operon | 0.130 | 0.130 | 0.463 | 120.7 | 2 |
+| gplearn | 0.093 | 0.093 | 0.130 | 120.9 | 3 |
+
+Feynman (40) / Strogatz (14) at noise 0, strict solution / accuracy: v2 0.325 / 0.475 and 0.50 / 1.00; macro 0.15 / 0.50 and 0.50 / 0.71; operon 0.325 / 0.575 and 0.07 / 0.43;
 bms 0.375 / 0.60 and 0.29 / 0.50; gplearn 0.125 / 0.15 and 0.07 / 0.07 (`python srbench.py table` prints all).
 By input count (strict solution): v2 .56 (p<=2), .46 (p=3), .17 (p>=4); macro .56 / .33 / .00; bms .33 / .38 / .35; operon .22 / .31 / .26.
 (Runs that hit the cap are counted in the p>=4 bucket; most are p >= 4.)
@@ -45,4 +55,7 @@ Not comparable in budget or size; our Operon at 120 s solves more (0.26 vs 0.16)
 - v2 and macro lead on low-dimensional problems (p <= 2: solution 0.56 vs 0.2-0.3 for the baselines) but both lose everything on p >= 4 because they hit
   the time cap (v2 13 / 54, macro 10 / 54 without a result). Under an equal 120 s budget they do not scale to the larger Feynman problems; BMS and Operon degrade gracefully.
 - Under the strict SRBench check v2 is nominally first (0.37) and our macro pipeline is behind Operon and BMS (0.24 vs 0.26 / 0.35); the gap closes to a tie once float noise is cleaned (0.37).
-- No evidence here on noise robustness (the main claim to test): noise 0.001-0.1 still to run.
+- Noise 0.01: strict solution rate falls for every method except gplearn-ish flat ones; BMS holds best (0.35 -> 0.32), v2 drops 0.37 -> 0.15, Operon 0.26 -> 0.13, macro 0.24 -> 0.13.
+  v2 keeps the highest accuracy rate (0.59) but its MAP is no longer the exact structure in most cases. So on this sample our methods do NOT show better noise robustness
+  than BMS; noise 0.001 and 0.1 and further seeds are not run.
+- Housekeeping: 3 v2 rows at noise 0.01 were run twice by mistake (after a file truncation that was restored from git); the table keeps the last row per method / problem / noise.
