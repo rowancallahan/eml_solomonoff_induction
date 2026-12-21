@@ -1,6 +1,11 @@
 """Tables for notes/bl_ref.md from results/bl_ref_*.jsonl (same cell format as baselines_fm.lin_table / classic table)."""
 import json, glob, numpy as np
-load = lambda pat: [json.loads(l) for f in sorted(glob.glob(pat)) for l in open(f) if l.strip()]
+def load(pat):  # last row wins per run key
+    d = {}
+    for f in sorted(glob.glob(pat)):
+        for l in open(f):
+            if l.strip(): r = json.loads(l); d[tuple(r.get(k) for k in ("method", "regime", "target", "noise", "seed"))] = r
+    return list(d.values())
 Lr = load("results/bl_ref_linreg_*.jsonl"); ms = ["susier", "susier_Lp", "susier_pairs", "boom"]; regs = list(dict.fromkeys(r["regime"] for r in Lr))
 print("| regime | " + " | ".join(ms) + " |\n" + "|---" * (len(ms) + 1) + "|")
 for g in regs:

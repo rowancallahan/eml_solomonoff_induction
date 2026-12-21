@@ -1,0 +1,487 @@
+
+[1683] signal 15: Terminated
+in expression starting at none:0
+
+[1682] signal 15: Terminated
+in expression starting at none:0
+
+[1684] signal 15: Terminated
+in expression starting at none:0
+
+[1685] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f40804a5077) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaadaa5077) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f96032a5077) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f85a6ea5077) at /lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7f85a6e9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f408049cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaada9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f85a6f29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7f4080529e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaadb29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f960329cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: (nil)) at (unknown file)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7f9603329e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7f408049cb63) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f85a6e9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f4080529e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7f85a6f29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaada9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7fcaadb29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f960329cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7f9603329e8b) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait at ./task.jl:1297
+wait at ./task.jl:1297
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait_forever at ./task.jl:1196
+wait_forever at ./task.jl:1196
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: (nil)) at (unknown file)
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+#wait#392 at ./condition.jl:141
+wait at ./task.jl:1297
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+profile_printing_listener at ./Base.jl:335
+profile_printing_listener at ./Base.jl:335
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+#start_profile_listener##0 at ./Base.jl:355
+#start_profile_listener##0 at ./Base.jl:355
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f4080498e2f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+unknown function (ip: 0x7f9603298e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+unknown function (ip: (nil)) at (unknown file)
+wait at ./task.jl:1297
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+wait_forever at ./task.jl:1196
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+wait at ./task.jl:1297
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+ios_getc at /cache/build/linux-amdci5-3/julialang/julia-ci/src/support/ios.c:1122
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+wait_forever at ./task.jl:1196
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f85a6e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+wait at ./task.jl:1297
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+wait_forever at ./task.jl:1196
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fcaada98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+copy_exprs at ./expr.jl:66
+lookup_type_setvalue at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:1072 [inlined]
+lookup_typevalue at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:1146
+copy_exprargs at ./expr.jl:75
+jl_decode_value_phi at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:694 [inlined]
+jl_decode_value at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:845
+ijl_uncompress_ir at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:1164
+_uncompressed_ir at ./runtime_internals.jl:1622
+lookup_arg_type_tuple at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3271 [inlined]
+jl_lookup_generic_ at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4336 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4406
+copy at ./expr.jl:41
+getindex at ./essentials.jl:975 [inlined]
+getindex at ./../usr/share/julia/Compiler/src/ssair/ir.jl:319 [inlined]
+process_node! at ./../usr/share/julia/Compiler/src/ssair/ir.jl:1475
+copy_exprs at ./expr.jl:67
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+math_tfunc at ./../usr/share/julia/Compiler/src/tfuncs.jl:176
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+math_tfunc at ./../usr/share/julia/Compiler/src/tfuncs.jl:176
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+IRInterpretationState at ./../usr/share/julia/Compiler/src/inferencestate.jl:873
+math_tfunc at ./../usr/share/julia/Compiler/src/tfuncs.jl:176
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+copy_exprargs at ./expr.jl:75 [inlined]
+copy at ./expr.jl:82
+iterate_compact at ./../usr/share/julia/Compiler/src/ssair/ir.jl:1967
+inflate_ir at ./../usr/share/julia/Compiler/src/ssair/legacy.jl:59 [inlined]
+IRInterpretationState at ./../usr/share/julia/Compiler/src/inferencestate.jl:878
+math_tfunc at ./../usr/share/julia/Compiler/src/tfuncs.jl:176
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+iterate at ./../usr/share/julia/Compiler/src/ssair/ir.jl:1889 [inlined]
+adce_pass! at ./../usr/share/julia/Compiler/src/ssair/passes.jl:2163
+semi_concrete_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1355
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1049
+semi_concrete_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1355
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1062 [inlined]
+optimize at ./../usr/share/julia/Compiler/src/optimize.jl:1035
+builtin_tfunction at ./../usr/share/julia/Compiler/src/tfuncs.jl:2923
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:936
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:936
+jfptr_optimize_86338.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+finish_nocycle at ./../usr/share/julia/Compiler/src/typeinfer.jl:233
+jfptr_finish_nocycle_87284.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4672
+abstract_call_builtin at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2137
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2858
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:58 [inlined]
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+jfptr_typeinf_ext_toplevel_88497.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+reprocess_instruction! at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:154
+#232 at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:377
+scan! at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:299
+#ir_abstract_constant_propagation#228 at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:345
+ir_abstract_constant_propagation at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:331 [inlined]
+semi_concrete_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1358
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:936
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /root/.julia/environments/pyjuliapkg/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+ffi_call_unix64 at /usr/local/bin/python (unknown line)
+ffi_call_int at /usr/local/bin/python (unknown line)
+ffi_call at /usr/local/bin/python (unknown line)
+_call_function_pointer at /usr/local/bin/python (unknown line)
+_ctypes_callproc at /usr/local/bin/python (unknown line)
+PyCFuncPtr_call at /usr/local/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+Py_RunMain at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+unknown function (ip: 0x7f960322a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /usr/local/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 28944644288 (Pool: 28944631816; Big: 12472); GC: 12637
+ffi_call_unix64 at /usr/local/bin/python (unknown line)
+ffi_call_int at /usr/local/bin/python (unknown line)
+ffi_call at /usr/local/bin/python (unknown line)
+_call_function_pointer at /usr/local/bin/python (unknown line)
+_ctypes_callproc at /usr/local/bin/python (unknown line)
+PyCFuncPtr_call at /usr/local/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+Py_RunMain at /usr/local/bin/python (unknown line)
+ffi_call_unix64 at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+ffi_call_int at /usr/local/bin/python (unknown line)
+ffi_call at /usr/local/bin/python (unknown line)
+unknown function (ip: 0x7fcaada2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+_call_function_pointer at /usr/local/bin/python (unknown line)
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_ctypes_callproc at /usr/local/bin/python (unknown line)
+_start at /usr/local/bin/python (unknown line)
+PyCFuncPtr_call at /usr/local/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 30027914630 (Pool: 30027902243; Big: 12387); GC: 12547
+Py_RunMain at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+unknown function (ip: 0x7f408042a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /usr/local/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 29811350315 (Pool: 29811338392; Big: 11923); GC: 12860
+ffi_call_unix64 at /usr/local/bin/python (unknown line)
+ffi_call_int at /usr/local/bin/python (unknown line)
+ffi_call at /usr/local/bin/python (unknown line)
+_call_function_pointer at /usr/local/bin/python (unknown line)
+_ctypes_callproc at /usr/local/bin/python (unknown line)
+PyCFuncPtr_call at /usr/local/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+Py_RunMain at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+getpath_isxfile at /usr/local/bin/python (unknown line)
+unknown function (ip: 0x7f85a6e2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /usr/local/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 29049979971 (Pool: 29049964414; Big: 15557); GC: 12630
