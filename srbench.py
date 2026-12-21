@@ -107,6 +107,13 @@ def one(method, name, seed, noise):
     return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, code=CODE.get(method), model=str(model), truth=str(truth),
                 r2_test=r2(yt, mu), r2_clean=r2(ft, mu), acc=bool(r2(yt, mu) > .999)) | dict(zip(("solved", "solved_clean"), solved(truth, model)))
 
+def diag(name):  # v2b: the noise-0 MAP structure re-scored on the noisy data vs the noisy MAP; search miss | prior miss | likelihood miss (as paper-benchmarks diagnose.py)
+    sys.path.insert(0, V2B_DIR); import bench_unified as U
+    X, y0 = load(name, 0, 0)[:2]; y1 = load(name, .01, 0)[1]; s0 = U.fit(X, y0, "normal")[0]["st"]; r1 = U.fit(X, y1, "normal")[0]; s1, m = r1["st"], r1["m"]
+    t = m.polish(m.state(s0.top, s0.items())); info = lambda s: dict(key=U.key(s), lp=round(s.lp, 2), lev=round(s.lev, 2), lpr=round(s.lpr, 2))
+    return dict(problem=name, noise0_map=info(s0), noisy_map=info(s1), noise0_structure_on_noisy=info(t), same=U.key(t) == U.key(s1),
+                cls="same" if U.key(t) == U.key(s1) else "search" if t.lp > s1.lp else "prior" if t.lev > s1.lev else "likelihood")
+
 def table():
     R = pd.DataFrame([json.loads(l) for f in os.listdir("results") if f.startswith("srb_") for l in open(f"results/{f}")])
     R = R[R.problem.isin(SUBSET) & (R.seed == 0)].drop_duplicates(["method", "problem", "noise"], keep="last")  # the reduced scope
@@ -123,15 +130,16 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "fetch": fetch()
     elif c == "table": table(); published()
+    elif c == "diag": print(json.dumps(diag(sys.argv[2])))
     elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
     elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure
         ms, seeds, noises = sys.argv[2].split(","), [int(v) for v in sys.argv[3].split(",")], [float(v) for v in sys.argv[4].split(",")]
-        names = SUBSET if sys.argv[5:] == ["subset"] else NAMES  # SUBSET: every 3rd Feynman problem + all Strogatz
-        jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in names for m in ms if len(sys.argv) < 6 or sys.argv[5] == "subset" or re.search(sys.argv[5], n)]
-        done = {(r["method"], r["problem"], r["seed"], r["noise"]) for f in os.listdir("results") if f.startswith("srb_") for r in map(json.loads, open(f"results/{f}"))}
+        names = open(sys.argv[5][1:]).read().split() if sys.argv[5:6] and sys.argv[5][0] == "@" else SUBSET if sys.argv[5:] == ["subset"] else NAMES  # SUBSET: every 3rd Feynman problem + all Strogatz
+        jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in names for m in ms if len(sys.argv) < 6 or sys.argv[5] == "subset" or sys.argv[5][0] == "@" or re.search(sys.argv[5], n)]
+        done = {(r["method"], r["problem"], r["seed"], r["noise"], r.get("budget")) for f in os.listdir("results") if f.startswith("srb_") for r in map(json.loads, open(f"results/{f}"))}
         def go(j):  # `timeout` kills the run at the cap (rc 124); any failure is logged as an error row, never swallowed
             out = subprocess.run(["timeout", str(int(BUDGET + 2 * SIMP + 90)), sys.executable, "srbench.py", "one", j[0], j[1], str(j[2]), str(j[3])], capture_output=True, text=True)
             if out.returncode == 0: return out.stdout.strip().splitlines()[-1]
             return json.dumps(dict(method=j[0], problem=j[1], seed=j[2], noise=j[3], budget=BUDGET, error="hard timeout" if out.returncode == 124 else "budget exceeded" if "budget exceeded" in out.stderr else out.stderr[-300:], acc=False, solved=False, secs=None))
         with mp.pool.ThreadPool(int(os.environ.get("JOBS", 4))) as P:
-            for line in P.imap_unordered(go, [j for j in jobs if j not in done]): print(line, flush=True)
+            for line in P.imap_unordered(go, [j for j in jobs if (*j, BUDGET) not in done]): print(line, flush=True)
