@@ -30,5 +30,8 @@ and notes/<workstream>.md with a results table and plain verdict.
   lognormal pre-scoring, warm starts) is allowed if the reported answer is a sample / MAP of the single-graph posterior
   (exact MH acceptance on the target evidence). Show it works numerically (truth outscores found answer; chains agree).
 - Parsimonious model: the graph output IS the mean, mu = a + sum_k b_k root_k (an exp is just an EML node, eml(eta, 1) = e^eta).
-  The only other choice is the noise term: y ~ Normal(mu, sigma) or y ~ LogNormal(ln mu, sigma), chosen by evidence (~1 bit).
+  The noise term is SET by the user, not learned: posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise), noise in
+  {Normal(mu, sigma), LogNormal(ln mu, sigma), ...}. To choose a noise term, run the model once per noise term and compare
+  marginal likelihoods p(y | noise) (sum / estimate over graphs, or the MAP graph's evidence). Learning the noise is later work.
+  Benchmarks: use the noise term that generated the data (additive -> Normal), and report the per-noise comparison separately.
   No separate link mechanism, no per-family pipelines.
