@@ -1,7 +1,7 @@
 """results/linreg_ours.jsonl -> figures/linreg.png + markdown table (stdout)."""
 import json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import bench_linreg as B
-R = [json.loads(l) for l in open("results/linreg_ours.jsonl")]; regs = [r for r in sorted(B.REGIMES, key=lambda r: ("n50" in r, B.REGIMES[r]["p"], "int" in r)) if any(x["regime"] == r for x in R)]
+R = [json.loads(l) for l in open("results/linreg_ours.jsonl")]; regs = [r for r in sorted(B.REGIMES, key=lambda r: ("n50" in r, B.REGIMES[r]["p"], "int" in r)) if any(x["regime"] == r for x in R)] + sorted({x["regime"] for x in R if x["regime"] not in B.REGIMES}, key=lambda r: (int(r.split("_")[0][1:]), r))
 sel = lambda g: [x for x in R if x["regime"] == g]; m = lambda v: float(np.mean(v)); ok = lambda d, gam: d["fp"] == 0 and d["missed"] == 0 and (not gam or d["interaction"])
 rows = ["| regime | method | exact recovery | recovered (+3 sd) | TP / k | FP | FP nodes | interaction | max coef err | test R2 | wall s |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for g in regs:

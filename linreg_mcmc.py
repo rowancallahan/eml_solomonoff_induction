@@ -81,8 +81,18 @@ def ols_sd(Z, yc, N):  # shrunk posterior mean (g = N) and sd of the OLS coeffic
     ols = np.linalg.lstsq(Z, yc, rcond=None)[0]; K = Z.shape[1]; s2 = ((yc - Z @ ols) ** 2).sum() / (N - K - 1)
     return ols * N / (N + 1), ols, np.sqrt(s2 * np.diag(np.linalg.inv(Z.T @ Z)) * N / (N + 1))
 
+CUSTOM = {f"p{p}_{t}": dict(p=p, **kw) for p in (100, 500) for t, kw in (("rho0.5", dict(rho=.5)), ("rho0.9", dict(rho=.9)), ("snr2", dict(snr=2.)))}
+def simc(p, seed, rho=0., snr=10., N=2000):  # local correlated-design / low-SNR simulator: AR(1) columns, same coefficient scheme as bench_linreg.sim
+    rng = np.random.default_rng(seed); k = round(.05 * p); beta = np.zeros(p); S = rng.choice(p, k, replace=False); beta[S] = rng.uniform(.5, 2, k) * rng.choice([-1, 1], k)
+    def ar(n):
+        Z = rng.standard_normal((n, p)); 
+        for j in range(1, p): Z[:, j] = rho * Z[:, j - 1] + np.sqrt(1 - rho ** 2) * Z[:, j]
+        return Z
+    X, Xt = ar(N), ar(N); f, ft = 1 + X @ beta, 1 + Xt @ beta; sd = f.std() / snr
+    return X, f + sd * rng.standard_normal(N), Xt, ft + sd * rng.standard_normal(N), beta, None
+
 def one(args):
-    reg, seed, T = args; cfg = B.REGIMES[reg]; X, y, Xt, yt, beta, gam = B.sim(seed=seed, **cfg); N, p = X.shape; k = int((beta != 0).sum()); T_ = np.flatnonzero(beta)
+    reg, seed, T = args; X, y, Xt, yt, beta, gam = simc(seed=seed, **CUSTOM[reg]) if reg in CUSTOM else B.sim(seed=seed, **B.REGIMES[reg]); N, p = X.shape; k = int((beta != 0).sum()); T_ = np.flatnonzero(beta)
     out = dict(regime=reg, p=p, N=N, seed=seed, k=k, inter=gam is not None, T=T); yc = y - y.mean(); r2 = lambda yh: float(1 - ((yt - yh) ** 2).sum() / ((yt - yt.mean()) ** 2).sum())
     t0 = time.time(); m = Lin(X, y, seed=seed); Ss, lps = m.run(T); out["wall"] = time.time() - t0; h = T // 2
     out["conv_iter"] = int(np.argmax(lps >= np.median(lps[h:]) - 2)); pip = {}
@@ -110,7 +120,7 @@ def one(args):
     out["oracle"]["recovered"] = out["oracle"]["zmax"] <= 3
     return out
 
-TT = lambda reg: dict(p100=200, p250=400, p500=600, p1000=1200)[reg.split("_")[0]] if "n50" not in reg else 8000
+TT = lambda reg: (3000 if "rho0.9" in reg else 0) or dict(p100=200, p250=400, p500=600, p1000=1200)[reg.split("_")[0]] if "n50" not in reg else 8000
 if __name__ == "__main__":
     regs = sys.argv[1:] or sorted(B.REGIMES, key=lambda r: (("n50" in r), B.REGIMES[r]["p"], "int" in r))
     for reg in regs:  # one regime at a time, smaller first; results appended as each finishes

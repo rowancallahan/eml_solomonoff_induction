@@ -81,3 +81,38 @@ The first version (linear only, p = 100 / 500 / 1000, three priors) is kept in `
 1. Allow K up to p (kmax cap off) and replace the `K ~ Poisson(1)` root prior by the per-type beta-binomial `lbb` here.
 2. Roots that are a leaf or `mul(leaf, leaf)` should be scored with the informed add / delete / swap tables of `Lin.nbr` (sufficient statistics, one inverse per state) instead of QR refits per candidate.
 3. For p > n, add the compound "node + missing parent leaf" move; it is the graph model's grow move with a leaf child inserted in the same step.
+
+## Robustness: correlated design and low SNR (p = 100 and 500, linear, N = 2000, 5 seeds)
+Generated locally by `simc` in `linreg_mcmc.py`: AR(1) columns with rho = 0.5 / 0.9, or SNR 2 (independent columns); same coefficient scheme as `bench_linreg.sim`. Chain length T = 200 / 600 (3000 for rho = 0.9). Same columns as the main table.
+
+| regime | method | exact recovery | recovered (+3 sd) | TP / k | FP | FP nodes | interaction | max coef err | test R2 | wall s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| p100_rho0.5 | MCMC (ours) | 5/5 | 5/5 | 5.0/5 | 0.0 | 0.0 | 0/0 | 0.018 | 0.990 | 0.3 |
+| p100_rho0.5 | lasso | 0/5 | - | 5.0/5 | 12.0 | - | 0 | 0.031 | 0.990 | 0.0 |
+| p100_rho0.5 | enet | 0/5 | - | 5.0/5 | 12.4 | - | 0 | 0.032 | 0.990 | 0.1 |
+| p100_rho0.5 | oracle | 5/5 | 5/5 | 5.0/5 | 0.0 | - | 0 | 0.018 | 0.990 | 0.0 |
+| p100_rho0.9 | MCMC (ours) | 5/5 | 5/5 | 5.0/5 | 0.0 | 0.0 | 0/0 | 0.016 | 0.990 | 4.4 |
+| p100_rho0.9 | lasso | 0/5 | - | 5.0/5 | 14.0 | - | 0 | 0.046 | 0.990 | 0.0 |
+| p100_rho0.9 | enet | 0/5 | - | 5.0/5 | 14.6 | - | 0 | 0.053 | 0.990 | 0.1 |
+| p100_rho0.9 | oracle | 5/5 | 5/5 | 5.0/5 | 0.0 | - | 0 | 0.016 | 0.990 | 0.0 |
+| p100_snr2 | MCMC (ours) | 5/5 | 5/5 | 5.0/5 | 0.0 | 0.0 | 0/0 | 0.072 | 0.800 | 0.3 |
+| p100_snr2 | lasso | 0/5 | - | 5.0/5 | 13.2 | - | 0 | 0.143 | 0.799 | 0.0 |
+| p100_snr2 | enet | 0/5 | - | 5.0/5 | 15.4 | - | 0 | 0.147 | 0.799 | 0.1 |
+| p100_snr2 | oracle | 5/5 | 5/5 | 5.0/5 | 0.0 | - | 0 | 0.072 | 0.800 | 0.0 |
+| p500_rho0.5 | MCMC (ours) | 4/5 | 4/5 | 25.0/25 | 0.2 | 0.0 | 0/0 | 0.041 | 0.990 | 6.6 |
+| p500_rho0.5 | lasso | 0/5 | - | 25.0/25 | 65.8 | - | 0 | 0.064 | 0.989 | 0.2 |
+| p500_rho0.5 | enet | 0/5 | - | 25.0/25 | 73.4 | - | 0 | 0.065 | 0.989 | 0.6 |
+| p500_rho0.5 | oracle | 5/5 | 5/5 | 25.0/25 | 0.0 | - | 0 | 0.041 | 0.990 | 0.0 |
+| p500_rho0.9 | MCMC (ours) | 5/5 | 5/5 | 25.0/25 | 0.0 | 0.0 | 0/0 | 0.068 | 0.990 | 43.7 |
+| p500_rho0.9 | lasso | 0/5 | - | 25.0/25 | 67.4 | - | 0 | 0.132 | 0.989 | 0.3 |
+| p500_rho0.9 | enet | 0/5 | - | 25.0/25 | 77.0 | - | 0 | 0.144 | 0.989 | 1.1 |
+| p500_rho0.9 | oracle | 5/5 | 5/5 | 25.0/25 | 0.0 | - | 0 | 0.068 | 0.990 | 0.0 |
+| p500_snr2 | MCMC (ours) | 5/5 | 5/5 | 25.0/25 | 0.0 | 0.0 | 0/0 | 0.189 | 0.792 | 6.8 |
+| p500_snr2 | lasso | 0/5 | - | 25.0/25 | 49.0 | - | 0 | 0.317 | 0.783 | 0.2 |
+| p500_snr2 | enet | 0/5 | - | 25.0/25 | 56.2 | - | 0 | 0.327 | 0.783 | 0.9 |
+| p500_snr2 | oracle | 5/5 | 5/5 | 25.0/25 | 0.0 | - | 0 | 0.189 | 0.792 | 0.0 |
+
+- rho = 0.5 and SNR 2: exact support in 5/5, 5/5 (p100) and 4/5, 5/5 (p500); the one miss is a single false positive. Lasso / elastic net again add 12 to 73 inputs.
+- rho = 0.9: exact support 5/5 at p100 and p500, but only after lengthening the chain. With the default T = 600 at p500 the chain had not converged (0/5 exact; 1 to 8 extra inputs, log posterior 36 nats below the truth for seed 0), and it converged after about 500 to 1000 iterations. At p100, T = 200 gave 4/5. So the burn-in grows with correlation; the T used in the main table (chosen from the independent design) is too short for strongly correlated columns.
+- The same short-chain effect may explain some single false positives in the main table: re-running p500_int seed 3 with T = 3000 gives exact recovery. p250 / p250_int seed 4 still has one false positive at T = 3000, so that one is the posterior, not the chain. The other main-table rows were not re-run with longer chains.
+- Oracle OLS and our test R2 are equal in all of these; at SNR 2 both reach 0.79 to 0.80 and lasso 0.78.
