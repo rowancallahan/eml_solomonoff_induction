@@ -1,6 +1,8 @@
 """Wide Bayesian EML network in NumPyro (plate notation).
 
-    y ~ StudentT(link^-1( a + sum_k z_k b_k Re T_k(x) ))        k = 1..K   (width)
+    y ~ Family(eta),  eta = a + sum_k z_k b_k Re T_k(x)          k = 1..K   (width)
+    Family (canonical / log link folded in): studentT, gaussian (identity); lognormal (StudentT on log y);
+    poisson, negbin, gamma (mean exp(eta)); bernoulli (logit)
     T_k = depth-D EML tree, eml(l, r) = exp(l) - ln(r)
     every slot of every tree = g * subtree + (1 - g) * leaf,    leaf in {1, x_1, ..., x_p}
 
@@ -34,7 +36,19 @@ def forward(gs, ls, X):
     return jnp.nan_to_num(T[:, 0], nan=1e6, posinf=1e6, neginf=-1e6)
 
 
-def model(X, y, D=3, K=4, temp=1.0, link="id", alpha=1.0, beta=2.0):
+CONTINUOUS = ("studentT", "gaussian", "lognormal")
+
+
+def obs(family, eta, phi):
+    """Observation distribution; phi = noise sd (continuous) or concentration (negbin, gamma)."""
+    mu = jnp.exp(jnp.clip(eta, -30, 30))
+    return {"studentT": lambda: dist.StudentT(4.0, eta, phi), "lognormal": lambda: dist.StudentT(4.0, eta, phi),
+            "gaussian": lambda: dist.Normal(eta, phi), "poisson": lambda: dist.Poisson(mu),
+            "bernoulli": lambda: dist.BernoulliLogits(eta), "negbin": lambda: dist.NegativeBinomial2(mu, phi),
+            "gamma": lambda: dist.Gamma(phi, phi / mu)}[family]()
+
+
+def model(X, y, D=3, K=4, temp=1.0, family="studentT", alpha=1.0, beta=2.0):
     N, L = X.shape[0], X.shape[1] + 1
     gate = lambda site, p: jax.nn.sigmoid(numpyro.sample(site, dist.Logistic(jnp.log(p / (1 - p)), 1.0)) / temp)
 
@@ -54,9 +68,9 @@ def model(X, y, D=3, K=4, temp=1.0, link="id", alpha=1.0, beta=2.0):
 
     T = forward(gs, ls, X)                                              # (K, N)
     a = numpyro.sample("a", dist.Normal(0.0, 10.0))
-    sigma = numpyro.sample("sigma", dist.HalfNormal(1.0))
+    cont = family in CONTINUOUS
+    phi = numpyro.sample("phi", dist.HalfNormal(1.0) if cont else dist.LogNormal(0.0, 2.0))
     with numpyro.plate("data", N):
-        mu = a + (z * b * T.real).sum(0)
-        target = y if link == "id" else jnp.log(y)
-        numpyro.sample("y", dist.StudentT(4.0, mu, sigma), obs=target)
-        numpyro.sample("im", dist.StudentT(4.0, (z * b * T.imag).sum(0), sigma), obs=jnp.zeros(N))
+        eta = a + (z * b * T.real).sum(0)
+        numpyro.sample("y", obs(family, eta, phi), obs=jnp.log(y) if family == "lognormal" else y)
+        numpyro.sample("im", dist.StudentT(4.0, (z * b * T.imag).sum(0), phi if cont else 0.1), obs=jnp.zeros(N))
