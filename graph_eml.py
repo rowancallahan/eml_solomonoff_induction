@@ -9,7 +9,7 @@
   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
 Inference (MH on this exact target; fast scores only build proposals and starts): informed add / delete / swap over a screened pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() = adaptive depth with early stop. notes/graph_v2.md, notes/fast_path.md."""
-import numpy as np, functools, codes
+import os, numpy as np, functools, codes
 from collections import Counter
 from math import log, lgamma, comb
 from types import SimpleNamespace as NS
@@ -21,7 +21,7 @@ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
 COMM, RANK = ("add", "mul"), 1e-5
-ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); ZS, CONSTS = True, "exact"  # evidence: Zellner-Siow mixture over g (False: g = N); constants: 'exact' = codes.py codeword (snapped, likelihood re-evaluated there), 'bic' = free at 1/2 log2 N
+ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); ZS, CONSTS = os.environ.get("EML_ZS", "1") == "1", os.environ.get("EML_CONSTS", "exact")  # evidence: Zellner-Siow mixture over g (False: g = N); constants: 'exact' = codes.py codeword (snapped, likelihood re-evaluated there), 'bic' = free at 1/2 log2 N
 LG = np.linspace(-10, 40, 501); CF, CR, NST = 0. if CONSTS == "exact" else np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)

@@ -13,10 +13,11 @@ def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); retur
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
+MERGED = os.environ.get("EML_MERGED", "1") == "1"  # reported mass: all states of the MAP structure (snapped and free forms merged), else the MAP state alone
 def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
-    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(logsumexp([s.lp for s in m.cache.values() if np.isfinite(s.lp) and (fam(s) == fam(st) if MERGED else s is st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
