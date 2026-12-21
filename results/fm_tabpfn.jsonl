@@ -1,0 +1,66 @@
+{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "tabpfn", "secs": 2.535897970199585, "r2_in": 0.9978503617433867, "r2_ext": 0.47712611139195216}
+{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "sisso", "secs": 1.097135066986084, "r2_in": 0.9996320788868555, "r2_ext": 0.9946307264135185}
+{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "operon", "secs": 5.588528394699097, "r2_in": 0.9999815554631795, "r2_ext": 0.9999273374594949}
+{"bench": "classic", "target": "gravity G m1 m2/r^2", "method": "ours", "secs": 28.77351951599121, "r2_in": 0.9999348262537728, "r2_ext": 0.9971793347739645}
+{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "tabpfn", "secs": 0.0934758186340332, "r2_in": 0.9842629853332769, "r2_ext": -6.694078124794122}
+{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "sisso", "secs": 1.4117112159729004, "r2_in": 0.9992584286635343, "r2_ext": 0.4624115209291111}
+{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "operon", "secs": 7.950506925582886, "r2_in": 0.2904159435250002, "r2_ext": -31.84025725612552}
+{"bench": "classic", "target": "Coulomb q1 q2/(4 pi eps r^2)", "method": "ours", "secs": 63.51727914810181, "r2_in": 0.9999453687702629, "r2_ext": 0.9959649129581848}
+{"bench": "classic", "target": "kinetic m v^2/2", "method": "tabpfn", "secs": 0.3603959083557129, "r2_in": 0.9995318351131631, "r2_ext": -1.9381005647282912}
+{"bench": "classic", "target": "kinetic m v^2/2", "method": "sisso", "secs": 0.9541728496551514, "r2_in": 0.9999619063166528, "r2_ext": 0.9999994272513124}
+{"bench": "classic", "target": "kinetic m v^2/2", "method": "operon", "secs": 5.465011119842529, "r2_in": 0.999961904059163, "r2_ext": 0.999999426969589}
+{"bench": "classic", "target": "kinetic m v^2/2", "method": "ours", "secs": 19.500261783599854, "r2_in": 0.9999619063166528, "r2_ext": 0.9999994272513124}
+{"bench": "classic", "target": "potential m g h", "method": "tabpfn", "secs": 0.14755606651306152, "r2_in": 0.9993617045570597, "r2_ext": -2.237481979585482}
+{"bench": "classic", "target": "potential m g h", "method": "sisso", "secs": 1.2197701930999756, "r2_in": 0.9999341433117407, "r2_ext": 0.9999733709217593}
+{"bench": "classic", "target": "potential m g h", "method": "operon", "secs": 7.408912420272827, "r2_in": 0.9999341465054056, "r2_ext": 0.9999733762656267}
+{"bench": "classic", "target": "potential m g h", "method": "ours", "secs": 25.07016897201538, "r2_in": 0.9999341433117407, "r2_ext": 0.9999733709217593}
+{"bench": "classic", "target": "grav. potential G M m/r", "method": "tabpfn", "secs": 0.10681438446044922, "r2_in": 0.9985012703049834, "r2_ext": 0.8607019192213639}
+{"bench": "classic", "target": "grav. potential G M m/r", "method": "sisso", "secs": 1.3237218856811523, "r2_in": 0.9993911802394322, "r2_ext": 0.9995322862800853}
+{"bench": "classic", "target": "grav. potential G M m/r", "method": "operon", "secs": 7.55775785446167, "r2_in": 0.9999921618674854, "r2_ext": 0.9999575394336505}
+{"bench": "classic", "target": "grav. potential G M m/r", "method": "ours", "secs": 28.378410816192627, "r2_in": 0.9999925902664311, "r2_ext": 0.9999454407449457}
+{"bench": "classic", "target": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "tabpfn", "secs": 0.21823668479919434, "r2_in": 0.999153709182531, "r2_ext": 0.914222142687828}
+{"bench": "classic", "target": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "sisso", "secs": 1.4851891994476318, "r2_in": 0.9995084143732189, "r2_ext": 0.9973983839481906}
+{"bench": "classic", "target": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "operon", "secs": 8.091921091079712, "r2_in": 0.9999251384799231, "r2_ext": 0.999470925533327}
+{"bench": "classic", "target": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "ours", "secs": 25.65589141845703, "r2_in": 0.9999121465639911, "r2_ext": 0.9996938469332657}
+{"bench": "classic", "target": "pendulum 2pi sqrt(L/g)", "method": "tabpfn", "secs": 0.2876608371734619, "r2_in": 0.9971834227506154, "r2_ext": 0.9011407967112279}
+{"bench": "classic", "target": "pendulum 2pi sqrt(L/g)", "method": "sisso", "secs": 0.9845724105834961, "r2_in": 0.9996030223420411, "r2_ext": 0.9964496393431759}
+{"bench": "classic", "target": "pendulum 2pi sqrt(L/g)", "method": "operon", "secs": 7.310583114624023, "r2_in": 0.7179899418299185, "r2_ext": -28.289019966702206}
+{"bench": "classic", "target": "pendulum 2pi sqrt(L/g)", "method": "ours", "secs": 24.678239345550537, "r2_in": 0.999636579827676, "r2_ext": 0.9967941760433829}
+{"bench": "classic", "target": "ideal gas n R T/V", "method": "tabpfn", "secs": 0.19862961769104004, "r2_in": 0.9985012702456918, "r2_ext": 0.8607019314383987}
+{"bench": "classic", "target": "ideal gas n R T/V", "method": "sisso", "secs": 1.3308660984039307, "r2_in": 0.9993911802394322, "r2_ext": 0.9995322862800854}
+{"bench": "classic", "target": "ideal gas n R T/V", "method": "operon", "secs": 8.506187677383423, "r2_in": 0.9999921624098611, "r2_ext": 0.9999575449139639}
+{"bench": "classic", "target": "ideal gas n R T/V", "method": "ours", "secs": 26.747915267944336, "r2_in": 0.9999925902664311, "r2_ext": 0.9999454407449457}
+{"bench": "classic", "target": "Snell n2 = n1 sin t1/sin t2", "method": "tabpfn", "secs": 0.2435617446899414, "r2_in": 0.9984910899550591, "r2_ext": -8.691071709443563}
+{"bench": "classic", "target": "Snell n2 = n1 sin t1/sin t2", "method": "sisso", "secs": 1.328667402267456, "r2_in": 0.9991069929192631, "r2_ext": 0.23684370746085315}
+{"bench": "classic", "target": "Snell n2 = n1 sin t1/sin t2", "method": "operon", "secs": 7.7644970417022705, "r2_in": 0.9303705266793496, "r2_ext": -6.159737134956089}
+{"bench": "classic", "target": "Snell n2 = n1 sin t1/sin t2", "method": "ours", "secs": 32.00824785232544, "r2_in": 0.9999848989091653, "r2_ext": 0.999650734677808}
+{"bench": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "method": "tabpfn", "secs": 0.2125561237335205, "r2_in": 0.9976824972660557, "r2_ext": -0.46838954979818825}
+{"bench": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "method": "sisso", "secs": 1.5212836265563965, "r2_in": 0.9986716744784326, "r2_ext": 0.949889968404466}
+{"bench": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "method": "operon", "secs": 7.172696828842163, "r2_in": 0.9858010924441071, "r2_ext": 0.7929047292248443}
+{"bench": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "method": "ours", "secs": 28.358853340148926, "r2_in": 0.9990469203310252, "r2_ext": 0.989803919355159}
+{"bench": "classic", "target": "Gaussian exp(-x^2/2)", "method": "tabpfn", "secs": 0.21687769889831543, "r2_in": 0.9996063606771626, "r2_ext": -2.4604682656028642}
+{"bench": "classic", "target": "Gaussian exp(-x^2/2)", "method": "sisso", "secs": 0.032364606857299805, "r2_in": 0.9994390122206012, "r2_ext": -159.70812568051187}
+{"bench": "classic", "target": "Gaussian exp(-x^2/2)", "method": "operon", "secs": 7.23212194442749, "r2_in": 0.9929673374070315, "r2_ext": -20.359110644954303}
+{"bench": "classic", "target": "Gaussian exp(-x^2/2)", "method": "ours", "secs": 11.660001039505005, "r2_in": 0.999815610466925, "r2_ext": 0.9977647440380898}
+{"bench": "classic", "target": "I.6.2 normal(th; sig)", "method": "tabpfn", "secs": 0.2252187728881836, "r2_in": 0.9989867390110923, "r2_ext": -7.953443037753072}
+{"bench": "classic", "target": "I.6.2 normal(th; sig)", "method": "sisso", "secs": 1.059952735900879, "r2_in": 0.9916192357477577, "r2_ext": -5.481565302021639}
+{"bench": "classic", "target": "I.6.2 normal(th; sig)", "method": "operon", "secs": 6.36081862449646, "r2_in": 0.785797337740868, "r2_ext": -65.81766417373223}
+{"bench": "classic", "target": "I.6.2 normal(th; sig)", "method": "ours", "secs": 37.38177037239075, "r2_in": 0.9998386389588106, "r2_ext": 0.9974488408255962}
+{"bench": "classic", "target": "Doppler f0 c/(c - v)", "method": "tabpfn", "secs": 0.2854478359222412, "r2_in": 0.9973596654308555, "r2_ext": -0.004136011664450434}
+{"bench": "classic", "target": "Doppler f0 c/(c - v)", "method": "sisso", "secs": 1.3046290874481201, "r2_in": 0.998941922682296, "r2_ext": 0.9858224295561301}
+{"bench": "classic", "target": "Doppler f0 c/(c - v)", "method": "operon", "secs": 6.644380569458008, "r2_in": 0.9545430710417956, "r2_ext": -4.269713537412982}
+{"bench": "classic", "target": "Doppler f0 c/(c - v)", "method": "ours", "secs": 32.61556935310364, "r2_in": 0.9996725121417939, "r2_ext": 0.9974446483259298}
+{"bench": "classic", "target": "centripetal m v^2/r", "method": "tabpfn", "secs": 0.28200411796569824, "r2_in": 0.9986296746155556, "r2_ext": 0.6328275553376639}
+{"bench": "classic", "target": "centripetal m v^2/r", "method": "sisso", "secs": 1.3761694431304932, "r2_in": 0.9996468934711974, "r2_ext": 0.9994111255765734}
+{"bench": "classic", "target": "centripetal m v^2/r", "method": "operon", "secs": 6.8872668743133545, "r2_in": 0.9999942617836008, "r2_ext": 0.9999689249895392}
+{"bench": "classic", "target": "centripetal m v^2/r", "method": "ours", "secs": 28.166568756103516, "r2_in": 0.9999856060491952, "r2_ext": 0.9994542432767327}
+{"bench": "classic", "target": "spring k x^2/2", "method": "tabpfn", "secs": 0.08879685401916504, "r2_in": 0.9995266713530924, "r2_ext": -1.9981323463704532}
+{"bench": "classic", "target": "spring k x^2/2", "method": "sisso", "secs": 1.202136754989624, "r2_in": 0.9999596956383346, "r2_ext": 0.9999974000110111}
+{"bench": "classic", "target": "spring k x^2/2", "method": "operon", "secs": 7.320982217788696, "r2_in": 0.9999596952037811, "r2_ext": 0.9999974020624166}
+{"bench": "classic", "target": "spring k x^2/2", "method": "ours", "secs": 23.92018151283264, "r2_in": 0.9999596956383346, "r2_ext": 0.9999974000110111}
+{"bench": "classic", "target": "projectile v^2 sin(2 th)/g", "method": "tabpfn", "secs": 0.2892484664916992, "r2_in": 0.9988613510727249, "r2_ext": -0.05765451719500825}
+{"bench": "classic", "target": "projectile v^2 sin(2 th)/g", "method": "sisso", "secs": 1.4618871212005615, "r2_in": 0.9969986578936497, "r2_ext": -4104.861860048005}
+{"bench": "classic", "target": "projectile v^2 sin(2 th)/g", "method": "operon", "secs": 7.933049440383911, "r2_in": 0.5527470566438464, "r2_ext": -0.9351744270627669}
+{"bench": "classic", "target": "projectile v^2 sin(2 th)/g", "method": "ours", "secs": 43.09491539001465, "r2_in": 0.999726549202986, "r2_ext": 0.8440538725082563}
+{"bench": "classic", "target": "Stefan-Boltzmann 5.67 A T^4", "method": "tabpfn", "secs": 0.09227681159973145, "r2_in": 0.9996858404795866, "r2_ext": 0.4377397443625749}
+{"bench": "classic", "target": "Stefan-Boltzmann 5.67 A T^4", "method": "sisso", "secs": 1.094611644744873, "r2_in": 0.9999159122719231, "r2_ext": 0.9998916470919363}
