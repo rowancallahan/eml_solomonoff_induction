@@ -5,7 +5,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model srbench grammar-ablation graph-v2".split()
 COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
             autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE")
-SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode"]
+SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench"]
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 
 subprocess.run(["git", "fetch", "origin"], check=True, capture_output=True)
@@ -38,12 +38,15 @@ for r in rows("fm_linreg.jsonl", "baselines"):
     add("linreg", r["regime"], {"enet": "enet"}.get(r["method"], r["method"]), r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0, r["secs"])
 for r in rows("linreg_ours.jsonl", "graph-linear"):  # graph-linear sampler (spike-and-slab on leaves), only p = 100/500/1000 regimes
     add("linreg", r["regime"], "v2", r["recovered"], r["wall"])
+for f in sorted(FILES):
+    if f.startswith("srb_"):
+        for r in rows(f): add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
 V2 = {}
 for f in sorted(FILES):
     if f.startswith("v2_"):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r["target"], "v2", r["recovered"], r["secs"])
-R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se")]  # not requested columns
+R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)

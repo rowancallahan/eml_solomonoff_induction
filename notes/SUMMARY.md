@@ -11,7 +11,7 @@ graph-v2 status: results for linreg. Its linreg cells are the graph-linear branc
 | classic |  | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |
 | wide |  | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |
 | autofe |  | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |
-| linreg | 79/90 |  |  |  | 12/50 | 0/22 |  |  |  | 3/50 | 0/50 | 0/50 | 30/50 |
+| linreg | 79/90 |  |  |  | 12/50 | 0/30 |  |  |  | 3/50 | 0/60 | 0/60 | 39/60 |
 | single |  | 7/19 |  |  |  |  |  |  |  |  |  |  |  |
 | ode |  | 8/8 |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -19,7 +19,7 @@ Per suite:
 - **classic**: old graph 110/240; graph-v2 not yet pushed; best baseline macro 211.0/240 (baseline ahead)
 - **wide**: old graph 76/108; graph-v2 not yet pushed; best baseline wide 92.0/108 (baseline ahead)
 - **autofe**: old graph 18/30; graph-v2 not yet pushed; best baseline operon 4.0/9
-- **linreg**: old graph n/a; graph-v2 79/90; best baseline susie 30.0/50
+- **linreg**: old graph n/a; graph-v2 79/90; best baseline susie 39.0/60
 - **single**: old graph 7/19; graph-v2 not yet pushed; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 not yet pushed; best baseline n/a
 
@@ -51,7 +51,7 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 | classic |  | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |
 | wide |  | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |
 | autofe |  | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |
-| linreg | 6.6 |  |  |  | 120.1 | 154.8 |  |  |  | 120.2 | 0.1 | 0.3 | 0.5 |
+| linreg | 6.6 |  |  |  | 120.1 | 157.2 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 |
 | single |  | 16.1 |  |  |  |  |  |  |  |  |  |  |  |
 | ode |  | 11.8 |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -60,13 +60,14 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 
 | method | runs | mean false positives | frac runs with 0 FP |
 |---|---|---|---|
-| bms | 22 | 0.27 | 0.77 |
-| enet | 50 | 49.34 | 0.00 |
+| bms | 30 | 0.27 | 0.77 |
+| enet | 60 | 46.55 | 0.00 |
 | gplearn | 50 | 1.24 | 0.62 |
 | graph (linreg sampler) | 90 | 0.07 | 0.93 |
-| lasso | 50 | 46.10 | 0.00 |
-| lasso_1se | 50 | 14.48 | 0.24 |
-| lasso_stab | 50 | 11.74 | 0.36 |
-| ols_oracle | 50 | 0.00 | 1.00 |
+| lasso | 60 | 43.98 | 0.00 |
+| lasso_1se | 60 | 12.37 | 0.27 |
+| lasso_stab | 60 | 12.40 | 0.30 |
+| ols_oracle | 60 | 0.00 | 1.00 |
 | operon | 50 | 11.96 | 0.50 |
-| susie | 50 | 3.46 | 0.60 |
+| susie | 60 | 2.90 | 0.65 |
+| susie_pairs | 20 | 0.10 | 0.90 |
