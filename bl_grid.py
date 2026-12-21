@@ -115,7 +115,8 @@ def F_macro(d): import macro_eml as M; return M.formula(d)
 def run(shard):
     k, n = map(int, shard.split("/")); done = {(r["suite"], r["case"], r["seed"], r["method"]) for fn in glob.glob("results/blgrid_*.jsonl") for r in map(json.loads, open(fn))}
     jobs = [(s, c, sd, m) for m in SR + LIN + POIS for s in METHODS if m in METHODS[s] for c, sd in keys(s)]  # grouped by method: PySR's Julia stays warm
-    for j in [j for i, j in enumerate(jobs) if i % n == k and j not in done]: print(json.dumps(job(*j)), flush=True)
+    only = os.environ.get("ONLY", "").split(",")  # ONLY=m1,m2 restricts the worker to these methods (macro needs 4-20 GB: run it alone)
+    for j in [j for i, j in enumerate(jobs) if i % n == k and j not in done and (only == [""] or j[3] in only)]: print(json.dumps(job(*j)), flush=True)
 
 if __name__ == "__main__":
     if sys.argv[1] == "run": run(sys.argv[2])
