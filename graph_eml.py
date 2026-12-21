@@ -151,22 +151,19 @@ class Model:
                 if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees) - LN2 * sum(CR - CF + rat_bits(r) for _, r in fix), v, fix)  # a coefficient is free (3/4, inside the 1 bit per root) or rational (1/4)
         return s.cache[k]
-    def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
-        rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
+    def polish(s, st):
+        """Greedy on exact scores: a free constant -> a nearby small rational or its node dropped (then the class representative); a collapsed coefficient (a, b) -> a nearby small rational (a: also 0)."""
+        rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e); near = lambda c: {r for r in {Fraction(round(c * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - c) < .05 * abs(c)}
+        def mk(its, a):  # its: [(tree, constants, snapped b or None)], a: snapped intercept or None
+            o = sorted(range(len(its)), key=lambda k: repr(its[k][0])); return s.state(st.top, [its[k][:2] for k in o], tuple(([(0, a)] if a is not None else []) + [(1 + i, its[k][2]) for i, k in enumerate(o) if its[k][2] is not None]))
         while True:
-            best, it = st, st.items()
-            for k, (e, th) in enumerate(it):
+            fx = dict(st.fix); a = fx.get(0); its = [(e, th, fx.get(1 + k)) for k, (e, th) in enumerate(st.items())]; C = [mk(its, r) for r in near(st.v[0]) | {Fraction(0)}] if a is None else []
+            for k, (e, th, r) in enumerate(its):
                 for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
-                    R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i])]
-                    for e2 in [sub(e, q, (*sub(e, q), r)) for r in R] + [sub(e, q, sub(e, q)[1])]:
-                        c = s.state(st.top, [x if j != k else (rep(canon(e2)), th[:i] + th[i + 1:] if rep(canon(e2)) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
-            if best is st: break
-            st = best
-        while True:  # then the collapsed coefficients (a, b): a nearby small rational (a: also 0) where the exact score improves
-            best, fx = st, dict(st.fix)
-            for i in [i for i in range(1 + len(st.trees)) if i not in fx]:
-                R = {r for r in {Fraction(round(st.v[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - st.v[i]) < .05 * abs(st.v[i])} | ({Fraction(0)} if i == 0 else set())
-                for r in R: best = max(best, s.state(st.top, st.items(), tuple(sorted((fx | {i: r}).items()))), key=lambda x: x.lp)
+                    for e2 in [sub(e, q, (*sub(e, q), r2)) for r2 in near(th[i])] + [sub(e, q, sub(e, q)[1])]:
+                        e3 = rep(canon(e2)); C.append(mk(its[:k] + [(e3, th[:i] + th[i + 1:] if e3 == e2 else None, r)] + its[k + 1:], a))
+                if r is None: C += [mk(its[:k] + [(e, th, r2)] + its[k + 1:], a) for r2 in near(st.v[1 + k])]
+            best = max([st] + C, key=lambda x: x.lp)
             if best is st: return st
             st = best
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
