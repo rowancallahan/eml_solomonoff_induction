@@ -64,13 +64,13 @@ accepted moves, classic (cold chains): {'informed': 5480, 'block': 1974, 'screen
 
 | suite | v2, generating noise | v2, domain rule | old graph model | specialized pipeline | v2 s/run (median) | old s | specialized s | chains agree | MAP mass | 90% interval coverage |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sanity | 80/80 | 80/80 | 80/80 | - | 10.2 | 1.6 |  - | 0.89 | 0.86 | 0.887 (380) |
-| linreg | 48/60 | = | - | support sampler (no interactions): 29/60 | 41.1 | - | 0.5 | 0.63 | 0.89 | - |
-| classic | 205/240 | 204/240 | 110/240 | macro grammar: 211/240 | 10.6 | 38.0 |  31.4 | 0.84 | 0.84 | 0.957 (533) |
-| wide | 93/108 | 95/108 | 76/108 | enumeration: 92/108 | 11.5 | 40.0 |  3.2 | 0.81 | 0.95 | 0.972 (213) |
-| autofe | 18/21 | 18/21 | 17/21 | - | 12.1 | 6.7 |  - | 0.80 | 0.97 | 1.000 (72) |
-| single | 8/19 | 8/19 | 7/19 | EML tree SVI, depth 4 (13 targets x 3 seeds): 29/39 | 6.5 | 16.1 |  8.2 | 0.59 | 0.81 | - |
-| ode | 8/8 | 8/8 | 8/8 | wide EML + Fourier unit: 7/8 | 5.3 | 11.8 | - | 0.97 | 0.98 | 1.000 (20) |
+| sanity | 80/80 | 80/80 | 80/80 | - | 9.9 | 1.6 |  - | 0.90 | 0.86 | 0.887 (380) |
+| linreg | 48/60 | = | - | support sampler (no interactions): 29/60 | 36.0 | - | 0.5 | 0.63 | 0.89 | - |
+| classic | 205/240 | 204/240 | 110/240 | macro grammar: 211/240 | 9.8 | 38.0 |  31.4 | 0.84 | 0.84 | 0.957 (533) |
+| wide | 93/108 | 95/108 | 76/108 | enumeration: 92/108 | 10.1 | 40.0 |  3.2 | 0.82 | 0.95 | 0.972 (213) |
+| autofe | 18/21 | 18/21 | 17/21 | - | 11.4 | 6.7 |  - | 0.80 | 0.97 | 1.000 (72) |
+| single | 8/19 | 8/19 | 7/19 | EML tree SVI, depth 4 (13 targets x 3 seeds): 29/39 | 4.5 | 16.1 |  8.2 | 0.58 | 0.81 | - |
+| ode | 8/8 | 8/8 | 8/8 | wide EML + Fourier unit: 7/8 | 3.8 | 11.8 | - | 0.97 | 0.98 | 1.000 (20) |
 
 - `domain rule`: when y > 0 the model is run with Normal and LogNormal and the higher log marginal likelihood (log-sum over scored structures) is kept. It changes little: 204 vs 205 on classic, 95 vs 93 on wide.
 - `chains agree`: fraction of chains whose modal structure in the second half equals the reported MAP. `MAP mass`: among scored structures, so an upper bound.
