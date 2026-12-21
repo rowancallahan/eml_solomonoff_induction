@@ -33,7 +33,7 @@ Other: 90% coverage of constants 0.958 -> 0.949 (classic), 0.971 -> 0.962 (wide)
 
 ## Verdict
 
-- Recovery is a wash: 507 -> 505 over the nine suites (9 runs gained, 11 lost).
+- Recovery is a wash: 506 -> 505 over the nine suites (9 runs gained, 10 lost).
 - Calibration of the reported mass improves on classic (Brier 0.138 -> 0.115, ECE 0.173 -> 0.098). The top bin is now over-confident (0.99 reported, 0.93 recovered, 128 runs), as the calibration branch found.
 - **The must-pass sanity suite loses one run**: dense linear p = 3, seed 5 returns `add(x1, x2) + x3`. The two true coefficients are -1.505 and -1.564. Under Zellner-Siow the merged graph leads the truth by 0.03 nats; under g = N the truth led by 0.62. A tie decided by the lighter per-coefficient charge, not a search miss.
 - Classic flips: gained Hill n=3 (2 runs) and Haldane (2 runs, at 1% noise); lost competitive inhibition (2), relativistic (1), logistic (1).
