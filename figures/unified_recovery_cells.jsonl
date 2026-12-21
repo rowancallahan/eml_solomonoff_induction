@@ -68,8 +68,10 @@
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "old", "rec": 2.0, "n": 6}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "operon", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "sisso", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "sissopp", "rec": 0.0, "n": 1}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Coulomb q1 q2/(4 pi eps r^2)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Doppler f0 c/(c - v)", "method": "autofeat", "rec": 0.0, "n": 6}
@@ -88,6 +90,7 @@
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "operon", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Gaussian exp(-x^2/2)", "method": "v2", "rec": 6.0, "n": 6}
@@ -148,6 +151,7 @@
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "operon", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "v2", "rec": 6.0, "n": 6}
@@ -158,8 +162,10 @@
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "operon", "rec": 4.0, "n": 6}
+{"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "sisso", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "sissopp", "rec": 0.0, "n": 1}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Kepler T = 2pi sqrt(a^3/(G M))", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "method": "autofeat", "rec": 6.0, "n": 6}
@@ -238,6 +244,7 @@
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "old", "rec": 3.0, "n": 6}
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "operon", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "pysr", "rec": 0.0, "n": 1}
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Snell n2 = n1 sin t1/sin t2", "method": "v2", "rec": 6.0, "n": 6}
@@ -308,8 +315,10 @@
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "grav. potential G M m/r", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "sisso", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "grav. potential G M m/r", "method": "sissopp", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "grav. potential G M m/r", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "autofeat", "rec": 0.0, "n": 6}
@@ -318,8 +327,10 @@
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "old", "rec": 5.0, "n": 6}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "sisso", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "sissopp", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "gravity G m1 m2/r^2", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "half-life N0 2^(-t/tau)", "method": "autofeat", "rec": 0.0, "n": 6}
@@ -338,6 +349,7 @@
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "ideal gas n R T/V", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "sisso", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "ideal gas n R T/V", "method": "v2", "rec": 6.0, "n": 6}
@@ -348,8 +360,10 @@
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "kinetic m v^2/2", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "sindy", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "sisso", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "kinetic m v^2/2", "method": "sissopp", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "kinetic m v^2/2", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "autofeat", "rec": 0.0, "n": 6}
@@ -378,8 +392,10 @@
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "sisso", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "sissopp", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "pendulum 2pi sqrt(L/g)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "potential m g h", "method": "autofeat", "rec": 6.0, "n": 6}
@@ -388,8 +404,10 @@
 {"suite": "classic", "case": "potential m g h", "method": "macro", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "potential m g h", "method": "old", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "potential m g h", "method": "operon", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "potential m g h", "method": "pysr", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "potential m g h", "method": "sindy", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "potential m g h", "method": "sisso", "rec": 6.0, "n": 6}
+{"suite": "classic", "case": "potential m g h", "method": "sissopp", "rec": 1.0, "n": 1}
 {"suite": "classic", "case": "potential m g h", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "potential m g h", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "classic", "case": "projectile v^2 sin(2 th)/g", "method": "autofeat", "rec": 0.0, "n": 6}
@@ -408,6 +426,7 @@
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "macro", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "operon", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "pysr", "rec": 0.0, "n": 1}
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "relativistic m0/sqrt(1-v^2/c^2)", "method": "v2", "rec": 0.0, "n": 6}
@@ -448,30 +467,35 @@
 {"suite": "linreg", "case": "p100", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p100", "method": "operon", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p100", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p100", "method": "susier", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p100", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "gplearn", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "lasso", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p1000", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "gplearn", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "lasso", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p1000_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_int", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "gplearn", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "lasso", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "susie", "rec": 0.0, "n": 5}
+{"suite": "linreg", "case": "p1000_n50", "method": "susier", "rec": 4.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "gplearn", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "lasso", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "susie", "rec": 0.0, "n": 5}
+{"suite": "linreg", "case": "p1000_n50_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p1000_n50_int", "method": "v2", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p100_int", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p100_int", "method": "gplearn", "rec": 2.0, "n": 5}
@@ -479,6 +503,7 @@
 {"suite": "linreg", "case": "p100_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p100_int", "method": "operon", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p100_int", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p100_int", "method": "susier", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p100_int", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p250", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -486,6 +511,7 @@
 {"suite": "linreg", "case": "p250", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250", "method": "operon", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p250", "method": "susie", "rec": 4.0, "n": 5}
+{"suite": "linreg", "case": "p250", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250", "method": "v2", "rec": 4.0, "n": 5}
 {"suite": "linreg", "case": "p250_int", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250_int", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -493,6 +519,7 @@
 {"suite": "linreg", "case": "p250_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250_int", "method": "operon", "rec": 1.0, "n": 5}
 {"suite": "linreg", "case": "p250_int", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p250_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p250_int", "method": "v2", "rec": 4.0, "n": 5}
 {"suite": "linreg", "case": "p500", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -500,6 +527,7 @@
 {"suite": "linreg", "case": "p500", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p500", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p500_int", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_int", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -507,6 +535,7 @@
 {"suite": "linreg", "case": "p500_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_int", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_int", "method": "susie", "rec": 5.0, "n": 5}
+{"suite": "linreg", "case": "p500_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_int", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -514,6 +543,7 @@
 {"suite": "linreg", "case": "p500_n50", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50", "method": "operon", "rec": 2.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50", "method": "susie", "rec": 0.0, "n": 5}
+{"suite": "linreg", "case": "p500_n50", "method": "susier", "rec": 3.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50", "method": "v2", "rec": 5.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "bms", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "gplearn", "rec": 0.0, "n": 5}
@@ -521,6 +551,7 @@
 {"suite": "linreg", "case": "p500_n50_int", "method": "lasso_stab", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "operon", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "susie", "rec": 0.0, "n": 5}
+{"suite": "linreg", "case": "p500_n50_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "v2", "rec": 0.0, "n": 5}
 {"suite": "ode", "case": "Lotka-Volterra: dx/dt = 2/3*x - 4/3*x*y", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "ode", "case": "Lotka-Volterra: dx/dt = 2/3*x - 4/3*x*y", "method": "v2", "rec": 1.0, "n": 1}

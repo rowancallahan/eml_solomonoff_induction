@@ -2,7 +2,7 @@
 import json, subprocess, collections, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model srbench grammar-ablation graph-v2".split()
+BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model bl-ref poisson srbench grammar-ablation graph-v2".split()
 COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
             autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", pysr="PySR", sissopp="SISSO++", susier="SuSiE (R)")
 SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench"]
@@ -116,7 +116,9 @@ tp = rows("fm_tabpfn_classic.jsonl", "bl-tabpfn"); tpv = rows("fm_tabpfn_classic
 t_acc = md(["classic, 40 eq x 3 seeds", "in-dist NRMSE (median)", "extrapolation NRMSE (median)"],
            [["TabPFN v2", med(tp, "nrmse_in_tabpfn"), med(tp, "nrmse_ext_tabpfn")], ["old graph (refit)", med(tp, "nrmse_in_ours"), med(tp, "nrmse_ext_ours")],
             ["graph-v2 (train-box fit)", med(tpv, "nrmse_in_v2"), med(tpv, "nrmse_ext_v2")]])
-LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json")); flag = [r["name"] for r in LE if r.get("assume_holds_on_box") is False]
+LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json"))
+flag = [f.split("/")[-1] for f in sh("git", "ls-tree", "-r", "--name-only", "origin/graph-model", "results/graph_models/").split()
+        if json.loads(sh("git", "show", f"origin/graph-model:{f}")).get("assume_holds_on_box") is False]
 lean = f"{sum(r['ok'] for r in LE)}/{len(LE)} exported graphs Lean-certified; `assume_holds_on_box=false` on {len(flag)}: {', '.join(flag) or 'none'}"
 fp = collections.defaultdict(list)
 for r in rows("fm_linreg.jsonl", "baselines"): fp[r["method"]].append(r["fp"])
