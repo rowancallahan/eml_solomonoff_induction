@@ -1,0 +1,1 @@
+{"data": "x1^2*x2-x3", "snr": 5, "fam": "het2", "seed": 1, "method": "v2", "nsel": 2, "exact": true, "chosen": "normal", "r2": 0.9991882343669711, "secs": 33.22820806503296}

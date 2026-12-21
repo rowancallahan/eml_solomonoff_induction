@@ -1,0 +1,1 @@
+{"data": "x1^2*x2-x3", "snr": 50, "fam": "lognormal", "seed": 1, "method": "lasso", "nsel": 7, "exact": null, "chosen": null, "r2": -0.35387463239823314, "secs": 0.7222428321838379}

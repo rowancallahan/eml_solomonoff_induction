@@ -1,0 +1,1 @@
+{"data": "x1^2*x2-x3", "snr": 10, "fam": "lognormal", "seed": 1, "method": "susie", "nsel": 7, "exact": null, "chosen": null, "r2": -0.3536957923409503, "secs": 0.003234386444091797}

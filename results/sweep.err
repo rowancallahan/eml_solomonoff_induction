@@ -1,0 +1,201 @@
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 26, in fit
+    if y.min() > 0 and noise != "poisson": o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+                                                                                                      ~~~~^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 26, in fit
+    if y.min() > 0 and noise != "poisson": o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+                                                                                                      ~~~~^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+xargs: python: terminated by signal 9
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 26, in fit
+    if y.min() > 0 and noise != "poisson": o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+                                                                                                      ~~~~^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable
+Traceback (most recent call last):
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 68, in <module>
+    if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/sweep.py", line 35, in run
+    noise = "poisson" if (y >= 0).all() and (y == np.round(y)).all() else "normal"; r = BU.fit(X, y, noise, chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]; chosen = r["noise"]; K = len(st.trees); pr = BU.pred(st, Xt); out["nsel"] = K
+                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 25, in fit
+    r = {noise: fit1(X, y, noise, **kw)}
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/bench_unified.py", line 17, in fit1
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 390, in fast
+    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eml_solomonoff_induction/v2new/graph_eml.py", line 373, in run
+    for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'State' object is not iterable

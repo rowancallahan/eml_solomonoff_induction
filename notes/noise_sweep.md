@@ -6,9 +6,9 @@ Baselines: `baselines_fm.py` (spike-and-slab NUTS+DiscreteHMCGibbs, SuSiE port; 
 
 ## Status and cuts (read first)
 
-- **Seeds: 2 planned, seed 0 is complete except the cells listed below; seed 1 is complete for the linreg regimes and partial for the odd truths (the run was still going when this was written; n is shown in every cell as the x/n denominator).** Cut from 3 seeds because graph-v2 takes 3-10 minutes per run on the odd truths with y > 0 (two families fitted) and 6-10 GB / 7-30+ min per `p100` LogNormal or Poisson fit.
-- **Not completed (graph-v2):** `p100` and `p100_int` LogNormal and Poisson cells (OOM-killed by the 15 GB limit or still running after 25 min; the Poisson `p100` SNR 2/5/10 seed-0 rows exist). These cells show `-`.
-- **graph-v2 crashes (not ours): `TypeError: 'State' object is not iterable` at `graph_eml.py:373`** (`max(l[0].st, *path, ...)` in the p > 12 greedy-path initialisation, when `path` is a single State). Hit for `p500_n50` Poisson SNR 2 seed 0, `p500_n50_int` Poisson SNR 2 / 5 and LogNormal SNR 10 / 50 seed 0, and a few seed-1 cells. These show `-` / smaller n. Not fixed here (file owned by graph-v2).
+- **Seeds: 2 (cut from the requested 3), complete for every cell except those listed below** (2362 of 2400 runs; all 38 missing runs are graph-v2). The x/n denominators in the tables are the runs present.
+- **Not completed (graph-v2):** `p100` and `p100_int` LogNormal and Poisson cells (OOM-killed by the 15 GB limit or timed out; the Poisson `p100` SNR 2/5/10 seed-0 rows exist, 29 runs missing). A last retry of `p100` LogNormal SNR 10 seed 0 alone on the idle machine grew from 4.5 GB to 13.4 GB over 40 minutes and had not finished when I stopped it, so this is a memory / run-length problem of graph-v2 on N = 2000 LogNormal data, not just contention. These cells show `-`.
+- **graph-v2 crashes (not ours): `TypeError: 'State' object is not iterable` at `graph_eml.py:373`** (`max(l[0].st, *path, ...)` in the p > 12 greedy-path initialisation, when `path` is a single State). Hit for `p500_n50` Poisson SNR 2 seed 0, `p500_n50_int` Poisson SNR 2 / 5 and LogNormal SNR 10 / 50 seed 0, and and seed-1 cells `p500_n50` Poisson SNR 2 / 5, `p500_n50_int` Poisson SNR 2 / 10 (9 runs in all). These show `-` / smaller n. Not fixed here (file owned by graph-v2).
 - Poisson "SNR": the mean level m0 = {2: 1, 5: 4, 10: 12, 50: 40} with log-mean = log m0 + .5 * z-scored mean function, so counts are ~0 - 150. The SNR column is therefore a count-level knob, not comparable to the others.
 - LogNormal: y = exp(f + eps), f = z-scored mean function, eps ~ N(0, 1/SNR^2).
 - Heteroscedastic: sd_i proportional to (1 + |mu_i|) or |mu_i|, scaled so the average noise variance equals the homoscedastic one at the same SNR. t3: unit-variance Student-t(3).
@@ -31,8 +31,8 @@ Baselines: `baselines_fm.py` (spike-and-slab NUTS+DiscreteHMCGibbs, SuSiE port; 
 - **`p500_n50_int` (N = 50 with an interaction): v2 0/42 exact in every family**, the known "p > n with an interaction" search failure of graph-v2 (not fixed by the fast path).
 - **Poisson, `p500_n50`:** v2 0/5, spike-and-slab 0/8, SuSiE 0/8 (they are fitted on y as if Normal): nobody recovers the support. Predictions are mixed: median deviance at SNR 10 / 50 is v2 5.2 / 4.1, lasso 3.7 / 7.9, SuSiE 4.7 / 11.0, ss 5.9 / 13.6; median R2 at SNR 10 / 50 is v2 .26 / .75, SuSiE .43 / .59, lasso .36 / .54. So v2 is best only at SNR 50. PoissonRegressor with all 500 inputs: R2 ~ 0.
 - **Poisson, `p100`:** v2 picks Poisson in all completed runs, exact in 2 of 3 (the third has one false positive); the others have support exact (ss / susie) but R2 .88 and deviance 2.9-7.8 at SNR 10-50 against v2's R2 .99-1.00 and deviance ~1.0-1.1 (the Poisson likelihood is what separates them at high counts). The all-input PoissonRegressor reaches deviance ~1.0-1.1 (no selection). Time: v2 100-420 s per run (up to 4.5 GB).
-- **Odd truths (p = 10, N = 1000, extrapolation):** v2 recovers the exact structure in 38/45 (normal), 36/45 (het1), 37/45 (het2), 37/45 (t3), 35/44 (LogNormal), 23/45 (Poisson) runs. By SNR: 40/72 at SNR 2, 53/66 at 5, 54/65 at 10, 59/66 at 50. The linear baselines extrapolate with R2 ~ -3.8 (Normal-like data), i.e. far worse than predicting the mean, because the truths are not linear; this comparison shows what the baselines cannot do, not a defect of them on their home ground. By truth, `exp(.5x1)+x2x3`, `ln(x1)*x2` and `x1x2/x3^2` fail in about half the runs (11/24 in the complete seed-0 block), the other five in 20-23/24.
-- **Domain rule on the Normal-like families:** the rule picks Normal in 100% of the linreg Normal / het / t3 runs (y <= 0 there, so it is trivially Normal). On the odd truths (y > 0) the rule picks LogNormal in 31 / 45 het1 and 32 / 45 het2 runs (multiplicative-looking noise), still with the exact structure (see the exact counts), Normal in 42/45 t3 and 44/45 normal runs, LogNormal in 44/44 LogNormal runs, Poisson in 45/45 Poisson runs. So the rule does not switch to LogNormal on homoscedastic Normal data and does switch on heteroscedastic data with sd proportional to the mean.
+- **Odd truths (p = 10, N = 1000, extrapolation):** v2 recovers the exact structure in 54/64 (normal), 49/64 (het1), 52/64 (het2), 52/64 (t3), 49/64 (LogNormal), 29/64 (Poisson) runs. By SNR: 52/96 at SNR 2, 72/96 at 5, 76/96 at 10, 85/96 at 50. By truth (all families, 48 runs each): x1/x2+x3 47, 3lin+2inter 46, x1^2*x2-x3 45, lin+1.5x1x2 44, lin+x1x2x3 38, x1x2/x3^2 25, exp(.5x1)+x2x3 24, ln(x1)*x2 16. The linear baselines extrapolate with R2 ~ -3.8 on Normal-like data (-1.6 to -2.7 on LogNormal), far worse than predicting the mean, because the truths are not linear: this shows what a linear method cannot do on these truths, not a defect on its home ground.
+- **Domain rule on the Normal-like families:** the rule picks Normal in 100% of the linreg Normal / het / t3 runs (y <= 0 there, so it is trivially Normal). On the odd truths (y > 0) the rule picks LogNormal in 35 / 64 het1 and 38 / 64 het2 runs (multiplicative-looking noise), Normal in 61/64 t3 and 63/64 normal runs, LogNormal in 64/64 LogNormal runs, Poisson in 64/64 Poisson runs. So the rule does not switch to LogNormal on homoscedastic Normal data and does switch on heteroscedastic data with sd proportional to the mean.
 - **Coverage:** 90% intervals in the cells where they exist: .67-1.0 over the cells with intervals (n = 10-25 intervals per cell, so se ~ .06-.1); no cell shows systematic collapse, but the heteroscedastic cells are too sparse in intervals to say more.
 - **Cost:** v2 is the slowest method everywhere except SuSiE/Lasso (~1 s): 2-8 s at linreg Normal-like cells, 30-640 s on odd truths with y > 0, up to 30+ min (and 6-10 GB) for `p100` LogNormal and Poisson.
 
@@ -76,30 +76,30 @@ cell = exact/n (n/a: n = runs)  fp (or K = mean #selected terms)  median test R2
 
 | family | snr | v2 | ss | susie | lasso | pois |
 |---|---|---|---|---|---|---|
-| normal | 2 | 7/12 K3.7 R2 0.972 40s [normal] | n=12 K4.1 R2 -3.793 15s | n=12 K7.4 R2 -3.475 0s | n=12 K7.5 R2 -3.687 1s | - |
-| normal | 5 | 11/12 K2.8 R2 0.996 53s [normal] | n=12 K4.1 R2 -3.278 14s | n=12 K7.0 R2 -3.222 0s | n=12 K7.2 R2 -3.470 1s | - |
-| normal | 10 | 11/11 K2.9 R2 1.000 57s [normal] | n=11 K4.2 R2 -2.968 15s | n=11 K7.0 R2 -2.953 0s | n=11 K6.6 R2 -3.664 1s | - |
-| normal | 50 | 10/11 K3.1 R2 1.000 173s [normal,lognormal] | n=11 K4.2 R2 -2.781 16s | n=11 K7.1 R2 -2.740 0s | n=11 K6.6 R2 -3.371 1s | - |
-| het1 | 2 | 8/12 K3.2 R2 0.937 36s [lognormal,normal] | n=12 K4.1 R2 -3.604 14s | n=12 K7.2 R2 -3.727 0s | n=12 K6.7 R2 -4.183 1s | - |
-| het1 | 5 | 9/12 K3.2 R2 0.998 54s [lognormal,normal] | n=12 K4.1 R2 -3.372 15s | n=12 K7.2 R2 -3.344 0s | n=12 K7.2 R2 -3.507 1s | - |
-| het1 | 10 | 10/11 K3.0 R2 0.999 168s [normal,lognormal] | n=11 K4.2 R2 -2.667 15s | n=11 K7.0 R2 -2.702 0s | n=11 K6.9 R2 -3.243 1s | - |
-| het1 | 50 | 10/11 K3.0 R2 1.000 153s [normal,lognormal] | n=11 K4.2 R2 -2.785 16s | n=11 K7.3 R2 -2.670 0s | n=11 K6.6 R2 -3.298 1s | - |
-| het2 | 2 | 7/12 K3.8 R2 0.973 30s [lognormal,normal] | n=12 K4.2 R2 -3.225 15s | n=12 K7.2 R2 -3.305 0s | n=12 K7.2 R2 -3.776 1s | - |
-| het2 | 5 | 11/12 K3.0 R2 0.998 57s [lognormal,normal] | n=12 K4.1 R2 -3.544 14s | n=12 K7.4 R2 -3.576 0s | n=12 K6.7 R2 -4.032 1s | - |
-| het2 | 10 | 10/11 K2.9 R2 1.000 148s [lognormal,normal] | n=11 K4.2 R2 -2.796 15s | n=11 K7.3 R2 -2.751 0s | n=11 K7.0 R2 -3.312 1s | - |
-| het2 | 50 | 10/11 K3.1 R2 1.000 109s [lognormal,normal] | n=11 K4.2 R2 -2.758 15s | n=11 K6.8 R2 -2.706 0s | n=11 K6.7 R2 -3.356 1s | - |
-| t3 | 2 | 8/12 K3.3 R2 0.980 23s [normal] | n=12 K4.1 R2 -3.556 14s | n=12 K7.0 R2 -3.413 0s | n=12 K7.6 R2 -3.687 1s | - |
-| t3 | 5 | 10/11 K3.1 R2 0.997 64s [normal] | n=11 K4.2 R2 -2.807 14s | n=12 K7.0 R2 -3.347 0s | n=11 K7.0 R2 -3.098 1s | - |
-| t3 | 10 | 9/11 K3.1 R2 1.000 72s [normal,lognormal] | n=11 K4.2 R2 -2.758 16s | n=11 K6.7 R2 -2.683 0s | n=11 K6.6 R2 -3.329 1s | - |
-| t3 | 50 | 10/11 K3.1 R2 1.000 182s [normal,lognormal] | n=11 K4.2 R2 -2.776 15s | n=11 K7.0 R2 -2.711 0s | n=11 K6.8 R2 -3.334 1s | - |
-| lognormal | 2 | 8/12 K3.4 R2 0.991 368s [lognormal] | n=12 K4.1 R2 -0.508 15s | n=12 K7.3 R2 -0.491 0s | n=12 K7.3 R2 -0.524 1s | - |
-| lognormal | 5 | 9/11 K3.3 R2 0.997 556s [lognormal] | n=11 K4.2 R2 -0.349 14s | n=11 K6.7 R2 -0.349 0s | n=11 K7.5 R2 -0.350 1s | - |
-| lognormal | 10 | 8/10 K3.2 R2 0.999 804s [lognormal] | n=11 K4.2 R2 -0.348 16s | n=11 K7.5 R2 -0.348 0s | n=11 K7.1 R2 -0.349 1s | - |
-| lognormal | 50 | 10/11 K3.4 R2 1.000 491s [lognormal] | n=11 K4.2 R2 -0.348 15s | n=11 K6.8 R2 -0.348 0s | n=11 K6.6 R2 -0.349 1s | - |
-| poisson | 2 | 2/12 K2.6 R2 -0.197 dev 3.3 17s [poisson] | n=12 K4.0 R2 -2.914 dev 22.6 14s | n=12 K7.4 R2 -2.931 dev 22.3 0s | n=12 K7.5 R2 -2.998 dev 23.8 1s | n=12 K10.0 R2 -4.845 dev 40.6 1s |
-| poisson | 5 | 6/11 K3.2 R2 0.906 dev 1.4 25s [poisson] | n=11 K4.3 R2 -1.910 dev 93.7 14s | n=11 K7.5 R2 -1.909 dev 91.2 0s | n=11 K6.5 R2 -1.909 dev 90.7 1s | n=11 K10.0 R2 -2.606 dev 84.8 1s |
-| poisson | 10 | 6/11 K4.1 R2 0.959 dev 1.3 40s [poisson] | n=11 K4.6 R2 -1.916 dev 277.4 16s | n=11 K7.3 R2 -1.908 dev 272.3 0s | n=11 K7.5 R2 -1.911 dev 273.0 1s | n=11 K10.0 R2 -1.666 dev 135.5 1s |
-| poisson | 50 | 9/11 K3.1 R2 0.996 dev 1.1 71s [poisson] | n=11 K8.3 R2 -1.953 dev 965.0 14s | n=11 K6.7 R2 -1.903 dev 879.0 0s | n=11 K7.4 R2 -1.909 dev 878.8 1s | n=11 K10.0 R2 -1.341 dev 227.5 1s |
+| normal | 2 | 10/16 K3.4 R2 0.972 38s [normal] | n=16 K4.0 R2 -3.793 15s | n=16 K7.6 R2 -3.475 0s | n=16 K7.5 R2 -3.434 1s | - |
+| normal | 5 | 14/16 K2.8 R2 0.998 59s [normal] | n=16 K4.0 R2 -3.278 14s | n=16 K7.2 R2 -3.222 0s | n=16 K6.7 R2 -3.414 1s | - |
+| normal | 10 | 15/16 K2.9 R2 1.000 60s [normal] | n=16 K4.1 R2 -3.465 14s | n=16 K7.5 R2 -3.394 0s | n=16 K6.6 R2 -3.612 1s | - |
+| normal | 50 | 15/16 K2.9 R2 1.000 140s [normal,lognormal] | n=16 K4.1 R2 -3.433 15s | n=16 K7.3 R2 -3.364 0s | n=16 K6.5 R2 -3.518 1s | - |
+| het1 | 2 | 10/16 K3.2 R2 0.937 37s [lognormal,normal] | n=16 K4.0 R2 -3.604 14s | n=16 K7.3 R2 -3.727 0s | n=16 K6.2 R2 -3.899 1s | - |
+| het1 | 5 | 12/16 K3.2 R2 0.998 57s [lognormal,normal] | n=16 K4.0 R2 -3.372 14s | n=16 K7.4 R2 -3.344 0s | n=16 K7.1 R2 -3.372 1s | - |
+| het1 | 10 | 13/16 K3.2 R2 0.999 142s [normal,lognormal] | n=16 K4.1 R2 -3.344 15s | n=16 K7.2 R2 -3.272 0s | n=16 K6.9 R2 -3.450 1s | - |
+| het1 | 50 | 14/16 K3.0 R2 1.000 129s [normal,lognormal] | n=16 K4.1 R2 -3.435 15s | n=16 K7.5 R2 -3.314 0s | n=16 K6.6 R2 -3.519 1s | - |
+| het2 | 2 | 9/16 K3.9 R2 0.973 34s [lognormal,normal] | n=16 K4.1 R2 -3.225 15s | n=16 K7.2 R2 -3.305 0s | n=16 K7.1 R2 -3.776 1s | - |
+| het2 | 5 | 14/16 K3.0 R2 0.998 52s [lognormal,normal] | n=16 K4.0 R2 -3.544 14s | n=16 K7.6 R2 -3.576 0s | n=16 K6.5 R2 -3.912 1s | - |
+| het2 | 10 | 14/16 K2.9 R2 1.000 124s [lognormal,normal] | n=16 K4.1 R2 -3.292 15s | n=16 K7.4 R2 -3.206 0s | n=16 K7.0 R2 -3.522 1s | - |
+| het2 | 50 | 15/16 K2.9 R2 1.000 104s [lognormal,normal] | n=16 K4.1 R2 -3.411 15s | n=16 K7.1 R2 -3.312 0s | n=16 K6.6 R2 -3.538 1s | - |
+| t3 | 2 | 11/16 K3.2 R2 0.969 23s [normal] | n=16 K4.1 R2 -3.556 14s | n=16 K7.2 R2 -3.413 0s | n=16 K7.7 R2 -3.687 1s | - |
+| t3 | 5 | 13/16 K2.9 R2 0.997 55s [normal] | n=16 K4.1 R2 -3.533 14s | n=16 K7.1 R2 -3.347 0s | n=16 K6.7 R2 -3.379 1s | - |
+| t3 | 10 | 13/16 K3.0 R2 1.000 60s [normal,lognormal] | n=16 K4.0 R2 -3.390 15s | n=16 K7.1 R2 -3.307 0s | n=16 K6.4 R2 -3.641 1s | - |
+| t3 | 50 | 15/16 K2.9 R2 1.000 159s [normal,lognormal] | n=16 K4.1 R2 -3.414 15s | n=16 K7.3 R2 -3.317 0s | n=16 K6.8 R2 -3.532 1s | - |
+| lognormal | 2 | 10/16 K3.3 R2 0.958 376s [lognormal] | n=16 K4.0 R2 -0.503 14s | n=16 K7.4 R2 -0.459 0s | n=16 K7.0 R2 -0.526 1s | - |
+| lognormal | 5 | 11/16 K3.1 R2 0.997 556s [lognormal] | n=16 K4.1 R2 -0.526 14s | n=16 K6.9 R2 -0.519 0s | n=16 K7.4 R2 -0.532 1s | - |
+| lognormal | 10 | 13/16 K2.9 R2 0.999 719s [lognormal] | n=16 K4.0 R2 -0.536 16s | n=16 K7.4 R2 -0.542 0s | n=16 K7.0 R2 -0.549 1s | - |
+| lognormal | 50 | 15/16 K3.0 R2 1.000 442s [lognormal] | n=16 K4.0 R2 -0.537 15s | n=16 K7.2 R2 -0.536 0s | n=16 K6.6 R2 -0.541 1s | - |
+| poisson | 2 | 2/16 K2.5 R2 -0.366 dev 2.7 19s [poisson] | n=16 K3.9 R2 -2.914 dev 13.1 14s | n=16 K7.8 R2 -2.931 dev 13.4 0s | n=16 K6.9 R2 -2.998 dev 14.5 1s | n=16 K10.0 R2 -4.845 dev 25.0 1s |
+| poisson | 5 | 8/16 K3.1 R2 0.898 dev 1.3 28s [poisson] | n=16 K4.1 R2 -2.894 dev 54.0 14s | n=16 K7.4 R2 -2.896 dev 52.9 0s | n=16 K6.6 R2 -2.931 dev 53.1 1s | n=16 K10.0 R2 -3.263 dev 51.5 1s |
+| poisson | 10 | 8/16 K3.6 R2 0.951 dev 1.3 40s [poisson] | n=16 K4.9 R2 -2.908 dev 162.4 15s | n=16 K7.5 R2 -2.881 dev 158.6 0s | n=16 K7.4 R2 -2.895 dev 160.3 1s | n=16 K10.0 R2 -2.054 dev 81.5 1s |
+| poisson | 50 | 11/16 K3.1 R2 0.988 dev 1.4 79s [poisson] | n=16 K7.7 R2 -3.028 dev 561.7 14s | n=16 K7.0 R2 -2.907 dev 509.7 0s | n=16 K7.4 R2 -2.914 dev 511.1 1s | n=16 K10.0 R2 -1.356 dev 138.3 1s |
 
 ### p500_n50
 
@@ -198,11 +198,11 @@ cell = exact/n (n/a: n = runs)  fp (or K = mean #selected terms)  median test R2
 
 | truth | exact | runs |
 |---|---|---|
-| 3lin+2inter | 23 | 24 |
-| exp(.5x1)+x2x3 | 14 | 33 |
+| 3lin+2inter | 46 | 48 |
+| exp(.5x1)+x2x3 | 24 | 48 |
 | lin+1.5x1x2 | 44 | 48 |
 | lin+x1x2x3 | 38 | 48 |
-| ln(x1)*x2 | 11 | 24 |
-| x1/x2+x3 | 46 | 47 |
-| x1^2*x2-x3 | 22 | 24 |
-| x1x2/x3^2 | 11 | 24 |
+| ln(x1)*x2 | 16 | 48 |
+| x1/x2+x3 | 47 | 48 |
+| x1^2*x2-x3 | 45 | 48 |
+| x1x2/x3^2 | 25 | 48 |

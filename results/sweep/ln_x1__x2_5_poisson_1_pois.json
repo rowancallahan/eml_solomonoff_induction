@@ -1,0 +1,1 @@
+{"data": "ln(x1)*x2", "snr": 5, "fam": "poisson", "seed": 1, "method": "pois", "nsel": 10, "exact": null, "chosen": null, "r2": -4.625794559687859, "secs": 0.4985508918762207, "dev": 15.851947779682506}

@@ -1,0 +1,1 @@
+{"data": "exp(.5x1)+x2x3", "snr": 50, "fam": "lognormal", "seed": 1, "method": "v2", "nsel": 2, "exact": true, "chosen": "lognormal", "r2": 0.9999996115311213, "secs": 270.13701272010803}

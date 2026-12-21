@@ -1,0 +1,1 @@
+{"data": "ln(x1)*x2", "snr": 2, "fam": "normal", "seed": 1, "method": "lasso", "nsel": 7, "exact": null, "chosen": null, "r2": -2.6393306462422923, "secs": 0.7816281318664551}

@@ -1,0 +1,1 @@
+{"data": "ln(x1)*x2", "snr": 10, "fam": "het1", "seed": 1, "method": "v2", "nsel": 3, "exact": false, "chosen": "normal", "r2": 0.8816184268313357, "secs": 17.37902021408081}
