@@ -76,6 +76,7 @@ def fit(X, y, at, sweeps=40, chains=3, widths=(6, 3), kmax=4, fams=None, mv=G.MO
                 X=X, y=y, logZ={f: float(r[2]) for f, r in runs.items()}, n_graphs=len(out), secs=time.time() - t0, trace=[t[0] for t in tr[0]])
 
 def check(r, Xg, fg, tol, Xtr=None):
+    r["Xg"] = Xg
     """Refit the MAP structure (all constants free) to the noiseless target; exact match + no root refitting to ~0."""
     F, th0, _, _ = evaluator(r["g"], r["state"], r["at"]); th0 = r["th"] if len(r["th"]) == len(th0) else th0
     th, c, mu = lsfit(F, Xg, fg, th0, log_out=r["fam"] != "gaussian", tol=1e-15)
@@ -236,7 +237,10 @@ def export(r, name, ok, info):
     sn = [sn_(cv, i, sdc) if ls is not None else snap(cv, 1e-4 * (1 + abs(cv))) for i, cv in enumerate(coef)]; bs = [sp.nsimplify(s, rational=True) for s, _ in sn]; flt = [s for s, e in sn if not e]
     Rx = [S(v, u) for v, u in g.R]; eta = bs[0] + sum(b * e for b, e in zip(bs[1:], Rx)); eq = sp.exp(eta) if r["fam"] != "gaussian" else eta
     js = to_lean_json(g, "lognormal" if r["fam"] != "gaussian" else "gaussian", bs, Rx)
-    if js is not None:
+    if js is not None:  # side conditions (log arguments > 0) must hold on the simulator's sampling box: training inputs and the fresh grid
+        import extract_lean as EL
+        js["assume"] = [str(c) for c in EL.build(js)["conds"]]; Xb = np.r_[g.base[g.nc:g.nc + g.p].T, r["Xg"]]
+        js["assume_holds_on_box"] = bool(all((sp.lambdify(sp.symbols(f"x0:{g.p}"), sp.sympify(c), "numpy")(*Xb.T) > 0).all() for c in js["assume"]))  # False: the snapped graph is undefined on part of the box
         os.makedirs("results/graph_models", exist_ok=True); fn = "".join(ch if ch.isalnum() else "_" for ch in name)[:80]
         js["name"] = fn; json.dump(js, open(f"results/graph_models/{fn}.json", "w"), indent=1)
     return dict(equation=str(eq), float_constants=flt, lean_json=None if js is None else f"results/graph_models/{js['name']}.json")

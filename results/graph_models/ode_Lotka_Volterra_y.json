@@ -85,5 +85,6 @@
   }
  ],
  "equation": "x0*x1 - x1",
+ "assume": [],
  "name": "ode_Lotka_Volterra_y"
 }

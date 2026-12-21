@@ -46,5 +46,6 @@
   }
  ],
  "equation": "5*x0/7 + 4*x2/3 + 7*x3/5 + 1",
+ "assume": [],
  "name": "autofe_linear_5_0"
 }

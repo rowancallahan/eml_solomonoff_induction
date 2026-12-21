@@ -101,9 +101,12 @@ def build(m):
             val = val + v * nv
         return term, val
 
+    conds = []  # log arguments not provably positive from the domain: the graph is only defined where they are > 0 (written to the JSON as "assume")
     for nd in m["nodes"]:
         lt, lv = slot(nd["left"])
         rt, rv = slot(nd["right"])
+        c_ = sp.expand_log(sp.expand(rv))
+        if real and c_.is_positive is not True and c_ not in conds: conds.append(c_)
         nodes[nd["id"]] = (lt, rt, sp.exp(lv) - sp.log(rv))
     roots, f = [], const(m["a"], floats)
     for r in m["roots"]:
@@ -118,14 +121,15 @@ def build(m):
         assert real, "complex weights: give `equation`"
         g = sp.exp(f) if m["link"] == "log" else f
         eq = sp.simplify(sp.powsimp(sp.expand_log(g, force=True), force=True))
+    if "assume" in m: conds = [const(a, floats).subs({sp.Symbol(f"x{j}"): xs[j] for j in range(p)}) for a in m["assume"]]
     eq = sp.expand_log(eq)  # log(a/b) -> log a - log b under the positive-domain assumptions
-    return dict(roots=roots, a=lean_real(const(m["a"], [])), eq=eq, real=real, floats=floats, pos=pos)
+    return dict(roots=roots, a=lean_real(const(m["a"], [])), eq=eq, conds=conds, real=real, floats=floats, pos=pos)
 
 
 def lean_file(m, b):
     n, p = m["name"], m["p"]
     mod = "".join(w.capitalize() for w in n.split("_"))
-    hyps = " ".join(f"(h{k[1:]} : 0 < x {k[1:]})" for k in sorted(b["pos"]))
+    hyps = " ".join([f"(h{k[1:]} : 0 < x {k[1:]})" for k in sorted(b["pos"])] + [f"(c{i} : 0 < {lean_real(c)})" for i, c in enumerate(b["conds"])])
     ev = "evalLog" if m["link"] == "log" else "evalId"
     if b["real"]:
         proof = (f"  rw [Model.{ev}, Model.pred_eq _ _ (by eml_ok [G])]\n"

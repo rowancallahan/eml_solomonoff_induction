@@ -55,5 +55,7 @@
   }
  ],
  "equation": "39*x0*x1/4",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_potential_m_g_h_0_05_2"
 }

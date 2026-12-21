@@ -126,5 +126,10 @@
   }
  ],
  "equation": "2*x0*log(x1)/23 - x0*log(x2)/12",
+ "assume": [
+  "log(x2)",
+  "log(x1)"
+ ],
+ "assume_holds_on_box": false,
  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0"
 }

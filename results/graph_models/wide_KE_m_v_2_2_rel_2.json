@@ -94,5 +94,7 @@
   }
  ],
  "equation": "x0*x1**2*exp(-9/13)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_KE_m_v_2_2_rel_2"
 }

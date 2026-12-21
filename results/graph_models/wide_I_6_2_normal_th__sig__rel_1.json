@@ -124,5 +124,7 @@
   }
  ],
  "equation": "exp(-x0**2/(2*x1**2) - 23/25)/x1",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_I_6_2_normal_th__sig__rel_1"
 }

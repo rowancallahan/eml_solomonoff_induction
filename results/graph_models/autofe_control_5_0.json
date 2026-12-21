@@ -46,5 +46,6 @@
   }
  ],
  "equation": "-4*x0/3 - 10*x3/9 - 4*x4/3 + 1",
+ "assume": [],
  "name": "autofe_control_5_0"
 }

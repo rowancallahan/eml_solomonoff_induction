@@ -44,5 +44,6 @@
   }
  ],
  "equation": "19*exp(x0)/13 - 13*log(x0)/9 - 31/7",
+ "assume": [],
  "name": "single_exp_x__ln_x__0"
 }

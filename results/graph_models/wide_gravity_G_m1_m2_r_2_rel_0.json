@@ -86,5 +86,7 @@
   }
  ],
  "equation": "x0*x1*exp(19/10)/x2**2",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_gravity_G_m1_m2_r_2_rel_0"
 }

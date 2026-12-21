@@ -46,5 +46,6 @@
   }
  ],
  "equation": "24*x1/23 + 13*x2/12 - 6*x4/7 + 1",
+ "assume": [],
  "name": "autofe_control_5_1"
 }

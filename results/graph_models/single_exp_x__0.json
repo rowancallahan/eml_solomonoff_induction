@@ -27,5 +27,6 @@
   }
  ],
  "equation": "15*exp(x0)/14 - 65/22",
+ "assume": [],
  "name": "single_exp_x__0"
 }

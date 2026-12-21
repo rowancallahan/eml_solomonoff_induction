@@ -98,5 +98,6 @@
   }
  ],
  "equation": "20*x0*x1/(3*x2**2)",
+ "assume": [],
  "name": "autofe_gravity_5_2"
 }

@@ -38,5 +38,6 @@
   }
  ],
  "equation": "x1",
+ "assume": [],
  "name": "ode_pendulum_th"
 }

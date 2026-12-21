@@ -94,5 +94,7 @@
   }
  ],
  "equation": "x0**(56/37)*exp(15/17)/x1**(56/111)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_01_1"
 }

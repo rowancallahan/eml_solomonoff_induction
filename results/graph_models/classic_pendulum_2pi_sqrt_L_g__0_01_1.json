@@ -107,5 +107,7 @@
   }
  ],
  "equation": "19*sqrt(x0)/(3*sqrt(x1)) - 1/39",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_pendulum_2pi_sqrt_L_g__0_01_1"
 }

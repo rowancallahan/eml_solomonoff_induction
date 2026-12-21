@@ -27,5 +27,6 @@
   }
  ],
  "equation": "-29/11 + 61*exp(-x0)/6",
+ "assume": [],
  "name": "single_exp__x__0"
 }

@@ -161,43 +161,43 @@
  },
  {
   "name": "classic_Doppler_f0_c__c___v__0_01_0",
-  "ok": false,
+  "ok": true,
   "equation": "x0*x2/(-x1 + x2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0010.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0010.lean:16:74: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Doppler_f0_c__c___v__0_01_1",
-  "ok": false,
+  "ok": true,
   "equation": "x0*x2/(-x1 + x2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0011.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0011.lean:16:74: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Doppler_f0_c__c___v__0_01_2",
-  "ok": false,
+  "ok": true,
   "equation": "x0*x2/(-x1 + x2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0012.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0012.lean:16:74: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Doppler_f0_c__c___v__0_05_0",
-  "ok": false,
+  "ok": true,
   "equation": "-x0*x2/(x1 - x2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0050.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0050.lean:15:84: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Doppler_f0_c__c___v__0_05_1",
-  "ok": false,
+  "ok": true,
   "equation": "-x0*x2/(x1 - x2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:15:84: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_01_0",
@@ -425,43 +425,43 @@
  },
  {
   "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_0",
-  "ok": false,
+  "ok": true,
   "equation": "x0*(log(x1) - log(x2))*exp(-5/2)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0010.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0010.lean:16:104: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_1",
-  "ok": false,
+  "ok": true,
   "equation": "x0*(log(x1) - log(x2))*exp(-12/5)",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:16:105: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2",
-  "ok": false,
+  "ok": true,
   "equation": "-5*x0*(-log(x1) + log(x2))/58",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:16:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:15:93: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0",
-  "ok": false,
+  "ok": true,
   "equation": "2*x0*log(x1)/23 - x0*log(x2)/12",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:105: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2",
-  "ok": false,
+  "ok": true,
   "equation": "-2*x0*(-log(x1) + log(x2))/23",
   "floats": [],
   "complex": false,
-  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0052.lean:16:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0052.lean:15:93: error: unsolved goals"
+  "reason": ""
  },
  {
   "name": "classic_Q10_2___2_3___T_20__10__0_01_0",

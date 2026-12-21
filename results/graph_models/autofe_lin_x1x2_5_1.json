@@ -90,5 +90,6 @@
   }
  ],
  "equation": "3*x0*x1/2 - 14*x0/15 - 7*x2/6 - 6*x4/5 + 1",
+ "assume": [],
  "name": "autofe_lin_x1x2_5_1"
 }

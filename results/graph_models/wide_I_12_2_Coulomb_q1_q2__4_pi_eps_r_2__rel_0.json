@@ -127,5 +127,7 @@
   }
  ],
  "equation": "x0*x1*exp(-43/17)/(x2*x3**2)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_0"
 }

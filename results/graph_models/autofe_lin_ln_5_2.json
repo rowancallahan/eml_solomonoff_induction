@@ -63,5 +63,6 @@
   }
  ],
  "equation": "-11*x0/10 + 3*x1/5 - 4*x4/7 + 2*log(x1) + 1",
+ "assume": [],
  "name": "autofe_lin_ln_5_2"
 }

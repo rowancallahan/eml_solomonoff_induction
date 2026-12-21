@@ -107,5 +107,7 @@
   }
  ],
  "equation": "3*x0/(2*(x0 + 1/x0))",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Hill_n_2_1_5_S_2__1___S_2__0_01_2"
 }

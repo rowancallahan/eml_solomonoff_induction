@@ -125,5 +125,9 @@
   }
  ],
  "equation": "x0*exp(-12/5)*log(x1/x2)",
+ "assume": [
+  "log(x1) - log(x2)"
+ ],
+ "assume_holds_on_box": true,
  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_1"
 }

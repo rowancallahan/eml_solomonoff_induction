@@ -27,5 +27,6 @@
   }
  ],
  "equation": "40/39 - 23*log(x0)/7",
+ "assume": [],
  "name": "single_e_ln_x__0"
 }

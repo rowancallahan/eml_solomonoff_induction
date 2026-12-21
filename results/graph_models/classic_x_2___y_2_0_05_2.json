@@ -71,5 +71,7 @@
   }
  ],
  "equation": "x0**2 + x1**2",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_x_2___y_2_0_05_2"
 }

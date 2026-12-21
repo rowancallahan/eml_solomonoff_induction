@@ -107,5 +107,7 @@
   }
  ],
  "equation": "17*x0**(3/2)/(7*sqrt(x1))",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_05_2"
 }

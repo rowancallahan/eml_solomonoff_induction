@@ -73,5 +73,6 @@
   }
  ],
  "equation": "exp(-x0*x1)/(x2 + 1)",
+ "assume": [],
  "name": "deep_exp__x_y___1___z__0"
 }

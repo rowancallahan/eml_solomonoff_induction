@@ -40,5 +40,7 @@
   }
  ],
  "equation": "1/2 + 1/(4*x0)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_05_1"
 }

@@ -70,5 +70,6 @@
   }
  ],
  "equation": "-x0**2/8 + 4*x0/3",
+ "assume": [],
  "name": "ode_logistic_x"
 }

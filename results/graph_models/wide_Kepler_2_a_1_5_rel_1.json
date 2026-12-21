@@ -27,5 +27,7 @@
   }
  ],
  "equation": "x0**(3/2)*exp(9/13)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_Kepler_2_a_1_5_rel_1"
 }

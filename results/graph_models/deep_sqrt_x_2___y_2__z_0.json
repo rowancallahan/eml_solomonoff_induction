@@ -99,5 +99,6 @@
   }
  ],
  "equation": "x2**(107/106)*sqrt(x0**2 + x1**2)*exp(-1/69)",
+ "assume": [],
  "name": "deep_sqrt_x_2___y_2__z_0"
 }

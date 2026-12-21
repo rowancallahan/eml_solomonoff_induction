@@ -46,5 +46,6 @@
   }
  ],
  "equation": "-30*x1/29 - 11*x2/8 + 5*x3/8 + 1",
+ "assume": [],
  "name": "autofe_linear_5_2"
 }

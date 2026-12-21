@@ -127,5 +127,7 @@
   }
  ],
  "equation": "x0**(127/126)*x1**(127/126)*x2**(70/69)*exp(-1/45)/x3**(127/126)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_I_34_8_q_v_B_p_abs_1"
 }

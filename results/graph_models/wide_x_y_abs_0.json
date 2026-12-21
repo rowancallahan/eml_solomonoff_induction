@@ -81,5 +81,7 @@
   }
  ],
  "equation": "x0/x1",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_x_y_abs_0"
 }

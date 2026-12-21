@@ -40,5 +40,6 @@
   }
  ],
  "equation": "-23/15 + 43/(21*x0)",
+ "assume": [],
  "name": "single_1_x_0"
 }

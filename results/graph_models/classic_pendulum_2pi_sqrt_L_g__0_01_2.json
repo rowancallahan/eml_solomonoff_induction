@@ -107,5 +107,7 @@
   }
  ],
  "equation": "44*sqrt(x0)/(7*sqrt(x1))",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_pendulum_2pi_sqrt_L_g__0_01_2"
 }

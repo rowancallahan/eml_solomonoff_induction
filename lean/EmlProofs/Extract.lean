@@ -23,17 +23,21 @@ lemma exp_mul_log (c x : ℝ) (hx : 0 < x) : Real.exp (Real.log x * c) = x ^ c :
 lemma exp_mul_log' (c x : ℝ) (hx : 0 < x) : Real.exp (c * Real.log x) = x ^ c := by
   rw [Real.rpow_def_of_pos hx, mul_comm]
 
+set_option hygiene false in
+/-- positivity, else one of the side conditions c0..c7 of the generated theorem (up to ring-normalisation of the argument) -/
+macro "eml_pos" : tactic => `(tactic| first | positivity | linarith | exact lt_of_lt_of_eq c0 (by ring) | exact lt_of_lt_of_eq c1 (by ring) | exact lt_of_lt_of_eq c2 (by ring) | exact lt_of_lt_of_eq c3 (by ring) | exact lt_of_lt_of_eq c4 (by ring) | exact lt_of_lt_of_eq c5 (by ring) | exact lt_of_lt_of_eq c6 (by ring) | exact lt_of_lt_of_eq c7 (by ring))
+
 /-- Prove `Model.Ok` for a concrete graph `G` (pass its definition). -/
 syntax "eml_ok" "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic
 macro_rules
   | `(tactic| eml_ok [$ds,*]) => `(tactic| (
       simp [Model.Ok, Slot.Ok, Slot.evalR, Slot.const, Slot.var, E_im, $ds,*] <;>
-      repeat' (apply And.intro)) <;> positivity)
+      repeat' (apply And.intro)) <;> eml_pos)
 
 /-- Close the real identity after the shadow has been evaluated. -/
 macro "eml_close" : tactic => `(tactic| (
   ring_nf <;>
-  (try simp (disch := positivity) only [Real.exp_add, Real.exp_sub, Real.exp_neg, Real.exp_log, Real.log_exp,
+  (try simp (disch := eml_pos) only [Real.exp_add, Real.exp_sub, Real.exp_neg, Real.exp_log, Real.log_exp,
       exp_mul_log, exp_mul_log', Real.rpow_ofNat, Real.rpow_neg_one, Real.rpow_one, Real.rpow_neg,
       Real.sqrt_eq_rpow]) <;>
   (try field_simp) <;> (try ring_nf)))

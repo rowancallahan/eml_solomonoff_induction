@@ -40,5 +40,6 @@
   }
  ],
  "equation": "48*x0/13 - 33/10",
+ "assume": [],
  "name": "single_x_0"
 }

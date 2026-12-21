@@ -81,5 +81,6 @@
   }
  ],
  "equation": "1/(1/x1 + 1/x0)",
+ "assume": [],
  "name": "deep_parallel_x_y__x___y__0"
 }

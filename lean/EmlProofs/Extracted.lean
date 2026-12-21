@@ -22,6 +22,11 @@ import EmlProofs.Extracted.ClassicCentripetalMV2R0051
 import EmlProofs.Extracted.ClassicCentripetalMV2R0052
 import EmlProofs.Extracted.ClassicCoulombQ1Q24PiEpsR20010
 import EmlProofs.Extracted.ClassicCoulombQ1Q24PiEpsR20011
+import EmlProofs.Extracted.ClassicDopplerF0CCV0010
+import EmlProofs.Extracted.ClassicDopplerF0CCV0011
+import EmlProofs.Extracted.ClassicDopplerF0CCV0012
+import EmlProofs.Extracted.ClassicDopplerF0CCV0050
+import EmlProofs.Extracted.ClassicDopplerF0CCV0051
 import EmlProofs.Extracted.ClassicGravPotentialGMMR0010
 import EmlProofs.Extracted.ClassicGravPotentialGMMR0011
 import EmlProofs.Extracted.ClassicGravPotentialGMMR0012
@@ -73,6 +78,11 @@ import EmlProofs.Extracted.ClassicLorentzQEVB0012
 import EmlProofs.Extracted.ClassicLorentzQEVB0050
 import EmlProofs.Extracted.ClassicLorentzQEVB0051
 import EmlProofs.Extracted.ClassicLorentzQEVB0052
+import EmlProofs.Extracted.ClassicNernst00862TLnCoCi0010
+import EmlProofs.Extracted.ClassicNernst00862TLnCoCi0011
+import EmlProofs.Extracted.ClassicNernst00862TLnCoCi0012
+import EmlProofs.Extracted.ClassicNernst00862TLnCoCi0050
+import EmlProofs.Extracted.ClassicNernst00862TLnCoCi0052
 import EmlProofs.Extracted.ClassicPendulum2piSqrtLG0010
 import EmlProofs.Extracted.ClassicPendulum2piSqrtLG0011
 import EmlProofs.Extracted.ClassicPendulum2piSqrtLG0012

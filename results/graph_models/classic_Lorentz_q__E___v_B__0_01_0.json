@@ -88,5 +88,7 @@
   }
  ],
  "equation": "x0*(x1 + x2*x3)**(69/70)*exp(1/28)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Lorentz_q__E___v_B__0_01_0"
 }

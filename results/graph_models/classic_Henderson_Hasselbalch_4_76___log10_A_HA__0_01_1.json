@@ -94,5 +94,7 @@
   }
  ],
  "equation": "4*log(x0/x1)/9 + 19/4",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_01_1"
 }

@@ -27,5 +27,7 @@
   }
  ],
  "equation": "x0**3",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "wide_x_3_abs_2"
 }

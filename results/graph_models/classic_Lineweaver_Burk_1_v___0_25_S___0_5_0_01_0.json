@@ -44,5 +44,7 @@
   }
  ],
  "equation": "(x0 + 3/5)**(18/19)*exp(-3/4)/x0**(12/13)",
+ "assume": [],
+ "assume_holds_on_box": true,
  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_01_0"
 }

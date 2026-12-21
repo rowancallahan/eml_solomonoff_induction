@@ -27,5 +27,6 @@
   }
  ],
  "equation": "23*log(x0)/7 + 28/29",
+ "assume": [],
  "name": "single_ln_x__0"
 }

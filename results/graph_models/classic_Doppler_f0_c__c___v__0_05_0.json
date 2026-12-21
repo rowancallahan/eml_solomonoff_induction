@@ -97,5 +97,10 @@
   }
  ],
  "equation": "-x0*x2/(x1 - x2)",
+ "assume": [
+  "x1 - x2",
+  "1/(x1 - x2)"
+ ],
+ "assume_holds_on_box": false,
  "name": "classic_Doppler_f0_c__c___v__0_05_0"
 }
