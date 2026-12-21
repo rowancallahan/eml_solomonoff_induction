@@ -22,8 +22,8 @@ def fit1(X, y, noise, **kw):
 
 def fit(X, y, noise, **kw):
     """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
-    r = {noise: fit1(X, y, noise, **kw)}
-    if y.min() > 0 and noise != "poisson": o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+    two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
+    if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
     return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
 
 def check(r, Xg, fg, tol):
