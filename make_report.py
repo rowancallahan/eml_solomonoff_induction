@@ -175,6 +175,22 @@ for d in ok:
     o = sorted(meth, key=lambda m: -G_[d, m]["r2_in"]); [rank[m].append(o.index(m) + 1) for m in meth]
 t_rp = md(["method", "median in-range R2", "median extrapolation R2", "mean rank (in-range)", "median size"],
           [[m, *(f"{np.median([G_[d, m][k] for d in ok]):.3f}" for k in ("r2_in", "r2_ex")), f"{np.mean(rank[m]):.2f}", f"{np.median([G_[d, m]['size'] for d in ok if G_[d, m].get('size') is not None]):.1f}"] for m in meth])
+# stress noise sweep: one json per run under results/sweep (stress branch); read in one git cat-file batch
+names = sh("git", "ls-tree", "-r", "--name-only", "origin/stress", "results/sweep").split()
+blob = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"origin/stress:{n}\n" for n in names), capture_output=True, text=True, check=True).stdout
+SW = [json.loads(l) for l in blob.splitlines() if l.startswith("{")]; assert len(SW) == len(names)
+LIN, INT = ("p100", "p500_n50"), ("p100_int", "p500_n50_int")
+assert {r["data"] for r in SW if r["data"].startswith("p")} == set(LIN + INT)
+def cnt(data_ok, m, k, v):
+    g = [r for r in SW if data_ok(r["data"]) and r["method"] == m and r[k] == v]
+    return f"{sum(bool(r['exact']) for r in g)}/{len(g)}" if g else ""
+groups = [("linear v2", lambda d: d in LIN, "v2"), ("linear spike-slab", lambda d: d in LIN, "ss"), ("linear SuSiE", lambda d: d in LIN, "susie"), ("linear lasso", lambda d: d in LIN, "lasso"),
+          ("linear+interaction v2", lambda d: d in INT, "v2"), ("odd truths v2", lambda d: not d.startswith("p"), "v2")]
+def sweep_table(k, vals): return md([k] + [g[0] for g in groups], [[v] + [cnt(ok, m, k, v) for _, ok, m in groups] for v in vals])
+t_swf = sweep_table("fam", ["normal", "het1", "het2", "t3", "lognormal", "poisson"]); t_sws = sweep_table("snr", [2, 5, 10, 50])
+hard = lambda d_, f_: [r for r in SW if r["data"] == d_ and r["method"] == "v2" and (f_ is None or r["fam"] == f_)]
+h1, h2 = hard("p500_n50", "lognormal"), hard("p500_n50_int", None)
+sw_hard = f"`p500_n50` LogNormal: v2 {sum(bool(r['exact']) for r in h1)}/{len(h1)} exact; `p500_n50_int` (all families): v2 {sum(bool(r['exact']) for r in h2)}/{len(h2)}."
 NSR = J("graph-ablation", "n_scaling_v2.jsonl")
 def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered
     r = [x for x in NSR if t.startswith(x["eq"])]
@@ -265,6 +281,19 @@ SRBench Feynman / Strogatz and two tabular sets; NRMSE on held-out data (ext = u
 {len(ok)} datasets where all five methods returned a result; one train / extrapolation split per dataset, no TabPFN. graph-v2 timed out (900 s) on airfoil_self_noise and concrete_compressive_strength, so those two are excluded (a loss for v2, not a tie).
 
 {t_rp}
+
+## Noise sweep: family and SNR (stress `notes/noise_sweep.md`, `results/sweep/`, 2 seeds, {len(SW)} of 2400 runs)
+graph-v2 fbadc8b with the domain rule. Cells are exact recoveries / runs present; each "linear" column pools N = 2000 (p = 100) with N = 50 (p = 500). 38 graph-v2 runs are missing and count as not run, not as recovered or failed: 29 OOM / timeout (all `p100` / `p100_int` LogNormal or Poisson) and 9 crashes (empty greedy path, fixed in `7f6ec0d`, rerun pending). Missing runs are the hard cells, so v2's LogNormal and Poisson ratios are optimistic relative to the baselines'. Baselines cannot represent an interaction and have no exactness on odd truths, so those columns are v2 only. Poisson "SNR" is a count level, not comparable to the others.
+
+By noise family (SNRs pooled):
+
+{t_swf}
+
+By SNR (families pooled):
+
+{t_sws}
+
+Where v2 fails outright: {sw_hard} Spike-and-slab on log y gets 6/8 on the LogNormal cell (note). The LogNormal one is a search failure per the note: the true graph scores about 36 nats above the MAP found.
 
 ## Where we lose
 Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
