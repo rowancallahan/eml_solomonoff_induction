@@ -1,0 +1,15 @@
+{"p": 2, "d": 1, "K": 2, "n_sub": 4, "exh_secs_est": 3.0036830902099613e-06, "rate": 1331698.4115392796, "secs": 0.0002598762512207031, "exhaustive": true, "exact": true}
+{"p": 2, "d": 2, "K": 5, "n_sub": 32, "exh_secs_est": 2.402946472167969e-05, "rate": 1331698.4115392796, "secs": 0.00041174888610839844, "exhaustive": true, "exact": true}
+{"p": 2, "d": 3, "K": 9, "n_sub": 466, "exh_secs_est": 0.0003499290800094605, "rate": 1331698.4115392796, "secs": 0.0014035701751708984, "exhaustive": true, "exact": true}
+{"p": 2, "d": 4, "K": 14, "n_sub": 6476, "exh_secs_est": 0.0048629629230499275, "rate": 1331698.4115392796, "secs": 0.011881589889526367, "exhaustive": true, "exact": true}
+{"p": 2, "d": 5, "K": 20, "n_sub": 60460, "exh_secs_est": 0.04540066990852356, "rate": 1331698.4115392796, "secs": 0.12332630157470703, "exhaustive": true, "exact": true}
+{"p": 5, "d": 1, "K": 5, "n_sub": 32, "exh_secs_est": 2.402946472167969e-05, "rate": 1331698.4115392796, "secs": 0.0003790855407714844, "exhaustive": true, "exact": true}
+{"p": 5, "d": 2, "K": 20, "n_sub": 60460, "exh_secs_est": 0.04540066990852356, "rate": 1331698.4115392796, "secs": 0.11925125122070312, "exhaustive": true, "exact": true}
+{"p": 5, "d": 3, "K": 55, "n_sub": 32837267, "exh_secs_est": 24.658185904152393, "rate": 1331698.4115392796, "secs": 0.5557823181152344, "exhaustive": false, "exact": true}
+{"p": 5, "d": 4, "K": 125, "n_sub": 4935173776, "exh_secs_est": 3705.9245045547104, "rate": 1331698.4115392796, "secs": 1.203732967376709, "exhaustive": false, "exact": true}
+{"p": 5, "d": 5, "K": 251, "n_sub": 335152481602, "exh_secs_est": 251672.96040745813, "rate": 1331698.4115392796, "secs": 3.278658151626587, "exhaustive": false, "exact": true}
+{"p": 10, "d": 1, "K": 10, "n_sub": 848, "exh_secs_est": 0.0006367808151245117, "rate": 1331698.4115392796, "secs": 0.005388498306274414, "exhaustive": true, "exact": true}
+{"p": 10, "d": 2, "K": 65, "n_sub": 91581634, "exh_secs_est": 68.77055135489941, "rate": 1331698.4115392796, "secs": 0.5138874053955078, "exhaustive": false, "exact": true}
+{"p": 10, "d": 3, "K": 285, "n_sub": 721278542128, "exh_secs_est": 541623.0400802917, "rate": 1331698.4115392796, "secs": 4.2415924072265625, "exhaustive": false, "exact": true}
+{"p": 10, "d": 4, "K": 1000, "n_sub": 1376465174033951, "exh_secs_est": 1033616291.8771725, "rate": 1331698.4115392796, "secs": 14.99793267250061, "exhaustive": false, "exact": true}
+{"p": 10, "d": 5, "K": 3002, "n_sub": 1013515318696183304, "exh_secs_est": 761069706109.1213, "rate": 1331698.4115392796, "secs": 56.14502692222595, "exhaustive": false, "exact": true}
