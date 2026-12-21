@@ -60,3 +60,6 @@ Later, not now: more noise terms (negative binomial, ...), learned noise, a gene
   A custom sampler needs its own correctness argument (later: a Lean definition); if one is used, it must be short, kept in one
   file, and validated numerically against a NumPyro run of the same model on small graphs.
 - Write each workflow as a straight line a reader can follow top to bottom. Later this becomes a blog post.
+
+## Holdout (frozen)
+- Branch holdout / data/holdout/: frozen test set. Do not read, run on, or tune against it until the owner says so.
