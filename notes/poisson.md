@@ -26,7 +26,7 @@ Table: median over seeds of (test mean Poisson deviance - deviance of the true m
 | sp50b | 100 | 0 | 0.439 | -0.003 | -0.003 | 0.335 | 12 | 0.4 |
 | sp50b | 1000 | 3 | 0.007 | 0.007 | 0.007 | 0.065 | 36 | 0.2 |
 
-Exact recovery overall: 22 of 48 runs (N = 100: 7/24; N = 1000: 15/24).
+Exact recovery overall: 22 of 48 runs (N = 100: 6/24; N = 1000: 16/24).
 
 ## Verdict
 - Where a GLM is the right model (exp*, inter, linoff, sp50*) EML matches the oracle GLM at N = 1000 and beats sklearn (L2 does not select; it is 5-15x worse on inter/linoff/sp50 at N = 1000). It does **not** match the oracle at N = 100: deviance excess 2-3x the oracle on exp1/exp2/inter, and 20-40x on sp50a/b (0.23 / 0.44 vs 0.01), where sklearn is also bad (0.46 / 0.34) but the oracle knows the 3 inputs. At N = 100, p = 50 it never recovers the structure (0/6).
