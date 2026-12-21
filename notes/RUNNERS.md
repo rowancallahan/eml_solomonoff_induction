@@ -23,3 +23,28 @@ snapped graph equals its extracted equation (schema in extract_lean.py's docstri
 Git: work only on your assigned branch; commit results (jsonl, figures, notes) often and push. Do not edit files owned by another
 workstream; if you need a fix in one, note it in your notes file. Final deliverable per workstream: results/*.jsonl, a figure,
 and notes/<workstream>.md with a results table and plain verdict.
+
+## Standing decisions (owner)
+- Goal fixed: one EML graph model, one posterior, that matches or beats the specialized pipelines on every suite.
+- Inference is free: any initialisation, screening, proposals or optimisation (SVI init, screened-library proposals, closed-form
+  lognormal pre-scoring, warm starts) is allowed if the reported answer is a sample / MAP of the single-graph posterior
+  (exact MH acceptance on the target evidence). Show it works numerically (truth outscores found answer; chains agree).
+- Parsimonious model: the graph output IS the mean, mu = a + sum_k b_k root_k (an exp is just an EML node, eml(eta, 1) = e^eta).
+  The noise term is SET by the user, not learned: posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise), noise in
+  {Normal(mu, sigma), LogNormal(ln mu, sigma), ...}. To choose a noise term, run the model once per noise term and compare
+  marginal likelihoods p(y | noise) (sum / estimate over graphs, or the MAP graph's evidence). Learning the noise is later work.
+  Basic noise set: Normal, LogNormal, Poisson. Pick by the domain of y: integer counts -> Poisson; any y <= 0 -> Normal;
+  positive continuous -> run both Normal and LogNormal and keep the higher marginal likelihood.
+  Benchmarks may assume the right (or nearly right) noise term: report results with the generating noise, plus the domain-rule
+  choice as a separate column.
+  No separate link mechanism, no per-family pipelines.
+
+## Success criteria (current scope: regression)
+One parsimonious graph model that, on every regression suite (linear / sparse / interactions / p > n, classic physics-biology,
+feature engineering, wide, single-variable, ODE/PDE right-hand sides):
+1. recovers the symbolic equation (exact structure, snapped constants, Lean-certified extraction);
+2. is accurate (test error vs baselines, incl. extrapolation);
+3. has calibrated error bars (coverage of 90% / 95% intervals for constants and predictions, checked on simulations);
+4. is fast (wall time reported next to every baseline);
+5. stays parsimonious (posterior mass on the true structure; no spurious terms).
+Later, not now: more noise terms (negative binomial, ...), learned noise, a generative model, a full causal graph.

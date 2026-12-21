@@ -67,3 +67,13 @@ Deferred: everything else below, notably making rationals the *only* constants, 
      - Representability is proved (Graph.lean: glm_contained, logLink_glm_contained).
      - Selection: a deterministic finite-N inequality. The true structure's log evidence exceeds a competitor's whenever its fit gain beats the bits + ½k·log N penalty.
      - Asymptotic consistency (posterior mass on the true structure → 1) under identifiability, per known g-prior / BIC results (Fernández, Ley & Steel 2001; Schwarz 1978). Proving this in Lean is hard; cite it, and prove the finite-N inequality.
+
+## Custom sampler (later)
+- Write a dedicated sampler for the graph model (informed single-slot Gibbs, block subtree resampling, add/delete/swap with cached
+  XtX / Xty, tempering) as compiled code. Candidate: Lean 4 (compiles to C; same language as the proofs, so the discrete structure and
+  the exact-evaluation side can share definitions). Alternatives for comparison: JAX / Numba / C.
+- Correctness: a full equivalence proof is hard; instead test numerically against the NumPyro / Python reference on small graphs:
+  same stationary distribution (exact enumeration where feasible, else posterior inclusion probabilities and top-k structure
+  frequencies across long runs), R-hat / ESS per second, and Kolmogorov-Smirnov on coefficient marginals.
+- Possible partial proofs: detailed balance of each move kernel w.r.t. the 2^-bits prior times the (abstract, real-valued) evidence,
+  stated over pure functions, not floats.
