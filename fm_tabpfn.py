@@ -1,0 +1,86 @@
+"""TabPFN v2 as a prediction baseline: in-distribution vs extrapolation (train lower 70% of each input range, test upper 30%).
+usage: python fm_tabpfn.py classic|autofe|lin [SEEDS] >> results/fm_tabpfn_{classic,autofe,lin}.jsonl      python fm_tabpfn.py table|plot
+classic: 40 equations, 5% noise, N=300 (bench_classic), refit of our macro formula (results/classic_macro.jsonl) on the same noisy train data.
+autofe: bench_autofe truths, p=5, N=1000, SNR 10, box [.5,3] (gravity as in baselines_fm.run_tab).  lin: bench_linreg.REGIMES, in-distribution only
+(x ~ N(0,1) has no box; extrapolation = train on x_1 < median-ish is not defined there), N=2000 subsampled to NSUB for p>=500."""
+import os, sys, re, json, time, itertools, numpy as np
+from baselines_fm import tabpfn, boxes
+import bench_classic as BC, bench_autofe as B, bench_linreg as L
+from scipy.optimize import least_squares
+r2 = lambda pr, f: float(1 - np.mean((pr - f) ** 2) / np.var(f))
+rmse = lambda pr, f: float(np.sqrt(np.mean((pr - f) ** 2)))
+SC = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, inv=lambda a: 1 / a, sq=np.square, cube=lambda a: a ** 3, sqrt=np.sqrt,
+          ln=np.log, exp=np.exp, sin=np.sin, cos=np.cos)
+def macro_fn(s):  # parse a macro_eml.formula string -> (g(X, params), params0); non-integer floats and c's are refit, integers stay fixed
+    m = re.search(r"\s*\[c = (.*)\]$", s); cs = [float(v) for v in m.group(1).split(",")] if m else []; s = s[:m.start()] if m else s
+    assert not re.search(r"\bi\b", s); p0 = []
+    def num(mm):
+        p0.append(float(mm.group())); return f"q[{len(p0) - 1}]"
+    s = re.sub(r"(?<![\w.\[])\d+\.\d*(?:e[+-]?\d+)?(?![\w\]])|(?<![\w.\[])\d+e[+-]?\d+|(?<![\w.\[])\d+\.\d+", num, s)  # floats, not x1 / ints
+    it = iter(cs); s = re.sub(r"\bc\b", lambda mm: num(re.match(".*", str(next(it)))), s)
+    s = re.sub(r"x(\d+)", lambda mm: f"X[:,{int(mm.group(1)) - 1}]", s)
+    return (lambda X, q: eval(s, dict(SC, X=X, q=q, exp=np.exp))), np.array(p0)
+def refit_macro(s, X, y, tests):
+    g, p0 = macro_fn(s)
+    with np.errstate(all="ignore"):
+        res = lambda q: np.nan_to_num(g(X, q) - y, nan=1e6, posinf=1e6, neginf=-1e6)
+        q = least_squares(res, p0, method="lm", max_nfev=2000).x if len(p0) else p0
+        return [np.broadcast_to(g(Z, q), (len(Z),)) for Z in tests]
+def metrics(pr, f, tag):
+    with np.errstate(all="ignore"): return {f"r2_{tag}": r2(pr, f) if np.isfinite(pr).all() else float("nan"), f"rmse_{tag}": rmse(pr, f), f"nrmse_{tag}": rmse(pr, f) / f.std()}
+def emit(**r): print(json.dumps(r, default=float), flush=True)
+
+def run_classic(seeds):
+    ours = {(r["target"], r["noise"], r["seed"]): r["expr"] for r in map(json.loads, open("results/classic_macro.jsonl"))}
+    for seed, (name, (_, fn, box)) in itertools.product(seeds, BC.T.items()):
+        lo, hi = np.array(box, float).T; rng = np.random.default_rng(seed)
+        X = boxes(lo, hi, 300, rng, False); Xi = boxes(lo, hi, 2000, rng, False); Xe = boxes(lo, hi, 2000, rng, True); f = fn(*X.T)
+        y = f + .05 * np.sqrt(np.mean(f ** 2)) * rng.standard_normal(300); fi, fe = fn(*Xi.T), fn(*Xe.T)
+        t = time.time(); m = tabpfn(X, y); pi, pe = m(Xi), m(Xe); secs = time.time() - t
+        o = {}
+        if (name, .05, seed) in ours:  # macro was fit on the full box; here its structure is refit on the train box only
+            oi, oe = refit_macro(ours[name, .05, seed], X, y, [Xi, Xe]); o = {"ours": ours[name, .05, seed]} | metrics(oi, fi, "in_ours") | metrics(oe, fe, "ext_ours")
+        emit(bench="classic", target=name, seed=seed, p=len(lo), secs=secs, **metrics(pi, fi, "in_tabpfn"), **metrics(pe, fe, "ext_tabpfn"), **o)
+
+def run_autofe(seeds):
+    for truth, seed in itertools.product(["linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "single-exp", "gravity"], seeds):
+        *_, true = B.sim(truth, 5, 1000, 10, seed); rng = np.random.default_rng(seed); lo, hi = np.full(5, .5), np.full(5, 3.)
+        if truth == "gravity": lo[:3], hi[:3] = 1, (5, 5, 3)
+        fn = lambda X: (lambda e: np.exp(e) if true["link"] == "log" else e)(true["a"] + sum(v * g(X) for v, g in zip(true["coef"].values(), true["feats"])))
+        X = boxes(lo, hi, 1000, rng, False); Xi = boxes(lo, hi, 2000, rng, False); Xe = boxes(lo, hi, 2000, rng, True); f = fn(X)
+        y = f + f.std() / 10 * rng.standard_normal(len(f)); t = time.time(); m = tabpfn(X, y); pi, pe = m(Xi), m(Xe)
+        emit(bench="autofe", target=truth, seed=seed, p=5, secs=time.time() - t, **metrics(pi, fn(Xi), "in_tabpfn"), **metrics(pe, fn(Xe), "ext_tabpfn"))
+
+NSUB = int(os.environ.get("NSUB", 500))
+def run_lin(seeds):
+    for (name, kw), seed in itertools.product(L.REGIMES.items(), seeds):
+        X, y, Xt, yt, beta, gamma = L.sim(kw["p"], seed, **{k: v for k, v in kw.items() if k != "p"}); n = min(len(y), NSUB if kw["p"] >= 500 else 2000)
+        ft = yt - 0  # noisy test target; noise-free mean not returned, so R^2 is vs noisy yt (ceiling ~ SNR^2/(1+SNR^2) = 0.99)
+        t = time.time(); m = tabpfn(X[:n], y[:n]); pr = m(Xt)
+        ols = np.linalg.lstsq(np.c_[np.ones(n), X[:n]], y[:n], rcond=None)[0] if n > kw["p"] + 1 else None
+        o = metrics(np.c_[np.ones(len(Xt)), Xt] @ ols, yt, "ols") if ols is not None else {}
+        emit(bench="lin", target=name, seed=seed, p=kw["p"], n=n, secs=time.time() - t, **metrics(pr, yt, "in_tabpfn"), **{k.replace("in_ols", "ols"): v for k, v in o.items()})
+
+def table():
+    import pandas as pd
+    out = []
+    for b in ("classic", "autofe", "lin"):
+        d = pd.DataFrame(map(json.loads, open(f"results/fm_tabpfn_{b}.jsonl"))); cols = [c for c in d if c.startswith(("r2_", "nrmse_"))]
+        med = d[cols].median().round(3); n = len(d)
+        out.append(f"{b} (n={n}): " + ", ".join(f"{c}={v}" for c, v in med.items()))
+        if b != "lin":
+            g = d.groupby("target")[cols].median().round(3); out.append(g.to_markdown())
+            for m in ("ext", "in"):
+                if f"nrmse_{m}_ours" in d: ok = d.dropna(subset=[f"nrmse_{m}_ours"]); out.append(f"{m}: TabPFN better than ours on {(ok[f'nrmse_{m}_tabpfn'] < ok[f'nrmse_{m}_ours']).mean():.0%} of {len(ok)} runs")
+        else: out.append(d.groupby("target")[cols].median().round(3).to_markdown())
+    print("\n".join(out))
+def plot():
+    import pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    d = pd.DataFrame(map(json.loads, open("results/fm_tabpfn_classic.jsonl"))).dropna(subset=["nrmse_ext_ours"]); fig, ax = plt.subplots(figsize=(5, 5))
+    ax.loglog(d.nrmse_ext_ours.clip(1e-6), d.nrmse_ext_tabpfn.clip(1e-6), "o", ms=4, c="#257de0"); ax.plot([1e-6, 10], [1e-6, 10], "k:")
+    ax.set(xlabel="ours (refit on train box): extrapolation NRMSE", ylabel="TabPFN v2: extrapolation NRMSE", title="classic 40 eqs, N=300, 5% noise"); fig.tight_layout(); fig.savefig("figures/fm_tabpfn.png", dpi=150)
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]; seeds = range(int(sys.argv[2])) if len(sys.argv) > 2 else range(3)
+    if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
+    dict(classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
