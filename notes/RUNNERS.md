@@ -29,4 +29,6 @@ and notes/<workstream>.md with a results table and plain verdict.
 - Inference is free: any initialisation, screening, proposals or optimisation (SVI init, screened-library proposals, closed-form
   lognormal pre-scoring, warm starts) is allowed if the reported answer is a sample / MAP of the single-graph posterior
   (exact MH acceptance on the target evidence). Show it works numerically (truth outscores found answer; chains agree).
-- Log link = noise toggle only: mean e^eta, likelihood LogNormal(eta, sigma) or Normal(e^eta, sigma), chosen by evidence.
+- Parsimonious model: the graph output IS the mean, mu = a + sum_k b_k root_k (an exp is just an EML node, eml(eta, 1) = e^eta).
+  The only other choice is the noise term: y ~ Normal(mu, sigma) or y ~ LogNormal(ln mu, sigma), chosen by evidence (~1 bit).
+  No separate link mechanism, no per-family pipelines.
