@@ -8,14 +8,12 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.AutofeGravity52
 
-noncomputable def G : Model (Fin 5) := ⟨((9491096901645911 : ℝ) / 5000000000000000),
-  [((((2 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {2} (fun j => if j = 2 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
-    ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
-    ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))]⟩
+noncomputable def G : Model (Fin 5) := ⟨(0 : ℝ),
+  [(((((20 : ℝ) / 3) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.plus (Slot.const ((((3 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((2 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {2} (fun j => if j = 2 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 5 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h3 : 0 < x 3) (h4 : 0 < x 4) :
-    G.evalLog x = (x 0 * x 1 * (x 2 ^ (2 : ℕ))⁻¹ * Real.exp ((9491096901645911 : ℝ) / 5000000000000000)) := by
-  rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
+    G.evalId x = (((20 : ℝ) / 3) * x 0 * x 1 * (x 2 ^ (2 : ℕ))⁻¹) := by
+  rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close
 

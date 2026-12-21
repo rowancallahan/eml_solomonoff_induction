@@ -8,12 +8,12 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.AutofeLinX3X450
 
-noncomputable def G : Model (Fin 5) := ⟨((1 : ℝ) + Real.exp 1),
+noncomputable def G : Model (Fin 5) := ⟨(((10 : ℝ) / 9) + Real.exp 1),
   [((((2 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {2} (fun j => if j = 2 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-1 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {3} (fun j => if j = 3 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ)),
-    ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0, 1, 2} (fun j => if j = 0 then (((2 : ℝ) : ℝ) : ℂ) else if j = 1 then ((((-3 : ℝ) / 2) : ℝ) : ℂ) else if j = 2 then (((1 : ℝ) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
+    ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0, 1, 2} (fun j => if j = 0 then ((((3 : ℝ) / 4) : ℝ) : ℂ) else if j = 1 then ((((9 : ℝ) / 7) : ℝ) : ℂ) else if j = 2 then ((((-4 : ℝ) / 5) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 5 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h3 : 0 < x 3) (h4 : 0 < x 4) :
-    G.evalId x = ((1 : ℝ) + x 2 + ((2 : ℝ) * x 0) + (((-3 : ℝ) / 2) * x 1) + ((2 : ℝ) * x 2 * (x 3 ^ (1 : ℕ))⁻¹)) := by
+    G.evalId x = (((10 : ℝ) / 9) + (((-4 : ℝ) / 5) * x 2) + (((3 : ℝ) / 4) * x 0) + (((9 : ℝ) / 7) * x 1) + ((2 : ℝ) * x 2 * (x 3 ^ (1 : ℕ))⁻¹)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

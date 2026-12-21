@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.SingleX0
 
-noncomputable def G : Model (Fin 1) := ⟨Real.exp 1,
-  [((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
+noncomputable def G : Model (Fin 1) := ⟨(((-33 : ℝ) / 10) + Real.exp 1),
+  [((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then ((((48 : ℝ) / 13) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalId x = (((4284343070740569 : ℝ) / 10000000000000000000000000000000) + x 0) := by
+    G.evalId x = (((-33 : ℝ) / 10) + (((48 : ℝ) / 13) * x 0)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

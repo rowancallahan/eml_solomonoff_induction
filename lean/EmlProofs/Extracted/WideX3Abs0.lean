@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.WideX3Abs0
 
-noncomputable def G : Model (Fin 1) := ⟨((11778365666434811 : ℝ) / 5000000000000000000000000000000),
+noncomputable def G : Model (Fin 1) := ⟨(0 : ℝ),
   [((((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const ((((3 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-3 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalId x = (((11778365666434811 : ℝ) / 5000000000000000000000000000000) + (x 0 ^ (3 : ℕ))) := by
+    G.evalId x = (x 0 ^ (3 : ℕ)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

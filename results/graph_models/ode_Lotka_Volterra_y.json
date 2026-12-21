@@ -84,6 +84,6 @@
    "node": "n4"
   }
  ],
- "equation": "x0*x1 - x1 - 5484075226359697/100000000000000000000000000000000",
+ "equation": "x0*x1 - x1",
  "name": "ode_Lotka_Volterra_y"
 }

@@ -1,5 +1,5 @@
 /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:16:42: error: not a positivity goal
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:15:148: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:15:84: error: unsolved goals
 x : Fin 3 → ℝ
 h0 : 0 < x 0
 h1 : 0 < x 1

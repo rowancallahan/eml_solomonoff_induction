@@ -1,6 +1,5 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0050.lean:15:127: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0050.lean:15:92: error: unsolved goals
 x : Fin 2 → ℝ
 h0 : 0 < x 0
 h1 : 0 < x 1
-⊢ 11900000000000000000 + Real.log (x 0) * 1085736204758130925 - Real.log (x 1) * 1085736204758130925 =
-    11900000000000000000 + Real.log (x 0 * (x 1)⁻¹) * 1085736204758130925
+⊢ 133 + Real.log (x 0) * 12 - Real.log (x 1) * 12 = 133 + Real.log (x 0 * (x 1)⁻¹) * 12

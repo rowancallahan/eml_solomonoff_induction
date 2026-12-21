@@ -1,4 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKepler2A15Rel2.lean:15:101: error: unsolved goals
-x : Fin 1 → ℝ
-h0 : 0 < x 0
-⊢ 2 = Real.exp (6931471805599453 / 10000000000000000)

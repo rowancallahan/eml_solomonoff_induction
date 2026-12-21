@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.ClassicQ10223T20100010
 
-noncomputable def G : Model (Fin 1) := ⟨(Real.exp 1 + ((-1 : ℝ) * Real.log ((529 : ℝ) / 200))),
+noncomputable def G : Model (Fin 1) := ⟨(((-27 : ℝ) / 28) + Real.exp 1),
   [((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then ((((1 : ℝ) / 12) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalLog x = Real.exp (((-9726710653102627 : ℝ) / 10000000000000000) + (((1 : ℝ) / 12) * x 0)) := by
+    G.evalLog x = Real.exp (((-27 : ℝ) / 28) + (((1 : ℝ) / 12) * x 0)) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

@@ -37,6 +37,6 @@
    "node": "n1"
   }
  ],
- "equation": "x1 - 1695188048478431/2000000000000000000000000000000000",
+ "equation": "x1",
  "name": "ode_damped_oscillator_x"
 }

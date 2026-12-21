@@ -8,12 +8,12 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.ClassicLineweaverBurk1V025S050010
 
-noncomputable def G : Model (Fin 1) := ⟨((-1 : ℝ) * Real.log (2 : ℝ)),
-  [((((1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
-    ((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin ((((1 : ℝ) / 2) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))]⟩
+noncomputable def G : Model (Fin 1) := ⟨(((-3 : ℝ) / 4) + (((18 : ℝ) / 19) * Real.exp 1) + (((-3 : ℝ) / 35) * ((2 : ℝ) ^ ((173 : ℝ) / 804)) * ((3 : ℝ) ^ ((79 : ℝ) / 402)) * ((5 : ℝ) ^ ((160 : ℝ) / 201)) * ((7 : ℝ) ^ ((715 : ℝ) / 804)))),
+  [(((((12 : ℝ) / 13) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
+    (((((-18 : ℝ) / 19) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin ((((3 : ℝ) / 5) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalLog x = ((x 0 ^ (1 : ℕ))⁻¹ * (((1 : ℝ) / 2) + x 0) * Real.exp ((-6931471805599453 : ℝ) / 10000000000000000)) := by
+    G.evalLog x = ((x 0 ^ ((-12 : ℝ) / 13)) * ((((3 : ℝ) / 5) + x 0) ^ ((18 : ℝ) / 19)) * Real.exp ((-3 : ℝ) / 4)) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

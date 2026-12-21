@@ -4,7 +4,7 @@
  "domain": {
   "x0": "pos"
  },
- "a": "0",
+ "a": "40/39 - 23*E/7",
  "nodes": [
   {
    "id": "n0",
@@ -22,10 +22,10 @@
  ],
  "roots": [
   {
-   "b": "1",
+   "b": "23/7",
    "node": "n0"
   }
  ],
- "equation": "E - log(x0)",
+ "equation": "40/39 - 23*log(x0)/7",
  "name": "single_e_ln_x__0"
 }

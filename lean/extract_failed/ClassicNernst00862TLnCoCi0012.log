@@ -1,5 +1,5 @@
 /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:16:42: error: failed to prove positivity/nonnegativity/nonzeroness
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:15:173: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:15:81: error: unsolved goals
 x : Fin 3 → ℝ
 h0 : 0 < x 0
 h1 : 0 < x 1

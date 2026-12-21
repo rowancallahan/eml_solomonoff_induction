@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.ClassicKeplerT2piSqrtA3GM0051
 
-noncomputable def G : Model (Fin 2) := ⟨((5285829283082537 : ℝ) / 1000000000000000000000000000000),
-  [(((((4864259803591283 : ℝ) / 2000000000000000) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const (((((3 : ℝ) / 2) * Real.exp 1) : ℝ) : ℂ)) ((((-3 : ℝ) / 2) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const (((((-1 : ℝ) / 2) * Real.exp 1) : ℝ) : ℂ)) ((((1 : ℝ) / 2) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
+noncomputable def G : Model (Fin 2) := ⟨((-1 : ℝ) / 5),
+  [(((((22 : ℝ) / 9) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const (((((3 : ℝ) / 2) * Real.exp 1) : ℝ) : ℂ)) ((((-3 : ℝ) / 2) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const (((((-1 : ℝ) / 2) * Real.exp 1) : ℝ) : ℂ)) ((((1 : ℝ) / 2) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
-    G.evalId x = (((5285829283082537 : ℝ) / 1000000000000000000000000000000) + (((4864259803591283 : ℝ) / 2000000000000000) * (x 0 ^ ((3 : ℝ) / 2)) * (x 1 ^ ((-1 : ℝ) / 2)))) := by
+    G.evalId x = (((-1 : ℝ) / 5) + (((22 : ℝ) / 9) * (x 0 ^ ((3 : ℝ) / 2)) * (x 1 ^ ((-1 : ℝ) / 2)))) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

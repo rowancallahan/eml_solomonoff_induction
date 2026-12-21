@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.ClassicHendersonHasselbalch476Log10AHa0012
 
-noncomputable def G : Model (Fin 2) := ⟨(((119 : ℝ) / 25) + (((2171472409516259 : ℝ) / 5000000000000000) * Real.exp 1)),
-  [(((((-1 : ℝ) * (Real.log (10 : ℝ) ^ (1 : ℕ))⁻¹) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-1 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
+noncomputable def G : Model (Fin 2) := ⟨(((81 : ℝ) / 17) + (((7 : ℝ) / 16) * Real.exp 1)),
+  [(((((-7 : ℝ) / 16) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-1 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
-    G.evalId x = (((119 : ℝ) / 25) + (((2171472409516259 : ℝ) / 5000000000000000) * Real.log (x 0 * (x 1 ^ (1 : ℕ))⁻¹))) := by
+    G.evalId x = (((81 : ℝ) / 17) + (((7 : ℝ) / 16) * Real.log (x 0 * (x 1 ^ (1 : ℕ))⁻¹))) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

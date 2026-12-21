@@ -1,4 +1,4 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:52: error: Application type mismatch: The argument
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:64: error: Application type mismatch: The argument
   x
 has type
   Fin 1 → ℝ
@@ -6,7 +6,7 @@ but is expected to have type
   ℝ
 in the application
   Real.log x
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:61: error: unsolved goals
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:73: error: unsolved goals
 x : Fin 1 → ℝ
 h0 : 0 < x 0
-⊢ Real.exp 1 - Real.log (x 0) = Real.exp 1 - sorry ()
+⊢ 280 - Real.log (x 0) * 897 = 280 - sorry () * 897

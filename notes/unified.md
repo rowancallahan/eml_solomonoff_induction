@@ -16,7 +16,7 @@ What was wrong: nothing in the model. The check compared term *sets*, and in 2 o
 | sanity | 80/80 | – |
 | classic (40 eq x 6 runs) | **110/240** | macro grammar 211, pure-EML wide 125, SINDy 46, SINDy-PI 32, gplearn 31 |
 | wide (18 targets x 6) | **76/108** | enumeration 92/108, gplearn 40 |
-| autofe (7 truths x 3 seeds, p=5, N=1000, SNR 10) | 17/21 | – (bench_autofe.py written here; no baselines run yet) |
+| autofe (10 truths x 3 seeds, p=5, N=1000, SNR 10; autofe branch's simulator) | 18/30 | – (see autofe branch) |
 | single (bench.py, 19 targets) | 7/19 | – |
 | ODE right-hand sides (5 systems, 8 equations) | 8/8 | – |
 | deep (8 targets) | 3/8 | – |
@@ -32,14 +32,19 @@ Per equation: figures/unified_recovery.png.
 - **Trig inside a ratio / sums of exponentials** (oscillator, damped, Bateman, Planck, relativistic): chain finds a numerical approximation
   (e.g. `ln(exp(cos x1) + c)`) or a cancelling pair, which the recovery check rejects. Michaelis-Menten once matched to 3e-9 only via a huge-constant limit (`ln(x+c)` with c -> inf); rejected.
 - **single suite**: deeper T4/T5 trees (7-13 nodes) are beyond the 9-node graph; the sampler returns `ln(x)+x`-type shortcuts.
-- autofe: all 3 `lin+exp` fail (`sqrt(x2)` instead of `exp(-x2)`), 1 gravity run adds a spurious `x5`.
+- autofe (autofe-branch sim, control and poisson-size included): 0/3 each for `lin+exp`, `single-exp` (2 exp(0.8 x1): non-grid constant), `single-exp-sat`, `poisson-size` (3-5 term shortcuts, refit error 25-33%); control (correlated skewed design, linear truth) 3/3, gravity 3/3.
+  The first autofe run used a 7-truth stub simulator of mine (17/21); it is replaced by the autofe branch's `autofe.py` / `bench_autofe.py` (unedited). Also fixed: Poisson pilot mean was a scalar (crashed).
 - Lean (extract_lean.py on every exported model): see below.
 
 ## Lean certification
-198 recovered models were exported to results/graph_models/*.json (ode/deep/single with sin, cos or non-compilable forms are not exportable; `to_lean_json` returns None).
-**117/198 certified** (classic 68/100, wide 36/64, autofe 11/17, single 1/7, deep 1/3, ode 0/7). Of 81 failures, 77 carry 12+ digit decimal constants from
-unsnapped floats (the generated tactic proof does not close the goal); the rest are the sin/cos or positivity cases. Not an inequality of equations: the
-failed ones are still numerically recovered, just not certified.
+Every recovered model is exported to results/graph_models/*.json (re-export: `REEXPORT=SUITE OUTSUF=_reexport ./par.sh SUITE`, seeded so identical runs; rows in results/unified_*_reexport.jsonl).
+Constants are now snapped to the simplest rational inside the 95% Laplace interval of the noisy-data refit (`laplace_snap` / `rat` in bench_unified.py: J'J of the structure + coefficients, s2 = SSE/(N-k), `limit_denominator` bound 1..2000).
+- **Before (float constants from the noiseless refit): 117/198 certified; 77 of 81 failures had unsnapped 12-digit decimals.**
+- **After: 151/197 certified, 0 floats left in any exported model.** classic 71/98, wide 58/64, autofe 15/18, deep 3/3, single 1/7, ode 3/7.
+  (Poisson models are not Laplace-snapped; none were recovered.) 
+- Remaining 46 failures are in the proof generator, not the models: 36 "unsolved goals", 22 type mismatches, positivity side goals (ln / sqrt / sin-cos forms).
+- Caveat: a snapped model is the simplest rational equation consistent with the *noisy* data, e.g. `5*x0/7` where the truth is a random real; the certificate is that the graph equals that equation, not that it equals the truth.
+- single and ode lose models where sin / cos / non-exp-log functions appear (`to_lean_json` returns None).
 
 ## Verdict
 No. As implemented, the single graph model does **not** beat the specialised pipelines: 110/240 vs 211/240 (macro grammar) and 125/240 (pure-EML wide) on classic,

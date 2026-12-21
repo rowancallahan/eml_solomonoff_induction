@@ -1,5 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideX3Abs1.lean:15:110: error: unsolved goals
-x : Fin 1 → ℝ
-h0 : 0 < x 0
-⊢ Real.exp (2 ^ (6 / 25) * 3 ^ (24 / 25) * 5 ^ (29 / 30) * 7 ^ (14 / 75) * (352947 / 1000000)) =
-    Real.exp (Real.exp 1 * 3) * Real.exp (6215766192549093 / 10000000000000000000000000000000)

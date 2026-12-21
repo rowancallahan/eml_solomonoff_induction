@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.WideGaussianExpX22Rel0
 
-noncomputable def G : Model (Fin 1) := ⟨((-15946341185717917 : ℝ) / 5000000000000000000000000000000000),
+noncomputable def G : Model (Fin 1) := ⟨(0 : ℝ),
   [(((((-1 : ℝ) / 2) : ℝ) : ℂ), Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-2 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalLog x = Real.exp (((-15946341185717917 : ℝ) / 5000000000000000000000000000000000) + (((-1 : ℝ) / 2) * (x 0 ^ (2 : ℕ)))) := by
+    G.evalLog x = Real.exp (((-1 : ℝ) / 2) * (x 0 ^ (2 : ℕ))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

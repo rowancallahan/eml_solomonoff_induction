@@ -7,7 +7,7 @@ D = {m: L(f"results/{f}.jsonl") for m, f in CM.items()}; names = list(BC.T)
 H = np.array([[np.mean([r["recovered"] for r in D[m] if r["target"] == n]) for m in CM] for n in names])
 SUITES = {  # suite: {method: (recovered, total)}
     "sanity": {"ours": "unified_sanity"}, "classic (240)": {m: f for m, f in CM.items()}, "wide (108)": {"ours": "unified_wide", "enumeration": "wide_enum", "gplearn": "wide_gplearn"},
-    "autofe (21)": {"ours": "unified_autofe"}, "single (19)": {"ours": "unified_single"}, "ODE rhs (8)": {"ours": "unified_ode"}, "deep": {"ours": "unified_deep"}}
+    "autofe (30)": {"ours": "unified_autofe"}, "single (19)": {"ours": "unified_single"}, "ODE rhs (8)": {"ours": "unified_ode"}, "deep": {"ours": "unified_deep"}}
 cols = ["ours", "macro", "pure-EML wide", "enumeration", "SINDy", "SINDy-PI", "gplearn"]
 S = np.full((len(SUITES), len(cols)), np.nan); T = {}
 for i, (s, ms) in enumerate(SUITES.items()):

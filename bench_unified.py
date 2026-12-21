@@ -73,7 +73,7 @@ def fit(X, y, at, sweeps=40, chains=3, widths=(6, 3), kmax=4, fams=None, mv=G.MO
     return dict(fam=fam, key=k, mass=float(mass[k]), score=float(sc), freed=freed, state=d["state"], th=np.asarray(th), g=g, at=at,
                 K=len(g.R), nodes=int(L.sum()), internal=int(L.sum() - len(rootnodes & set(np.flatnonzero(L)))), atoms_used=int(nat),
                 glm_degenerate=bool(len(g.R) >= 2 and L.sum() == 0), chains_agree=float(np.mean([t == tops[0] for t in tops])), chain_tops=tops,
-                logZ={f: float(r[2]) for f, r in runs.items()}, n_graphs=len(out), secs=time.time() - t0, trace=[t[0] for t in tr[0]])
+                X=X, y=y, logZ={f: float(r[2]) for f, r in runs.items()}, n_graphs=len(out), secs=time.time() - t0, trace=[t[0] for t in tr[0]])
 
 def check(r, Xg, fg, tol, Xtr=None):
     """Refit the MAP structure (all constants free) to the noiseless target; exact match + no root refitting to ~0."""
@@ -91,7 +91,11 @@ def summary(r, extra):
                 n_graphs=r["n_graphs"], secs=round(r["secs"], 1), lib_secs=round(r["at"]["secs"], 1), trace=[round(v, 2) for v in r["trace"][::5]])
 
 def shard(it):  # SHARD=k/n: this process takes every n-th job (parallelise with processes)
-    k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
+    k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); it = list(it)
+    if os.environ.get("REEXPORT"):  # only items whose committed run recovered (runs are seeded, hence deterministic): re-export their models
+        rows = [r for r in map(json.loads, open(f"results/unified_{os.environ['REEXPORT']}.jsonl")) if r["recovered"]]
+        it = [x for x in it if any(all(e in r.values() for e in (x if isinstance(x, tuple) else (x,))) for r in rows)]
+    return [x for i, x in enumerate(it) if i % n == k]
 
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 
@@ -193,23 +197,43 @@ def snap(v, sd):  # exact constant: small rational, or rational multiple of pi /
             if r and abs(float(r) * base - v) <= max(2 * sd, 1e-9 * abs(v)): return f"{r}{nm}", True
     return repr(float(v)), False
 
+def laplace_snap(r):
+    """Noisy-data refit of the chosen structure -> (th, coef, sd_th, sd_coef) with Laplace sd (Gauss-Newton J'J, s2 = SSE/(N-k)); None for poisson."""
+    if r["fam"] == "poisson": return None
+    F, th0, cs, la = evaluator(r["g"], r["state"], r["at"]); X = r["X"]; z = np.log(r["y"]) if r["fam"] == "lognormal" else r["y"]; th = np.asarray(r["th"], float)
+    if r["freed"] and len(th): th, c, _ = lsfit(F, X, z, th)
+    else: c = np.linalg.lstsq(np.c_[np.ones(len(X)), F(X, th).T], z, rcond=None)[0]
+    mu = lambda v: np.c_[np.ones(len(X)), F(X, v[:len(th)]).T] @ v[len(th):]; v0 = np.r_[th, c]; m0 = mu(v0)
+    J = np.stack([(mu(v0 + h) - m0) / 1e-6 for h in 1e-6 * np.eye(len(v0))], 1); s2 = np.sum((z - m0) ** 2) / (len(X) - len(v0))
+    sd = np.sqrt(np.diag(s2 * np.linalg.pinv(J.T @ J))); return th, c, sd[:len(th)], sd[len(th):]
+
+def rat(v, sd):  # simplest rational (smallest denominator bound) inside the 95% interval; (str, snapped?)
+    for b in range(1, 2001):
+        f = Fraction(v).limit_denominator(b)
+        if abs(float(f) - v) <= 1.96 * sd: return str(f), True
+    return repr(float(v)), False
+
 def export(r, name, ok, info):
     """Exact sympy equation and the graph JSON (pure eml nodes with weighted slots) for extract_lean.py; written if recovered."""
     if not ok: return dict(equation=None, lean_json=None)
     g = r["g"]; g.set(r["state"]); F, th0, cs, la = evaluator(g, r["state"], r["at"]); th = np.asarray(info["th"]); coef = info["coef"]
-    cval = {c: sp.nsimplify(snap(th[i], 1e-6 * (1 + abs(th[i])))[0], rational=True) for i, c in enumerate(cs)}; flt = []
+    ls = laplace_snap(r)
+    if ls is not None: th, coef = ls[0], list(ls[1])
+    sdt = ls[2] if ls is not None else None; sdc = ls[3] if ls is not None else None
+    sn_ = (lambda v, i, sd: rat(v, sd[i])) if ls is not None else (lambda v, i, sd: snap(v, 1e-6 * (1 + abs(v))))
+    cval = {c: sp.nsimplify(sn_(th[i], i, sdt)[0], rational=True) for i, c in enumerate(cs)}; flt = []
     pos = g.base[g.nc:g.nc + g.p].min(1) > 0; xs = [sp.Symbol(f"x{j}", positive=True) if pos[j] else sp.Symbol(f"x{j}", real=True) for j in range(g.p)]
     def S(v, u=0):  # sympy value of source v under unary u
         if v < g.nc: e = sp.Rational(Fraction(G.CONSTS[v]).limit_denominator(100))
         elif v < g.nc + g.p: e = xs[v - g.nc]
         elif v < g.S0:
             i = v - g.nc - g.p; j = len(cs) + sum(M.ncol(r["at"]["spec"][k][0]) for k in la[:la.index(i)]); col = r["at"]["spec"][i][0]
-            vals = iter([sp.nsimplify(snap(t, 1e-6 * (1 + abs(t)))[0], rational=True) for t in th[j:j + M.ncol(col)]]); e = msym(col, xs, vals)
+            vals = iter([sp.nsimplify(sn_(t, j + n_, sdt)[0], rational=True) for n_, t in enumerate(th[j:j + M.ncol(col)])]); e = msym(col, xs, vals)
         else:
             q = v - g.S0; a, b = [cval.get((q, k)) if (q, k) in cval else S(*g.sl[q, k]) for k in (0, 1)]
             e = [lambda a, b: sp.exp(a) - sp.log(b), sp.Add, lambda a, b: a - b, sp.Mul, lambda a, b: a / b][g.op[q]](a, b)
         return [lambda e: e, sp.log, sp.exp, lambda e: e ** 2, sp.sqrt, lambda e: 1 / e, lambda e: -e, sp.sin, sp.cos][u](e)
-    sn = [snap(cv, 1e-4 * (1 + abs(cv))) for cv in coef]; bs = [sp.nsimplify(s, rational=True) for s, _ in sn]; flt = [s for s, e in sn if not e]
+    sn = [sn_(cv, i, sdc) if ls is not None else snap(cv, 1e-4 * (1 + abs(cv))) for i, cv in enumerate(coef)]; bs = [sp.nsimplify(s, rational=True) for s, _ in sn]; flt = [s for s, e in sn if not e]
     Rx = [S(v, u) for v, u in g.R]; eta = bs[0] + sum(b * e for b, e in zip(bs[1:], Rx)); eq = sp.exp(eta) if r["fam"] != "gaussian" else eta
     js = to_lean_json(g, "lognormal" if r["fam"] != "gaussian" else "gaussian", bs, Rx)
     if js is not None:

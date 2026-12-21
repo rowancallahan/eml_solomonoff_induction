@@ -8,11 +8,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.WideXYAbs1
 
-noncomputable def G : Model (Fin 2) := ⟨((6583445239375673 : ℝ) / 20000000000000000000000000000000),
+noncomputable def G : Model (Fin 2) := ⟨((-1 : ℝ) / 47),
   [((((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.plus (Slot.const ((((2 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (((-1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.plus (Slot.const ((((-1 : ℝ) * Real.exp 1) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.const (((1 : ℝ) : ℝ) : ℂ)) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {1} (fun j => if j = 1 then (((1 : ℝ) : ℝ) : ℂ) else 0))) (Slot.const (((1 : ℝ) : ℝ) : ℂ))), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
-    G.evalId x = (((6583445239375673 : ℝ) / 20000000000000000000000000000000) + (x 0 * (x 1 ^ (1 : ℕ))⁻¹)) := by
+    G.evalId x = (((-1 : ℝ) / 47) + (x 0 * (x 1 ^ (1 : ℕ))⁻¹)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

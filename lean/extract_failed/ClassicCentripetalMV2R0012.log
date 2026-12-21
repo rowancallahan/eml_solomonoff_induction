@@ -1,7 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicCentripetalMV2R0012.lean:16:135: error: unsolved goals
-x : Fin 3 → ℝ
-h0 : 0 < x 0
-h1 : 0 < x 1
-h2 : 0 < x 2
-⊢ Real.exp (2 ^ (6 / 25) * 3 ^ (24 / 25) * 5 ^ (29 / 30) * 7 ^ (14 / 75) * (117649 / 500000)) =
-    Real.exp (Real.exp 1 * 2) * Real.exp (1132028899243199 / 2500000000000000000000000000000)

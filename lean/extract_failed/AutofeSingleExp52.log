@@ -1,8 +1,0 @@
-/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeSingleExp52.lean:15:95: error: unsolved goals
-x : Fin 5 → ℝ
-h0 : 0 < x 0
-h1 : 0 < x 1
-h2 : 0 < x 2
-h3 : 0 < x 3
-h4 : 0 < x 4
-⊢ Real.log 3 * 5000000000000000 - x 0 * 5000000000000000 = 5493061443340549 - x 0 * 5000000000000000

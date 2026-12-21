@@ -8,12 +8,12 @@ set_option linter.unusedSimpArgs false
 
 namespace Eml.Extracted.SingleExpXLnX0
 
-noncomputable def G : Model (Fin 1) := ⟨((-1 : ℝ) * Real.exp 1),
-  [((((1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
-    ((((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
+noncomputable def G : Model (Fin 1) := ⟨(((-31 : ℝ) / 7) + (((-13 : ℝ) / 9) * Real.exp 1)),
+  [(((((13 : ℝ) / 9) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0)),
+    (((((19 : ℝ) / 13) : ℝ) : ℂ), Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0} (fun j => if j = 0 then (((1 : ℝ) : ℝ) : ℂ) else 0), Slot.const (((1 : ℝ) : ℝ) : ℂ))]⟩
 
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
-    G.evalId x = (((8244637376957789 : ℝ) / 2000000000000000000000000000000) + ((-1 : ℝ) * Real.log x 0) + Real.exp x 0) := by
+    G.evalId x = (((-31 : ℝ) / 7) + (((-13 : ℝ) / 9) * Real.log x 0) + (((19 : ℝ) / 13) * Real.exp x 0)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close

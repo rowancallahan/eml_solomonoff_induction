@@ -12,7 +12,7 @@ noncomputable def G : Model (Fin 2) := ⟨Real.exp 1,
   [((((-1 : ℝ) : ℝ) : ℂ), Slot.const (((1 : ℝ) : ℝ) : ℂ), Slot.plus (Slot.const (((0 : ℝ) : ℝ) : ℂ)) (((1 : ℝ) : ℝ) : ℂ) (Slot.lin (((0 : ℝ) : ℝ) : ℂ) {0, 1} (fun j => if j = 0 then (((-4 : ℝ) : ℝ) : ℂ) else if j = 1 then ((((-3 : ℝ) / 10) : ℝ) : ℂ) else 0)) (Slot.const (((1 : ℝ) : ℝ) : ℂ)))]⟩
 
 theorem cert (x : Fin 2 → ℝ)  :
-    G.evalId x = (((642950025251389 : ℝ) / 25000000000000000000000000000000) + ((-4 : ℝ) * x 0) + (((-3 : ℝ) / 10) * x 1)) := by
+    G.evalId x = (((-4 : ℝ) * x 0) + (((-3 : ℝ) / 10) * x 1)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
   simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
   eml_close
