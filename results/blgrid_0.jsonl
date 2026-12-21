@@ -38,3 +38,51 @@
 {"suite": "autofe", "case": "lin+ln", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999905144267359, "secs": 120.4, "expr": "1.9937241*x1 - 1.494861*x2 + x3 + 1.9937241*log(x3) + 1.0006771"}
 {"suite": "autofe", "case": "gravity", "seed": 2, "method": "pysr", "exact": 1, "r2": 0.9999986923323825, "secs": 120.7, "expr": "6.68011994181184*x1*x2/x3**2"}
 {"suite": "odd", "case": "lin+1.5x1x2", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.990568068456896, "secs": 120.3, "expr": "1.4643084*x1*x2 + 1.4643084*x4 + 1.4643084*x6 - log(x5)", "r2_ext": 0.9598251761429349}
+{"suite": "odd", "case": "x1/x2+x3", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1/x2 + x3", "r2_ext": 1.0}
+{"suite": "odd", "case": "ln(x1)*x2", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x2*log(x1)", "r2_ext": 1.0}
+{"suite": "odd", "case": "x1x2/x3^2", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1*x2/x3**2", "r2_ext": 1.0}
+{"suite": "wide", "case": "x^2|rel", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999996822894599, "secs": 5.2, "expr": "0.999465002359462*x1**2 + 0.001412680256"}
+{"suite": "wide", "case": "x^2|abs", "seed": 1, "method": "operon", "exact": 1, "r2": 0.9999995465222831, "secs": 7.6, "expr": "1.00048788093531*x1**2 - 0.000529075915"}
+{"suite": "wide", "case": "x^3|rel", "seed": 2, "method": "operon", "exact": 1, "r2": 0.9999991102544933, "secs": 4.9, "expr": "0.999671849025048*x1**3 - 0.004252621904"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9884226445864545, "secs": 4.4, "expr": "0.391921477627948*x1 + 0.602981328964"}
+{"suite": "wide", "case": "sqrt(x)|abs", "seed": 1, "method": "operon", "exact": 0, "r2": 0.9882569061155075, "secs": 4.4, "expr": "0.398442279195874*x1 + 0.595145702362"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|rel", "seed": 2, "method": "operon", "exact": 0, "r2": 0.9996530515813263, "secs": 6.1, "expr": "6.24338388443*exp(0.339294761419*x1) - 6.723233699799"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9987947062241506, "secs": 5.6, "expr": "1.023771166801*log(1.478193879128*x1) - 0.005091611296"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|abs", "seed": 1, "method": "operon", "exact": 0, "r2": 0.9478894333042309, "secs": 5.2, "expr": "0.382606169771707*x1 + 0.284697711468"}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)|rel", "seed": 2, "method": "operon", "exact": 0, "r2": 0.9499923836102763, "secs": 9.0, "expr": "1.011885881424 - 0.394921761833895*x1"}
+{"suite": "wide", "case": "sin(x)|rel", "seed": 0, "method": "operon", "exact": 0, "r2": 0.17856402403432126, "secs": 5.5, "expr": "1.045544028282 - 0.179452377212909*x1"}
+{"suite": "wide", "case": "sin(x)|abs", "seed": 1, "method": "operon", "exact": 0, "r2": 0.22683473992039738, "secs": 5.2, "expr": "0.994442343712 - 0.141662180598874*x1"}
+{"suite": "wide", "case": "x*y|rel", "seed": 2, "method": "operon", "exact": 1, "r2": 0.9999998383990681, "secs": 5.6, "expr": "1.00028129605425*x1*x2 - 0.000336688798"}
+{"suite": "wide", "case": "x/y|rel", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999986429961867, "secs": 6.2, "expr": "0.999030842610878*x1/x2 + 0.000649950351"}
+{"suite": "wide", "case": "x/y|abs", "seed": 1, "method": "operon", "exact": 1, "r2": 0.9999469206785284, "secs": 5.5, "expr": "1.00535047805972*x1/x2 - 0.011183270253"}
+{"suite": "wide", "case": "KE m v^2/2|rel", "seed": 2, "method": "operon", "exact": 1, "r2": 0.9999999230923466, "secs": 4.6, "expr": "0.500110769283328*x1*x2**2 - 0.000241802423"}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)|rel", "seed": 0, "method": "operon", "exact": 0, "r2": 0.7645364262874443, "secs": 5.1, "expr": "-0.026796793565 + 0.470516145229*exp(-0.746233642101*x1)"}
+{"suite": "wide", "case": "I.6.2 normal(th; sig)|abs", "seed": 1, "method": "operon", "exact": 0, "r2": 0.7593397635780529, "secs": 5.9, "expr": "0.005927199498 + 0.489116579294*exp(-0.985633969307*x1)"}
+{"suite": "wide", "case": "gravity G m1 m2/r^2|rel", "seed": 2, "method": "operon", "exact": 1, "r2": 0.9999991007895596, "secs": 5.5, "expr": "6.6718872059602*x1*x2/x3**2 - 0.011132812127"}
+{"suite": "wide", "case": "ideal gas P V/T|rel", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999928220309167, "secs": 5.1, "expr": "0.997603100648075*x1*x2/x3 + 0.007714220788"}
+{"suite": "wide", "case": "ideal gas P V/T|abs", "seed": 1, "method": "operon", "exact": 1, "r2": 0.99999968817956, "secs": 5.4, "expr": "0.999574629934796*x1*x2/x3 + 0.000867079652"}
+{"suite": "wide", "case": "KE+PE m v^2/2 + m g h|rel", "seed": 2, "method": "operon", "exact": 1, "r2": 0.9999975622160547, "secs": 5.3, "expr": "0.227918509654641*x1*(2.17598800623632*x2**2 + 43.079025268555*x3) - 0.02025051415"}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)|rel", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9100777717789924, "secs": 5.5, "expr": "1.1064961995627*x1 + 0.014655639417"}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)|abs", "seed": 1, "method": "operon", "exact": 0, "r2": 0.9094995992472236, "secs": 5.1, "expr": "1.14058671929564*x1 - 0.042692102492"}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel", "seed": 2, "method": "operon", "exact": 0, "r2": 0.2899079144588643, "secs": 6.3, "expr": "0.318168073893 - 0.110683131716868*x4"}
+{"suite": "wide", "case": "I.34.8 q v B/p|rel", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999607636809353, "secs": 5.4, "expr": "0.993739781004813*x1*x2*x3/x4 + 0.068020910025"}
+{"suite": "wide", "case": "I.34.8 q v B/p|abs", "seed": 1, "method": "operon", "exact": 1, "r2": 0.9999999801834366, "secs": 5.0, "expr": "0.999890847478438*x1*x2*x3/x4 + 0.002096518176"}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)|rel", "seed": 2, "method": "operon", "exact": 0, "r2": 0.999904598309099, "secs": 5.7, "expr": "0.0538584417898818*x1*x2*(53.505687713623*x3 - 66.148643493652*x4 + 46.997486114502)*exp(-0.183620214462*x3)/x4 - 0.031117977574"}
+{"suite": "single", "case": "exp(x)", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999855036988778, "secs": 3.9, "expr": "1.047909379005*exp(1.008802771568*x1) - 2.938052415848"}
+{"suite": "single", "case": "1/x", "seed": 0, "method": "operon", "exact": 0, "r2": 0.990073383126344, "secs": 3.8, "expr": "-0.302984029055 + 15.375306129456*exp(-3.224048376083*x1)"}
+{"suite": "single", "case": "ln(e-ln(x))", "seed": 0, "method": "operon", "exact": 0, "r2": 0.998456847935169, "secs": 3.3, "expr": "-3.879788637161 + 10.745258331299*exp(-0.744788229465*x1)"}
+{"suite": "single", "case": "T4c (9 nodes)", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9986228220104097, "secs": 3.6, "expr": "-13.3935584039421*x1 + 11.318057060242*log(4.336637496948*x1) - 4.2351e-7"}
+{"suite": "single", "case": "T5d (10 nodes)", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9555748112082973, "secs": 5.1, "expr": "-1.501919388771 + 4.221043586731*exp(-1578841.25*x1*exp(-14.471611976624*x1))"}
+{"suite": "ode", "case": "logistic|0", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999215995110933, "secs": 2.7, "expr": "-0.130383951539676*x1**2 + 1.3018680720003*x1 + 0.005587661639"}
+{"suite": "ode", "case": "Lotka-Volterra|1", "seed": 0, "method": "operon", "exact": 0, "r2": 0.6518667673315149, "secs": 2.7, "expr": "0.519408720227614*x1 - 0.506745636463"}
+{"suite": "autofe", "case": "linear", "seed": 1, "method": "operon", "exact": 0, "r2": 0.9977099253968472, "secs": 13.4, "expr": "1.97773002687779*x1 - 1.54265682151532*x2 + 2.2000430141598*sqrt(x3) - 0.045195624232"}
+{"suite": "autofe", "case": "lin+x1x2", "seed": 2, "method": "operon", "exact": 0, "r2": 0.9996689592665559, "secs": 12.5, "expr": "1.00746125168667*x3 + 0.999936878681*(2.476885318756*x1 - 0.556317567825*x2)*exp(0.347973018885*x2) + 0.275486409664"}
+{"suite": "autofe", "case": "lin+exp", "seed": 0, "method": "operon", "exact": 0, "r2": 0.9981748782157718, "secs": 12.3, "expr": "2.01219821412517*x1 - 2.0029034624951*x2 + 0.993328568933982*x3 + 2.26814842768021"}
+{"suite": "autofe", "case": "lin+ln", "seed": 1, "method": "operon", "exact": 0, "r2": 0.9912608595142339, "secs": 16.1, "expr": "1.95806482555332*x1 - 1.60770948592858*x2 + 2.43855237003385*x3 - 0.297739893198"}
+{"suite": "autofe", "case": "gravity", "seed": 2, "method": "operon", "exact": 0, "r2": 0.9991813757440015, "secs": 10.9, "expr": "63.8270370893042*x1*x2/(x3*(0.00479881397452821*x1*(exp(1.383231043816*x5) - 12.335052490234)/x3 + 9.580281257629*x3)) + 0.044896308333"}
+{"suite": "odd", "case": "lin+1.5x1x2", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9996643014783874, "secs": 10.8, "expr": "1.50417786918892*x1*x2 + 1.21265945283706*x4 - 0.826849123615131*x5 + 1.606799649382*x6 + 0.97265118626031", "r2_ext": 0.9997738437375286}
+{"suite": "odd", "case": "x1/x2+x3", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999541371655695, "secs": 11.8, "expr": "1.00467389742651*x1/x2 + 1.00679186988054*x3 - 0.018319670111", "r2_ext": 0.9996636214726948}
+{"suite": "odd", "case": "ln(x1)*x2", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999953040544619, "secs": 12.7, "expr": "1.00016306448144*x2*log(1.002527594566*x1) - 0.003802687395", "r2_ext": 0.9998766256426047}
+{"suite": "odd", "case": "x1x2/x3^2", "seed": 0, "method": "operon", "exact": 1, "r2": 0.9999971717518513, "secs": 11.1, "expr": "0.998368629934661*x1*x2/x3**2 + 0.002033146564", "r2_ext": 0.9999941336827693}
+{"suite": "wide", "case": "x^2|rel", "seed": 0, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.3, "expr": "x1**2"}
+{"suite": "wide", "case": "x^2|abs", "seed": 1, "method": "bms", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1**2"}
