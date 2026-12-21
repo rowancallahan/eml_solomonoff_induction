@@ -1,0 +1,20 @@
+{"group": "moves", "config": "all", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "div(mul(x1, x2), sub(x2, x3)) + x1", "fam": "gaussian", "secs": 44.0}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "div(x1, x2) + ln(add(x1, x2)) + ln(x1)", "fam": "lognormal", "secs": 51.8}
+{"group": "moves", "config": "all", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "ln(cos(div(x2, x3)) + c) + ln(x1)", "fam": "lognormal", "secs": 54.8}
+{"group": "moves", "config": "all", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "div(mul(x1, x2), sub(x2, x3)) + x1", "fam": "gaussian", "secs": 56.4}
+{"group": "moves", "config": "all", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 40.0}
+{"group": "moves", "config": "all", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "ln(add(c*x2, sq(x1))) + ln(div(x2, sqrt(x1)) + c) + ln(x1 + c)", "fam": "gaussian", "secs": 41.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2)", "fam": "lognormal", "secs": 57.6}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2 + c)", "fam": "lognormal", "secs": 50.3}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln(exp(x1) + c) + x1", "fam": "lognormal", "secs": 34.9}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "ln(x1) + sqrt(x1)", "fam": "lognormal", "secs": 40.3}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "ln(x1) + sqrt(x1)", "fam": "lognormal", "secs": 40.8}
+{"group": "moves", "config": "all", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 50.9}
+{"group": "moves", "config": "all", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": false, "key": "ln(add(c*x3, mul(x1, x2))) + ln(x3)", "fam": "lognormal", "secs": 45.9}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 42.6}
+{"group": "moves", "config": "all", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "ln(mul(x1, x2)) + ln(x3)", "fam": "lognormal", "secs": 46.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "ln(mul(x1, x2)) + ln(x3)", "fam": "lognormal", "secs": 61.9}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 42.7}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": false, "key": "ln(cube(x1) + c)", "fam": "gaussian", "secs": 39.0}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 44.3}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": false, "key": "div(x1, exp(x1)) + x1", "fam": "gaussian", "secs": 41.4}
