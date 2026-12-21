@@ -4,8 +4,10 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model bl-ref poisson srbench grammar-ablation graph-v2".split()
 COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
-            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", pysr="PySR", sissopp="SISSO++", susier="SuSiE (R)")
-SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench"]
+            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="SuSiE (R)\n[ref pkg]",
+            **{f"g_{v}": f"gram:{v}" for v in "base eml flat pure pure0 std".split()})
+VARIANTS = [m for m in COLS if m.startswith("g_")]; REF = ["pysr", "sissopp", "susier"]  # other baseline columns are our ports (fm_*.py / classic_*.py)
+SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench", "odd", "poisson"]
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 
 subprocess.run(["git", "fetch", "origin"], check=True, capture_output=True)
@@ -45,12 +47,18 @@ for f in ["bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"]:
     for r in rows(f, "bl-ref"): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
 for f in ["bl_ref_linreg_a.jsonl", "bl_ref_linreg_b.jsonl"]:
     for r in rows(f, "bl-ref"): add("linreg", r["regime"], r["method"], r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0, r["secs"])
+for f in sorted(FILES):
+    if f.startswith("gram_"):
+        for r in rows(f): add(r["suite"], r["target"], "g_" + r["variant"], r["recovered"], r["secs"])
+for r in rows("fm_tabpfn_odd_v2.jsonl", "bl-tabpfn"): add("odd", r["target"], "v2", r["recovered_v2"], r["secs_v2"])
+for r in rows("fm_tabpfn_odd.jsonl", "bl-tabpfn"): add("odd", r["target"], "lasso", r["recovered_lasso"], r["secs_lasso"])
+for r in rows("poisson.jsonl", "poisson"): add("poisson", r["truth"], "v2", r["eml_ok"], r["eml_secs"])
 V2 = {}
 for f in sorted(FILES):
     if f.startswith("v2_"):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
-R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs", "ss", "susier_pairs", "boom")]  # not requested columns
+R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susier_pairs", "boom")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)
@@ -90,7 +98,7 @@ t_cal = md(["target", "method", "n cells", "mean 90% cov", "mean 95% cov", "frac
 CL = rows("calib_linear.jsonl")
 # 5. summary
 def best_other(s):
-    o = [(tot(s, m), m) for m in ms if m not in ("v2", "old") and tot(s, m)]; return max(o, key=lambda x: x[0][0] / x[0][1]) if o else None
+    o = [(tot(s, m), m) for m in ms if m not in ("v2", "old", *VARIANTS) and tot(s, m)]; return max(o, key=lambda x: x[0][0] / x[0][1]) if o else None
 def frac(s, m): t = tot(s, m); return t[0] / t[1] if t else None
 sym = []
 for s in SUITES:
@@ -107,15 +115,23 @@ def avg_len(m): return None
 lose = []
 for s_, c_ in rowlist:
     if (s_, c_, "v2") in cell:
-        fv = np.mean(cell[s_, c_, "v2"]); b = [(np.mean(cell[s_, c_, m]), m) for m in ms if m not in ("v2", "old") and (s_, c_, m) in cell]
+        fv = np.mean(cell[s_, c_, "v2"]); b = [(np.mean(cell[s_, c_, m]), m) for m in ms if m not in ("v2", "old", *VARIANTS) and (s_, c_, m) in cell]
         if b and max(b)[0] > fv: lose.append([s_, c_[:50], f"{fv:.2f}", f"{max(b)[0]:.2f}", max(b)[1]])
 t_lose = md(["suite", "case", "v2", "best baseline", "which"], lose) if lose else "none"
 # accuracy: TabPFN prediction-only baseline, extrapolation (train on lower 70% of box, test on upper 30%)
-def med(rs, k): v = [r[k] for r in rs if k in r]; return f"{np.median(v):.3f} (n={len(v)})" if v else "n/a"
-tp = rows("fm_tabpfn_classic.jsonl", "bl-tabpfn"); tpv = rows("fm_tabpfn_classic_v2.jsonl", "bl-tabpfn")
-t_acc = md(["classic, 40 eq x 3 seeds", "in-dist NRMSE (median)", "extrapolation NRMSE (median)"],
-           [["TabPFN v2", med(tp, "nrmse_in_tabpfn"), med(tp, "nrmse_ext_tabpfn")], ["old graph (refit)", med(tp, "nrmse_in_ours"), med(tp, "nrmse_ext_ours")],
-            ["graph-v2 (train-box fit)", med(tpv, "nrmse_in_v2"), med(tpv, "nrmse_ext_v2")]])
+def med(rs, k): v = [r[k] for r in rs if k in r]; return f"{np.median(v):.3f}"
+K = lambda r: (r["target"], r["seed"])
+tp, mt, tv = [{K(r): r for r in rows(f, "bl-tabpfn")} for f in ("fm_tabpfn_classic.jsonl", "fm_tabpfn_macro_train.jsonl", "fm_tabpfn_classic_v2.jsonl")]
+assert len(tp) == len(mt) == len(tv) == 120 and set(tp) == set(mt) == set(tv)  # same runs in all three files
+def acc_rows(keys):
+    A, B, C = [[d[k] for k in keys] for d in (tp, mt, tv)]
+    return [["TabPFN v2", med(A, "nrmse_in_tabpfn"), med(A, "nrmse_ext_tabpfn")],
+            ["macro grammar, structure chosen on full box (optimistic)", med(A, "nrmse_in_ours"), med(A, "nrmse_ext_ours")],
+            ["macro grammar, train box only", med(B, "nrmse_in_ours"), med(B, "nrmse_ext_ours")],
+            ["graph-v2, train box only", med(C, "nrmse_in_v2"), med(C, "nrmse_ext_v2")]]
+sub = [k for k in tp if tv[k]["recovered_v2"]]
+t_acc = f"All {len(tp)} runs (same runs in every row):\n\n" + md(["method", "in-dist NRMSE (median)", "extrapolation NRMSE (median)"], acc_rows(list(tp))) \
+    + f"\n\nOnly the {len(sub)} runs where graph-v2 recovered the exact equation (same runs in every row):\n\n" + md(["method", "in-dist NRMSE (median)", "extrapolation NRMSE (median)"], acc_rows(sub))
 LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json"))
 flag = [f.split("/")[-1] for f in sh("git", "ls-tree", "-r", "--name-only", "origin/graph-model", "results/graph_models/").split()
         if json.loads(sh("git", "show", f"origin/graph-model:{f}")).get("assume_holds_on_box") is False]
@@ -127,7 +143,7 @@ t_fp = md(["method", "runs", "mean false positives", "frac runs with 0 FP"], [[m
 v2 = sorted({s for s in SUITES if tot(s, "v2")})
 txt = f"""# One EML graph model vs the specialised pipelines (auto-generated by `make_report.py`)
 
-**Setup.** Same suites, several methods; a cell is "recovered runs / runs". Branches read: {', '.join(BRANCHES)}. Blank = not run; settings (seeds, noise) differ per suite, so compare within a row.
+**Setup.** Same suites, several methods; a cell is "recovered runs / runs". Branches read: {', '.join(BRANCHES)}. Baseline columns are our ports (fm_*.py, classic_*.py) unless marked [ref pkg] (the reference packages from bl-ref); `gram:*` columns are grammar-ablation variants of our own model, excluded from 'where we lose'. Blank = not run; settings (seeds, noise) differ per suite, so compare within a row.
 graph-v2 status: {"results for " + ", ".join(v2) if v2 else "none yet"}. Its linreg cells come from `v2_linreg.jsonl` when present (otherwise the graph-linear sampler). srbench / grammar-ablation results are not yet included (no `srb_*` / `gram_*` jsonl pushed). Hand-check figure: `figures/unified_recovery_ugly.png`.
 
 ![recovery](../figures/unified_recovery.png)
@@ -139,7 +155,7 @@ Per suite:
 {chr(10).join(sym)}
 
 ## 2. Is it accurate?
-TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). Source of the graph columns is that branch's own refit, so treat as indicative.\n\n{t_acc}\n\nLean: {lean}.
+TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). The 'old graph' is not in this comparison: the `ours` columns in bl-tabpfn are the macro grammar, so rows are labelled as such.\n\n{t_acc}\n\nLean: {lean}.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants {cal_c:.3f}, predictions {cal_p:.3f}; fraction of constant cells below 0.85: {bad:.2f}. These are simulations of single-formula cases, not every suite.
