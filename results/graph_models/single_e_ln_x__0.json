@@ -1,0 +1,31 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "1",
+   "node": "n0"
+  }
+ ],
+ "equation": "E - log(x0)",
+ "name": "single_e_ln_x__0"
+}
