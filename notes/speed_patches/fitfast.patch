@@ -1,0 +1,38 @@
+diff --git a/graph_eml.py b/graph_eml.py
+index 277b5b1..75c3164 100644
+--- a/graph_eml.py
++++ b/graph_eml.py
+@@ -111,21 +111,24 @@ class Model:
+         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
+     def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
+-        K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
++        K, n = len(trees), len(th0); nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0); own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
+-        def des(th):  # only the columns with free constants change
+-            for k in var: D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
++        def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
++            if not np.array_equal(th, at[0]):
++                for k in set(own): D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
++                at[0] = th.copy()
+             return D
+         f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
+-        def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
++        def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one evaluation of its own tree per free constant
+             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
+-            for i in range(n): t2 = th.copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i] += hi; J[:, 1 + K + i] = g * (des(t2) @ c - eta) / hi
++            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; J[:, 1 + K + i] = g * c[1 + k] * (ev(trees[k], s.X, iter(t2)) - D[:, 1 + k]) / hi
+             return J
++        ok = lambda J: np.isfinite(J).all() and (nJ := np.linalg.norm(J, axis=0)).all() and (sv := np.linalg.svd(J / nJ, compute_uv=False))[-1] > RANK * sv[0]
+         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
+-        if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
+-        rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+-        if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
+-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
++        for _ in range(4 if tol > 1e-12 else 40) if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)) else ():  # LM in chunks of 10 (len(v) + 1) evaluations; a chunk ending rank-deficient ends the fit
++            r = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=10 * (len(v) + 1)); v = r.x
++            if r.status or not ok(jac(v)): break
++        rr, J = f(v), jac(v); return (s.lev(rr @ rr, K + n) if (np.abs(rr) < s.big).all() and ok(J) else -INF), v, J
+     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
+     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
