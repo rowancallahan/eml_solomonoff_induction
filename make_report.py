@@ -1,0 +1,127 @@
+"""Combined report. Re-run: python make_report.py  (fetches every branch, reads results/*.jsonl, writes figures/ + notes/SUMMARY.md)."""
+import json, subprocess, collections, numpy as np
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+
+BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model graph-v2".split()
+COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
+            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso")
+SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode"]
+sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
+
+subprocess.run(["git", "fetch", "origin"], check=True, capture_output=True)
+FILES = {}  # filename -> {branch: text}; later branches in BRANCHES override earlier ones
+for b in BRANCHES:
+    for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split():
+        if f.endswith(".jsonl"): FILES.setdefault(f.split("/")[-1], {})[b] = sh("git", "show", f"origin/{b}:{f}")
+def rows(name, prefer=None):
+    d = FILES.get(name, {}); t = d[prefer] if prefer in d else (d[[b for b in BRANCHES if b in d][-1]] if d else "")
+    return [json.loads(l) for l in t.splitlines() if l.strip()]
+
+R = []  # (suite, case, method, recovered, secs)
+add = lambda s, c, m, rec, secs: R.append((s, c, m, float(rec), secs))
+for r in rows("unified_classic.jsonl", "graph-model"): add("classic", r["target"], "old", r["recovered"], r["secs"])
+for r in rows("unified_wide.jsonl", "graph-model"): add("wide", r["target"], "old", r["recovered"], r["secs"])
+for r in rows("unified_autofe.jsonl", "graph-model"): add("autofe", r["target"], "old", r["recovered"], r["secs"])
+for r in rows("unified_single.jsonl", "graph-model"): add("single", r["target"], "old", r["recovered"], r["secs"])
+for r in rows("unified_ode.jsonl", "graph-model"): add("ode", r["target"], "old", r["recovered"], r["secs"])
+for m in ["macro", "wide", "sindy", "gplearn"]:
+    for r in rows(f"classic_{m}.jsonl", "main"): add("classic", r["target"], m, r["recovered"], r["secs"])
+for r in rows("wide_enum.jsonl"): add("wide", r["target"], "wide", r["recovered"], r["secs"])
+for r in rows("fm_classic.jsonl", "baselines"): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
+for f in ["fm_autofe.jsonl", "fm_autofe_af.jsonl"]:
+    for r in rows(f, "baselines"):
+        if (r["p"], r["N"], r["snr"]) == (5, 1000, 10): add("autofe", r["truth"], r["method"], r["exact"], r["secs"])  # same setting as unified_autofe
+for t in "linear lin_ln lin_exp lin_x1x2 lin_x3_x4 gravity control single-exp single-exp-sat poisson-size".split():
+    for r in [r for r in rows(f"autofe_{t}.jsonl", "autofe") if (r["p"], r["N"], r["snr"]) == (5, 1000, 10)]:
+        for k, m in [("lasso", "lasso"), ("stlsq", "sindy")]: add("autofe", r["truth"], m, r[k]["exact"], r[k].get("secs", np.nan))
+for r in rows("fm_linreg.jsonl", "baselines"):
+    add("linreg", r["regime"], {"enet": "enet"}.get(r["method"], r["method"]), r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0, r["secs"])
+for r in rows("linreg_ours.jsonl", "graph-linear"):  # graph-linear sampler (spike-and-slab on leaves), only p = 100/500/1000 regimes
+    if r["prior"] == "bb": add("linreg", f"p{r['p']}", "v2", r["recovered"], r["wall"])
+V2 = {}
+for f in sorted(FILES):
+    if f.startswith("v2_"):
+        for r in rows(f):
+            if "recovered" in r and "suite" in r: add(r["suite"], r["target"], "v2", r["recovered"], r["secs"])
+R = [x for x in R if x[2] not in ("enet", "ols_oracle")]  # not requested columns
+assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
+
+cell = collections.defaultdict(list); secs = collections.defaultdict(list)
+for s, c, m, rec, t in R: cell[s, c, m].append(rec); secs[s, m].append(t)
+cases = {s: sorted({c for (ss, c, m) in cell if ss == s}) for s in SUITES}
+ms = list(COLS)
+rowlist = [(s, c) for s in SUITES for c in cases[s]]
+H = np.array([[np.mean(cell[s, c, m]) if (s, c, m) in cell else np.nan for m in ms] for s, c in rowlist])
+N = np.array([[len(cell[s, c, m]) if (s, c, m) in cell else 0 for m in ms] for s, c in rowlist])
+
+# 1. heatmap
+fig, ax = plt.subplots(figsize=(9, 0.19 * len(rowlist) + 3)); im = ax.imshow(H, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+for i in range(len(rowlist)):
+    for j in range(len(ms)):
+        if np.isfinite(H[i, j]): ax.text(j, i, f"{round(H[i, j] * N[i, j])}/{N[i, j]}", ha="center", va="center", fontsize=6, color="white" if H[i, j] > .6 else "black")
+bounds = np.cumsum([len(cases[s]) for s in SUITES])
+for b in bounds[:-1]: ax.axhline(b - .5, color="k", lw=1)
+ax.set_yticks(range(len(rowlist)), [f"[{s}] {c}"[:48] for s, c in rowlist], fontsize=6)
+ax.set_xticks(range(len(ms)), COLS.values(), fontsize=7); ax.xaxis.tick_top()
+ax.set_title("Exact recovery per equation / case (blank = not run)", fontsize=9, y=1.04); fig.colorbar(im, shrink=.3, label="fraction recovered")
+fig.tight_layout(); fig.savefig("figures/unified_recovery.png", dpi=130); plt.close(fig)
+
+# 2./3. tables
+def md(head, rws): return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rws])
+def tot(s, m):
+    v = [x for (ss, c, mm), xs in cell.items() if ss == s and mm == m for x in xs]; return (sum(v), len(v)) if v else None
+names = [m.replace("\n", " ") for m in COLS.values()]
+t_rec = md(["suite"] + names, [[s] + [("%d/%d" % tot(s, m)) if tot(s, m) else "" for m in ms] for s in SUITES])
+t_sec = md(["suite (median s/run)"] + names, [[s] + [f"{np.nanmedian(secs[s, m]):.1f}" if secs[s, m] else "" for m in ms] for s in SUITES])
+
+# 4. calibration
+C = rows("calib_const.jsonl"); g = collections.defaultdict(list)
+for r in C: g[r["kind"], r["method"]].append((r["c90"], r["c95"], r["width_ratio"] if "width_ratio" in r else np.nan))
+t_cal = md(["target", "method", "n cells", "mean 90% cov", "mean 95% cov", "frac cells < 0.85 @90%"],
+           [[k, m, len(v), f"{np.mean([a for a, _, _ in v]):.3f}", f"{np.mean([b for _, b, _ in v]):.3f}", f"{np.mean([a < .85 for a, _, _ in v]):.2f}"] for (k, m), v in sorted(g.items())])
+CL = rows("calib_linear.jsonl")
+# 5. summary
+def best_other(s):
+    o = [(tot(s, m), m) for m in ms if m not in ("v2", "old") and tot(s, m)]; return max(o, key=lambda x: x[0][0] / x[0][1]) if o else None
+def frac(s, m): t = tot(s, m); return t[0] / t[1] if t else None
+sym = []
+for s in SUITES:
+    b = best_other(s); fo, fv = frac(s, "old"), frac(s, "v2")
+    sym.append(f"- **{s}**: old graph {'%d/%d' % tot(s, 'old') if fo is not None else 'n/a'}; graph-v2 {'%d/%d' % tot(s, 'v2') if fv is not None else 'not yet pushed'}; best baseline "
+               + (f"{b[1]} {b[0][0]}/{b[0][1]}" if b else "n/a") + (" (baseline ahead)" if b and fo is not None and b[0][0] / b[0][1] > max(fo, fv or 0) else ""))
+lap = [r for r in C if r["method"] == "laplace"]
+cal_p = np.mean([r["c90"] for r in lap if r["kind"] == "pred"]) if lap else np.nan; cal_c = np.mean([r["c90"] for r in lap if r["kind"] == "par"]) if lap else np.nan
+bad = np.mean([r["c90"] < .85 for r in lap if r["kind"] == "par"]) if lap else np.nan
+nq = np.nanmedian(secs["classic", "old"]) if secs["classic", "old"] else np.nan
+nk = {m: np.nanmedian(secs["classic", m]) for m in ("sindy", "macro", "operon", "sisso", "bms") if secs["classic", m]}
+def avg_len(m): return None
+txt = f"""# Combined results (auto-generated by `make_report.py`)
+
+Figure: `figures/unified_recovery.png`. Cells = fraction of runs with exact symbolic recovery; blank = not run. Branches read: {', '.join(BRANCHES)}.
+Method columns are not run on every suite, and seeds/noise levels differ per suite, so compare only within a row.
+graph-v2: {"results pushed for " + ", ".join(sorted({s for s in SUITES if tot(s, 'v2')})) if any(tot(s, 'v2') for s in SUITES) else "no recovery results yet (only v2_check13: truth outscores old MAP on 3 targets)"}.
+The linreg `graph-v2` cells are the graph-linear branch's spike-and-slab sampler (K roots on leaves), not the full graph MCMC.
+
+## Recovery (runs recovered / runs)
+{t_rec}
+
+## Wall time (median seconds per run)
+{t_sec}
+
+## Calibration coverage (calibration branch, constants `par` and predictions `pred`, nominal 90/95%)
+{t_cal}
+
+## Verdicts per criterion
+**1. Symbolic.** Per suite:
+{chr(10).join(sym)}
+
+**2. Accurate.** Test error / extrapolation is not in the shared tables; recovery is the only accuracy proxy here. Not established.
+
+**3. Error bars.** Laplace coverage at nominal 90%: constants {cal_c:.3f}, predictions {cal_p:.3f}; fraction of constant cells below 0.85: {bad:.2f}. See the table for the other methods (bootstrap OLS, GP, MCMC). Calibrated where these are near 0.90; the table is the evidence, and it covers simulations of single-formula cases, not every suite.
+
+**4. Fast.** Classic suite median s/run: old graph {nq:.0f}; {', '.join(f'{m} {v:.0f}' for m, v in nk.items())}. The graph model is slower than SINDy, SISSO and the closed-form baselines wherever those succeed; Operon/BMS are budget-capped (120 s) so their times are the budget.
+
+**5. Parsimonious.** Not summarised numerically here (needs posterior mass on truth / spurious-term counts per run); the jsonl `mass`, `fp` fields exist but are only reported in the owning branches' notes. Lasso's false positives on linreg are in the linreg row (it never recovers exact support).
+"""
+open("notes/SUMMARY.md", "w").write(txt)
+print(txt)
