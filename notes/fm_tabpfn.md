@@ -37,3 +37,21 @@ Not run: other regimes and seeds 1-4 (scope cut by the owner; ~10 min per fit). 
 - In distribution TabPFN is an excellent predictor (R2 ~ noise ceiling) on low-dim equations and on p=100 linear data (with an interaction it even matches the truth, where OLS drops to 0.84), but it degrades with p (0.944 at p=250) and with p >> n (0.80 at p500_n50; 0.18 at p1000_n50_int, where graph-linear also fails, 0.11). It costs 10-1500 s per fit on CPU versus 0.2-30 s for graph-linear.
 - Under extrapolation it is poor: median R2 -1.5 on the 40 classic equations, 0/120 runs better than our refit equations; it cannot extrapolate even a linear law. Our equations extrapolate (median R2 0.998) because the structure is the law; caveat above that the structure was selected with full-box data.
 - It gives no equation, no coefficients, no uncertainty tied to a law. It is a good in-range predictor, not a replacement for the symbolic fit.
+
+## Odd-term extrapolation suite (`bench_odd.py`, `python fm_tabpfn.py odd 2`, `results/fm_tabpfn_odd.jsonl`)
+p=10 inputs U(.5,3) (most are distractors), N=1000, 5% noise, 2 seeds, train on the lower 70% of every range, test on the upper 30%. Entries "a/b" are seeds 0/1.
+Methods: TabPFN; **ours = graph_eml from origin/graph-model (fab39fe, `bench_unified.fit`; not graph-v2)**, structure and constants selected and refit on train data only (default budget: 40 sweeps x 3 chains, Gaussian vs lognormal by evidence); LassoCV (cv=5, standardized) on x_j plus all products x_i x_j (i<=j, 65 features).
+Recovered = (ours) MAP structure refit to the noiseless train-box target within 1e-6 and no vanishing term (bench_unified.check); (lasso) selected support equals the true term set, only possible for the two truths expressible in the library (others counted as not recovered).
+| truth | ext R2 TabPFN | ext R2 lasso(pairs) | ext R2 ours | ext NRMSE T / L / O | recovered lasso | recovered ours | s/run T / L / O |
+|---|---|---|---|---|---|---|---|
+| exp(.5x1)+x2x3 | -5.2/-6.3 | 0.992/0.995 | 0.990/0.987 | 2.60 / 0.08 / 0.108 | 0/2 | 0/2 | 102 / 0.04 / 18 |
+| lin+1.5x1x2 | -5.3/-6.4 | 0.994/0.990 | 1.000/0.996 | 2.61 / 0.09 / 0.040 | 0/2 | 2/2 | 102 / 0.04 / 17 |
+| x1/x2+x3 | 0.8/0.9 | 0.839/0.882 | 1.000/0.994 | 0.37 / 0.37 / 0.047 | 0/2 | 2/2 | 102 / 0.06 / 17 |
+| lin+x1x2x3 | -13.7/-14.9 | 0.084/0.234 | 0.999/1.000 | 3.91 / 0.92 / 0.019 | 0/2 | 2/2 | 105 / 0.07 / 16 |
+| x1^2*x2-x3 | -1.1/-1.5 | 0.582/0.534 | 1.000/1.000 | 1.52 / 0.66 / 0.005 | 0/2 | 2/2 | 97 / 0.05 / 8 |
+| x1x2/x3^2 | -0.3/-0.1 | -0.063/-0.470 | 1.000/0.999 | 1.09 / 1.12 / 0.016 | 0/2 | 2/2 | 96 / 0.09 / 8 |
+| ln(x1)*x2 | -2.3/-2.1 | 0.571/0.719 | 1.000/1.000 | 1.78 / 0.59 / 0.010 | 0/2 | 2/2 | 98 / 0.05 / 9 |
+| 3lin+2inter | 0.7/0.7 | 0.990/0.995 | 0.828/0.968 | 0.52 / 0.08 / 0.297 | 0/2 | 0/2 | 98 / 0.04 / 8 |
+- Ours: exact structure 12/16 and extrapolation R2 >= 0.99 on 5 of 8 truths. Misses: exp(.5 x1)+x2x3 (finds `x2 x3 + x1^2 + x1`, a polynomial stand-in, R2 0.99 but NRMSE 0.10-0.11 and would degrade further out; non-grid constant 0.5 inside exp) and 3lin+2inter (needs 5 roots, kmax = 4; R2 0.83/0.97).
+- Lasso with pairwise products is the right tool only when the truth lives in its library: it gets R2 0.99 on lin+1.5x1x2 and 3lin+2inter, but never recovers the exact support (non-zero spurious terms, ~16), and fails (R2 -0.5 .. 0.9) on ratio, ln, x1^2 x2, three-way and gravity truths.
+- TabPFN: negative extrapolation R2 on 6/8 truths, best 0.86 on the ratio and 0.73 on 3lin+2inter. Seconds per run: TabPFN ~100, ours 7-18, lasso < 0.1 (4 procs in parallel, 1 thread each).

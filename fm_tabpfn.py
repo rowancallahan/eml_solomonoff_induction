@@ -94,7 +94,30 @@ def run_macro_train(seeds):
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
         for line in pool.imap_unordered(job_macro, [(s, n) for s in seeds for n in BC.T]): print(line, flush=True)
 
+# ---------------------------------------------------------------- odd-term extrapolation suite (bench_odd): TabPFN, our graph model, lasso on pairwise products
+GM = "/tmp/gm_model"  # origin/graph-model fab39fe (graph_eml.py, bench_unified.py) extracted unedited: git show origin/graph-model:FILE > /tmp/gm_model/FILE
+def lasso_lib(X): return np.c_[X, np.stack([X[:, i] * X[:, j] for i in range(X.shape[1]) for j in range(i, X.shape[1])], 1)]
+def lasso_names(p): return [f"x{j + 1}" for j in range(p)] + [f"x{i + 1}*x{j + 1}" if i != j else f"x{i + 1}^2" for i in range(p) for j in range(i, p)]
+def job_odd(a):
+    import bench_odd as O; truth, seed = a; d = O.sim(truth, seed); X, y = d["X"], d["y"]; out = dict(bench="odd", target=truth, seed=seed)
+    def put(tag, pi, pe, secs, **kw):
+        out.update({f"secs_{tag}": secs} | metrics(pi, d["fi"], f"in_{tag}") | metrics(pe, d["fe"], f"ext_{tag}") | {f"{k}_{tag}": v for k, v in kw.items()})
+    t = time.time(); m = tabpfn(X, y); put("tabpfn", m(d["Xi"]), m(d["Xe"]), time.time() - t)
+    from sklearn.linear_model import LassoCV; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
+    t = time.time(); lm = make_pipeline(StandardScaler(), LassoCV(cv=5, max_iter=50000)).fit(lasso_lib(X), y); w = lm[-1].coef_; sup = {n for n, c in zip(lasso_names(10), w) if abs(c) > 1e-8}
+    put("lasso", lm.predict(lasso_lib(d["Xi"])), lm.predict(lasso_lib(d["Xe"])), time.time() - t, recovered=d["lib"] is not None and sup == d["lib"], nterms=len(sup))
+    sys.path.insert(0, GM); import bench_unified as BU, graph_eml as G
+    t = time.time(); r = BU.fit(X, y, dict(A=None, bits=(), names=(), spec=[], secs=0.)); F, th0, _, _ = BU.evaluator(r["g"], r["state"], r["at"]); log = r["fam"] != "gaussian"
+    th, c, _ = BU.lsfit(F, X, y, r["th"] if len(r["th"]) == len(th0) else th0, log_out=log)  # constants + (a, b) refit on the train data only
+    pred = lambda Z: (lambda v: np.exp(np.clip(v, -700, 700)) if log else v)(np.c_[np.ones(len(Z)), F(Z, th).T] @ c)
+    ok, _ = BU.check(r, d["Xg"], d["fg"], 1e-6); put("ours", pred(d["Xi"]), pred(d["Xe"]), time.time() - t, recovered=ok, key=r["key"], fam=r["fam"], mass=r["mass"])
+    return json.dumps(out, default=float)
+def run_odd(seeds):
+    import multiprocessing as mp, bench_odd as O
+    with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
+        for line in pool.imap_unordered(job_odd, [(t, s) for s in seeds for t in O.TRUTHS]): print(line, flush=True)
+
 if __name__ == "__main__":
     cmd = sys.argv[1]; seeds = range(int(sys.argv[2]) if sys.argv[2:3] and sys.argv[2].isdigit() else 3)
     if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
-    dict(macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
+    dict(odd=run_odd, macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
