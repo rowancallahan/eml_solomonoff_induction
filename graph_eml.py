@@ -139,8 +139,9 @@ class Model:
         sd = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (1 if s.noise == "poisson" else rr @ rr / max(s.N - len(v), 1)))[1 + K:]  # exact constants: snap each to its best codeword,
         if not (np.isfinite(sd).all() and (sd > 0).all()): return -INF, v, J                                                    # refit a, b there, pay the codeword bits instead of 1/2 log N
         cw = [codes.snap(float(a), float(b)) for a, b in zip(v[1 + K:], sd)]; D = des(np.array([c[1] for c in cw])).copy()
-        v = np.r_[least_squares(lambda c: s.res(top, D @ c), v[:1 + K], method="lm", xtol=tol, ftol=tol, gtol=tol).x, [c[1] for c in cw]]; rr = f(v)
-        return s.lev(rr @ rr, K) - LN2 * sum(c[0] for c in cw), v, J
+        v = np.r_[least_squares(lambda c: s.res(top, D @ c), v[:1 + K], method="lm", xtol=tol, ftol=tol, gtol=tol).x, [c[1] for c in cw]]; rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+        ok = np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all() and (sv := np.linalg.svd(J / nJ, compute_uv=False))[-1] > RANK * sv[0]  # the snapped design must still have full rank
+        return (s.lev(rr @ rr, K) - LN2 * sum(c[0] for c in cw) if ok else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
