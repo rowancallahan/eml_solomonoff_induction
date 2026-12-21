@@ -24,3 +24,17 @@
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9998084883272854, "secs": 120.3, "expr": "0.07972474*x1*x2/(x3*(x4**2 + 0.0010963406/(-x1 + x2)))"}
 {"suite": "wide", "case": "I.34.8 q v B/p|rel", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.999934772148338, "secs": 120.4, "expr": "x1/(8.93130392911103e-6*exp(x1) + x4/(x2*x3))"}
 {"suite": "wide", "case": "I.34.8 q v B/p|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1*x2*x3/x4"}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.999974819235777, "secs": 120.4, "expr": "2.400392*x1*x2*log(5.796423*log(x3/x4))/x4"}
+{"suite": "single", "case": "exp(x)", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999909064376665, "secs": 120.3, "expr": "1.06967844006083*exp(x1) - 2.9692523"}
+{"suite": "single", "case": "1/x", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999932582350547, "secs": 120.4, "expr": "-1.5265081 + 2.0423126/x1"}
+{"suite": "single", "case": "ln(e-ln(x))", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.9999377092642414, "secs": 120.6, "expr": "7.2565267169162 - 6.489809*sqrt(x1 - 0.1452862)"}
+{"suite": "single", "case": "T4c (9 nodes)", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.9998269203877806, "secs": 120.4, "expr": "-(x1 + 2.3856888)**2 + 19.658129 - 5.671245/(x1 + 0.12194924)"}
+{"suite": "single", "case": "T5d (10 nodes)", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.9945822775217249, "secs": 120.4, "expr": "2.645858 - 4.0949499704415*exp(-(1.689166 - 2.41812861153854*exp(-x1**32))**16)"}
+{"suite": "ode", "case": "logistic|0", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999073584209651, "secs": 120.3, "expr": "x1*(1.3040982 - 0.13055888*x1)"}
+{"suite": "ode", "case": "Lotka-Volterra|1", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999995217774629, "secs": 120.3, "expr": "x2*(x1 - 1.000443)"}
+{"suite": "autofe", "case": "linear", "seed": 1, "method": "pysr", "exact": 0, "r2": 0.9984708964856557, "secs": 120.5, "expr": "1.44728*sqrt(x1) + 1.44728*x1 - 1.44728*x2 + x3"}
+{"suite": "autofe", "case": "lin+x1x2", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9993798966445052, "secs": 120.5, "expr": "sqrt(x2)*(3.5489283*x1 - 3.6156268584702) + x3 + 3.0783114"}
+{"suite": "autofe", "case": "lin+exp", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.9981792125243022, "secs": 120.6, "expr": "2.0074465*x1 - 2.0074465*x2 + x3 + 2.2720053"}
+{"suite": "autofe", "case": "lin+ln", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999905144267359, "secs": 120.4, "expr": "1.9937241*x1 - 1.494861*x2 + x3 + 1.9937241*log(x3) + 1.0006771"}
+{"suite": "autofe", "case": "gravity", "seed": 2, "method": "pysr", "exact": 1, "r2": 0.9999986923323825, "secs": 120.7, "expr": "6.68011994181184*x1*x2/x3**2"}
+{"suite": "odd", "case": "lin+1.5x1x2", "seed": 0, "method": "pysr", "exact": 0, "r2": 0.990568068456896, "secs": 120.3, "expr": "1.4643084*x1*x2 + 1.4643084*x4 + 1.4643084*x6 - log(x5)", "r2_ext": 0.9598251761429349}
