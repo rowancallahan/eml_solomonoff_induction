@@ -13,4 +13,4 @@ bad = []
 for i, b in zip(ids, blocks):
     b = re.split(r"\n## |\n---", b)[0]; bad = bad + [i] * (not keys(b) & ok)
 assert not bad, f"no verified citation: {bad}"
-print(f"{len(ids)} ideas, each with >= 1 verified citation; {len(bib)} bib entries, {len(ok)} fully verified, {len(bib) - len(ok)} with an UNVERIFIED field; all keys resolve")
+print(f"{len(ids)} ideas, each with >= 1 verified citation; {len(bib)} bib entries, {len(ok)} fully verified, {len(bib) - len(ok)} not counted (UNVERIFIED field, or no DOI and no arXiv id); all keys resolve")
