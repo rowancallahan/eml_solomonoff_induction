@@ -90,12 +90,11 @@ def fkey(v):  # fingerprint of a column up to a + b * column (None: constant or 
     f = v - v.mean(); m = f[np.argmax(np.abs(f))]; return np.round(f / m, 7).tobytes() if np.isfinite(v).all() and abs(m) > 1e-9 * (1 + np.abs(v).max()) else None
 def library(X, vs, level, cap):
     """Every grammar tree x constant grid, finite on the data, deduped up to a + b * column on 32 data + 16 extra points (cheapest kept).
-    -> [(tree, theta, column, bits)], {fingerprint: cheapest constant-free tree}, the fingerprint points"""
+    -> [(tree, theta, None, bits)] (columns are not kept: memory O(entries x N); build re-evaluates them, bit-identical), {fingerprint: cheapest constant-free tree}, the fingerprint points"""
     N, p = X.shape; P = np.r_[X, np.random.default_rng(0).uniform(X.min(0), X.max(0), (16, p))]; keep = {}; fp = np.r_[:min(N, 32), N:N + 16]
-    memo = {}
     for b, e in sorted(((bits([e], p), e) for e in grammar(vs, level)), key=lambda t: t[0]):
-        for v, th in variants(e, P, None, cap, memo):
-            if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, v[:N], b))
+        for v, th in variants(e, P, None, cap, {}):  # a memo per tree: one shared across trees holds every subtree column (GBs at N >= 1000)
+            if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, b))
     return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
 
 class State:
@@ -105,7 +104,7 @@ class State:
 
 class Model:
     def __init__(s, X, y, noise="normal"):
-        s.X, s.y, s.noise, s.cache, s.th0, s.rep, s.libs = X, np.asarray(y, float), noise, {}, {}, {}, {}; s.N, s.p = N, p = X.shape
+        s.X, s.y, s.noise, s.cache, s.th0, s.rep = X, np.asarray(y, float), noise, {}, {}, {}; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -175,23 +174,33 @@ class Model:
         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
     def build(s, vs=None, level=None, keep=None, T=600, res=(), lite=False):  # res: extra residuals to screen against (stage 2: the chains' current fits); lite: pool + Grams only
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
-        k = (tuple(vs), level); s.libs[k] = s.libs.get(k) or library(s.X, vs, level, 48 if p <= 2 else 16); ents, rep, s.Pf = s.libs[k]; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
         for r in res:  # pairwise products over ALL inputs screened against each residual on <= 200 rows (an interaction may carry no main effect): the best 100 join the pool
             Z = s.X[:200] - s.X[:200].mean(0); C = (Z.T @ (Z * r[:200, None])) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-300); C[np.tril_indices(p)] = 0
             ents += [(e, (), ev(e, s.X, None), bits([e], p)) for i in np.argsort(-C.ravel())[:100] if (e := canon(("mul", ("x", int(i // p)), ("x", int(i % p))))) and not any(l[0] == e for l in ents)]
-        s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; Phi, lb = np.array([l[2] for l in ents]), np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
+        s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
         [space(t) for t in s.tops]
         sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist()) | {i for i, l in enumerate(ents) if shallow(l[0])}
-        for t in s.tops if len(ents) > keep else ():  # screen: best |corr| with the working response and with residuals after strong / cheap single columns
-            A = s.cen(t, Phi); A /= np.linalg.norm(A, axis=1)[:, None] + 1e-300; r0 = s.W[t].tc; c0 = A @ r0; per, n = {}, 0
-            R = [r0] + [r0 - c0[j] * A[j] for j in [*np.argsort(-np.abs(c0))[:20], *np.argsort(lb, kind="stable")[:30]]] + [s.cen(t, r) for r in res if t == 0]
-            for i in np.argsort(-(np.max([np.abs(A @ (r / np.linalg.norm(r))) for r in R], 0) * np.sqrt(s.N) - LN2 * lb / 4)):
+        col = lambda ix: np.array([ev(ents[i][0], s.X, iter(ents[i][1])) for i in ix]).reshape(len(ix), s.N)
+        def An(t, F): A = s.cen(t, F); return A / (np.linalg.norm(A, axis=1)[:, None] + 1e-300)
+        def scan(f):  # f(top, normalised centred columns of a chunk) for every chunk of entries, each chunk evaluated once: memory O(chunk x N)
+            out = {t: [] for t in s.tops}
+            for i in range(0, len(ents), 2 ** 22 // s.N + 1): F = col(range(i, min(i + 2 ** 22 // s.N + 1, len(ents)))); [out[t].append(f(t, An(t, F))) for t in s.tops]
+            return {t: np.concatenate(v) for t, v in out.items()}
+        C0 = scan(lambda t, A: A @ s.W[t].tc) if len(ents) > keep else {}; Q = {}
+        for t in C0:
+            r0, c0 = s.W[t].tc, C0[t]; J = [*np.argsort(-np.abs(c0))[:20], *np.argsort(lb, kind="stable")[:30]]
+            Q[t] = [r / np.linalg.norm(r) for r in [r0] + [r0 - c0[j] * a for j, a in zip(J, An(t, col(J)))] + [s.cen(t, r) for r in res if t == 0]]
+        S = scan(lambda t, A: np.max([np.abs(A @ q) for q in Q[t]], 0)) if len(ents) > keep else {}
+        for t in S:  # screen: best |corr| with the working response and with residuals after strong / cheap single columns
+            per, n = {}, 0
+            for i in np.argsort(-(S[t] * np.sqrt(s.N) - LN2 * lb / 4)):
                 per[ents[i][0]] = per.get(ents[i][0], 0) + 1
                 if per[ents[i][0]] <= 4: sel.add(int(i)); n += 1
                 if n >= keep // 3: break
-        E = [ents[i] for i in sorted(sel)]; n0 = len(E)
+        E = [(l[0], l[1], c, l[3]) for l, c in zip([ents[i] for i in sorted(sel)], col(sorted(sel)))]; n0 = len(E)
         for t in () if lite else s.tops:  # one refined variant per tree with constants and top: the constants of its exact single-root fit (fast scores of singles become near exact)
             Pc = s.cen(t, np.array([l[2] for l in E[:n0]])); g = np.nan_to_num((Pc @ s.W[t].tc) ** 2 / (Pc ** 2).sum(1)); best = {}
             for i in np.argsort(g): best[E[i][0]] = i
