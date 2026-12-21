@@ -23,3 +23,10 @@ snapped graph equals its extracted equation (schema in extract_lean.py's docstri
 Git: work only on your assigned branch; commit results (jsonl, figures, notes) often and push. Do not edit files owned by another
 workstream; if you need a fix in one, note it in your notes file. Final deliverable per workstream: results/*.jsonl, a figure,
 and notes/<workstream>.md with a results table and plain verdict.
+
+## Standing decisions (owner)
+- Goal fixed: one EML graph model, one posterior, that matches or beats the specialized pipelines on every suite.
+- Inference is free: any initialisation, screening, proposals or optimisation (SVI init, screened-library proposals, closed-form
+  lognormal pre-scoring, warm starts) is allowed if the reported answer is a sample / MAP of the single-graph posterior
+  (exact MH acceptance on the target evidence). Show it works numerically (truth outscores found answer; chains agree).
+- Log link = noise toggle only: mean e^eta, likelihood LogNormal(eta, sigma) or Normal(e^eta, sigma), chosen by evidence.
