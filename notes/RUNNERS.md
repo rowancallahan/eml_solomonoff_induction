@@ -1,0 +1,25 @@
+# Runner brief (shared by every workstream session)
+
+Project: Bayesian symbolic regression over EML graphs. eml(x,y) = exp(x) - ln(y), leaves {1, x_j, i, small rationals, floats at
+1/2 log2 N bits}. Prior 2^-bits (Solomonoff restricted to EML programs). ONE model (graph_eml.py): a funnel-shaped layered EML DAG
+(wide early layers, narrowing to 1-3 roots), all-to-all + skip wiring, y = a + sum_k z_k b_k Re(root_k), b collapsed with a g-prior,
+depth and width (IBP / stick-breaking) shrinkage. MCMC (gibbs / enumeration block moves / add-remove root / tempering) for small
+graphs; svi_graph.py (NumPyro, plates, relaxed categoricals, gene dropout) for very wide inputs. It must contain as special cases:
+one deep tree (a + b*root), a sparse sum of shallow trees, and GLMs. No feature library on top: the EML graph is what is pruned.
+
+Must-pass: linear regression (p=3/5/10, sparse/dense, negative x) comes out as e - (c + sum w x); log-log / power laws come out
+under the log link at depth 1-2; 10 seeds, no spurious features.
+
+Code rules (owner's preferences, strict):
+- Short code. No try/except, no error handling: fail fast and visibly. Use asserts for stringent checks.
+- Plate notation in any NumPyro model. Model + forward under ~100 lines.
+- Short notes, overall explanations. Report honestly: if our method loses to a baseline, say so plainly.
+
+Setup: `pip install numpy scipy sympy jax numpyro pysindy gplearn autofeat statsmodels matplotlib pyoperon tabpfn chronos-forecasting`
+(install only what your workstream needs). Set OMP/OPENBLAS/MKL threads to 1 and parallelise runs with processes.
+Lean (only for exports): lean/ builds with `lake exe cache get && lake build`; `python extract_lean.py FILE.json` certifies that a
+snapped graph equals its extracted equation (schema in extract_lean.py's docstring, examples in results/graph_models_examples/).
+
+Git: work only on your assigned branch; commit results (jsonl, figures, notes) often and push. Do not edit files owned by another
+workstream; if you need a fix in one, note it in your notes file. Final deliverable per workstream: results/*.jsonl, a figure,
+and notes/<workstream>.md with a results table and plain verdict.
