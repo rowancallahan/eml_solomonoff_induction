@@ -1,0 +1,1 @@
+{"suite": "scale", "p": 100, "seed": 0, "k_true": 3, "tp": 3, "fp": 0, "tp_raw": 3, "fp_raw": 3, "key": "x52 + x65 + x88", "secs": 237.9, "step_secs": 0.076, "rss_gb": 0.87}
