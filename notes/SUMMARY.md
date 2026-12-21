@@ -6,23 +6,23 @@ graph-v2 status: results for autofe, classic, linreg, odd, ode, poisson, single,
 ![recovery](../figures/unified_recovery.png)
 
 ## 1. Does it recover the symbolic equation?
-| suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 206/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  | 64/104 | 40/123 |  | 211/240 | 72/152 | 166/198 | 125/240 | 84/240 | 193/240 |
-| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 88/108 | 40/88 | 88/108 | 92/108 | 70/108 | 84/108 |
-| autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 |  |  |  |  |  |  |
-| single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 3/16 |  | 7/18 | 6/18 |  |  |  | 0/11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| odd | 12/16 |  |  |  |  |  |  |  |  |  | 0/16 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| poisson | 22/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | susieR L=10 [ref pkg] | susieR L=p/10 [ref pkg] | susieR+pairs [ref pkg] | BoomSpikeSlab [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| classic | 206/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  | 143/240 | 73/240 |  |  |  |  | 211/240 | 78/161 | 166/198 | 125/240 | 84/240 | 193/240 |
+| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 88/108 | 40/88 | 88/108 | 92/108 | 70/108 | 84/108 |
+| autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 | 46/60 | 10/40 | 49/60 |  |  |  |  |  |  |
+| single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 3/16 |  | 7/18 | 6/18 |  |  |  | 0/11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| odd | 12/16 |  |  |  |  |  |  |  |  |  | 0/16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| poisson | 22/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 Per suite:
 - **classic**: old graph 110/240; graph-v2 206/240; best baseline macro 211.0/240 (baseline ahead)
 - **wide**: old graph 76/108; graph-v2 93/108; best baseline wide 92.0/108
 - **autofe**: old graph 18/30; graph-v2 18/21; best baseline operon 4.0/9
-- **linreg**: old graph n/a; graph-v2 48/60; best baseline ss 30.0/40
+- **linreg**: old graph n/a; graph-v2 48/60; best baseline boom 49.0/60
 - **single**: old graph 7/19; graph-v2 8/19; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline n/a
 - **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 7.0/18
@@ -72,17 +72,17 @@ Laplace coverage at nominal 90%: constants 0.897, predictions 0.898; fraction of
 ## 4. Is it fast?
 Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, bms 120. The graph model is slower than SINDy and SISSO wherever those succeed; Operon/BMS times are their 120 s budget caps.
 
-| suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.7 | 12.8 |  | 20.5 | 34.4 | 22.9 | 4.4 | 5.2 | 22.2 |
-| wide | 11.0 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 30.6 | 20.1 | 4.7 | 5.2 | 19.1 |
-| autofe | 16.9 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| linreg | 39.9 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 |  |  |  |  |  |  |
-| single | 5.2 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ode | 4.5 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| odd | 34.9 |  |  |  |  |  |  |  |  |  | 0.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| poisson | 20.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | susieR L=10 [ref pkg] | susieR L=p/10 [ref pkg] | susieR+pairs [ref pkg] | BoomSpikeSlab [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.5 | 12.4 |  |  |  |  | 20.5 | 33.3 | 22.9 | 4.4 | 5.2 | 22.2 |
+| wide | 11.0 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 30.6 | 20.1 | 4.7 | 5.2 | 19.1 |
+| autofe | 16.9 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| linreg | 39.9 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 | 5.3 | 44.2 | 7.9 |  |  |  |  |  |  |
+| single | 5.2 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ode | 4.5 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| odd | 34.9 |  |  |  |  |  |  |  |  |  | 0.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| poisson | 20.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ## 5. Is it parsimonious?
 Linear regression (p = 100-1000) false positives; a method is parsimonious when it has no spurious terms.
@@ -166,16 +166,16 @@ Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = m
 |---|---|---|---|---|---|
 | classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior; search at large N (N=10000, median d_lp +16.9, 0/6 recovered) |
 | classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | search |
-| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.50 | pysr | prior |
+| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.33 | pysr | prior |
 | classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro | tie |
-| classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.00 | 0.50 | pysr | search |
+| classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.00 | 0.83 | pysr | search |
 | classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro | prior |
 | wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.67 | 1.00 | wide | search |
 | wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide | search |
 | wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide | search |
 | autofe | lin+exp | 0.00 | 0.10 | sindy | likelihood |
 | linreg | p250 | 0.80 | 1.00 | operon | likelihood |
-| linreg | p250_int | 0.80 | 1.00 | susie | likelihood |
+| linreg | p250_int | 0.80 | 1.00 | susier_Lp | likelihood |
 | linreg | p500_n50_int | 0.00 | 0.20 | ss | search |
 
 See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).

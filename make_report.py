@@ -4,9 +4,9 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model bl-ref poisson srbench grammar-ablation graph-v2".split()
 COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
-            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="SuSiE (R)\n[ref pkg]",
+            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="susieR L=10\n[ref pkg]", susier_Lp="susieR L=p/10\n[ref pkg]", susier_pairs="susieR+pairs\n[ref pkg]", boom="BoomSpikeSlab\n[ref pkg]",
             **{f"g_{v}": f"gram:{v}" for v in "base eml flat pure pure0 std".split()})
-VARIANTS = [m for m in COLS if m.startswith("g_")]; REF = ["pysr", "sissopp", "susier"]  # other baseline columns are our ports (fm_*.py / classic_*.py)
+VARIANTS = [m for m in COLS if m.startswith("g_")]; REF = ["pysr", "sissopp", "susier", "susier_Lp", "susier_pairs", "boom"]  # other baseline columns are our ports (fm_*.py / classic_*.py)
 SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench", "odd", "poisson"]
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 
@@ -44,8 +44,8 @@ for f in sorted(FILES):
     if f.startswith("srb_"):
         for r in [r for r in rows(f) if r["solved"] is not None]: add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
 for f in ["bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"]:
-    for r in rows(f, "bl-ref"): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
-for f in ["bl_ref_linreg_a.jsonl", "bl_ref_linreg_b.jsonl"]:
+    for r in {(r["target"], r["noise"], r["seed"]): r for r in rows(f, "bl-ref")}.values(): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
+for f in ["bl_ref_linreg_a.jsonl", "bl_ref_linreg_b.jsonl", "bl_ref_linreg_c.jsonl"]:
     for r in rows(f, "bl-ref"): add("linreg", r["regime"], r["method"], r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0, r["secs"])
 for f in sorted(FILES):
     if f.startswith("gram_"):
@@ -58,7 +58,7 @@ for f in sorted(FILES):
     if f.startswith("v2_"):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
-R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susier_pairs", "boom")]  # not requested columns
+R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)
