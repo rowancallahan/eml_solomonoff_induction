@@ -1,0 +1,78 @@
+"""Grammar-pricing ablation of the macro grammar (macro_eml.py): same library, search, scoring; only the PRIOR BITS of the macros change.
+  base : chosen bits (macro_eml.BITS)        eml : every macro priced by its EML expansion (Lean-proven template / K), arguments x multiplicity
+  std  : conventional SR grammar {+,-,*,/,exp,log,pow,sqrt,sin,cos}: nsym symbols x log2(11 + p) bits (sq = pow+const, inv = div+1, ...)
+  flat : every library column costs the same (12 bits).      (d) pure EML = bench_classic 'wide' / bench_wide 'enum' (existing jsonl)
+usage: python grammar_ablation.py run SUITE VARIANT > results/gram_SUITE_VARIANT.jsonl   (SUITE: classic | wide | autofe)
+       python grammar_ablation.py report      (tables + flips -> notes/grammar_ablation.md input);  python grammar_ablation.py plot"""
+import sys, os, json, time, numpy as np
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
+import macro_eml as M, bench_classic as C, bench_wide as BW
+
+NSYM = dict(sq=2, cube=2, inv=2, neg=2)  # pow+const, pow+const, div+1, sub 0 / mul -1; everything else is one symbol
+V = {}  # current variant tables: fixed bits per op, argument multiplicities, leaf i, column cap
+
+def set_variant(v, p):
+    q = np.log2(p + 1); lf = 1 + q  # EML leaf '1' costs 1 + log2(p+1) bits, an 'E' costs 1 bit (macro_table)
+    fixed, mult = dict(M.BITS), {u: (1,) * (1 if u in M.U else 2) for u in list(M.U) + list(M.B2)}
+    ib = M.IBITS
+    if v == "eml":
+        for m, t in M.MACRO_EML.items():
+            fixed[m] = t.count("E") + t.replace("{a}", "").replace("{b}", "").count("1") * lf
+            mult[m] = tuple(t.count(k) for k in ("{a}", "{b}") if "{b}" in t or k == "{a}")
+        for m, (K, _) in M.TRIG_EML.items(): fixed[m], mult[m] = (K - 1) / 2 + (K + 1) / 2 * lf, (2,)  # e^{ix} and e^{-ix}
+        ib = 41 + 42 * lf  # i: EML tree K = 83
+    if v == "std":
+        fixed = {m: NSYM.get(m, 1) * np.log2(11 + p) for m in fixed}; ib = np.log2(11 + p)
+    V.update(variant=v, fixed=fixed, mult=mult, ib=ib)
+    d = 0 if v == "flat" else fixed["ln"] - M.BITS["ln"]  # the ln column wrapper is the ln macro
+    M.WRAP.update(id=0.0, ln=1.0 + d, lnc=3.0 + d) if v != "flat" else M.WRAP.update(id=0., ln=0., lnc=0.)
+
+def bits(e, p):
+    if V["variant"] == "flat": return 12.0
+    if e[0] == "i": return V["ib"]
+    if e[0] in ("x", "cx", "ix"): return 1 + np.log2(p) + (M.CBITS if e[0] != "x" else 0) + (V["ib"] if e[0] == "ix" else 0)
+    return V["fixed"][e[0]] + sum(m * bits(c, p) for m, c in zip(V["mult"][e[0]], e[1:]))
+M.bits = bits
+
+def tup(e): return tuple(tup(c) if isinstance(c, list) else c for c in e)
+def cols_bits(cols, p): return [bits(c[1], p) + M.WRAP[c[0]] for c in cols]  # same as library(): bits(e) + WRAP[kind]
+
+def data(suite, name, lvl, seed):
+    if suite == "classic": return C.data(name, lvl, seed)
+    if suite == "wide": return BW.data(name, lvl, seed)
+    import bench_autofe as A  # name = truth, lvl = (p, N, snr)
+    p, N, snr = lvl; X, y, Xt, ft, yt, fam, true = A.sim(name, p, N, snr, seed); return X, y, Xt, ft
+
+def pure(X, y, Xg, fg, mono):  # (d) pure EML, as bench_classic.run_wide (mono = 0: no weighted monomial units)
+    import wide_eml as W
+    lib = W.library(X, 3 if X.shape[1] == 1 else 2, mono=min(mono, X.shape[1])); K = len(lib["trees"])
+    post, _ = W.posterior(X, y, lib, B=min(200, K * (K - 1) // 4)); mu, term = W.refit(post[0], lib, Xg, fg)
+    return mu, term, str(W.to_sympy(post[0], lib, X.shape[1]))
+
+def job(a):
+    suite, v, name, lvl, seed = a; X, y, Xg, fg = data(suite, name, lvl, seed); p = X.shape[1]; t = time.time()
+    close = BW.close if suite == "wide" else C.close
+    if v.startswith("pure"):
+        mu, term, ex = pure(X, y, Xg, fg, 0 if v == "pure0" else 3)
+        return json.dumps(dict(suite=suite, variant=v, target=name, level=str(lvl), seed=seed, p=p, secs=round(time.time() - t, 1),
+                               recovered=close(mu, fg, term), exact_fit=close(mu, fg), false_terms=int(term <= 1e-6), expr=ex))
+    set_variant(v, p)
+    post = M.posterior(X, y); d = post[0]; mu, term, z = M.refit(d, Xg, fg); k = 1 + len(d["cols"]); sizes = []
+    for j, col in enumerate(d["cols"]):  # contribution of each column in the noiseless refit, relative to std f
+        n = M.ncol(col); sizes.append(abs(z[1 + j]) * np.std(M.evcol(col, Xg, z[k:k + n]).real) / np.std(fg)); k += n
+    return json.dumps(dict(suite=suite, variant=v, target=name, level=str(lvl), seed=seed, p=p, secs=round(time.time() - t, 1),
+        recovered=close(mu, fg, term), exact_fit=close(mu, fg), ncols=len(sizes), false_terms=int(sum(s < 1e-6 for s in sizes)),
+        expr=M.formula(d), top=[dict(score=float(e["score"]), lp=float(e["lp"]), mass=float(e["mass"]), link=e["link"], fixed=len(e["fixed"]),
+                                     nfree=len(e["z"]) - len(e["fixed"]), cols=[[c[0], c[1]] for c in e["cols"]], expr=M.formula(e)) for e in post[:3]]))
+
+def jobs(suite, v):
+    if suite == "classic": return [(suite, v, n, l, s) for s in range(3) for l in C.LVL for n in C.T]
+    if suite == "wide": return [(suite, v, n, l, s) for s in range(3) for l in ("rel", "abs") for n in BW.T]
+    import bench_autofe as A  # p = 5 only (the macro grammar has <= 4 columns), Gaussian truths only, 3 seeds
+    return [(suite, v, n, (5, N, snr), s) for s in range(3) for N in (200, 1000) for snr in (10, 2) for n in A.TRUTHS if n != "poisson-size"]
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        import multiprocessing as mp
+        with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
+            for line in pool.imap(job, jobs(*sys.argv[2:4])): print(line, flush=True)
