@@ -49,7 +49,9 @@ def run_autofe(seeds):
         fn = lambda X: (lambda e: np.exp(e) if true["link"] == "log" else e)(true["a"] + sum(v * g(X) for v, g in zip(true["coef"].values(), true["feats"])))
         X = boxes(lo, hi, 1000, rng, False); Xi = boxes(lo, hi, 2000, rng, False); Xe = boxes(lo, hi, 2000, rng, True); f = fn(X)
         y = f + f.std() / 10 * rng.standard_normal(len(f)); t = time.time(); m = tabpfn(X, y); pi, pe = m(Xi), m(Xe)
-        emit(bench="autofe", target=truth, seed=seed, p=5, secs=time.time() - t, **metrics(pi, fn(Xi), "in_tabpfn"), **metrics(pe, fn(Xe), "ext_tabpfn"))
+        import autofe as A; t2 = time.time(); mo = A.fit(X, y, "gaussian")["models"][0]  # our autofe pipeline, fit on the train box only
+        emit(bench="autofe", target=truth, seed=seed, p=5, secs=time.time() - t, secs_ours=time.time() - t2, **metrics(pi, fn(Xi), "in_tabpfn"), **metrics(pe, fn(Xe), "ext_tabpfn"),
+             **metrics(A.predict(mo, Xi), fn(Xi), "in_ours"), **metrics(A.predict(mo, Xe), fn(Xe), "ext_ours"))
 
 REG = {k: L.REGIMES[k] for k in ("p100", "p100_int", "p500_n50", "p1000_n50_int")} | {"p250": dict(p=250)}  # owner-chosen 5 regimes, full N, seed 0
 def run_lin(seeds):
@@ -80,7 +82,19 @@ def plot():
     ax.loglog(d.nrmse_ext_ours.clip(1e-6), d.nrmse_ext_tabpfn.clip(1e-6), "o", ms=4, c="#257de0"); ax.plot([1e-6, 10], [1e-6, 10], "k:")
     ax.set(xlabel="ours (refit on train box): extrapolation NRMSE", ylabel="TabPFN v2: extrapolation NRMSE", title="classic 40 eqs, N=300, 5% noise"); fig.tight_layout(); fig.savefig("figures/fm_tabpfn.png", dpi=150)
 
+def job_macro(a):  # macro pipeline run on the train-box data only: structure AND constants selected there
+    import macro_eml as M
+    seed, name = a; _, fn, box = BC.T[name]; lo, hi = np.array(box, float).T; rng = np.random.default_rng(seed)
+    X = boxes(lo, hi, 300, rng, False); Xi = boxes(lo, hi, 2000, rng, False); Xe = boxes(lo, hi, 2000, rng, True); f = fn(*X.T)
+    y = f + .05 * np.sqrt(np.mean(f ** 2)) * rng.standard_normal(300); t = time.time(); d = M.posterior(X, y)[0]
+    return json.dumps(dict(bench="classic_macro_train", target=name, seed=seed, secs=time.time() - t, ours=M.formula(d),
+                           **metrics(M.mean(d["cols"], d["z"], d["link"], Xi), fn(*Xi.T), "in_ours"), **metrics(M.mean(d["cols"], d["z"], d["link"], Xe), fn(*Xe.T), "ext_ours")), default=float)
+def run_macro_train(seeds):
+    import multiprocessing as mp
+    with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
+        for line in pool.imap_unordered(job_macro, [(s, n) for s in seeds for n in BC.T]): print(line, flush=True)
+
 if __name__ == "__main__":
     cmd = sys.argv[1]; seeds = range(int(sys.argv[2]) if sys.argv[2:3] and sys.argv[2].isdigit() else 3)
     if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
-    dict(classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
+    dict(macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)

@@ -10,8 +10,17 @@ Extrapolation = train on the lower 70% of each input range, test on the upper 30
 | ours, refit | 0.008 | 0.042 (median R2 0.998) | 88% | 68% |
 TabPFN has lower extrapolation error than ours in 0/120 runs; in-distribution it is better in 2% of runs. Per-equation table: `python fm_tabpfn.py table classic`. TabPFN's in-distribution R2 is 0.98-1.00 everywhere (it fits the noise level), but it predicts roughly constant beyond the training box (trees-like behaviour); R2 is hugely negative where the target grows (Michaelis-Menten, Monod, Lineweaver-Burk: R2 down to -6000). Our worst extrapolations (NRMSE 0.4-0.7: Michaelis-Menten, Hill n=3, logistic, competitive inhibition, Lineweaver-Burk) are saturating forms where the wrong snapped structure/constants were extrapolated; TabPFN is still worse there.
 
+### Unbiased rerun: macro pipeline on train-box data only (structure and constants selected there; same 120 runs, same split)
+`results/fm_tabpfn_macro_train.jsonl` (`python fm_tabpfn.py macro_train`).
+| | in-dist NRMSE | extrap NRMSE | extrap median R2 | extrap R2 > 0.9 | extrap NRMSE < 0.1 |
+|---|---|---|---|---|---|
+| TabPFN v2 | 0.030 | 1.59 | -1.54 | 8% | 0% |
+| ours, train-box only | 0.010 | 0.058 | 0.997 | 83% | 64% |
+| ours, structure from full box (above) | 0.008 | 0.042 | 0.998 | 88% | 68% |
+TabPFN has lower extrapolation NRMSE than ours in 4/120 runs (3%). The selection bias was small (0.042 -> 0.058); the verdict is unchanged.
+
 ## autofe truths (p=5, N=1000, SNR 10, box [.5,3], 7 truths x 2 seeds; median 32 s)
-In-distribution R2 >= 0.998 on all; extrapolation R2: gravity 0.78, lin+exp 0.86, lin+ln 0.91, lin+x3/x4 0.75, single-exp -0.50, linear -1.0, lin+x1x2 -3.7. Even the purely *linear* truth fails to extrapolate (R2 -1.0), which an OLS/GLM gets exactly. No ours-vs-TabPFN comparison run here (our autofe fits are in `autofe_*.jsonl`).
+In-distribution R2 >= 0.998 on all; extrapolation R2: gravity 0.78, lin+exp 0.86, lin+ln 0.91, lin+x3/x4 0.75, single-exp -0.50, linear -1.0, lin+x1x2 -3.7. Even the purely *linear* truth fails to extrapolate (R2 -1.0), which an OLS/GLM gets exactly. Rerun with ours = `autofe.fit` (the autofe pipeline on origin/main; `graph_eml.py` is not on origin/autofe, so not used), fit on the train box only, same data: median extrap NRMSE 0.015 (R2 >= 0.958 on all 14 runs, 1.0 on most) vs TabPFN 0.49 (R2 -7.4 .. 0.93); in-dist NRMSE 0.003 vs 0.018. Ours wins extrapolation on 14/14 (`results/fm_tabpfn_autofe.jsonl`, now includes the `*_ours` columns; TabPFN numbers re-drawn in that rerun, same seeds).
 
 ## bench_linreg, 5 regimes, seed 0, full N, test R2 vs the noisy test target (ceiling 0.990)
 Times: 5 jobs in parallel on 4 CPU cores, 1 torch thread each (a lone p100 N=2000 fit took ~445 s with 2 threads). graph-linear numbers from origin/graph-linear `results/linreg_ours.jsonl` seed 0 (wall s there: 4 runs in parallel).
