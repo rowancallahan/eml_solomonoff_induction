@@ -46,14 +46,14 @@ def equation(st, p):
     xs = sp.symbols(f"x1:{p + 1}", positive=True); K = len(st.trees); it = iter(st.v[1 + K:]); eta = sp.Float(st.v[0], 6) + sum(sp.Float(b, 6) * sym(e, xs, it) for b, e in zip(st.v[1:], st.trees))
     return str(sp.exp(eta) if st.top else eta)
 
-def row(suite, X, y, noise, Xg, fg, tol, extra, **kw):
+def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
     g, d = fit(X, y, noise, **kw); out = dict(extra, suite=suite, noise=noise)
     for pre, r in (("", g), ("rule_", d)):
         ok, info = check(r, Xg, fg, tol); st = r["st"]
         out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1])), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
                                             chains_agree=r["chains_agree"], logZ=round(r["logZ"], 2), secs=round(r["secs"], 1)).items()}
         if pre == "": out |= dict(equation=equation(st, X.shape[1]), refit=info, chain_best=r["chain_best"], n_scored=r["n_scored"], acc=r["acc"], pool=len(r["m"].pth))
-    out["rule_noise"] = d["noise"]; emit(out); return g, d, out
+    out["rule_noise"] = d["noise"]; emit(out | (post(g, out) if post else {})); return g, d, out
 
 # ---------------------------------------------------------------- suites
 def check13():
@@ -94,6 +94,60 @@ def autofe(truths=("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "grav
     import bench_autofe as BA
     for truth, seed in shard(itertools.product(truths, seeds)):
         X, y, Xt, ft, yt, fam, true = BA.sim(truth, 5, 1000, 10, seed); row("autofe", X, y, "lognormal" if fam == "lognormal" else "normal", Xt, ft, 1e-6, dict(target=truth, seed=seed, p=5, true=list(true["keys"])), seed=seed)
+
+def single(names=None, seeds=(0,)):
+    import bench as B
+    for name, seed in shard(itertools.product(names or [k for k in B.TARGETS if isinstance(k, str)], seeds)):
+        f, D = B.TARGETS[name]; rng = np.random.default_rng(seed); xv = rng.uniform(B.LO, B.HI, B.N); fx = f(xv); y = 1 + 2 * (fx - fx.mean()) / fx.std() + rng.normal(0, B.NOISE, B.N)
+        Xg = np.linspace(B.LO, B.HI, 1000)[:, None]; row("single", xv[:, None], y, "normal", Xg, f(Xg[:, 0]), 1e-6, dict(target=name, depth=D, seed=seed, p=1), seed=seed)
+
+ODES = {  # name: (state names, rhs strings, z0, test z0, T); same systems / derivative estimator as pde_ode.py (SG w=31 cubic, stride 10, 1% noise)
+    "exp decay": (["x"], ["-0.7*x"], [2.], [8.], 5), "logistic": (["x"], ["1.3*x - 0.13*x**2"], [.5], [15.], 8),
+    "damped oscillator": (["x", "v"], ["v", "-4*x - 0.3*v"], [2., 0.], [-1., 3.], 10),
+    "Lotka-Volterra": (["x", "y"], ["2/3*x - 4/3*x*y", "x*y - y"], [2., 1.], [.5, 1.5], 15), "pendulum": (["th", "w"], ["w", "-9.81*sin(th)"], [2., 0.], [2.6, 0.], 8)}
+def ode(names=None, noise=.01):
+    from scipy.integrate import solve_ivp
+    from scipy.signal import savgol_filter as sg
+    for name in shard(names or list(ODES)):
+        sn, rhs, z0, z1, T = ODES[name]; syms = sp.symbols(sn, real=True); F = sp.lambdify(syms, [sp.sympify(r, locals=dict(zip(sn, syms))) for r in rhs]); t = np.linspace(0, T, 1000)
+        sim = lambda z: solve_ivp(lambda _, z: F(*z), t[[0, -1]], z, t_eval=t, rtol=1e-9, atol=1e-9).y.T
+        Z = sim(z0); Zn = Z + noise * Z.std(0) * np.random.default_rng(0).standard_normal(Z.shape)
+        Zs, dZ = sg(Zn, 31, 3, axis=0)[15:-15:10], sg(Zn, 31, 3, deriv=1, delta=t[1], axis=0)[15:-15:10]; Xg = np.r_[Z, sim(z1)][::5]; fgs = np.array([F(*z) for z in Xg], float)
+        for i, v in enumerate(sn): row("ode", Zs, dZ[:, i], "normal", Xg, fgs[:, i], 1e-6, dict(target=f"{name}: d{v}/dt = {rhs[i]}", system=name, seed=0, p=len(sn)))
+
+def sanity(seeds=range(10)):
+    """Must-pass: (1) linear regression, p = 3/5/10, sparse and dense, x ~ N(0,1) (negative values); (2) power laws, lognormal noise. Same data as the old graph model's suite."""
+    import statsmodels.api as sm
+    cases = [("lin", p, dense) for p in (3, 5, 10) for dense in (False, True)] + [("allometric", 1, None), ("powlaw2", 2, None)]; fails = []
+    for (kind, p, dense), seed in shard(itertools.product(cases, seeds)):
+        rng = np.random.default_rng([seed, p, int(bool(dense)), len(kind)])
+        if kind == "lin":
+            X = rng.standard_normal((200, p)); beta = np.where(np.arange(p) < (p if dense else min(3, p)), rng.choice([-1, 1], p) * rng.uniform(.5, 2, p), 0)
+            y = 1 + X @ beta + rng.standard_normal(200); true = {f"x{j + 1}" for j in np.flatnonzero(beta)}; ols = sm.OLS(y, np.c_[np.ones(200), X[:, beta != 0]]).fit()
+        else:
+            X = rng.uniform(.5, 50, (200, 1)) if p == 1 else rng.uniform(.5, 5, (200, 2)); a = [.75] if p == 1 else [1.5, -.5]
+            y = 3.4 * np.prod(X ** a, 1) * np.exp(.05 * rng.standard_normal(200)); true = {f"ln(x{j + 1})" for j in range(p)}; beta = np.array(a); ols = sm.OLS(np.log(y), np.c_[np.ones(200), np.log(X)]).fit()
+        Xg = rng.standard_normal((2000, p)) if kind == "lin" else (rng.uniform(.5, 50, (2000, 1)) if p == 1 else rng.uniform(.5, 5, (2000, 2))); fg = 1 + Xg @ beta if kind == "lin" else 3.4 * np.prod(Xg ** beta, 1)
+        def post(g, out):  # pass = refit equals the true function with no more terms than the truth; exact = the very same roots; coefficients vs the oracle OLS on the true support
+            ks = {G.show(e) for e in g["st"].trees}; ex = ks == true and g["st"].top == (kind != "lin"); N = 200
+            dz = float(np.max(np.abs(g["st"].v * (N / (N + 1) if 1 else 1) - ols.params) / ols.bse)) if ex else None
+            return dict(passed=out["recovered"] and out["K"] <= len(true), exact=ex, spurious=sorted(ks - true), missed=sorted(true - ks), coef_vs_ols_sd=dz, se_vs_ols=float(np.max(np.array(out["refit"]["se"]) / ols.bse)) if ex else None)
+        g, d, out = row("sanity", X, y, "normal" if kind == "lin" else "lognormal", Xg, fg, 1e-6, dict(kind=kind, p=p, dense=dense, seed=seed), post, seed=seed)
+        fails += [] if out["recovered"] and out["K"] <= len(true) else [(kind, p, dense, seed, out["key"])]
+    assert not fails, fails  # must-pass suite
+
+def linreg(names=None, seeds=range(5)):
+    """bench_linreg REGIMES. Recovered = exactly the true inputs as leaf roots (+ exactly the true product root when there is an interaction), nothing else."""
+    import bench_linreg as BL, linreg_mcmc as LM
+    for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
+        cfg = BL.REGIMES[name]; X, y, Xt, yt, beta, gamma = BL.sim(seed=seed, **cfg); p = cfg["p"]; r = fit1(X, y, "normal", chains=2, sweeps=max(40, p // 10), seed=seed); st = r["st"]; bh, gh, other = np.zeros(p), None, []
+        for e, b in zip(st.trees, st.v[1:]):
+            if e[0] == "x": bh[e[1]] = b
+            elif e[0] == "mul" and e[1][0] == e[2][0] == "x" and gh is None: gh = (e[1][1], e[2][1], float(b))
+            else: other.append(G.show(e))
+        sc = BL.score(beta, bh, gamma, gh); ok = sc["tp"] == sc["k"] and sc["fp"] == 0 and not other and (gh is None if gamma is None else bool(sc["interaction"]))
+        emit(dict(suite="linreg", regime=name, seed=seed, p=p, N=len(y), recovered=bool(ok), other_roots=other, K=len(st.trees), key=key(st)[:300], lp=round(st.lp, 2), mass=round(r["mass"], 4), chains_agree=r["chains_agree"],
+                  chain_best=r["chain_best"], test_r2=float(1 - np.mean((pred(st, Xt) - yt) ** 2) / np.var(yt)), secs=round(r["secs"], 1), n_scored=r["n_scored"], **sc, base=LM.baselines(X, y, Xt, yt, beta, seed)))
 
 if __name__ == "__main__":
     globals()[sys.argv[1]](*([sys.argv[2:]] if len(sys.argv) > 2 else []))

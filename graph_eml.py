@@ -23,7 +23,7 @@ U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
 COMM, RANK, EPS, DMAX = ("add", "mul"), 1e-5, .2, 3
 OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(.75 + ZOP)  # Kraft sum of the symbol code: leaves x_j (1/2 in total), 1 (1/4), ops
-MOVES = dict(informed=.35, block=.15, screen=.1, indep=.1, edit=.2, wrap=.1)
+MOVES = dict(informed=.35, block=.2, screen=.1, indep=.1, edit=.15, wrap=.1)
 rat_bits = lambda r: 1 + 2 * np.log2(abs(Fraction(r).numerator) + 1) + 2 * np.log2(Fraction(r).denominator)
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
@@ -170,17 +170,17 @@ class Model:
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
-    def build(s, vs=None, level=None, keep=600, T=300):
+    def build(s, vs=None, level=None, keep=600, T=300, res=()):  # res: extra residuals to screen against (stage 2: the chains' current fits)
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level
         ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
         s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .9 else (0,)), {}, T; Phi, lb = np.array([l[2] for l in ents]), np.array([l[3] for l in ents])
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
         [space(t) for t in s.tops]
-        sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist())
+        sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist()) | {i for i, l in enumerate(ents) if l[0][0] == "x"}
         for t in s.tops if len(ents) > keep else ():  # screen: best |corr| with the working response and with residuals after strong / cheap single columns
             A = s.cen(t, Phi); A /= np.linalg.norm(A, axis=1)[:, None] + 1e-300; r0 = s.W[t].tc; c0 = A @ r0; per, n = {}, 0
-            R = [r0] + [r0 - c0[j] * A[j] for j in [*np.argsort(-np.abs(c0))[:20], *np.argsort(lb, kind="stable")[:30]]]
+            R = [r0] + [r0 - c0[j] * A[j] for j in [*np.argsort(-np.abs(c0))[:20], *np.argsort(lb, kind="stable")[:30]]] + [s.cen(t, r) for r in res if t == 0]
             for i in np.argsort(-(np.max([np.abs(A @ (r / np.linalg.norm(r))) for r in R], 0) * np.sqrt(s.N) - LN2 * lb / 4)):
                 per[ents[i][0]] = per.get(ents[i][0], 0) + 1
                 if per[ents[i][0]] <= 4: sel.add(int(i)); n += 1
@@ -242,16 +242,17 @@ class Model:
         nb2, cur2, _, kp2 = s.nbr(st2, be); lw2 = -np.logaddexp(0, cur2 - nb2); jo = s.tix[st.trees[out]] if out is not None else None
         r2 = [st2.trees[k] for k in kp2].index(s.pt[j]) if j is not None else None; i2 = jo if j is None else nT + r2 if out is None else nT + len(kp2) + r2 * nT + jo
         ch.mh(st2, lw2[i2] - logsumexp(lw2) - lw[i] + logsumexp(lw))
-    def block(s, ch):  # replace 2 pool roots by a pair, 1 by a pair, or 2 by 1, drawn from the fast pair / single table given the other roots
-        st = ch.st; r, z = [(2, 2), (1, 2), (2, 1)][ch.rng.integers(3)]; kp = [k for k, e in enumerate(st.trees) if e in s.tix and st.trees.count(e) == 1]
-        if len(kp) < r: return
-        out = ch.rng.choice(kp, r, replace=False); rest = s.state(st.top, [x for k, x in enumerate(st.items()) if k not in out])
+    def block(s, ch):  # replace 2 pool roots by a pair, 1 by a pair (the root chosen ~ its size), or 2 by 1, drawn from the fast pair / single table given the other roots
+        st = ch.st; r, z = [(2, 2), (1, 2), (2, 1)][ch.rng.integers(3)]; kp = lambda x: [k for k, e in enumerate(x.trees) if e in s.tix and x.trees.count(e) == 1]; P = kp(st)
+        lc = lambda x, ks: log(len(nodes(x.trees[ks[0]])) / sum(len(nodes(x.trees[k])) for k in kp(x))) if len(ks) == 1 else -log(comb(len(kp(x)), 2))  # log prob of choosing these roots
+        if len(P) < r: return
+        out = [P[sample(ch.rng, np.log([len(nodes(st.trees[k])) for k in P]))]] if r == 1 else list(ch.rng.choice(P, 2, replace=False)); rest = s.state(st.top, [x for k, x in enumerate(st.items()) if k not in out])
         if rest.lev == -INF: return
         Tt, en, s1, s2 = s.tables(st.top, rest, ch.beta); pos = {int(j): a for a, j in enumerate(Tt)}; old = sorted(pos.get(s.tix[st.trees[k]], -1) for k in out)
         lq = lambda a: s1[a[0]] - logsumexp(s1) if len(a) == 1 else s2[a[0], a[1]] - logsumexp(s2); tab = s1 if z == 1 else s2.ravel()
         if old[0] < 0 or not np.isfinite(tab).any(): return
         i = sample(ch.rng, tab); new = [i] if z == 1 else sorted(divmod(i, len(Tt))); st2 = s.state(st.top, rest.items() + [(s.pt[Tt[a]], s.pth[en[a]]) for a in new])
-        ch.mh(st2, lq(old) - lq(new) + log(comb(len(kp), r)) - log(comb(len(kp) - r + z, z)))
+        if st2.lev > -INF: ch.mh(st2, lq(old) - lq(new) + lc(st2, [st2.trees.index(s.pt[Tt[a]]) for a in new]) - lc(st, out))
     def screen(s, ch):  # independence proposal of a whole state: (1 - EPS) the precomputed screen over (top, 1 or 2 pool roots) + EPS the prior
         st, rng = ch.st, ch.rng; Z = logsumexp(s.Iw)
         def q(x):
@@ -309,12 +310,15 @@ class Chain:
 
 def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
 
-def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=5, seed=0, mv=MOVES, init=None, **kw):
+def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, **kw):
     """-> model (cache = every scored structure), per-chain traces of the cold state. Even chains start at the screen's best state, odd ones at the empty graph.
     p > 12: stage 1 on the leaves only, stage 2 adds the shallow library over the variables in the chains' states (the pool is a proposal; the target never changes)."""
-    m = Model(X, y, noise); names, pm = list(mv), np.array(list(mv.values())) / sum(mv.values()); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12
+    m = Model(X, y, noise); steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12
     for stage in range(1 + big):
-        m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(vs=sorted(set().union(*[xvars(e) for l in L for e in l[0].st.trees])))))
+        cold = [l[0].st for l in L] if L else []; K = [len(c.trees) for c in cold]
+        m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(vs=sorted(set().union(*[xvars(e) for c in cold for e in c.trees])), res=[m.res(c.top, m.design(c.trees, c.v[1 + k:]) @ c.v[:1 + k]) for c, k in zip(cold, K) if c.top == 0])))
+        if big and stage == 0: names, pm = ["informed"], np.ones(1)
+        else: names, pm = list(mv), np.array(list(mv.values())) / sum(mv.values())
         L = L or [[Chain(init or (m.state(*m.dec(int(np.argmax(m.Iw)))) if c % 2 == 0 else m.state(0, [])), b, (seed, c, i)) for i, b in enumerate(betas)] for c in range(chains)]
         for c, l in enumerate(L):
             for it in range(sweeps):
