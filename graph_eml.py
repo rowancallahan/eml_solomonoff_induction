@@ -411,6 +411,9 @@ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
         R, _, _, _, c, d, _ = m.proj(b.top, b); g = np.nan_to_num(m.pre(b.top, R + c * c / d, K + 1 + m.nE) - LN2 * m.bE, nan=-INF); g[[shallow(m.pt[j]) for j in m.tid]] = -INF
         [m.state(b.top, b.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])]
     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
+    for k in range(K if b.top in m.W else 0):  # one root replaced by a pair (the 5 best pairs of the fast table)
+        rest = m.state(b.top, b.items()[:k] + b.items()[k + 1:]); Tt, en, _, s2 = m.tables(b.top, rest, 1.) if rest.lev > -INF else (None, None, None, np.zeros(0))
+        [m.state(b.top, rest.items() + [(m.pt[Tt[a]], m.pth[en[a]]) for a in divmod(i, len(Tt))]) for i in np.argsort(-s2.ravel())[:5] if np.isfinite(s2.ravel()[i])]
     for k, e in [(k, e) for k, e in enumerate(b.items()) if e[0][0] == "mul"]: [m.state(b.top, it + [(canon(("mul", e[0], ("x", j))), ())]) for j in vs for it in (b.items(), b.items()[:k] + b.items()[k + 1:])]  # a product root grows by one factor
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
