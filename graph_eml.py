@@ -20,7 +20,7 @@ np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
-COMM, RANK = ("add", "mul"), 1e-5
+COMM, RANK, GMAX = ("add", "mul"), 1e-5, float(__import__("os").environ.get("GMAX", 1e12))
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
@@ -111,11 +111,13 @@ class Model:
         mu = np.exp(np.minimum(eta, 700)) if top else eta
         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
         return np.where(np.isfinite(r), r, s.big)
-    def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
+    def g(s, q, d):  # local empirical-Bayes g: argmax_g of the g-prior evidence at residual fraction q = rss / zz (g = N cannot tell fits apart once q < 1 / N), capped at GMAX
+        return np.clip(((s.N - 1 - d) - (s.N - 1) * q) / (q * np.maximum(d, 1) + 1e-300), 0, GMAX)
+    def lev(s, rss, d, g=None):  # d = number of collapsed reals besides the intercept (b's + free constants)
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
-        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+        g = s.g(rss / s.zz, d) if g is None else g; return s.c0 + (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
-    def fit(s, top, trees, th0, tol=1e-9, fix=()):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v (free entries only; fix: snapped entries of (a, b))
+    def fit(s, top, trees, th0, tol=1e-9, fix=(), g=None):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v (free entries only; fix: snapped entries of (a, b))
         K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # only the columns with free constants change
@@ -133,7 +135,7 @@ class Model:
         if (n or (s.noise, top) not in (("normal", 0), ("lognormal", 1))) and len(v): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
         rr, J, v = f(v), jac(v), full(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False) if len(ix) else [1]; return (s.lev(rr @ rr, len(ix) - 1) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False) if len(ix) else [1]; return (s.lev(rr @ rr, len(ix) - 1, g) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
@@ -146,8 +148,10 @@ class Model:
         trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees, fix) if fix else (top, trees)  # fix indexes (a, b) in sorted-tree order
         if k not in s.cache:
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+            par = s.state(top, items) if fix else None; ok = ok and (par is None or par.lev > -INF); K = len(trees)  # a snapped state keeps the g of its free form (same prior scale on the remaining reals)
+            g = s.g((r := s.res(top, s.design(trees, par.v[1 + K:]) @ par.v[:1 + K])) @ r / s.zz, len(par.v) - 1) if fix and ok else None
             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
-                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float), fix=fix) if None not in th0 else (-INF, None, None)
+                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float), fix=fix, g=g) if None not in th0 else (-INF, None, None)
                 if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees) - LN2 * sum(CR - CF + rat_bits(r) for _, r in fix), v, fix)  # a coefficient is free (3/4, inside the 1 bit per root) or rational (1/4)
         return s.cache[k]
@@ -172,7 +176,7 @@ class Model:
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
-        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+        q = np.maximum(1 - R / s.W[t].zz, 1e-15); g = s.g(q, d); return (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * q)
     def build(s, vs=None, level=None, keep=None, T=600, res=(), lite=False):  # res: extra residuals to screen against (stage 2: the chains' current fits); lite: pool + Grams only
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
         ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
