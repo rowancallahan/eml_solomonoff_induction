@@ -1,73 +1,1586 @@
 [
  {
-  "name": "damped_oscillator",
+  "name": "autofe_gravity_5_1",
   "ok": true,
-  "equation": "(2*sin(3*x0) + cos(3*x0))*exp(-x0/5)",
-  "floats": [],
-  "complex": true,
-  "reason": ""
- },
- {
-  "name": "glm_1000_genes",
-  "ok": true,
-  "equation": "-x17/2 + 3*x256/10 + 2*x3 + 5*x999 + 1",
-  "floats": [
-   "0.3"
-  ],
-  "complex": false,
-  "reason": ""
- },
- {
-  "name": "glm_plus_ratio",
-  "ok": true,
-  "equation": "2*x0 + 3*x1/x2 + 1/2",
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
   "floats": [],
   "complex": false,
   "reason": ""
  },
  {
-  "name": "gravity",
+  "name": "autofe_gravity_5_2",
   "ok": true,
-  "equation": "3337*x0*x1/(50000000000000*x2**2)",
-  "floats": [
-   "log(6.674e-11)"
-  ],
-  "complex": false,
-  "reason": ""
- },
- {
-  "name": "logistic",
-  "ok": true,
-  "equation": "exp(2*x0 + 1)/(exp(2*x0 + 1) + 1)",
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
   "floats": [],
   "complex": false,
   "reason": ""
  },
  {
-  "name": "michaelis_menten",
-  "ok": true,
-  "equation": "6*x0/(4*x0 + 1)",
-  "floats": [],
-  "complex": false,
-  "reason": ""
- },
- {
-  "name": "negative_control_gravity_wrong_power",
+  "name": "autofe_lin_ln_5_0",
   "ok": false,
-  "equation": "3337*x0*x1/(50000000000000*x2**3)",
-  "floats": [
-   "log(6.674e-11)",
-   "6.674e-11*x0*x1/x2**3"
-  ],
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*log(x2) + 1",
+  "floats": [],
   "complex": false,
-  "reason": "/home/user/data_flow/lean/EmlProofs/Extracted/NegativeControlGravityWrongPower.lean:18:85: error: unsolved goals"
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn50.lean:16:72: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn50.lean:16:106: error: unsolved goals"
  },
  {
-  "name": "poisson_glm",
+  "name": "autofe_lin_ln_5_1",
+  "ok": false,
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*log(x2) + 1",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn51.lean:16:72: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn51.lean:16:106: error: unsolved goals"
+ },
+ {
+  "name": "autofe_lin_ln_5_2",
+  "ok": false,
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*log(x2) + 1",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn52.lean:16:72: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeLinLn52.lean:16:106: error: unsolved goals"
+ },
+ {
+  "name": "autofe_lin_x1x2_5_0",
   "ok": true,
-  "equation": "exp(x0 - 2*x1 + 1/2)",
+  "equation": "3*x0*x1/2 + 2*x0 - 3*x1/2 + x2 + 1",
   "floats": [],
   "complex": false,
   "reason": ""
+ },
+ {
+  "name": "autofe_lin_x1x2_5_1",
+  "ok": true,
+  "equation": "3*x0*x1/2 + 2*x0 - 3*x1/2 + x2 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_lin_x1x2_5_2",
+  "ok": true,
+  "equation": "3*x0*x1/2 + 2*x0 - 3*x1/2 + x2 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_lin_x3_x4_5_0",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*x2/x3 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_lin_x3_x4_5_1",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*x2/x3 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_lin_x3_x4_5_2",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 2*x2/x3 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_linear_5_0",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_linear_5_1",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_linear_5_2",
+  "ok": true,
+  "equation": "2*x0 - 3*x1/2 + x2 + 1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "autofe_single_exp_5_0",
+  "ok": false,
+  "equation": "exp(5493061443340549/5000000000000000 - x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeSingleExp50.lean:15:95: error: unsolved goals"
+ },
+ {
+  "name": "autofe_single_exp_5_1",
+  "ok": false,
+  "equation": "exp(5493061443340549/5000000000000000 - x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeSingleExp51.lean:15:95: error: unsolved goals"
+ },
+ {
+  "name": "autofe_single_exp_5_2",
+  "ok": false,
+  "equation": "exp(5493061443340549/5000000000000000 - x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/AutofeSingleExp52.lean:15:95: error: unsolved goals"
+ },
+ {
+  "name": "classic_Coulomb_q1_q2__4_pi_eps_r_2__0_01_0",
+  "ok": true,
+  "equation": "x0*x1*exp(-25310242469692907/10000000000000000)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Coulomb_q1_q2__4_pi_eps_r_2__0_01_1",
+  "ok": true,
+  "equation": "x0*x1*exp(-25310242469692907/10000000000000000)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Doppler_f0_c__c___v__0_01_0",
+  "ok": false,
+  "equation": "x0*x2*exp(-229232659994261/2500000000000000000000000000000)/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0010.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0010.lean:16:144: error: unsolved goals"
+ },
+ {
+  "name": "classic_Doppler_f0_c__c___v__0_01_1",
+  "ok": false,
+  "equation": "x0*x2*exp(-236058884370667/1562500000000000000000000000000)/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0011.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0011.lean:16:144: error: unsolved goals"
+ },
+ {
+  "name": "classic_Doppler_f0_c__c___v__0_01_2",
+  "ok": false,
+  "equation": "x0*x2*exp(7885315802767489/200000000000000000000000000000000)/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0012.lean:17:43: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0012.lean:16:146: error: unsolved goals"
+ },
+ {
+  "name": "classic_Doppler_f0_c__c___v__0_05_0",
+  "ok": false,
+  "equation": "-x0*x2/(x1 - x2) + 2938437212358569/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0050.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0050.lean:15:147: error: unsolved goals"
+ },
+ {
+  "name": "classic_Doppler_f0_c__c___v__0_05_1",
+  "ok": false,
+  "equation": "-x0*x2/(x1 - x2) + 7276701716973811/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicDopplerF0CCV0051.lean:15:148: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_01_0",
+  "ok": false,
+  "equation": "43429448190325237*log(x0/x1)/100000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0010.lean:15:127: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_01_1",
+  "ok": false,
+  "equation": "2171472409516259*log(x0/x1)/5000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0011.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0011.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_01_2",
+  "ok": false,
+  "equation": "2171472409516259*log(x0/x1)/5000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0012.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0012.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_05_0",
+  "ok": false,
+  "equation": "43429448190325237*log(x0/x1)/100000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0050.lean:15:127: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_05_1",
+  "ok": false,
+  "equation": "2171472409516259*log(x0/x1)/5000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0051.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0051.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "classic_Henderson_Hasselbalch_4_76___log10_A_HA__0_05_2",
+  "ok": false,
+  "equation": "2171472409516259*log(x0/x1)/5000000000000000 + 119/25",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0052.lean:16:42: error: not a positivity goal; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0052.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "classic_Hill_n_2_1_5_S_2__1___S_2__0_01_0",
+  "ok": true,
+  "equation": "3*x0/(2*x0 + 2/x0) + 1458682306069927/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Hill_n_2_1_5_S_2__1___S_2__0_01_1",
+  "ok": true,
+  "equation": "3*x0/(2*x0 + 2/x0) - 597645993965347/1250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Hill_n_2_1_5_S_2__1___S_2__0_01_2",
+  "ok": true,
+  "equation": "3*x0/(2*x0 + 2/x0) + 1161772154681841/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Hill_n_2_1_5_S_2__1___S_2__0_05_2",
+  "ok": true,
+  "equation": "3*x0/(2*x0 + 2/x0) + 1161772154681841/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_01_0",
+  "ok": true,
+  "equation": "3040162377244553*x0**(3/2)/(1250000000000000*sqrt(x1)) + 4519731499659633/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_01_1",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(4443836881223771/5000000000000000)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_01_2",
+  "ok": true,
+  "equation": "24321299017956433*x0**(3/2)/(10000000000000000*sqrt(x1)) - 158699914568869/20000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_05_0",
+  "ok": true,
+  "equation": "3040162377244553*x0**(3/2)/(1250000000000000*sqrt(x1)) + 4519731499659633/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_05_1",
+  "ok": true,
+  "equation": "4864259803591283*x0**(3/2)/(2000000000000000*sqrt(x1)) + 5285829283082537/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Kepler_T___2pi_sqrt_a_3__G_M___0_05_2",
+  "ok": true,
+  "equation": "24321299017956433*x0**(3/2)/(10000000000000000*sqrt(x1)) - 158699914568869/20000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_01_0",
+  "ok": false,
+  "equation": "(x0 + 1/2)*exp(-6931471805599453/10000000000000000)/x0",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLineweaverBurk1V025S050010.lean:16:122: error: unsolved goals"
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_01_1",
+  "ok": false,
+  "equation": "(x0 + 1/2)*exp(-138629436111989/200000000000000)/x0",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLineweaverBurk1V025S050011.lean:16:119: error: unsolved goals"
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_01_2",
+  "ok": false,
+  "equation": "(x0 + 1/2)*exp(-6931471805599453/10000000000000000)/x0",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLineweaverBurk1V025S050012.lean:16:122: error: unsolved goals"
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_05_0",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_05_1",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lineweaver_Burk_1_v___0_25_S___0_5_0_05_2",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_01_0",
+  "ok": false,
+  "equation": "x0*(x1 + x2*x3)*exp(8125332845131837/20000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLorentzQEVB0010.lean:16:120: error: unsolved goals"
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_01_1",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3 + 50827259806347/7812500000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_01_2",
+  "ok": false,
+  "equation": "x0*(x1 + x2*x3)*exp(5868593690765649/50000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicLorentzQEVB0012.lean:16:120: error: unsolved goals"
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_05_0",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3 - 21514717378947837/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_05_1",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3 + 50827259806347/7812500000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Lorentz_q__E___v_B__0_05_2",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3 + 14497271678761747/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Michaelis_Menten_2_S__0_5___S__0_01_0",
+  "ok": true,
+  "equation": "2845*log(x0 + 4996486873099541/10000000000000000)/2 - 2845*log(x0 + 625439497792737/1250000000000000)/2 + 2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_0",
+  "ok": false,
+  "equation": "x0*exp(-153192818832031/62500000000000)*log(x1/x2)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0010.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0010.lean:16:117: error: unsolved goals"
+ },
+ {
+  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_1",
+  "ok": false,
+  "equation": "x0*exp(-4902170202624979/2000000000000000)*log(x1/x2)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0011.lean:16:120: error: unsolved goals"
+ },
+ {
+  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2",
+  "ok": false,
+  "equation": "-4309999999999997*x0*log(x2/x1)/50000000000000000 + 4215851445299543/100000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:16:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0012.lean:15:173: error: unsolved goals"
+ },
+ {
+  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0",
+  "ok": false,
+  "equation": "431*x0*log(x1)/5000 - 8619999999999997*x0*log(x2)/100000000000000000 + 1651075298307113/200000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:143: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:187: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness"
+ },
+ {
+  "name": "classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2",
+  "ok": false,
+  "equation": "-4309999999999997*x0*log(x2/x1)/50000000000000000 + 4215851445299543/100000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0052.lean:16:42: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0052.lean:15:173: error: unsolved goals"
+ },
+ {
+  "name": "classic_Q10_2___2_3___T_20__10__0_01_0",
+  "ok": false,
+  "equation": "exp(x0/12 - 9726710653102627/10000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicQ10223T20100010.lean:15:103: error: unsolved goals"
+ },
+ {
+  "name": "classic_Q10_2___2_3___T_20__10__0_01_1",
+  "ok": false,
+  "equation": "exp(x0/12 - 77813685224821/80000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicQ10223T20100011.lean:18:2: error: No goals to be solved"
+ },
+ {
+  "name": "classic_Q10_2___2_3___T_20__10__0_01_2",
+  "ok": false,
+  "equation": "exp(x0/12 - 77813685224821/80000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicQ10223T20100012.lean:18:2: error: No goals to be solved"
+ },
+ {
+  "name": "classic_Stefan_Boltzmann_5_67_A_T_4_0_01_1",
+  "ok": true,
+  "equation": "567*x0*x1**4/100 + 1867323549228327/200000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Stefan_Boltzmann_5_67_A_T_4_0_01_2",
+  "ok": true,
+  "equation": "567*x0*x1**4/100 - 69221314725277/3125000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Stefan_Boltzmann_5_67_A_T_4_0_05_1",
+  "ok": true,
+  "equation": "567*x0*x1**4/100 + 1867323549228327/200000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_Stefan_Boltzmann_5_67_A_T_4_0_05_2",
+  "ok": true,
+  "equation": "567*x0*x1**4/100 - 69221314725277/3125000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_centripetal_m_v_2_r_0_01_2",
+  "ok": false,
+  "equation": "x0*x1**2*exp(1132028899243199/2500000000000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicCentripetalMV2R0012.lean:16:135: error: unsolved goals"
+ },
+ {
+  "name": "classic_centripetal_m_v_2_r_0_05_0",
+  "ok": true,
+  "equation": "x0*x1**2/x2 + 3737479457403953/1250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_centripetal_m_v_2_r_0_05_1",
+  "ok": true,
+  "equation": "x0*x1**2/x2 + 4819908969413521/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_centripetal_m_v_2_r_0_05_2",
+  "ok": true,
+  "equation": "x0*x1**2/x2 + 39750112004203/12500000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_01_0",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_01_1",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_01_2",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_05_0",
+  "ok": true,
+  "equation": "1334800000000001*x0*x1/(200000000000000*x2) - 5610755620938701/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_05_1",
+  "ok": true,
+  "equation": "6673999999999999*x0*x1/(1000000000000000*x2) + 9053436446519703/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_grav__potential_G_M_m_r_0_05_2",
+  "ok": true,
+  "equation": "1334799999999999*x0*x1/(200000000000000*x2) - 4870222425019367/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_01_0",
+  "ok": false,
+  "equation": "(x0*x1 - 3429966226620811*x2/2500000000000000000000000000000)*exp(18982193803291831/10000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicGravityGM1M2R20010.lean:17:43: error: failed to prove positivity/nonnegativity/nonzeroness; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicGravityGM1M2R20010.lean:16:184: error: unsolved goals"
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_01_1",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_01_2",
+  "ok": true,
+  "equation": "x0*x1*exp(759287752131673/400000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_05_0",
+  "ok": true,
+  "equation": "3337000000000001*x0*x1/(500000000000000*x2**2) - 12530991274707511/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_05_1",
+  "ok": true,
+  "equation": "13347999999999999*x0*x1/(2000000000000000*x2**2) + 12482726895855949/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_gravity_G_m1_m2_r_2_0_05_2",
+  "ok": true,
+  "equation": "6674000000000001*x0*x1/(1000000000000000*x2**2) + 2687799411229521/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_01_0",
+  "ok": true,
+  "equation": "x0*x1*exp(2647426051038057/1250000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_01_1",
+  "ok": true,
+  "equation": "x0*x1*exp(2647426051038057/1250000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_01_2",
+  "ok": true,
+  "equation": "x0*x1*exp(2647426051038057/1250000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_05_0",
+  "ok": true,
+  "equation": "1662800000000001*x0*x1/(200000000000000*x2) - 16932497022839683/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_05_1",
+  "ok": true,
+  "equation": "4157*x0*x1/(500*x2) - 1415302544177669/250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_ideal_gas_n_R_T_V_0_05_2",
+  "ok": true,
+  "equation": "4156999999999999*x0*x1/(500000000000000*x2) - 16072850773977043/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_01_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 7047757911210777/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_01_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 25108579571148013/100000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_01_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 10233194589206119/25000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_05_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 7047757911210777/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_05_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 25108579571148013/100000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_kinetic_m_v_2_2_0_05_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 10233194589206119/25000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_01_0",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) - 260840306978683/250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0010.lean:15:109: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0010.lean:15:143: error: unsolved goals"
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_01_1",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) + 5291259651867161/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0011.lean:15:110: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0011.lean:15:144: error: unsolved goals"
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_01_2",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) + 11245277223143/6250000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0012.lean:15:105: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0012.lean:15:139: error: unsolved goals"
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_05_0",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) - 260840306978683/250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0050.lean:15:109: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0050.lean:15:143: error: unsolved goals"
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_05_1",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) + 5291259651867161/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0051.lean:15:110: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0051.lean:15:144: error: unsolved goals"
+ },
+ {
+  "name": "classic_pendulum_2pi_sqrt_L_g__0_05_2",
+  "ok": false,
+  "equation": "2*pi*sqrt(x0)/sqrt(x1) + 11245277223143/6250000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0052.lean:15:105: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0052.lean:15:139: error: unsolved goals"
+ },
+ {
+  "name": "classic_potential_m_g_h_0_01_0",
+  "ok": true,
+  "equation": "1961999999999999*x0*x1/200000000000000 + 447900743105243/40000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_potential_m_g_h_0_01_1",
+  "ok": true,
+  "equation": "9809999999999993*x0*x1/1000000000000000 + 21740073069429393/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_potential_m_g_h_0_01_2",
+  "ok": true,
+  "equation": "1226250000000001*x0*x1/125000000000000 - 11814389408829391/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_potential_m_g_h_0_05_0",
+  "ok": true,
+  "equation": "1961999999999999*x0*x1/200000000000000 + 447900743105243/40000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_potential_m_g_h_0_05_1",
+  "ok": true,
+  "equation": "9809999999999993*x0*x1/1000000000000000 + 21740073069429393/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_potential_m_g_h_0_05_2",
+  "ok": true,
+  "equation": "1226250000000001*x0*x1/125000000000000 - 11814389408829391/1000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_01_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 9809019315397321/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_01_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 17695361682491917/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_01_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 8465092640215983/50000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_05_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 9809019315397321/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_05_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 17695361682491917/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_spring_k_x_2_2_0_05_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 8465092640215983/50000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_01_0",
+  "ok": true,
+  "equation": "x0**2 + x1**2 + 6289609722275969/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_01_1",
+  "ok": true,
+  "equation": "x0**2 + x1**2 - 1527500360222603/200000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_01_2",
+  "ok": true,
+  "equation": "x0**2 + x1**2 + 6504908948813721/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_05_0",
+  "ok": true,
+  "equation": "x0**2 + x1**2 + 6289609722275969/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_05_1",
+  "ok": true,
+  "equation": "x0**2 + x1**2 - 536450435503121/100000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "classic_x_2___y_2_0_05_2",
+  "ok": true,
+  "equation": "x0**2 + x1**2 - 4473801353533707/1250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "deep_exp__x_y___1___z__0",
+  "ok": false,
+  "equation": "exp(-x0*x1 + 4972473531616759/10000000000000000000000000000000)/(x2 + 1)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/DeepExpXY1Z0.lean:16:151: error: unsolved goals"
+ },
+ {
+  "name": "deep_parallel_x_y__x___y__0",
+  "ok": false,
+  "equation": "exp(5600077008869231/1000000000000000000000000000000000)/(1/x1 + 1/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/DeepParallelXYXY0.lean:15:150: error: unsolved goals"
+ },
+ {
+  "name": "deep_sqrt_x_2___y_2__z_0",
+  "ok": true,
+  "equation": "x2*sqrt(x0**2 + x1**2)*exp(63942579651083/625000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "ode_Lotka_Volterra_x",
+  "ok": false,
+  "equation": "-4*x0*x1/3 + 2*x0/3 - 2335547446276459/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeLotkaVolterraX.lean:16:137: error: unsolved goals"
+ },
+ {
+  "name": "ode_Lotka_Volterra_y",
+  "ok": false,
+  "equation": "x0*x1 - x1 - 5484075226359697/100000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeLotkaVolterraY.lean:16:117: error: unsolved goals"
+ },
+ {
+  "name": "ode_damped_oscillator_v",
+  "ok": false,
+  "equation": "-4*x0 - 3*x1/10 + 642950025251389/25000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeDampedOscillatorV.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "ode_damped_oscillator_x",
+  "ok": false,
+  "equation": "x1 - 1695188048478431/2000000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeDampedOscillatorX.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "ode_exp_decay_x",
+  "ok": false,
+  "equation": "3115053400658939/10000000000000000000000000000000 - 7*x0/10",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeExpDecayX.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "ode_logistic_x",
+  "ok": false,
+  "equation": "-13*x0**2/100 + 13*x0/10 + 20335085216661303/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeLogisticX.lean:16:148: error: unsolved goals"
+ },
+ {
+  "name": "ode_pendulum_th",
+  "ok": false,
+  "equation": "x1 + 6480122130238723/50000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdePendulumTh.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "single_1_x_0",
+  "ok": true,
+  "equation": "7206026236460929/200000000000000000000000000000000 + 1/x0",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "single_e_ln_x__0",
+  "ok": false,
+  "equation": "E - log(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:52: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleELnX0.lean:15:61: error: unsolved goals"
+ },
+ {
+  "name": "single_exp__x__0",
+  "ok": false,
+  "equation": "-1715844975965859/25000000000000000000000000000000 + exp(-x0)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpX0.lean:18:2: error: No goals to be solved"
+ },
+ {
+  "name": "single_exp_x__0",
+  "ok": false,
+  "equation": "exp(x0) - 317871875450943/500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpX0.lean:15:87: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpX0.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "single_exp_x__ln_x__0",
+  "ok": false,
+  "equation": "exp(x0) - log(x0) + 8244637376957789/2000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpXLnX0.lean:16:100: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpXLnX0.lean:16:116: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleExpXLnX0.lean:16:124: error: unsolved goals"
+ },
+ {
+  "name": "single_ln_x__0",
+  "ok": false,
+  "equation": "log(x0) - 798539509702811/20000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleLnX0.lean:15:89: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleLnX0.lean:15:97: error: unsolved goals"
+ },
+ {
+  "name": "single_x_0",
+  "ok": false,
+  "equation": "x0 + 4284343070740569/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/SingleX0.lean:18:2: error: `ring_nf` made no progress on the goal"
+ },
+ {
+  "name": "wide_Gaussian_exp__x_2_2__rel_0",
+  "ok": true,
+  "equation": "exp(-x0**2/2 - 15946341185717917/5000000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Gaussian_exp__x_2_2__rel_1",
+  "ok": true,
+  "equation": "exp(-x0**2/2 - 22653921603330373/10000000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Gaussian_exp__x_2_2__rel_2",
+  "ok": true,
+  "equation": "exp(-x0**2/2 - 9424213315561179/100000000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_0",
+  "ok": true,
+  "equation": "x0*x1*exp(-25310242469692907/10000000000000000)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_1",
+  "ok": true,
+  "equation": "x0*x1*exp(-25310242469692907/10000000000000000)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_2",
+  "ok": true,
+  "equation": "x0*x1*exp(-25310242469692907/10000000000000000)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_abs_0",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(-6615989484504113/1000000000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPAbs0.lean:16:133: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_abs_1",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(17084453408160153/500000000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPAbs1.lean:16:132: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_abs_2",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(-246026388423699/6250000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPAbs2.lean:16:129: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_rel_0",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(917884638029311/5000000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPRel0.lean:16:128: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_rel_1",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(9249709873382791/50000000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPRel1.lean:16:130: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_34_8_q_v_B_p_rel_2",
+  "ok": false,
+  "equation": "x0*x1*x2*exp(-31467199341215363/1000000000000000000000000000000000)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPRel2.lean:16:134: error: unsolved goals"
+ },
+ {
+  "name": "wide_I_6_2_normal_th__sig__rel_0",
+  "ok": true,
+  "equation": "exp(-x0**2/(2*x1**2) - 9189385332046727/10000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_6_2_normal_th__sig__rel_1",
+  "ok": true,
+  "equation": "exp(-x0**2/(2*x1**2) - 9189385332046727/10000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_I_6_2_normal_th__sig__rel_2",
+  "ok": true,
+  "equation": "exp(-x0**2/(2*x1**2) - 9189385332046727/10000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_KE_PE_m_v_2_2___m_g_h_abs_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 9809999999999993*x0*x2/1000000000000000 + 485420140667429/10000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_KE_m_v_2_2_abs_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 7047757911210777/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_KE_m_v_2_2_abs_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 25108579571148013/100000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_KE_m_v_2_2_abs_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 - 10233194589206119/25000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_KE_m_v_2_2_rel_0",
+  "ok": false,
+  "equation": "x0*x1**2*exp(-6931471805599453/10000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKeMV22Rel0.lean:15:102: error: unsolved goals"
+ },
+ {
+  "name": "wide_KE_m_v_2_2_rel_1",
+  "ok": false,
+  "equation": "x0*x1**2*exp(-6931471805599453/10000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKeMV22Rel1.lean:15:102: error: unsolved goals"
+ },
+ {
+  "name": "wide_KE_m_v_2_2_rel_2",
+  "ok": false,
+  "equation": "x0*x1**2*exp(-1732867951399863/2500000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKeMV22Rel2.lean:15:101: error: unsolved goals"
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_abs_0",
+  "ok": true,
+  "equation": "2*x0**(3/2) + 5397064029144033/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_abs_1",
+  "ok": true,
+  "equation": "2*x0**(3/2) + 1210254666966347/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_abs_2",
+  "ok": true,
+  "equation": "2*x0**(3/2) - 28437113267693613/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_rel_0",
+  "ok": true,
+  "equation": "2*x0**(3/2) + 5397064029144033/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_rel_1",
+  "ok": false,
+  "equation": "x0**(3/2)*exp(6931471805599453/10000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKepler2A15Rel1.lean:15:101: error: unsolved goals"
+ },
+ {
+  "name": "wide_Kepler_2_a_1_5_rel_2",
+  "ok": false,
+  "equation": "x0**(3/2)*exp(6931471805599453/10000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideKepler2A15Rel2.lean:15:101: error: unsolved goals"
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_abs_0",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_abs_1",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_abs_2",
+  "ok": true,
+  "equation": "x0*x1*exp(759287752131673/400000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_rel_0",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_rel_1",
+  "ok": true,
+  "equation": "x0*x1*exp(9491096901645911/5000000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_gravity_G_m1_m2_r_2_rel_2",
+  "ok": true,
+  "equation": "x0*x1*exp(759287752131673/400000000000000)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_abs_0",
+  "ok": false,
+  "equation": "x0*x1*exp(-5954012754871/48828125000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTAbs0.lean:15:119: error: unsolved goals"
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_abs_1",
+  "ok": false,
+  "equation": "x0*x1*exp(2591117737932617/10000000000000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTAbs1.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_abs_2",
+  "ok": false,
+  "equation": "x0*x1*exp(-3863808890578053/5000000000000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTAbs2.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_rel_0",
+  "ok": false,
+  "equation": "x0*x1*exp(-5954012754871/48828125000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTRel0.lean:15:119: error: unsolved goals"
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_rel_1",
+  "ok": false,
+  "equation": "x0*x1*exp(2591117737932617/10000000000000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTRel1.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "wide_ideal_gas_P_V_T_rel_2",
+  "ok": false,
+  "equation": "x0*x1*exp(-3863808890578053/5000000000000000000000000000000)/x2",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTRel2.lean:15:124: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__abs_0",
+  "ok": false,
+  "equation": "sqrt(x0) + 8712015487499797/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs0.lean:15:90: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs0.lean:15:98: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__abs_1",
+  "ok": false,
+  "equation": "sqrt(x0) + 1357479742216261/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs1.lean:15:89: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs1.lean:15:97: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__abs_2",
+  "ok": false,
+  "equation": "sqrt(x0) + 4952239518955781/20000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs2.lean:15:90: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs2.lean:15:98: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__rel_0",
+  "ok": false,
+  "equation": "sqrt(x0) + 8712015487499797/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel0.lean:15:90: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel0.lean:15:98: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__rel_1",
+  "ok": false,
+  "equation": "sqrt(x0) + 1357479742216261/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel1.lean:15:89: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel1.lean:15:97: error: unsolved goals"
+ },
+ {
+  "name": "wide_sqrt_x__rel_2",
+  "ok": false,
+  "equation": "sqrt(x0)*exp(8857769036729783/1000000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel2.lean:15:29: error: Application type mismatch: The argument; /home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXRel2.lean:15:110: error: unsolved goals"
+ },
+ {
+  "name": "wide_x_2_abs_0",
+  "ok": true,
+  "equation": "x0**2 - 2984375520278291/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_2_abs_1",
+  "ok": true,
+  "equation": "x0**2 + 1524052644127141/1250000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_2_abs_2",
+  "ok": true,
+  "equation": "x0**2 - 2583448322327143/2500000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_2_rel_0",
+  "ok": true,
+  "equation": "x0**2*exp(1938815598676007/100000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_2_rel_1",
+  "ok": true,
+  "equation": "x0**2*exp(558642254329733/2000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_2_rel_2",
+  "ok": true,
+  "equation": "x0**2*exp(27029832278614143/100000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_3_abs_0",
+  "ok": true,
+  "equation": "x0**3 + 11778365666434811/5000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_3_abs_1",
+  "ok": false,
+  "equation": "x0**3*exp(6215766192549093/10000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideX3Abs1.lean:15:110: error: unsolved goals"
+ },
+ {
+  "name": "wide_x_3_abs_2",
+  "ok": true,
+  "equation": "x0**3*exp(-160659132768737/10000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_3_rel_0",
+  "ok": true,
+  "equation": "x0**3*exp(106476653697127/1562500000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_3_rel_1",
+  "ok": false,
+  "equation": "x0**3*exp(6215766192549093/10000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideX3Rel1.lean:15:110: error: unsolved goals"
+ },
+ {
+  "name": "wide_x_3_rel_2",
+  "ok": true,
+  "equation": "x0**3*exp(-160659132768737/10000000000000000000000000000000)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_y_abs_0",
+  "ok": true,
+  "equation": "x0/x1 + 2252052746212449/10000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_y_abs_1",
+  "ok": true,
+  "equation": "x0/x1 + 6583445239375673/20000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_y_abs_2",
+  "ok": true,
+  "equation": "x0/x1 + 26977583608612063/100000000000000000000000000000000",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "wide_x_y_rel_0",
+  "ok": false,
+  "equation": "x0*exp(10364173102993199/1000000000000000000000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideXYRel0.lean:15:121: error: unsolved goals"
+ },
+ {
+  "name": "wide_x_y_rel_1",
+  "ok": false,
+  "equation": "x0*exp(4015636671900419/1000000000000000000000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideXYRel1.lean:15:120: error: unsolved goals"
+ },
+ {
+  "name": "wide_x_y_rel_2",
+  "ok": false,
+  "equation": "x0*exp(4430717294728791/1000000000000000000000000000000000)/x1",
+  "floats": [],
+  "complex": false,
+  "reason": "/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideXYRel2.lean:15:120: error: unsolved goals"
  }
 ]

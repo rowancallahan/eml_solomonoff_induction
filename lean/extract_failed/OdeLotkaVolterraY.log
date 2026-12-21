@@ -1,0 +1,6 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/OdeLotkaVolterraY.lean:16:117: error: unsolved goals
+x : Fin 2 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+⊢ -(x 1 * 100000000000000000000000000000000) + x 1 * x 0 * 100000000000000000000000000000000 =
+    -5484075226359697 - x 1 * 100000000000000000000000000000000 + x 1 * x 0 * 100000000000000000000000000000000

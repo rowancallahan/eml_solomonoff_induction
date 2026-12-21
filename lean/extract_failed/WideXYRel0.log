@@ -1,0 +1,5 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideXYRel0.lean:15:121: error: unsolved goals
+x : Fin 2 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+⊢ 1 = Real.exp (10364173102993199 / 1000000000000000000000000000000000)

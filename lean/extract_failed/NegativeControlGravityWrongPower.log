@@ -1,6 +1,0 @@
-/home/user/data_flow/lean/EmlProofs/Extracted/NegativeControlGravityWrongPower.lean:18:85: error: unsolved goals
-x : Fin 3 → ℝ
-h0 : 0 < x 0
-h1 : 0 < x 1
-h2 : 0 < x 2
-⊢ x 2 = 1

@@ -1,0 +1,13 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0052.lean:15:105: error: Application type mismatch: The argument
+  x
+has type
+  Fin 2 → ℝ
+but is expected to have type
+  ℝ
+in the application
+  √x
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicPendulum2piSqrtLG0052.lean:15:139: error: unsolved goals
+x : Fin 2 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+⊢ x 0 ^ (1 / 2) = sorry ()

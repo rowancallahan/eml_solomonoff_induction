@@ -1,0 +1,10 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0012.lean:16:42: error: not a positivity goal
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicHendersonHasselbalch476Log10AHa0012.lean:15:124: error: unsolved goals
+x : Fin 2 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+⊢ 595000000000000000 + Real.exp 1 * 54286810237906475 -
+          Real.exp 1 * (log 10).re * (normSq (log 10))⁻¹ * 125000000000000000 +
+        (log 10).re * (normSq (log 10))⁻¹ * Real.log (x 0) * 125000000000000000 -
+      (log 10).re * (normSq (log 10))⁻¹ * Real.log (x 1) * 125000000000000000 =
+    595000000000000000 + Real.log (x 0 * (x 1)⁻¹) * 54286810237906475

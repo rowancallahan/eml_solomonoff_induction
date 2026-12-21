@@ -1,0 +1,7 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideI348QVBPAbs2.lean:16:129: error: unsolved goals
+x : Fin 4 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+h2 : 0 < x 2
+h3 : 0 < x 3
+⊢ 1 = Real.exp (-246026388423699 / 6250000000000000000000000000000)

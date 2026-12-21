@@ -1,0 +1,6 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideIdealGasPVTRel2.lean:15:124: error: unsolved goals
+x : Fin 3 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+h2 : 0 < x 2
+⊢ 1 = Real.exp (-3863808890578053 / 5000000000000000000000000000000)

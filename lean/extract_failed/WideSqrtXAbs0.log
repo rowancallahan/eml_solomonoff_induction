@@ -1,0 +1,12 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs0.lean:15:90: error: Application type mismatch: The argument
+  x
+has type
+  Fin 1 → ℝ
+but is expected to have type
+  ℝ
+in the application
+  √x
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/WideSqrtXAbs0.lean:15:98: error: unsolved goals
+x : Fin 1 → ℝ
+h0 : 0 < x 0
+⊢ x 0 ^ (1 / 2) = sorry ()

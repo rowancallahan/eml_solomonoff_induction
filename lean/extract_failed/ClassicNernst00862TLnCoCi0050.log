@@ -1,0 +1,27 @@
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:143: error: Application type mismatch: The argument
+  x
+has type
+  Fin 3 → ℝ
+but is expected to have type
+  ℝ
+in the application
+  Real.log x
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:187: error: Application type mismatch: The argument
+  x
+has type
+  Fin 3 → ℝ
+but is expected to have type
+  ℝ
+in the application
+  Real.log x
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:17:42: error: failed to prove positivity/nonnegativity/nonzeroness
+/home/user/eml_solomonoff_induction/lean/EmlProofs/Extracted/ClassicNernst00862TLnCoCi0050.lean:16:196: error: unsolved goals
+x : Fin 3 → ℝ
+h0 : 0 < x 0
+h1 : 0 < x 1
+h2 : 0 < x 2
+⊢ 825537649153556500000000000000000000 -
+        x 0 * Real.exp (Real.log (Real.log (x 2))) * 8619999999999997000000000000000000000000000000000 +
+      x 0 * Real.exp (Real.log (Real.log (x 1))) * 8620000000000000000000000000000000000000000000000 =
+    825537649153556500000000000000000000 + x 0 * sorry () * 3000000000000000000000000000000000
