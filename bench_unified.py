@@ -103,6 +103,12 @@ def classic(names=None, seeds=(0, 1, 2), lvls=(.01, .05)):
     for name, lvl, seed in shard(itertools.product(names or list(BC.T), lvls, seeds)):
         X, y, Xg, fg = BC.data(name, lvl, seed); row("classic", X, y, "normal", Xg, fg, 1e-6, dict(target=name, lvl=lvl, seed=seed, p=X.shape[1]), seed=seed)
 
+def hard(names=None, seeds=(0, 1, 2), lvls=(.01, .05)):
+    """The 7 hard classic targets of notes/deep_search.md: fast path with the deep moves (deep_moves.MOVES) in the expanded phase."""
+    import bench_classic as BC, deep_moves as DM
+    for name, lvl, seed in shard(itertools.product(names or list(DM.TRUTH), lvls, seeds)):
+        X, y, Xg, fg = BC.data(name, lvl, seed); row("hard", X, y, "normal", Xg, fg, 1e-6, dict(target=name, lvl=lvl, seed=seed, p=X.shape[1]), seed=seed, mv=DM.MOVES)
+
 def wide(names=None, seeds=(0, 1, 2), noises=("rel", "abs")):
     import bench_wide as BW
     for name, nz, seed in shard(itertools.product(names or list(BW.T), noises, seeds)):
@@ -176,13 +182,13 @@ def linreg(names=None, seeds=range(5)):
 
 def fullcheck(names=None, seeds=(0,)):
     """What the truncation misses: on each linreg regime, the fast path vs a full v2 run (all moves, 40 sweeps, no early stop) on the same data.
-    added_mass = posterior mass of the states only the full run scored, among all states either run scored."""
+    added_mass = posterior mass of the states only the full run scored, among all states either run scored (added_deep_mass: those with a non-shallow root)."""
     import bench_linreg as BL
     for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
         X, y, *_ = BL.sim(seed=seed, **BL.REGIMES[name]); t = time.time(); mf, _ = G.fast(X, y, chains=2, seed=seed); tf = time.time() - t; m2, _ = G.run(X, y, chains=2, seed=seed)
         lz = lambda C: logsumexp([s.lp for s in C if np.isfinite(s.lp)]); bf, b2 = (max(m.cache.values(), key=lambda s: s.lp) for m in (mf, m2)); new = [s for k, s in m2.cache.items() if k not in mf.cache]
         emit(dict(suite="fullcheck", regime=name, seed=seed, fast_key=key(bf)[:200], full_key=key(b2)[:200], same_map=key(bf) == key(b2), full_minus_fast_lp=round(b2.lp - bf.lp, 2),
-                  added_mass=float(np.exp(lz(new) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if new else 0., deep_mass_estimate=mf.deep_mass, fast_secs=round(tf, 1), full_secs=round(time.time() - t - tf, 1)))
+                  added_mass=float(np.exp(lz(new) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if new else 0., added_deep_mass=float(np.exp(lz(dn) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if (dn := [s for s in new if not all(map(G.shallow, s.trees))]) else 0., deep_mass_estimate=mf.deep_mass, fast_secs=round(tf, 1), full_secs=round(time.time() - t - tf, 1)))
 
 def report():
     """Tables for notes/graph_v2.md (stdout) and figures/v2_recovery.png from results/v2_*.jsonl, the old graph model (results/unified_*.jsonl) and the specialized pipelines."""
