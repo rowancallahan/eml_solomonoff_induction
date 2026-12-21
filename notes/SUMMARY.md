@@ -8,7 +8,7 @@ graph-v2 status: results for autofe, classic, linreg, odd, ode, poisson, single,
 ## 1. Does it recover the symbolic equation?
 | suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 205/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  | 10/12 | 5/7 |  | 211/240 | 72/152 | 166/198 | 125/240 | 84/240 | 193/240 |
+| classic | 206/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  | 64/104 | 40/123 |  | 211/240 | 72/152 | 166/198 | 125/240 | 84/240 | 193/240 |
 | wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 88/108 | 8/14 |  | 92/108 | 70/108 |  |
 | autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 |  |  |  |  |  |  |
@@ -19,7 +19,7 @@ graph-v2 status: results for autofe, classic, linreg, odd, ode, poisson, single,
 | poisson | 22/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 Per suite:
-- **classic**: old graph 110/240; graph-v2 205/240; best baseline macro 211.0/240 (baseline ahead)
+- **classic**: old graph 110/240; graph-v2 206/240; best baseline macro 211.0/240 (baseline ahead)
 - **wide**: old graph 76/108; graph-v2 93/108; best baseline wide 92.0/108
 - **autofe**: old graph 18/30; graph-v2 18/21; best baseline operon 4.0/9
 - **linreg**: old graph n/a; graph-v2 48/60; best baseline ss 30.0/40
@@ -50,7 +50,7 @@ Only the 88 runs where graph-v2 recovered the exact equation (same runs in every
 | macro grammar, train box only | 0.008 | 0.036 |
 | graph-v2, train box only | 0.009 | 0.043 |
 
-Lean: 197/197 exported graphs Lean-certified; `assume_holds_on_box=false` on 5: classic_Doppler_f0_c__c___v__0_05_0.json, classic_Doppler_f0_c__c___v__0_05_1.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2.json.
+Lean: 197/197 exported graphs Lean-certified; `assume_holds_on_box=false` on 5: classic_Doppler_f0_c__c___v__0_05_0.json, classic_Doppler_f0_c__c___v__0_05_1.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2.json. graph-v2 MAPs: 262/262 expressible exports certified.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants 0.897, predictions 0.898; fraction of constant cells below 0.85: 0.02. These are simulations of single-formula cases, not every suite.
@@ -74,7 +74,7 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 
 | suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | SuSiE (R) [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 9.8 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 121.0 | 13.2 |  | 20.5 | 34.4 | 22.9 | 4.4 | 5.2 | 22.2 |
+| classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.7 | 12.8 |  | 20.5 | 34.4 | 22.9 | 4.4 | 5.2 | 22.2 |
 | wide | 10.1 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 27.2 |  | 4.7 | 5.2 |  |
 | autofe | 11.4 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | linreg | 36.0 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 |  |  |  |  |  |  |
@@ -102,22 +102,80 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 | susie | 60 | 2.90 | 0.65 |
 | susie_pairs | 34 | 12.26 | 0.59 |
 
-## Where we lose
-Every (suite, case) where a baseline's recovery rate beats graph-v2's.
+## Robustness to a mismatched generator (stress branch)
+Exact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.
 
-| suite | case | v2 | best baseline | which |
-|---|---|---|---|---|
-| classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms |
-| classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sisso |
-| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.00 | 0.33 | macro |
-| classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro |
-| classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro |
-| wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.50 | 1.00 | wide |
-| wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide |
-| wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide |
-| autofe | lin+exp | 0.00 | 0.10 | sindy |
-| linreg | p250 | 0.80 | 1.00 | operon |
-| linreg | p250_int | 0.80 | 1.00 | susie |
-| linreg | p500_n50_int | 0.00 | 0.20 | ss |
+| perturbation | glin | lasso | ss | susie | v2 | v2 (domain rule) |
+|---|---|---|---|---|---|---|
+| none | 10/10 | 0/10 | 10/10 | 4/10 | 10/10 | 10/10 |
+| t3 | 10/10 | 0/10 | 10/10 | 5/10 | 10/10 |  |
+| hetero | 9/10 | 0/10 | 10/10 | 5/10 | 9/10 |  |
+| outliers | 6/10 | 0/10 | 6/10 | 5/10 | 6/10 | 6/10 |
+| dense | 1/10 | 0/10 | 1/10 | 0/10 | 1/10 |  |
+| rho.95 | 10/10 | 0/10 | 7/10 | 6/10 | 10/10 |  |
+| rho.99 | 8/10 | 0/10 | 1/10 | 8/10 | 10/10 |  |
+| omit | 5/10 | 0/10 | 6/10 | 5/10 | 5/10 |  |
+| nonelem | 0/10 | 0/10 | 0/10 | 0/10 | 0/10 |  |
+| lognormal | 0/10 | 0/10 | 5/10 | 6/10 | 2/10 | 10/10 |
+| none+pos |  |  |  |  |  | 10/10 |
+| outliers+pos |  |  |  |  |  | 6/10 |
+
+## Calibration of the structure posterior (calibration branch)
+Does the reported posterior mass of the MAP structure track how often it is exactly right?
+
+| reported mass | runs | mean mass | fraction recovered |
+|---|---|---|---|
+| 0-0.5 | 66 | 0.35 | 0.61 |
+| 0.5-0.8 | 137 | 0.63 | 0.91 |
+| 0.8-0.95 | 17 | 0.86 | 0.76 |
+| 0.95-1 | 139 | 0.98 | 1.00 |
+
+Brier 0.127 over 359 runs.
+
+## Larger grids
+autofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):
+
+| truth | graph-v2 | autofe library |
+|---|---|---|
+| control | 0.99 | 0.93 |
+| gravity | 0.79 | 0.88 |
+| lin+exp | 0.00 | 0.05 |
+| lin+ln | 0.69 | 0.81 |
+| lin+x1x2 | 0.71 | 0.79 |
+| lin+x3/x4 | 0.85 | 0.93 |
+| linear | 0.99 | 0.91 |
+| poisson-size | 0.93 | 0.90 |
+| single-exp | 0.29 | 0.31 |
+| single-exp-sat | 0.61 | 0.68 |
+| all (800 runs) | 0.68 | 0.72 |
+
+Recovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):
+
+| equation | N=50 | N=100 | N=300 | N=1000 | N=3000 | N=10000 |
+|---|---|---|---|---|---|---|
+| Bateman | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 |
+| Haldane | 0/6 | 0/6 | 0/6 | 2/6 | 3/6 | 5/6 |
+| Michaelis-Menten | 1/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| logistic | 0/6 | 0/6 | 3/6 | 6/6 | 6/6 | 6/6 |
+| relativistic | 0/6 | 0/6 | 0/6 | 0/6 |  |  |
+
+## Where we lose
+Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Only classic equations and autofe cells were diagnosed.
+
+| suite | case | v2 | best baseline | which | cause (score-gap) |
+|---|---|---|---|---|---|
+| classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior |
+| classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | not diagnosed |
+| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.50 | pysr | prior |
+| classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro | tie |
+| classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.00 | 0.50 | pysr | search |
+| classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro | prior |
+| wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.50 | 1.00 | wide | not diagnosed |
+| wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide | not diagnosed |
+| wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide | not diagnosed |
+| autofe | lin+exp | 0.00 | 0.10 | sindy | likelihood |
+| linreg | p250 | 0.80 | 1.00 | operon | not diagnosed |
+| linreg | p250_int | 0.80 | 1.00 | susie | not diagnosed |
+| linreg | p500_n50_int | 0.00 | 0.20 | ss | not diagnosed |
 
 See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).

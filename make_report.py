@@ -136,6 +136,28 @@ LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json"
 flag = [f.split("/")[-1] for f in sh("git", "ls-tree", "-r", "--name-only", "origin/graph-model", "results/graph_models/").split()
         if json.loads(sh("git", "show", f"origin/graph-model:{f}")).get("assume_holds_on_box") is False]
 lean = f"{sum(r['ok'] for r in LE)}/{len(LE)} exported graphs Lean-certified; `assume_holds_on_box=false` on {len(flag)}: {', '.join(flag) or 'none'}"
+J = lambda b, f: [json.loads(l) for l in sh("git", "show", f"origin/{b}:results/{f}").splitlines() if l.strip()]
+maj = lambda xs: collections.Counter(xs).most_common(1)[0][0]
+def cause_v2(r): return "tie" if abs(r["d_lp_rerun"]) < .05 else "search" if r["d_lp_rerun"] > 0 else ("prior" if r["d_lev_rerun"] >= 0 else "likelihood")
+CAUSE = {}  # (suite, case) -> majority cause over the diagnosed misses (score-gap notes of graph-ablation / autofe)
+for t in {r["target"] for r in J("graph-ablation", "score_gap_v2.jsonl")}: CAUSE["classic", t] = maj([cause_v2(r) for r in J("graph-ablation", "score_gap_v2.jsonl") if r["target"] == t])
+for t in {r["truth"] for r in J("autofe", "score_gap_autofe.jsonl")}: CAUSE["autofe", t] = maj([r.get("kind", "out of grammar") for r in J("autofe", "score_gap_autofe.jsonl") if r["truth"] == t])
+for l in lose: l.append(CAUSE.get((l[0], [c for s_, c in rowlist if s_ == l[0] and c.startswith(l[1][:50])][0]), "not diagnosed"))
+t_lose = md(["suite", "case", "v2", "best baseline", "which", "cause (score-gap)"], lose) if lose else "none"
+# stress: exact-support recovery under a perturbed generator (stress branch; p100 + p500_n50 pooled)
+ST = J("stress", "stress.jsonl") + [dict(r, method="v2 (domain rule)") for f in ("stress_rule.jsonl", "stress_rule_pos.jsonl") for r in J("stress", f)]
+sm = sorted({r["method"] for r in ST}); sp = list(dict.fromkeys(r["pert"] for r in ST))
+t_str = md(["perturbation"] + sm, [[p] + [(lambda v: f"{sum(v)}/{len(v)}" if v else "")([r["exact"] for r in ST if r["pert"] == p and r["method"] == m]) for m in sm] for p in sp])
+# structure-mass calibration (calibration branch): does reported posterior mass track recovery?
+CS = J("calibration", "calib_struct.jsonl"); mass = np.array([r["mass"] for r in CS]); rec_ = np.array([r["recovered"] for r in CS], float); edges = [0, .5, .8, .95, 1.01]
+t_mass = md(["reported mass", "runs", "mean mass", "fraction recovered"], [[f"{a}-{min(b, 1)}", int(k.sum()), f"{mass[k].mean():.2f}", f"{rec_[k].mean():.2f}"] for a, b in zip(edges, edges[1:]) for k in [(mass >= a) & (mass < b)] if k.any()]) + f"\n\nBrier {np.mean((mass - rec_) ** 2):.3f} over {len(CS)} runs."
+# Lean v2, autofe 800-run grid, n-scaling
+LV = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean_v2.json"))
+A8 = J("autofe", "v2_autofe800.jsonl"); AO = [r for t in "linear lin_ln lin_exp lin_x1x2 lin_x3_x4 gravity control single-exp single-exp-sat poisson-size".split() for r in J("autofe", f"autofe_{t}.jsonl")]
+t_a8 = md(["truth", "graph-v2", "autofe library"], [[t, f"{np.mean([r['v2']['exact'] for r in A8 if r['truth'] == t]):.2f}", f"{np.mean([r['ours']['exact'] for r in AO if r['truth'] == t]):.2f}"] for t in sorted({r["truth"] for r in A8})]
+          + [["all (%d runs)" % len(A8), f"{np.mean([r['v2']['exact'] for r in A8]):.2f}", f"{np.mean([r['ours']['exact'] for r in AO if r['truth'] in {x['truth'] for x in A8}]):.2f}"]])
+NS = J("graph-ablation", "n_scaling_v2.jsonl"); Ns = sorted({r["N"] for r in NS})
+t_ns = md(["equation"] + [f"N={n}" for n in Ns], [[e] + [(lambda v: f"{sum(v)}/{len(v)}" if v else "")([r["recovered"] for r in NS if r["eq"] == e and r["N"] == n]) for n in Ns] for e in sorted({r["eq"] for r in NS})])
 fp = collections.defaultdict(list)
 for r in rows("fm_linreg.jsonl", "baselines"): fp[r["method"]].append(r["fp"])
 for r in rows("linreg_ours.jsonl", "graph-linear"): fp["graph (linreg sampler)"].append(r["fp"])
@@ -155,7 +177,7 @@ Per suite:
 {chr(10).join(sym)}
 
 ## 2. Is it accurate?
-TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). The 'old graph' is not in this comparison: the `ours` columns in bl-tabpfn are the macro grammar, so rows are labelled as such.\n\n{t_acc}\n\nLean: {lean}.
+TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). The 'old graph' is not in this comparison: the `ours` columns in bl-tabpfn are the macro grammar, so rows are labelled as such.\n\n{t_acc}\n\nLean: {lean}. graph-v2 MAPs: {sum(r['ok'] for r in LV)}/{len(LV)} expressible exports certified.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants {cal_c:.3f}, predictions {cal_p:.3f}; fraction of constant cells below 0.85: {bad:.2f}. These are simulations of single-formula cases, not every suite.
@@ -172,8 +194,8 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 
 {t_fp}
 
-## Where we lose
-Every (suite, case) where a baseline's recovery rate beats graph-v2's.
+## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right?\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Where we lose
+Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Only classic equations and autofe cells were diagnosed.
 
 {t_lose}
 
