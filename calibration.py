@@ -339,10 +339,10 @@ def report():
     T(["source (n; mean reported mass -> recovery rate)"] + ["mass < .5", ".5 - .8", ".8 - .95", "> .95", "all"], [[f"{s} ({sum(len(b) for b in rel[s])})"] + [f"{b[:, 0].mean():.2f} -> {b[:, 1].mean():.2f} ({len(b)})" if len(b) else "-" for b in rel[s] + [np.concatenate(rel[s])]] for s in src])
     T(["new graph runs: target", "noise", "n", "mean mass", "recovered", "chains agree"], [[t, l, len(v), f2(np.mean([r["mass"] for r in v])), f2(np.mean([r["recovered"] for r in v])), f2(np.mean([r["chains_agree"] for r in v]))]
       for t in STRUCT for l in LVL for v in [[r for r in ST if r["target"] == t and r["noise"] == l]] if v])
-    print("\n## 5. Predictions after structure search (new graph runs; 90% intervals; coverage of y* / f, width of y* interval / oracle)")
+    print("\n## 5. Predictions after structure search (new graph runs; 90% intervals; coverage of y* / f +- se over datasets, width of y* interval / oracle)"); se = lambda v: f"{np.mean(v):.3f} +- {np.std(v) / np.sqrt(len(v)):.3f}"
     for nm, sel in (("all runs", lambda r: True), ("recovered", lambda r: r["recovered"]), ("not recovered", lambda r: not r["recovered"])):
         R = [r for r in ST if sel(r)]
-        if R: T([f"{nm} ({len(R)})", "in: y*", "in: f", "in: width", "extrap: y*", "extrap: f", "extrap: width (median)"], [[m] + [x for s in (0, 1) for x in (f3(np.mean([r["pred"][m][s][1][0] for r in R])), f3(np.mean([r["pred"][m][s][0][0] for r in R])), f2(np.nanmedian([r["pred"][m][s][1][1] for r in R])))] for m in ("map_gN", "map_ref", "bma_ref")])
+        if R: T([f"{nm} ({len(R)})", "in: y*", "in: f", "in: width", "extrap: y*", "extrap: f", "extrap: width (median)"], [[m] + [x for s in (0, 1) for x in (se([r["pred"][m][s][1][0] for r in R]), se([r["pred"][m][s][0][0] for r in R]), f2(np.nanmedian([r["pred"][m][s][1][1] for r in R])))] for m in ("map_gN", "map_ref", "bma_ref")])
     print("\n## 6. The earlier NUTS posterior, re-measured (50 datasets per row; parameters a, b, th)")
     T(["equation", "noise", "90% coverage per parameter", "95%", "mean 90%"], [[r["case"], r["lvl"], " ".join(map(f2, r["c90"])), " ".join(map(f2, r["c95"])), f3(np.mean(r["c90"]))] for r in NU])
     print("\n## 7. Diagnosis: g and sigma (10 structures without inner constants x 200 datasets; 90% / 95% coverage of b; width / reference width)")
