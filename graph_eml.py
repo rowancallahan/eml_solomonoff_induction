@@ -9,7 +9,7 @@
   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
 Inference (MH on this exact target; fast scores only build proposals and starts): informed add / delete / swap over a screened pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() = adaptive depth with early stop. notes/graph_v2.md, notes/fast_path.md."""
-import numpy as np, functools
+import numpy as np, functools, codes
 from collections import Counter
 from math import log, lgamma, comb
 from types import SimpleNamespace as NS
@@ -21,7 +21,8 @@ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
 COMM, RANK = ("add", "mul"), 1e-5
-ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
+ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); ZS, CONSTS = True, "exact"  # evidence: Zellner-Siow mixture over g (False: g = N); constants: 'exact' = codes.py codeword (snapped, likelihood re-evaluated there), 'bic' = free at 1/2 log2 N
+LG = np.linspace(-10, 40, 501); CF, CR, NST = 0. if CONSTS == "exact" else np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
@@ -113,7 +114,9 @@ class Model:
         return np.where(np.isfinite(r), r, s.big)
     def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
-        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+        if not ZS: return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+        g = np.exp(LG); lw = .5 * np.log(s.N / 2) - lgamma(.5) - .5 * LG - s.N / (2 * g)  # g ~ InvGamma(1/2, N/2), quadrature in log g (calibration branch)
+        return s.c0 + logsumexp((s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * rss / s.zz) + lw) + np.log(LG[1] - LG[0])
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
     def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
         K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
@@ -130,7 +133,14 @@ class Model:
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False)
+        if sv[-1] <= RANK * sv[0]: return -INF, v, J
+        if CONSTS != "exact" or not n: return s.lev(rr @ rr, K + n), v, J
+        sd = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (1 if s.noise == "poisson" else rr @ rr / max(s.N - len(v), 1)))[1 + K:]  # exact constants: snap each to its best codeword,
+        if not (np.isfinite(sd).all() and (sd > 0).all()): return -INF, v, J                                                    # refit a, b there, pay the codeword bits instead of 1/2 log N
+        cw = [codes.snap(float(a), float(b)) for a, b in zip(v[1 + K:], sd)]; D = des(np.array([c[1] for c in cw])).copy()
+        v = np.r_[least_squares(lambda c: s.res(top, D @ c), v[:1 + K], method="lm", xtol=tol, ftol=tol, gtol=tol).x, [c[1] for c in cw]]; rr = f(v)
+        return s.lev(rr @ rr, K) - LN2 * sum(c[0] for c in cw), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
@@ -154,7 +164,7 @@ class Model:
             best, it = st, st.items()
             for k, (e, th) in enumerate(it):
                 for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
-                    R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i])]
+                    R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i]) and CONSTS != "exact"]
                     for e2 in [sub(e, q, (*sub(e, q), r)) for r in R] + [sub(e, q, sub(e, q)[1])]:
                         c = s.state(st.top, [x if j != k else (rep(canon(e2)), th[:i] + th[i + 1:] if rep(canon(e2)) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
             if best is st: return st

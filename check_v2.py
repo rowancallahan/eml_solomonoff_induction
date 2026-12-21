@@ -80,7 +80,8 @@ def kraft():
     """(B) The code is a prefix code: per-node symbol sum <= 1 (rationals summed to 3000), top sum = 1, K sum = 1. (A) lp is a function of the structure: two fresh models, different visit orders."""
     import bench_classic as BC, math
     R = sum(2. ** -G.rat_bits(G.Fraction(sg * n, d)) for n in range(1, 3000) for d in range(1, 3000 // n + 1) if math.gcd(n, d) == 1 for sg in (1, -1)); assert R <= 1.061, R
-    const = 2. ** -G.CF + 2. ** -G.CR * R; node = (.75 + .5 + G.ZOP - (1 - const) * (2. ** -G.BITS["sc"] + 2. ** -G.BITS["sh"])) / 2 ** G.LZ; top = (1 + .25) / 1.25
+    import codes; const = 2. ** -G.CF + 2. ** -G.CR * R if G.CONSTS != "exact" else codes.kraft_check();  # exact: the constant is a codes.py codeword (itself a prefix code)
+    node = (.75 + .5 + G.ZOP - (1 - const) * (2. ** -G.BITS["sc"] + 2. ** -G.BITS["sh"])) / 2 ** G.LZ; top = (1 + .25) / 1.25
     assert const <= 1 and node <= 1 and abs(top - 1) < 1e-12, (const, node, top)
     X, y, _, _ = BC.data("damped exp(-0.3 t) cos(2 t)", .05, 0); S = [(0, [(("sin", ("sc", x)), None)]), (0, [(("exp", ("sc", x)), None), (x, None)]), (1, [(LNC, None)]), (0, [(("exp", ("sc", x)), None)] * 2)]
     a, b = G.Model(X, y), G.Model(X, y); b.build(); la = [a.state(*t).lp for t in S]; lb = [b.state(t, [(e, (9.9,) * G.nth(e)) for e, _ in it]).lp for t, it in S[::-1]][::-1]
