@@ -1,11 +1,11 @@
 """SISSO++ (conda-forge sissopp) worker, run with the conda env python: python sisso_ref.py X.npy y.npy -> prints sympy-parsable expression.
-Dimensions 1..DMAX, best by BIC. Rung 2 features (rung 1 stored, rung 2 generated on the fly), SIS 100 per step."""
+Dimensions 1..DMAX, best by BIC. Rung 2 features (rung 1 stored, rung 2 generated on the fly), SIS 100 per step (10 for one input: only ~18 distinct features exist)."""
 import sys, re, numpy as np, os, tempfile
 from sissopp.sklearn import SISSORegressor
 DMAX = 3
 X, y = np.load(sys.argv[1]), np.load(sys.argv[2]); N = len(y)
 os.chdir(tempfile.mkdtemp())
-m = SISSORegressor(allowed_ops=["add", "sub", "mult", "div", "sq", "sqrt", "exp", "log", "inv"], max_rung=2, n_dim=DMAX, n_sis_select=100,
+m = SISSORegressor(allowed_ops=["add", "sub", "mult", "div", "sq", "sqrt", "exp", "log", "inv"], max_rung=2, n_dim=DMAX, n_sis_select=10 if X.shape[1] == 1 else 100,
                    n_rung_store=1, n_rung_generate=1, verbose=False, workdir=".")
 m.fit(X, y)
 bic = lambda mo: N * np.log(mo.rmse ** 2) + (mo.n_dim + 1) * np.log(N)

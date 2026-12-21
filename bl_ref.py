@@ -1,9 +1,10 @@
 """Reference packages on bench_linreg (12 regimes x 5 seeds): susieR (L=10, PIP>.5), susieR + all pairwise products, BoomSpikeSlab (prob>.5).
-usage: python bl_ref.py METHODS(susier,susier_pairs,boom) >> results/bl_ref_linreg.jsonl   (needs conda env `ref`: Rscript with susieR, BoomSpikeSlab)"""
+usage: python bl_ref.py METHODS(susier,susier_pairs,susier_Lp,boom) >> results/bl_ref_linreg.jsonl   (needs conda env `ref`: Rscript with susieR, BoomSpikeSlab)"""
 import os, sys, json, time, subprocess, tempfile, numpy as np
 import bench_linreg as L
 RS = os.path.expanduser("~/miniconda/envs/ref/bin/Rscript")
 R = {"susier": 'library(susieR); f <- susie(X, y, L=10); s <- which(f$pip > .5); b <- coef(f)[-1]; p <- f$pip',
+     "susier_Lp": 'library(susieR); f <- susie(X, y, L=max(10, K %/% 10)); s <- which(f$pip > .5); b <- coef(f)[-1]; p <- f$pip',  # L = max(10, p/10) as in the port
      "boom": 'library(BoomSpikeSlab); f <- lm.spike(y ~ X, niter=3000, expected.model.size=5, ping=0); B <- f$beta[-(1:500), -1, drop=FALSE]; p <- colMeans(B != 0); s <- which(p > .5); b <- colMeans(B)'}
 def fit(m, X, y):  # returns (selected column indices, posterior-mean coefs there, intercept irrelevant: refit by mean residual)
     d = tempfile.mkdtemp(); X.ravel(order="F").tofile(f"{d}/X"); y.tofile(f"{d}/y"); N, K = X.shape
