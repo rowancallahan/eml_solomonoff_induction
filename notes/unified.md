@@ -70,11 +70,13 @@ its estimate (or to exp(estimate) for the log-link prefactor), snapped to the si
   unsolved, in both `eml_ok` and the proof's simp -> `-Complex.ofReal_exp` in both (first v2 run: 173/256; 83 failures, all this). Also: file names must not contain '.', and `x*y` / `x/y` collide after sanitising (names now carry an index).
 - v1 regression after these edits: still 197/197.
 
-### sin / cos in pure complex EML: 30/36 certified, v2 now 292/298 (v1 still 197/197)
+### sin / cos in pure complex EML: 36/36 certified, v2 298/298 (v1 still 197/197)
 Encoding (bench_unified.to_lean_json): `cos u = (e^{iu} + e^{-iu})/2`, `sin u = (e^{iu} - e^{-iu})/(2i)`, with `e^{w} = eml(w, 1)`, i.e. i enters only as a complex slot weight (the schema already had complex weights).
 A top-level term `cst * R * trig(u)` costs ONE node: `Re(cst' * exp(i u + ln R))`, `cst' = cst` for cos, `-i cst` for sin (`ln R` = e - eml(1, R) nodes). Nested trig (inside a log/power) uses the two-node exact value.
 Lean (shared generator, 3 additions): `eml_one_re/_im` lemmas (`eml 1 (x:R)` has re `e - log x`, im 0), the complex proof now runs `ring_nf`, those lemmas with `eml_pos` as discharger, `eml_close`, `simp`;
 and `eml_pos_hyp`, extended per file by one `macro_rules` per side condition (the global macro with fixed names c0..c7 logged unknown-identifier errors inside simp's discharger; `ring` must be `ring1`, since `ring` falls back to `ring_nf` and "succeeds").
 - Certified (30): sin x (classic 6, wide 6), oscillator `x1 cos(1.5 x2)` (6), damped `exp(-0.3 t) cos(2 t)` (6), projectile `x1^2 sin(2 x2)/x3` (6: one trig factor, the rest positive).
-- **Not certified (6): Snell `x1 sin(x2)/sin(x3)`.** Two trig factors: the quotient needs `Log` of the complex number `sin x = (-i/2)(e^{ix} - e^{-ix})`. The proof needs (a) the lemma that this slot value equals `((Real.sin x : R) : C)`
-  in simp's normal form, (b) `0 < sin x` as an `assume` condition (the generator only collects conditions on real-weight graphs; complex-weight slot values are not simplified to real expressions), and (c) casts through `cexp(-e + eml 1 (...))`. Not done; the graph and its JSON are exported and correct numerically.
+- **Snell `x1 sin(x2)/sin(x3)` (6): now certified too -> v2 298/298, v1 197/197.** What it took (about an hour): (a) the `assume` collector now also runs on complex-weight graphs, simplifying each log argument with `expand_complex` and keeping it when it is a real expression
+  (`sin x2`, `1/sin x2`, `sin x1`; all hold on the sampling box); (b) lemmas `sin_cast` (`Complex.sin ↑x = ↑(Real.sin x)`), `sin_slot1/2` (the slot value in simp normal form), `cexp_one_cast`, `eml_one_ofReal`,
+  `eml_one_cexp`, `eml_one_cexp_neg` (`eml 1 (cexp (-↑r)) = ↑(e + r)`); (c) the proof tail runs the lemma-simp / `eml_close` / `simp` round twice, since `ring_nf` inside `eml_close` exposes the `cexp (-↑(log (sin x)))` form only after the first round
+  (and `-Complex.ofReal_exp -Complex.ofReal_sin` to stop simp looping against the new cast lemmas).

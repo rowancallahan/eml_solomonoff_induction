@@ -33,6 +33,25 @@ lemma eml_one_re (x : ℝ) (h : 0 < x) : (eml 1 (x : ℂ)).re = Real.exp 1 - Rea
 lemma eml_one_im (x : ℝ) (h : 0 < x) : (eml 1 (x : ℂ)).im = 0 := by
   have := Slot.eml_ofReal 1 x h; simp only [Complex.ofReal_one] at this; rw [this]; exact Complex.ofReal_im _
 
+lemma sin_slot1 (x : ℝ) : I * cexp (I * ↑x) * (-1/2) + I * cexp (-(I * ↑x)) * 2⁻¹ = ((Real.sin x : ℝ) : ℂ) := by
+  rw [Complex.ofReal_sin, Complex.sin]; ring_nf
+
+lemma sin_slot2 (x : ℝ) : -1/2 * I * cexp (I * ↑x) + 2⁻¹ * I * cexp (-(I * ↑x)) = ((Real.sin x : ℝ) : ℂ) := by
+  rw [Complex.ofReal_sin, Complex.sin]; ring_nf
+
+lemma eml_one_ofReal (x : ℝ) (h : 0 < x) : eml 1 (x : ℂ) = ((Real.exp 1 - Real.log x : ℝ) : ℂ) := by
+  have := Slot.eml_ofReal 1 x h; simpa using this
+
+lemma eml_one_cexp (r : ℝ) : eml 1 (cexp (r : ℂ)) = ((Real.exp 1 - r : ℝ) : ℂ) := by
+  have := Slot.eml_ofReal 1 (Real.exp r) (Real.exp_pos r); rw [Real.log_exp] at this; simpa [Complex.ofReal_exp] using this
+
+lemma eml_one_cexp_neg (r : ℝ) : eml 1 (cexp (-(r : ℂ))) = ((Real.exp 1 + r : ℝ) : ℂ) := by
+  have := eml_one_cexp (-r); simpa [sub_neg_eq_add] using this
+
+lemma sin_cast (x : ℝ) : Complex.sin (x : ℂ) = ((Real.sin x : ℝ) : ℂ) := (Complex.ofReal_sin x).symm
+
+lemma cexp_one_cast : cexp 1 = ((Real.exp 1 : ℝ) : ℂ) := by rw [Complex.ofReal_exp]; simp
+
 /-- Prove `Model.Ok` for a concrete graph `G` (pass its definition). -/
 syntax "eml_ok" "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic
 macro_rules

@@ -151,6 +151,10 @@
  ],
  "equation": "x0*sin(x1)/sin(x2)",
  "name": "v2_116_classic_Snell_n2___n1_sin_t1_sin_t2_0p01_normal_2",
- "assume": [],
+ "assume": [
+  "sin(x2)",
+  "1/sin(x2)",
+  "sin(x1)"
+ ],
  "assume_holds_on_box": true
 }

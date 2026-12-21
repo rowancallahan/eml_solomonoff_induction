@@ -105,8 +105,8 @@ def build(m):
     for nd in m["nodes"]:
         lt, lv = slot(nd["left"])
         rt, rv = slot(nd["right"])
-        c_ = sp.expand_log(sp.expand(rv))
-        if real and c_.is_positive is not True and c_ not in conds: conds.append(c_)
+        c_ = sp.expand_log(sp.expand(rv)) if real else sp.simplify(sp.expand_complex(rv))  # complex-weight slot: keep the condition when its value is a real expression (e.g. sin x)
+        if (real or not c_.has(sp.I)) and c_.is_positive is not True and c_ not in conds: conds.append(c_)
         nodes[nd["id"]] = (lt, rt, sp.exp(lv) - sp.log(rv))
     roots, f = [], const(m["a"], floats)
     for r in m["roots"]:
@@ -136,7 +136,7 @@ def lean_file(m, b):
                  f"  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]\n  all_goals eml_close")
     else:
         proof = (f"  simp [Model.{ev}, Model.pred, G, Slot.eval, Slot.const, Slot.var, eml_x_one, Complex.exp_re,\n"
-                 f"    Complex.exp_im, Complex.mul_re, Complex.mul_im, -Complex.ofReal_exp]\n  all_goals ring_nf\n  all_goals (try simp (disch := eml_pos) [eml_one_re, eml_one_im])\n  all_goals (try eml_close)\n  all_goals (try simp)")
+                 f"    Complex.exp_im, Complex.mul_re, Complex.mul_im, -Complex.ofReal_exp]\n  all_goals ring_nf\n  all_goals (try simp (disch := eml_pos) [eml_one_re, eml_one_im, sin_slot1, sin_slot2, eml_one_ofReal, eml_one_cexp, eml_one_cexp_neg, sin_cast, cexp_one_cast, -Complex.ofReal_exp, -Complex.ofReal_sin])\n  all_goals (try eml_close)\n  all_goals (try simp)\n  all_goals (try simp (disch := eml_pos) [eml_one_re, eml_one_im, sin_slot1, sin_slot2, eml_one_ofReal, eml_one_cexp, eml_one_cexp_neg, sin_cast, cexp_one_cast, -Complex.ofReal_exp, -Complex.ofReal_sin])\n  all_goals (try eml_close)\n  all_goals (try simp)")
     roots = ",\n    ".join(b["roots"])
     fl = f"\nFloats read as exact decimals: {', '.join(b['floats'])}." if b["floats"] else ""
     rules = "".join(f"\nset_option hygiene false in\nmacro_rules | `(tactic| eml_pos_hyp) => `(tactic| (refine lt_of_lt_of_eq c{i} ?_; ring1))\n" for i in range(len(b["conds"])))
