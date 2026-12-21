@@ -1,0 +1,6 @@
+{"trait": 0, "truth": [402, 652, 772], "p": 1001, "N": 574, "method": "v2", "support": [385, 652, 776], "other_roots": [], "exact": false, "secs": 61.20665669441223, "key": "x386 + x653 + x777", "mass": 0.060616367799413144, "chains_agree": 0.25}
+{"trait": 1, "truth": [473, 613, 794], "p": 1001, "N": 574, "method": "v2", "support": [794], "other_roots": [], "exact": false, "secs": 59.81890630722046, "key": "x795", "mass": 0.24889997188213708, "chains_agree": 0.25}
+{"trait": 0, "truth": [402, 652, 772], "p": 1001, "N": 574, "method": "susie", "support": [652, 772], "exact": false, "secs": 0.06958127021789551, "tp": 2, "fp": 0}
+{"trait": 1, "truth": [473, 613, 794], "p": 1001, "N": 574, "method": "susie", "support": [794], "exact": false, "secs": 0.04685568809509277, "tp": 1, "fp": 0}
+{"trait": 0, "truth": [402, 652, 772], "p": 1001, "N": 574, "method": "ss", "support": [652, 776], "exact": false, "secs": 55.9543616771698, "tp": 1, "fp": 1}
+{"trait": 1, "truth": [473, 613, 794], "p": 1001, "N": 574, "method": "ss", "support": [613, 794], "exact": false, "secs": 52.89712882041931, "tp": 2, "fp": 0}

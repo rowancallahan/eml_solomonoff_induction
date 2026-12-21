@@ -30,7 +30,7 @@ def gen(name, seed=0):
     if name == "pysr_toy": X = rng.standard_normal((100, 5)); return X, 2.5382 * np.cos(X[:, 3]) + X[:, 0] ** 2 - 0.5, "2.5382*cos(x3)+x0**2-0.5"  # PySR README example
     if name.startswith("nguyen"):
         k = int(name[6:]); f, lo, hi = NG.get(k) or NG2[k]; X = rng.uniform(lo, hi, (100, 1 if k in NG else 2)); ns = dict(np.__dict__, x=X[:, 0], x0=X[:, 0], x1=X[:, -1])
-        return X, eval(f.replace("sqrt", "np.sqrt").replace("sin", "np.sin").replace("cos", "np.cos").replace("log", "np.log"), {"np": np} | ns), f.replace("x**", "x0**") if k in NG else f
+        return X, eval(f.replace("sqrt", "np.sqrt").replace("sin", "np.sin").replace("cos", "np.cos").replace("log", "np.log"), {"np": np} | ns), re.sub(r"\bx\b", "x0", f) if k in NG else f
     rhs, truth, s0, T = ODE[name]; t = np.arange(0, T, 0.01); X = solve_ivp(rhs, (0, T), s0, t_eval=t, rtol=1e-10, atol=1e-10).y.T
     return X, np.array([rhs(0, s) for s in X]).reshape(len(X), -1), truth
 def load(name):
