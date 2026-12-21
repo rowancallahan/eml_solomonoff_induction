@@ -35,7 +35,7 @@ def srb(name, noise, budget=120):
     X, y, Xt, yt, ft, truth, s = load(name, float(noise)); t = time.time(); signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget")); signal.alarm(budget + 5)
     _, d = U.fit(X, y, "normal"); signal.alarm(0); st = d["st"]; mu = U.pred(st, Xt); r2 = lambda a: float(1 - np.sum((a - mu) ** 2) / np.sum((a - a.mean()) ** 2))
     model = sp.sympify(BS.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)})
-    U.emit(dict(suite="srb", id=f"{name}@{noise}", p=len(s), secs=round(time.time() - t, 1), ok=solved(truth, model), acc=r2(yt) > .999, r2_clean=r2(ft), model=str(model), truth=str(truth), key=U.key(st), mass=d["mass"], rule_noise=d["noise"]))
+    U.emit(dict(suite="srb", id=f"{name}@{noise}", p=len(s), secs=round(time.time() - t, 1), ok=solved(truth, model), acc=r2(yt) > .999, r2_clean=r2(ft), model=str(model), truth=str(truth), key=U.key(st), mass=d["mass"], mass_fam=d["mass_fam"], rule_noise=d["noise"]))
 
 def af_sim(truth, p, N, snr, seed, Nt=2000):  # origin/autofe bench_autofe.sim, Gaussian truths only (same rng stream)
     r = np.random.default_rng([seed, p, N, snr, AF.index(truth)]); n = N + Nt; X = r.uniform(.5, 3, (n, p)); assert truth in ("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "single-exp")
@@ -46,7 +46,7 @@ def af_sim(truth, p, N, snr, seed, Nt=2000):  # origin/autofe bench_autofe.sim, 
 def af(truth, p, N, snr, seed):
     import bench_unified as U
     p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft = af_sim(truth, p, N, snr, seed); g, d = U.fit(X, y, "normal"); ok, info = U.check(g, Xt, ft, 1e-6); st = g["st"]
-    U.emit(dict(suite="af", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", snr=snr, ok=bool(ok), key=U.key(st), mass=g["mass"], secs=round(g["secs"], 1), cov=info and info["covered90"], r2=float(1 - np.mean((U.pred(st, Xt) - ft) ** 2) / np.var(ft))))
+    U.emit(dict(suite="af", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", snr=snr, ok=bool(ok), key=U.key(st), mass=g["mass"], mass_fam=g["mass_fam"], secs=round(g["secs"], 1), cov=info and info["covered90"], cov_hc3=info and info["covered90_hc3"], r2=float(1 - np.mean((U.pred(st, Xt) - ft) ** 2) / np.var(ft))))
 
 def jobs(SET, out):
     os.makedirs(out, exist_ok=True); J = []; py = f"cd {HERE} && timeout %d python"; q = lambda s: re.sub(r"[^\w.+-]", "_", s)
@@ -69,16 +69,20 @@ def jobs(SET, out):
 
 def rows(d): return [json.loads(l) for f in sorted(glob.glob(f"{d}/*.jsonl")) for l in open(f) if l.strip()]
 def norm(r):  # one schema: suite, id, ok, mass, secs, snr, cov
-    if r.get("suite", "").startswith("rand"): return dict(suite=r["suite"], id=str(r["seed"]), ok=bool(r["rule_strict"]), num=bool(r["rule_numeric"]), secs=r.get("rule_secs"), snr=r["snr"], fam=r["noise_family"], mass=r.get("rule_mass"), cov=r.get("rule_cov"), error="status" in r)
-    if r["suite"] in ("sanity", "classic", "wide"): return dict(suite=r["suite"], id=str([r.get(k) for k in ("kind", "target", "p", "dense", "lvl", "nz", "seed")]), ok=bool(r.get("passed", r["recovered"])), secs=r["secs"], mass=r["mass"], cov=r["refit"] and r["refit"]["covered90"], snr=r.get("lvl", r.get("nz")))
+    if r.get("suite", "").startswith("rand"): return dict(suite=r["suite"], id=str(r["seed"]), ok=bool(r["rule_strict"]), num=bool(r["rule_numeric"]), secs=r.get("rule_secs"), snr=r["snr"], fam=r["noise_family"], mass=r.get("rule_mass"), mass_fam=r.get("rule_mass_fam"), cov=r.get("rule_cov"), cov_hc3=r.get("rule_cov_hc3"), error="status" in r)
+    if r["suite"] in ("sanity", "classic", "wide"): return dict(suite=r["suite"], id=str([r.get(k) for k in ("kind", "target", "p", "dense", "lvl", "nz", "seed")]), ok=bool(r.get("passed", r["recovered"])), secs=r["secs"], mass=r["mass"], mass_fam=r.get("mass_fam"), cov=r["refit"] and r["refit"]["covered90"], cov_hc3=r["refit"] and r["refit"].get("covered90_hc3"), snr=r.get("lvl", r.get("nz")))
     return r
+def cal(R, k):  # Brier and ECE (5 bins) of the reported mass k against recovery
+    m = np.array([r[k] for r in R if r.get(k) is not None]); o = np.array([r["ok"] for r in R if r.get(k) is not None], float)
+    if not len(m): return "-"
+    return f"{np.mean((m - o) ** 2):.3f} / {sum(abs(o[b].mean() - m[b].mean()) * b.mean() for lo in np.arange(0, 1, .2) if (b := (m > lo) & (m <= lo + .2 + 1e-9)).any()):.3f}"
 def table(*dirs):
-    T = {os.path.basename(d.rstrip("/")): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values())); f = lambda v: "-" if v is None or v != v else f"{v:.3f}"
+    T = {os.path.basename(d.rstrip("/")): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values()))
+    cv = lambda R, k: f"{np.mean(c):.3f} ({len(c)})" if (c := [x for r in R if r.get(k) for x in r[k]]) else "-"
     for suite in sorted({k[0] for t in T.values() for k in t}):
-        print(f"\n### {suite}\n| variant | n | recovered | on base's rows | lost / gained vs base | Brier | ECE | 90% cov (n) | median s | errors |\n|" + "---|" * 10)
+        print(f"\n### {suite}\n| variant | n | recovered | on base's rows | lost / gained vs base | Brier / ECE (state mass) | Brier / ECE (family mass) | 90% cov | 90% cov HC3 | median s | errors |\n|" + "---|" * 11)
         for v, t in T.items():
-            R = [r for k, r in t.items() if k[0] == suite]; C = [k for k in t if k[0] == suite and k in base]; m = np.array([r["mass"] for r in R if r.get("mass") is not None]); o = np.array([r["ok"] for r in R if r.get("mass") is not None], float)
-            ece = sum(abs(o[b].mean() - m[b].mean()) * b.mean() for lo in np.arange(0, 1, .2) if (b := (m > lo) & (m <= lo + .2 + 1e-9)).any()) if len(m) else None; cv = [c for r in R if r.get("cov") for c in r["cov"]]
-            print(f"| {v} | {len(R)} | {sum(r['ok'] for r in R)} | {sum(t[k]['ok'] for k in C)}/{len(C)} | {sum(base[k]['ok'] and not t[k]['ok'] for k in C)} / {sum(t[k]['ok'] and not base[k]['ok'] for k in C)} | {f(np.mean((m - o) ** 2) if len(m) else None)} | {f(ece)} | {f(np.mean(cv) if cv else None)} ({len(cv)}) | {f(np.median([r['secs'] for r in R if r.get('secs')] or [np.nan]))} | {sum(bool(r.get('error')) for r in R)} |")
+            R = [r for k, r in t.items() if k[0] == suite]; C = [k for k in t if k[0] == suite and k in base]
+            print(f"| {v} | {len(R)} | {sum(r['ok'] for r in R)} | {sum(t[k]['ok'] for k in C)}/{len(C)} | {sum(base[k]['ok'] and not t[k]['ok'] for k in C)} / {sum(t[k]['ok'] and not base[k]['ok'] for k in C)} | {cal(R, 'mass')} | {cal(R, 'mass_fam')} | {cv(R, 'cov')} | {cv(R, 'cov_hc3')} | {np.median([r['secs'] for r in R if r.get('secs')] or [np.nan]):.1f} | {sum(bool(r.get('error')) for r in R)} |")
         for key in sorted({r.get("snr") for t in T.values() for k, r in t.items() if k[0] == suite} - {None}, key=str): print(f"  snr/level {key}: " + ", ".join(f"{v} {sum(r['ok'] for k, r in t.items() if k[0] == suite and r.get('snr') == key)}/{sum(k[0] == suite and r.get('snr') == key for k, r in t.items())}" for v, t in T.items()))
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

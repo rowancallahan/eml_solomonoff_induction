@@ -1,0 +1,1 @@
+{"suite": "srb", "id": "feynman_III_21_20@0.01", "p": 4, "secs": 64.8, "ok": false, "acc": true, "r2_clean": 0.9999993645439308, "model": "-0.999378*A_vec*q*rho_c_0/m - 0.0112103", "truth": "-A_vec*q*rho_c_0/m", "key": "mul(mul(div(x3, x4), x1), x2)", "mass": 0.3993024184338255, "rule_noise": "normal"}

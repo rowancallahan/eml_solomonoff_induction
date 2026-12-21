@@ -16,7 +16,7 @@ def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = 
 def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
-    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in m.cache.values() if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
@@ -33,14 +33,15 @@ def check(r, Xg, fg, tol):
     mu = pred(st, Xg, v); F = M2.design(st.trees, v[1 + K:])[:, 1:]; sc = np.abs(v[1:1 + K]) * F.std(0) / np.std(np.log(fg) if st.top else fg)
     ok = bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
     _, _, J = m.fit(st.top, st.trees, st.v[1 + K:]); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
-    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), covered90=(np.abs(st.v - v) <= 1.645 * se).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
+    A = np.linalg.pinv(J.T @ J); h = np.minimum(np.einsum('ij,jk,ik->i', J, A, J), .99); hc = np.sqrt(np.diag(A @ (J.T * (rr / (1 - h)) ** 2) @ J @ A))  # HC3 sandwich (robust to unequal variances)
+    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), covered90=(np.abs(st.v - v) <= 1.645 * se).tolist(), covered90_hc3=(np.abs(st.v - v) <= 1.645 * hc).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
                     test_rmse=float(np.sqrt(np.mean((pred(st, Xg) - fg) ** 2) / np.mean(fg ** 2))))
 
 def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
     g, d = fit(X, y, noise, **kw); out = dict(extra, suite=suite, noise=noise)
     for pre, r in (("", g), ("rule_", d)):
         ok, info = check(r, Xg, fg, tol); st = r["st"]
-        out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1])), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
+        out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1])), 1), mass=round(r["mass"], 4), mass_fam=round(r["mass_fam"], 4), visit=round(r["visit"], 3),
                                             chains_agree=r["chains_agree"], logZ=round(r["logZ"], 2), secs=round(r["secs"], 1), expanded=r["expanded"], deep_mass=r["deep_mass"], sweeps=r["sweeps"]).items()}
         if pre == "": out |= dict(refit=info, chain_best=r["chain_best"], n_scored=r["n_scored"], acc=r["acc"], pool=len(r["m"].pth))
     out["rule_noise"] = d["noise"]; emit(out | (post(g, out) if post else {})); return g, d, out

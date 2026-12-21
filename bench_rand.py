@@ -73,7 +73,7 @@ def run(gen, a, b):
             ok, info = check(r, D["Xt"], D["ft"], 1e-6); st = r["st"]; strict = ok and (D["meta"]["fam"] == "law" or len(st.trees) <= len(D["terms"]))
             ce = float(np.max(np.abs(np.array(info["est"]) - info["v"]) / np.maximum(np.abs(info["v"]), 1e-12))) if strict else None
             out |= {pre + k: v for k, v in dict(strict=strict, numeric=bool(info and info["maxerr"] < .01), maxerr=info and info["maxerr"], coef_relerr=ce, key=key(st)[:300], K=len(st.trees), lp=round(st.lp, 2),
-                                                r2_in=r2(pred(st, D["Xt"]), D["ft"]), r2_ex=r2(pred(st, D["Xe"]), D["fe"]), secs=round(r["secs"], 1), expanded=r["expanded"], mass=round(r["mass"], 4), cov=info and info["covered90"]).items()}
+                                                r2_in=r2(pred(st, D["Xt"]), D["ft"]), r2_ex=r2(pred(st, D["Xe"]), D["fe"]), secs=round(r["secs"], 1), expanded=r["expanded"], mass=round(r["mass"], 4), cov=info and info["covered90"], mass_fam=round(r["mass_fam"], 4), cov_hc3=info and info["covered90_hc3"]).items()}
         emit(out | dict(rule_noise=d["noise"], lasso=lasso(D, False), lasso_pairs=lasso(D, D["X"].shape[1] <= 50)))
 
 def stub(gen, seed, status):  # v2 exceeded the per-draw budget (timeout / memory): a failed row with the baselines
