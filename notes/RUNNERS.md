@@ -33,5 +33,8 @@ and notes/<workstream>.md with a results table and plain verdict.
   The noise term is SET by the user, not learned: posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise), noise in
   {Normal(mu, sigma), LogNormal(ln mu, sigma), ...}. To choose a noise term, run the model once per noise term and compare
   marginal likelihoods p(y | noise) (sum / estimate over graphs, or the MAP graph's evidence). Learning the noise is later work.
-  Benchmarks: use the noise term that generated the data (additive -> Normal), and report the per-noise comparison separately.
+  Basic noise set: Normal, LogNormal, Poisson. Pick by the domain of y: integer counts -> Poisson; any y <= 0 -> Normal;
+  positive continuous -> run both Normal and LogNormal and keep the higher marginal likelihood.
+  Benchmarks may assume the right (or nearly right) noise term: report results with the generating noise, plus the domain-rule
+  choice as a separate column.
   No separate link mechanism, no per-family pipelines.
