@@ -93,4 +93,12 @@ def table(*dirs):
             R = [r for k, r in t.items() if k[0] == suite]; C = [k for k in t if k[0] == suite and k in base]
             print(f"| {v} | {len(R)} | {sum(r['ok'] for r in R)} | {sum(t[k]['ok'] for k in C)}/{len(C)} | {sum(base[k]['ok'] and not t[k]['ok'] for k in C)} / {sum(t[k]['ok'] and not base[k]['ok'] for k in C)} | {cal(R, 'mass')} | {cal(R, 'mass_fam')} | {cv(R, 'cov')} | {cv(R, 'cov_hc3')} | {np.median([r['secs'] for r in R if r.get('secs')] or [np.nan]):.1f} | {sum(bool(r.get('error')) for r in R)} |")
         for key in sorted({r.get("snr") for t in T.values() for k, r in t.items() if k[0] == suite} - {None}, key=str): print(f"  snr/level {key}: " + ", ".join(f"{v} {sum(r['ok'] for k, r in t.items() if k[0] == suite and r.get('snr') == key)}/{sum(k[0] == suite and r.get('snr') == key for k, r in t.items())}" for v, t in T.items()))
+def rob(kind, truth, seed, N=200, snr=10):
+    """OPTIONAL Student-t check: autofe truth, p = 5; kind t3 (t(3) noise, sd(f) / snr) or out (Normal noise + 5% of rows shifted by +-5 sd(f)); Normal fit vs Student fit and which the evidence picks."""
+    import bench_unified as U
+    seed, N, snr = int(seed), int(N), float(snr); X, yc, Xt, ft, T = af_sim(truth, 5, N, 10 ** 9, seed); r = np.random.default_rng([seed, 7]); sd = np.std(yc) / snr  # snr 1e9 in the simulator: yc is f
+    y = yc + (sd / np.sqrt(3) * r.standard_t(3, N) if kind == "t3" else sd * r.standard_normal(N) + (r.random(N) < .05) * r.choice([-1, 1], N) * 5 * np.std(yc)); out = dict(suite="rob", id=f"{kind}:{truth}:s{seed}", snr=kind)
+    for nz in ("normal", "student"):
+        g = U.fit1(X, y, nz); ok, info = U.check(g, Xt, ft, 1e-6); tr = g["m"].polish(g["m"].state(0, [(e, None) for e in T])); out[nz + "_gap"] = tr.lp - g["st"].lp; out |= {nz: dict(ok=bool(ok), key=U.key(g["st"]), logZ=g["logZ"], cov=info and info["covered90"], secs=round(g["secs"], 1))}
+    U.emit(out | dict(ok=out["student"]["ok"], pick=max(("normal", "student"), key=lambda n: out[n]["logZ"])))
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

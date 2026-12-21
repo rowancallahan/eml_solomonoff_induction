@@ -23,7 +23,8 @@ def fit1(X, y, noise, **kw):
 def fit(X, y, noise, **kw):
     """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
     r = {noise: fit1(X, y, noise, **kw)}
-    if y.min() > 0 and noise != "poisson": o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+    if y.min() > 0 and noise in ("normal", "lognormal"): o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, **kw)
+    if os.environ.get("ROBUST") and noise == "normal": r["student"] = fit1(X, y, "student", **kw)  # OPTIONAL: Student-t joins the domain rule
     return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
 
 def check(r, Xg, fg, tol):
