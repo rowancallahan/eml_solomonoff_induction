@@ -1,0 +1,1565 @@
+{
+ "numpy": "2.5.3",
+ "seed_base": 900000,
+ "datasets": [
+  {
+   "name": "I.15.3x Lorentz x'",
+   "kind": "equation",
+   "seed": 900000,
+   "file": "I.15.3x_Lorentz_x_.npz",
+   "sha256": "5a5d2e1d08b6776e59eaca6880f0bde0f00dc665d27e7ac7a6ec96921b01d5ac",
+   "truth": "(x0 - x1*x2)/sqrt(1 - x1**2/x3**2)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.18.4 centre of mass",
+   "kind": "equation",
+   "seed": 900001,
+   "file": "I.18.4_centre_of_mass.npz",
+   "sha256": "097a8d9c6383984f118412a9e2c4a74b86e3f5e8add49c137dd88be455fed94f",
+   "truth": "(x0*x1 + x2*x3)/(x0 + x2)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "t3(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.27.6 lens",
+   "kind": "equation",
+   "seed": 900002,
+   "file": "I.27.6_lens.npz",
+   "sha256": "29bb6b367922a09fa636c6f3bc6739707611632bc516f121da98771aa5067507",
+   "truth": "1/(1/x0 + x1/x2)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.29.16 law of cosines",
+   "kind": "equation",
+   "seed": 900003,
+   "file": "I.29.16_law_of_cosines.npz",
+   "sha256": "2bf595148761f2b2e01a302fb046c73c790fad6d9f29b4e674996b6ae94f9832",
+   "truth": "sqrt(x0**2 + x1**2 - 2*x0*x1*cos(x2 - x3))",
+   "ranges": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.37.4 interference",
+   "kind": "equation",
+   "seed": 900004,
+   "file": "I.37.4_interference.npz",
+   "sha256": "7662b5d52bc5dd461b7a70cf2c427d4b64048f7a6f788cb13fb5130f0bad16dd",
+   "truth": "x0 + x1 + 2*sqrt(x0*x1)*cos(x2)",
+   "ranges": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "II.6.11 dipole potential",
+   "kind": "equation",
+   "seed": 900005,
+   "file": "II.6.11_dipole_potential.npz",
+   "sha256": "57f601ee51c541d558af46f87ba25551a068d3251bdae20586a2aa704651164d",
+   "truth": "x0*cos(x1)/(4*pi*x2*x3**2)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "II.11.17 orientation",
+   "kind": "equation",
+   "seed": 900006,
+   "file": "II.11.17_orientation.npz",
+   "sha256": "e2a5ccb9551841a621d377eba97dab8a85cbee64315ca85e60e62918ae1f8d83",
+   "truth": "x0*(1 + x1*x2*cos(x3)/x4)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "II.35.18 paramagnet",
+   "kind": "equation",
+   "seed": 900007,
+   "file": "II.35.18_paramagnet.npz",
+   "sha256": "b34b9083ab0d9096e53f66afa262765dd45caad16f4ca479eb462921745b637b",
+   "truth": "x0/(exp(x1*x2/x3) + exp(-x1*x2/x3))",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "III.15.12 band energy",
+   "kind": "equation",
+   "seed": 900008,
+   "file": "III.15.12_band_energy.npz",
+   "sha256": "c9250d953c280a9d6e328e8eaea8f1f8908a561c82fc9d86f1921c2e92b056e3",
+   "truth": "2*x0*(1 - cos(x1*x2))",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     0.5,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.44.4 isothermal work",
+   "kind": "equation",
+   "seed": 900009,
+   "file": "I.44.4_isothermal_work.npz",
+   "sha256": "13986518a10449cca38001dcf74ebac72a5bb259d8f9ae688fab86b3b4c6f980",
+   "truth": "x0*x1*log(x2/x3)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2.5,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.40.1 barometric",
+   "kind": "equation",
+   "seed": 900010,
+   "file": "I.40.1_barometric.npz",
+   "sha256": "4056fd711fa7b44c5295df10b39489e876f64695ea0780e70f85403b7fa2f3cf",
+   "truth": "x0*exp(-x1*x2/x3)",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "I.30.3 N-slit",
+   "kind": "equation",
+   "seed": 900011,
+   "file": "I.30.3_N-slit.npz",
+   "sha256": "7e97a577751f00c89b913015d79d45ca46dc7a4eadd6feb7593306fb30fa6e37",
+   "truth": "x0*sin(x1*x2/2)**2/sin(x2/2)**2",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0.5,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Emax sigmoid n=1.8",
+   "kind": "equation",
+   "seed": 900012,
+   "file": "Emax_sigmoid_n_1.8.npz",
+   "sha256": "dd4cb3e813b727b50016baaa4e87df4cde1bf8d797df985fbd1190133534e4ef",
+   "truth": "1 + 4*x0**1.8/(1.5**1.8 + x0**1.8)",
+   "ranges": [
+    [
+     0.05,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Weibull survival",
+   "kind": "equation",
+   "seed": 900013,
+   "file": "Weibull_survival.npz",
+   "sha256": "e6db6be69ad36ded13bc5d34f989b58afcd9b71078e8833f0a0ff14ed0849fac",
+   "truth": "exp(-(x0/3)**1.7)",
+   "ranges": [
+    [
+     0.1,
+     8
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Weibull growth",
+   "kind": "equation",
+   "seed": 900014,
+   "file": "Weibull_growth.npz",
+   "sha256": "4f064504edb6bf36b59f9ae54fd3ba5fce48f7678c1d1d488179b6ff141104fb",
+   "truth": "10*(1 - exp(-(x0/4)**1.5))",
+   "ranges": [
+    [
+     0.2,
+     10
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.1)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Gompertz N0,K",
+   "kind": "equation",
+   "seed": 900015,
+   "file": "Gompertz_N0_K.npz",
+   "sha256": "6a70f3935580bd473c08a5b030add927d0c2d45a5c8a7a73800af6908895f478",
+   "truth": "8*(0.5/8)**exp(-0.4*x0)",
+   "ranges": [
+    [
+     0,
+     12
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.1)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "von Bertalanffy cubic",
+   "kind": "equation",
+   "seed": 900016,
+   "file": "von_Bertalanffy_cubic.npz",
+   "sha256": "6e13962873e8bbb8807dd950bbc39c271a32e55428a5e2097bc60db3e2d9a6bf",
+   "truth": "50*(1 - exp(-0.3*(x0 + 0.5)))**3",
+   "ranges": [
+    [
+     0,
+     12
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "uncompetitive inhibition",
+   "kind": "equation",
+   "seed": 900017,
+   "file": "uncompetitive_inhibition.npz",
+   "sha256": "8d2225069a1527c3116639de9e1349da6e13386771813ae2a9866cbfbf88dff8",
+   "truth": "2*x0/(0.5 + x0*(1 + x1/0.4))",
+   "ranges": [
+    [
+     0.05,
+     5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "noncompetitive inhibition",
+   "kind": "equation",
+   "seed": 900018,
+   "file": "noncompetitive_inhibition.npz",
+   "sha256": "bbe4a6e7271e545a79acf73634f9e40271b369c5ac937196b97631b7dfd2a6d1",
+   "truth": "2*x0/((0.5 + x0)*(1 + x1/0.4))",
+   "ranges": [
+    [
+     0.05,
+     5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "two-site binding",
+   "kind": "equation",
+   "seed": 900019,
+   "file": "two-site_binding.npz",
+   "sha256": "d6e4870d8f74c7b84e3b7f808eec1a468643c71344e44754bc3cc928be5ffe69",
+   "truth": "1.5*x0/(0.2 + x0) + 3*x0/(5 + x0)",
+   "ranges": [
+    [
+     0.02,
+     20
+    ]
+   ],
+   "N": 300,
+   "noise": "t3(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "1-compartment IV bolus",
+   "kind": "equation",
+   "seed": 900020,
+   "file": "1-compartment_IV_bolus.npz",
+   "sha256": "fab8d2466a948ee7af7da1a4d5aa96da4f885ae8a5776b551dd248ab12fbbac4",
+   "truth": "x0/x1*exp(-x2/x1*x3)",
+   "ranges": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0.3,
+     1
+    ],
+    [
+     0.1,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Ricker",
+   "kind": "equation",
+   "seed": 900021,
+   "file": "Ricker.npz",
+   "sha256": "0c61de8b6155122795437b5ca229b9580edb121312b4f55f3aaa3223ebd30022",
+   "truth": "3*x0*exp(-0.5*x0)",
+   "ranges": [
+    [
+     0.2,
+     8
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.15)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "lognormal pdf",
+   "kind": "equation",
+   "seed": 900022,
+   "file": "lognormal_pdf.npz",
+   "sha256": "7f2bc660d485766c0dd2d7d5d8c7c9a9bdb83e03e2599cf882b36b5e71e743be",
+   "truth": "exp(-(log(x0) - 0.5)**2/(2*0.4**2))/(x0*0.4*sqrt(2*pi))",
+   "ranges": [
+    [
+     0.3,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "2nd-order kinetics",
+   "kind": "equation",
+   "seed": 900023,
+   "file": "2nd-order_kinetics.npz",
+   "sha256": "715abbc2401a1980f3309af9059044aede8ae061206cf86e070d52b9a0830e9c",
+   "truth": "1/(1/x0 + x1*x2)",
+   "ranges": [
+    [
+     0.5,
+     3
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     0,
+     8
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Eyring-like T exp(-b/T)",
+   "kind": "equation",
+   "seed": 900024,
+   "file": "Eyring-like_T_exp_-b_T_.npz",
+   "sha256": "091bb035a61fca128b279da04a44553c9d244d6e4522cc1ceb037ef428c24246",
+   "truth": "x0*exp(-x1/x0)",
+   "ranges": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "van der Waals P",
+   "kind": "equation",
+   "seed": 900025,
+   "file": "van_der_Waals_P.npz",
+   "sha256": "d5178b82d19df35e1ce8fd78f88a5497a86d011949fb97a54973408fa8636456",
+   "truth": "8.314*x0/(x1 - 0.04) - 0.3/x1**2",
+   "ranges": [
+    [
+     1,
+     5
+    ],
+    [
+     0.3,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "competitive Langmuir",
+   "kind": "equation",
+   "seed": 900026,
+   "file": "competitive_Langmuir.npz",
+   "sha256": "f634974ed812d2d9cf23eec2e950c661c45df3d2b432c04e2fc1fddde99f6462",
+   "truth": "2*x0/(1 + 2*x0 + 0.5*x1)",
+   "ranges": [
+    [
+     0.05,
+     5
+    ],
+    [
+     0.05,
+     5
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Debye-Hueckel",
+   "kind": "equation",
+   "seed": 900027,
+   "file": "Debye-Hueckel.npz",
+   "sha256": "cd10fb9bcfd626d70318db906763f30e2fa7c4dd392a2385b4e4a5cb2b20a7d3",
+   "truth": "-0.51*x0**2*sqrt(x1)/(1 + sqrt(x1))",
+   "ranges": [
+    [
+     1,
+     3
+    ],
+    [
+     0.01,
+     0.5
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Beer transmittance",
+   "kind": "equation",
+   "seed": 900028,
+   "file": "Beer_transmittance.npz",
+   "sha256": "5ba7dd805cded4b2e9fd50b6ef2cca220810cb58bf7d022283be2a580a8bea0a",
+   "truth": "10**(-x0*x1*x2)",
+   "ranges": [
+    [
+     0.2,
+     1
+    ],
+    [
+     0.5,
+     2
+    ],
+    [
+     0.2,
+     1.5
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.1)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Antoine vapour pressure",
+   "kind": "equation",
+   "seed": 900029,
+   "file": "Antoine_vapour_pressure.npz",
+   "sha256": "5caba4174f95ad629b8f1b47f3c2c85ccbbbf3b8421134cbbd449fecfab07c42",
+   "truth": "10**(8 - 1700/(230 + x0))",
+   "ranges": [
+    [
+     20,
+     100
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.1)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Beddington-DeAngelis (counts)",
+   "kind": "equation",
+   "seed": 900030,
+   "file": "Beddington-DeAngelis__counts_.npz",
+   "sha256": "0f06cdedba4f45d9dc20b8600505adc489c54ca39a175f1ad76573bf7be123de",
+   "truth": "10*1.5*x0/(1 + 1.5*0.4*x0 + 0.3*x1)",
+   "ranges": [
+    [
+     0.1,
+     6
+    ],
+    [
+     0.1,
+     4
+    ]
+   ],
+   "N": 300,
+   "noise": "poisson(0)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "competition growth",
+   "kind": "equation",
+   "seed": 900031,
+   "file": "competition_growth.npz",
+   "sha256": "fbe3ab00990dc23e02f3ae4f08972f124d646f9c893907c5a8b1ae5e2cb16c66",
+   "truth": "0.8*x0*(1 - (x0 + 0.6*x1)/5)",
+   "ranges": [
+    [
+     0.2,
+     4
+    ],
+    [
+     0.2,
+     4
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "two-substrate Monod",
+   "kind": "equation",
+   "seed": 900032,
+   "file": "two-substrate_Monod.npz",
+   "sha256": "2442dfd46b3a738a0672d0de845f38055354bc077a17c51bb7dfbd68d9ebd3b5",
+   "truth": "0.9*x0/(0.5 + x0)*x1/(1.2 + x1)",
+   "ranges": [
+    [
+     0.1,
+     6
+    ],
+    [
+     0.1,
+     6
+    ]
+   ],
+   "N": 300,
+   "noise": "lognormal(0.1)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "Holling III (counts)",
+   "kind": "equation",
+   "seed": 900033,
+   "file": "Holling_III__counts_.npz",
+   "sha256": "fb87629c93526e5f2184bed027e28fcdba13b149122552a24c8959ea3e0c7059",
+   "truth": "15*x0**2/(2 + x0**2)",
+   "ranges": [
+    [
+     0.1,
+     5
+    ]
+   ],
+   "N": 300,
+   "noise": "poisson(0)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE SIR dI/dt",
+   "kind": "equation",
+   "seed": 900034,
+   "file": "ODE_SIR_dI_dt.npz",
+   "sha256": "edad6b45895ffb6a8da6bb0ef7df5a52fe72e9003856f182061bf24b8f4603a3",
+   "truth": "1.8*x0*x1 - 0.4*x1",
+   "ranges": [
+    [
+     0.05,
+     1
+    ],
+    [
+     0.01,
+     0.6
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE van der Pol dv/dt",
+   "kind": "equation",
+   "seed": 900035,
+   "file": "ODE_van_der_Pol_dv_dt.npz",
+   "sha256": "bb76f6cbcdb33e4d9bec8eee1a617addfa06fcf2f7526f7b2a687a59c16d1bab",
+   "truth": "1.5*(1 - x0**2)*x1 - x0",
+   "ranges": [
+    [
+     -2.5,
+     2.5
+    ],
+    [
+     -3,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "t3(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE Roessler dz/dt",
+   "kind": "equation",
+   "seed": 900036,
+   "file": "ODE_Roessler_dz_dt.npz",
+   "sha256": "f67b25e5506bf91e147d156f750aa3283b5bf1bffb95e979f5bbcecfeb482879",
+   "truth": "0.2 + x0*(x1 - 5.7)",
+   "ranges": [
+    [
+     0,
+     8
+    ],
+    [
+     -6,
+     8
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE Brusselator dx/dt",
+   "kind": "equation",
+   "seed": 900037,
+   "file": "ODE_Brusselator_dx_dt.npz",
+   "sha256": "10b58fed00e7c5adff9a2d2c178a2f647c8543aa89b4edaf29987aff96d8d814",
+   "truth": "1 + x0**2*x1 - 3*x0",
+   "ranges": [
+    [
+     0.2,
+     3
+    ],
+    [
+     0.5,
+     4
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE FitzHugh-Nagumo dv/dt",
+   "kind": "equation",
+   "seed": 900038,
+   "file": "ODE_FitzHugh-Nagumo_dv_dt.npz",
+   "sha256": "c9d8859ac1a9fb72a2c1bef8608742bcbb8a9b3efb203607d2d6eb90f6962a84",
+   "truth": "x0 - x0**3/3 - x1 + 0.5",
+   "ranges": [
+    [
+     -2.5,
+     2.5
+    ],
+    [
+     -1,
+     2
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE Lorenz dy/dt",
+   "kind": "equation",
+   "seed": 900039,
+   "file": "ODE_Lorenz_dy_dt.npz",
+   "sha256": "feee61fe0e9120328ef2291cbea5028a33db346b6953e7f77c0990a1dbb937f1",
+   "truth": "x0*(28 - x1) - x2",
+   "ranges": [
+    [
+     -20,
+     20
+    ],
+    [
+     5,
+     45
+    ],
+    [
+     -25,
+     25
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "ODE predator-prey Holling dN/dt",
+   "kind": "equation",
+   "seed": 900040,
+   "file": "ODE_predator-prey_Holling_dN_dt.npz",
+   "sha256": "7fea09828fef7b9f66010252a9a022ab95f4991a57e79b469c484378c8b1815a",
+   "truth": "x0*(1 - x0/5) - 1.5*x0*x1/(0.8 + x0)",
+   "ranges": [
+    [
+     0.1,
+     5
+    ],
+    [
+     0.05,
+     3
+    ]
+   ],
+   "N": 300,
+   "noise": "normal(0.05)",
+   "extrapolation": "x in [hi, hi + 0.25 (hi - lo)]"
+  },
+  {
+   "name": "lin_ar0.3_p200",
+   "kind": "regression",
+   "seed": 900041,
+   "file": "lin_ar0.3_p200.npz",
+   "sha256": "b3b44441bfb81e3046f586332ac252f92ec02c374ed27009803bda4b3f937ee6",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.3",
+   "N": 200,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    31,
+    38,
+    68,
+    125,
+    128,
+    137,
+    168,
+    178,
+    190,
+    198
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_ar0.6_p200",
+   "kind": "regression",
+   "seed": 900042,
+   "file": "lin_ar0.6_p200.npz",
+   "sha256": "aa926e73af101eefb63f24443edfcf200ead991f69e98cc227d858d9e36a8b29",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.6",
+   "N": 200,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    15,
+    72,
+    73,
+    82,
+    131,
+    138,
+    179,
+    182,
+    186,
+    194
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_ar0.9_p200",
+   "kind": "regression",
+   "seed": 900043,
+   "file": "lin_ar0.9_p200.npz",
+   "sha256": "6d000627d449c184558170846206a7a4b4bdf3aef20dbcb7f07da4731c6a82ac",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.9",
+   "N": 200,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    20,
+    26,
+    83,
+    90,
+    97,
+    144,
+    145,
+    168,
+    177,
+    184
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_block.6_p200",
+   "kind": "regression",
+   "seed": 900044,
+   "file": "lin_block.6_p200.npz",
+   "sha256": "6e069cf5e20c1aa4cc028ee9c114a7afc4262fd3beb7fd97e3ebdaa268ad2ca0",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ block rho=0.6",
+   "N": 200,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    8,
+    36,
+    58,
+    75,
+    97,
+    98,
+    113,
+    117,
+    123,
+    191
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_snr1_p200",
+   "kind": "regression",
+   "seed": 900045,
+   "file": "lin_snr1_p200.npz",
+   "sha256": "415802dbb102cf5de4b30cd3d73da1e1f57ddf337e8b9e6f802d98e8c10023b7",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.5",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=1",
+   "active": [
+    38,
+    50,
+    89,
+    99,
+    146,
+    155,
+    161,
+    164,
+    192,
+    193
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_snr2_p200",
+   "kind": "regression",
+   "seed": 900046,
+   "file": "lin_snr2_p200.npz",
+   "sha256": "206280d4e7188fd548e73dddcda7f3c4942c762b3875e898a0d7a6718c023d13",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.5",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=2",
+   "active": [
+    0,
+    28,
+    35,
+    41,
+    60,
+    70,
+    75,
+    87,
+    128,
+    170
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_snr5_p200",
+   "kind": "regression",
+   "seed": 900047,
+   "file": "lin_snr5_p200.npz",
+   "sha256": "324867414b5fe2dbe1e8f9a7fa07a2b7f6283ef84566d511bad9a45268ff70e8",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.5",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    3,
+    8,
+    17,
+    26,
+    75,
+    92,
+    122,
+    152,
+    165,
+    181
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_snr20_p200",
+   "kind": "regression",
+   "seed": 900048,
+   "file": "lin_snr20_p200.npz",
+   "sha256": "86ec4d302f408064c59de0fcedfffdb429cbbd084ff7a77c0d58d2c28d69bbd3",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.5",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=20",
+   "active": [
+    27,
+    41,
+    42,
+    55,
+    93,
+    112,
+    119,
+    120,
+    133,
+    186
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_p50_n300",
+   "kind": "regression",
+   "seed": 900049,
+   "file": "lin_p50_n300.npz",
+   "sha256": "517a2292704fffea46725b6614fa5000bf0a4273b9c58e65d4cc821fed8729ab",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 300,
+   "p": 50,
+   "k": 3,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    7,
+    15,
+    20
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_p200_n300",
+   "kind": "regression",
+   "seed": 900050,
+   "file": "lin_p200_n300.npz",
+   "sha256": "9f74befd9fe738a87e2422fa026d8098f80ac82452c91f3c140bb616f7e42301",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    13,
+    19,
+    64,
+    77,
+    82,
+    83,
+    84,
+    92,
+    119,
+    193
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_p2000_n300",
+   "kind": "regression",
+   "seed": 900051,
+   "file": "lin_p2000_n300.npz",
+   "sha256": "1c76c4c542b9e1e13a46add9b33ad7a87d2c7c322dfe22c61d3c69bc73b75205",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 300,
+   "p": 2000,
+   "k": 100,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    39,
+    41,
+    48,
+    55,
+    64,
+    92,
+    142,
+    162,
+    174,
+    213,
+    234,
+    240,
+    249,
+    271,
+    276,
+    298,
+    320,
+    328,
+    335,
+    342,
+    343,
+    355,
+    365,
+    375,
+    390,
+    407,
+    433,
+    463,
+    508,
+    564,
+    600,
+    649,
+    659,
+    662,
+    672,
+    699,
+    740,
+    787,
+    833,
+    834,
+    838,
+    913,
+    971,
+    990,
+    1025,
+    1037,
+    1044,
+    1052,
+    1058,
+    1067,
+    1076,
+    1124,
+    1157,
+    1178,
+    1191,
+    1200,
+    1205,
+    1293,
+    1307,
+    1331,
+    1335,
+    1369,
+    1371,
+    1388,
+    1459,
+    1462,
+    1507,
+    1512,
+    1514,
+    1557,
+    1561,
+    1570,
+    1594,
+    1605,
+    1619,
+    1637,
+    1638,
+    1642,
+    1661,
+    1703,
+    1714,
+    1763,
+    1767,
+    1804,
+    1806,
+    1824,
+    1840,
+    1851,
+    1861,
+    1870,
+    1874,
+    1894,
+    1900,
+    1907,
+    1921,
+    1952,
+    1972,
+    1976,
+    1982,
+    1999
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_pgtn_n30_p200",
+   "kind": "regression",
+   "seed": 900052,
+   "file": "lin_pgtn_n30_p200.npz",
+   "sha256": "90c2d060a6978eede315d42f79bc34bb34fc47ae0e97f000aa1e362bc9556ad8",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 30,
+   "p": 200,
+   "k": 5,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    29,
+    39,
+    44,
+    45,
+    100
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_pgtn_n30_p2000",
+   "kind": "regression",
+   "seed": 900053,
+   "file": "lin_pgtn_n30_p2000.npz",
+   "sha256": "f53b9c05a34ca1473253856ddc7ae53fa5adb13441185f00d3cedd3b39c12b5d",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 30,
+   "p": 2000,
+   "k": 5,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    619,
+    650,
+    1338,
+    1345,
+    1644
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_pgtn_n80_p200",
+   "kind": "regression",
+   "seed": 900054,
+   "file": "lin_pgtn_n80_p200.npz",
+   "sha256": "b09a6a4c65ac2260c19240f82441c1044af17d130d8bced82e67a9e01401dc75",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 80,
+   "p": 200,
+   "k": 5,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    1,
+    46,
+    136,
+    164,
+    166
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_pgtn_n80_p2000",
+   "kind": "regression",
+   "seed": 900055,
+   "file": "lin_pgtn_n80_p2000.npz",
+   "sha256": "52308d59e4ffc77a596058959c93ddd7c80f4d6eb4688d1536c514d2ba47e9f2",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 80,
+   "p": 2000,
+   "k": 5,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=5",
+   "active": [
+    29,
+    359,
+    520,
+    841,
+    1113
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_inter1_p200",
+   "kind": "regression",
+   "seed": 900056,
+   "file": "lin_inter1_p200.npz",
+   "sha256": "b7fcdfe51035f594a41173c3103837964f68e594ab74dcb134f0c0b3cf0af2e0",
+   "truth": "(1 + X beta + 1.5 x47 x21)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 400,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=20",
+   "active": [
+    21,
+    47,
+    68,
+    83,
+    110,
+    136,
+    154,
+    166,
+    174,
+    196
+   ],
+   "interactions": [
+    [
+     47,
+     21
+    ]
+   ],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_inter2_p200",
+   "kind": "regression",
+   "seed": 900057,
+   "file": "lin_inter2_p200.npz",
+   "sha256": "48dd751c2feddb6fde09afb6fec95c17bdce3388955283938d799feda199f9d9",
+   "truth": "(1 + X beta + 1.5 x81 x93 + 1.5 x174 x71)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 400,
+   "p": 200,
+   "k": 10,
+   "noise": "normal(sd=sd(f)/sqrt(snr)), snr=20",
+   "active": [
+    23,
+    25,
+    33,
+    71,
+    81,
+    83,
+    89,
+    93,
+    161,
+    174
+   ],
+   "interactions": [
+    [
+     81,
+     93
+    ],
+    [
+     174,
+     71
+    ]
+   ],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_t3_p200",
+   "kind": "regression",
+   "seed": 900058,
+   "file": "lin_t3_p200.npz",
+   "sha256": "f0710a7f8fe19ba77fc59af3c0d2d44d2753beb7ef30f00fc17b435f42d34c1c",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.3",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "student_t(df=3) * sd(f)/sqrt(snr)/sqrt(3), snr=5",
+   "active": [
+    0,
+    7,
+    15,
+    25,
+    36,
+    95,
+    141,
+    167,
+    180,
+    192
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "lin_t2_p200",
+   "kind": "regression",
+   "seed": 900059,
+   "file": "lin_t2_p200.npz",
+   "sha256": "53f5822c598a47ca044c5e65f0374981307594c1b1a671bb03e57991a54d8a41",
+   "truth": "(1 + X beta)",
+   "ranges": "x ~ ar rho=0.3",
+   "N": 300,
+   "p": 200,
+   "k": 10,
+   "noise": "student_t(df=2) * sd(f)/sqrt(snr)/sqrt(3), snr=5",
+   "active": [
+    35,
+    45,
+    117,
+    145,
+    146,
+    166,
+    167,
+    180,
+    191,
+    197
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "glm_poisson_p50",
+   "kind": "regression",
+   "seed": 900060,
+   "file": "glm_poisson_p50.npz",
+   "sha256": "07cbc51b0cb48cd5fc04bf805fd4da564617493c90efb5a5a5d72ee9b94bcfa9",
+   "truth": "exp(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 500,
+   "p": 50,
+   "k": 5,
+   "noise": "poisson(exp(eta))",
+   "active": [
+    0,
+    7,
+    9,
+    21,
+    49
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  },
+  {
+   "name": "glm_lognormal_p50",
+   "kind": "regression",
+   "seed": 900061,
+   "file": "glm_lognormal_p50.npz",
+   "sha256": "2f7ba734fdeda75e056e57e3d1fc5e34e8328321a5e367e59c3dc734e76ae9fd",
+   "truth": "exp(1 + X beta)",
+   "ranges": "x ~ independent N(0,1)",
+   "N": 500,
+   "p": 50,
+   "k": 5,
+   "noise": "lognormal(ln exp(eta), 0.3)",
+   "active": [
+    7,
+    11,
+    21,
+    29,
+    39
+   ],
+   "interactions": [],
+   "extrapolation": "x ~ same covariance, sd x2"
+  }
+ ]
+}
