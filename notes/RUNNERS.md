@@ -65,7 +65,7 @@ Later, not now: more noise terms (negative binomial, ...), learned noise, a gene
 - Branch holdout / data/holdout/: frozen test set. Do not read, run on, or tune against it until the owner says so.
 
 ## Fable cap (owner, 2026-12-21)
-At most 2 Fable sessions run at once. Active: graph-v2, deep-search. Paused queue (in order): calibration (structure-mass overconfidence), sampler-check (NumPyro vs custom chain, Lean detailed balance). Resume the next one when a slot frees.
+At most 1 Fable session runs at once (owner, overnight; was 2). Active: graph-v2. Paused queue in order: deep-search (fast-path), calibration (structure-mass overconfidence), sampler-check (NumPyro vs custom chain, Lean detailed balance).
 
 ## Goals restated by owner (2026-12-21, regression phase)
 One EML graph posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise). The user chooses the noise family (Normal / LogNormal / Poisson, NB later); nothing else is user-tuned. Latent variables, generative and causal models come later.
