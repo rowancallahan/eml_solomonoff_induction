@@ -40,7 +40,7 @@ prefix-freeness and Kraft on 20k codewords (partial sum 0.717).
 | pi | | | 2 | pi | 2 | pi |
 | 1 | | | 5 | 1 | 5 | 1 |
 
-Verdict: the exact code is always longer than 1/2 log2 N, by 1-5 bits for simple rationals and by ~20 bits for a
+Verdict: except for pi (2 bits) the exact code is longer than 1/2 log2 N, by 1-6 bits for simple rationals and by ~20 bits for a
 constant with a scale (G pays 13 bits for the exponent -34 alone). BIC under-charges float constants; the exact prior
 penalises them more, favours snapping, and the bits no longer depend on N except through sd. Limits: rationals are searched
 only up to q ≤ 64; the code is not complete (Kraft sum < 1: -0, and each value has several codewords); the code for k is
