@@ -1,6 +1,8 @@
 """Randomized-truth dev loop (dev seeds 0..1e5; the frozen holdout is never read beyond an overlap assert on its manifest).
 usage: SHARD=k/n python bench_rand.py rand|classic N0 N1 > results/rand_*.jsonl.   Inputs x ~ U(.5, 3) (laws: their own box); Xt in range, Xe extrapolated.
 Strict = the MAP structure refit to the noiseless f on Xt matches to 1e-6 (bench_unified.check) with no more roots than true terms (laws: no count); numeric = refit max error < 1%."""
+import os
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
 import sys, json, types, hashlib, subprocess, itertools, time, numpy as np
 from sklearn.linear_model import LassoCV
 import bench_classic as BC
