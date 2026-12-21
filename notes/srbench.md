@@ -1,7 +1,7 @@
 # SRBench ground-truth problems (Feynman + Strogatz)
 
 Code: `srbench.py` (one file; `python srbench.py run METHODS SEEDS NOISES subset`, `table`). Per-run rows: `results/srb_run.jsonl`.
-Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `figures/srbench_noise0_001.png`.
+Published reference (not rerun): `results/srbpub_published_2021.csv`. Figure: `figures/srbench_rates.png`.
 
 ## Scope actually run (reduced; the full 133 x 4 noise x 3 seed plan was ~6 h per cell and did not fit)
 - 54 problems: every 3rd of the 119 PMLB Feynman problems (40) + all 14 Strogatz. **Seed 0, noise 0 and 0.01 only.** Noise 0.001 / 0.1 and more seeds: NOT run.
