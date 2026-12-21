@@ -23,7 +23,7 @@ B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda
 COMM, RANK = ("add", "mul"), 1e-5
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
-MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
+MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04, logprod=.04)
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
@@ -273,6 +273,22 @@ class Model:
         q = Q[rng.integers(len(Q))]; e2 = canon(sub(e, q, (W[rng.integers(len(W))], sub(e, q)) if up else sub(e, q)[1])); lo, hi = (e, e2) if up else (e2, e)
         lw = log(sum(canon(sub(lo, q, (u, sub(lo, q)))) == hi for q in nodes(lo) for u in W) / len(nodes(lo)) / len(W)); lu = log(sum(canon(sub(hi, q, sub(hi, q)[1])) == lo for q in un(hi)) / len(un(hi)))
         st2 = s.state(st.top, [x if j != k else (e2, None) for j, x in enumerate(st.items())]); ch.mh(st2, log(st2.trees.count(e2) / st.trees.count(e)) + (lu - lw if up else lw - lu))
+
+    def img(s, st):  # exp(a + sum_k b_k ln e_k) with b_k near integers n_k (top 1)  <->  a + b prod_k e_k^n_k (top 0, one root): a deterministic map
+        P = {1: lambda e: e, 2: lambda e: ("sq", e), 3: lambda e: ("cube", e)}; mul = lambda L: functools.reduce(lambda a, b: ("mul", a, b), L) if L else None
+        def fac(e, n, F):
+            if e[0] in ("mul", "div"): fac(e[1], n, F); fac(e[2], n if e[0] == "mul" else -n, F)
+            elif e[0] in ("sq", "cube", "inv"): fac(e[1], n * dict(sq=2, cube=3, inv=-1)[e[0]], F)
+            else: F[e] = F.get(e, 0) + n
+            return F
+        if st.v is None or 1 - st.top not in s.tops: return None
+        if st.top == 0: return (1, [(canon(("ln", e)), None) for e in fac(st.trees[0], 1, {})]) if len(st.trees) == 1 else None
+        F = sorted([(e[1], int(round(b))) for e, b in zip(st.trees, st.v[1:]) if e[0] == "ln" and abs(b - round(b)) < .25 and 1 <= abs(round(b)) <= 3], key=repr)
+        if not F or len(F) < len(st.trees): return None
+        num, den = (mul([P[abs(n)](e) for e, n in F if n * g > 0]) for g in (1, -1)); return 0, [(canon(("div", num, den) if num and den else num or ("inv", den)), None)]
+    def logprod(s, ch):  # the map above is proposed where it is an involution (image of the image = the state): Hastings ratio 1
+        a = s.img(ch.st); y = a and s.state(*a); b = y and s.img(y)
+        if b and s.state(*b) is ch.st: ch.mh(y, 0.)
 
 # ---------------- deep move (notes/deep_search.md): one label ~ sqrt(fast posterior ratio); the MH ratio sums the weights of every label building the state, both ways
 NMAX, KMAX, DREP, NODE, SUB, UN, ONE = 14, 8, 3, 4.4, 100, list(U), ("1",)  # node cap per root, root cap, levels a label may replace, ~bits per node (weights), rows for the fast scores
