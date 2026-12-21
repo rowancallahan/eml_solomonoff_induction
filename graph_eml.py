@@ -105,7 +105,7 @@ class State:
 
 class Model:
     def __init__(s, X, y, noise="normal"):
-        s.X, s.y, s.noise, s.cache, s.th0, s.rep = X, np.asarray(y, float), noise, {}, {}, {}; s.N, s.p = N, p = X.shape
+        s.X, s.y, s.noise, s.cache, s.th0, s.rep, s.libs = X, np.asarray(y, float), noise, {}, {}, {}, {}; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -175,7 +175,7 @@ class Model:
         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
     def build(s, vs=None, level=None, keep=None, T=600, res=(), lite=False):  # res: extra residuals to screen against (stage 2: the chains' current fits); lite: pool + Grams only
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
-        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+        k = (tuple(vs), level); s.libs[k] = s.libs.get(k) or library(s.X, vs, level, 48 if p <= 2 else 16); ents, rep, s.Pf = s.libs[k]; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
         for r in res:  # pairwise products over ALL inputs screened against each residual on <= 200 rows (an interaction may carry no main effect): the best 100 join the pool
             Z = s.X[:200] - s.X[:200].mean(0); C = (Z.T @ (Z * r[:200, None])) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-300); C[np.tril_indices(p)] = 0
             ents += [(e, (), ev(e, s.X, None), bits([e], p)) for i in np.argsort(-C.ravel())[:100] if (e := canon(("mul", ("x", int(i // p)), ("x", int(i % p))))) and not any(l[0] == e for l in ents)]
@@ -324,19 +324,20 @@ class Chain:
 
 def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
 
-def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, **kw):
+def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, **kw):
     """-> model (cache = every scored structure), per-chain traces of the cold state. Even chains start at the screen's best state, odd ones at the empty graph (p > 12: see below).
     p > 12: stage 1 on the leaves only, stage 2 adds the shallow library over the variables in the chains' states (the pool is a proposal; the target never changes).
     stop = M: a stage ends early once the chains' modal cold states over the last M sweeps are one and the same state and no chain found a better state in those
-    M sweeps (truncates the chain, not the prior); odd chains then start at the empty graph also for p > 12 (two chains from opposite sides must meet)."""
-    m = Model(X, y, noise); steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
+    M sweeps (truncates the chain, not the prior); a model passed in (p <= 12) keeps its pool; odd chains then start at the empty graph also for p > 12 (two chains from opposite sides must meet)."""
+    keep, m = m is not None and X.shape[1] <= 12, m or Model(X, y, noise); steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
     for stage in range(1 + big):
         cold = [l[0].st for l in L] if L else []; K = [len(c.trees) for c in cold]
-        m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(kw, vs=sorted(set().union(*[xvars(e) for c in cold for e in c.trees])), res=[m.res(c.top, m.design(c.trees, c.v[1 + k:]) @ c.v[:1 + k]) for c, k in zip(cold, K) if c.top == 0])))
+        if not keep: m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(kw, vs=sorted(set().union(*[xvars(e) for c in cold for e in c.trees])), res=[m.res(c.top, m.design(c.trees, c.v[1 + k:]) @ c.v[:1 + k]) for c, k in zip(cold, K) if c.top == 0])))
         if big and stage == 0: names, pm = ["informed"], np.ones(1)
         else: names, pm = list(mv), np.array(list(mv.values())) / sum(mv.values())
         path = m.greedy(min(len(y) // 4, 80)) if big else None  # p > 12: even chains start at the best prefix of a greedy path, odd ones at its (overfitted) end; stage 2: a new path on the larger pool
         start = [init or ((max(path, key=lambda st: st.lp), m.state(0, []) if stop else path[-1]) if path else (m.state(*m.dec(int(np.argmax(m.Iw)))), m.state(0, [])))[c % 2] for c in range(chains)]
+        w = warm and not L and m.state(warm.top, warm.items()); start = [max(st, w, key=lambda s: s.lp) if w and c % 2 == 0 else st for c, st in enumerate(start)]  # warm: even chains start at the better of their start and this state
         L = L or [[Chain(start[c], b, (seed, c, i)) for i, b in enumerate(betas)] for c in range(chains)]
         for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
         for it in range(sweeps):
@@ -354,17 +355,18 @@ LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
 def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """Adaptive depth: (1) chains on the shallow space only (leaves + pairwise products: sparse linear regression with interactions), informed moves, early stop;
-    (2) check: the shallow MAP plus each of the 30 best deeper roots of the full v2 pool (fast-score ranking, exact scores) and its exp-top flip;
-    (3) if a deeper state beats the shallow MAP by T_BF nats, run full v2 (all moves, early stop) and keep every scored state. -> model (m.expanded, m.deep_mass), traces"""
+    (2) check: the shallow MAP plus each of the 30 best deeper roots of the full v2 pool (fast-score ranking, exact scores), its exp-top flip,
+    and every product root grown by one factor x_j; (3) if a deeper state beats the shallow MAP by T_BF nats, run full v2 (all moves, early stop; even chains
+    warm-started at the best deeper state when it beats their usual start) and keep every scored state. -> model (m.expanded, m.deep_mass), traces"""
     m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
-    m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=True)
+    m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:
         R, _, _, _, c, d, _ = m.proj(b.top, b); g = np.nan_to_num(m.pre(b.top, R + c * c / d, K + 1 + m.nE) - LN2 * m.bE, nan=-INF); g[[shallow(m.pt[j]) for j in m.tid]] = -INF
         [m.state(b.top, b.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])]
     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
+    for k, e in [(k, e) for k, e in enumerate(b.items()) if e[0][0] == "mul"]: [m.state(b.top, it + [(canon(("mul", e[0], ("x", j))), ())]) for j in vs for it in (b.items(), b.items()[:k] + b.items()[k + 1:])]  # a product root grows by one factor
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
-    m.deep_mass, m.expanded, m.sweeps_shallow = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps
+    m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
     if not m.expanded: return m, tr
-    m2, tr2 = run(X, y, noise, chains, seed=seed, stop=M_STOP, **kw); m2.cache = m.cache | m2.cache
-    m2.deep_mass, m2.expanded, m2.sweeps_shallow = m.deep_mass, True, m.sweeps; return m2, tr2
+    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
