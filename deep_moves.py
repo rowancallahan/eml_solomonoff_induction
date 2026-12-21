@@ -1,6 +1,6 @@
 """Deep-search moves for the single graph model v2 (graph_eml.py): extra MH kernels on the SAME posterior, plus the diagnosis harness.
-usage: python deep_moves.py diag [names...] > results/deep_diag.jsonl      truth vs sampler MAP under the v2 score (score or search problem?)
-       python deep_moves.py bench [names...] > results/deep_bench.jsonl    recovery with the deep moves switched on
+usage: python deep_moves.py diag [names... | all] > results/deep_diag.jsonl    v2's own moves: truth vs sampler MAP under the v2 score (score or search problem?)
+       python deep_moves.py bench [names... | all] > results/deep_bench.jsonl  the same with the deep moves switched on   (SWEEPS=n, NPROC=n; default: the 7 hard targets)
        python deep_moves.py dbcheck                                        detailed balance of every deep move vs exact enumeration (asserts)
 notes/deep_search.md."""
 import os
@@ -19,7 +19,8 @@ TRUTH = {
                                          (0, [(("div", ("mul", x1, x3), ("sqrt", ("sub", ("sq", x3), ("sq", x2)))), ())])],
     "Planck nu^3/(exp(nu/T) - 1)": [(0, [(("div", ("cube", x1), ("sh", EXPD, Fr(-1))), ())]), (0, [(("div", ("cube", x1), ("sh", EXPD)), (-1.,))]), (0, [(("div", ("cube", x1), ("sub", EXPD, ONE)), ())])],
     "Bateman 5(exp(-0.2 t) - exp(-1.5 t))": [(0, [(("exp", ("sc", x1)), (-.2,)), (("exp", ("sc", x1)), (-1.5,))]), (0, [(("sub", ("exp", ("sc", x1)), ("exp", ("sc", x1))), (-.2, -1.5))])],
-    "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)": [(0, [(("div", x1, ("add", ("sc", x2), ("sh", x1))), (1 / .6, .5))])],
+    "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)": [(0, [(("div", x1, ("add", ("sc", x2), ("sh", x1))), (1 / .6, .5))]), (0, [(("inv", ("sh", ("div", ("sh", x2), x1))), (.6, .3))]),
+                                                    (1, [(("ln", ("sh", ("div", ("sh", x2), x1))), (.6, .3))])],  # = (c + (c' + I) / S)^-1: the cheapest form
     "Haldane 2 S/(0.5 + S + S^2/3)": [(0, [(("div", x1, ("add", ("sc", ("sq", x1)), ("sh", x1))), (1 / 3, .5))]), (0, [(("div", x1, ("mul", ("sh", x1), ("sh", x1))), (.634, 2.366))])],
     "damped exp(-0.3 t) cos(2 t)": [(0, [(("mul", ("cos", ("sc", x1)), ("exp", ("sc", x1))), (2., -.3))])],
     "distance sqrt(x^2 + y^2)": [(0, [(("sqrt", ("add", ("sq", x1), ("sq", x2))), ())])],
@@ -139,7 +140,7 @@ def partner(m, st):
 def factor(m, ch):  # log form <-> product form: a deterministic pairing of states, proposed only when it maps back (ratio 1)
     y = partner(m, ch.st)
     if y is not None and y.lev > -G.INF and partner(m, y) is ch.st: ch.mh(y, 0.)
-G.Model.deep, G.Model.deep2, G.Model.factor = deep, deep2, factor; MOVES = {**G.MOVES, "deep": .15, "deep2": .15, "factor": .1}
+G.Model.deep, G.Model.deep2, G.Model.factor = deep, deep2, factor; MOVES = {**G.MOVES, **dict(zip(("deep", "deep2", "factor"), map(float, os.environ.get("DEEPW", ".04,.08,.04").split(","))))}
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
 def truth(m, name):
@@ -199,15 +200,20 @@ def dbcheck(steps=400000, data=0):
 
 def job(a):
     mode, name, lvl, seed = a; X, y, Xg, fg = BC.data(name, lvl, seed); t = time.time()
-    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES, sweeps=int(os.environ.get("SWEEPS", 40))); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); secs = time.time() - t
-    tru = m.polish(truth(m, name)); rec = recovered(m, st, Xg, fg)
-    return dict(mode=mode, target=name, lvl=lvl, seed=seed, recovered=rec, map=key(st), map_lp=round(st.lp, 2), map_lev=round(st.lev, 2), map_lpr=round(st.lpr, 2), truth=key(tru), truth_lp=round(tru.lp, 2),
+    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES, sweeps=int(os.environ.get("SWEEPS", 300 if mode == "bench" else 40))); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); secs = time.time() - t
+    rec = recovered(m, st, Xg, fg); base = dict(mode=mode, target=name, lvl=lvl, seed=seed, recovered=rec, map=key(st), map_lp=round(st.lp, 2), n_scored=len(m.cache), acc=m.acc, secs=round(secs, 1))
+    if name not in TRUTH: return base
+    tru = m.polish(truth(m, name)); sc = {}
+    for n in (1000, 3000, 10000):  # the same two structures refit on more data (same noise): does the truth overtake the N = 300 MAP?
+        Xn, yn, _, _ = BC.data(name, lvl, seed, n=n); M = G.Model(Xn, yn); lp = [M.fit(s.top, s.trees, s.v[1 + len(s.trees):])[0] + M.lprior(s.top, s.trees) for s in (tru, st)]; sc[n] = round(lp[0] - lp[1], 2)
+    return dict(base, truth_minus_map_at_N=sc, map_lev=round(st.lev, 2), map_lpr=round(st.lpr, 2), truth=key(tru), truth_lp=round(tru.lp, 2),
                 truth_lev=round(tru.lev, 2), truth_lpr=round(tru.lpr, 2), truth_minus_map=round(tru.lp - st.lp, 2), verdict="recovered" if rec else "search" if tru.lp > st.lp + 1e-6 else "score",
-                truth_visited=any(s.top == tru.top and tuple(map(G.skel, s.trees)) == tuple(map(G.skel, tru.trees)) for t_ in tr for s in t_), n_scored=len(m.cache), acc=m.acc, secs=round(secs, 1))
+                truth_visited=any(s.top == tru.top and tuple(map(G.skel, s.trees)) == tuple(map(G.skel, tru.trees)) for t_ in tr for s in t_))
 
 if __name__ == "__main__":
     import multiprocessing as mp
     mode, names = sys.argv[1], sys.argv[2:] or list(TRUTH)
+    if names == ["all"]: names = list(BC.T)
     if mode == "dbcheck": dbcheck(data=0); dbcheck(data=1); sys.exit()
     jobs = [(mode, n, l, s) for s in range(3) for l in BC.LVL for n in names]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
