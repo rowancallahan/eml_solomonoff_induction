@@ -129,7 +129,8 @@ class Model:
         def jac(u): return jfull(full(u))[:, ix]
         def jfull(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
-            for i in range(n): t2 = th.copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i] += hi; J[:, 1 + K + i] = g * (des(t2) @ c - eta) / hi
+            for i in range(n):  # only the root holding constant i is re-evaluated
+                k = int(np.searchsorted(cut, i, 'right')) - 1; t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; J[:, 1 + K + i] = g * c[1 + k] * (ev(trees[k], s.X, iter(t2)) - D[:, 1 + k]) / hi
             return J
         w, t = s.work(top); sw = np.sqrt(w); lin = ix[ix <= K]; v = np.r_[np.linalg.lstsq(D[:, lin] * sw[:, None], (t - D @ v0[:1 + K]) * sw, rcond=None)[0], th0]
         if (n or (s.noise, top) not in (("normal", 0), ("lognormal", 1))) and len(v): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
