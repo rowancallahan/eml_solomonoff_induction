@@ -40,7 +40,7 @@ for r in rows("linreg_ours.jsonl", "graph-linear"):  # graph-linear sampler (spi
     add("linreg", r["regime"], "v2", r["recovered"], r["wall"])
 for f in sorted(FILES):
     if f.startswith("srb_"):
-        for r in rows(f): add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
+        for r in [r for r in rows(f) if r["solved"] is not None]: add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
 V2 = {}
 for f in sorted(FILES):
     if f.startswith("v2_"):

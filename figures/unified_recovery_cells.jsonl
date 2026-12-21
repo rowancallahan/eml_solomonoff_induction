@@ -502,6 +502,28 @@
 {"suite": "single", "case": "ln(e-ln(x))", "method": "old", "rec": 0.0, "n": 1}
 {"suite": "single", "case": "ln(x)", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "x", "method": "old", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_12_43", "method": "bms", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_12_43", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_12_43", "method": "macro", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_12_43", "method": "operon", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_13_18", "method": "bms", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_13_18", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_13_18", "method": "operon", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_12", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_12", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_12", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_14", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_14", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_14", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_14", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "macro", "rec": 1.0, "n": 1}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "old", "rec": 3.0, "n": 6}
