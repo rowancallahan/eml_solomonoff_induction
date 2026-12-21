@@ -15,10 +15,11 @@ def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in 
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
 def fit1(X, y, noise, **kw):
-    t = time.time(); m, tr = G.run(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
     return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
-                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t)
+                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
+                expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
 def fit(X, y, noise, **kw):
     """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
@@ -51,7 +52,7 @@ def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
     for pre, r in (("", g), ("rule_", d)):
         ok, info = check(r, Xg, fg, tol); st = r["st"]
         out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1])), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
-                                            chains_agree=r["chains_agree"], logZ=round(r["logZ"], 2), secs=round(r["secs"], 1)).items()}
+                                            chains_agree=r["chains_agree"], logZ=round(r["logZ"], 2), secs=round(r["secs"], 1), expanded=r["expanded"], deep_mass=r["deep_mass"], sweeps=r["sweeps"]).items()}
         if pre == "": out |= dict(equation=equation(st, X.shape[1]), refit=info, chain_best=r["chain_best"], n_scored=r["n_scored"], acc=r["acc"], pool=len(r["m"].pth))
     out["rule_noise"] = d["noise"]; emit(out | (post(g, out) if post else {})); return g, d, out
 
@@ -132,6 +133,13 @@ def ode(names=None, noise=.01):
         Zs, dZ = sg(Zn, 31, 3, axis=0)[15:-15:10], sg(Zn, 31, 3, deriv=1, delta=t[1], axis=0)[15:-15:10]; Xg = np.r_[Z, sim(z1)][::5]; fgs = np.array([F(*z) for z in Xg], float)
         for i, v in enumerate(sn): row("ode", Zs, dZ[:, i], "normal", Xg, fgs[:, i], 1e-6, dict(target=f"{name}: d{v}/dt = {rhs[i]}", system=name, seed=0, p=len(sn)))
 
+def odd(names=None, seeds=(0, 1)):
+    """bench_odd.py (from bl-tabpfn): p = 10, N = 1000, 5% noise, train on the lower 70% of every range; recovery on the noiseless train box, R2 on the upper 30%."""
+    import bench_odd as BO
+    for name, seed in shard(itertools.product(names or list(BO.TRUTHS), seeds)):
+        D = BO.sim(name, seed); ext = lambda g, out: dict(ext_r2=float(1 - np.mean((pred(g["st"], D["Xe"]) - D["fe"]) ** 2) / np.var(D["fe"])))
+        row("odd", D["X"], D["y"], "normal", D["Xg"], D["fg"], 1e-6, dict(target=name, seed=seed, p=10), ext, seed=seed)
+
 def sanity(seeds=range(10)):
     """Must-pass: (1) linear regression, p = 3/5/10, sparse and dense, x ~ N(0,1) (negative values); (2) power laws, lognormal noise. Same data as the old graph model's suite."""
     import statsmodels.api as sm
@@ -164,7 +172,17 @@ def linreg(names=None, seeds=range(5)):
             else: other.append(G.show(e))
         sc = BL.score(beta, bh, gamma, gh); ok = sc["tp"] == sc["k"] and sc["fp"] == 0 and not other and (gh is None if gamma is None else bool(sc["interaction"]))
         emit(dict(suite="linreg", regime=name, seed=seed, p=p, N=len(y), recovered=bool(ok), other_roots=other, K=len(st.trees), key=key(st)[:300], lp=round(st.lp, 2), mass=round(r["mass"], 4), chains_agree=r["chains_agree"],
-                  chain_best=r["chain_best"], test_r2=float(1 - np.mean((pred(st, Xt) - yt) ** 2) / np.var(yt)), secs=round(r["secs"], 1), n_scored=r["n_scored"], **sc, base=LM.baselines(X, y, Xt, yt, beta, seed)))
+                  chain_best=r["chain_best"], test_r2=float(1 - np.mean((pred(st, Xt) - yt) ** 2) / np.var(yt)), secs=round(r["secs"], 1), n_scored=r["n_scored"], expanded=r["expanded"], deep_mass=r["deep_mass"], sweeps=r["sweeps"], **sc, base=LM.baselines(X, y, Xt, yt, beta, seed)))
+
+def fullcheck(names=None, seeds=(0,)):
+    """What the truncation misses: on each linreg regime, the fast path vs a full v2 run (all moves, 40 sweeps, no early stop) on the same data.
+    added_mass = posterior mass of the states only the full run scored, among all states either run scored."""
+    import bench_linreg as BL
+    for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
+        X, y, *_ = BL.sim(seed=seed, **BL.REGIMES[name]); t = time.time(); mf, _ = G.fast(X, y, chains=2, seed=seed); tf = time.time() - t; m2, _ = G.run(X, y, chains=2, seed=seed)
+        lz = lambda C: logsumexp([s.lp for s in C if np.isfinite(s.lp)]); bf, b2 = (max(m.cache.values(), key=lambda s: s.lp) for m in (mf, m2)); new = [s for k, s in m2.cache.items() if k not in mf.cache]
+        emit(dict(suite="fullcheck", regime=name, seed=seed, fast_key=key(bf)[:200], full_key=key(b2)[:200], same_map=key(bf) == key(b2), full_minus_fast_lp=round(b2.lp - bf.lp, 2),
+                  added_mass=float(np.exp(lz(new) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if new else 0., deep_mass_estimate=mf.deep_mass, fast_secs=round(tf, 1), full_secs=round(time.time() - t - tf, 1)))
 
 def report():
     """Tables for notes/graph_v2.md (stdout) and figures/v2_recovery.png from results/v2_*.jsonl, the old graph model (results/unified_*.jsonl) and the specialized pipelines."""
