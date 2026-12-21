@@ -1,0 +1,116 @@
+"""SRBench ground-truth problems (PMLB Feynman 119 + Strogatz 14) x {macro (ours), operon, bms, gplearn}.
+usage: python srbench.py fetch | run METHODS SEEDS NOISES [filter] >> results/srb_run.jsonl | table
+Protocol (SRBench): y += noise * rms(y) * N(0,1); 75/25 split; solved = sympy simplify(true - model) or (true/model) is constant
+after rounding all Floats to 3 decimals; accurate = R^2 > 0.999 on the (noisy, as in SRBench) test split.
+Deviations (documented in notes/srbench.md): N = 1000 sampled rows (SRBench: 10000), one wall-clock budget per run, 1 thread."""
+import os, sys, re, signal, json, time, subprocess, multiprocessing as mp, multiprocessing.pool, urllib.request, numpy as np, pandas as pd, sympy as sp
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
+RAW, N, BUDGET, SIMP = "data/srbench_raw", 1000, float(os.environ.get("BUDGET", 30)), 60
+BMS_DIR = os.environ.get("BMS_DIR", "/tmp/claude-0/s/070401795575/scratchpad/ext/bms_orig")
+NAMES = open("data/srbench_names.txt").read().split()
+FN = dict(sqrt=sp.sqrt, exp=sp.exp, sin=sp.sin, cos=sp.cos, tan=sp.tan, tanh=sp.tanh, ln=sp.log, log=sp.log, cot=sp.cot,
+          arcsin=sp.asin, arccos=sp.acos, arctan=sp.atan, pi=sp.pi)
+
+def fetch():
+    for n in NAMES:
+        os.makedirs(f"{RAW}/{n}", exist_ok=True)
+        for f, host in ((f"{n}.tsv.gz", "media"), ("metadata.yaml", "raw")):
+            if not os.path.exists(f"{RAW}/{n}/{f}"):
+                urllib.request.urlretrieve(f"https://{host}.githubusercontent.com/{'media/' if host == 'media' else ''}EpistasisLab/pmlb/master/datasets/{n}/{f}", f"{RAW}/{n}/{f}")
+
+def load(name, noise, seed):  # X, y (noisy), yclean, truth (sympy over the column symbols), symbols
+    d = pd.read_csv(f"{RAW}/{name}/{name}.tsv.gz", sep="\t"); d = d.sample(min(N, len(d)), random_state=seed); cols = [c for c in d.columns if c != "target"]; X, f = d[cols].values, d["target"].values
+    rng = np.random.default_rng(seed); y = f + noise * np.sqrt(np.mean(f ** 2)) * rng.standard_normal(len(f))
+    syms = {c: sp.Symbol(c) for c in cols}; line = re.findall(r"^ {4}\S+\s*=\s*(.*)$", open(f"{RAW}/{name}/metadata.yaml").read(), re.M)[0]
+    truth = sp.sympify(line.replace("^", "**"), locals=FN | syms); tf = sp.lambdify([syms[c] for c in cols], truth, "numpy")
+    assert np.abs(tf(*X.T) - f).max() < 1e-2 * np.abs(f).max(), (name, line)  # parsed formula reproduces the PMLB target
+    k = int(len(f) * .75); return X[:k], y[:k], X[k:], y[k:], f[k:], truth, [syms[c] for c in cols]
+
+def rnd(e): return e.xreplace({a: sp.Float(round(float(a), 3)) for a in e.atoms(sp.Float)})
+def clean(e):  # float hygiene, applied to every method: |c| < 1e-8 -> 0, c within 1e-6 of an integer -> that integer
+    return e.xreplace({a: sp.Integer(round(float(a))) for a in e.atoms(sp.Float) if abs(float(a)) < 1e-8 or abs(float(a) - round(float(a))) < 1e-6})
+def check(truth, model, q):  # SRBench criterion; runs in a child process so a hung simplify can be killed
+    q.put([bool(sp.simplify(rnd(truth - m)).is_constant()) or bool(sp.simplify(rnd(truth / m)).is_constant()) for m in (model, clean(model))])
+def solved(truth, model):  # (strict SRBench, with float hygiene); None = simplify timeout (counted as unsolved)
+    q = mp.Queue(); p = mp.Process(target=check, args=(truth, model, q)); p.start(); p.join(SIMP)
+    if p.is_alive(): p.terminate(); return None, None
+    return q.get()
+
+# ---- methods: (X, y, p, symbols) -> (sympy model over `s`, predict fn) ----
+def m_macro(X, y, s):
+    import macro_eml as M
+    d = M.posterior(X, y)[0]; th = iter(d["z"][1 + len(d["cols"]):]); z = d["z"]
+    def ex(e):
+        if e[0] == "x": return s[e[1]]
+        if e[0] == "cx": return next(th) * s[e[1]]
+        if e[0] == "ix": return sp.I * next(th) * s[e[1]]
+        if e[0] == "i": return sp.I
+        U = dict(sq=lambda a: a ** 2, cube=lambda a: a ** 3, sqrt=sp.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=sp.exp, ln=sp.log, sin=sp.sin, cos=sp.cos,
+                 add=lambda a, b: a + b, sub=lambda a, b: a - b, mul=lambda a, b: a * b, div=lambda a, b: a / b)
+        return U[e[0]](*[ex(c) for c in e[1:]])
+    eta = z[0]
+    for j, col in enumerate(d["cols"]):  # col = (kind, G); constants consumed in depth-first order, like macro_eml.evcol
+        g = ex(col[1]); g = g if col[0] == "id" else sp.log(g) if col[0] == "ln" else sp.log(g + next(th))
+        eta = eta + z[1 + j] * sp.re(sp.expand_complex(g)) if g.has(sp.I) else eta + z[1 + j] * g
+    e = sp.exp(eta) if d["link"] == "log" else eta
+    pred = lambda Xt: M.mean(d["cols"], z, d["link"], Xt)
+    assert np.allclose(sp.lambdify(s, e, "numpy")(*X[:50].T), pred(X[:50]), rtol=1e-6)  # the sympy model is the fitted model
+    return e, pred
+
+def m_operon(X, y, s):
+    from pyoperon.sklearn import SymbolicRegressor
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30,
+                          optimizer_iterations=10, max_evaluations=10 ** 9, max_time=int(BUDGET), n_threads=1, random_state=0).fit(X, y)
+    loc = {f"X{j + 1}": v for j, v in enumerate(s)} | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp, sin=sp.sin, cos=sp.cos, square=lambda a: a ** 2)
+    return sp.sympify(o.get_model_string(o.model_, 6).replace("^", "**"), locals=loc), o.predict
+
+def m_bms(X, y, s):
+    sys.path[:0] = [BMS_DIR, BMS_DIR + "/Prior"]; from bms import BMS
+    p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; npar = {1: 10, 2: 10, 3: 3, 4: 8, 5: 10, 6: 10, 7: 10, 8: 10, 9: 9}[p]
+    b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), npar=npar, seed=0, quiet=True); b.sample(max_time=BUDGET, quiet=True)
+    t = b.mdl_model; loc = dict(zip(cols, s)) | {k: sp.Float(v) for k, v in list(t.par_values.values())[0].items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
+    return sp.sympify(t.pr(show_pow=True), locals=loc), lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
+
+def m_gplearn(X, y, s):
+    from gplearn.genetic import SymbolicRegressor
+    from gplearn.functions import make_function
+    ex = make_function(function=lambda a: np.exp(np.clip(a, -50, 50)), name="exp", arity=1); t0 = time.time()
+    g = SymbolicRegressor(population_size=1000, generations=1, function_set=("add", "sub", "mul", "div", "sqrt", "log", "sin", "cos", ex), parsimony_coefficient=1e-3,
+                          warm_start=True, random_state=0, n_jobs=1)
+    while time.time() - t0 < BUDGET: g.fit(X, y); g.set_params(generations=g.generations + 1)
+    loc = {f"X{j}": v for j, v in enumerate(s)} | dict(add=lambda a, b: a + b, sub=lambda a, b: a - b, mul=lambda a, b: a * b, div=lambda a, b: a / b,
+                                                      sqrt=lambda a: sp.sqrt(sp.Abs(a)), log=lambda a: sp.log(sp.Abs(a)), sin=sp.sin, cos=sp.cos, exp=sp.exp)
+    return sp.sympify(str(g._program), locals=loc), g.predict
+
+METH = dict(macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
+r2 = lambda y, mu: 1 - np.sum((y - mu) ** 2) / np.sum((y - y.mean()) ** 2)
+
+def one(method, name, seed, noise):
+    X, y, Xt, yt, ft, truth, s = load(name, noise, seed); t = time.time()
+    signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget exceeded")); signal.alarm(int(BUDGET) + 5)  # same wall-clock cap for every method
+    model, pred = METH[method](X, y, s); secs = time.time() - t; signal.alarm(0)
+    mu = np.nan_to_num(np.asarray(pred(Xt), float), nan=0, posinf=0, neginf=0)
+    return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, model=str(model), truth=str(truth),
+                r2_test=r2(yt, mu), r2_clean=r2(ft, mu), acc=bool(r2(yt, mu) > .999)) | dict(zip(("solved", "solved_clean"), solved(truth, model)))
+
+def table():
+    R = pd.DataFrame([json.loads(l) for f in os.listdir("results") if f.startswith("srb_") for l in open(f"results/{f}")])
+    R["sol"] = R.solved.fillna(False).astype(float); R["solc"] = R.solved_clean.fillna(False).astype(float); R["acc"] = R.acc.astype(float); R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
+    print(R.groupby(["method", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean")).round(3).to_markdown())
+    print(R.groupby(["method", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).to_markdown())
+
+if __name__ == "__main__":
+    c = sys.argv[1]
+    if c == "fetch": fetch()
+    elif c == "table": table()
+    elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
+    elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure
+        ms, seeds, noises = sys.argv[2].split(","), [int(v) for v in sys.argv[3].split(",")], [float(v) for v in sys.argv[4].split(",")]
+        jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in NAMES for m in ms if len(sys.argv) < 6 or re.search(sys.argv[5], n)]
+        done = {(r["method"], r["problem"], r["seed"], r["noise"]) for f in os.listdir("results") if f.startswith("srb_") for r in map(json.loads, open(f"results/{f}"))}
+        def go(j):  # `timeout` kills the run at the cap (rc 124); any failure is logged as an error row, never swallowed
+            out = subprocess.run(["timeout", str(int(BUDGET + 2 * SIMP + 90)), sys.executable, "srbench.py", "one", j[0], j[1], str(j[2]), str(j[3])], capture_output=True, text=True)
+            if out.returncode == 0: return out.stdout.strip().splitlines()[-1]
+            return json.dumps(dict(method=j[0], problem=j[1], seed=j[2], noise=j[3], budget=BUDGET, error="hard timeout" if out.returncode == 124 else "budget exceeded" if "budget exceeded" in out.stderr else out.stderr[-300:], acc=False, solved=False, secs=None))
+        with mp.pool.ThreadPool(int(os.environ.get("JOBS", 4))) as P:
+            for line in P.imap_unordered(go, [j for j in jobs if j not in done]): print(line, flush=True)
