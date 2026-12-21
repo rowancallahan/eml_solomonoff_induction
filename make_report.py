@@ -147,6 +147,8 @@ OT = J("graph-ablation", "score_gap_other.jsonl")  # wide / Doppler / linreg mis
 GP = J("graph-v2", "v2_gap_pn.jsonl")  # p > n interaction regime: truth vs MAP score
 CAUSE["linreg", "p500_n50_int"] = "search" if all(r["truth_minus_map"] > 0 for r in GP) else "mixed"
 for k, t in {(r["kind"], r["target"]) for r in OT}: CAUSE[k, t] = maj([cause_gap(r["d_lp"], r["d_lev"]) for r in OT if (r["kind"], r["target"]) == (k, t)])
+GN, GD = J("fast-path", "fast_gap_nodeep.jsonl"), J("fast-path", "fast_gap_deep.jsonl")
+gap_txt = f"{sum(r['recovered'] for r in GD)}/{len(GD)} recovered with the deep moves against {sum(r['recovered'] for r in GN)}/{len(GN)} without; recovered targets with deep: " + (", ".join(sorted({r['target'] for r in GD if r['recovered']})) or "none") + "."
 TR = J("bl-tabpfn", "fm_tabpfn_real.jsonl")  # real data: TabPFN v2 vs graph-v2 (n_train given in the rows)
 t_real = md(["kind / split", "rows", "median NRMSE TabPFN", "median NRMSE v2", "v2 better in"],
             [[f"{k} / {sp}", len(g), f"{np.median([r['nrmse_tabpfn'] for r in g]):.3f}", f"{np.median([r['nrmse_v2'] for r in g]):.3f}", f"{np.mean([r['nrmse_v2'] < r['nrmse_tabpfn'] for r in g]):.0%}"]
@@ -220,6 +222,9 @@ SRBench Feynman / Strogatz and two tabular sets; NRMSE on held-out data (ext = u
 - **SVI** (graph-svi `notes/svi_graph.md`): never wins. Sanity+classic correctness 17/24 SVI alone, 23/24 SVI-init + MCMC, 24/24 plain MCMC. Linreg time to recovery is 110-3000x slower than the sampler, and it still misses 15-60% of true inputs at p = 500-1000; SVI alone finds the interaction in 0/20 seeds.
 - **Sampler check** (sampler-check `notes/sampler_check.md`): on tiny graphs no move shows a detailed-balance error (45 tests, max |z| 2.6, as expected under the null); the chain needs about 2x more draws than i.i.d. sampling. The caveat that mattered was in graph-v2's own target (lp depended on the first visit's constants), which is what fix A addresses.
 - **Theory** (sampler-check `notes/theory.md`): at fa6b1a6 the 2^-bits code failed Kraft as coded (fixed by fix B) and the honest name is two-part MDL / Bayesian model selection over EML programs; "Solomonoff" without a qualifier does not fit since the class is not universal.
+- **Fast path** (fast-path `notes/fast_path.md`): same posterior and exact scores, only the search order changes (shallow chains, early stop, expansion check). Linreg recovery equals full v2 in 11/12 regimes (`p500_n50_int` 3/5 vs v2 0/5) at 1.7-15 s per run against 9-93 s; classic is unchanged run by run (205/240) at 23% less time. Not recovered by it: tied-coefficient linear models outside its grammar (10-23% of the posterior at N = 50).
+- **Memory fix** (fast-path commit 23494f3): the library no longer keeps columns; peak memory 7.0 -> 0.36 GB at N = 1000 and 0.81 GB at N = 10000, same MAPs on sanity. This is what lets the large-N runs (relativistic at N >= 3000 in `n_scaling_v2` ran out of memory before it) fit.
+- **Deep moves on the 9 search misses** (fast-path commit 7bdf1d0, `fast_gap_{{nodeep,deep}}.jsonl`): {gap_txt}
 - **Deep search** (deep-search `notes/deep_search.md`): Bateman, Haldane, relativistic and Planck are score problems at N = 300 that flip to the truth by N = 1000-3000; competitive inhibition is a search problem. The coordinator also reported deep moves recovering 4 of 9 search misses and a fast-path memory fix; I could not find either in the pushed notes (the fast-path task is listed there as queued), so they are not reported here.
 
 ## Where we lose
