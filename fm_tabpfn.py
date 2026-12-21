@@ -137,7 +137,41 @@ def run_v2(which, seeds):
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as pool:
         for line in pool.imap_unordered(job_odd_v2 if which == "odd" else job_classic_v2, jobs): print(line, flush=True)
 
+# ---------------------------------------------------------------- real / paper datasets (origin/paper-benchmarks data_papers.py, TabPFN vs graph v2)
+DP = "/tmp/pb"  # `git archive origin/paper-benchmarks data_papers.py data/papers`; data_papers.D patched to /tmp/pb/data/papers (only edit); srbench files fetched with its fetch URLs
+def real_names():
+    sys.path.insert(0, DP); import data_papers as P
+    return [n for n in P.NAMES if n.startswith("feynman")][::6] + [n for n in P.NAMES if n.startswith("strogatz")] + ["diabetes", "prostate", "riboflavin"]  # 20 Feynman (every 6th), 14 Strogatz, 3 sparse
+def v2_pred(X, y, Xs, seed):
+    sys.path.insert(0, GM2); import bench_unified as BU
+    t = time.time(); _, d = BU.fit(X, y, "normal", seed=seed); return [np.broadcast_to(BU.pred(d["st"], Z), (len(Z),)) for Z in Xs], BU.key(d["st"]), time.time() - t
+def job_real(a):
+    import sympy as sp; name, split = a; sys.path.insert(0, DP); import data_papers as P
+    X, y, truth, meta = P.load(name); rng = np.random.default_rng(0); n = min(1000, len(y)); sub = rng.choice(len(y), n, replace=False); X, y = X[sub], y[sub]
+    if split == "ext":  # truth sets: train N=n points in the lower 70% box of each input range (resampled through the truth), test 2000 in the upper 30% box
+        cols = meta["cols"]; syms = sp.symbols(cols, real=True); f = sp.lambdify(syms, sp.sympify(truth.replace("ln(", "log("), locals=dict(zip(cols, syms))), "numpy")
+        fn = lambda Z: np.broadcast_to(np.asarray(f(*Z.T), float), (len(Z),)); assert np.abs(fn(X) - y).max() < 1e-3 * np.abs(y).max(), (name, np.abs(fn(X) - y).max())
+        lo, hi = X.min(0), X.max(0); X = boxes(lo, hi, n, rng, False); y = fn(X); Xte = boxes(lo, hi, 2000, rng, True); yte = fn(Xte); kind = "ext"
+    else:
+        perm = np.random.default_rng(split).permutation(n); k = int(.8 * n); X, Xte, y, yte = X[perm[:k]], X[perm[k:]], y[perm[:k]], y[perm[k:]]; kind = "in"
+    t = time.time(); m = tabpfn(X, y); pt = m(Xte); st = time.time() - t; (pv,), key, sv = v2_pred(X, y, [Xte], split if split != "ext" else 0)
+    return json.dumps(dict(bench="real", dataset=name, kind=kind, split=str(split), n_train=len(y), p=X.shape[1], secs_tabpfn=st, secs_v2=sv, key_v2=key, **metrics(pt, yte, "tabpfn"), **metrics(pv, yte, "v2")), default=float)
+def run_real(seeds):  # resumable (skips rows already in results/fm_tabpfn_real.jsonl); a killed worker raises BrokenProcessPool instead of hanging
+    from concurrent.futures import ProcessPoolExecutor, as_completed; import multiprocessing as mp
+    names = real_names(); jobs = [(n, "ext") for n in names if n.startswith(("feynman", "strogatz"))] + [(n, s) for s in seeds for n in names if n != "riboflavin"] + [("riboflavin", s) for s in seeds]
+    done = {(r["dataset"], r["split"]) for r in map(json.loads, open("results/fm_tabpfn_real.jsonl"))}; jobs = [j for j in jobs if (j[0], str(j[1])) not in done]
+    with ProcessPoolExecutor(int(os.environ.get("NPROC", 3)), mp_context=mp.get_context("spawn")) as ex, open("results/fm_tabpfn_real.jsonl", "a") as out:
+        for fu in as_completed([ex.submit(job_real, j) for j in jobs]): out.write(fu.result() + "\n"); out.flush()
+
+def table_real():
+    import pandas as pd
+    d = pd.DataFrame(map(json.loads, open("results/fm_tabpfn_real.jsonl"))); d["grp"] = d.dataset.str.split("_").str[0].where(d.dataset.str.startswith(("feynman", "strogatz")), "sparse")
+    for kind, g in d.groupby("kind"):
+        g = g.groupby(["grp", "dataset"], as_index=False).agg(n=("split", "count"), r2_tabpfn=("r2_tabpfn", "median"), r2_v2=("r2_v2", "median"), s_tabpfn=("secs_tabpfn", "median"), s_v2=("secs_v2", "median"))
+        g["winner"] = np.where(g.r2_v2 > g.r2_tabpfn + .01, "v2", np.where(g.r2_tabpfn > g.r2_v2 + .01, "TabPFN", "tie(<.01)"))
+        print(f"\n### {kind}-range (median R2 over the finished splits)\n" + g.round(3).to_markdown(index=False)); print(g.groupby("grp").winner.value_counts().unstack(fill_value=0).to_markdown())
+
 if __name__ == "__main__":
     cmd = sys.argv[1]; seeds = range(int(sys.argv[2]) if sys.argv[2:3] and sys.argv[2].isdigit() else 3)
-    if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
-    dict(odd_v2=lambda sd: run_v2("odd", sd), classic_v2=lambda sd: run_v2("classic", sd), odd=run_odd, macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
+    if cmd in ("table", "plot", "table_real"): dict(table=table, plot=plot, table_real=table_real)[cmd](); sys.exit()
+    dict(real=run_real, odd_v2=lambda sd: run_v2("odd", sd), classic_v2=lambda sd: run_v2("classic", sd), odd=run_odd, macro_train=run_macro_train, classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
