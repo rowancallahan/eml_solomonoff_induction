@@ -48,3 +48,15 @@ feature engineering, wide, single-variable, ODE/PDE right-hand sides):
 4. is fast (wall time reported next to every baseline);
 5. stays parsimonious (posterior mass on the true structure; no spurious terms).
 Later, not now: more noise terms (negative binomial, ...), learned noise, a generative model, a full causal graph.
+
+## Review budget (owner, hard constraint)
+- The owner hand-checks code. Everything needed to reproduce a headline result must be <= 500 lines of Python in total
+  (model, scoring, benchmark driver, plot). The NumPyro model + forward is reviewed separately (~100 lines, plate notation).
+- Shortest code wins over speed, generality or style. Magic numbers / constants at the top of a file are fine. No
+  abstractions, no config systems, no defensive code, no formatting code.
+- Plots: a minimal "ugly" plot (a few lines of matplotlib, no styling) that the owner checks, plus an optional separate fancy
+  version that must show the same numbers.
+- Inference: prefer NumPyro's built-in samplers (NUTS, DiscreteHMCGibbs / MixedHMC, enumeration) because they need no proof.
+  A custom sampler needs its own correctness argument (later: a Lean definition); if one is used, it must be short, kept in one
+  file, and validated numerically against a NumPyro run of the same model on small graphs.
+- Write each workflow as a straight line a reader can follow top to bottom. Later this becomes a blog post.
