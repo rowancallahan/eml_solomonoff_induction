@@ -2,7 +2,7 @@
 usage: python fm_tabpfn.py classic|autofe|lin [SEEDS] >> results/fm_tabpfn_{classic,autofe,lin}.jsonl      python fm_tabpfn.py table|plot
 classic: 40 equations, 5% noise, N=300 (bench_classic), refit of our macro formula (results/classic_macro.jsonl) on the same noisy train data.
 autofe: bench_autofe truths, p=5, N=1000, SNR 10, box [.5,3] (gravity as in baselines_fm.run_tab).  lin: bench_linreg.REGIMES, in-distribution only
-(x ~ N(0,1) has no box; extrapolation = train on x_1 < median-ish is not defined there), N=2000 subsampled to NSUB for p>=500."""
+(x ~ N(0,1) has no box; extrapolation = train on x_1 < median-ish is not defined there), N=2000 subsampled to NSUB=500 (N=2000,p=100 took 445 s per fit on 4 CPUs)."""
 import os, sys, re, json, time, itertools, numpy as np
 from baselines_fm import tabpfn, boxes
 import bench_classic as BC, bench_autofe as B, bench_linreg as L
@@ -54,7 +54,7 @@ def run_autofe(seeds):
 NSUB = int(os.environ.get("NSUB", 500))
 def run_lin(seeds):
     for (name, kw), seed in itertools.product(L.REGIMES.items(), seeds):
-        X, y, Xt, yt, beta, gamma = L.sim(kw["p"], seed, **{k: v for k, v in kw.items() if k != "p"}); n = min(len(y), NSUB if kw["p"] >= 500 else 2000)
+        X, y, Xt, yt, beta, gamma = L.sim(kw["p"], seed, **{k: v for k, v in kw.items() if k != "p"}); n = min(len(y), NSUB)
         ft = yt - 0  # noisy test target; noise-free mean not returned, so R^2 is vs noisy yt (ceiling ~ SNR^2/(1+SNR^2) = 0.99)
         t = time.time(); m = tabpfn(X[:n], y[:n]); pr = m(Xt)
         ols = np.linalg.lstsq(np.c_[np.ones(n), X[:n]], y[:n], rcond=None)[0] if n > kw["p"] + 1 else None
@@ -64,7 +64,7 @@ def run_lin(seeds):
 def table():
     import pandas as pd
     out = []
-    for b in ("classic", "autofe", "lin"):
+    for b in sys.argv[2:] or ("classic", "autofe", "lin"):
         d = pd.DataFrame(map(json.loads, open(f"results/fm_tabpfn_{b}.jsonl"))); cols = [c for c in d if c.startswith(("r2_", "nrmse_"))]
         med = d[cols].median().round(3); n = len(d)
         out.append(f"{b} (n={n}): " + ", ".join(f"{c}={v}" for c, v in med.items()))
@@ -81,6 +81,6 @@ def plot():
     ax.set(xlabel="ours (refit on train box): extrapolation NRMSE", ylabel="TabPFN v2: extrapolation NRMSE", title="classic 40 eqs, N=300, 5% noise"); fig.tight_layout(); fig.savefig("figures/fm_tabpfn.png", dpi=150)
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]; seeds = range(int(sys.argv[2])) if len(sys.argv) > 2 else range(3)
+    cmd = sys.argv[1]; seeds = range(int(sys.argv[2]) if sys.argv[2:3] and sys.argv[2].isdigit() else 3)
     if cmd in ("table", "plot"): dict(table=table, plot=plot)[cmd](); sys.exit()
     dict(classic=run_classic, autofe=run_autofe, lin=run_lin)[cmd](seeds)
