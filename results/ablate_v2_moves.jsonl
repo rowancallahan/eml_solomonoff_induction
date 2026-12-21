@@ -1,0 +1,384 @@
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 23.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 25.7}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 26.1}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 29.1}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "cos(x2) + ln(x1) + mul(cos(c*x2), sq(x1)) + mul(cos(x2), cube(x1)) + x1", "secs": 23.5}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: add(x1, x2) + ln((c + div(x2, x1))) + sqrt(inv(add(x1, x2)))", "secs": 19.5}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2", "secs": 23.8}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "exp(x2) + mul(cos(c*x1), sq(x2)) + sin(c*x1) + sq(x2) + x1", "secs": 27.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 8.8}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.8}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: inv((c + add(x1, x2))) + ln((c + div(x2, x1)))", "secs": 22.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 7.0}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 6.5}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 29.8}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 5.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 31.1}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 29.7}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 6.1}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 7.4}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 5.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 14.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 23.8}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 27.0}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 27.0}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.1}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 14.9}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 16.2}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 17.3}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.2}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 8.2}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 4.7}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.7}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 22.4}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 5.3}
+{"group": "moves", "config": "v2 default", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 6.1}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.0}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.8}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 9.5}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 10.9}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.8}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 6.0}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.3}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 5.9}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 5.3}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 14.4}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 16.8}
+{"group": "moves", "config": "v2 default", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 30.2}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 27.7}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 26.1}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 25.7}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "mul(cos(c*x2), sq(x1)) + mul(cos(x2), cube(x1)) + sqrt(x1) + x1", "secs": 28.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: inv((c + x1)) + ln((c + div(x2, x1))) + mul(x1, x2) + x2", "secs": 24.2}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2", "secs": 24.9}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "cube(x2) + mul(cube(x2), ln(x1)) + mul(sq(x1), x2) + mul(sq(x2), x1) + sq(x2)", "secs": 31.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 11.7}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 13.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 11.8}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: div(x1, add(x1, x2)) + div(x2, sqrt(x1)) + sqrt(inv(x1))", "secs": 30.1}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 7.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 7.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 32.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 32.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 8.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 29.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 6.8}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 6.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 7.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 29.8}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 28.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 28.3}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.1}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.2}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 18.9}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 25.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 20.1}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 8.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.7}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 5.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 7.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 13.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 14.9}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.9}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 8.2}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.8}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 5.2}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.6}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 6.3}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 5.3}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "div(mul(x1, x2), eml(sq(x3), eml(x2, x3))) + ln(cos(x2)) + x1 + x2 + x3", "secs": 2.3}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "mul(inv(eml(x3, x1)), sq(eml(x2, 1))) + x1 + x2 + x3", "secs": 3.4}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "cos(x2) + exp(sq(eml(sqrt(x2), x3))) + x1", "secs": 2.8}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.5}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: ln(eml(sqrt(x2), x1)) + ln(x1) + x1 + x2", "secs": 3.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "exp: add(inv(1), ln(eml(x2, x1))) + ln(x1) + x1 + x2", "secs": 2.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "cos(x2) + div((c + eml(x2, x1)), add(eml(x2, x1), (c + x1))) + x1 + x2", "secs": 3.0}
+{"group": "moves", "config": "library proposals off (-screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 16.4}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "ln(sub(c*x1, neg(x2))) + sqrt(x2) + x1", "secs": 2.4}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "exp: eml(c*add(x2, x2), ln((c + x1))) + mul(x1, x2) + x1 + x2", "secs": 4.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: exp(exp(c*x1)) + x1", "secs": 1.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln((c + sq(x1))) + ln(x1) + sqrt(x1) + x1", "secs": 2.3}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: eml(ln(x1), (c + sqrt(x1))) + x1", "secs": 2.0}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "sin(c*x2) + sin((c + x1)) + sqrt(x1) + x2", "secs": 3.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": false, "key": "exp: add(c*mul(x1, x2), sq(ln(x1))) + sin((c + add(x1, x2))) + sqrt(x3) + x3", "secs": 3.4}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": false, "key": "exp: eml(eml(1, x1), ln(eml(x1, x3))) + ln(sqrt(x2)) + sqrt(x3) + x1 + x3", "secs": 2.6}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": false, "key": "exp: sqrt(x1) + sqrt(x2) + sqrt(x3) + x1 + x2 + x3", "secs": 2.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv(add(1, c*x1))", "secs": 2.3}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": false, "key": "exp(c*x1) + ln(x1)", "secs": 2.6}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 2.1}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": false, "key": "exp(inv((c + x1)))", "secs": 3.0}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": false, "key": "ln((c + sq(x1))) + x1", "secs": 3.0}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": false, "key": "exp: eml(eml((c + 1), add(1, x2)), ln(mul(x1, x2))) + sqrt(x3) + x1 + x3", "secs": 2.2}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 2.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": false, "key": "exp: exp(sqrt(mul(1, x1))) + ln(x2) + sqrt(x3) + x1 + x3", "secs": 2.9}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": false, "key": "exp: cos(x1) + eml(eml(1, x1), exp(1)) + ln(sqrt(x2)) + ln(sqrt(x3)) + x1", "secs": 3.3}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": false, "key": "exp: ln(ln(x2)) + ln(x1) + x2", "secs": 2.5}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": false, "key": "exp: ln(x2) + sqrt(x1) + x1", "secs": 3.1}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": false, "key": "exp: ln(x2) + sqrt(sqrt(x1)) + x1", "secs": 2.5}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": false, "key": "exp: eml(eml(1, x2), mul(x1, x2)) + ln(x1) + x2", "secs": 2.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": false, "key": "exp: ln(mul((c + x1), x2)) + x1", "secs": 3.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 2.1}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": false, "key": "exp: ln(x2) + sqrt(x1) + x1", "secs": 3.4}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": false, "key": "exp: sq(x1)", "secs": 1.1}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": false, "key": "exp: sin(x1) + x1", "secs": 0.9}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": false, "key": "exp: sq(x1)", "secs": 0.9}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 0.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": false, "key": "exp: cos(sqrt((c + x1))) + x1", "secs": 2.6}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 0.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 0.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": false, "key": "exp: exp(c*x1) + sub(mul(c*x1, x1), x1)", "secs": 3.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 2.1}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 1.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 1.8}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": false, "key": "eml(1, (c + x1)) + x1", "secs": 1.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 1.6}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": false, "key": "div(x1, (c + x1)) + x1", "secs": 1.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": false, "key": "exp: eml(1, x2) + ln(x1)", "secs": 2.7}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 3.5}
+{"group": "moves", "config": "no shallow library (leaves only)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": false, "key": "exp: mul(x1, x1) + x1 + x2", "secs": 2.7}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x3, x2))) + ln(x1)", "secs": 26.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 25.9}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: inv((c + sq(div(x3, x2)))) + ln(x1)", "secs": 28.3}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 29.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "exp(sqrt(x1)) + mul(sq(x2), sqrt(x1)) + mul(sq(x2), x1) + x1 + x2", "secs": 25.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: inv((c + x1)) + ln((c + div(x2, (c + x1))))", "secs": 22.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2", "secs": 24.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "mul(exp(c*x1), x2) + mul(x1, x2) + sq(mul(x1, x2)) + x1", "secs": 27.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 9.7}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 9.9}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 9.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: div(x1, add(x1, x2)) + div(x2, sqrt(x1)) + sqrt(inv(x1))", "secs": 20.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 5.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 6.1}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 6.1}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 32.6}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 7.2}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 32.9}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 35.9}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 6.6}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 7.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.7}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 25.3}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 29.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 28.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 18.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 6.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 18.2}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 8.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "div(cos(add(x1, x1)), exp(c*x1))", "secs": 4.7}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 6.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 4.7}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 21.6}
+{"group": "moves", "config": "radd off (-informed)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 5.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.5}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.2}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 10.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 11.0}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.3}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 4.8}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.6}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 5.1}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 5.1}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.4}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 16.3}
+{"group": "moves", "config": "radd off (-informed)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: cube(div(x2, x3)) + ln(x1)", "secs": 20.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: inv((c + sq(div(x3, x2)))) + ln(x1)", "secs": 18.8}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div((c + x1), x2) + ln(mul((c + x2), x1))", "secs": 19.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + ln(x1)", "secs": 22.5}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "inv((c + sub(c*x1, mul(sqrt(x2), x1)))) + mul(cos(c*x1), ln(eml(x2, x2)))", "secs": 20.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "inv((c + div(x1, (c + x2)))) + x1", "secs": 14.7}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: inv((c + add(x1, x2))) + ln((c + div(x2, x1)))", "secs": 15.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "inv((c + sub(x1, mul((c + x2), x1)))) + mul(cos(c*x1), x2)", "secs": 20.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: ln(x1) + sqrt(x1)", "secs": 4.8}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: div(x2, add(c*(c + x2), x1)) + inv((c + x1))", "secs": 15.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: ln(x1) + sqrt(x1)", "secs": 5.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: ln(x1) + sqrt(x1)", "secs": 5.3}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 4.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 4.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 4.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 18.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 19.6}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 5.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 4.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 21.2}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 5.3}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 17.7}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 19.5}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.6}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 19.6}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 13.1}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.6}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 15.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 14.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 4.8}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 4.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 5.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 3.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 3.3}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 3.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 15.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": false, "key": "add(x1, x2) + x3", "secs": 5.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": false, "key": "add(x1, x3) + x2", "secs": 4.7}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": false, "key": "sub(x1, x3) + sub(x2, x4)", "secs": 2.4}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": false, "key": "add(c*x3, x5) + add(x1, x4)", "secs": 2.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": false, "key": "add(c*x3, x1) + x2", "secs": 5.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": false, "key": "add(c*x5, x2) + sub(x1, x3)", "secs": 2.9}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 4.0}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 3.8}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 3.2}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 12.2}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 12.6}
+{"group": "moves", "config": "root add/delete off (-informed -block -screen -indep)", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 12.9}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: cube(exp(div(x2, x3))) + exp(div(x2, x3)) + ln(x1)", "secs": 21.2}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: inv((c + sq(div(x3, x2)))) + ln(x1)", "secs": 24.1}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 25.0}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2) + x2", "secs": 28.3}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "inv((c + sub(x1, mul(x1, x2)))) + mul(cos(c*x1), x2) + sq(x1)", "secs": 28.1}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2", "secs": 21.2}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": true, "key": "inv((c + div(x1, (c + x2))))", "secs": 20.5}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "inv((c + sub(x1, mul(x1, x2)))) + mul(cos(c*x1), x2) + mul(x1, x2)", "secs": 31.7}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 9.5}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 8.4}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: inv((c + div((c + x1), x2))) + inv((c + x1))", "secs": 23.6}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 8.6}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 6.2}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 6.1}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 5.9}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 29.3}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 6.3}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 30.4}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 7.2}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 6.5}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 32.4}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.4}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 24.8}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 27.0}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 26.9}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.6}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 18.1}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 17.6}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 17.8}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 9.4}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 18.5}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.2}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 8.7}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 5.5}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "div(cos(add(x1, x1)), exp(c*x1))", "secs": 5.1}
+{"group": "moves", "config": "-block", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 4.8}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 7.5}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 6.7}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 5.1}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 7.5}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": false, "key": "sub(x1, x3) + x2 + x4 + x5", "secs": 6.3}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.5}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 5.3}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 4.7}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 4.8}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 13.7}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 14.9}
+{"group": "moves", "config": "-block", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 16.6}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 24.9}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 26.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 26.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 24.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "mul(cube(x2), ln(x1)) + mul(sq(x1), x2) + mul(sq(x2), x1) + sq(x2)", "secs": 24.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: inv((c + x1)) + ln((c + div(x2, x1))) + mul(x1, x2) + x2", "secs": 20.4}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: inv((c + div(x2, x1))) + sqrt(inv(x1)) + x2", "secs": 23.3}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 31.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: div((c + x2), sqrt(x1)) + div(x1, add(x1, x2))", "secs": 18.8}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.0}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.4}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.0}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 5.7}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 5.8}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 6.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 30.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 30.7}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 6.5}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 6.6}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 6.3}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 39.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.3}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 26.6}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 26.4}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 27.8}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 16.0}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 19.1}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.7}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 18.0}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 5.7}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.7}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 9.4}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 23.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 6.2}
+{"group": "moves", "config": "-edit", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 7.8}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.9}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 10.0}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.2}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 10.6}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.8}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 5.1}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.0}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 5.2}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 5.3}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 14.4}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.8}
+{"group": "moves", "config": "-edit", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 16.7}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 26.1}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "exp: div(x3, x2) + inv((c + div(x3, x2))) + ln(x1)", "secs": 26.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 26.3}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "exp: cube(div(x2, x3)) + div(x2, x3) + ln(x1)", "secs": 28.7}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "mul(cos(c*x2), sq(x1)) + mul(cos(x2), cube(x1)) + sqrt(x1) + x1", "secs": 26.3}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "exp: inv((c + x1)) + ln((c + div(x2, x1))) + mul(x1, x2) + x2", "secs": 21.1}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "exp: div(x1, add(x1, x2)) + div(x2, (c + x1)) + inv((c + add(x1, x2)))", "secs": 24.0}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "exp: div(x1, x2) + ln(x1) + ln(x2)", "secs": 32.6}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.0}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 8.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "exp: div(x1, add(x1, x2)) + div(x2, sqrt(x1)) + sqrt(inv(x1))", "secs": 23.9}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "exp: cos(ln(x1)) + ln(x1) + x1", "secs": 10.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv((c + x1))", "secs": 7.3}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv((c + x1))", "secs": 7.3}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv((c + x1))", "secs": 7.4}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 30.2}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 34.9}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": true, "key": "exp: ln(mul(x1, x2)) + ln(x3)", "secs": 33.5}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": true, "key": "exp: inv(x1)", "secs": 7.5}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": true, "key": "exp: inv(x1)", "secs": 7.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": true, "key": "exp: inv(x1)", "secs": 8.2}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 17.9}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 27.1}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 26.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "mul(div(x2, x3), x1)", "secs": 28.5}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.7}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "secs": 15.9}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.1}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 20.0}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 17.8}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "secs": 5.4}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 7.3}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": true, "key": "inv((c + exp(c*x1)))", "secs": 8.1}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "div(cos(add(x1, x1)), exp(c*x1))", "secs": 4.9}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "mul(cos(add(x1, x1)), exp(c*x1))", "secs": 5.2}
+{"group": "moves", "config": "-wrap", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(sq(x2), x1)", "secs": 22.3}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.9}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "secs": 8.8}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 7.8}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "secs": 9.5}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 6.8}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1)", "secs": 5.6}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1)", "secs": 5.1}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1)", "secs": 5.0}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "secs": 8.3}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 14.8}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 15.0}
+{"group": "moves", "config": "-wrap", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "exp: ln(x1) + ln(x2)", "secs": 14.6}
