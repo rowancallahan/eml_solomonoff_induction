@@ -111,8 +111,9 @@ class Model:
         mu = np.exp(np.minimum(eta, 700)) if top else eta
         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
         return np.where(np.isfinite(r), r, s.big)
+    eb = False  # the search runs at g = N (flat once rss / zz < 1 / N: it stops instead of chasing approximants of clean data); rescore() switches to the empirical-Bayes g
     def g(s, q, d):  # local empirical-Bayes g: argmax_g of the g-prior evidence at residual fraction q = rss / zz (g = N cannot tell fits apart once q < 1 / N), capped at GMAX
-        return np.clip(((s.N - 1 - d) - (s.N - 1) * q) / (q * np.maximum(d, 1) + 1e-300), 0, GMAX)
+        return np.clip(((s.N - 1 - d) - (s.N - 1) * q) / (q * np.maximum(d, 1) + 1e-300), 0, GMAX) if s.eb else s.N + 0 * q
     def lev(s, rss, d, g=None):  # d = number of collapsed reals besides the intercept (b's + free constants)
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
         g = s.g(rss / s.zz, d) if g is None else g; return s.c0 + (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * rss / s.zz)
@@ -156,6 +157,10 @@ class Model:
                 if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees) - LN2 * sum(CR - CF + rat_bits(r) for _, r in fix), v, fix)  # a coefficient is free (3/4, inside the 1 bit per root) or rational (1/4)
         return s.cache[k]
+    def rescore(s):  # after the search: every scored free-form state at the empirical-Bayes g (same optimum, the evidence at its rss; no refit) -> the MAP, for polish
+        s.eb, old, s.cache = True, [t for t in s.cache.values() if not t.fix and np.isfinite(t.lev)], {}
+        for t in old: K = len(t.trees); r = s.res(t.top, s.design(t.trees, t.v[1 + K:]) @ t.v[:1 + K]); s.cache[t.top, t.trees] = State(t.top, t.trees, s.lev(r @ r, len(t.v) - 1), t.lpr, t.v)
+        return max(s.cache.values(), key=lambda t: t.lp)
     def polish(s, st):
         """Greedy on exact scores: a free constant -> a nearby small rational or its node dropped (then the class representative); a collapsed coefficient (a, b) -> a nearby small rational (a: also 0)."""
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e); near = lambda c: {r for r in {Fraction(round(c * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - c) < .05 * abs(c)}
