@@ -22,9 +22,18 @@ with the MAP the sampler finds (`python deep_moves.py diag`). "search" = truth s
 Score problems are not fixable inside the same posterior at N = 300: the prior prefers a sum of cheap roots under the exp top to one deeper root
 with inner constants, and the data cannot tell them apart. Refitting the same two structures on more data (same noise), truth − (N = 300 MAP) in nats:
 
-TBD_SCALE
+| target, noise (score runs) | N = 300 | 1000 | 3000 | 10000 |
+|---|---|---|---|---|
+| Bateman 1 % (3 runs, median) | −2.8 | +5.5 | +49 | +289 |
+| Bateman 5 % (3) | −5.2 | +2.1 | +41 | +131 |
+| Haldane 1 % (3) | −2.6 | +7.4 | +40 | +139 |
+| Haldane 5 % (3) | −6.8 | −1.8 | +6.0 | +22 |
+| relativistic 5 % (2) | −3.7 | +8.7 | +50 | +126 |
+| Planck 5 % (1) | −0.8 | +0.6 | +8.5 | +41 |
 
-So the truth overtakes these approximants between N = 1000 and N = 3000 at 1 % noise (later at 5 %). What would move the crossover to N = 300 is a
+(results/deep_mix_15_15_10_s120.jsonl, field `truth_minus_map_at_N`; the approximant is fixed at the N = 300 MAP, so this is an upper bound on the gap.)
+
+So the truth overtakes these approximants by N = 1000 at 1 % noise and by N = 1000-3000 at 5 %. What would move the crossover to N = 300 is a
 prior change (graph-v2's to decide, not done here): the Kraft charge LZ = 1.94 bits per symbol makes a 9-symbol rational 6 bits dearer than a
 6-symbol log form, and every root under the exp top gets a free coefficient for ½ ln N while a constant inside a tree pays 2 bits + ½ ln N.
 BMS / SINDy-PI get Bateman / Haldane because their hypothesis classes do not contain these approximants, not because they score them better.
@@ -56,15 +65,53 @@ match π to 0.003 on data set 0 and 0.03 on data set 1 (a state behind a rarely 
 
 ## 3. Recovery before / after
 
-TBD_TABLE
+Recoveries out of 6 on the hard targets (merged v2 11f35fc; secs = mean wall time per run, 4 runs in parallel on 4 cores).
+
+| target | v2, 40 sweeps | v2, 400 sweeps | + deep (.15, .15, .10), 120 sweeps | + deep (.04, .04, .04), 300 | + deep (.05, .12, .05), 200 |
+|---|---|---|---|---|---|
+| relativistic | 0 (16 s) | 0 (57 s) | 3 (73 s) | 4 (87 s) | 4 (118 s) |
+| Planck | 0 (15 s) | 0 (73 s) | 3 (86 s) | 1 (101 s) | 2 (148 s) |
+| competitive inhibition | 0 (12 s) | **5 (48 s)** | 2 (90 s) | 5 (95 s) | 4 (127 s) |
+| Bateman | 0 (6 s) | 0 (33 s) | 0 (35 s) | – | – |
+| Haldane | 0 (5 s) | 0 (32 s) | 0 (43 s) | – | – |
+| damped | 6 (7 s) | 6 (30 s) | 6 (41 s) | – | – |
+| distance | 6 (11 s) | 6 (30 s) | 6 (41 s) | – | – |
+
+Files: results/deep_diag.jsonl, deep_diag_long.jsonl, deep_mix_*.jsonl. The mix in brackets is the share of (deep, deep2, factor) next to v2's moves.
+
+- relativistic: 0 → 3-4 of 6 comes from the deep moves (v2 alone stays at 0 with 10x the sweeps). The 2 misses are the 5 % score runs, so 4/6 is the ceiling.
+- Planck: 0 → 1-3 of 6, not stable across mixes. 1 run is a score problem; in 2 runs (1 %, seeds 1, 2) the chains never reach the Wien-type state (v2 issue below).
+- competitive inhibition: **not** a deep-move result. graph-v2's own `inv(c + G)` wrapper and constant-wrap moves recover it 5/6 once given 400 sweeps; with the deep moves it is 2-5 of 6 at similar wall time. (An earlier message to the coordinator credited the deep moves; that was wrong.)
+- Bateman, Haldane: 0/6 either way (score problems). damped, distance: 6/6 either way.
+- Cost: a deep table is 0.05-0.15 s, so a run with the deep moves costs about as much as v2 with 3-4x the sweeps.
 
 ## 4. Full classic suite (regression check)
 
-TBD_CLASSIC
+Incomplete. v2's own moves at 400 sweeps on all 40 targets: 200 of 240 runs done when the run was stopped (seeds 0, 1 at both noise levels and seed 2 at 1 %;
+results/deep_classic_v2_s400.jsonl): 176/200 recovered, mean 47 s per run. Misses: relativistic 0/5, Planck 0/5, Haldane 0/5, Bateman 0/5, logistic 3/5,
+Hill n=3 4/5, competitive 4/5; the other 33 targets 5/5.
+The same suite **with the deep moves has not been run**, so "no regression on the full classic suite" is not shown yet. Only the 7 hard targets were run with them.
 
 ## 5. Verdict
 
-TBD_VERDICT
+- Search problems the deep moves fix: relativistic (to its ceiling of 4/6) and, unreliably, Planck (1-3 of 6).
+- Search problem v2 already fixes with more sweeps: competitive inhibition (5/6).
+- Score problems, not fixable at N = 300 inside this posterior: Bateman, Haldane (0/6), plus relativistic and Planck at 5 % in 3 runs. Baselines still win there
+  (Operon / BMS on Bateman, SINDy-PI on Haldane).
+- The moves are exact (dbcheck) but expensive, and results vary with the move mix and budget: the chains are not converged at these budgets.
+
+## Status / next / commands (paused on the coordinator's request; background runs killed)
+
+Done: diagnosis, moves, dbcheck, hard-target runs at three mixes, v2 baselines at 40 and 400 sweeps, 200/240 of the full-suite v2 baseline.
+Next, in order:
+1. Finish the full classic baseline (the last 40 runs: seed 2 at 5 %), then run the full suite with the deep moves and compare target by target:
+   `SWEEPS=400 NPROC=4 python deep_moves.py diag all > results/deep_classic_v2_s400.jsonl` (reruns all 240, ~60 min)
+   `SWEEPS=120 NPROC=4 python deep_moves.py bench all > results/deep_classic_deep_s120.jsonl` (~45-60 min; default mix .04, .08, .04 is untested as such)
+2. Fast path (coordinator's request): recovery vs wall time at 40 / 80 / 120 sweeps on the 7 hard targets, with and without the deep moves:
+   `for S in 40 80 120; do SWEEPS=$S python deep_moves.py bench > results/deep_bench_s$S.jsonl; SWEEPS=$S python deep_moves.py diag > results/deep_diag_s$S.jsonl; done`
+3. Fill sections 3-4 with those numbers and message the coordinator (`@parent`).
+Other commands: `python deep_moves.py dbcheck` (2 min); `DEEPW=deep,deep2,factor` sets the mix; `NPROC` the processes.
+Ideas not tried: a move that changes `top` together with the roots (Planck seeds 1, 2), multi-start in `state()`, cheaper tables (fewer contexts per node).
 
 ## Notes for graph-v2
 
