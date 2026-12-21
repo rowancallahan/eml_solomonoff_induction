@@ -61,3 +61,16 @@ false special term in MAP (linear + control, 160 runs): ours 0.000, lasso 1.000,
 - False positives: on linear + control (160 runs) autofe puts a false special term in the MAP 0/160 times (max false-special PIP median 0.001, 90th pct 0.005); LassoCV 160/160, STLSQ 81%. In the other truths false specials are 0-7%, except where an exp truth is mimicked (below).
 - Weak spot: exponentials. single-exp 31%, lin+exp 5%, single-exp-sat 66% exact (false special 69%, 47%, 34%). Misses are the near-equivalent alternatives above, so coefficients for these truths are wrong (single-exp coefficient RMSE median 2 = the whole term missed, vs 0.013 oracle), although held-out R² stays within 0.001-0.01 of oracle.
 - Cost: 1.6-4.9 s/run vs 0.05-0.35 s for the baselines.
+
+## Follow-up: cheaper exp prior (coordinator request)
+- (a) Snapped rational rate: not run. The true rates 0.8 = 4/5 and -0.7 = -7/10 cost 10-14 bits as rationals (`rat_bits`), more than the continuous rate's 1 + 1/2 log2 N ≈ 6 bits, so snapping cannot help these truths.
+- (b) `EXP_DISC` (bits subtracted from every exp special's price; default 0 = unchanged). Exp's depth is already 1, so re-pricing by depth gives nothing; a flat discount is what was tested.
+  Subset only (p=5; (N=1000, SNR 2) and (N=200, SNR 10); 10 seeds each = 20 runs per cell), exact / false special:
+
+| EXP_DISC | single-exp | lin+exp | control |
+|---|---|---|---|
+| 0 | 0.10 / 0.00 | 0.00 / 0.70 | 0.90 / 0.00 |
+| 3 | 0.30 / 0.00 | 0.05 / 0.35 | 0.90 / 0.00 |
+| 6 | 0.35 / 0.05 | 0.35 / 0.00 | 0.90 / 0.00 |
+
+  A 6-bit discount helps on the hard subset and keeps control at 0 false specials. Not adopted as default: this is a prior tuned on the benchmark's own exp truths, single-exp-sat, p=10 and the full 80-run grids were not rerun, and a discount of this size means a free-rate exp costs about as much as `ln x`. Needs a full rerun (all 10 truths) before changing the default.

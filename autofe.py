@@ -15,12 +15,13 @@ rat_bits = lambda r: 1 + 2 * np.log2(abs(Fraction(r).numerator) + 1) + 2 * np.lo
 lbin = lambda n, k: lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)
 DEPTH = dict(ln=1, exp=1, pow=2, prod=2, ratio=2, gauss=3)  # weighted-EML depth; 1-only depths in notes/depth_table.md
 SHRINK = False
+EXP_DISC = 0.  # bits subtracted from every exp special's price
 C_GRID, P_GRID, L2 = (-2, -1, -.5, .5, 1, 2), (-2, -1, -.5, .5, 1.5, 2, 3), log(2)
 def library(X):
     N, p = X.shape; pos = [j for j in range(p) if X[:, j].min() > 0]; L = []
     add = lambda k, v, c, b: L.append(dict(kind=k, v=v, c=c, bits=np.log2(6) + DEPTH[k] + b))
     for j in range(p):
-        for c in C_GRID: add("exp", (j,), c, np.log2(p) + 1 + .5 * np.log2(N))  # free float c: flag + BIC (not a prefix code)
+        for c in C_GRID: add("exp", (j,), c, np.log2(p) + 1 + .5 * np.log2(N) - EXP_DISC)  # free float c: flag + BIC (not a prefix code)
         add("gauss", (j,), None, np.log2(p) + rat_bits(-1) + rat_bits(2))      # exp(-1 * x^2)
     for j in pos:
         add("ln", (j,), None, np.log2(p)); [add("pow", (j,), q, np.log2(p) + rat_bits(q)) for q in P_GRID]
