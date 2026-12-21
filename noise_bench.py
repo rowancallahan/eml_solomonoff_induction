@@ -74,7 +74,8 @@ def jobs(SET, out):
     if SET == "val": R("rand", range(900000, 900200), 300); R("classic", range(900000, 900100), 300)
     print("\n".join(J))
 
-def rows(d): return [json.loads(l) for f in sorted(glob.glob(f"{d}/*.jsonl")) for l in open(f) if l.strip()]
+def rows(d): return [json.loads(l) for f in (sorted(glob.glob(f"{d}/*.jsonl")) if os.path.isdir(d) else [d]) for l in open(f) if l.strip()]  # a job directory or its concatenation
+def pack(*dirs): [open(f"results/noise_{os.path.basename(d.rstrip('/'))}.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in rows(d))) for d in dirs]
 def norm(r):  # one schema: suite, id, ok, mass, secs, snr, cov
     if r.get("suite", "").startswith("rand"): return dict(suite=r["suite"], id=str(r["seed"]), ok=bool(r["rule_strict"]), num=bool(r["rule_numeric"]), secs=r.get("rule_secs"), snr=r["snr"], fam=r["noise_family"], mass=r.get("rule_mass"), mass_fam=r.get("rule_mass_fam"), cov=r.get("rule_cov"), cov_hc3=r.get("rule_cov_hc3"), error="status" in r)
     if r["suite"] in ("sanity", "classic", "wide"): return dict(suite=r["suite"], id=str([r.get(k) for k in ("kind", "target", "p", "dense", "lvl", "nz", "seed")]), ok=bool(r.get("passed", r["recovered"])), secs=r["secs"], mass=r["mass"], mass_fam=r.get("mass_fam"), cov=r["refit"] and r["refit"]["covered90"], cov_hc3=r["refit"] and r["refit"].get("covered90_hc3"), snr=r.get("lvl", r.get("nz")))
@@ -84,7 +85,7 @@ def cal(R, k):  # Brier and ECE (5 bins) of the reported mass k against recovery
     if not len(m): return "-"
     return f"{np.mean((m - o) ** 2):.3f} / {sum(abs(o[b].mean() - m[b].mean()) * b.mean() for lo in np.arange(0, 1, .2) if (b := (m > lo) & (m <= lo + .2 + 1e-9)).any()):.3f}"
 def table(*dirs):
-    T = {os.path.basename(d.rstrip("/")): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values()))
+    T = {os.path.basename(d.rstrip("/")).replace("noise_", "").replace(".jsonl", ""): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values()))
     cv = lambda R, k: f"{np.mean(c):.3f} ({len(c)})" if (c := [x for r in R if r.get(k) for x in r[k]]) else "-"
     for suite in sorted({k[0] for t in T.values() for k in t}):
         print(f"\n### {suite}\n| variant | n | recovered | on base's rows | lost / gained vs base | Brier / ECE (state mass) | Brier / ECE (family mass) | 90% cov | 90% cov HC3 | median s | errors |\n|" + "---|" * 11)
