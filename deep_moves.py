@@ -51,48 +51,56 @@ def grow(s, v, T0):
     lin = [(("add", s, ("sc", t, float(c))), v + c * w, 1, 2 + n) for t, w, n in T0 if t != s for c in md / (np.median(np.abs(w)) + 1e-12) * np.array([-3, -1, -.3, -.1, .1, .3, 1, 3.])]
     C = A1 + fx[:3] + un(A1 + fx[3:]) + sh + un(sh, [u for u in UN if u not in ("exp", "neg")]) + un(sc(rate), [u for u in UN if u == "exp"]) + un(sc(freq), [u for u in UN if u in ("sin", "cos")]) + bi + lin
     return C, np.array([c[1] for c in C], float).reshape(len(C), len(v)), np.array([c[2] for c in C], int), np.array([c[3] for c in C], int)
-def fast(m, t, F, C, d):
-    """Fast log evidence (working response of top t, on <= SUB data rows) of the mean a + b . (rows of F) + b' * (one row of C), per row of C;  C = None: of F alone."""
-    ix, sw, wm, tc, zz = m.fs[t]; cen = lambda A: (A - (A @ wm)[..., None]) * sw; Q = np.linalg.qr(cen(F).T)[0] if len(F) else np.zeros((len(ix), 0)); r = tc - Q @ (Q.T @ tc); sc = m.W[t].zz / zz
-    if C is None: return m.pre(t, sc * (zz - r @ r), d)
-    Cc = cen(C); Cp = Cc - (Cc @ Q) @ Q.T; n2 = (Cp ** 2).sum(1)
-    return np.nan_to_num(m.pre(t, sc * (zz - r @ r + np.where(n2 > 1e-8 * (Cc ** 2).sum(1), (Cp @ r) ** 2 / n2, np.nan)), d), nan=-G.INF)
+def prep(m, t, F):  # projection onto [1, rows of F] in the working space of top t, on the <= SUB data rows used by the fast scores
+    ix, sw, wm, tc, zz = m.fs[t]; Fc = (F - (F @ wm)[..., None]) * sw; Q = np.linalg.qr(Fc.T)[0] if len(F) else np.zeros((len(ix), 0)); r = tc - Q @ (Q.T @ tc); return Q, r, zz - r @ r
+def fast(m, t, pr, C, d):
+    """Fast log evidence (working response of top t) of the mean a + b . F + b' * (one row of C), per row of C;  C = None: of a + b . F alone.  pr = prep(m, t, F)."""
+    ix, sw, wm, tc, zz = m.fs[t]; Q, r, R0 = pr; sc = m.W[t].zz / zz
+    if C is None: return m.pre(t, sc * R0, d)
+    Cc = (C - (C @ wm)[..., None]) * sw; Cp = Cc - (Cc @ Q) @ Q.T; n2 = (Cp ** 2).sum(1)
+    return np.nan_to_num(m.pre(t, sc * (R0 + np.where(n2 > 1e-8 * (Cc ** 2).sum(1), (Cp @ r) ** 2 / n2, np.nan)), d), nan=-G.INF)
+OPI = {o: i for i, o in enumerate([*G.BITS, "x", "1"])}
 @functools.lru_cache(maxsize=256)
 def table(m, st):
-    """Every neighbour of st under the deep move, as labels (root k or -1, path, new subtree or None) with fast scores `lev` and a size penalty `pen`:
+    """Every neighbour of st under the deep move, as labels (root k or -1, path, new subtree or None) with fast scores `gain` and a size penalty `pen`:
     swap: root k with the top <= DREP levels of any subtree replaced by a context (grow) around one of its sub-subtrees, or by that sub-subtree (wrap / unwrap / swap);
     add:  a new root = a leaf, a context around a leaf, or a clone of a root with free constants at another grid value (sum of exponentials);   delete: any root."""
-    if "fs" not in m.__dict__:  # the data rows used by the fast scores
-        ix = np.linspace(0, m.N - 1, min(m.N, SUB)).astype(int); m.Xs, m.fs = m.X[ix], {}
+    if "fs" not in m.__dict__:  # the data rows used by the fast scores; memo of grow()
+        ix = np.linspace(0, m.N - 1, min(m.N, SUB)).astype(int); m.Xs, m.fs, m.gm = m.X[ix], {}, {}
         for t_, W in m.W.items(): sw = W.sw[ix]; wm = sw ** 2 / (sw ** 2).sum(); r = W.tc[ix] / sw; tc = (r - r @ wm) * sw; m.fs[t_] = (ix, sw, wm, tc, tc @ tc)
     t, K, X = st.top, len(st.trees), m.Xs; it = st.items(); fz = [frz(e, iter(th)) for e, th in it]; nt = [len(th) for _, th in it]; n0 = sum(nt); F = np.array([G.ev(e, X, None) for e in fz]).reshape(K, len(X))
-    T0 = [(("x", j), X[:, j], 1) for j in range(m.p)]; T0 += [((u, a), G.U[u](w), 2) for u in UN for a, w, _ in T0]; lab, lev, nn, ks, pen, memo = [], [], [], [], [], {}
-    def add(k, q, G_, d0, n_old, n_new, extra=()):  # G_ = grow(...): contexts placed at path q of root k (k = -1: a new root); extra: one more (subtree, column)
-        C, V, nc, nd = G_
-        if extra: C, V, nc, nd = C + [extra], np.r_[V, extra[1][None]], np.r_[nc, 0], np.r_[nd, 0]
-        V = up(fz[k], q, V, X) if k >= 0 else V; ok = np.isfinite(V).all(1) & (np.abs(V).max(1, initial=0) < 1e12); n = n_new + nd[ok]; lab.extend((k, q, c[0]) for c, o in zip(C, ok) if o); nn.append(n); ks.append(np.full(ok.sum(), k))
-        lev.append(np.where((n <= NMAX) & (k >= 0 or K < KMAX), fast(m, t, np.delete(F, k, 0) if k >= 0 else F, V[ok], d0 + nc[ok]), -G.INF)); pen.append(G.LN2 * NODE * (n - n_old))
+    T0 = [(("x", j), X[:, j], 1) for j in range(m.p)]; T0 += [((u, a), G.U[u](w), 2) for u in UN for a, w, _ in T0]; pr = {k: prep(m, t, np.delete(F, k, 0)) for k in range(K)} | {-1: prep(m, t, F)}
+    blocks, lev, nn, ks, pen, nc, op = [], [], [], [], [], [], []
+    def add(k, q, G_, c0, n_old, n_new, extra=()):  # G_ = grow(...): contexts placed at path q of root k (k = -1: a new root); c0: constants of the rest of the root; extra: one more (subtree, column)
+        C, V, cn, nd = G_
+        if extra: C, V, cn, nd = C + [extra], np.r_[V, extra[1][None]], np.r_[cn, 0], np.r_[nd, 0]
+        V = up(fz[k], q, V, X) if k >= 0 else V; ok = np.isfinite(V).all(1) & (np.abs(V).max(1, initial=0) < 1e12); ix = np.flatnonzero(ok); n = n_new + nd[ix]; c = c0 + cn[ix]
+        blocks.append((k, q, C, ix)); nn.append(n); ks.append(np.full(len(ix), k)); nc.append(c); op.append([OPI[C[i][0][0]] for i in ix] if not q else np.full(len(ix), OPI[fz[k][0]])); pen.append(G.LN2 * NODE * (n - n_old))
+        lev.append(np.where((n <= NMAX) & (k >= 0 or K < KMAX), fast(m, t, pr[k], V[ix], K + (k < 0) + n0 - (nt[k] if k >= 0 else 0) + c), -G.INF))
     def gr(s):
-        if s not in memo: memo[s] = grow(s, G.ev(s, X, None), T0)
-        return memo[s]
+        if s not in m.gm:
+            if len(m.gm) > 300: m.gm.clear()
+            m.gm[s] = grow(s, G.ev(s, X, None), T0)
+        return m.gm[s]
     for k, e in enumerate(fz):
         for q in G.nodes(e):
             s = G.sub(e, q)
             for r in [r for r in G.nodes(s) if len(r) <= DREP]:
-                s2 = G.sub(s, r); add(k, q, gr(s2), K + n0 - nfl(s) + nfl(s2), len(G.nodes(e)), len(G.nodes(e)) - len(G.nodes(s)) + len(G.nodes(s2)), (s2, G.ev(s2, X, None)) if r else ())
+                s2 = G.sub(s, r); add(k, q, gr(s2), nt[k] - nfl(s) + nfl(s2), len(G.nodes(e)), len(G.nodes(e)) - len(G.nodes(s)) + len(G.nodes(s2)), (s2, G.ev(s2, X, None)) if r else ())
         if nt[k] and (V := G.variants(st.trees[k], X)):
-            add(-1, (), ([(frz(st.trees[k], iter(th)),) for _, th in V], np.array([v for v, _ in V]), np.full(len(V), nt[k]), np.full(len(V), len(G.nodes(e)) - 1)), K + 1 + n0, 0, 1)
-        lab.append((k, (), None)); nn.append([0]); ks.append([k]); lev.append([fast(m, t, np.delete(F, k, 0), None, K - 1 + n0 - nt[k])]); pen.append([-G.LN2 * NODE * len(G.nodes(e))])
-    for a, w, _ in T0[:m.p]: add(-1, (), gr(a), K + 1 + n0, 0, 1, (a, w))
-    return NS(gain=np.concatenate(lev) - fast(m, t, F, None, K + n0), pen=np.concatenate(pen), lab=lab, nn=np.concatenate(nn), k=np.concatenate(ks), it=it, fz=fz)
+            add(-1, (), ([(frz(st.trees[k], iter(th)),) for _, th in V], np.array([v for v, _ in V]), np.full(len(V), nt[k]), np.full(len(V), len(G.nodes(e)) - 1)), 0, 0, 1)
+        blocks.append((k, (), [(None,)], [0])); nn.append([0]); ks.append([k]); nc.append([0]); op.append([-1]); lev.append([fast(m, t, pr[k], None, K - 1 + n0 - nt[k])]); pen.append([-G.LN2 * NODE * len(G.nodes(e))])
+    for a, w, _ in T0[:m.p]: add(-1, (), gr(a), 0, 0, 1, (a, w))
+    cat = np.concatenate; return NS(gain=cat(lev) - fast(m, t, pr[-1], None, K + n0), pen=cat(pen), blocks=blocks, off=np.cumsum([0] + [len(b[3]) for b in blocks]), nn=cat(nn), k=cat(ks), nc=cat(nc), op=cat(op), it=it, fz=fz)
 def lw(T, beta, pen=1):  # pen = 1: locally balanced, sqrt of the (fast, tempered) posterior ratio;  pen = 0: greedy on the fit (swaps do not pay for size, adds / deletes do)
     return (beta * T.gain - T.pen) / 2 if pen else beta * T.gain - np.where((T.k < 0) | (T.nn == 0), T.pen, 0) / 2
 def build(T, i):  # items of the state that label i of table T proposes
-    k, q, c = T.lab[i]; return [x for j, x in enumerate(T.it) if j != k] + ([split(G.sub(T.fz[k], q, c) if k >= 0 else c)] if c else [])
-def qto(st, T, tgt, beta, pen=1):  # log prob that the deep proposal at st gives tgt: sum over every label that builds it (found by root and node count, then built)
+    b = int(np.searchsorted(T.off, i, "right")) - 1; k, q, C, ix = T.blocks[b]; c = C[ix[i - T.off[b]]][0]
+    return [x for j, x in enumerate(T.it) if j != k] + ([split(G.sub(T.fz[k], q, c) if k >= 0 else c)] if c else [])
+def qto(st, T, tgt, beta, pen=1):  # log prob that the deep proposal at st gives tgt: sum over every label that builds it (found by root, size, constants, top node; then built)
     a, b = Counter(st.trees), Counter(tgt.trees); rem, new = list((a - b).elements()), list((b - a).elements()); w = lw(T, beta, pen)
     if len(rem) > 1 or len(new) > 1 or not rem + new or st.top != tgt.top: return -G.INF
-    ok = np.isin(T.k, [k for k, e in enumerate(st.trees) if e in rem] or [-1]) & (T.nn == (len(G.nodes(new[0])) if new else 0)) & np.isfinite(w)
+    ok = np.isin(T.k, [k for k, e in enumerate(st.trees) if e in rem] or [-1]) & np.isfinite(w) & ((T.nn == len(G.nodes(new[0]))) & (T.nc == G.nth(new[0])) & (T.op == OPI[new[0][0]]) if new else T.nn == 0)
     idx = [i for i in np.flatnonzero(ok) if sorted(e for e, _ in build(T, i)) == sorted(tgt.trees)]; return logsumexp(w[idx]) - logsumexp(w) if idx else -G.INF
 def pair(m, st, side):  # the partner of st if st is the `side` (1: log form, 0: product form) of a valid factor pair, else None
     y = partner(m, st) if st.top == side else None; return y if y is not None and y.lev > -G.INF and partner(m, y) is st else None
