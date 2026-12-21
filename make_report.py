@@ -7,7 +7,7 @@ COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-E
             autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="susieR L=10\n[ref pkg]", susier_Lp="susieR L=p/10\n[ref pkg]", susier_pairs="susieR+pairs\n[ref pkg]", boom="BoomSpikeSlab\n[ref pkg]",
             **{f"g_{v}": f"gram:{v}" for v in "base eml flat pure pure0 std noconst".split()})
 VARIANTS = [m for m in COLS if m.startswith("g_")]; REF = ["pysr", "sissopp", "susier", "susier_Lp", "susier_pairs", "boom"]  # other baseline columns are our ports (fm_*.py / classic_*.py)
-SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench", "odd", "poisson"]
+SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench", "odd", "poisson", "nguyen", "sindy-rhs", "N3finemap"]
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 
 subprocess.run(["git", "fetch", "origin"], check=True, capture_output=True)
@@ -19,6 +19,7 @@ def rows(name, prefer=None):
     d = FILES.get(name, {}); t = d[prefer] if prefer in d else (d[[b for b in BRANCHES if b in d][-1]] if d else "")
     return [json.loads(l) for l in t.splitlines() if l.strip()]
 
+J = lambda b, f: [json.loads(l) for l in sh("git", "show", f"origin/{b}:results/{f}").splitlines() if l.strip()]
 R = []  # (suite, case, method, recovered, secs)
 add = lambda s, c, m, rec, secs: R.append((s, c, m, float(rec), np.nan if secs is None else secs))
 for r in rows("unified_classic.jsonl", "graph-model"): add("classic", r["target"], "old", r["recovered"], r["secs"])
@@ -53,12 +54,15 @@ for f in sorted(FILES):
 for r in ([] if "v2_odd.jsonl" in FILES else rows("fm_tabpfn_odd_v2.jsonl", "bl-tabpfn")): add("odd", r["target"], "v2", r["recovered_v2"], r["secs_v2"])
 for r in rows("fm_tabpfn_odd.jsonl", "bl-tabpfn"): add("odd", r["target"], "lasso", r["recovered_lasso"], r["secs_lasso"])
 for r in rows("poisson.jsonl", "poisson"): add("poisson", r["truth"], "v2", r["eml_ok"], r["eml_secs"])
-FIN = {u: J_ for u in ("classic", "odd") for J_ in [[json.loads(l) for l in sh("git", "show", f"origin/fast-path:results/final_{u}.jsonl").splitlines() if l.strip()]]}
-for u, rs in FIN.items():
-    for r in rs: add(u, r["target"], "v2", r["recovered"], r["secs"])  # graph-v2 merged with fast-path 65bad79 (merge fbadc8b), final rows
+PB = lambda f: J("paper-benchmarks", f)  # paper-benchmarks: Nguyen (numeric criterion for every method), SINDy right-hand sides, N3finemapping
+for f_, m in [("paper_nguyen_v2", "v2"), ("paper_nguyen_pysr", "pysr"), ("paper_nguyen_operon30mse", "operon"), ("paper_nguyen_gplearn", "gplearn")]:
+    for r in PB(f_ + ".jsonl"): add("nguyen", r["target"], m, r["numeric_ok"] if m == "v2" else r["recovered"], r["secs"])
+for r in PB("paper_sindy.jsonl"): add("sindy-rhs", r["target"], "v2", r["numeric_ok"], r["secs"])
+for r in PB("paper_susie.jsonl"):
+    if r["method"] in ("v2", "susier", "boom"): add("N3finemap", f"trait {r['trait']}", r["method"], r["exact"], r["secs"])
 V2 = {}
 for f in sorted(FILES):
-    if f.startswith("v2_") and not re.search(r"_[0-9a-f]{7}\.jsonl$", f) and f not in ("v2_classic.jsonl", "v2_odd.jsonl"):  # classic / odd come from the fast-path final_* rows below
+    if f.startswith("v2_") and not re.search(r"_[0-9a-f]{7}\.jsonl$", f):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
 R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se")]  # not requested columns
@@ -139,7 +143,6 @@ LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json"
 flag = [f.split("/")[-1] for f in sh("git", "ls-tree", "-r", "--name-only", "origin/graph-model", "results/graph_models/").split()
         if json.loads(sh("git", "show", f"origin/graph-model:{f}")).get("assume_holds_on_box") is False]
 lean = f"{sum(r['ok'] for r in LE)}/{len(LE)} exported graphs Lean-certified; `assume_holds_on_box=false` on {len(flag)}: {', '.join(flag) or 'none'}"
-J = lambda b, f: [json.loads(l) for l in sh("git", "show", f"origin/{b}:results/{f}").splitlines() if l.strip()]
 maj = lambda xs: collections.Counter(xs).most_common(1)[0][0]
 def cause_v2(r): return "tie" if abs(r["d_lp_rerun"]) < .05 else "search" if r["d_lp_rerun"] > 0 else ("prior" if r["d_lev_rerun"] >= 0 else "likelihood")
 CAUSE = {}  # (suite, case) -> majority cause over the diagnosed misses (score-gap notes of graph-ablation / autofe)
@@ -184,22 +187,19 @@ for r in rows("fm_linreg.jsonl", "baselines"): fp[r["method"]].append(r["fp"])
 for r in rows("linreg_ours.jsonl", "graph-linear"): fp["graph (linreg sampler)"].append(r["fp"])
 t_fp = md(["method", "runs", "mean false positives", "frac runs with 0 FP"], [[m, len(v), f"{np.mean(v):.2f}", f"{np.mean(np.array(v) == 0):.2f}"] for m, v in sorted(fp.items())])
 v2 = sorted({s for s in SUITES if tot(s, "v2")})
-MERGE = "fbadc8b"; sh("git", "merge-base", "--is-ancestor", MERGE, "origin/graph-v2")  # fails loudly if the merge is not on graph-v2
-SRC = {u: sh("git", "log", "origin/graph-v2", "-1", "--format=%h", "--", f"results/v2_{u}.jsonl").strip() for u in "wide autofe linreg single ode".split()}
-FS = [json.loads(l) for l in sh("git", "show", "origin/fast-path:results/final_sanity.jsonl").splitlines() if l.strip()]; FG = J("fast-path", "final_gap.jsonl")
-head_rows = [["sanity", f"{sum(r['recovered'] for r in FS)}/{len(FS)}", "fast-path results/final_sanity.jsonl", "current"],
-             ["classic", "%d/%d" % tot("classic", "v2"), "fast-path results/final_classic.jsonl", "current"], ["odd", "%d/%d" % tot("odd", "v2"), "fast-path results/final_odd.jsonl", "current"],
-             ["9 search misses (gap)", f"{sum(r['recovered'] for r in FG)}/{len(FG)}", "fast-path results/final_gap.jsonl", "current"]] \
-          + [[u, "%d/%d" % tot(u, "v2"), f"graph-v2 results/v2_{u}.jsonl @ {SRC[u]}", "rerun pending"] for u in SRC]
-HEAD = MERGE
+HEAD = sh("git", "log", "origin/graph-v2", "-1", "--format=%h").strip(); CODE = "fbadc8b"; sh("git", "merge-base", "--is-ancestor", CODE, "origin/graph-v2")  # fails loudly if the code commit is not on graph-v2
+SRC = {u: sh("git", "log", "origin/graph-v2", "-1", "--format=%h", "--", f"results/v2_{u}.jsonl").strip() for u in "sanity classic wide autofe linreg single ode odd".split()}
+V2S = rows("v2_sanity.jsonl"); FG = J("fast-path", "final_gap.jsonl")
+head_rows = [[u, "%d/%d" % tot(u, "v2") if u != "sanity" else f"{sum(bool(r['recovered']) for r in V2S)}/{len(V2S)}", f"graph-v2 results/v2_{u}.jsonl @ {SRC[u]}", "current" if SRC[u] == HEAD else "stale"] for u in SRC] \
+          + [["9 search misses (gap)", f"{sum(r['recovered'] for r in FG)}/{len(FG)}", "fast-path results/final_gap.jsonl", "(fast-path)"]]
 t_head = md(["suite", "graph-v2 recovered", "source", "status"], head_rows)
 txt = f"""# One EML graph model vs the specialised pipelines (auto-generated by `make_report.py`)
 
-**Headline: graph-v2 `{HEAD}`** (merge of fast-path `65bad79`: scoring fixes A + B, fast path and deep moves; RSS about 0.5 GB). Sanity, classic, odd and the 9-miss gap come from the fast-path `final_*` rows; the other suites are from earlier graph-v2 commits and marked "rerun pending".
+**Headline: graph-v2 `{HEAD}`** (code `{CODE}`: scoring fixes A + B, fast path and deep moves; RSS about 0.5 GB). Every suite below is read from `results/v2_*.jsonl` on that commit, so all rows come from one code version.
 
 {t_head}
 
-Earlier measurement of the deep moves (fast-path `bc7cca9`, `notes/deep_lines.md`): classic 211/240 with them against 207/240 without, at +55% wall time; 7 runs gained and 4 lost, so part of the difference is search noise. The final rows above are the 212/240 configuration.
+Earlier measurement of the deep moves (fast-path `bc7cca9`, `notes/deep_lines.md`): classic 211/240 with them against 207/240 without, at +55% wall time; 7 runs gained and 4 lost, so part of the difference is search noise. 
 
 **Setup.** Same suites, several methods; a cell is "recovered runs / runs". Branches read: {', '.join(BRANCHES)}. Baseline columns are our ports (fm_*.py, classic_*.py) unless marked [ref pkg] (the reference packages from bl-ref); `gram:*` columns are grammar-ablation variants of our own model, excluded from 'where we lose'. Blank = not run; settings (seeds, noise) differ per suite, so compare within a row.
 graph-v2 status: {"results for " + ", ".join(v2) if v2 else "none yet"}. Its linreg cells come from `v2_linreg.jsonl` when present (otherwise the graph-linear sampler). srbench / grammar-ablation results are not yet included (no `srb_*` / `gram_*` jsonl pushed). Hand-check figure: `figures/unified_recovery_ugly.png`.
@@ -250,7 +250,7 @@ Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = m
 
 {t_lose}
 
-See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).
+Paper benchmarks (paper-benchmarks): Nguyen 1-12 uses the numeric criterion (Operon column = MSE-selected model, 7/36; its default MDL selection gets 0/36) (max error < 1% of the range on a noiseless grid) for every method; graph-v2's strict structure criterion on the same runs is lower (10/36 in the note). SINDy rows are graph-v2 only. N3finemap: exact support, 3 causal SNPs per trait; no method gets it on either trait.\n\nSee also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).
 """
 open("notes/SUMMARY.md", "w").write(txt)
 print(txt)

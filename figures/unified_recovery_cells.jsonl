@@ -1,3 +1,9 @@
+{"suite": "N3finemap", "case": "trait 0", "method": "boom", "rec": 0.0, "n": 1}
+{"suite": "N3finemap", "case": "trait 0", "method": "susier", "rec": 0.0, "n": 1}
+{"suite": "N3finemap", "case": "trait 0", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "N3finemap", "case": "trait 1", "method": "boom", "rec": 0.0, "n": 1}
+{"suite": "N3finemap", "case": "trait 1", "method": "susier", "rec": 0.0, "n": 1}
+{"suite": "N3finemap", "case": "trait 1", "method": "v2", "rec": 0.0, "n": 1}
 {"suite": "autofe", "case": "control", "method": "g_base", "rec": 1.0, "n": 6}
 {"suite": "autofe", "case": "control", "method": "g_eml", "rec": 3.0, "n": 6}
 {"suite": "autofe", "case": "control", "method": "g_flat", "rec": 1.0, "n": 6}
@@ -976,7 +982,55 @@
 {"suite": "linreg", "case": "p500_n50_int", "method": "susier", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "susier_Lp", "rec": 0.0, "n": 5}
 {"suite": "linreg", "case": "p500_n50_int", "method": "susier_pairs", "rec": 0.0, "n": 5}
-{"suite": "linreg", "case": "p500_n50_int", "method": "v2", "rec": 0.0, "n": 5}
+{"suite": "linreg", "case": "p500_n50_int", "method": "v2", "rec": 3.0, "n": 5}
+{"suite": "nguyen", "case": "nguyen1", "method": "gplearn", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen1", "method": "operon", "rec": 2.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen1", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen1", "method": "v2", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen10", "method": "gplearn", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen10", "method": "operon", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen10", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen10", "method": "v2", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen11", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen11", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen11", "method": "pysr", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen11", "method": "v2", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen12", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen12", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen12", "method": "pysr", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen12", "method": "v2", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen2", "method": "gplearn", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen2", "method": "operon", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen2", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen2", "method": "v2", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen3", "method": "gplearn", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen3", "method": "operon", "rec": 1.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen3", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen3", "method": "v2", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen4", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen4", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen4", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen4", "method": "v2", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen5", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen5", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen5", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen5", "method": "v2", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen6", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen6", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen6", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen6", "method": "v2", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen7", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen7", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen7", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen7", "method": "v2", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen8", "method": "gplearn", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen8", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen8", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen8", "method": "v2", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen9", "method": "gplearn", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen9", "method": "operon", "rec": 0.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen9", "method": "pysr", "rec": 3.0, "n": 3}
+{"suite": "nguyen", "case": "nguyen9", "method": "v2", "rec": 3.0, "n": 3}
 {"suite": "odd", "case": "3lin+2inter", "method": "lasso", "rec": 0.0, "n": 2}
 {"suite": "odd", "case": "3lin+2inter", "method": "v2", "rec": 2.0, "n": 2}
 {"suite": "odd", "case": "exp(.5x1)+x2x3", "method": "lasso", "rec": 0.0, "n": 2}
@@ -1017,6 +1071,15 @@
 {"suite": "poisson", "case": "mm", "method": "v2", "rec": 0.0, "n": 6}
 {"suite": "poisson", "case": "sp50a", "method": "v2", "rec": 2.0, "n": 6}
 {"suite": "poisson", "case": "sp50b", "method": "v2", "rec": 3.0, "n": 6}
+{"suite": "sindy-rhs", "case": "lorenz: dx0/dt = 10*(x1-x0)", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "lorenz: dx1/dt = x0*(28-x2)-x1", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "lorenz: dx2/dt = x0*x1-8/3*x2", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "lotka_volterra: dx0/dt = x0-0.5*x0*x1", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "lotka_volterra: dx1/dt = 0.25*x0*x1-x1", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "michaelis_menten: dx0/dt = -0.6*x0/(0.3+x0)", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "roessler: dx0/dt = -x1-x2", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "roessler: dx1/dt = x0+0.2*x1", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "sindy-rhs", "case": "roessler: dx2/dt = 0.2+x2*(x0-5.7)", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "1/x", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "1/x", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "T4a (7 nodes)", "method": "old", "rec": 0.0, "n": 1}
@@ -1040,7 +1103,7 @@
 {"suite": "single", "case": "e-ln(x)", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "e-ln(x)", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "exp(-exp(x))", "method": "old", "rec": 0.0, "n": 1}
-{"suite": "single", "case": "exp(-exp(x))", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "single", "case": "exp(-exp(x))", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "exp(-x)", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "exp(-x)", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "exp(exp(x))", "method": "old", "rec": 0.0, "n": 1}
@@ -1055,11 +1118,11 @@
 {"suite": "single", "case": "ln(x)", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "x", "method": "old", "rec": 1.0, "n": 1}
 {"suite": "single", "case": "x", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_10_19", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "bms", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_10_19", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_10_19", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_10_19", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_10_19", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_10_19", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_12_43", "method": "bms", "rec": 1.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_12_43", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_12_43", "method": "macro", "rec": 1.0, "n": 1}
@@ -1067,10 +1130,10 @@
 {"suite": "srbench", "case": "feynman_III_13_18", "method": "bms", "rec": 1.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_13_18", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_13_18", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_14_14", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_14_14", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_14_14", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_14_14", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_14_14", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_15_12", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_15_12", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_15_12", "method": "operon", "rec": 0.0, "n": 1}
@@ -1078,10 +1141,11 @@
 {"suite": "srbench", "case": "feynman_III_15_14", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_15_14", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_15_14", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_15_27", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_15_27", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_15_27", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_15_27", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_15_27", "method": "v2", "rec": 1.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_17_37", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_17_37", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_17_37", "method": "macro", "rec": 0.0, "n": 1}
@@ -1089,20 +1153,21 @@
 {"suite": "srbench", "case": "feynman_III_19_51", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_19_51", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_19_51", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_21_20", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_21_20", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_21_20", "method": "operon", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_21_20", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_21_20", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_21_20", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_21_20", "method": "v2", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_32", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_32", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_32", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_33", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_33", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_33", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_7_38", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_7_38", "method": "bms", "rec": 1.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_7_38", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_7_38", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_7_38", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_III_7_38", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_III_7_38", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_7_38", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_III_7_38", "method": "v2", "rec": 1.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_8_54", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_8_54", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_8_54", "method": "macro", "rec": 0.0, "n": 1}
@@ -1110,11 +1175,11 @@
 {"suite": "srbench", "case": "feynman_III_9_52", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_9_52", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_9_52", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_10_9", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_10_9", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_10_9", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_10_9", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_10_9", "method": "v2", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "v2", "rec": 1.0, "n": 2}
 {"suite": "srbench", "case": "feynman_II_11_20", "method": "bms", "rec": 1.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_20", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_20", "method": "macro", "rec": 0.0, "n": 1}
@@ -1123,166 +1188,171 @@
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_28", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_28", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_28", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_28", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_28", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_II_11_3", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_11_3", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_3", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_13_23", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_13_23", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_13_23", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_13_23", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_13_23", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_15_5", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_15_5", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_15_5", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_15_5", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_27_16", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_27_16", "method": "gplearn", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_27_16", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_27_16", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_27_16", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_11", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_11", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_11", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_11", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_11", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_29b", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_29b", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_29b", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_34_29b", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_35_21", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_35_21", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_35_21", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_35_21", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_38_14", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_38_14", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_38_14", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_38_14", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_38_14", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_4_23", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_4_23", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_4_23", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_4_23", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_4_23", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_6_15b", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_6_15b", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_13_23", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_13_23", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_13_23", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_13_23", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_13_23", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_15_5", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_15_5", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_15_5", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_15_5", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_27_16", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_27_16", "method": "gplearn", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_27_16", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_27_16", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_27_16", "method": "v2", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_11", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_11", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_11", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_11", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_11", "method": "v2", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_29b", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_29b", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_29b", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_34_29b", "method": "v2", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_35_21", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_35_21", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_35_21", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_35_21", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_38_14", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_38_14", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_38_14", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_38_14", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_38_14", "method": "v2", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_4_23", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_4_23", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_4_23", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_4_23", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_4_23", "method": "v2", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_6_15b", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_II_6_15b", "method": "gplearn", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_II_6_15b", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_II_6_15b", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_6_15b", "method": "operon", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_II_6_15b", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_10_7", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_10_7", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_10_7", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_10_7", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_10_7", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_11", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_11", "method": "gplearn", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_11", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_11", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_11", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_5", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_5", "method": "gplearn", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_5", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_5", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_12_5", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_14_3", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_14_3", "method": "gplearn", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_14_3", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_14_3", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_14_3", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_15_3t", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_15_3t", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_15_3t", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_15_3t", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_18_12", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_18_12", "method": "gplearn", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_18_12", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_18_12", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_18_12", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_24_6", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_10_7", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_10_7", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_10_7", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_10_7", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_10_7", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_11", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_11", "method": "gplearn", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_11", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_11", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_11", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_5", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_5", "method": "gplearn", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_5", "method": "macro", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_5", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_12_5", "method": "v2", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_14_3", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_14_3", "method": "gplearn", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_14_3", "method": "macro", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_14_3", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_14_3", "method": "v2", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_15_3t", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_15_3t", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_15_3t", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_15_3t", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_18_12", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_18_12", "method": "gplearn", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_18_12", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_18_12", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_18_12", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_24_6", "method": "bms", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_I_24_6", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_24_6", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_24_6", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_24_6", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_27_6", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_27_6", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_27_6", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_30_3", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_24_6", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_24_6", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_24_6", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_27_6", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_27_6", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_27_6", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_27_6", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_27_6", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_30_3", "method": "bms", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_I_30_3", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_30_3", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_30_3", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_30_3", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_32_5", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_32_5", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_32_5", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_32_5", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_34_27", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_34_27", "method": "macro", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_34_27", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_34_27", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_38_12", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_38_12", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_38_12", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_38_12", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_38_12", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_39_22", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_39_22", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_39_22", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_39_22", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_43_16", "method": "bms", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_43_16", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_43_16", "method": "operon", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_43_16", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_44_4", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_44_4", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_44_4", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_44_4", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_50_26", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_50_26", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_50_26", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_50_26", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_6_2b", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_6_2b", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_6_2b", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_I_6_2b", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_1", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_1", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_1", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_1", "method": "v2", "rec": 1.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_12", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_12", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_12", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_12", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_15", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_15", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_15", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_15", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_15", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_18", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_18", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_18", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_18", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_18", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_20", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_20", "method": "gplearn", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_20", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_20", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_20", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_5", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_5", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_5", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_5", "method": "v2", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_8", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_8", "method": "macro", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_8", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "feynman_test_8", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_30_3", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_30_3", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_30_3", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_32_5", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_32_5", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_32_5", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_32_5", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_32_5", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_34_27", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_34_27", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_34_27", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_34_27", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_34_27", "method": "v2", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_38_12", "method": "bms", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_38_12", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_38_12", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_38_12", "method": "operon", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_38_12", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_39_22", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_39_22", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_39_22", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_39_22", "method": "v2", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_43_16", "method": "bms", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_43_16", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_43_16", "method": "operon", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_43_16", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_44_4", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_44_4", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_44_4", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_44_4", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_50_26", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_50_26", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_50_26", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_50_26", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_6_2b", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_I_6_2b", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_6_2b", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_6_2b", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_I_6_2b", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_1", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_1", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_test_1", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_1", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_1", "method": "v2", "rec": 2.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_12", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_12", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_12", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_12", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_15", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_15", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_15", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_15", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_15", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_18", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_18", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_18", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_18", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_18", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_20", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_20", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_20", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_20", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_20", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_5", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_5", "method": "macro", "rec": 1.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_5", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_5", "method": "v2", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_8", "method": "bms", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_8", "method": "macro", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_8", "method": "operon", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "feynman_test_8", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_bacres1", "method": "bms", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "strogatz_bacres1", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_bacres1", "method": "macro", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_bacres1", "method": "operon", "rec": 0.0, "n": 1}
-{"suite": "srbench", "case": "strogatz_bacres1", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_bacres1", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_bacres2", "method": "bms", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_bacres2", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_bacres2", "method": "operon", "rec": 0.0, "n": 1}
@@ -1325,9 +1395,25 @@
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow1", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow1", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow2", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow2", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow2", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow2", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_shearflow2", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp1", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp1", "method": "macro", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp1", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp1", "method": "v2", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp2", "method": "bms", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp2", "method": "gplearn", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp2", "method": "macro", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp2", "method": "operon", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "strogatz_vdp2", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_base", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_eml", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_flat", "rec": 6.0, "n": 6}
@@ -1346,7 +1432,7 @@
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_pure0", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "g_std", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "old", "rec": 3.0, "n": 6}
-{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "v2", "rec": 5.0, "n": 6}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "v2", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "Gaussian exp(-x^2/2)", "method": "wide", "rec": 5.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_base", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_eml", "rec": 0.0, "n": 6}
@@ -1356,7 +1442,7 @@
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_pure0", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "g_std", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "old", "rec": 0.0, "n": 6}
-{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "v2", "rec": 0.0, "n": 6}
+{"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "v2", "rec": 1.0, "n": 6}
 {"suite": "wide", "case": "I.10.7 m0/sqrt(1-v^2/c^2)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_base", "rec": 4.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_eml", "rec": 1.0, "n": 6}
@@ -1366,7 +1452,7 @@
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_pure0", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "old", "rec": 3.0, "n": 6}
-{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "v2", "rec": 4.0, "n": 6}
+{"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "v2", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.12.2 Coulomb q1 q2/(4 pi eps r^2)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_base", "rec": 2.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_eml", "rec": 0.0, "n": 6}
@@ -1376,7 +1462,7 @@
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_pure0", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "g_std", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "old", "rec": 0.0, "n": 6}
-{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "v2", "rec": 3.0, "n": 6}
+{"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.13.12 G m1 m2 (1/r2 - 1/r1)", "method": "wide", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_base", "rec": 3.0, "n": 6}
 {"suite": "wide", "case": "I.34.8 q v B/p", "method": "g_eml", "rec": 0.0, "n": 6}
