@@ -142,7 +142,14 @@ def cause_v2(r): return "tie" if abs(r["d_lp_rerun"]) < .05 else "search" if r["
 CAUSE = {}  # (suite, case) -> majority cause over the diagnosed misses (score-gap notes of graph-ablation / autofe)
 for t in {r["target"] for r in J("graph-ablation", "score_gap_v2.jsonl")}: CAUSE["classic", t] = maj([cause_v2(r) for r in J("graph-ablation", "score_gap_v2.jsonl") if r["target"] == t])
 for t in {r["truth"] for r in J("autofe", "score_gap_autofe.jsonl")}: CAUSE["autofe", t] = maj([r.get("kind", "out of grammar") for r in J("autofe", "score_gap_autofe.jsonl") if r["truth"] == t])
-for l in lose: l.append(CAUSE.get((l[0], [c for s_, c in rowlist if s_ == l[0] and c.startswith(l[1][:50])][0]), "not diagnosed"))
+NSR = J("graph-ablation", "n_scaling_v2.jsonl")
+def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered
+    r = [x for x in NSR if t.startswith(x["eq"])]
+    if not r: return ""
+    n = max(x["N"] for x in r); r = [x for x in r if x["N"] == n]; d = [x["d_lp"] for x in r if np.isfinite(x["d_lp"])]
+    return f"; search at large N (N={n}, median d_lp {np.median(d):+.1f}, {sum(x['recovered'] for x in r)}/{len(r)} recovered)" if d and np.median(d) > 0 and not all(x["recovered"] for x in r) else ""
+for l in lose: l.append(CAUSE.get((l[0], [c for s_, c in rowlist if s_ == l[0] and c.startswith(l[1][:50])][0]), "not diagnosed")
+          + (big_n(l[1]) if l[0] == "classic" else ""))
 t_lose = md(["suite", "case", "v2", "best baseline", "which", "cause (score-gap)"], lose) if lose else "none"
 # stress: exact-support recovery under a perturbed generator (stress branch; p100 + p500_n50 pooled)
 ST = J("stress", "stress.jsonl") + [dict(r, method="v2 (domain rule)") for f in ("stress_rule.jsonl", "stress_rule_pos.jsonl") for r in J("stress", f)]
@@ -194,7 +201,7 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 
 {t_fp}
 
-## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right?\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Where we lose
+## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right? **Pre-fix numbers** (g = N evidence, equivalent graphs counted separately). After the fix in calibration `de10e70` (Zellner-Siow, snapped/free forms of one structure merged; `notes/structure_mass.md`): Brier 0.080, ECE 0.096 (pre-fix state mass: Brier 0.131, ECE 0.159), copied from that note, not recomputed here.\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Where we lose
 Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Only classic equations and autofe cells were diagnosed.
 
 {t_lose}

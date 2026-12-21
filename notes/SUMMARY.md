@@ -121,7 +121,7 @@ Exact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain ru
 | outliers+pos |  |  |  |  |  | 6/10 |
 
 ## Calibration of the structure posterior (calibration branch)
-Does the reported posterior mass of the MAP structure track how often it is exactly right?
+Does the reported posterior mass of the MAP structure track how often it is exactly right? **Pre-fix numbers** (g = N evidence, equivalent graphs counted separately). After the fix in calibration `de10e70` (Zellner-Siow, snapped/free forms of one structure merged; `notes/structure_mass.md`): Brier 0.080, ECE 0.096 (pre-fix state mass: Brier 0.131, ECE 0.159), copied from that note, not recomputed here.
 
 | reported mass | runs | mean mass | fraction recovered |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = m
 
 | suite | case | v2 | best baseline | which | cause (score-gap) |
 |---|---|---|---|---|---|
-| classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior |
+| classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior; search at large N (N=10000, median d_lp +16.9, 0/6 recovered) |
 | classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | not diagnosed |
 | classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.50 | pysr | prior |
 | classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro | tie |
