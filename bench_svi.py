@@ -5,7 +5,7 @@ usage: python bench_svi.py sanity|classic > results/svi_SUITE.jsonl     (SVI-sna
 SVI snap = argmax of the guide, then greedy backward elimination of roots on the exact live-marginal log posterior (graph_eml.lm);
 every number reported is the exact graph_eml score / refit of the snapped graph, never the relaxed ELBO."""
 import sys, json, time, re, subprocess, resource, itertools, numpy as np
-import graph_eml as G, svi_graph as S
+import graph_eml as G, svi_graph as S, bench_linreg as L
 W, EMIT = (6, 3), lambda row: print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 
 def graph(X, y, fam, widths, kmax, big=False):  # big: skip the p x p Gram matrix (only the pair move of the MCMC needs it)
@@ -78,6 +78,25 @@ def lasso(ps=(100, 1000, 10000, 50000), seeds=(0, 1, 2), N=300):  # baseline on 
         t = time.time(); f = set(map(int, np.flatnonzero(LassoCV(cv=3, alphas=30).fit(X, y).coef_)))
         EMIT(dict(suite="lasso", p=p, seed=seed, k_true=k, tp=len(f & true), fp=len(f - true), secs=time.time() - t))
 
+def est(g, X, y, p):  # coefficients of the snapped graph: refit y on the linear roots (+ the first mul(x_a, x_b) root), for bench_linreg.score
+    lin, prod = [], []
+    for v, u in g.R:
+        e = g.expr(v, u); a, b = re.fullmatch(r"(?:neg\()?x(\d+)\)?", e), re.fullmatch(r"mul\(x(\d+), x(\d+)\)", e)
+        if a: lin.append(int(a[1]) - 1)
+        if b: prod.append((int(b[1]) - 1, int(b[2]) - 1))
+    lin = sorted(set(lin)); c = np.linalg.lstsq(np.column_stack([np.ones(len(y))] + [X[:, j] for j in lin] + [X[:, i] * X[:, j] for i, j in prod[:1]]), y, rcond=None)[0]
+    bh = np.zeros(p); bh[lin] = c[1:1 + len(lin)]; return bh, (prod[0] + (c[-1],) if prod else None)
+
+def reg(p, seed, N=2000, k=None, inter=False, mc=True, steps=2000, nsvi=300):
+    """bench_linreg regime: SVI on the first nsvi rows (cost), snap + prune scored on all N; then SVI-init + MCMC (20 sweeps, 1 chain) if mc."""
+    X, y, _, _, beta, gamma = L.sim(p, seed, N, k, inter, Nt=10); K = int((beta != 0).sum()) + 3; W2 = (8, 4); ex = dict(suite="linreg", p=p, seed=seed, N=N, inter=inter)
+    gs = graph(X[:nsvi], y[:nsvi], "gaussian", W2, K, big=True); t = time.time(); st, _, _ = S.fit(gs, y[:nsvi], K=K, steps=steps, m=None if p <= 250 else 2048, seed=seed)
+    gf = graph(X, y, "gaussian", W2, K, big=not mc); st = prune(gf, st); t1 = time.time() - t
+    EMIT(dict(ex, method="svi", secs=t1, rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, **L.score(beta, *est(gf, X, y, p)[:1], gamma, est(gf, X, y, p)[1])))
+    if mc:
+        t = time.time(); out, _ = G.run(X, y, 20, 1, widths=W2, kmax=K, init=st, seed=seed); gf.set(max(out.values(), key=lambda d: d["lm"])["state"])
+        EMIT(dict(ex, method="svi+mcmc", secs=t1 + time.time() - t, **L.score(beta, *est(gf, X, y, p)[:1], gamma, est(gf, X, y, p)[1])))
+
 def scale(ps, seeds):
     for p, seed in itertools.product(ps, seeds): subprocess.run([sys.executable, __file__, "one", str(p), str(seed)], check=True)
 
@@ -94,6 +113,7 @@ def plot():
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    if c == "one": one(int(sys.argv[2]), int(sys.argv[3]))
+    if c == "reg": reg(int(sys.argv[2]), int(sys.argv[3]), **eval(sys.argv[4]) if len(sys.argv) > 4 else {})
+    elif c == "one": one(int(sys.argv[2]), int(sys.argv[3]))
     elif c == "scale": scale([int(v) for v in sys.argv[2].split(",")], range(int(sys.argv[3])))
     else: globals()[c]()
