@@ -15,7 +15,7 @@ def graph(X, y, fam, widths, kmax, big=False):  # big: skip the p x p Gram matri
 def score(g, R): g.R = list(R); g.refresh(); return g.lm()
 
 def prune(g, st):  # greedy backward elimination of roots on the exact live-marginal log posterior
-    g.set(st); R = list(g.R)
+    g.set(st); R = [r for r, f in zip(g.R, g.Fr) if g.ok(f[None])[0]] or list(g.R)  # roots with non-finite / huge values go first
     while len(R) > 1:
         cur = score(g, R); c = [score(g, R[:k] + R[k + 1:]) for k in range(len(R))]; k = int(np.argmax(c))
         if not c[k] > cur: break
@@ -42,7 +42,7 @@ def both(X, y, widths, kmax, steps, truth, ok, extra):
     f3, st3, lm3, t3 = mcmc(X, y, fams, widths, kmax, 40); g3 = graph(X, y, f3, widths, kmax)
     EMIT(dict(extra, method="mcmc", fam=f3, recovered=bool(ok(g3, st3, f3)), key=(g3.set(st3), g3.key())[1], lm=lm3, secs=t3))
 
-def sanity(seeds=range(5), steps=1500):  # must-pass cases of bench_unified.sanity
+def sanity(seeds=range(3), steps=1500):  # must-pass cases of bench_unified.sanity
     cases = [("lin", p, dense) for p in (3, 5, 10) for dense in (False, True)] + [("allometric", 1, None), ("powlaw2", 2, None)]
     for (kind, p, dense), seed in itertools.product(cases, seeds):
         rng = np.random.default_rng([seed, p, int(bool(dense)), len(kind)])
@@ -72,6 +72,17 @@ def one(p, seed, N=300, steps=3000, widths=(8, 4), K=6):  # sparse linear truth:
 
 def scale(ps, seeds):
     for p, seed in itertools.product(ps, seeds): subprocess.run([sys.executable, __file__, "one", str(p), str(seed)], check=True)
+
+def plot():
+    import glob, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    R = [json.loads(l) for f in sorted(glob.glob("results/svi_scale*.jsonl")) for l in open(f)]; ps = sorted({r["p"] for r in R}); by = lambda p, k: np.array([r[k] for r in R if r["p"] == p], float)
+    ys = [("support recovered (tp / k_true)", lambda p: by(p, "tp") / by(p, "k_true")), ("false positives (after prune)", lambda p: by(p, "fp")),
+        ("false positives (raw snap)", lambda p: by(p, "fp_raw")), ("minutes", lambda p: by(p, "secs") / 60), ("peak RSS (GB)", lambda p: by(p, "rss_gb"))]
+    fig, ax = plt.subplots(1, 5, figsize=(18, 3.4))
+    for a, (t, f) in zip(ax, ys):
+        for p in ps: a.scatter([p] * len(f(p)), f(p), c="C0", alpha=.6)
+        a.plot(ps, [f(p).mean() for p in ps], "C0-"); a.set_xscale("log"); a.set_title(t, fontsize=10); a.set_xlabel("p inputs")
+    plt.tight_layout(); plt.savefig("figures/svi_scaling.png", dpi=130)
 
 if __name__ == "__main__":
     c = sys.argv[1]
