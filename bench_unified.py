@@ -1,5 +1,5 @@
 """Benchmarks for the single graph model v2 (graph_eml.py). usage: python bench_unified.py SUITE [names...] > results/v2_SUITE.jsonl   (SHARD=k/n to split)
-  check13 (steps 1-3: truth outscores the old MAP), mixcheck (MH is exact: visit frequency = posterior mass), sanity, linreg, classic, wide, autofe, single, ode.
+  check13 (steps 1-3: truth outscores the old MAP), mixcheck (visit frequency = posterior mass), kernelcheck (proposal ratios), sanity, linreg, classic, wide, autofe, single, ode.
 Noise: every run uses the generating noise (`noise`); when y > 0 the model is also run with the other of normal / lognormal and the domain rule
 (higher log marginal likelihood) is reported as `rule_*`. Recovery = the MAP structure, free constants refit to the noiseless target (snapped rationals
 fixed), matches it to the suite's tolerance with no root refitting to ~0 (the specialized pipelines' criterion)."""
@@ -68,17 +68,33 @@ def check13():
         emit(dict(suite="check13", target=name, truth_lp=round(a.lp, 2), old_map_lp=round(lo, 2), truth_minus_old=round(a.lp - lo, 2), truth_fit=a.v.tolist()))
         assert a.lp > lo, name
 
-def mixcheck(sweeps=3000):
-    """MH exactness: one long cold chain per problem; visit frequency of the 6 most visited structures vs their posterior mass among all scored structures."""
+def mixcheck(sweeps=1500, chains=8):
+    """MH exactness: 8 cold chains (4 from the screen's best state, 4 from the empty graph), pooled visits after burn-in vs the posterior mass among all scored structures."""
     import bench_classic as BC
     rng = np.random.default_rng(0); Xl = rng.standard_normal((60, 3)); P = {"linear p=3, weak signal": (Xl, 1 + .35 * Xl[:, 0] + .25 * Xl[:, 1] + rng.standard_normal(60))}
     X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); P["Michaelis-Menten, N=40, 5% noise"] = (X, y)
     for name, (X, y) in P.items():
-        for start in (0, 1):  # screen's best / empty graph
-            m, tr = G.run(X, y, chains=2, betas=(1.,), sweeps=sweeps, steps=5, seed=start); h = tr[start][sweeps // 5:]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
-            top = sorted(set(h), key=h.count)[::-1][:6]; fr = [h.count(s) / len(h) for s in top]; ms = [float(np.exp(s.lp - Z)) for s in top]
-            emit(dict(suite="mixcheck", problem=name, start=("screen", "empty")[start], states=[key(s) for s in top], visit=np.round(fr, 3).tolist(), mass=np.round(ms, 3).tolist(), n_scored=len(m.cache), acc=m.acc))
-            assert max(abs(a - b) for a, b in zip(fr, ms)) < .08, (name, fr, ms)
+        m, tr = G.run(X, y, chains=chains, betas=(1.,), sweeps=sweeps, steps=5); h = [s for t in tr for s in t[sweeps // 5:]]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
+        top = sorted(m.cache.values(), key=lambda s: -s.lp)[:6]; fr = [h.count(s) / len(h) for s in top]; ms = [float(np.exp(s.lp - Z)) for s in top]; per = [[t[sweeps // 5:].count(s) / (sweeps - sweeps // 5) for s in top[:2]] for t in tr]
+        emit(dict(suite="mixcheck", problem=name, states=[key(s) for s in top], visit=np.round(fr, 3).tolist(), mass=np.round(ms, 3).tolist(), max_abs_diff=round(max(abs(a - b) for a, b in zip(fr, ms)), 3),
+                  per_chain_top2=np.round(per, 2).tolist(), n_scored=len(m.cache), acc=m.acc))
+        assert max(abs(a - b) for a, b in zip(fr, ms)) < .08, (name, fr, ms)
+
+def kernelcheck(n=20000):
+    """Proposal ratios: from a state x propose n times with each move (nothing accepted); for the most proposed x' propose n times back.
+    The log ratio the move reports must equal log(freq(x' -> x) / freq(x -> x')). (block reaches a state by several paths, each with its own ratio: range shown.)"""
+    import bench_classic as BC, collections
+    X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); m = G.Model(X, y); m.build(); ln = ("ln", x)
+    class Rec(G.Chain):
+        def mh(s, st2, lq): s.log.append((st2, lq))
+    def props(st, mv, seed):
+        ch = Rec(st, 1., seed); ch.log = []; [getattr(m, mv)(ch) for _ in range(n)]; c = collections.Counter(s for s, _ in ch.log); return {s: (c[s] / n, [l for s2, l in ch.log if s2 is s]) for s in c}
+    for mv in G.MOVES:
+        x0 = m.state(0, [(ln, None)] + [(x, None)] * (mv == "block")); P = props(x0, mv, 1)
+        for x2 in sorted([s for s in P if s is not x0 and np.isfinite(s.lev)], key=lambda s: -P[s][0])[:4]:
+            Q = props(x2, mv, 2); emp = float(np.log(Q[x0][0] / P[x2][0])); used = (min(P[x2][1]), max(P[x2][1])); se = float(np.sqrt(1 / (n * Q[x0][0]) + 1 / (n * P[x2][0])))
+            emit(dict(suite="kernelcheck", move=mv, x=key(x0), x2=key(x2), q_fwd=round(P[x2][0], 4), q_rev=round(Q[x0][0], 4), log_ratio_empirical=round(emp, 3), log_ratio_used=np.round(used, 3).tolist(), se=round(se, 3)))
+            assert used[0] - 4 * se - 1e-9 <= emp <= used[1] + 4 * se + 1e-9, (mv, key(x2), emp, used, se)
 
 def classic(names=None, seeds=(0, 1, 2), lvls=(.01, .05)):
     import bench_classic as BC
@@ -130,7 +146,7 @@ def sanity(seeds=range(10)):
         Xg = rng.standard_normal((2000, p)) if kind == "lin" else (rng.uniform(.5, 50, (2000, 1)) if p == 1 else rng.uniform(.5, 5, (2000, 2))); fg = 1 + Xg @ beta if kind == "lin" else 3.4 * np.prod(Xg ** beta, 1)
         def post(g, out):  # pass = refit equals the true function with no more terms than the truth; exact = the very same roots; coefficients vs the oracle OLS on the true support
             ks = {G.show(e) for e in g["st"].trees}; ex = ks == true and g["st"].top == (kind != "lin"); N = 200
-            dz = float(np.max(np.abs(g["st"].v * (N / (N + 1) if 1 else 1) - ols.params) / ols.bse)) if ex else None
+            dz = float(np.max(np.abs(g["st"].v - ols.params) / ols.bse)) if ex else None
             return dict(passed=out["recovered"] and out["K"] <= len(true), exact=ex, spurious=sorted(ks - true), missed=sorted(true - ks), coef_vs_ols_sd=dz, se_vs_ols=float(np.max(np.array(out["refit"]["se"]) / ols.bse)) if ex else None)
         g, d, out = row("sanity", X, y, "normal" if kind == "lin" else "lognormal", Xg, fg, 1e-6, dict(kind=kind, p=p, dense=dense, seed=seed), post, seed=seed)
         fails += [] if out["recovered"] and out["K"] <= len(true) else [(kind, p, dense, seed, out["key"])]
@@ -140,7 +156,7 @@ def linreg(names=None, seeds=range(5)):
     """bench_linreg REGIMES. Recovered = exactly the true inputs as leaf roots (+ exactly the true product root when there is an interaction), nothing else."""
     import bench_linreg as BL, linreg_mcmc as LM
     for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
-        cfg = BL.REGIMES[name]; X, y, Xt, yt, beta, gamma = BL.sim(seed=seed, **cfg); p = cfg["p"]; r = fit1(X, y, "normal", chains=2, sweeps=max(40, p // 10), seed=seed); st = r["st"]; bh, gh, other = np.zeros(p), None, []
+        cfg = BL.REGIMES[name]; X, y, Xt, yt, beta, gamma = BL.sim(seed=seed, **cfg); p = cfg["p"]; r = fit1(X, y, "normal", chains=2, seed=seed); st = r["st"]; bh, gh, other = np.zeros(p), None, []
         for e, b in zip(st.trees, st.v[1:]):
             if e[0] == "x": bh[e[1]] = b
             elif e[0] == "mul" and e[1][0] == e[2][0] == "x" and gh is None: gh = (e[1][1], e[2][1], float(b))
