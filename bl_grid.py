@@ -90,7 +90,7 @@ def fit(m, X, y, seed):
 def exact(e, Xc, fc, tol):
     p = Xc.shape[1]; k = sorted(e.atoms(sp.Float), key=str)
     if len(k) >= len(fc): return False  # more free constants than check points (poisson p = 50 pair GLMs): not identifiable, not exact
-    cs = sp.symbols(f"k0:{len(k) + 1}"); g = sp.lambdify([cs, F.SYM(p)], e.subs(dict(zip(k, cs))), "numpy")
+    cs = sp.symbols(f"k0:{len(k) + 1}"); g = sp.lambdify([cs, F.SYM(p)], e.subs(dict(zip(k, cs))), ["scipy", "numpy"])
     mu = lambda z: np.broadcast_to(np.asarray(g(list(z) + [0], list(Xc.T)), float), fc.shape); z = np.array([float(c) for c in k]); rms = lambda a: np.sqrt(np.mean(a ** 2))
     with np.errstate(all="ignore"):
         if len(k) and np.isfinite(mu(z)).all(): z = least_squares(lambda z: mu(z) - fc, z, method="lm", xtol=1e-15, ftol=1e-15, max_nfev=5000).x
