@@ -22,6 +22,7 @@ Sub-branches: git cannot hold `speed/<idea>` next to `speed`, and only `speed` m
 | libmemo | 2 | 54.1 | 6 | 6 | library memoised on X: the lognormal model reuses the normal model's pool |
 | rows | 0 | 53.6 | 8 | 7 | pool screen and library grids read <= 300 evenly spaced rows (exact scores: all rows); residual screen as one matrix product |
 | combo = fitfast + libmemo + rows | 0 | 52.5 | 9 | 7 | |
+| starts (on combo) | 0 | 52.5 | 9 | 7 | stop the 4 starts once two agree to 1e-6: +13 % states scored, same counts; in the fit statistics a later start then still wins in 0-5 % of states. Neutral and it touches the target: not adopted |
 
 Fit-level replay (500 recorded fits x 4 problems, same starts; time of the base fit -> variant; lev change among fits finite in both):
 | fit variant | time (s) | finite -> -inf | better > .01 | worse > .01 | verdict |
@@ -36,3 +37,14 @@ Fit-level replay (500 recorded fits x 4 problems, same starts; time of the base 
 | variable projection (LM over constants only, Kaufman jac) | 4.7 / 9.3 / 10.0 / 10.4 | 34-63 | 1-13 % | 1-16 % | loser: many fits lost or worse by > 1 nat |
 Library: one memo of sub-tree variants shared across trees: 11.2 -> 9.5 s, identical output; loser (15 % for 4 lines).
 Not pursued: gating `deep` (it is < 9 % of the time); numba / jax (the remaining time is LM iterations and Python tree dispatch, not array arithmetic).
+
+Fit-level replay on rand-bench DEV draws 9, 10, 18, 35 (400 fits each): fitfast 1.8 / 5.5 / 4.0 / 7.5 s -> 0.9 / 3.4 / 3.3 / 3.4 s, better > .01 nats 0-10 %, worse 0-3 %.
+ftol 1e-6 (xtol, gtol 1e-9) on top: 0.9 / 3.1 / 2.4 / 2.0 s but worse > .01 nats in 2-10 % of fits: loser.
+
+## 3. Surrogate checks of combo
+- sanity (80): 80 / 80 passed, 80 exact, the same MAP as fbadc8b in all 80.
+- rand-bench DEV seeds 0-39 (`rand`, 200 s per draw, no lasso baselines, 4 processes): fbadc8b 12 timeouts, strict 11, numeric 18; combo 12 timeouts, strict 10, numeric 17.
+  Same MAP in 26 of the 27 draws both finish (seed 18, NB noise: combo's MAP is 4.4 nats lower). Seed 5 (N = 1000, p = 100) finishes only with combo, seed 10 (N = 1000, p = 2, t3)
+  only with fbadc8b (alone it takes 84 s there and 152 s with combo: the chains take a different path and 1.7x the states, not slower fits). Time on the 27 common draws: 1221 -> 1067 s.
+- The 12 timeouts are p >= 50 or Poisson fits. p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path (K up to 80) is 56 of 94 s of LM time; Poisson: every fit is LM
+  (~130 Jacobians per fit). Neither is fixed here (see future work).
