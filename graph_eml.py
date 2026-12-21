@@ -24,7 +24,7 @@ B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda
 COMM, RANK, EPS, DMAX = ("add", "mul"), 1e-5, .2, 3
 OPS = [o for o in BITS]; ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(.75 + ZOP)  # Kraft sum of the symbol code: leaves x_j (1/2 in total), 1 (1/4), ops
 MOVES = dict(informed=.35, block=.2, screen=.1, indep=.1, edit=.15, wrap=.1)
-rat_bits = lambda r: 1 + 2 * np.log2(abs(Fraction(r).numerator) + 1) + 2 * np.log2(Fraction(r).denominator)
+rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
 
