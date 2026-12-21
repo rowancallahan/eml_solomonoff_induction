@@ -35,5 +35,23 @@ Caveats. The snapshot of graph_eml.py has no depth-shrinkage (alpha) or IBP widt
 - **Priors:** structure bits x0.5 gave sanity 1.00 (not a significant gain, 1 fit), x2 hurts (.75). Float cost, rationals-only and the rational code length are all inert here: they only touch the post-hoc "freed constants" choice, and the recovery check refits constants anyway. kmax 2 = .36 (one more fit than default).
 - Widths (6,3), (12,4), (24,8,3): identical recovery, 9% slower for the widest.
 
-## Recommendation
+## Atoms OFF (coordinator request): no macro library, graph builds every subgraph itself
+Sweeps 40 / 80 / 160 (1x/2x/4x), 3 chains, same 12 classic + 4 sanity x 3 seeds. "On" = default atoms (1x = moves/all, 2x = budget s80xc3, 4x = atoms on 4x). Cells: recovered/3 and mean secs per fit; secs EXCLUDE the library build (cached; it adds more to "on").
+
+| target | on 1x | on 2x | on 4x | off 1x | off 2x | off 4x |
+|---|---|---|---|---|---|---|
+| relativistic, Planck, competitive inhib., Bateman, Arrhenius, logistic, damped | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| gravity | 2/3 | 2/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| Michaelis-Menten | 0/3 | 0/3 | 0/3 | 0/3 | 2/3 | 3/3 |
+| ideal gas, pendulum, kinetic | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| sanity lin p3, lin p5, allometric | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| sanity power law 2 vars | 2/3 | 2/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| **classic rec. (36) / sanity (12)** | .31/.92 | .31/.92 | .31/.92 | .33/1.00 | .39/1.00 | .42/1.00 |
+| **secs per fit (mean)** | 36 | 53 (80x3) | 108 | 4 | 8 | 15 |
+
+Verdict: atoms are not helping. Without them recovery is equal or better (gravity, power law, and Michaelis-Menten improves with sweeps: 0 -> 2 -> 3 of 3), and a fit is ~9x faster at equal sweeps (4 s vs 36 s, before counting the library build). With atoms, 4x sweeps change nothing; without, more sweeps keep helping (.33 -> .39 -> .42). The 7 hard equations fail either way (relativistic, Planck, competitive inhibition, Bateman, Arrhenius, logistic, damped), so atoms do not unlock them. Caveat: 3 seeds, one noise level, and only p <= 4 targets here (atoms are disabled for p > 4 by design).
+
+**Updated recommendation:** default to atoms OFF with sweeps 80-160 x 3 chains (8-15 s/fit). Keep the move set; keep radd.
+
+## Recommendation (before the atoms result; see the atoms section for the updated default)
 Keep all moves except consider dropping `grow`/`pair` for speed only if the graph-model branch needs it (no recovery cost seen for grow; pair costs ~1 sanity fit). Do NOT drop radd/gibbs. Lower the default budget to sweeps 20-40 x chains 3 (20x3: .33 / .92, 15s vs 36s, i.e. 2.4x faster, no loss). Keep widths (6,3) (bigger funnels cost time and gain nothing here) and kmax 4 (kmax 2 is within noise). Leave float and rational constant costs as they are. Nothing here clearly beats the current default on recovery, so nothing needs merging except the cheaper budget. The real bottleneck is the 8 failing classics, and the evidence points at the root-count/deep-tree prior balance (radd variants find the right form for MM and damped), which is a modelling change for graph-model, not a tuning knob.
