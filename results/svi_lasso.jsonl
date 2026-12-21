@@ -1,0 +1,12 @@
+{"suite": "lasso", "p": 100, "seed": 0, "k_true": 3, "tp": 3, "fp": 2, "secs": 0.015641450881958008}
+{"suite": "lasso", "p": 100, "seed": 1, "k_true": 4, "tp": 4, "fp": 8, "secs": 0.009756803512573242}
+{"suite": "lasso", "p": 100, "seed": 2, "k_true": 5, "tp": 5, "fp": 38, "secs": 0.006844997406005859}
+{"suite": "lasso", "p": 1000, "seed": 0, "k_true": 3, "tp": 3, "fp": 4, "secs": 0.11889195442199707}
+{"suite": "lasso", "p": 1000, "seed": 1, "k_true": 4, "tp": 4, "fp": 10, "secs": 0.10423827171325684}
+{"suite": "lasso", "p": 1000, "seed": 2, "k_true": 5, "tp": 5, "fp": 29, "secs": 0.09457778930664062}
+{"suite": "lasso", "p": 10000, "seed": 0, "k_true": 3, "tp": 3, "fp": 4, "secs": 1.4340310096740723}
+{"suite": "lasso", "p": 10000, "seed": 1, "k_true": 4, "tp": 4, "fp": 2, "secs": 1.475160837173462}
+{"suite": "lasso", "p": 10000, "seed": 2, "k_true": 5, "tp": 5, "fp": 23, "secs": 1.5970158576965332}
+{"suite": "lasso", "p": 50000, "seed": 0, "k_true": 3, "tp": 3, "fp": 4, "secs": 7.894028425216675}
+{"suite": "lasso", "p": 50000, "seed": 1, "k_true": 4, "tp": 4, "fp": 34, "secs": 9.04106593132019}
+{"suite": "lasso", "p": 50000, "seed": 2, "k_true": 5, "tp": 5, "fp": 31, "secs": 9.779932022094727}

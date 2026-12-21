@@ -70,6 +70,14 @@ def one(p, seed, N=300, steps=3000, widths=(8, 4), K=6):  # sparse linear truth:
     EMIT(dict(suite="scale", p=p, seed=seed, k_true=k, tp=len(found & T), fp=len(found - T), tp_raw=len(raw & T), fp_raw=len(raw - T), key=g.key(), LL=g.LL,
               secs=info["secs"], step_secs=info["step_secs"], rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20))
 
+def lasso(ps=(100, 1000, 10000, 50000), seeds=(0, 1, 2), N=300):  # baseline on the identical data: LassoCV (3-fold)
+    from sklearn.linear_model import LassoCV
+    for p, seed in itertools.product(ps, seeds):
+        rng = np.random.default_rng([seed, p]); k = 3 + seed % 3; true = set(map(int, rng.choice(p, k, replace=False))); X = rng.standard_normal((N, p))
+        beta = rng.choice([-1, 1], k) * rng.uniform(1, 2, k); y = 1 + X[:, sorted(true)] @ beta + .5 * rng.standard_normal(N)
+        t = time.time(); f = set(map(int, np.flatnonzero(LassoCV(cv=3, alphas=30).fit(X, y).coef_)))
+        EMIT(dict(suite="lasso", p=p, seed=seed, k_true=k, tp=len(f & true), fp=len(f - true), secs=time.time() - t))
+
 def scale(ps, seeds):
     for p, seed in itertools.product(ps, seeds): subprocess.run([sys.executable, __file__, "one", str(p), str(seed)], check=True)
 
