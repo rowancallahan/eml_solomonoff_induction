@@ -1,0 +1,61 @@
+{
+ "p": 2,
+ "link": "identity",
+ "domain": {
+  "x0": "pos",
+  "x1": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x1": "1"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "left": {
+    "c": "2*E",
+    "w": {
+     "n0": "-1",
+     "n1": "-1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "49/5",
+   "node": "n2"
+  }
+ ],
+ "equation": "49*x0*x1/5",
+ "name": "v2_160_classic_potential_m_g_h_0p01_normal_1",
+ "assume": [],
+ "assume_holds_on_box": true
+}

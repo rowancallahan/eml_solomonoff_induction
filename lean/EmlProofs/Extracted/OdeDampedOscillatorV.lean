@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 2) := ⟨Real.exp 1,
 theorem cert (x : Fin 2 → ℝ)  :
     G.evalId x = (((-4 : ℝ) * x 0) + (((-3 : ℝ) / 10) * x 1)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.OdeDampedOscillatorV

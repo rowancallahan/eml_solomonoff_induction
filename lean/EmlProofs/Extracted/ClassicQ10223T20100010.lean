@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 1) := ⟨(((-27 : ℝ) / 28) + Real.exp 1),
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
     G.evalLog x = Real.exp ((((-27 : ℝ) / 28) + (((1 : ℝ) / 12) * x 0))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.ClassicQ10223T20100010

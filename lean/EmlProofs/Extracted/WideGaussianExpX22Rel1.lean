@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 1) := ⟨(0 : ℝ),
 theorem cert (x : Fin 1 → ℝ) (h0 : 0 < x 0) :
     G.evalLog x = Real.exp ((((-1 : ℝ) / 2) * (x 0 ^ (2 : ℕ)))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.WideGaussianExpX22Rel1

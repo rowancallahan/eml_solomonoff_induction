@@ -31,7 +31,7 @@ macro "eml_pos" : tactic => `(tactic| first | positivity | linarith | exact lt_o
 syntax "eml_ok" "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic
 macro_rules
   | `(tactic| eml_ok [$ds,*]) => `(tactic| (
-      simp [Model.Ok, Slot.Ok, Slot.evalR, Slot.const, Slot.var, E_im, $ds,*] <;>
+      simp [Model.Ok, Slot.Ok, Slot.evalR, Slot.const, Slot.var, E_im, -Complex.ofReal_exp, $ds,*] <;>
       repeat' (apply And.intro)) <;> eml_pos)
 
 /-- Close the real identity after the shadow has been evaluated. -/

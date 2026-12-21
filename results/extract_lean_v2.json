@@ -1,0 +1,2098 @@
+[
+ {
+  "name": "v2_001_classic_gravity_G_m1_m2_r_2_0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(17/9)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_002_classic_gravity_G_m1_m2_r_2_0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(15/8)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_003_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(-38/15)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_004_classic_kinetic_m_v_2_2_0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_005_classic_kinetic_m_v_2_2_0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_006_classic_potential_m_g_h_0p01_normal_2",
+  "ok": true,
+  "equation": "49*x0*x1/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_007_classic_grav__potential_G_M_m_r_0p01_normal_0",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_008_classic_grav__potential_G_M_m_r_0p05_normal_1",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_009_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p01_normal_2",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(8/9)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_010_classic_pendulum_2pi_sqrt_L_g__0p01_normal_0",
+  "ok": true,
+  "equation": "44*sqrt(x0)/(7*sqrt(x1))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_011_classic_pendulum_2pi_sqrt_L_g__0p05_normal_1",
+  "ok": true,
+  "equation": "13*sqrt(x0)/(2*sqrt(x1)) - 1/8",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_012_classic_ideal_gas_n_R_T_V_0p01_normal_2",
+  "ok": true,
+  "equation": "83*x0*x1/(10*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_015_classic_Gaussian_exp__x_2_2__0p01_normal_0",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_016_classic_Gaussian_exp__x_2_2__0p05_normal_1",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_017_classic_I_6_2_normal_th__sig__0p01_normal_2",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_018_classic_Doppler_f0_c__c___v__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x2/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_019_classic_Doppler_f0_c__c___v__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x2/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_020_classic_centripetal_m_v_2_r_0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_021_classic_spring_k_x_2_2_0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_022_classic_spring_k_x_2_2_0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_024_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1**4*exp(19/11)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_025_classic_Stefan_Boltzmann_5_67_A_T_4_0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1**4*exp(5/3)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_026_classic_Lorentz_q__E___v_B__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_032_classic_x_2___y_2_0p01_normal_2",
+  "ok": true,
+  "equation": "x0**2 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_033_classic_distance_sqrt_x_2___y_2__0p01_normal_0",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_034_classic_distance_sqrt_x_2___y_2__0p05_normal_1",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_035_classic_Michaelis_Menten_2_S__0_5___S__0p01_normal_0",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_036_classic_Michaelis_Menten_2_S__0_5___S__0p05_normal_1",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_037_classic_Hill_n_2_1_5_S_2__1___S_2__0p01_normal_2",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_038_classic_Hill_n_3_S_3__1_2_3___S_3__0p01_normal_0",
+  "ok": true,
+  "equation": "1 - 12/(7*x0**3 + 12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_039_classic_Hill_n_3_S_3__1_2_3___S_3__0p05_normal_1",
+  "ok": true,
+  "equation": "1 - 5/(3*x0**3 + 5)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_040_classic_Monod_0_8_S__2___S__0p01_normal_2",
+  "ok": true,
+  "equation": "4/5 - 8/(5*x0 + 10)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_041_classic_logistic_10__1___9_exp__0_8_t___0p01_normal_0",
+  "ok": true,
+  "equation": "9/(8/9 + 8*exp(-4*x0/5))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_042_classic_Gompertz_5_exp__3_exp__0_5_t___0p01_normal_2",
+  "ok": true,
+  "equation": "exp(37/23)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_043_classic_allometric_3_4_M_0_75_0p01_normal_0",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(11/9)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_044_classic_allometric_3_4_M_0_75_0p05_normal_1",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(5/4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_045_classic_Arrhenius_5_exp__4_T__0p01_normal_2",
+  "ok": true,
+  "equation": "exp(29/18)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_046_classic_Q10_2___2_3___T_20__10__0p01_normal_0",
+  "ok": true,
+  "equation": "exp(-28/29)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_047_classic_Q10_2___2_3___T_20__10__0p05_normal_1",
+  "ok": true,
+  "equation": "exp(-16/17)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_048_classic_half_life_N0_2___t_tau__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*exp(-16*x1/(23*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_049_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p01_normal_2",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_050_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p01_normal_2",
+  "ok": true,
+  "equation": "7*log(x0)/16 - 7*log(x1)/16 + 81/17",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_051_classic_Nernst_0_0862_T_ln_Co_Ci__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-17/7)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_052_classic_Nernst_0_0862_T_ln_Co_Ci__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-5/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_053_classic_gravity_G_m1_m2_r_2_0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(19/10)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_054_classic_gravity_G_m1_m2_r_2_0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(13/7)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_055_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(-5/2)/(x2**(103/104)*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_056_classic_kinetic_m_v_2_2_0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_057_classic_kinetic_m_v_2_2_0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_058_classic_potential_m_g_h_0p05_normal_0",
+  "ok": true,
+  "equation": "39*x0*x1/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_059_classic_grav__potential_G_M_m_r_0p01_normal_1",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_060_classic_grav__potential_G_M_m_r_0p05_normal_2",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_061_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p05_normal_0",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(6/7)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_062_classic_pendulum_2pi_sqrt_L_g__0p01_normal_1",
+  "ok": true,
+  "equation": "19*sqrt(x0)/(3*sqrt(x1)) - 1/39",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_063_classic_pendulum_2pi_sqrt_L_g__0p05_normal_2",
+  "ok": true,
+  "equation": "19*sqrt(x0)/(3*sqrt(x1))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_064_classic_ideal_gas_n_R_T_V_0p05_normal_0",
+  "ok": true,
+  "equation": "25*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_067_classic_Gaussian_exp__x_2_2__0p01_normal_1",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_068_classic_Gaussian_exp__x_2_2__0p05_normal_2",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_069_classic_I_6_2_normal_th__sig__0p05_normal_0",
+  "ok": true,
+  "equation": "exp(-11/12)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_070_classic_Doppler_f0_c__c___v__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x2/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_071_classic_centripetal_m_v_2_r_0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_072_classic_spring_k_x_2_2_0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_073_classic_spring_k_x_2_2_0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_075_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1**4*exp(19/11)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_076_classic_Stefan_Boltzmann_5_67_A_T_4_0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1**4*exp(7/4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_077_classic_Lorentz_q__E___v_B__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_083_classic_x_2___y_2_0p05_normal_0",
+  "ok": true,
+  "equation": "x0**2 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_084_classic_distance_sqrt_x_2___y_2__0p01_normal_1",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_085_classic_distance_sqrt_x_2___y_2__0p05_normal_2",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_086_classic_Michaelis_Menten_2_S__0_5___S__0p01_normal_1",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_087_classic_Michaelis_Menten_2_S__0_5___S__0p05_normal_2",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_088_classic_Hill_n_2_1_5_S_2__1___S_2__0p05_normal_0",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_089_classic_Hill_n_3_S_3__1_2_3___S_3__0p01_normal_1",
+  "ok": true,
+  "equation": "1 - 12/(7*x0**3 + 12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_090_classic_Hill_n_3_S_3__1_2_3___S_3__0p05_normal_2",
+  "ok": true,
+  "equation": "1 - 5/(3*x0**3 + 5)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_091_classic_Monod_0_8_S__2___S__0p05_normal_0",
+  "ok": true,
+  "equation": "4/5 - 3/(2*x0 + 4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_092_classic_logistic_10__1___9_exp__0_8_t___0p01_normal_1",
+  "ok": true,
+  "equation": "8/(7/9 + 7*exp(-4*x0/5))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_093_classic_Gompertz_5_exp__3_exp__0_5_t___0p05_normal_0",
+  "ok": true,
+  "equation": "exp(8/5)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_094_classic_allometric_3_4_M_0_75_0p01_normal_1",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(11/9)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_095_classic_allometric_3_4_M_0_75_0p05_normal_2",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(5/4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_096_classic_Arrhenius_5_exp__4_T__0p05_normal_0",
+  "ok": true,
+  "equation": "exp(8/5)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_097_classic_Q10_2___2_3___T_20__10__0p01_normal_1",
+  "ok": true,
+  "equation": "exp(-29/30)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_098_classic_Q10_2___2_3___T_20__10__0p05_normal_2",
+  "ok": true,
+  "equation": "exp(-1)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_099_classic_half_life_N0_2___t_tau__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*exp(-7*x1/(10*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_100_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p05_normal_0",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_101_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p05_normal_0",
+  "ok": true,
+  "equation": "3*log(x0)/7 - 3*log(x1)/7 + 19/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_102_classic_Nernst_0_0862_T_ln_Co_Ci__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-12/5)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_103_classic_Nernst_0_0862_T_ln_Co_Ci__0p05_normal_2",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-5/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_104_classic_gravity_G_m1_m2_r_2_0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(19/10)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_105_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(-43/17)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_106_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(-23/9)/(x2**(108/107)*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_107_classic_kinetic_m_v_2_2_0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_108_classic_potential_m_g_h_0p01_normal_0",
+  "ok": true,
+  "equation": "49*x0*x1/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_109_classic_potential_m_g_h_0p05_normal_1",
+  "ok": true,
+  "equation": "49*x0*x1/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_110_classic_grav__potential_G_M_m_r_0p01_normal_2",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_111_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p01_normal_0",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(8/9)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_112_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p05_normal_1",
+  "ok": true,
+  "equation": "x0**(17/11)*exp(5/6)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_113_classic_pendulum_2pi_sqrt_L_g__0p01_normal_2",
+  "ok": true,
+  "equation": "44*sqrt(x0)/(7*sqrt(x1))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_114_classic_ideal_gas_n_R_T_V_0p01_normal_0",
+  "ok": true,
+  "equation": "83*x0*x1/(10*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_115_classic_ideal_gas_n_R_T_V_0p05_normal_1",
+  "ok": true,
+  "equation": "25*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_117_classic_Gaussian_exp__x_2_2__0p01_normal_2",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_118_classic_I_6_2_normal_th__sig__0p01_normal_0",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_119_classic_I_6_2_normal_th__sig__0p05_normal_1",
+  "ok": true,
+  "equation": "exp(-12/13)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_120_classic_Doppler_f0_c__c___v__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x2/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_121_classic_centripetal_m_v_2_r_0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_122_classic_centripetal_m_v_2_r_0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_123_classic_spring_k_x_2_2_0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_126_classic_Stefan_Boltzmann_5_67_A_T_4_0p01_normal_2",
+  "ok": true,
+  "equation": "x0*x1**4*exp(26/15)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_127_classic_Lorentz_q__E___v_B__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_128_classic_Lorentz_q__E___v_B__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_133_classic_x_2___y_2_0p01_normal_0",
+  "ok": true,
+  "equation": "x0**2 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_134_classic_x_2___y_2_0p05_normal_1",
+  "ok": true,
+  "equation": "27*x0**2/26 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_135_classic_distance_sqrt_x_2___y_2__0p01_normal_2",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_136_classic_Michaelis_Menten_2_S__0_5___S__0p01_normal_2",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_137_classic_Hill_n_2_1_5_S_2__1___S_2__0p01_normal_0",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_138_classic_Hill_n_2_1_5_S_2__1___S_2__0p05_normal_1",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_139_classic_Hill_n_3_S_3__1_2_3___S_3__0p01_normal_2",
+  "ok": true,
+  "equation": "1 - 12/(7*x0**3 + 12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_140_classic_Monod_0_8_S__2___S__0p01_normal_0",
+  "ok": true,
+  "equation": "4/5 - 8/(5*x0 + 10)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_141_classic_Monod_0_8_S__2___S__0p05_normal_1",
+  "ok": true,
+  "equation": "4/5 - 3/(2*x0 + 4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_142_classic_logistic_10__1___9_exp__0_8_t___0p01_normal_2",
+  "ok": true,
+  "equation": "8/(7/9 + 7*exp(-4*x0/5))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_143_classic_Gompertz_5_exp__3_exp__0_5_t___0p01_normal_0",
+  "ok": true,
+  "equation": "exp(37/23)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_144_classic_Gompertz_5_exp__3_exp__0_5_t___0p05_normal_1",
+  "ok": true,
+  "equation": "exp(21/13)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_145_classic_allometric_3_4_M_0_75_0p01_normal_2",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(11/9)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_146_classic_Arrhenius_5_exp__4_T__0p01_normal_0",
+  "ok": true,
+  "equation": "exp(29/18)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_147_classic_Arrhenius_5_exp__4_T__0p05_normal_1",
+  "ok": true,
+  "equation": "exp(8/5)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_148_classic_Q10_2___2_3___T_20__10__0p01_normal_2",
+  "ok": true,
+  "equation": "exp(-33/34)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_149_classic_half_life_N0_2___t_tau__0p01_normal_0",
+  "ok": true,
+  "equation": "x0*exp(-9*x1/(13*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_150_classic_half_life_N0_2___t_tau__0p05_normal_1",
+  "ok": true,
+  "equation": "x0*exp(-7*x1/(10*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_151_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p01_normal_0",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_152_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p05_normal_1",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_153_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p01_normal_0",
+  "ok": true,
+  "equation": "7*log(x0)/16 - 7*log(x1)/16 + 100/21",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_154_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p05_normal_1",
+  "ok": true,
+  "equation": "3*log(x0)/7 - 3*log(x1)/7 + 19/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_155_classic_Nernst_0_0862_T_ln_Co_Ci__0p01_normal_2",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-5/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_156_classic_gravity_G_m1_m2_r_2_0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(13/7)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_157_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(-33/13)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_158_classic_Coulomb_q1_q2__4_pi_eps_r_2__0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(-23/9)/(x2**(130/129)*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_159_classic_kinetic_m_v_2_2_0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_160_classic_potential_m_g_h_0p01_normal_1",
+  "ok": true,
+  "equation": "49*x0*x1/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_161_classic_potential_m_g_h_0p05_normal_2",
+  "ok": true,
+  "equation": "39*x0*x1/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_162_classic_grav__potential_G_M_m_r_0p05_normal_0",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_163_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p01_normal_1",
+  "ok": true,
+  "equation": "x0**(71/47)*exp(7/8)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_164_classic_Kepler_T___2pi_sqrt_a_3__G_M___0p05_normal_2",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(6/7)/sqrt(x1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_165_classic_pendulum_2pi_sqrt_L_g__0p05_normal_0",
+  "ok": true,
+  "equation": "19*sqrt(x0)/(3*sqrt(x1))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_166_classic_ideal_gas_n_R_T_V_0p01_normal_1",
+  "ok": true,
+  "equation": "83*x0*x1/(10*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_167_classic_ideal_gas_n_R_T_V_0p05_normal_2",
+  "ok": true,
+  "equation": "25*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_169_classic_Gaussian_exp__x_2_2__0p05_normal_0",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_170_classic_I_6_2_normal_th__sig__0p01_normal_1",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_171_classic_I_6_2_normal_th__sig__0p05_normal_2",
+  "ok": true,
+  "equation": "exp(-11/12)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_172_classic_Doppler_f0_c__c___v__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x2/(-x1 + x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_173_classic_centripetal_m_v_2_r_0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_174_classic_centripetal_m_v_2_r_0p05_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/x2**(119/118)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_175_classic_spring_k_x_2_2_0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_178_classic_Stefan_Boltzmann_5_67_A_T_4_0p05_normal_0",
+  "ok": true,
+  "equation": "x0*x1**4*exp(7/4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_179_classic_Lorentz_q__E___v_B__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*x1 + x0*x2*x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_180_classic_Lorentz_q__E___v_B__0p05_normal_2",
+  "ok": true,
+  "equation": "x0*(x1 + x2*x3)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_185_classic_x_2___y_2_0p01_normal_1",
+  "ok": true,
+  "equation": "129*x0**2/128 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_186_classic_x_2___y_2_0p05_normal_2",
+  "ok": true,
+  "equation": "x0**2 + x1**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_187_classic_distance_sqrt_x_2___y_2__0p05_normal_0",
+  "ok": true,
+  "equation": "sqrt(x0**2 + x1**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_188_classic_Michaelis_Menten_2_S__0_5___S__0p05_normal_0",
+  "ok": true,
+  "equation": "2 - 1/(x0 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_189_classic_Hill_n_2_1_5_S_2__1___S_2__0p01_normal_1",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_190_classic_Hill_n_2_1_5_S_2__1___S_2__0p05_normal_2",
+  "ok": true,
+  "equation": "3/2 - 3/(2*x0**2 + 2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_191_classic_Monod_0_8_S__2___S__0p01_normal_1",
+  "ok": true,
+  "equation": "4/5 - 8/(5*x0 + 10)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_192_classic_Monod_0_8_S__2___S__0p05_normal_2",
+  "ok": true,
+  "equation": "4/5 - 3/(2*x0 + 4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_193_classic_Gompertz_5_exp__3_exp__0_5_t___0p01_normal_1",
+  "ok": true,
+  "equation": "exp(29/18)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_194_classic_Gompertz_5_exp__3_exp__0_5_t___0p05_normal_2",
+  "ok": true,
+  "equation": "exp(8/5)*exp(-3*exp(-x0/2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_195_classic_allometric_3_4_M_0_75_0p05_normal_0",
+  "ok": true,
+  "equation": "x0**(3/4)*exp(5/4)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_196_classic_Arrhenius_5_exp__4_T__0p01_normal_1",
+  "ok": true,
+  "equation": "exp(29/18)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_197_classic_Arrhenius_5_exp__4_T__0p05_normal_2",
+  "ok": true,
+  "equation": "exp(8/5)*exp(-4/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_198_classic_Q10_2___2_3___T_20__10__0p05_normal_0",
+  "ok": true,
+  "equation": "exp(-14/15)*exp(x0/12)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_199_classic_half_life_N0_2___t_tau__0p01_normal_1",
+  "ok": true,
+  "equation": "x0*exp(-16*x1/(23*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_200_classic_half_life_N0_2___t_tau__0p05_normal_2",
+  "ok": true,
+  "equation": "x0*exp(-5*x1/(7*x2))",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_201_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p01_normal_1",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_202_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p05_normal_2",
+  "ok": true,
+  "equation": "1/2 + 1/(4*x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_203_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p01_normal_1",
+  "ok": true,
+  "equation": "4*log(x0)/9 - 4*log(x1)/9 + 19/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_204_classic_Henderson_Hasselbalch_4_76___log10_A_HA__0p05_normal_2",
+  "ok": true,
+  "equation": "3*log(x0)/7 - 3*log(x1)/7 + 19/4",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_205_classic_Nernst_0_0862_T_ln_Co_Ci__0p05_normal_0",
+  "ok": true,
+  "equation": "x0*(log(x1) - log(x2))*exp(-5/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_206_wide_x_2_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_207_wide_x_2_abs_normal_1",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_208_wide_x_3_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_209_wide_sqrt_x__rel_lognormal_0",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_210_wide_sqrt_x__abs_normal_1",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_211_wide_Kepler_2_a_1_5_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_212_wide_Arrhenius_3_exp__2_T__rel_lognormal_0",
+  "ok": true,
+  "equation": "exp(11/10)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_213_wide_Arrhenius_3_exp__2_T__abs_normal_1",
+  "ok": true,
+  "equation": "exp(10/9)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_214_wide_Gaussian_exp__x_2_2__rel_lognormal_2",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_217_wide_x_y_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_218_wide_x_y_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_219_wide_x_y_abs_normal_1",
+  "ok": true,
+  "equation": "x0/x1 - 1/47",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_220_wide_KE_m_v_2_2_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_221_wide_I_6_2_normal_th__sig__rel_lognormal_0",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_222_wide_gravity_G_m1_m2_r_2_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(19/10)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_223_wide_ideal_gas_P_V_T_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_224_wide_ideal_gas_P_V_T_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_225_wide_KE_PE_m_v_2_2___m_g_h_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 49*x0*x2/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_226_wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(-38/15)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_227_wide_I_34_8_q_v_B_p_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1*x2/x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_228_wide_I_34_8_q_v_B_p_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1*x2/x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_229_wide_I_13_12_G_m1_m2__1_r2___1_r1__rel_lognormal_2",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x3) - 20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_230_wide_x_2_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_231_wide_x_2_abs_normal_2",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_232_wide_x_3_abs_normal_0",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_233_wide_sqrt_x__rel_lognormal_1",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_234_wide_sqrt_x__abs_normal_2",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_235_wide_Kepler_2_a_1_5_abs_normal_0",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_236_wide_Arrhenius_3_exp__2_T__rel_lognormal_1",
+  "ok": true,
+  "equation": "exp(11/10)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_237_wide_Arrhenius_3_exp__2_T__abs_normal_2",
+  "ok": true,
+  "equation": "exp(11/10)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_238_wide_Gaussian_exp__x_2_2__abs_normal_0",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_241_wide_x_y_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_242_wide_x_y_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_243_wide_x_y_abs_normal_2",
+  "ok": true,
+  "equation": "x0/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_244_wide_KE_m_v_2_2_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_245_wide_I_6_2_normal_th__sig__rel_lognormal_1",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_246_wide_gravity_G_m1_m2_r_2_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(55/29)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_247_wide_ideal_gas_P_V_T_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_248_wide_ideal_gas_P_V_T_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_249_wide_KE_PE_m_v_2_2___m_g_h_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 157*x0*x2/16",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_250_wide_I_34_8_q_v_B_p_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1*x2/x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_251_wide_I_34_8_q_v_B_p_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1*x2/x3**(536/535)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_252_wide_x_2_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_253_wide_x_3_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_254_wide_x_3_abs_normal_1",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_255_wide_sqrt_x__rel_lognormal_2",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_256_wide_Kepler_2_a_1_5_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_257_wide_Kepler_2_a_1_5_abs_normal_1",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_258_wide_Arrhenius_3_exp__2_T__rel_lognormal_2",
+  "ok": true,
+  "equation": "exp(23/21)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_259_wide_Gaussian_exp__x_2_2__rel_lognormal_0",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_260_wide_Gaussian_exp__x_2_2__abs_normal_1",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_262_wide_x_y_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_263_wide_x_y_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_264_wide_x_y_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_265_wide_KE_m_v_2_2_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_266_wide_KE_m_v_2_2_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_267_wide_I_6_2_normal_th__sig__rel_lognormal_2",
+  "ok": true,
+  "equation": "exp(-23/25)*exp(-x0**2/(2*x1**2))/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_268_wide_gravity_G_m1_m2_r_2_rel_lognormal_0",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x2**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_269_wide_gravity_G_m1_m2_r_2_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(74/39)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_270_wide_ideal_gas_P_V_T_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_271_wide_KE_PE_m_v_2_2___m_g_h_rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 49*x0*x2/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_272_wide_KE_PE_m_v_2_2___m_g_h_abs_normal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 157*x0*x2/16",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_273_wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_lognormal_0",
+  "ok": true,
+  "equation": "x0*x1*exp(-43/17)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_274_wide_I_34_8_q_v_B_p_rel_lognormal_2",
+  "ok": true,
+  "equation": "x0*x1*x2/x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_275_wide_I_13_12_G_m1_m2__1_r2___1_r1__rel_lognormal_0",
+  "ok": true,
+  "equation": "67*x0*x1/(10*x3) - 20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_276_wide_x_2_abs_normal_0",
+  "ok": true,
+  "equation": "x0**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_277_wide_x_3_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_278_wide_x_3_abs_normal_2",
+  "ok": true,
+  "equation": "x0**3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_279_wide_sqrt_x__abs_normal_0",
+  "ok": true,
+  "equation": "sqrt(x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_280_wide_Kepler_2_a_1_5_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_281_wide_Kepler_2_a_1_5_abs_normal_2",
+  "ok": true,
+  "equation": "x0**(3/2)*exp(9/13)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_282_wide_Arrhenius_3_exp__2_T__abs_normal_0",
+  "ok": true,
+  "equation": "exp(11/10)*exp(-2/x0)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_283_wide_Gaussian_exp__x_2_2__rel_lognormal_1",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_284_wide_Gaussian_exp__x_2_2__abs_normal_2",
+  "ok": true,
+  "equation": "exp(-x0**2/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_286_wide_x_y_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_287_wide_x_y_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_288_wide_x_y_abs_normal_0",
+  "ok": true,
+  "equation": "x0/x1",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_289_wide_KE_m_v_2_2_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_290_wide_KE_m_v_2_2_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_291_wide_gravity_G_m1_m2_r_2_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(19/10)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_292_wide_gravity_G_m1_m2_r_2_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1*exp(55/29)/x2**2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_293_wide_ideal_gas_P_V_T_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1/x2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_294_wide_KE_PE_m_v_2_2___m_g_h_rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 49*x0*x2/5",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_295_wide_KE_PE_m_v_2_2___m_g_h_abs_normal_2",
+  "ok": true,
+  "equation": "x0*x1**2/2 + 157*x0*x2/16",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_296_wide_I_12_2_Coulomb_q1_q2__4_pi_eps_r_2__rel_lognormal_1",
+  "ok": true,
+  "equation": "x0*x1*exp(-33/13)/(x2*x3**2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_297_wide_I_34_8_q_v_B_p_abs_normal_0",
+  "ok": true,
+  "equation": "x0*x1**(639/640)*x2**(639/640)/x3",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "v2_298_wide_I_13_12_G_m1_m2__1_r2___1_r1__rel_lognormal_1",
+  "ok": true,
+  "equation": "20*x0*x1/(3*x3) - 20*x0*x1/(3*x2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ }
+]

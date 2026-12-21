@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 5) := ⟨((1 : ℝ) + Real.exp 1),
 theorem cert (x : Fin 5 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h3 : 0 < x 3) (h4 : 0 < x 4) :
     G.evalId x = ((1 : ℝ) + (((-6 : ℝ) / 7) * x 4) + (((13 : ℝ) / 12) * x 2) + (((24 : ℝ) / 23) * x 1)) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.AutofeControl51

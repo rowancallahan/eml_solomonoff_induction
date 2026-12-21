@@ -133,7 +133,7 @@ def lean_file(m, b):
     ev = "evalLog" if m["link"] == "log" else "evalId"
     if b["real"]:
         proof = (f"  rw [Model.{ev}, Model.pred_eq _ _ (by eml_ok [G])]\n"
-                 f"  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]\n  all_goals eml_close")
+                 f"  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]\n  all_goals eml_close")
     else:
         proof = (f"  simp [Model.{ev}, Model.pred, G, Slot.eval, Slot.const, Slot.var, eml_x_one, Complex.exp_re,\n"
                  f"    Complex.exp_im, Complex.mul_re, Complex.mul_im]\n  ring_nf")

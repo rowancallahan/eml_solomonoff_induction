@@ -15,7 +15,7 @@ noncomputable def G : Model (Fin 4) := ⟨(((-23 : ℝ) / 9) + ((-1 : ℝ) * Rea
 theorem cert (x : Fin 4 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (h3 : 0 < x 3) :
     G.evalLog x = (x 0 * x 1 * (x 2 ^ (1 : ℕ))⁻¹ * (x 3 ^ (2 : ℕ))⁻¹ * Real.exp (((-23 : ℝ) / 9))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.ClassicCoulombQ1Q24PiEpsR20011

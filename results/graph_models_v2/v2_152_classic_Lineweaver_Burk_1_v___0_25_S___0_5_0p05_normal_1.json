@@ -1,0 +1,46 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "1/2",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "-E",
+    "w": {
+     "n0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "1/4",
+   "node": "n1"
+  }
+ ],
+ "equation": "1/2 + 1/(4*x0)",
+ "name": "v2_152_classic_Lineweaver_Burk_1_v___0_25_S___0_5_0p05_normal_1",
+ "assume": [],
+ "assume_holds_on_box": true
+}

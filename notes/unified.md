@@ -60,3 +60,12 @@ No. As implemented, the single graph model does **not** beat the specialised pip
 76/108 vs 92/108 (enumeration) on wide. It wins only on what the others do not cover (sanity linear/GLM cases, p=5 autofe 17/21, ODE right-hand sides 8/8).
 The gap is explained by the constants-on-a-grid design and missing log-link family above, not by the graph prior; fixing those is the next step.
 Fixes required are in graph_eml.py (continuous constants marginalised, family set per run); I did not make them in this session.
+
+## Lean export of graph-v2 (origin/graph-v2 @ fa6b1a6: results/v2_classic.jsonl, v2_wide.jsonl)
+`python v2_to_lean.py v2_classic.jsonl v2_wide.jsonl` (converter, 30 lines; exporter and schema unchanged): v2 rows carry only the sympy `equation` and Laplace `refit` est/se, so each Float is matched to
+its estimate (or to exp(estimate) for the log-link prefactor), snapped to the simplest rational inside the 95% interval, compiled with `to_lean_json`, `assume` conditions added and checked on the simulator box (same code as above).
+- **Recovered 298 (classic 205/240, wide 93/108) -> exported 262 -> certified 262/262.** 0 floats left. 11 models carry `assume` conditions; all hold on the whole sampling box (unlike v1's 5/10).
+- **Not exported: 36 recovered rows** whose equation contains sin / cos (Snell, projectile, sin x, oscillator, damped oscillator: 6 each in classic; sin x: 6 in wide). `to_lean_json` has no encoding of sin/cos as eml nodes, so they are not expressed, not failed proofs.
+- Failure causes found on the way (all in the shared generator, fixed): `Complex.ofReal_exp` turned the real prefactor `exp(r)` (log-link models: `b = exp(a)`) into `cexp (r)` with an uncast rational, leaving `(cexp (r)).re = Real.exp r` and `.im = 0`
+  unsolved, in both `eml_ok` and the proof's simp -> `-Complex.ofReal_exp` in both (first v2 run: 173/256; 83 failures, all this). Also: file names must not contain '.', and `x*y` / `x/y` collide after sanitising (names now carry an index).
+- v1 regression after these edits: still 197/197.

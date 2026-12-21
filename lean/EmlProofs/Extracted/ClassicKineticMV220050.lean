@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 2) := ⟨(0 : ℝ),
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
     G.evalId x = (((1 : ℝ) / 2) * x 0 * (x 1 ^ (2 : ℕ))) := by
   rw [Model.evalId, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.ClassicKineticMV220050

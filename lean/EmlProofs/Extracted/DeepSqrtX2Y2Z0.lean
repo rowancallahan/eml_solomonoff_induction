@@ -15,7 +15,7 @@ noncomputable def G : Model (Fin 3) := ⟨(((-1 : ℝ) / 69) + (((80 : ℝ) / 53
 theorem cert (x : Fin 3 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) :
     G.evalLog x = ((x 2 ^ ((107 : ℝ) / 106)) * Real.sqrt (((x 0 ^ (2 : ℕ)) + (x 1 ^ (2 : ℕ)))) * Real.exp (((-1 : ℝ) / 69))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.DeepSqrtX2Y2Z0

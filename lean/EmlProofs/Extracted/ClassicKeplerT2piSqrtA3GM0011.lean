@@ -14,7 +14,7 @@ noncomputable def G : Model (Fin 2) := ⟨(((15 : ℝ) / 17) + (((-56 : ℝ) / 1
 theorem cert (x : Fin 2 → ℝ) (h0 : 0 < x 0) (h1 : 0 < x 1) :
     G.evalLog x = ((x 0 ^ ((56 : ℝ) / 37)) * (x 1 ^ ((-56 : ℝ) / 111)) * Real.exp (((15 : ℝ) / 17))) := by
   rw [Model.evalLog, Model.pred_eq _ _ (by eml_ok [G])]
-  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var]
+  simp [Model.predR, G, Slot.evalR, Slot.const, Slot.var, -Complex.ofReal_exp]
   all_goals eml_close
 
 end Eml.Extracted.ClassicKeplerT2piSqrtA3GM0011

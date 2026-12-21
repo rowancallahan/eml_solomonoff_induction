@@ -1,0 +1,46 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "4/5",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "2",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "-E",
+    "w": {
+     "n0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "-8/5",
+   "node": "n1"
+  }
+ ],
+ "equation": "4/5 - 8/(5*(x0 + 2))",
+ "name": "v2_040_classic_Monod_0_8_S__2___S__0p01_normal_2",
+ "assume": [],
+ "assume_holds_on_box": true
+}

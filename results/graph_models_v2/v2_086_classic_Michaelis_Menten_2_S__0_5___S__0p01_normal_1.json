@@ -1,0 +1,46 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "2",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "1/2",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "-E",
+    "w": {
+     "n0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "-1",
+   "node": "n1"
+  }
+ ],
+ "equation": "2 - 1/(x0 + 1/2)",
+ "name": "v2_086_classic_Michaelis_Menten_2_S__0_5___S__0p01_normal_1",
+ "assume": [],
+ "assume_holds_on_box": true
+}
