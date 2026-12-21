@@ -122,6 +122,31 @@ block-AR(1) correlation within blocks of 10 columns; first true input dropped fr
 | lognormal | susie | 5 | 1/5 | 2.0 | 0.111 | - | 0 |
 | lognormal | lasso | 5 | 0/5 | 22.0 | 0.092 | - | 0 |
 
+**Note on the dense and nonelem cells:** exact = 0 by construction for every method (dense: the small effects are not in the "true" 5-input support; nonelem: the truth has two non-linear terms that no linear root list can match), so read test R2 and FP for those rows, not the exact column.
+
+## Domain rule (v2rule: y > 0 -> fit Normal and LogNormal, keep higher logZ; y <= 0 -> Normal only)
+
+`python stress.py v2rule lognormal,none,outliers` and `... v2rule none+pos,outliers+pos` (`+pos` = clean / outlier data with y and y_test shifted by one constant so y > 0; Normal truth unchanged). Rows: `results/stress_rule*.jsonl`. secs = both fits.
+y <= 0 occurs in `none` and `outliers` (min y -3 to -27; f has intercept 1 and sd ~ 3-6), so the rule never ran there and chose Normal trivially; the `+pos` cells are the real check that it does not switch to LogNormal on Normal data.
+
+| cell | regime | exact | FP+other | test R2 | family chosen (5 seeds) | s/run |
+|---|---|---|---|---|---|---|
+| lognormal | p100 | 5/5 | 0.0 | .982 | lognormal 5 | 345 |
+| lognormal | p500_n50 | 5/5 | 0.0 | .981 | lognormal 5 | 25 |
+| none (y<=0, Normal only) | p100 | 5/5 | 0.0 | .990 | normal 5 | 31 |
+| none (y<=0, Normal only) | p500_n50 | 5/5 | 0.0 | .989 | normal 5 | 14 |
+| outliers (y<=0, Normal only) | p100 | 5/5 | 0.0 | .988 | normal 5 | 38 |
+| outliers (y<=0, Normal only) | p500_n50 | 1/5 | 0.0 | .180 | normal 5 | 10 |
+| none+pos | p100 | 5/5 | 0.0 | .990 | normal 5 | 109 |
+| none+pos | p500_n50 | 5/5 | 0.0 | .989 | normal 5 | 33 |
+| outliers+pos | p100 | 5/5 | 0.0 | .988 | normal 5 | 347 |
+| outliers+pos | p500_n50 | 1/5 | 0.2 | -30.7 | normal 4, **lognormal 1** | 19 |
+
+- The rule fixes the LogNormal cell: v2 goes from 0/5 exact with ~15 spurious roots (p100) and 0-2/5 (p500_n50) under Normal to 10/10 exact, R2 .98, no FP. Cost: p100 takes ~345 s/run because both families are fitted and LogNormal search is slow.
+- It does not switch on clean Normal data (10/10 Normal on `none+pos`).
+- It does switch wrongly once: `outliers+pos`, p500_n50, one seed chose LogNormal (gross outliers look heavy-tailed multiplicative); that run has test R2 -30.7 because exp() of the log-scale fit extrapolates badly. The other 4 seeds of that cell stay Normal but only 1/5 is exact anyway (the outlier failure is unchanged).
+- Coverage for LogNormal-chosen runs is not reported (coefficients are on the log scale).
+
 ## Honest failures and caveats
 
 - **Nobody survives p500_n50 + outliers (1/5 at best), + dense small effects (1/5), + a dropped true input (0-1/5), or lognormal data (0-2/5).** With N=50, 2-3 gross outliers or a missing driver put the residual noise far above the SNR=10 the prior was tuned for; all methods lose support and R2 collapses (v2 R2 .18 outliers, .34 omit). v2 is not better than spike-and-slab or the graph-linear sampler there; on omit v2's test R2 (.34) is worse than glin/ss/susie (.55-.58).

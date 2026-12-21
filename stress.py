@@ -13,6 +13,7 @@ def load_lin():  # graph-linear's unedited linreg_mcmc.py needs ITS graph_eml.Gr
 REGS, PERTS, METHODS = ("p100", "p500_n50"), ("none", "t3", "hetero", "outliers", "dense", "rho.95", "rho.99", "omit", "nonelem", "lognormal"), ("v2", "glin", "ss", "susie", "lasso")
 
 def make(pert, reg, seed):
+    pos = pert.endswith("+pos"); pert = pert.removesuffix("+pos")  # +pos: shift y and yt by the same constant so that y > 0 (Normal truth unchanged; the domain rule then runs)
     X, y, Xt, yt, beta, _ = BL.sim(seed=seed, **BL.REGIMES[reg]); N, p = X.shape; rng = np.random.default_rng(1000 + seed); b = beta.copy(); X, Xt = X.copy(), Xt.copy()
     if pert.startswith("rho"):  # block AR(1), blocks of 10 columns
         rho = float(pert[3:])
@@ -29,17 +30,19 @@ def make(pert, reg, seed):
     if pert == "outliers": o = rng.random(N) < .05; y = y + o * rng.choice([-1, 1], N) * 5 * fx.std()
     if pert == "lognormal": g = lambda fv: (fv - fx.mean()) / fx.std(); y, yt = np.exp(g(fx) + .1 * rng.standard_normal(N)), np.exp(g(ft) + .1 * rng.standard_normal(len(ft)))
     if pert == "omit": k = np.flatnonzero(beta)[0]; X, Xt, b, beta = np.delete(X, k, 1), np.delete(Xt, k, 1), np.delete(b, k), np.delete(beta, k)
+    if pos: c = 1 - y.min(); y, yt = y + c, yt + c; assert y.min() > 0
     return X, y, Xt, yt, beta, (None if pert == "lognormal" else b)
 
 def run(m, X, y, Xt, yt, seed):  # -> bh (p,), n_other roots, interval half-widths (p,) or None, test prediction
     N, p = X.shape; se = None; other = 0
-    if m == "v2":
-        r = BU.fit1(X, y, "normal", chains=2, seed=seed); st, mm = r["st"], r["m"]; K = len(st.trees); _, _, J = mm.fit(st.top, st.trees, st.v[1 + K:]); rr = mm.res(st.top, mm.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K])
+    if m in ("v2", "v2rule"):  # v2rule: standing domain rule (y > 0: also fit LogNormal, keep the higher logZ); y <= 0 -> Normal only
+        r = BU.fit1(X, y, "normal", chains=2, seed=seed) if m == "v2" else BU.fit(X, y, "normal", chains=2, seed=seed)[1]; st, mm = r["st"], r["m"]
+        fam = [f"family={r['noise']}", f"ymin={y.min():.3g}"] if m == "v2rule" else []; K = len(st.trees); _, _, J = mm.fit(st.top, st.trees, st.v[1 + K:]); rr = mm.res(st.top, mm.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K])
         s = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(mm.N - len(st.v), 1)); bh, se = np.zeros(p), np.zeros(p)
         for k, e in enumerate(st.trees):
             if e[0] == "x": bh[e[1]], se[e[1]] = st.v[1 + k], s[1 + k]
             else: other += 1
-        return bh, other, 1.645 * se, BU.pred(st, Xt), r["secs"], [G.show(e) for e in st.trees if e[0] != "x"]
+        return bh, other, None if r["noise"] != "normal" else 1.645 * se, BU.pred(st, Xt), r["secs"], fam + [G.show(e) for e in st.trees if e[0] != "x"]
     if m == "glin":
         LM = load_lin(); T = 200 if reg_of(p, N) == "p100" else 8000; lm = LM.Lin(X, y, seed=seed); Ss, lps = lm.run(T); h = T // 2; S = Ss[h + int(np.argmax(lps[h:]))]; yc = y - y.mean()
         post, _, sd = LM.ols_sd(lm.design(S, X), yc, N); leaf = S < p; bh, se = np.zeros(p), np.zeros(p); bh[S[leaf]], se[S[leaf]] = post[leaf], sd[leaf]; other = int((~leaf).sum())
@@ -55,10 +58,10 @@ reg_of = lambda p, N: "p100" if N > 50 else "p500_n50"
 def job(a):
     pert, reg, seed, m = a; X, y, Xt, yt, beta, b = make(pert, reg, seed); t = time.time(); bh, other, hw, pr, _, oth = run(m, X, y, Xt, yt, seed); secs = time.time() - t
     sc = BL.score(beta, bh); cov = None if hw is None or b is None else [bool(abs(bh[j] - b[j]) <= hw[j]) for j in np.flatnonzero(beta) if bh[j] != 0]
-    return json.dumps(dict(pert=pert, regime=reg, seed=seed, method=m, exact=bool(sc["tp"] == sc["k"] and sc["fp"] == 0 and other == 0), tp=sc["tp"], k=sc["k"], fp=sc["fp"], other_roots=other, other=oth,
+    return json.dumps(dict(pert=pert, regime=reg, seed=seed, method=m, exact=bool(sc["tp"] == sc["k"] and sc["fp"] == 0 and other == 0), tp=sc["tp"], k=sc["k"], fp=sc["fp"], other_roots=other, other=oth, family=next((o[7:] for o in oth if o.startswith("family=")), None),
                            r2=float(1 - np.mean((yt - pr) ** 2) / np.var(yt)), cov=cov, secs=secs), default=lambda o: o.item())
 
 if __name__ == "__main__":
-    jobs = [j for j in itertools.product(PERTS, REGS, range(5), METHODS) if (len(sys.argv) < 2 or j[3] in sys.argv[1].split(","))]
+    jobs = list(itertools.product(sys.argv[2].split(",") if len(sys.argv) > 2 else PERTS, REGS, range(5), sys.argv[1].split(",") if len(sys.argv) > 1 else METHODS))  # e.g. python stress.py v2rule lognormal,none,outliers
     with get_context("spawn").Pool(4) as pool:
         for line in pool.imap_unordered(job, jobs): print(line, flush=True)
