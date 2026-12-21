@@ -1,0 +1,33 @@
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "sin x", "best_rel": 0.054171290288522786, "exact": false, "tree": "x"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "cos x", "best_rel": 0.05796168783572592, "exact": false, "tree": "E(x,1)"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "e^-x cos x", "best_rel": 0.06427861746113832, "exact": false, "tree": "x"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "log: Gaussian e^-x^2/2", "best_rel": 0.07410384606289559, "exact": false, "tree": "E(x,1)"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "Michaelis-Menten x/(1+x)", "best_rel": 0.06422280511735848, "exact": false, "tree": "E(i,x)"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "log: MM x/(1+x)", "best_rel": 0.05172535321759305, "exact": false, "tree": "E(i,x)"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "Hill x^2/(1+x^2)", "best_rel": 0.03495980146130452, "exact": false, "tree": "x"}
+{"leaves": ["1", "x", "i"], "depth": 1, "n_trees": 12, "target": "log: relativistic 1/sqrt(1-x^2)", "best_rel": 0.27879307740300013, "exact": false, "tree": "E(x,i)"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "sin x", "best_rel": 0.0018872408888762292, "exact": false, "tree": "E(i,E(x,i))"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "cos x", "best_rel": 0.004055655326654628, "exact": false, "tree": "E(E(1,i),E(i,x))"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "e^-x cos x", "best_rel": 0.004677144845986162, "exact": false, "tree": "E(E(i,x),E(1,x))"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "log: Gaussian e^-x^2/2", "best_rel": 0.0031173719797102165, "exact": false, "tree": "E(1,E(x,i))"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "Michaelis-Menten x/(1+x)", "best_rel": 0.002554535089359135, "exact": false, "tree": "E(E(i,x),x)"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "log: MM x/(1+x)", "best_rel": 0.00891569232524118, "exact": false, "tree": "E(E(i,x),x)"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "Hill x^2/(1+x^2)", "best_rel": 0.007695474813635883, "exact": false, "tree": "E(E(i,x),E(i,x))"}
+{"leaves": ["1", "x", "i"], "depth": 2, "n_trees": 147, "target": "log: relativistic 1/sqrt(1-x^2)", "best_rel": 0.03534271789086286, "exact": false, "tree": "E(E(x,i),E(x,i))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "sin x", "best_rel": 0.00029238099042117884, "exact": false, "tree": "E(E(E(1,1),E(1,x)),E(E(x,1),E(i,i)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "cos x", "best_rel": 0.00016523456407990342, "exact": false, "tree": "E(E(i,E(x,x)),E(x,E(i,1)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "e^-x cos x", "best_rel": 6.391381520730637e-05, "exact": false, "tree": "E(E(E(i,1),E(1,i)),E(x,E(i,1)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "log: Gaussian e^-x^2/2", "best_rel": 8.793128986038374e-05, "exact": false, "tree": "E(E(x,i),E(E(1,i),E(x,1)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "Michaelis-Menten x/(1+x)", "best_rel": 0.0004499753605165263, "exact": false, "tree": "E(E(E(1,1),E(x,x)),E(E(x,1),E(i,x)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "log: MM x/(1+x)", "best_rel": 0.00017127525075778598, "exact": false, "tree": "E(E(i,E(x,1)),E(E(i,x),E(i,i)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "Hill x^2/(1+x^2)", "best_rel": 0.0006510862154368547, "exact": false, "tree": "E(E(E(1,i),E(x,1)),E(E(x,i),E(1,i)))"}
+{"leaves": ["1", "x", "i"], "depth": 3, "n_trees": 19695, "target": "log: relativistic 1/sqrt(1-x^2)", "best_rel": 0.0217288922093871, "exact": false, "tree": "E(E(x,E(i,i)),E(E(i,i),E(x,i)))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 1, "n_trees": 20, "target": "log: sqrt(x^2+y^2)", "best_rel": 0.29029633570013874, "exact": false, "tree": "y"}
+{"leaves": ["1", "x", "y", "i"], "depth": 1, "n_trees": 20, "target": "atan2(y,x)", "best_rel": 0.18327564638519395, "exact": false, "tree": "E(x,y)"}
+{"leaves": ["1", "x", "y", "i"], "depth": 1, "n_trees": 20, "target": "x^2+y^2", "best_rel": 0.2535538667759835, "exact": false, "tree": "E(y,1)"}
+{"leaves": ["1", "x", "y", "i"], "depth": 2, "n_trees": 404, "target": "log: sqrt(x^2+y^2)", "best_rel": 0.07063446247297019, "exact": false, "tree": "E(E(x,y),E(y,i))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 2, "n_trees": 404, "target": "atan2(y,x)", "best_rel": 0.1224388854966851, "exact": false, "tree": "E(E(1,y),E(x,i))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 2, "n_trees": 404, "target": "x^2+y^2", "best_rel": 0.04066743631963287, "exact": false, "tree": "E(E(x,i),E(y,y))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 3, "n_trees": 122405, "target": "log: sqrt(x^2+y^2)", "best_rel": 0.04596274874719743, "exact": false, "tree": "E(E(E(i,1),E(1,y)),E(E(x,i),y))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 3, "n_trees": 122405, "target": "atan2(y,x)", "best_rel": 0.037964917421149144, "exact": false, "tree": "E(E(1,E(y,x)),E(E(1,y),E(i,x)))"}
+{"leaves": ["1", "x", "y", "i"], "depth": 3, "n_trees": 122405, "target": "x^2+y^2", "best_rel": 0.01962013712763898, "exact": false, "tree": "E(E(i,E(x,i)),E(E(y,i),E(y,1)))"}

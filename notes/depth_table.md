@@ -64,3 +64,38 @@ Constants used inside trees: −1 has depth 6, 2 has depth 8 and i has depth 21 
    - **Width** turns sums into separate shallow terms (x+y: depth 0 per term; x²+y²: 8 per term; cos: 48 → 36 with complex weights).
    - **Free constants** cut constants inside nonlinearities (logistic 10 → 4, MM 10 → 6, x^n 15 → 8).
 5. **No cheapener helps much** with e^{−x²}, x^y, sin, cos or √(x²+y²): each needs a genuine product, square or complex intermediate.
+
+## Depth with complex weights, and with the leaves {1, x, i, c}
+
+Lean: `lean/EmlProofs/ComplexWeights.lean` (imported in `EmlProofs.lean`). `lake build` passes with 0 `sorry`, and
+`#print axioms` on each new theorem lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+Two grammars are compared with the 1-only reference (column 2 = the table above):
+- **Leaves {1, x, i, c}:** no weights, and c is a real parameter leaf. The tree type `TC` gives depths by `rfl`.
+  Lower bounds come from `depth_leafi.py` (`results/depth_leafi.jsonl`), an exhaustive depth ≤ 3 scan over the leaves {1, x, i}
+  (and {1, x, y, i}) with output Re(a + b·T), b complex, or the log link.
+  **No target is exact at depth ≤ 3, so every target needs ≥ 4.** The best depth-3 relative residuals are 6e-5 to 4e-2.
+  The free constant c was not scanned.
+- **Complex weighted inputs** (`complex_eml.py`): each node input is Σ c_j·(child or x_j) + c_0 with c ∈ ℂ,
+  and the output is Re(Σ b_k T_k), b_k ∈ ℂ, optionally under exp (log link). Depth 1 is tight, since a depth-0 term is affine in the variables.
+
+"construction" means the tree is written out from proved parts (`mul_tree`, `sub_tree`, `addConst_free`), but the composite is not a Lean theorem.
+
+| target | 1-only (table above) | leaves {1, x, i, c} | complex weights | Lean (complex weights / leaves) |
+|---|---|---|---|---|
+| cos ωx, sin ωx | 48, 42 (ω = 1) | **9** for any ω > 0 and x > 0: e^{iωx} = eml(mul(ωx, i), 1), with ωx = e^{e^c−e}·x at depth 4; scan ≥ 4 | **1**: eml(iωx, 1), Re or Re(−i·T) | `cos_depth1`, `sin_depth1` / `TC.cos_leafI`, `TC.sin_leafI`, `TC.depth_expIω` |
+| A·cos(ωt + φ) | not computed | 9 (same tree, phase from the complex output b) | **1** | `damped_phase` (γ = 0) |
+| e^{−γt}·cos(ωt + φ) | not computed | 10 (construction: the y-slot of mul is eml(c₁, eml(c₂, i)), a complex constant with free real part and Im ∈ (0, π/2), and the scale of the x-slot sets ω/γ) | **1** | `damped_re`, `damped_phase` |
+| √(x² + y²) | 24 (log link 19) | 11 under the log link (construction: x − iy = sub(x, mul(y, i)) at depth 10, then eml(1, ·)) | **1** under the log link, coefficient −1 | `norm_re`, `norm_loglink` |
+| x² + y² | affine 12 | 11 under the log link (same tree) | **1** under the log link, coefficient −2 | `sumSq_loglink` |
+| atan2(y, x), x > 0 | not computed | 11 (same tree, Im part) | **1** | `atan2_im` |
+| e^{−x²/2} | affine 11, log link 8 | 8 under the log link (`sq_tree`); i does not help | **2** under the log link, valid for every x ≠ 0 (the branch cancels in exp(2 log x)) | `pow_depth2`, `gauss_depth2` |
+| 1/√(1 − v²) | affine 20, log link 13 | 5 under the log link, width 2: eml(1, eml(c, eml(v, 1))) with c = 0 (depth 3) and eml(1, v + K) (depth 5, `addConst_free`) | **1** under the log link, width 2, coefficients −½ | `lorentz_loglink` |
+| Michaelis–Menten x/(K + x) | affine 10, free constant 6 | 6 (`mm_free`) | **1** under the log link, width 2: ln x − ln(x + K) (construction) | – / `mm_free` |
+| Hill xⁿ/(Kⁿ + xⁿ) | 14 | 10 (unproved) | **3** under the log link, width 2: n ln x − ln(xⁿ + Kⁿ) (construction) | – |
+| sin θ₁/sin θ₂, v² sin 2θ/g | not computed | not computed | **2** under the log link: ln(e^{iθ} − e^{−iθ}) = ln 2 + iπ/2 + ln sin θ (construction) | – |
+
+**What this says.**
+1. A **leaf** i, without weights, removes the 21-level cost of building i from 1, so sin and cos drop from 42/48 to 9. The remaining 8 levels are the multiplication ωx·i.
+2. **Complex weights** remove the multiplication as well, which brings sin, cos, damped oscillations, |z| and atan2 to depth 1, and the Gaussian to depth 2.
+3. The price is moved into the prior: each weight is a constant that has to be described (see `notes/complex.md`), not a free part of the 1-only grammar.
