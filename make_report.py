@@ -3,8 +3,8 @@ import json, re, subprocess, collections, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model bl-ref poisson srbench grammar-ablation graph-v2".split()
-COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
-            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="susieR L=10\n[ref pkg]", susier_Lp="susieR L=p/10\n[ref pkg]", susier_pairs="susieR+pairs\n[ref pkg]", boom="BoomSpikeSlab\n[ref pkg]",
+COLS = dict(v2="graph-v2", v2b="graph-v2\nfbadc8b\n(srbench)", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
+            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", ss="spike-slab", susie_pairs="SuSiE\npairs", pysr="PySR\n[ref pkg]", sissopp="SISSO++\n[ref pkg]", susier="susieR L=10\n[ref pkg]", susier_Lp="susieR L=p/10\n[ref pkg]", susier_pairs="susieR+pairs\n[ref pkg]", boom="BoomSpikeSlab\n[ref pkg]", pysr_pois="PySR\n(Poisson)", skl="sklearn\nPoisson", glm_pairs="GLM +\npairs",
             **{f"g_{v}": f"gram:{v}" for v in "base eml flat pure pure0 std noconst".split()})
 VARIANTS = [m for m in COLS if m.startswith("g_")]; REF = ["pysr", "sissopp", "susier", "susier_Lp", "susier_pairs", "boom"]  # other baseline columns are our ports (fm_*.py / classic_*.py)
 SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench", "odd", "poisson", "nguyen", "sindy-rhs", "N3finemap"]
@@ -20,13 +20,15 @@ def rows(name, prefer=None):
     return [json.loads(l) for l in t.splitlines() if l.strip()]
 
 J = lambda b, f: [json.loads(l) for l in sh("git", "show", f"origin/{b}:results/{f}").splitlines() if l.strip()]
+def ode_case(t, seen={}):  # 'System: dx/dt = ...' -> 'System|k' (k = order of appearance within the system), matching bl-grid case names
+    sysn = t.split(":")[0]; seen.setdefault(sysn, []); seen[sysn].append(t) if t not in seen[sysn] else None; return f"{sysn}|{seen[sysn].index(t)}"
 R = []  # (suite, case, method, recovered, secs)
 add = lambda s, c, m, rec, secs: R.append((s, c, m, float(rec), np.nan if secs is None else secs))
 for r in rows("unified_classic.jsonl", "graph-model"): add("classic", r["target"], "old", r["recovered"], r["secs"])
 for r in rows("unified_wide.jsonl", "graph-model"): add("wide", r["target"], "old", r["recovered"], r["secs"])
 for r in rows("unified_autofe.jsonl", "graph-model"): add("autofe", r["target"], "old", r["recovered"], r["secs"])
 for r in rows("unified_single.jsonl", "graph-model"): add("single", r["target"], "old", r["recovered"], r["secs"])
-for r in rows("unified_ode.jsonl", "graph-model"): add("ode", r["target"], "old", r["recovered"], r["secs"])
+for r in rows("unified_ode.jsonl", "graph-model"): add("ode", ode_case(r["target"]), "old", r["recovered"], r["secs"])
 for m in ["macro", "wide", "sindy", "gplearn"]:
     for r in rows(f"classic_{m}.jsonl", "main"): add("classic", r["target"], m, r["recovered"], r["secs"])
 for r in rows("wide_enum.jsonl"): add("wide", r["target"], "wide", r["recovered"], r["secs"])
@@ -60,18 +62,23 @@ for f_, m in [("paper_nguyen_v2", "v2"), ("paper_nguyen_pysr", "pysr"), ("paper_
 for r in PB("paper_sindy.jsonl"): add("sindy-rhs", r["target"], "v2", r["numeric_ok"], r["secs"])
 for r in PB("paper_susie.jsonl"):
     if r["method"] in ("v2", "susier", "boom"): add("N3finemap", f"trait {r['trait']}", r["method"], r["exact"], r["secs"])
+BG = []  # bl-grid (branch bl-grid): reference/port baselines on wide / single / ode / autofe / odd / poisson
+for i in range(4):
+    for r in J("bl-grid", f"blgrid_{i}.jsonl"):
+        c = r["case"].split("|")[0] if r["suite"] in ("wide", "poisson") else r["case"]; BG.append((r["suite"], c, r["method"], float(r["exact"]), r["secs"]))
+R = [x for x in R if (x[0], x[2]) not in {(b[0], b[2]) for b in BG}] + BG  # bl-grid supersedes older rows of the same method on a suite
 V2 = {}
 for f in sorted(FILES):
     if f.startswith("v2_") and not re.search(r"_[0-9a-f]{7}\.jsonl$", f):
         for r in rows(f):
-            if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
+            if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], ode_case(r["target"]) if r["suite"] == "ode" else r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
 R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)
 for s, c, m, rec, t in R: cell[s, c, m].append(rec); secs[s, m].append(t)
 cases = {s: sorted({c for (ss, c, m) in cell if ss == s}) for s in SUITES}
-ms = list(COLS)
+ms = list(COLS); OOM = {("autofe", "macro"), ("odd", "macro")}  # macro grammar ran out of memory on these suites (bl-grid), shown as OOM, not 0
 rowlist = [(s, c) for s in SUITES for c in cases[s]]
 H = np.array([[np.mean(cell[s, c, m]) if (s, c, m) in cell else np.nan for m in ms] for s, c in rowlist])
 N = np.array([[len(cell[s, c, m]) if (s, c, m) in cell else 0 for m in ms] for s, c in rowlist])
@@ -81,6 +88,7 @@ open('figures/unified_recovery_cells.jsonl','w').write(''.join(json.dumps(dict(s
 fig, ax = plt.subplots(figsize=(9, 0.19 * len(rowlist) + 3)); im = ax.imshow(H, cmap="Blues", vmin=0, vmax=1, aspect="auto")
 for i in range(len(rowlist)):
     for j in range(len(ms)):
+        if (rowlist[i][0], ms[j]) in OOM: ax.text(j, i, "OOM", ha="center", va="center", fontsize=5, color="red")
         if np.isfinite(H[i, j]): ax.text(j, i, f"{round(H[i, j] * N[i, j])}/{N[i, j]}", ha="center", va="center", fontsize=6, color="white" if H[i, j] > .6 else "black")
 bounds = np.cumsum([len(cases[s]) for s in SUITES])
 for b in bounds[:-1]: ax.axhline(b - .5, color="k", lw=1)
@@ -94,7 +102,7 @@ def md(head, rws): return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|
 def tot(s, m):
     v = [x for (ss, c, mm), xs in cell.items() if ss == s and mm == m for x in xs]; return (sum(v), len(v)) if v else None
 names = [m.replace("\n", " ") for m in COLS.values()]
-t_rec = md(["suite"] + names, [[s] + [("%d/%d" % tot(s, m)) if tot(s, m) else "" for m in ms] for s in SUITES])
+t_rec = md(["suite"] + names, [[s] + [("%d/%d" % tot(s, m)) if tot(s, m) else "OOM" if (s, m) in OOM else "" for m in ms] for s in SUITES])
 t_sec = md(["suite (median s/run)"] + names, [[s] + [f"{np.nanmedian(secs[s, m]):.1f}" if secs[s, m] else "" for m in ms] for s in SUITES])
 
 # 4. calibration
@@ -159,6 +167,14 @@ TR = J("bl-tabpfn", "fm_tabpfn_real.jsonl")  # real data: TabPFN v2 vs graph-v2 
 t_real = md(["kind / split", "rows", "median NRMSE TabPFN", "median NRMSE v2", "v2 better in"],
             [[f"{k} / {sp}", len(g), f"{np.median([r['nrmse_tabpfn'] for r in g]):.3f}", f"{np.median([r['nrmse_v2'] for r in g]):.3f}", f"{np.mean([r['nrmse_v2'] < r['nrmse_tabpfn'] for r in g]):.0%}"]
              for k, sp in sorted({(r["kind"], r["split"]) for r in TR}) for g in [[r for r in TR if (r["kind"], r["split"]) == (k, sp)]]])
+RP = J("paper-benchmarks", "real_paper.jsonl"); meth = ["v2", "pysr", "operon", "lasso", "gbm"]
+ok = [d for d in sorted({r["dataset"] for r in RP}) if all(any(r["dataset"] == d and r["method"] == m and r.get("r2_in") is not None for r in RP) for m in meth)]
+G_ = {(r["dataset"], r["method"]): r for r in RP if r["dataset"] in ok and r["method"] in meth}
+rank = {m: [] for m in meth}
+for d in ok:
+    o = sorted(meth, key=lambda m: -G_[d, m]["r2_in"]); [rank[m].append(o.index(m) + 1) for m in meth]
+t_rp = md(["method", "median in-range R2", "median extrapolation R2", "mean rank (in-range)", "median size"],
+          [[m, *(f"{np.median([G_[d, m][k] for d in ok]):.3f}" for k in ("r2_in", "r2_ex")), f"{np.mean(rank[m]):.2f}", f"{np.median([G_[d, m]['size'] for d in ok if G_[d, m].get('size') is not None]):.1f}"] for m in meth])
 NSR = J("graph-ablation", "n_scaling_v2.jsonl")
 def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered
     r = [x for x in NSR if t.startswith(x["eq"])]
@@ -191,7 +207,7 @@ HEAD = sh("git", "log", "origin/graph-v2", "-1", "--format=%h").strip(); CODE = 
 SRC = {u: sh("git", "log", "origin/graph-v2", "-1", "--format=%h", "--", f"results/v2_{u}.jsonl").strip() for u in "sanity classic wide autofe linreg single ode odd".split()}
 V2S = rows("v2_sanity.jsonl"); FG = J("fast-path", "final_gap.jsonl")
 head_rows = [[u, "%d/%d" % tot(u, "v2") if u != "sanity" else f"{sum(bool(r['recovered']) for r in V2S)}/{len(V2S)}", f"graph-v2 results/v2_{u}.jsonl @ {SRC[u]}", "current" if SRC[u] == HEAD else "stale"] for u in SRC] \
-          + [["poisson", "%d/%d" % tot("poisson", "v2"), f"graph-v2 results/v2_poisson.jsonl @ {sh('git', 'log', 'origin/graph-v2', '-1', '--format=%h', '--', 'results/v2_poisson.jsonl').strip()}", "current"], ["srbench (v2 rows only)", "%d/%d" % tot("srbench", "v2"), "srbench results/srb_run.jsonl; v2 rows are from fast-path 473bdb0, older code than fbadc8b", "older code"], ["9 search misses (gap)", f"{sum(r['recovered'] for r in FG)}/{len(FG)}", "fast-path results/final_gap.jsonl", "(fast-path)"]]
+          + [["poisson", "%d/%d" % tot("poisson", "v2"), f"graph-v2 results/v2_poisson.jsonl @ {sh('git', 'log', 'origin/graph-v2', '-1', '--format=%h', '--', 'results/v2_poisson.jsonl').strip()}", "current"], ["srbench, `v2` rows", "%d/%d" % tot("srbench", "v2"), "srbench results/srb_run.jsonl; code 473bdb0 (fast-path), older than fbadc8b", "older code"], ["srbench, `v2b` rows", "%d/%d" % tot("srbench", "v2b"), "srbench results/srb_run.jsonl; code graph-v2 fbadc8b (rows carry a `code` field; budget as recorded in the rows)", "current code"], ["9 search misses (gap)", f"{sum(r['recovered'] for r in FG)}/{len(FG)}", "fast-path results/final_gap.jsonl", "(fast-path)"]]
 t_head = md(["suite", "graph-v2 recovered", "source", "status"], head_rows)
 txt = f"""# One EML graph model vs the specialised pipelines (auto-generated by `make_report.py`)
 
@@ -201,7 +217,7 @@ txt = f"""# One EML graph model vs the specialised pipelines (auto-generated by 
 
 Earlier measurement of the deep moves (fast-path `bc7cca9`, `notes/deep_lines.md`): classic 211/240 with them against 207/240 without, at +55% wall time; 7 runs gained and 4 lost, so part of the difference is search noise. 
 
-**Setup.** Same suites, several methods; a cell is "recovered runs / runs". Branches read: {', '.join(BRANCHES)}. Baseline columns are our ports (fm_*.py, classic_*.py) unless marked [ref pkg] (the reference packages from bl-ref); `gram:*` columns are grammar-ablation variants of our own model, excluded from 'where we lose'. Blank = not run; settings (seeds, noise) differ per suite, so compare within a row.
+**Setup.** Same suites, several methods; a cell is "recovered runs / runs". Branches read: {', '.join(BRANCHES)}. Baseline columns are our ports (fm_*.py, classic_*.py) unless marked [ref pkg] (the reference packages from bl-ref); `gram:*` columns are grammar-ablation variants of our own model, excluded from 'where we lose'. bl-grid (branch `bl-grid`, `blgrid_*.jsonl`) supplies the baseline cells for wide / single / ode / autofe / odd / poisson and supersedes older rows of the same method on those suites; OOM = the macro grammar ran out of memory (autofe, odd). On poisson the baseline cells use bl-grid's `exact` flag (sklearn and GLM are not symbolic, so 0/48 mostly says they return no exact structure, not that they predict badly; see `notes/poisson.md` for deviances). Blank = not run; settings (seeds, noise) differ per suite, so compare within a row.
 graph-v2 status: {"results for " + ", ".join(v2) if v2 else "none yet"}. Its linreg cells come from `v2_linreg.jsonl` when present (otherwise the graph-linear sampler). srbench / grammar-ablation results are not yet included (no `srb_*` / `gram_*` jsonl pushed). Hand-check figure: `figures/unified_recovery_ugly.png`.
 
 ![recovery](../figures/unified_recovery.png)
@@ -244,6 +260,11 @@ SRBench Feynman / Strogatz and two tabular sets; NRMSE on held-out data (ext = u
 - **Memory fix** (fast-path commit 23494f3): the library no longer keeps columns; peak memory 7.0 -> 0.36 GB at N = 1000 and 0.81 GB at N = 10000, same MAPs on sanity. This is what lets the large-N runs (relativistic at N >= 3000 in `n_scaling_v2` ran out of memory before it) fit.
 - **Deep moves on the 9 search misses** (fast-path commit 7bdf1d0, `fast_gap_{{nodeep,deep}}.jsonl`): {gap_txt}
 - **Deep search** (deep-search `notes/deep_search.md`): Bateman, Haldane, relativistic and Planck are score problems at N = 300 that flip to the truth by N = 1000-3000; competitive inhibition is a search problem. The coordinator also reported deep moves recovering 4 of 9 search misses and a fast-path memory fix; I could not find either in the pushed notes (the fast-path task is listed there as queued), so they are not reported here.
+
+## Real tabular data (paper-benchmarks `real_paper.jsonl`, OpenML-CTR23)
+{len(ok)} datasets where all five methods returned a result; one train / extrapolation split per dataset, no TabPFN. graph-v2 timed out (900 s) on airfoil_self_noise and concrete_compressive_strength, so those two are excluded (a loss for v2, not a tie).
+
+{t_rp}
 
 ## Where we lose
 Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
