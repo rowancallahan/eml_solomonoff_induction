@@ -46,7 +46,7 @@ for f in sorted(FILES):
     if f.startswith("v2_"):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
-R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs")]  # not requested columns
+R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs", "ss")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)
