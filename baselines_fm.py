@@ -265,30 +265,34 @@ def lin_bms(X, y, seed):  # no Prior file exists for nv > 39: nv39/np39 prior us
     loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
     return sp.sympify(t.pr(show_pow=True), locals=loc)
 
-def lin_coef(e, p):  # coefficient vector over x_j; terms not linear in a single x_j are false positives (n_nl)
-    xs = SYM(p); bh = np.zeros(p); nl = 0
+def lin_coef(e, p):  # (beta_hat, gamma_hat, n_other): linear single-x_j terms; one product x_a*x_b (largest |coef|) as the interaction; rest = false positives
+    xs = SYM(p); bh = np.zeros(p); pr = []; nl = 0
     for m, c in sp.expand(e).as_coefficients_dict().items():
         num, m = m.as_independent(*xs, as_Add=False)
         if not m.free_symbols: continue
         if m in xs: bh[xs.index(m)] += float(c * num)
+        elif m.is_Mul and len(m.args) == 2 and all(a in xs for a in m.args): pr.append((xs.index(m.args[0]), xs.index(m.args[1]), float(c * num)))
         else: nl += 1
-    return bh, nl
+    pr.sort(key=lambda t: -abs(t[2])); return bh, (pr[0] if pr else None), nl + max(0, len(pr) - 1)
 
 def job_lin(a):
-    import bench_linreg as L; from sklearn.linear_model import LassoCV
-    m, p, seed = a; X, y, Xt, yt, beta = L.sim(p, seed); t = time.time(); nl = 0
+    import bench_linreg as L; from sklearn.linear_model import LassoCV, ElasticNetCV
+    m, reg, seed = a; X, y, Xt, yt, beta, gamma = L.sim(seed=seed, **L.REGIMES[reg]); p = X.shape[1]; t = time.time(); nl = 0; gh = None
     if m == "lasso": bh = LassoCV(cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
-    elif m == "ols_oracle":
-        S = np.flatnonzero(beta); bh = np.zeros(p); bh[S] = np.linalg.lstsq(np.c_[np.ones(len(y)), X[:, S]], y, rcond=None)[0][1:]
-    else: e = dict(operon=lin_operon, gplearn=lin_gplearn, bms=lin_bms)[m](X, y, seed); bh, nl = lin_coef(e, p)
-    sc = L.score(beta, bh); sc["fp"] += nl; sc["n_nonlinear_terms"] = nl
-    r2 = float(1 - np.mean((yt - (Xt @ bh + np.mean(y - X @ bh))) ** 2) / np.var(yt))
-    return json.dumps(dict(p=p, seed=seed, method=m, secs=time.time() - t, budget=LIN_BUDGET if m in ("operon", "gplearn", "bms") else None, r2_test=r2, **sc))
+    elif m == "enet": bh = ElasticNetCV(l1_ratio=[.1, .5, .9, .99], cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
+    elif m == "ols_oracle":  # oracle: true support (+ the true interaction feature)
+        S = np.flatnonzero(beta); Z = lambda X: np.c_[np.ones(len(X)), X[:, S]] if gamma is None else np.c_[np.ones(len(X)), X[:, S], X[:, gamma[0]] * X[:, gamma[1]]]
+        w = np.linalg.lstsq(Z(X), y, rcond=None)[0]; bh = np.zeros(p); bh[S] = w[1:1 + len(S)]; gh = None if gamma is None else (gamma[0], gamma[1], w[-1])
+    else: e = dict(operon=lin_operon, gplearn=lin_gplearn, bms=lin_bms)[m](X, y, seed); bh, gh, nl = lin_coef(e, p)
+    sc = L.score(beta, bh, gamma, gh); sc["interaction"] = None if sc["interaction"] is None else bool(sc["interaction"]); sc["fp"] += nl; sc["n_other_terms"] = nl
+    pr = Xt @ bh + (0 if gh is None else gh[2] * Xt[:, gh[0]] * Xt[:, gh[1]]); pr += np.mean(y - X @ bh - (0 if gh is None else gh[2] * X[:, gh[0]] * X[:, gh[1]]))
+    return json.dumps(dict(regime=reg, p=p, N=len(y), seed=seed, method=m, secs=time.time() - t, budget=LIN_BUDGET if m in ("operon", "gplearn", "bms") else None,
+                           r2_test=float(1 - np.mean((yt - pr) ** 2) / np.var(yt)), **sc))
 
 def run_lin(methods):
-    import multiprocessing as mp
-    done = {(r["method"], r["p"], r["seed"]) for r in load("results/fm_linreg.jsonl")}
-    jobs = [(m, p, s) for m in methods for p in (100, 500, 1000) for s in range(5) if (m, p, s) not in done]
+    import multiprocessing as mp, bench_linreg as L
+    done = {(r["method"], r["regime"], r["seed"]) for r in load("results/fm_linreg.jsonl")}
+    jobs = [(m, g, s) for m in methods for g in L.REGIMES for s in range(5) if (m, g, s) not in done]
     with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
         for line in pool.imap_unordered(job_lin, jobs): print(line, flush=True)
 
@@ -381,6 +385,6 @@ if __name__ == "__main__":
     if c in ("table", "plot", "run_tab", "run_ts"): globals()[c]()
     elif c == "fe": run_fe(sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else ["sisso", "autofeat", "operon", "bms"])
     elif c == "classic": run_classic(sys.argv[2].split(",") if len(sys.argv) > 2 else ["sisso", "autofeat", "operon"])
-    elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "ols_oracle", "operon", "gplearn", "bms"])
+    elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "enet", "ols_oracle", "operon", "gplearn", "bms"])
     elif c == "tab": run_tab()
     elif c == "ts": run_ts()
