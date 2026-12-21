@@ -48,3 +48,12 @@ Deferred: everything else below, notably making rationals the *only* constants, 
 - **Pruning:** not needed (merging duplicates saves 1.04–1.4×); the macro layer replaces it. Optional: drop overflowing subtrees (86% at depth 4) if pure depth 5 is ever needed.
 - **NUTS priors:** too flat (99% coverage against a nominal 90%). Use weakly informative priors.
 - **Genetic programming over the EML graph** (e.g. Operon-style GP on subgraphs of the full network). It could serve as a proposal or seeding mechanism inside the Bayesian model. The Bayesian graph model stays primary because its objective is explicit.
+
+## 7. Uncertainty reporting (after the benchmark, if it looks good)
+- **Inner constants:** posterior uncertainty on every constant, not only output coefficients. That covers rationals, i-weights, ω, K and exponents (NUTS or Laplace given the structure). For snapped rationals, report the posterior over candidate rationals, e.g. P(exponent = 2) = 0.97 vs float 1.98 ± 0.02.
+- **Structure uncertainty, shown to users as a short list of equations,** not the raw graph posterior:
+  - the top-k distinct functions after function-level merge, each with its posterior probability, e.g. "62%: V·S/(K+S); 35%: V·S/(K+S+S²/Ki)";
+  - a credible set: the smallest set of equations reaching 90% mass;
+  - per-term inclusion probabilities ("x1·x2 appears in 98% of posterior mass");
+  - Bayesian model averaging for predictions, with predictive intervals.
+- **Figure:** the data with each top equation's fit overlaid, line weight proportional to probability.
