@@ -55,6 +55,7 @@ H = np.array([[np.mean(cell[s, c, m]) if (s, c, m) in cell else np.nan for m in 
 N = np.array([[len(cell[s, c, m]) if (s, c, m) in cell else 0 for m in ms] for s, c in rowlist])
 
 # 1. heatmap
+open('figures/unified_recovery_cells.jsonl','w').write(''.join(json.dumps(dict(suite=s,case=c,method=m,rec=sum(v),n=len(v)))+'\n' for (s,c,m),v in sorted(cell.items())))
 fig, ax = plt.subplots(figsize=(9, 0.19 * len(rowlist) + 3)); im = ax.imshow(H, cmap="Blues", vmin=0, vmax=1, aspect="auto")
 for i in range(len(rowlist)):
     for j in range(len(ms)):
