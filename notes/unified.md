@@ -80,3 +80,21 @@ and `eml_pos_hyp`, extended per file by one `macro_rules` per side condition (th
   (`sin x2`, `1/sin x2`, `sin x1`; all hold on the sampling box); (b) lemmas `sin_cast` (`Complex.sin ↑x = ↑(Real.sin x)`), `sin_slot1/2` (the slot value in simp normal form), `cexp_one_cast`, `eml_one_ofReal`,
   `eml_one_cexp`, `eml_one_cexp_neg` (`eml 1 (cexp (-↑r)) = ↑(e + r)`); (c) the proof tail runs the lemma-simp / `eml_close` / `simp` round twice, since `ring_nf` inside `eml_close` exposes the `cexp (-↑(log (sin x)))` form only after the first round
   (and `-Complex.ofReal_exp -Complex.ofReal_sin` to stop simp looping against the new cast lemmas).
+
+## Lean export of the graph-v2 rerun (origin/graph-v2 @ 19b5e75, code fbadc8b)
+`python v2_to_lean.py v2_classic.jsonl v2_wide.jsonl v2_autofe.jsonl v2_single.jsonl v2_ode.jsonl` then `python extract_lean.py results/graph_models_v2`; report results/extract_lean_v2.json.
+The rerun's classic rows have no `equation` field (only `key` + `refit`): `v2_to_lean.from_key` rebuilds the mean from the printed key (`exp:` prefix = exp top, roots joined by ` + `, `c*` / `(c + ..)` constants read in text order from `refit.est = [a, b_1..b_K, constants]`),
+trying root permutations and accepting a rebuild only if it matches the noiseless grid to 5% of max |f|. All 212 recovered classic rows rebuilt. Data for the box check comes from each suite's own simulator.
+
+| suite | recovered | exported | certified |
+|---|---|---|---|
+| classic | 212/240 | 212 | **211** |
+| wide | 95/108 | 95 | **94** |
+| autofe | 18/21 | 18 | **18** |
+| single | 9/19 | 9 | **9** |
+| ode | 8/8 | 8 | **8** |
+| total | 342 | 342 | **340/342** |
+
+20 models carry `assume` conditions; 17 hold on the whole sampling box, 3 do not (certificate covers a sub-domain). Not exported: sanity, linreg, odd, poisson, gap rows (no equation / no simulator wired in; not attempted).
+**Failures (2): relativistic `x0/sqrt(1 - x1^2/x2^2)` (classic seed 0, 1% noise; wide I.10.7 abs seed 0).** The recorded side condition is `0 < 1 - x1^2/x2^2`, but the proof's `Model.Ok` goal for the log node reduces to
+`2 ln x1 - 2 ln x2 < 0`; the step between them (log monotonicity on x1^2/x2^2 < 1) is not in `eml_pos`. Other seeds of the same equation certify, because their snapped graph has a different node shape. v1 was not rerun (generator unchanged since its last 197/197).

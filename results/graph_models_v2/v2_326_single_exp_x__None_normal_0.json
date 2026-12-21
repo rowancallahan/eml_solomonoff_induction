@@ -1,0 +1,33 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "-65/22",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "15/14",
+   "node": "n0"
+  }
+ ],
+ "equation": "15*exp(x0)/14 - 65/22",
+ "name": "v2_326_single_exp_x__None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

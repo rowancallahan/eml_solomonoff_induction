@@ -1,0 +1,46 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "E/2",
+    "w": {
+     "n0": "-1/2"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "1",
+   "node": "n1"
+  }
+ ],
+ "equation": "sqrt(x0)",
+ "name": "v2_240_wide_sqrt_x__rel_lognormal_1",
+ "assume": [],
+ "assume_holds_on_box": true
+}

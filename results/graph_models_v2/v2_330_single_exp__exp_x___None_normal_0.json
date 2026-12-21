@@ -1,0 +1,46 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "-3/4",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "1",
+    "w": {
+     "n0": "-1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "58/7",
+   "node": "n1"
+  }
+ ],
+ "equation": "58*exp(1 - exp(x0))/7 - 3/4",
+ "name": "v2_330_single_exp__exp_x___None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

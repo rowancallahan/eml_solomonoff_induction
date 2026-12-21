@@ -1,0 +1,59 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "10",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "4/5"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "9",
+    "w": {
+     "n0": "1"
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "left": {
+    "c": "-E",
+    "w": {
+     "n1": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "-92",
+   "node": "n2"
+  }
+ ],
+ "equation": "10 - 92/(exp(4*x0/5) + 9)",
+ "name": "v2_040_classic_logistic_10__1___9_exp__0_8_t___0p01_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

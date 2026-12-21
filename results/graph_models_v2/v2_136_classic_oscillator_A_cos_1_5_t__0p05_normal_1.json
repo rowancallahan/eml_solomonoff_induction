@@ -1,0 +1,48 @@
+{
+ "p": 2,
+ "link": "identity",
+ "domain": {
+  "x0": "pos",
+  "x1": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "E",
+    "w": {
+     "x1": "3*I/2",
+     "n0": "-1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "1",
+   "node": "n1"
+  }
+ ],
+ "equation": "x0*cos(3*x1/2)",
+ "name": "v2_136_classic_oscillator_A_cos_1_5_t__0p05_normal_1",
+ "assume": [],
+ "assume_holds_on_box": true
+}

@@ -1,0 +1,31 @@
+{
+ "p": 2,
+ "link": "identity",
+ "domain": {},
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "I"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "49*I/5",
+   "node": "n0"
+  }
+ ],
+ "equation": "-49*sin(x0)/5",
+ "name": "v2_337_ode_pendulum__dw_dt____9_81_sin_th__None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

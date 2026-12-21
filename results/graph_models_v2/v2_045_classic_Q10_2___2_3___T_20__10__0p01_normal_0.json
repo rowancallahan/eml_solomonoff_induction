@@ -1,0 +1,33 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "0",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "1/12"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "exp(-28/29)",
+   "node": "n0"
+  }
+ ],
+ "equation": "exp(-28/29)*exp(x0/12)",
+ "name": "v2_045_classic_Q10_2___2_3___T_20__10__0p01_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

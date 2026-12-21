@@ -1,0 +1,50 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "-31/7 - 13*E/9",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "13/9",
+   "node": "n0"
+  },
+  {
+   "b": "19/13",
+   "node": "n1"
+  }
+ ],
+ "equation": "19*exp(x0)/13 - 13*log(x0)/9 - 31/7",
+ "name": "v2_331_single_exp_x__ln_x__None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

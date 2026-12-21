@@ -1,0 +1,44 @@
+{
+ "p": 2,
+ "link": "identity",
+ "domain": {},
+ "a": "E",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x1": "1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": "1",
+    "w": {}
+   },
+   "right": {
+    "c": "0",
+    "w": {
+     "n0": "1"
+    }
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "-1",
+   "node": "n1"
+  }
+ ],
+ "equation": "x1",
+ "name": "v2_339_ode_damped_oscillator__dx_dt___v_None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}

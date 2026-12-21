@@ -1,0 +1,33 @@
+{
+ "p": 1,
+ "link": "identity",
+ "domain": {
+  "x0": "pos"
+ },
+ "a": "-29/11",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": "0",
+    "w": {
+     "x0": "-1"
+    }
+   },
+   "right": {
+    "c": "1",
+    "w": {}
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "61/6",
+   "node": "n0"
+  }
+ ],
+ "equation": "-29/11 + 61*exp(-x0)/6",
+ "name": "v2_334_single_exp__x__None_normal_0",
+ "assume": [],
+ "assume_holds_on_box": true
+}
