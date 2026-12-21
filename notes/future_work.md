@@ -1,5 +1,30 @@
-## Constant prior (deferred, agreed 2026-12-21)
-- Constants restricted to rationals p/q (plus named e, pi, i), no free floats.
-- Code length for p/q: Elias-style integer code, ~log2|p| + log2 q + 2 log2 log2 bits; max-denominator / bit-budget knob.
-- Each constant takes the cheapest description by fit + bits. Assert Kraft (sum 2^-bits <= 1).
-- With every code prefix-free, the prior is again 2^-(program bits + constant bits): Solomonoff restricted to EML programs.
+# Future work (deferred items agreed with the user)
+
+## 1. Constant prior: rationals with a code length (agreed 2026-12-21)
+- Constants are rationals p/q, plus named constants e, π, i. No free floats.
+- Code length of p/q: an Elias-style integer code, about log2|p| + log2 q + 2·log2 log2 bits. A max-denominator / bit-budget knob sets how complex a rational is allowed.
+- Each constant takes its cheapest description by fit + bits. Assert the Kraft inequality, Σ 2^-bits ≤ 1.
+- With every code prefix-free, the prior is again 2^-(program bits + constant bits). That is strict Solomonoff restricted to EML programs, with no data-dependent ½·log N float cost.
+- Justification to write up: i, π, e and the rationals are exact EML subtrees (i is depth 21, 2 is depth 8, −1 is depth 6), so a constant leaf is a collapsed subtree and only the encoding changes.
+
+## 2. Search
+- MCMC over unbounded depth and width (mcmc_eml.py). Needs better proposals: subtree moves drawn from the macro grammar, data-driven births, longer runs. Run many chains in parallel on a GPU. Sequence-parallel MCMC (Zoltowski et al., 2508.18413) does not apply, because our state is discrete and variable-size.
+- SVI: drop it as the search engine. Remaining use is an amortized guide trained across many datasets, so new datasets get instant proposals.
+- Subtree-swap MCMC for depth ≥ 5 (from the D5 experiment).
+- GPU benchmark script: plain JAX code with jax[cuda]. Watch the float64 speed cost.
+
+## 3. Operator and grammar
+- Search for a better operator than EML: non-exponential asymptotics, no domain problems. Leads: the ternary no-constant operator in "Diversity of EML-type operators" (2609.11210), and the wishes in the original paper. Test: average minimal depth over our target suite, using the depth-4 atlas machinery.
+- Family-weighting layer: clear table of family → prior weight (e.g. "all addition functions"), kept separate from the Solomonoff reference prior.
+- Symmetry quotient via Lean: use proved rewrite rules (R1–R8) to make the prior an exact sum over programs that compute the same function. The function-level merge is currently numerical.
+- Close the gap between the "≥5" numerical lower bounds and the Lean upper bounds: minimize the trees, and prove lower bounds in Lean.
+
+## 4. Applications
+- Biological data and circuits; link to the user's circuit variational autoencoder.
+- Coupled ODEs at scale; ODEBench-style tests from new initial conditions.
+- Broader regression: GLM families (done: Poisson, negbin, gamma, bernoulli). Next: make the plain-x and constant leaves cheaper, so the logistic and exp-decay misses go away.
+
+## 5. Engineering
+- Trim core files back toward ~100 lines (infer.py 163, wide_eml.py 188, mcmc_eml.py 177).
+- PySR baseline once the Julia hosts are reachable.
+- Push the branch once GitHub access is restored.
