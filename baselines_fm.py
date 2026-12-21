@@ -275,11 +275,40 @@ def lin_coef(e, p):  # (beta_hat, gamma_hat, n_other): linear single-x_j terms; 
         else: nl += 1
     pr.sort(key=lambda t: -abs(t[2])); return bh, (pr[0] if pr else None), nl + max(0, len(pr) - 1)
 
+def susie(X, y, L=10, iters=200, V0=.2):
+    """SuSiE (Wang et al. 2020) IBSS, short numpy port: L single-effect regressions on standardised X, prior effect variance V0*var(y) fixed,
+    residual variance re-estimated. Returns (coef on the original scale, PIP). Simplification vs susieR: no prior-variance optimisation / purity filter."""
+    N, p = X.shape; yc = y - y.mean(); sd = X.std(0); Z = (X - X.mean(0)) / sd; d = (Z ** 2).sum(0); V = V0 * yc.var(); s2 = yc.var()
+    A, B = np.zeros((L, p)), np.zeros((L, p))
+    for _ in range(iters):
+        A0 = A.copy()
+        for l in range(L):
+            bh = Z.T @ (yc - Z @ (B.sum(0) - B[l])) / d; sh2 = s2 / d
+            lbf = .5 * np.log(sh2 / (V + sh2)) + .5 * bh ** 2 * (1 / sh2 - 1 / (V + sh2)); A[l] = np.exp(lbf - lbf.max()); A[l] /= A[l].sum()
+            B[l] = A[l] * bh / sh2 / (1 / sh2 + 1 / V)
+        s2 = np.mean((yc - Z @ B.sum(0)) ** 2)
+        if np.abs(A - A0).max() < 1e-5: break
+    assert np.isfinite(B).all(); return B.sum(0) / sd, 1 - np.prod(1 - A, 0)
+
+def lasso_variants(m, X, y, seed):
+    from sklearn.linear_model import LassoCV, Lasso, lasso_path
+    cv = LassoCV(cv=5, n_jobs=1, random_state=seed).fit(X, y)
+    if m == "lasso_1se":  # largest lambda within one SE of the CV minimum
+        mse = cv.mse_path_.mean(1); se = cv.mse_path_.std(1) / np.sqrt(cv.mse_path_.shape[1]); i = mse.argmin()
+        return Lasso(alpha=cv.alphas_[np.flatnonzero(mse <= mse[i] + se[i])[0]]).fit(X, y).coef_  # alphas_ is decreasing -> first hit = largest
+    rng = np.random.default_rng(seed); grid = cv.alphas_[cv.alphas_ >= cv.alpha_][::3]  # lambdas >= lambda_CV only (smaller ones select everything); stability selection (Meinshausen-Buhlmann): 50 half-samples, threshold .6 on max-over-lambda frequency
+    fr = np.mean([lasso_path(X[i] - X[i].mean(0), y[i] - y[i].mean(), alphas=grid)[1] != 0 for i in (rng.choice(len(y), len(y) // 2, replace=False) for _ in range(50))], 0).max(1)
+    S = np.flatnonzero(fr >= .6); bh = np.zeros(X.shape[1])
+    if len(S): bh[S] = np.linalg.lstsq(np.c_[np.ones(len(y)), X[:, S]], y, rcond=None)[0][1:]  # OLS refit on the stable set
+    return bh
+
 def job_lin(a):
     import bench_linreg as L; from sklearn.linear_model import LassoCV, ElasticNetCV
     m, reg, seed = a; X, y, Xt, yt, beta, gamma = L.sim(seed=seed, **L.REGIMES[reg]); p = X.shape[1]; t = time.time(); nl = 0; gh = None
     if m == "lasso": bh = LassoCV(cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
     elif m == "enet": bh = ElasticNetCV(l1_ratio=[.1, .5, .9, .99], cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
+    elif m in ("lasso_1se", "lasso_stab"): bh = lasso_variants("lasso_1se" if m == "lasso_1se" else m, X, y, seed)
+    elif m == "susie": bh, pip = susie(X, y, L=max(10, p // 10)); bh = np.where(pip > .5, bh, 0.)  # support = PIP > .5
     elif m == "ols_oracle":  # oracle: true support (+ the true interaction feature)
         S = np.flatnonzero(beta); Z = lambda X: np.c_[np.ones(len(X)), X[:, S]] if gamma is None else np.c_[np.ones(len(X)), X[:, S], X[:, gamma[0]] * X[:, gamma[1]]]
         w = np.linalg.lstsq(Z(X), y, rcond=None)[0]; bh = np.zeros(p); bh[S] = w[1:1 + len(S)]; gh = None if gamma is None else (gamma[0], gamma[1], w[-1])
@@ -414,6 +443,6 @@ if __name__ == "__main__":
     if c in ("table", "plot", "recovery", "lin_table", "run_tab", "run_ts"): globals()[c]()
     elif c == "fe": run_fe(sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else ["sisso", "autofeat", "operon", "bms"])
     elif c == "classic": run_classic(sys.argv[2].split(",") if len(sys.argv) > 2 else ["sisso", "autofeat", "operon"])
-    elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "enet", "ols_oracle", "operon", "gplearn", "bms"])
+    elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "enet", "ols_oracle", "operon", "gplearn", "bms", "susie", "lasso_1se", "lasso_stab"])
     elif c == "tab": run_tab()
     elif c == "ts": run_ts()
