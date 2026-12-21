@@ -90,3 +90,4 @@ Deferred: everything else below, notably making rationals the *only* constants, 
 ## Speed (owner, 2026-12-21; later)
 - First, speed up inference at the same quality: same posterior, cheaper moves and scoring, warm starts, fewer redundant proposals, vectorised lstsq, early stopping on chain agreement.
 - Optional "fast mode" for mostly-linear data: start with the linear/interaction sampler (graph-linear) and only expand to deeper EML subgraphs when the evidence justifies it. If it also biases toward simpler or linear equations, that is a different prior and must be declared as a separate named prior with fixed codes, never mixed into the headline numbers silently.
+- Owner's preference: adaptive depth with early stopping. Start shallow (linear + pairwise), go deeper only on evidence, and stop when chains agree. This gets both spike-and-slab speed on simple data and full depth on hard data. Assigned to deep-search, branch fast-path.
