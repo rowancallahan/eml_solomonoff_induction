@@ -16,11 +16,12 @@ EQ = {  # name prefix: [(label, top, [(tree, free constants in depth-first order
     "Monod": [("inv(c+x)", 0, [(("inv", sh(x0)), (2.,))]), ("x/(c+x)", 0, [(("div", x0, sh(x0)), (2.,))])],
     "Haldane": [("x/(x+c+a x^2)", 0, [(("div", x0, ("add", x0, sh(sc(("sq", x0))))), (.5, 1 / 3))]),
                 ("inv(c+inv x+a x)", 0, [(("inv", sh(("add", ("inv", x0), sc(x0)))), (2., 2 / 3))])],  # forms with one constant too many are rank deficient (b scales them): -inf
-    "logistic": [("inv(1+exp(d+a t))", 0, [(("inv", ("sh", ("exp", sh(sc(x0))), Fraction(1))), (np.log(9), -.8))])],
+    "logistic": [("inv(c+exp(a t))", 0, [(("inv", sh(("exp", sc(x0)))), (1 / 9, -.8))]), ("inv(1+exp(d+a t))", 0, [(("inv", ("sh", ("exp", sh(sc(x0))), Fraction(1))), (np.log(9), -.8))])],
     "relativistic": [("x0 inv(sqrt(1+a (v/c)^2))", 0, [(("mul", x0, ("inv", ("sqrt", ("sh", sc(("sq", ("div", x1, x2))), Fraction(1))))), (-1.,))]),
                      ("x0 inv(sqrt(1-(v/c)^2)), all rational", 0, [(("mul", x0, ("inv", ("sqrt", ("sh", ("sc", ("sq", ("div", x1, x2)), Fraction(-1)), Fraction(1))))), ())])],
     "Planck": [("x^3/eml(x/T, eml(1,1))", 0, [(("div", ("cube", x0), ("eml", ("div", x0, x1), ("eml", one, one))), ())]),
                ("x^3/(c+exp(x/T))", 0, [(("div", ("cube", x0), sh(("exp", ("div", x0, x1)))), (-1.,))])],
+    "Michaelis-Menten": [("inv(c+x)", 0, [(("inv", sh(x0)), (.5,))]), ("x/(c+x)", 0, [(("div", x0, sh(x0)), (.5,))])],
     "competitive": [("x/(x+c+a I)", 0, [(("div", x0, ("add", x0, sh(sc(x1)))), (.5, 5 / 3))])],
     "Bateman": [("exp(a t) - exp(b t) as two roots", 0, [(("exp", sc(x0)), (-.2,)), (("exp", sc(x0)), (-1.5,))]),
                 ("one root exp - exp", 0, [(("sub", ("exp", sc(x0)), ("exp", sc(x0))), (-.2, -1.5))])]}
