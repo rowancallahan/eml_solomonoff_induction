@@ -66,3 +66,9 @@ Later, not now: more noise terms (negative binomial, ...), learned noise, a gene
 
 ## Fable cap (owner, 2026-12-21)
 At most 2 Fable sessions run at once. Active: graph-v2, deep-search. Paused queue (in order): calibration (structure-mass overconfidence), sampler-check (NumPyro vs custom chain, Lean detailed balance). Resume the next one when a slot frees.
+
+## Goals restated by owner (2026-12-21, regression phase)
+One EML graph posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise). The user chooses the noise family (Normal / LogNormal / Poisson, NB later); nothing else is user-tuned. Latent variables, generative and causal models come later.
+Must be: (1) parsimonious, (2) fast, (3) easy to read and explain (short code, plain posterior), (4) theoretically clear and correct for the coefficients (exact MH, calibrated intervals), (5) more accurate than every math/SR baseline and than TabPFN, including extrapolation, (6) strong on basic and classic sparse regression and on biology and physics laws with odd ratios.
+Framing: Solomonoff induction over EML programs up to a complexity bound. One operator generates everything: integers and rationals, e and π, i (complex EML), so sin/cos and other "tricks" are short EML programs, not extra primitives. Macros or named subgraphs are only a different reference machine with a fixed, pre-declared code (invariance theorem).
+Fair comparison: run each baseline on the datasets from its own paper as well as ours.
