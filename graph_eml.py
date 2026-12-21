@@ -406,7 +406,7 @@ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
     m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=.9, flip=.1), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
-    eta = m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K]; mu = np.maximum(np.exp(eta) if b.top else eta, 1e-6 * np.abs(y).max()) if noise != "normal" or (y > 0).mean() > .5 else None  # fast scores linearised at the shallow MAP's fit
+    eta = m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K]; mu = np.maximum(np.exp(np.minimum(eta, 700)) if b.top else eta, 1e-6 * np.abs(y).max())  # the full pool's fast scores are linearised at the shallow MAP's fit
     m.build(vs=vs, res=[m.res(b.top, eta)] if b.top == 0 else (), lite=X.shape[1] > 12, mu=mu)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:
         R, _, _, _, c, d, _ = m.proj(b.top, b); g = np.nan_to_num(m.pre(b.top, R + c * c / d, K + 1 + m.nE) - LN2 * m.bE, nan=-INF); g[[shallow(m.pt[j]) for j in m.tid]] = -INF

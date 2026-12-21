@@ -46,6 +46,18 @@ def kernelcheck(n=20000):
             emit(dict(suite="kernelcheck", move=mv, x=key(x0), x2=key(x2), q_fwd=round(P[x2][0], 4), q_rev=round(Q[x0][0], 4), log_ratio_empirical=round(emp, 3), log_ratio_used=np.round(used, 3).tolist(), se=round(se, 3)))
             assert used[0] - 4 * se - 1e-9 <= emp <= used[1] + 4 * se + 1e-9, (mv, key(x2), emp, used, se)
 
+def logprodcheck(n=200):
+    """graph_eml.logprod: a deterministic map T proposed only where T(T(x)) = x, Hastings ratio 1. Power-law data: the log state and the product state propose each other
+    (always, log ratio 0); a state whose image maps elsewhere (ln of a product: its image factorises further) or has no image proposes nothing."""
+    rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (200, 3)); y = 2 * X[:, 0] * X[:, 1] / X[:, 2] ** 2 * (1 + .02 * rng.standard_normal(200)); m = G.Model(X, y); m.build(); xs = [("x", j) for j in range(3)]
+    class Rec(G.Chain):
+        def mh(s, st2, lq): s.log.append((st2, lq))
+    def props(st): ch = Rec(st, 1., 0); ch.log = []; [m.logprod(ch) for _ in range(n)]; return ch.log
+    a = m.state(1, [(("ln", e), None) for e in xs]); b = m.state(*m.img(a)); c = m.state(1, [(("ln", ("mul", xs[0], xs[1])), None), (("ln", xs[2]), None)]); d = m.state(0, [(xs[0], None), (xs[1], None)])
+    assert b.top == 0 and len(b.trees) == 1 and m.state(*m.img(b)) is a and all(s is b and l == 0 for s, l in props(a)) and all(s is a and l == 0 for s, l in props(b)) and len(props(a)) == len(props(b)) == n
+    assert m.state(*m.img(c)) is b and not props(c) and m.img(d) is None and not props(d)
+    emit(dict(suite="logprodcheck", a=key(a), b=key(b), lp_a=round(a.lp, 2), lp_b=round(b.lp, 2), not_involutive=key(c), ok=True))
+
 def gap_pn():
     """p > n with one interaction (bench_linreg, N = 50): exact log posterior of the true graph (5 inputs + the product) vs the reported MAP, the empty graph and the main effects alone."""
     import json, bench_linreg as BL
