@@ -33,6 +33,9 @@ def bits(e, p):
     if e[0] in ("x", "cx", "ix"): return 1 + np.log2(p) + (M.CBITS if e[0] != "x" else 0) + (V["ib"] if e[0] == "ix" else 0)
     return V["fixed"][e[0]] + sum(m * bits(c, p) for m, c in zip(V["mult"][e[0]], e[1:]))
 M.bits = bits
+from fractions import Fraction  # np.log2 crashes on python ints > 2^63 (huge snapped rationals from degenerate fits): same value via math.log2
+import math, wide_eml as W
+W.rat_bits = lambda r: 1 + 2 * math.log2(abs(Fraction(r).numerator) + 1) + 2 * math.log2(Fraction(r).denominator)
 
 def tup(e): return tuple(tup(c) if isinstance(c, list) else c for c in e)
 def cols_bits(cols, p): return [bits(c[1], p) + M.WRAP[c[0]] for c in cols]  # same as library(): bits(e) + WRAP[kind]
