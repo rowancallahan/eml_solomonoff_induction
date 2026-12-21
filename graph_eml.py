@@ -151,7 +151,7 @@ class Model:
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
         while True:
-            best, it = st, st.items()
+            best, it = st, st.items(); best = max([st] + [s.state(st.top, it[:k] + it[k + 1:]) for k in range(len(it))], key=lambda x: x.lp)  # or drop a root
             for k, (e, th) in enumerate(it):
                 for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
                     R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i])]
