@@ -144,6 +144,8 @@ for t in {r["target"] for r in J("graph-ablation", "score_gap_v2.jsonl")}: CAUSE
 for t in {r["truth"] for r in J("autofe", "score_gap_autofe.jsonl")}: CAUSE["autofe", t] = maj([r.get("kind", "out of grammar") for r in J("autofe", "score_gap_autofe.jsonl") if r["truth"] == t])
 def cause_gap(d, dlev): return "tie" if abs(d) < .05 else "search" if d > 0 else ("prior" if dlev >= 0 else "likelihood")
 OT = J("graph-ablation", "score_gap_other.jsonl")  # wide / Doppler / linreg misses (score_gap_other.py)
+GP = J("graph-v2", "v2_gap_pn.jsonl")  # p > n interaction regime: truth vs MAP score
+CAUSE["linreg", "p500_n50_int"] = "search" if all(r["truth_minus_map"] > 0 for r in GP) else "mixed"
 for k, t in {(r["kind"], r["target"]) for r in OT}: CAUSE[k, t] = maj([cause_gap(r["d_lp"], r["d_lev"]) for r in OT if (r["kind"], r["target"]) == (k, t)])
 NSR = J("graph-ablation", "n_scaling_v2.jsonl")
 def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered

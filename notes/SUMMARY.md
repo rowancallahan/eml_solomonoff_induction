@@ -176,6 +176,6 @@ Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = m
 | autofe | lin+exp | 0.00 | 0.10 | sindy | likelihood |
 | linreg | p250 | 0.80 | 1.00 | operon | likelihood |
 | linreg | p250_int | 0.80 | 1.00 | susie | likelihood |
-| linreg | p500_n50_int | 0.00 | 0.20 | ss | not diagnosed |
+| linreg | p500_n50_int | 0.00 | 0.20 | ss | search |
 
 See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).
