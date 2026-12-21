@@ -61,3 +61,9 @@ Deferred: everything else below, notably making rationals the *only* constants, 
   1. A general theorem that a solution of the normal equations minimizes squared error.
   2. Per-fit certificates: data loaded as exact rationals, Lean checks that the reported β satisfies the normal equations (exactly or within a tolerance).
   3. Correctness of the conjugate Gaussian posterior formula, so the ± intervals are the right posterior given the model.
+- **Agreed Lean targets for fits (after the benchmark):**
+  1. *Least squares for a fixed graph.* For a snapped graph with linear output, the computed (a, b) is the least-squares minimizer: a general theorem (normal equations ⇒ global minimum) plus a per-fit certificate (data as rationals, exact check). For GLM families, the IRLS fixed point satisfies the score equations, giving the MLE when the likelihood is concave (canonical links).
+  2. *GLMs fall out.*
+     - Representability is proved (Graph.lean: glm_contained, logLink_glm_contained).
+     - Selection: a deterministic finite-N inequality. The true structure's log evidence exceeds a competitor's whenever its fit gain beats the bits + ½k·log N penalty.
+     - Asymptotic consistency (posterior mass on the true structure → 1) under identifiability, per known g-prior / BIC results (Fernández, Ley & Steel 2001; Schwarz 1978). Proving this in Lean is hard; cite it, and prove the finite-N inequality.
