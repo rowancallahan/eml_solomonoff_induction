@@ -6,8 +6,10 @@ Deviations (documented in notes/srbench.md): N = 1000 sampled rows (SRBench: 100
 import os, sys, re, signal, json, time, subprocess, multiprocessing as mp, multiprocessing.pool, urllib.request, numpy as np, pandas as pd, sympy as sp
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
 RAW, N, BUDGET, SIMP = "data/srbench_raw", 1000, float(os.environ.get("BUDGET", 30)), 60
+V2_DIR = os.environ.get("V2_DIR", "/tmp/claude-0/s/070401795575/scratchpad/v2")
 BMS_DIR = os.environ.get("BMS_DIR", "/tmp/claude-0/s/070401795575/scratchpad/ext/bms_orig")
 NAMES = open("data/srbench_names.txt").read().split()
+FEY = [n for n in NAMES if n.startswith("feynman")]; SUBSET = FEY[::3] + [n for n in NAMES if n.startswith("strogatz")]
 FN = dict(sqrt=sp.sqrt, exp=sp.exp, sin=sp.sin, cos=sp.cos, tan=sp.tan, tanh=sp.tanh, ln=sp.log, log=sp.log, cot=sp.cot,
           arcsin=sp.asin, arccos=sp.acos, arctan=sp.atan, pi=sp.pi)
 
@@ -82,7 +84,12 @@ def m_gplearn(X, y, s):
                                                       sqrt=lambda a: sp.sqrt(sp.Abs(a)), log=lambda a: sp.log(sp.Abs(a)), sin=sp.sin, cos=sp.cos, exp=sp.exp)
     return sp.sympify(str(g._program), locals=loc), g.predict
 
-METH = dict(macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
+def m_v2(X, y, s):  # graph model v2 (origin/fast-path, files copied to V2_DIR, not committed here): domain rule = higher marginal likelihood of normal / lognormal
+    sys.path.insert(0, V2_DIR); import bench_unified as U
+    _, d = U.fit(X, y, "normal"); st = d["st"]
+    return sp.sympify(U.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)}), lambda Xt: U.pred(st, Xt)
+
+METH = dict(v2=m_v2, macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
 r2 = lambda y, mu: 1 - np.sum((y - mu) ** 2) / np.sum((y - y.mean()) ** 2)
 
 def one(method, name, seed, noise):
@@ -111,7 +118,8 @@ if __name__ == "__main__":
     elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
     elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure
         ms, seeds, noises = sys.argv[2].split(","), [int(v) for v in sys.argv[3].split(",")], [float(v) for v in sys.argv[4].split(",")]
-        jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in NAMES for m in ms if len(sys.argv) < 6 or re.search(sys.argv[5], n)]
+        names = SUBSET if sys.argv[5:] == ["subset"] else NAMES  # SUBSET: every 3rd Feynman problem + all Strogatz
+        jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in names for m in ms if len(sys.argv) < 6 or sys.argv[5] == "subset" or re.search(sys.argv[5], n)]
         done = {(r["method"], r["problem"], r["seed"], r["noise"]) for f in os.listdir("results") if f.startswith("srb_") for r in map(json.loads, open(f"results/{f}"))}
         def go(j):  # `timeout` kills the run at the cap (rc 124); any failure is logged as an error row, never swallowed
             out = subprocess.run(["timeout", str(int(BUDGET + 2 * SIMP + 90)), sys.executable, "srbench.py", "one", j[0], j[1], str(j[2]), str(j[3])], capture_output=True, text=True)
