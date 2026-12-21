@@ -38,7 +38,7 @@ METH = dict(operon=m_operon, bms=m_bms, sisso=m_sisso, gplearn=m_gplearn, sindy=
 
 def refit(e, p, Xg, fg, tol):  # all floats free, LM on the noiseless target: (recovered, max rel. error, smallest additive term's sd / sd(f), smallest |constant|)
     k = sorted(e.atoms(sp.Float), key=str); cs = sp.symbols(f"k0:{len(k) + 1}"); T = e.subs(dict(zip(k, cs))); xs = SYM(p)
-    g = sp.lambdify([cs, xs], T, "numpy"); VT = [t for t in sp.Add.make_args(T) if t.free_symbols & set(xs)]; gt = [sp.lambdify([cs, xs], t, "numpy") for t in VT]
+    g = sp.lambdify([cs, xs], T, ["scipy", "numpy"]); VT = [t for t in sp.Add.make_args(T) if t.free_symbols & set(xs)]; gt = [sp.lambdify([cs, xs], t, ["scipy", "numpy"]) for t in VT]
     used = [i for i, c in enumerate(cs[:-1]) if any(c in t.free_symbols for t in VT)]  # constants inside variable-dependent terms (the intercept is free)
     with np.errstate(all="ignore"):
         res = lambda z: np.broadcast_to(np.asarray(g(list(z) + [0], list(Xg.T)), float), fg.shape) - fg
