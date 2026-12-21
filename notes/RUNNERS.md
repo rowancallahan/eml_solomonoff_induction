@@ -72,3 +72,14 @@ One EML graph posterior p(G | y, noise) ∝ 2^-bits(G) p(y | G, noise). The user
 Must be: (1) parsimonious, (2) fast, (3) easy to read and explain (short code, plain posterior), (4) theoretically clear and correct for the coefficients (exact MH, calibrated intervals), (5) more accurate than every math/SR baseline and than TabPFN, including extrapolation, (6) strong on basic and classic sparse regression and on biology and physics laws with odd ratios.
 Framing: Solomonoff induction over EML programs up to a complexity bound. One operator generates everything: integers and rationals, e and π, i (complex EML), so sin/cos and other "tricks" are short EML programs, not extra primitives. Macros or named subgraphs are only a different reference machine with a fixed, pre-declared code (invariance theorem).
 Fair comparison: run each baseline on the datasets from its own paper as well as ours.
+
+## Contribution and claim (owner, 2026-12-21)
+We operationalize EML into a universal, probabilistic symbolic regression package: one model, a 2^-bits prior over graphs built from a single base function, and a user-chosen likelihood family. The claims to test:
+1. Beats the other symbolic regression methods (PySR/Operon, BMS, SISSO, gplearn, AI Feynman, SINDy) on their own benchmarks as well as ours.
+2. More parsimonious: everything is built from one base function.
+3. Probabilistic with clear theory: exact posterior, calibrated intervals.
+4. Beats TabPFN, especially in extrapolation.
+5. Matches the classic Bayesian special cases (spike-and-slab, SuSiE, g-prior BMA) on their home ground, and beats them when there are odd extra terms.
+6. Fits what the original EML paper could not (noisy data, real constants), using the same theory plus Bayes.
+Use case: most days you get back a linear regression, with confidence, and the model also picks up the few odd extra terms in the data.
+Baselines: use the reference packages (pip/conda/GitHub), not reimplementations. A reimplementation is allowed only when the reference cannot be installed here, with the reason written down.
