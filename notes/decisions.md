@@ -18,5 +18,22 @@ Base = graph-v2 code `fbadc8b` unless stated. "n/r" = not reported in the source
 | noise: ebsnap | noise 00e9062 | surrogate 43/88 vs 34/88 (SRBench 11/14 vs 1/14, random 11/30 vs 12/30, sanity 16/16 both) | n/r | 12.3 vs 13.7 s median | `noise_bench.py` 96, `bench_unified.py` +4 -3 (all noise variants) | **open** | still being tested | computed here from `results/noise_sur_*.jsonl`; no note yet |
 | noise: ebsnap3 | noise 00e9062 | surrogate 41/88 vs 34/88 | n/r | 11.9 vs 13.7 s | as above | **open** | still being tested | computed here |
 | noise: ebsnapL | noise 00e9062 | surrogate 44/87 vs 34/88 (one run missing) | n/r | 14.1 vs 13.7 s | as above | **open** | still being tested | computed here |
+| E1 interval box filter (`box_filter.py`) | infer-rb 68e1323 | posterior and search unchanged; uncapped rule rejects 1/60 true structures on classic+rand (a real Doppler pole per suite, 1/20 and 1/40), 10 sd cap rejects 20/60 | n/r | median < 1 ms, max 0.3 s added | 23, separate file (`graph_eml.py` unchanged) | not adopted; optional warning only | uncapped rule catches 1 of 3 real-data blow-ups (yacht, still R2 -0.86); 10 sd cap rejects 20/60 true structures. cap1000 is **post hoc** | `notes/box_filter.md` |
+| speed combo (fitfast + libmemo + rows) | speed 276f0a6 | surrogate: SRBench-12 capped 4 -> 0, solved 2 -> 7 vs the budget base; sanity 80/80 same MAPs; rand DEV strict 10 vs 11, numeric 17 vs 18 | n/r | median 58.0 -> 52.5 s (SRBench-12); rand common draws 1221 -> 1067 s | `graph_eml.py` + `bench_unified.py` = 499 lines total | **open** | pending same-machine SRBench reruns, ablation and full suites | `notes/speed.md` |
 
 Caveats: the noise surrogate gain is almost all on SRBench strict recovery, which is sensitive to float constants; nothing there has had a full-suite or holdout run. Differences of 1-2 runs in any row are within chain-seed noise (the neural-init A/A run shows that size).
+
+## Losers logged by the speed branch (`notes/speed.md` section 2)
+
+| tried | why dropped |
+|---|---|
+| two-strike rank rule | slower, same losses |
+| stop an LM chunk that gains < 1e-3 or 1e-2 nats | no gain |
+| max_nfev 10 (len(v)+1) without chunks | unconverged scores: 11-29 % of fits worse |
+| variable projection (Kaufman) | many fits lost or worse by > 1 nat |
+| shared memo of sub-tree variants across trees | 15 % for 4 lines |
+| ftol 1e-6 on top of fitfast | worse by > .01 nats in 2-10 % of fits |
+| chunks of 5 instead of 10 | no gain over 10 |
+| stop the 4 starts once two agree (`starts`) | neutral and it changes the target: not adopted |
+
+The empty-greedy-path crash (p > 12, stage 2; reported by neural-init and box_filter) is fixed in graph-v2 `7f6ec0d`.
