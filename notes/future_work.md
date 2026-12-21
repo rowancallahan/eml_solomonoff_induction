@@ -57,3 +57,7 @@ Deferred: everything else below, notably making rationals the *only* constants, 
   - per-term inclusion probabilities ("x1·x2 appears in 98% of posterior mass");
   - Bayesian model averaging for predictions, with predictive intervals.
 - **Figure:** the data with each top equation's fit overlaid, line weight proportional to probability.
+- **Lean for the estimates themselves.** Currently proved: graph class containment, and that each snapped graph equals its extracted equation. Not proved: that the fitted coefficients and intervals are correct. Options, easiest first:
+  1. A general theorem that a solution of the normal equations minimizes squared error.
+  2. Per-fit certificates: data loaded as exact rationals, Lean checks that the reported β satisfies the normal equations (exactly or within a tolerance).
+  3. Correctness of the conjugate Gaussian posterior formula, so the ± intervals are the right posterior given the model.
