@@ -14,6 +14,7 @@ graph-v2 status: results for linreg. Its linreg cells are the graph-linear branc
 | linreg | 79/90 |  |  |  | 12/50 | 0/30 |  |  |  | 3/50 | 0/60 | 0/60 | 39/60 |
 | single |  | 7/19 |  |  |  |  |  |  |  |  |  |  |  |
 | ode |  | 8/8 |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 2/7 |  | 2/6 | 2/6 |  |  |  | 0/3 |  |  |  |
 
 Per suite:
 - **classic**: old graph 110/240; graph-v2 not yet pushed; best baseline macro 211.0/240 (baseline ahead)
@@ -22,6 +23,7 @@ Per suite:
 - **linreg**: old graph n/a; graph-v2 79/90; best baseline susie 39.0/60
 - **single**: old graph 7/19; graph-v2 not yet pushed; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 not yet pushed; best baseline n/a
+- **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 2.0/6
 
 ## 2. Is it accurate?
 Test error and extrapolation are not in the pooled results, so recovery is the only proxy here. Not established.
@@ -54,6 +56,7 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 | linreg | 6.6 |  |  |  | 120.1 | 157.2 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 |
 | single |  | 16.1 |  |  |  |  |  |  |  |  |  |  |  |
 | ode |  | 11.8 |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 71.4 |  | 121.0 | 120.8 |  |  |  | 121.1 |  |  |  |
 
 ## 5. Is it parsimonious?
 Linear regression (p = 100-1000) false positives; a method is parsimonious when it has no spurious terms.

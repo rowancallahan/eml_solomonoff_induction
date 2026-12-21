@@ -18,7 +18,7 @@ def rows(name, prefer=None):
     return [json.loads(l) for l in t.splitlines() if l.strip()]
 
 R = []  # (suite, case, method, recovered, secs)
-add = lambda s, c, m, rec, secs: R.append((s, c, m, float(rec), secs))
+add = lambda s, c, m, rec, secs: R.append((s, c, m, float(rec), np.nan if secs is None else secs))
 for r in rows("unified_classic.jsonl", "graph-model"): add("classic", r["target"], "old", r["recovered"], r["secs"])
 for r in rows("unified_wide.jsonl", "graph-model"): add("wide", r["target"], "old", r["recovered"], r["secs"])
 for r in rows("unified_autofe.jsonl", "graph-model"): add("autofe", r["target"], "old", r["recovered"], r["secs"])
