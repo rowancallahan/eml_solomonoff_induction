@@ -42,10 +42,17 @@ def af_sim(truth, p, N, snr, seed, Nt=2000):  # origin/autofe bench_autofe.sim, 
     lin = lambda k, lo, hi: {j: float(r.choice([-1, 1]) * r.uniform(lo, hi)) for j in r.choice(p, k, replace=False)}
     sp_ = {"lin+x1x2": lambda X: 1.5 * X[:, 0] * X[:, 1], "lin+x3/x4": lambda X: 2 * X[:, 2] / X[:, 3], "lin+exp": lambda X: 2 * np.exp(-.7 * X[:, 4]), "lin+ln": lambda X: 2 * np.log(X[:, 1]), "single-exp": lambda X: 2 * np.exp(.8 * X[:, 0])}
     c = {} if truth == "single-exp" else lin(3 if p == 5 else 5, .5, 1.5); f = 1. + sum(v * X[:, j] for j, v in c.items()) + (sp_[truth](X) if truth in sp_ else 0); y = f + r.normal(0, f[:N].std() / snr, n)
-    return X[:N], y[:N], X[N:], f[N:]
+    return X[:N], y[:N], X[N:], f[N:], [("x", int(j)) for j in c] + {"lin+x1x2": [("mul", ("x", 0), ("x", 1))], "lin+ln": [("ln", ("x", 1))], "single-exp": [("exp", ("sc", ("x", 0)))]}.get(truth, [])
+def gap(truth, p, N, snr, seed):
+    """Score gap of an autofe miss: truth (hand-built graph, polished) minus MAP, split into evidence and prior; and for the weakest true root the evidence it adds against what it costs (g charge inside lev, bits in lpr)."""
+    import bench_unified as U, graph_eml as G
+    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft, T = af_sim(truth, p, N, snr, seed); r = U.fit1(X, y, "normal"); m, st = r["m"], r["st"]; tr = m.polish(m.state(0, [(e, None) for e in T]))
+    drop = [m.state(0, [(e, None) for j, e in enumerate(T) if j != k]) for k in range(len(T))]; w = min(range(len(T)), key=lambda k: tr.lp - drop[k].lp)
+    U.emit(dict(suite="gap", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", ok=U.check(r, Xt, ft, 1e-6)[0], key=U.key(st), truth_key=U.key(tr), d_lp=tr.lp - st.lp, d_lev=tr.lev - st.lev, d_lpr=tr.lpr - st.lpr,
+                weakest=G.show(T[w]), weak_d_lev=tr.lev - drop[w].lev, weak_d_lpr=tr.lpr - drop[w].lpr, charge=.5 * float(np.log1p(N))))
 def af(truth, p, N, snr, seed):
     import bench_unified as U
-    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft = af_sim(truth, p, N, snr, seed); g, d = U.fit(X, y, "normal"); ok, info = U.check(g, Xt, ft, 1e-6); st = g["st"]
+    p, N, snr, seed = int(p), int(N), int(snr), int(seed); X, y, Xt, ft, _ = af_sim(truth, p, N, snr, seed); g, d = U.fit(X, y, "normal"); ok, info = U.check(g, Xt, ft, 1e-6); st = g["st"]
     U.emit(dict(suite="af", id=f"{truth}:p{p}:N{N}:snr{snr}:s{seed}", snr=snr, ok=bool(ok), key=U.key(st), mass=g["mass"], mass_fam=g["mass_fam"], secs=round(g["secs"], 1), cov=info and info["covered90"], cov_hc3=info and info["covered90_hc3"], r2=float(1 - np.mean((U.pred(st, Xt) - ft) ** 2) / np.var(ft))))
 
 def jobs(SET, out):
@@ -67,7 +74,8 @@ def jobs(SET, out):
     if SET == "val": R("rand", range(900000, 900200), 300); R("classic", range(900000, 900100), 300)
     print("\n".join(J))
 
-def rows(d): return [json.loads(l) for f in sorted(glob.glob(f"{d}/*.jsonl")) for l in open(f) if l.strip()]
+def rows(d): return [json.loads(l) for f in (sorted(glob.glob(f"{d}/*.jsonl")) if os.path.isdir(d) else [d]) for l in open(f) if l.strip()]  # a job directory or its concatenation
+def pack(*dirs): [open(f"results/noise_{os.path.basename(d.rstrip('/'))}.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in rows(d))) for d in dirs]
 def norm(r):  # one schema: suite, id, ok, mass, secs, snr, cov
     if r.get("suite", "").startswith("rand"): return dict(suite=r["suite"], id=str(r["seed"]), ok=bool(r["rule_strict"]), num=bool(r["rule_numeric"]), secs=r.get("rule_secs"), snr=r["snr"], fam=r["noise_family"], mass=r.get("rule_mass"), mass_fam=r.get("rule_mass_fam"), cov=r.get("rule_cov"), cov_hc3=r.get("rule_cov_hc3"), error="status" in r)
     if r["suite"] in ("sanity", "classic", "wide"): return dict(suite=r["suite"], id=str([r.get(k) for k in ("kind", "target", "p", "dense", "lvl", "nz", "seed")]), ok=bool(r.get("passed", r["recovered"])), secs=r["secs"], mass=r["mass"], mass_fam=r.get("mass_fam"), cov=r["refit"] and r["refit"]["covered90"], cov_hc3=r["refit"] and r["refit"].get("covered90_hc3"), snr=r.get("lvl", r.get("nz")))
@@ -77,7 +85,7 @@ def cal(R, k):  # Brier and ECE (5 bins) of the reported mass k against recovery
     if not len(m): return "-"
     return f"{np.mean((m - o) ** 2):.3f} / {sum(abs(o[b].mean() - m[b].mean()) * b.mean() for lo in np.arange(0, 1, .2) if (b := (m > lo) & (m <= lo + .2 + 1e-9)).any()):.3f}"
 def table(*dirs):
-    T = {os.path.basename(d.rstrip("/")): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values()))
+    T = {os.path.basename(d.rstrip("/")).replace("noise_", "").replace(".jsonl", ""): {(r["suite"], r["id"]): r for r in map(norm, rows(d))} for d in dirs}; base = next(iter(T.values()))
     cv = lambda R, k: f"{np.mean(c):.3f} ({len(c)})" if (c := [x for r in R if r.get(k) for x in r[k]]) else "-"
     for suite in sorted({k[0] for t in T.values() for k in t}):
         print(f"\n### {suite}\n| variant | n | recovered | on base's rows | lost / gained vs base | Brier / ECE (state mass) | Brier / ECE (family mass) | 90% cov | 90% cov HC3 | median s | errors |\n|" + "---|" * 11)
