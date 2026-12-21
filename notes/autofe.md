@@ -1,0 +1,63 @@
+# autofe: all-linear + <= 2 special EML terms
+
+Code: `autofe.py`; bench `bench_autofe.py` (800 runs = 10 truths x p {5,10} x N {200,1000} x SNR {10,2} x 10 seeds); raw rows `results/autofe_*.jsonl`;
+figure `figures/autofe.png`. Baselines: OLS, LassoCV and pysindy STLSQ on a brute-force library (linear, pair products/ratios, squares, exp(±x), ln x), oracle GLM with the true features.
+"exact" = MAP feature set (and snapped rational constants) equals the truth. LassoCV/STLSQ exact is ~0 by construction: they never return a sparse set of 3-6 features out of ~150 library columns.
+
+## exp(c·x) bug: verdict
+The current code has no exp bug (`python bench_autofe.py check` asserts it): on clean cases (single-exp SNR 1000, lin+exp SNR 100 and 1000) the true special with the true
+rate (c = 0.800 / -0.698 / -0.697 vs 0.8 / -0.7) is the top-evidence special set, 5.7-6.6 nats ahead of the runner-up. The interim 4/80 came from the earlier code.
+The remaining misses are not search or Laplace bugs; they are low-information cases (truth_gap = best-model lp minus best true-structure lp, always finite for single-exp):
+- single-exp (31%): all 55 misses return the log-link model `exp(a + b·x1)` (gap 5-7 nats). 1 + 2·exp(0.8x) on x in [0.5, 3] is almost exp(0.97 + 0.72x); the exp special costs ~8 bits + a free rate, and at SNR 2 (or N=200) the data cannot pay for it. Exact at N=1000, SNR 10 (1.0), 0 at SNR 2.
+- lin+exp (5%): exp(-0.7·x5) on [0.5, 3] is within noise of `ln x5` (+ x5): at SNR 10, RSS 20.63 (truth) vs 20.71 (ln x5), a 2-nat gap. At SNR >= 100 it is found every time. 15/80 runs never scored the true set (search miss, gap inf), the rest are gaps of 1-10 nats.
+- Fix would be a prior/search change (cheaper exp, or a snapped rate), not a bug fix; not done.
+
+## Results (80 runs per truth)
+| truth | ours: exact / special ok | lasso: exact / special ok | stlsq: exact / special ok | ols: exact / special ok | ours false special | n |
+|---|---|---|---|---|---|---|
+| linear | 0.91 / 1.00 | 0.00 / 0.00 | 0.09 / 0.09 | 0.82 / 1.00 | 0.00 | 80 |
+| lin+x1x2 | 0.79 / 0.90 | 0.00 / 0.00 | 0.00 / 0.01 | 0.00 / 0.00 | 0.07 | 80 |
+| lin+x3/x4 | 0.93 / 1.00 | 0.00 / 0.00 | 0.03 / 0.03 | 0.00 / 0.00 | 0.00 | 80 |
+| lin+exp | 0.05 / 0.09 | 0.00 / 0.00 | 0.01 / 0.01 | 0.00 / 0.00 | 0.47 | 80 |
+| lin+ln | 0.81 / 0.89 | 0.00 / 0.00 | 0.07 / 0.07 | 0.00 / 0.00 | 0.03 | 80 |
+| single-exp | 0.31 / 0.31 | 0.00 / 0.00 | 0.04 / 0.05 | 0.00 / 0.00 | 0.69 | 80 |
+| poisson-size | 0.90 / 0.96 | 0.00 / 0.00 | 0.00 / 0.04 | 0.00 / 0.00 | 0.04 | 80 |
+| gravity | 0.88 / 0.97 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.03 | 80 |
+| control | 0.93 / 1.00 | 0.00 / 0.00 | 0.30 / 0.30 | 0.85 / 1.00 | 0.00 | 80 |
+| single-exp-sat | 0.66 / 0.66 | 0.03 / 0.03 | 0.00 / 0.00 | 0.00 / 0.00 | 0.34 | 80 |
+
+ours exact recovery by (p, N, SNR):
+| truth | p5 N200 s10 | p5 N200 s2 | p5 N1000 s10 | p5 N1000 s2 | p10 N200 s10 | p10 N200 s2 | p10 N1000 s10 | p10 N1000 s2 |
+|---|---|---|---|---|---|---|---|---|
+| linear | 0.9 | 0.9 | 0.9 | 1.0 | 0.8 | 1.0 | 1.0 | 0.8 |
+| lin+x1x2 | 0.9 | 0.4 | 1.0 | 1.0 | 0.9 | 0.2 | 1.0 | 0.9 |
+| lin+x3/x4 | 0.8 | 0.8 | 1.0 | 1.0 | 0.9 | 0.9 | 1.0 | 1.0 |
+| lin+exp | 0.0 | 0.0 | 0.3 | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 |
+| lin+ln | 0.9 | 0.5 | 1.0 | 0.8 | 0.9 | 0.4 | 1.0 | 1.0 |
+| single-exp | 0.2 | 0.0 | 1.0 | 0.0 | 0.3 | 0.0 | 1.0 | 0.0 |
+| poisson-size | 0.9 | 0.8 | 1.0 | 1.0 | 0.8 | 0.7 | 1.0 | 1.0 |
+| gravity | 1.0 | 0.6 | 1.0 | 0.8 | 1.0 | 0.7 | 1.0 | 0.9 |
+| control | 0.8 | 1.0 | 0.9 | 1.0 | 0.9 | 0.9 | 1.0 | 0.9 |
+| single-exp-sat | 0.9 | 0.3 | 1.0 | 0.6 | 0.7 | 0.3 | 1.0 | 0.5 |
+
+| truth | coef RMSE median: ours / oracle / lasso / stlsq / ols | 90% coverage: ours (exact runs) / oracle | held-out R² median: ours / oracle / lasso / stlsq / ols | Poisson dev: ours / oracle / lasso | s/run: ours / lasso / stlsq |
+|---|---|---|---|---|---|
+| linear | 0.0193 / 0.0193 / 0.472 / 0.838 / 0.0183 | 0.85 / 0.86 | 0.9995 / 0.9995 / 0.9965 / 0.9941 / 0.9992 | – | 1.64 / 0.13 / 0.26 |
+| lin+x1x2 | 0.0597 / 0.0561 / 0.67 / 1.18 / 1.49 | 0.87 / 0.87 | 0.9994 / 0.9995 / 0.9964 / 0.9897 / 0.9373 | – | 4.33 / 0.10 / 0.21 |
+| lin+x3/x4 | 0.0334 / 0.0334 / 0.632 / 1.08 / 1.22 | 0.91 / 0.92 | 0.9994 / 0.9994 / 0.9958 / 0.9909 / 0.8612 | – | 4.89 / 0.13 / 0.23 |
+| lin+exp | 0.891 / 0.0761 / 0.979 / 1.31 / 0.937 | 0.67 / 0.89 | 0.9988 / 0.9994 / 0.9961 / 0.9924 / 0.9959 | – | 3.91 / 0.12 / 0.20 |
+| lin+ln | 0.0438 / 0.0401 / 1.05 / 1.36 / 1 | 0.90 / 0.89 | 0.9994 / 0.9994 / 0.9958 / 0.9933 / 0.9810 | – | 3.14 / 0.17 / 0.21 |
+| single-exp | 2 / 0.0131 / 1.37 / 1.4 / 2 | 0.04 / 0.93 | 0.9994 / 0.9999 / 0.9993 / 0.9984 / 0.9362 | – | 4.22 / 0.05 / 0.20 |
+| poisson-size | 0.0126 / 0.014 / 0.254 / 0.849 / 0.459 | 0.94 / 0.92 | 0.9990 / 0.9988 / 0.9842 / 0.9404 / 0.2734 | 1.06 / 1.06 / 1.2 | 4.38 / 0.09 / 0.23 |
+| gravity | 0 / 0.0218 / 1.41 / 1.68 / 1.41 | 1.00 / 0.91 | 1.0000 / 0.9997 / 0.9443 / 0.9675 / 0.8501 | – | 3.82 / 0.35 / 0.21 |
+| control | 0.0234 / 0.0234 / 0.365 / 0.554 / 0.0259 | 0.89 / 0.89 | 0.9995 / 0.9996 / 0.9952 / 0.9866 / 0.9991 | – | 3.08 / 0.11 / 0.24 |
+| single-exp-sat | 0.107 / 0.0318 / 0.507 / 2 / 4 | 0.47 / 0.90 | 0.9996 / 0.9998 / 0.9972 / 0.9987 / 0.8715 | – | 4.24 / 0.06 / 0.20 |
+
+false special term in MAP (linear + control, 160 runs): ours 0.000, lasso 1.000, stlsq 0.806; ours max PIP of any false special: median 0.001, 90th pct 0.005; lasso median nnz 22
+
+## Plain verdict
+- Linear-family truths (linear, control, +x1·x2, +x3/x4, +ln x2, poisson size offset, gravity): autofe recovers the exact structure 79-93% of the time, coefficient RMSE equal to the oracle GLM's, 90% intervals cover ~0.85-0.94, held-out R² equal to oracle. LassoCV and STLSQ never recover the structure and are 10-40x worse on coefficient RMSE; they add ~22 spurious library terms (median).
+- OLS equals autofe on pure-linear data (0.82 vs 0.91 exact; coefficient RMSE the same) and cannot represent anything else.
+- False positives: on linear + control (160 runs) autofe puts a false special term in the MAP 0/160 times (max false-special PIP median 0.001, 90th pct 0.005); LassoCV 160/160, STLSQ 81%. In the other truths false specials are 0-7%, except where an exp truth is mimicked (below).
+- Weak spot: exponentials. single-exp 31%, lin+exp 5%, single-exp-sat 66% exact (false special 69%, 47%, 34%). Misses are the near-equivalent alternatives above, so coefficients for these truths are wrong (single-exp coefficient RMSE median 2 = the whole term missed, vs 0.013 oracle), although held-out R² stays within 0.001-0.01 of oracle.
+- Cost: 1.6-4.9 s/run vs 0.05-0.35 s for the baselines.
