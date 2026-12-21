@@ -124,7 +124,7 @@ def table():  # markdown: per suite, rows = cases (seeds pooled), cell = exact/r
     D = pd.DataFrame([json.loads(l) for fn in sorted(glob.glob("results/blgrid_*.jsonl")) for l in open(fn)]).drop_duplicates(["suite", "case", "seed", "method"])
     for s, d in D.groupby("suite", sort=False):
         ms = [m for m in METHODS[s] if m in set(d.method)]; print(f"\n### {s}\n\n| case | " + " | ".join(ms) + " |\n|---|" + "---|" * len(ms))
-        cell = lambda g: f"{g.exact.sum()}/{len(g)}, {g.r2.median():.3f}"
+        cell = lambda g: f"{g.exact.sum()}/{len(g)}, {g.r2.median():.3f}" + (f" / {g.r2_ext.median():.3f}" if s == "odd" else "")  # odd: in-distribution / extrapolation R^2
         for c, g in d.groupby("case", sort=False): print(f"| {c} | " + " | ".join(cell(g[g.method == m]) if (g.method == m).any() else "–" for m in ms) + " |")
         print("| **total** | " + " | ".join(f"**{cell(d[d.method == m])}**, {d[d.method == m].secs.median():.0f} s" for m in ms) + " |")
 
