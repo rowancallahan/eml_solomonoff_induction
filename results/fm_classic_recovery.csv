@@ -1,0 +1,41 @@
+target,sisso(of 6),autofeat(of 6),operon(of 6),bms(of 1)
+"gravity G m1 m2/r^2",6,0,6,1
+"Coulomb q1 q2/(4 pi eps r^2)",0,0,0,1
+"kinetic m v^2/2",6,6,6,1
+"potential m g h",6,6,6,1
+"grav. potential G M m/r",6,0,6,1
+"Kepler T = 2pi sqrt(a^3/(G M))",0,0,4,1
+"pendulum 2pi sqrt(L/g)",6,0,6,1
+"ideal gas n R T/V",6,0,6,1
+"Snell n2 = n1 sin t1/sin t2",0,0,0,0
+"relativistic m0/sqrt(1-v^2/c^2)",0,0,0,0
+"Gaussian exp(-x^2/2)",0,0,0,1
+"I.6.2 normal(th; sig)",0,0,0,0
+"Doppler f0 c/(c - v)",6,0,3,0
+"centripetal m v^2/r",6,0,6,1
+"spring k x^2/2",6,6,6,1
+"projectile v^2 sin(2 th)/g",0,0,0,0
+"Stefan-Boltzmann 5.67 A T^4",0,0,5,1
+"Lorentz q (E + v B)",3,0,6,1
+"sin x",0,0,0,1
+"oscillator A cos(1.5 t)",0,0,0,1
+"damped exp(-0.3 t) cos(2 t)",0,0,0,0
+"x^2 + y^2",5,0,6,1
+"distance sqrt(x^2 + y^2)",0,0,0,0
+"Planck nu^3/(exp(nu/T) - 1)",0,0,0,0
+"Michaelis-Menten 2 S/(0.5 + S)",0,0,0,1
+"Hill n=2 1.5 S^2/(1 + S^2)",0,0,0,0
+"Hill n=3 S^3/(1.2^3 + S^3)",0,0,0,0
+"Monod 0.8 S/(2 + S)",0,0,0,1
+"logistic 10/(1 + 9 exp(-0.8 t))",0,0,1,0
+"Gompertz 5 exp(-3 exp(-0.5 t))",0,0,0,1
+"allometric 3.4 M^0.75",0,0,3,1
+"Arrhenius 5 exp(-4/T)",0,0,0,1
+"Q10 2 * 2.3^((T-20)/10)",0,0,6,1
+"half-life N0 2^(-t/tau)",0,0,6,1
+"competitive inhib. 2 S/(0.5(1 + I/0.3) + S)",0,0,0,0
+"Lineweaver-Burk 1/v = 0.25/S + 0.5",6,6,0,1
+"Haldane 2 S/(0.5 + S + S^2/3)",0,0,0,0
+"Henderson-Hasselbalch 4.76 + log10(A/HA)",5,0,1,0
+"Nernst 0.0862 T ln(Co/Ci)",0,0,3,0
+"Bateman 5(exp(-0.2 t) - exp(-1.5 t))",0,0,5,1

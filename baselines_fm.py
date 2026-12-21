@@ -345,6 +345,23 @@ def table():
             print(f"| {part} | {s} | " + " | ".join(f"{m}: " + " ".join(f"{np.median([r[part][m][str(h)] for r in g]):.2g}" for h in HFRAC) for m in g[0][part]) + " |")
         print()
 
+def recovery():
+    """Per-equation recovered counts (classic_recovery.png layout: runs of 6 = 2 noise x 3 seeds; BMS only 1 run) -> csv + heatmap."""
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    C = load("results/fm_classic.jsonl"); ms = ["sisso", "autofeat", "operon", "bms"]; names = list(dict.fromkeys(r["target"] for r in C))
+    n = {m: [sum(r["recovered"] for r in C if r["method"] == m and r["target"] == t) for t in names] for m in ms}
+    runs = {m: sum(r["method"] == m and r["target"] == names[0] for r in C) for m in ms}
+    with open("results/fm_classic_recovery.csv", "w") as f:
+        f.write("target," + ",".join(f"{m}(of {runs[m]})" for m in ms) + "\n")
+        for i, t in enumerate(names): f.write(f'"{t}",' + ",".join(str(n[m][i]) for m in ms) + "\n")
+    H = np.array([[n[m][i] / runs[m] for m in ms] for i in range(len(names))]); fig, ax = plt.subplots(figsize=(5.5, 13))
+    im = ax.imshow(H, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+    for i in range(len(names)):
+        for j, m in enumerate(ms): ax.text(j, i, n[m][i], ha="center", va="center", fontsize=7, color="w" if H[i, j] > .6 else "k")
+    ax.set_yticks(range(len(names)), names, fontsize=7); ax.set_xticks(range(len(ms)), [f"{LABEL[m]}\n{sum(n[m])}/{runs[m] * len(names)}" for m in ms], fontsize=7)
+    ax.set_title("Exact recovery (runs of 6: 2 noise x 3 seeds; BMS: 1 run, 5% noise seed 0)", fontsize=8); fig.colorbar(im, shrink=.4, label="fraction recovered")
+    fig.tight_layout(); fig.savefig("figures/baselines_fm_recovery.png", dpi=130)
+
 def plot():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(2, 2, figsize=(15, 11)); ax = ax.ravel()
@@ -382,7 +399,7 @@ def plot():
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    if c in ("table", "plot", "run_tab", "run_ts"): globals()[c]()
+    if c in ("table", "plot", "recovery", "run_tab", "run_ts"): globals()[c]()
     elif c == "fe": run_fe(sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else ["sisso", "autofeat", "operon", "bms"])
     elif c == "classic": run_classic(sys.argv[2].split(",") if len(sys.argv) > 2 else ["sisso", "autofeat", "operon"])
     elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "enet", "ols_oracle", "operon", "gplearn", "bms"])
