@@ -628,8 +628,17 @@
 {"suite": "srbench", "case": "feynman_III_9_52", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_9_52", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_10_9", "method": "bms", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_10_9", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_10_9", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_10_9", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_20", "method": "bms", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_20", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_20", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_20", "method": "operon", "rec": 1.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_27", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_27", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_27", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_27", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "old", "rec": 0.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "wide", "rec": 6.0, "n": 6}

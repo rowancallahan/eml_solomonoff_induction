@@ -6,15 +6,15 @@ graph-v2 status: results for autofe, classic, linreg, ode, single, wide. Its lin
 ![recovery](../figures/unified_recovery.png)
 
 ## 1. Does it recover the symbolic equation?
-| suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 205/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |
-| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |
-| autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |
-| linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 |
-| single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |
-| ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 3/14 |  | 6/16 | 5/16 |  |  |  | 0/8 |  |  |  |
+| suite | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | PySR | SISSO++ | SuSiE (R) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| classic | 205/240 | 110/240 | 211/240 | 125/240 | 97/240 | 25/40 | 73/240 | 24/240 | 46/240 | 31/240 |  |  |  |  |  |  |
+| wide | 93/108 | 76/108 |  | 92/108 |  |  |  |  |  |  |  |  |  |  |  |  |
+| autofe | 18/21 | 18/30 |  |  | 4/9 |  | 0/9 | 0/3 | 18/100 |  | 0/100 |  |  |  |  |  |
+| linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 |  |  |  |
+| single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 3/16 |  | 7/18 | 6/18 |  |  |  | 0/11 |  |  |  |  |  |  |
 
 Per suite:
 - **classic**: old graph 110/240; graph-v2 205/240; best baseline macro 211.0/240 (baseline ahead)
@@ -23,10 +23,18 @@ Per suite:
 - **linreg**: old graph n/a; graph-v2 48/60; best baseline susie 39.0/60
 - **single**: old graph 7/19; graph-v2 8/19; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline n/a
-- **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 6.0/16
+- **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 7.0/18
 
 ## 2. Is it accurate?
-Test error and extrapolation are not in the pooled results, so recovery is the only proxy here. Not established.
+TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). Source of the graph columns is that branch's own refit, so treat as indicative.
+
+| classic, 40 eq x 3 seeds | in-dist NRMSE (median) | extrapolation NRMSE (median) |
+|---|---|---|
+| TabPFN v2 | 0.030 (n=120) | 1.593 (n=120) |
+| old graph (refit) | 0.008 (n=120) | 0.042 (n=120) |
+| graph-v2 (train-box fit) | 0.011 (n=120) | 0.074 (n=120) |
+
+Lean: 197/197 exported graphs Lean-certified; `assume_holds_on_box=false` on 0: none.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants 0.897, predictions 0.898; fraction of constant cells below 0.85: 0.02. These are simulations of single-formula cases, not every suite.
@@ -48,15 +56,15 @@ Laplace coverage at nominal 90%: constants 0.897, predictions 0.898; fraction of
 ## 4. Is it fast?
 Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, bms 120. The graph model is slower than SINDy and SISSO wherever those succeed; Operon/BMS times are their 120 s budget caps.
 
-| suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |
-| wide | 11.5 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |
-| autofe | 12.1 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |
-| linreg | 41.1 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 |
-| single | 6.5 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |
-| ode | 5.3 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 71.4 |  | 120.8 | 120.8 |  |  |  | 121.1 |  |  |  |
+| suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | PySR | SISSO++ | SuSiE (R) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| classic | 9.8 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  |  |
+| wide | 10.1 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| autofe | 11.4 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |
+| linreg | 36.0 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 |  |  |  |
+| single | 4.5 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ode | 3.8 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.0 |  |  |  |  |  |  |
 
 ## 5. Is it parsimonious?
 Linear regression (p = 100-1000) false positives; a method is parsimonious when it has no spurious terms.
@@ -75,3 +83,22 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 | ss | 40 | 0.07 | 0.95 |
 | susie | 60 | 2.90 | 0.65 |
 | susie_pairs | 34 | 12.26 | 0.59 |
+
+## Where we lose
+Every (suite, case) where a baseline's recovery rate beats graph-v2's.
+
+| suite | case | v2 | best baseline | which |
+|---|---|---|---|---|
+| classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms |
+| classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sisso |
+| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.00 | 0.33 | macro |
+| classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro |
+| classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro |
+| wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.50 | 1.00 | wide |
+| wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide |
+| wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide |
+| autofe | lin+exp | 0.00 | 0.10 | sindy |
+| linreg | p250 | 0.80 | 1.00 | operon |
+| linreg | p250_int | 0.80 | 1.00 | susie |
+
+See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).

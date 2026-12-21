@@ -4,7 +4,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 BRANCHES = "main baselines bl-tabpfn bl-chronos bl-bms bl-sr autofe calibration graph-ablation graph-svi graph-linear graph-model srbench grammar-ablation graph-v2".split()
 COLS = dict(v2="graph-v2", old="old graph", macro="macro\ngrammar", wide="pure-EML\nwide", operon="Operon", bms="BMS", sisso="SISSO",
-            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE")
+            autofeat="autofeat", sindy="SINDy", gplearn="gplearn", lasso="lasso", lasso_stab="stability\nlasso", susie="SuSiE", pysr="PySR", sissopp="SISSO++", susier="SuSiE (R)")
 SUITES = ["classic", "wide", "autofe", "linreg", "single", "ode", "srbench"]
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 
@@ -41,12 +41,16 @@ for r in ([] if "v2_linreg.jsonl" in FILES else rows("linreg_ours.jsonl", "graph
 for f in sorted(FILES):
     if f.startswith("srb_"):
         for r in [r for r in rows(f) if r["solved"] is not None]: add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
+for f in ["bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"]:
+    for r in rows(f, "bl-ref"): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
+for f in ["bl_ref_linreg_a.jsonl", "bl_ref_linreg_b.jsonl"]:
+    for r in rows(f, "bl-ref"): add("linreg", r["regime"], r["method"], r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0, r["secs"])
 V2 = {}
 for f in sorted(FILES):
     if f.startswith("v2_"):
         for r in rows(f):
             if "recovered" in r and r.get("suite") in SUITES: add(r["suite"], r.get("target") or r["regime"], "v2", r["recovered"], r["secs"])
-R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs", "ss")]  # not requested columns
+R = [x for x in R if x[2] not in ("enet", "ols_oracle", "lasso_1se", "susie_pairs", "ss", "susier_pairs", "boom")]  # not requested columns
 assert all(x[2] in COLS for x in R), {x[2] for x in R if x[2] not in COLS}
 
 cell = collections.defaultdict(list); secs = collections.defaultdict(list)
@@ -99,6 +103,21 @@ bad = np.mean([r["c90"] < .85 for r in lap if r["kind"] == "par"]) if lap else n
 nq = np.nanmedian(secs["classic", "old"]) if secs["classic", "old"] else np.nan
 nk = {m: np.nanmedian(secs["classic", m]) for m in ("sindy", "macro", "operon", "sisso", "bms") if secs["classic", m]}
 def avg_len(m): return None
+# where we lose: cells where a baseline beats graph-v2 (same suite+case, both run)
+lose = []
+for s_, c_ in rowlist:
+    if (s_, c_, "v2") in cell:
+        fv = np.mean(cell[s_, c_, "v2"]); b = [(np.mean(cell[s_, c_, m]), m) for m in ms if m not in ("v2", "old") and (s_, c_, m) in cell]
+        if b and max(b)[0] > fv: lose.append([s_, c_[:50], f"{fv:.2f}", f"{max(b)[0]:.2f}", max(b)[1]])
+t_lose = md(["suite", "case", "v2", "best baseline", "which"], lose) if lose else "none"
+# accuracy: TabPFN prediction-only baseline, extrapolation (train on lower 70% of box, test on upper 30%)
+def med(rs, k): v = [r[k] for r in rs if k in r]; return f"{np.median(v):.3f} (n={len(v)})" if v else "n/a"
+tp = rows("fm_tabpfn_classic.jsonl", "bl-tabpfn"); tpv = rows("fm_tabpfn_classic_v2.jsonl", "bl-tabpfn")
+t_acc = md(["classic, 40 eq x 3 seeds", "in-dist NRMSE (median)", "extrapolation NRMSE (median)"],
+           [["TabPFN v2", med(tp, "nrmse_in_tabpfn"), med(tp, "nrmse_ext_tabpfn")], ["old graph (refit)", med(tp, "nrmse_in_ours"), med(tp, "nrmse_ext_ours")],
+            ["graph-v2 (train-box fit)", med(tpv, "nrmse_in_v2"), med(tpv, "nrmse_ext_v2")]])
+LE = json.loads(sh("git", "show", "origin/graph-model:results/extract_lean.json")); flag = [r["name"] for r in LE if r.get("assume_holds_on_box") is False]
+lean = f"{sum(r['ok'] for r in LE)}/{len(LE)} exported graphs Lean-certified; `assume_holds_on_box=false` on {len(flag)}: {', '.join(flag) or 'none'}"
 fp = collections.defaultdict(list)
 for r in rows("fm_linreg.jsonl", "baselines"): fp[r["method"]].append(r["fp"])
 for r in rows("linreg_ours.jsonl", "graph-linear"): fp["graph (linreg sampler)"].append(r["fp"])
@@ -118,7 +137,7 @@ Per suite:
 {chr(10).join(sym)}
 
 ## 2. Is it accurate?
-Test error and extrapolation are not in the pooled results, so recovery is the only proxy here. Not established.
+TabPFN is a prediction-only baseline (no equation); NRMSE after training on the lower 70% of each input box, tested on the upper 30% (bl-tabpfn). Source of the graph columns is that branch's own refit, so treat as indicative.\n\n{t_acc}\n\nLean: {lean}.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants {cal_c:.3f}, predictions {cal_p:.3f}; fraction of constant cells below 0.85: {bad:.2f}. These are simulations of single-formula cases, not every suite.
@@ -134,6 +153,13 @@ Classic suite median s/run: old graph {nq:.0f}; {', '.join(f'{m} {v:.0f}' for m,
 Linear regression (p = 100-1000) false positives; a method is parsimonious when it has no spurious terms.
 
 {t_fp}
+
+## Where we lose
+Every (suite, case) where a baseline's recovery rate beats graph-v2's.
+
+{t_lose}
+
+See also (not pooled): `notes/poisson.md` (poisson branch), `notes/ablation_v2.md` and `notes/score_gap_v2.md` (graph-ablation), `notes/paper_benchmarks.md` (dataset table only, no method run).
 """
 open("notes/SUMMARY.md", "w").write(txt)
 print(txt)
