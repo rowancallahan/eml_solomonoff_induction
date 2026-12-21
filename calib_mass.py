@@ -17,6 +17,8 @@ LEV0, LG, RUN0 = G.Model.lev, np.linspace(-10, 40, 2001), G.run
 def keep(*a, **k): m, tr = RUN0(*a, **k); m.trace = tr; return m, tr  # fit1 drops the traces; keep them for the visited-only mass
 G.run = keep
 
+START = {"competitive inhib. 2 S/(0.5(1 + I/0.3) + S)": [(), (.5, 5 / 3)], "Bateman 5(exp(-0.2 t) - exp(-1.5 t))": [(-.2,), (-1.5,)]}  # constants to start the true structure from (the default grid start fails there on some seeds)
+
 def lev_zs(s, rss, d):  # Zellner-Siow: g ~ InvGamma(1/2, N/2); log of the g-prior Bayes factor averaged over g (quadrature in log g)
     if s.noise == "poisson": return LEV0(s, rss, d)
     N, g = s.N, np.exp(LG); lw = .5 * np.log(N / 2) - lgamma(.5) - .5 * LG - N / (2 * g)  # IG(1/2, N/2) density times dg / dlog g
@@ -38,7 +40,7 @@ def run(ev, sweeps=40, chains=4, *names):  # names: only these targets (prefixes
                    mass_fam=float(np.exp(logsumexp([s.lp for s in S if fam(s) == fam(st)]) - lz)), mass_visited=float(np.exp(logsumexp([s.lp for s in vis if fam(s) == fam(st)]) - lzv)),
                    maxerr=info and info["maxerr"], cov90=info and info["covered90"], nfree=len(st.v) - 1 - len(st.trees), pcov90=pcover(st, m, lvl * np.sqrt(np.mean(BC.f_of(name, X) ** 2)), Xg, fg, seed), secs=r["secs"])
         if name in TRUE:
-            t, tr = TRUE[name]; a = m.state(t, [(e, None) for e in tr]); assert U.check(dict(st=a, m=m), Xg, fg, 1e-6)[0], name; row["truth_lp"] = a.lp
+            t, tr = TRUE[name]; a = m.state(t, list(zip(tr, START.get(name, [None] * len(tr))))); assert U.check(dict(st=a, m=m), Xg, fg, 1e-6)[0], name; row["truth_lp"] = a.lp
         U.emit(row)
 
 def laplace():  # Laplace error on the true states (free constants): grid integral of exp(evidence profile over theta) vs the Gaussian approximation

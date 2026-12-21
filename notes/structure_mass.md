@@ -1,45 +1,41 @@
 # Structure-mass calibration (graph v2, classic suite)
 
-Code: `calib_mass.py` (66 lines, uses graph_eml.py / bench_unified.py from graph-v2 fa6b1a6 unchanged; Zellner-Siow is set by replacing `G.Model.lev` in the driver).
-Runs: 34 classic targets x {1%, 5%} noise x 3 seeds = 204, generating (normal) noise. `results/mass_gN.jsonl`, `results/mass_zs.jsonl`,
-`results/mass_zs_long.jsonl` (Planck + relativistic, 200 sweeps x 8 chains). Figure: `figures/structure_mass.png` (family mass, g = N vs ZS).
+**Correction (2026-12-21).** The first version of this note reported 204 runs as if they were the whole suite. They were not: every shard had crashed on an assert in
+`calib_mass.py` (the hand-written truth of competitive inhibition did not converge from the default start), so 36 of 240 runs per evidence type were missing: competitive
+inhibition, Lineweaver-Burk, Haldane, Henderson-Hasselbalch, Nernst, Bateman. Three of these fail often, so the numbers were too good. All 240 runs are now in; the table replaces the old one.
 
-Masses: `mass` = MAP state over every scored state (as bench_unified); `mass_fam` = same, snapped and free-constant forms of the MAP structure merged;
-`mass_visited` = family mass renormalised over the visited states only.
+| | recovered | Brier | ECE |
+|---|---|---|---|
+| g = N, state mass (graph-v2 as is) | 0.854 (was 0.917) | 0.150 (was 0.131) | 0.144 (was 0.159) |
+| g = N, family mass | 0.854 | 0.120 (was 0.096) | 0.079 (was 0.092) |
+| Zellner-Siow, state mass | 0.863 (was 0.917) | 0.112 (was 0.087) | 0.097 (was 0.113) |
+| Zellner-Siow, family mass | 0.863 | 0.109 (was 0.080) | 0.087 (was 0.096) |
 
-## Reliability (bin mean reported -> fraction recovered (runs))
+Bins of the family mass, reported -> recovered (runs):
+- g = N: 0.33->0.50 (14), 0.53->0.81 (26), 0.70->0.80 (40), 0.88->0.81 (63), 0.97->0.98 (96)
+- ZS: 0.32->0.00 (5), 0.51->0.71 (17), 0.69->0.83 (30), 0.88->0.83 (41), 0.99->0.93 (147)
 
-| evidence | mass | recovered | Brier | ECE | bins of `mass_fam` |
-|---|---|---|---|---|---|
-| g = N, state mass | 0.77 | 0.917 | 0.131 | 0.159 | (state) 0.52->0.95, 0.86->0.83, 0.97->0.98 |
-| g = N, family mass | 0.82 | 0.917 | 0.096 | 0.092 | 0.35->0.64 (11), 0.53->0.91 (22), 0.69->0.87 (31), 0.88->0.90 (50), 0.97->0.98 (90) |
-| Zellner-Siow, state | 0.87 | 0.917 | 0.087 | 0.113 | |
-| Zellner-Siow, family | 0.89 | 0.917 | 0.080 | 0.096 | 0.30->0.00 (3), 0.52->0.80 (15), 0.68->0.96 (23), 0.88->0.93 (30), 0.99->0.94 (133) |
+90% coverage: constants 0.947 (g = N) / 0.953 (ZS); new y 0.902 / 0.902.
 
-90% coverage: constants 0.945 (g = N) / 0.957 (ZS); new-y prediction intervals 0.903 / 0.903 (MAP structure, delta method, both noise levels alike).
+Code: `calib_mass.py` (graph_eml.py / bench_unified.py of graph-v2 fa6b1a6 unchanged; ZS replaces `G.Model.lev` in the driver). 40 targets x {1%, 5%} x 3 seeds, normal noise.
+`mass` = MAP state over every scored state; `mass_fam` = snapped and free-constant forms of the MAP structure merged; `mass_visited` = family mass over visited states only.
+`results/mass_gN.jsonl`, `results/mass_zs.jsonl`, `results/mass_zs_long.jsonl` (Planck + relativistic, 200 sweeps x 8 chains). Figure: `figures/structure_mass.png`.
 
 ## Causes tested
-1. Visited-only normalisation: not a cause on v2 (v2 normalises over all ~1000 scored states; visited-only gives the same bins).
-2. Equivalent graphs counted separately: a cause of the under-confidence. Merging snapped / free forms of one structure cuts g = N Brier 0.131 -> 0.096, ECE 0.159 -> 0.092.
-3. Laplace error: not a cause. Grid integral vs Laplace on the true states: 0.007 nats (Bateman), 0.028 nats (Haldane) (`calib_mass.py laplace`).
-   Most over-confident MAPs have no free constants (closed-form evidence).
-4. g = N vs Zellner-Siow: a real cause, and ZS fixes the part it can. Under g = N the hand-written truth scores below the wrong MAP in 10/12 failures
-   (Planck, relativistic): the log(1 + N rss / zz) floor under-penalises small misfits. Under ZS the truth outscores the MAP in all 6 failures at 1% noise
-   (+4.5 to +80 nats). At 5% noise the truth still loses by 1.8-14 nats: the approximant (max error 0.5-5%) fits within the noise with fewer bits, so
-   preferring it is coherent Bayes, not a defect.
-5. Search (new): the remaining over-confident failures under ZS are truths the chains never score, so they carry no mass. 5x sweeps and 2x chains
-   find none of them (0/12). Planck's true root ln(c + exp(x1/x2)) is in the 106k-entry library but the single-root screen drops it from the pool
-   (alone it looks like the cheaper x1/x2; it helps only paired with ln x1); a 3x larger keep still drops it. Relativistic's ln(c - (v/c)^2) is
-   outside the level-2 grammar. This is the deep-search workstream's problem.
+1. Visited-only normalisation: not a cause on v2 (it already normalises over all scored states).
+2. Equivalent graphs counted separately: a cause, and the largest single gain: Brier 0.150 -> 0.120, ECE 0.144 -> 0.079 under g = N.
+3. Laplace error: not a cause on the two true states checked (0.007 nats Bateman, 0.028 Haldane; `calib_mass.py laplace`).
+4. g = N: a cause at low noise. Of the 30 failures with a hand-written truth, the truth scores below the wrong MAP in 22 under g = N; under ZS in 12 of 28.
+   At 1% noise the truth is on top in 5/15 failures under g = N and in 12/13 under ZS (exception: Haldane, -12.9 nats). At 5% noise it still loses in 11/15 under ZS
+   (by 1.8 to 19 nats): the approximant fits within the noise with fewer bits, which is coherent Bayes.
+5. Search: in 16 of the 28 ZS failures the truth outscores the reported MAP and was never scored, so it carries no mass. 5x sweeps and 2x chains find 0/12 on Planck +
+   relativistic. Planck's true root ln(c + exp(x1/x2)) is in the library but the single-root screen drops it; relativistic's ln(c - (v/c)^2) is outside the level-2 grammar.
 
 ## Verdict
-- Fix inside the posterior: Zellner-Siow evidence + family mass. Best Brier (0.080 vs 0.131 as reported on graph-v2 now), recovery unchanged (0.917),
-  coverage unchanged (constants 0.96, predictions 0.90). Proposed for graph_eml.py (graph-v2 owns it): replace `Model.lev` with the 3-line ZS
-  quadrature in calib_mass.py and report `mass_fam` in bench_unified.fit1.
-- Not fixed: the top bin is still over-confident (ZS 0.99 -> 0.94, 133 runs; g = N 0.97 -> 0.98 only because g = N spreads mass onto approximants).
-  ZS makes the search misses visible: every one is a truth the screen never offers. Calibration of the top bin needs pair-aware screening
-  (pool entries scored jointly with the current roots, or screened against the chains' residuals as stage 2 already does for p > 12).
-  No post-hoc recalibration was used.
+- Merging the forms of a structure is a clear fix inside the posterior. ZS on top of it is a mixed result: it ranks the truth correctly at low noise, but Brier moves only
+  0.120 -> 0.109, ECE gets slightly worse (0.079 -> 0.087) and the top bin becomes over-confident (0.99 -> 0.93, 147 runs; g = N: 0.97 -> 0.98, 96 runs), because
+  search misses now get mass near 1. ZS is worth adopting only together with a search that scores those truths.
+- No post-hoc recalibration was used.
 
 # Part 2: heteroscedastic intervals and the outlier domain-rule pick (stress branch 808ba69)
 
