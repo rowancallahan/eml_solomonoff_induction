@@ -9,11 +9,16 @@ import graph_eml as G, bench_unified as U, bench_classic as BC, bench_rand as BR
 CL = list(BC.T)[::2]  # 20 of the 40 laws, fixed before any run
 assert len(CL) == 20; MINI = [("rand", s) for s in range(50000, 50040)] + [("classic", n) for n in CL]
 
+def deep(n=40):  # held-out PRIOR tasks (the net's own distribution) with a root of depth >= 3, <= 3 roots, N <= 500: the net's best case; judged by the exact lp only
+    import prior_data as P; s, out = P.BASE + 150_000_000, []
+    while len(out) < n: X, _, _, _, R = P.task(s); (max(map(P.depth, R)) >= 3 and len(R) <= 3 and len(X) <= 500) and out.append(s); s += 1
+    return out
 def case(i, var, bud):  # one process per case: the deadline is enforced inside Model.state (every score passes there), then it reports and exits; a crash leaves no row
-    suite, k = MINI[i] if i < 10 ** 6 else ("rand", i - 10 ** 6)
-    if suite == "rand": Z = BR.draw(k); X, y, Xt, ft, nz, nt, fam, seed = Z["X"], Z["y"], Z["Xt"], Z["ft"], BR.FIT[Z["meta"]["noise_family"]], len(Z["terms"]), Z["meta"]["fam"], k
+    suite, k = MINI[i] if i < 10 ** 6 else ("rand", i - 10 ** 6) if i < 10 ** 9 else ("deep", i)
+    if suite == "deep": import prior_data as P; X, y, nz, _, _ = P.task(k); Xt, ft, nt, fam, seed = X, y, 99, "deep", 0
+    elif suite == "rand": Z = BR.draw(k); X, y, Xt, ft, nz, nt, fam, seed = Z["X"], Z["y"], Z["Xt"], Z["ft"], BR.FIT[Z["meta"]["noise_family"]], len(Z["terms"]), Z["meta"]["fam"], k
     else: X, y, Xt, ft = BC.data(k, .01, 0); nz, nt, fam, seed = "normal", 99, "classic", 0
-    if ":" in var: import neural_hook as H; H.net(var.split(":")[0])  # loading time is not counted, inference is
+    if ":" in var: import neural_hook as H; var[:4] == "none" or H.net(var.split(":")[0])  # loading time is not counted, inference is
     t0, tr, best, S0, on = time.time(), [], [None], G.Model.state, [True]; dep = lambda e: 1 + max(map(dep, G.kids(e))) if G.kids(e) else 0
     def end(m):
         on[0] = False; secs = time.time() - t0; st = m.polish(best[0]); ok, info = U.check(dict(st=st, m=m), Xt, ft, 1e-6); strict = bool(ok and (fam in ("law", "classic") or len(st.trees) <= nt))
@@ -28,7 +33,7 @@ def case(i, var, bud):  # one process per case: the deadline is enforced inside 
 
 def job(a):
     i, var, bud = a; r = subprocess.run([sys.executable, "bench_mini.py", "one", str(i), var, str(bud)], capture_output=True, text=True); sys.stderr.write(r.stderr)
-    return r.stdout.strip() or json.dumps(dict(suite=MINI[i][0] if i < 10 ** 6 else "rand", case=MINI[i][1] if i < 10 ** 6 else i - 10 ** 6, var=var, strict=False, numeric=False, lp=None, tr=[], crash=True))
+    return r.stdout.strip() or json.dumps(dict(suite=MINI[i][0] if i < 10 ** 6 else "rand", case=MINI[i][1] if i < 10 ** 6 else i, var=var, strict=False, numeric=False, lp=None, tr=[], crash=True))
 
 def table(vs):
     R = {v: {(r["suite"], r["case"]): r for r in map(json.loads, open(f"results/mini_{v}.jsonl"))} for v in vs}; K = set.intersection(*[set(R[v]) for v in vs]); best = {k: max([R[v][k]["lp"] or -1e300 for v in vs]) for k in K}
@@ -41,5 +46,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "table": table(sys.argv[2:])
     elif sys.argv[1] == "one": case(int(sys.argv[2]), sys.argv[3], float(sys.argv[4]))
     else:
-        var, bud = sys.argv[1], float((sys.argv + [30])[2]); I = range(60) if len(sys.argv) < 5 else [10 ** 6 + s for s in range(int(sys.argv[3]), int(sys.argv[4]))]
+        var, bud = sys.argv[1], float((sys.argv + [30])[2]); I = range(60) if len(sys.argv) < 4 else deep() if sys.argv[3] == "deep" else [10 ** 6 + s for s in range(int(sys.argv[3]), int(sys.argv[4]))]
         with Pool(4) as po: [print(r, flush=True) for r in po.imap_unordered(job, [(i, var, bud) for i in I])]

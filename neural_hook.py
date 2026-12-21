@@ -11,6 +11,7 @@ def slots(m, r, first=()):  # <= 4 inputs for the net: `first`, then the inputs 
     return list(dict.fromkeys([*first, *np.argsort(-q)]))[:S]
 
 def ask(name, X, y, noise, vs, n=NTOP):  # -> [(tree over the real inputs, log q)], log odds of the exp top
+    if name == "none": return [], 0.  # control: the same code path without the net
     P, g = points(X[:, vs], y); g = np.r_[g, [noise == k for k in NOISES]].astype("f4"); C = NN.bank(P[None]) if "corr" in name else np.zeros((1, 1)); lo, tl, _ = NN.apply(name.split("_")[0], net(name)[1], P[None], C, g[None])
     f = lo[0] - G.logsumexp(lo[0]); return [(G.canon(ren(NN.SH[NN.VS[i]], dict(enumerate(np.array(vs)[list(TAU[NN.VT[i]])].tolist())))), float(f[i])) for i in np.argsort(-f)[:n]], float(tl[0])
 
