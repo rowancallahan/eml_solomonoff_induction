@@ -1,0 +1,64 @@
+{
+ "name": "negative_control_gravity_wrong_power",
+ "p": 3,
+ "link": "log",
+ "domain": {
+  "x0": "pos",
+  "x1": "pos",
+  "x2": "pos"
+ },
+ "a": "log(6.674e-11)",
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": 1
+   },
+   "right": {
+    "c": 0,
+    "w": {
+     "x0": 1
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "left": {
+    "c": 1
+   },
+   "right": {
+    "c": 0,
+    "w": {
+     "x1": 1
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "left": {
+    "c": 1
+   },
+   "right": {
+    "c": 0,
+    "w": {
+     "x2": 1
+    }
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": -1,
+   "node": "n0"
+  },
+  {
+   "b": -1,
+   "node": "n1"
+  },
+  {
+   "b": 2,
+   "node": "n2"
+  }
+ ],
+ "equation": "6.674e-11*x0*x1/x2**3"
+}

@@ -1,0 +1,28 @@
+{
+ "name": "damped_oscillator",
+ "p": 1,
+ "link": "identity",
+ "domain": {},
+ "a": 0,
+ "nodes": [
+  {
+   "id": "n0",
+   "left": {
+    "c": 0,
+    "w": {
+     "x0": "-1/5 + 3*I"
+    }
+   },
+   "right": {
+    "c": 1
+   }
+  }
+ ],
+ "roots": [
+  {
+   "b": "1 - 2*I",
+   "node": "n0"
+  }
+ ],
+ "equation": "exp(-x0/5)*(cos(3*x0) + 2*sin(3*x0))"
+}

@@ -1,0 +1,73 @@
+[
+ {
+  "name": "damped_oscillator",
+  "ok": true,
+  "equation": "(2*sin(3*x0) + cos(3*x0))*exp(-x0/5)",
+  "floats": [],
+  "complex": true,
+  "reason": ""
+ },
+ {
+  "name": "glm_1000_genes",
+  "ok": true,
+  "equation": "-x17/2 + 3*x256/10 + 2*x3 + 5*x999 + 1",
+  "floats": [
+   "0.3"
+  ],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "glm_plus_ratio",
+  "ok": true,
+  "equation": "2*x0 + 3*x1/x2 + 1/2",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "gravity",
+  "ok": true,
+  "equation": "3337*x0*x1/(50000000000000*x2**2)",
+  "floats": [
+   "log(6.674e-11)"
+  ],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "logistic",
+  "ok": true,
+  "equation": "exp(2*x0 + 1)/(exp(2*x0 + 1) + 1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "michaelis_menten",
+  "ok": true,
+  "equation": "6*x0/(4*x0 + 1)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ },
+ {
+  "name": "negative_control_gravity_wrong_power",
+  "ok": false,
+  "equation": "3337*x0*x1/(50000000000000*x2**3)",
+  "floats": [
+   "log(6.674e-11)",
+   "6.674e-11*x0*x1/x2**3"
+  ],
+  "complex": false,
+  "reason": "/home/user/data_flow/lean/EmlProofs/Extracted/NegativeControlGravityWrongPower.lean:18:85: error: unsolved goals"
+ },
+ {
+  "name": "poisson_glm",
+  "ok": true,
+  "equation": "exp(x0 - 2*x1 + 1/2)",
+  "floats": [],
+  "complex": false,
+  "reason": ""
+ }
+]
