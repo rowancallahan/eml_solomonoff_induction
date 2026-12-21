@@ -53,7 +53,7 @@ def m_bms(X, y):  # F.m_bms for p <= 5; p = 10 (odd): no nv10 prior file, the nv
     return e, lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
 
 def m_gplearn(X, y):  # bench_classic.run_gplearn settings (as the classic gplearn column)
-    import bench_classic as BC; p = X.shape[1]; r = BC.run_gplearn(X, y, X[:2], y[:2]); e = sp.sympify(r["expr"], locals={f"X{j}": s for j, s in enumerate(F.SYM(p))}); return e, F.lam(e, p)
+    import bench_classic as BC; p = X.shape[1]; r = BC.run_gplearn(X, y, X, y); e = sp.sympify(r["expr"], locals={f"X{j}": s for j, s in enumerate(F.SYM(p))}); return e, F.lam(e, p)
 
 def m_macro(X, y):
     import macro_eml as M; d = M.posterior(X, y)[0]; return d, lambda Xt: np.real(M.mean(d["cols"], d["z"], d["link"], Xt))
