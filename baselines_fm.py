@@ -109,8 +109,15 @@ def m_bms(X, y, budget=120):
     e = sp.sympify(t.pr(show_pow=True), locals=loc)
     return e, lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
 
-METH = dict(sisso=m_sisso, autofeat=m_autofeat, operon=m_operon, bms=m_bms)
-LABEL = dict(ours="ours (autofe / macro)", sisso="SISSO-style (ours)", autofeat="autofeat", operon="Operon", bms="BMS (Guimerà)", tabpfn="TabPFN v2")
+def m_pysr(X, y, budget=120):  # reference PySR (pip pysr), same operators as Operon; 120 s wall, serial
+    from pysr import PySRRegressor
+    p = X.shape[1]; names = [f"x{j + 1}" for j in range(p)]
+    m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square"], maxsize=30, niterations=10**6,
+                      timeout_in_seconds=budget, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False).fit(X, y, variable_names=names)
+    return m.sympy().subs(dict(zip(sp.symbols(names), SYM(p)))), lambda Xt: m.predict(Xt)
+
+METH = dict(sisso=m_sisso, autofeat=m_autofeat, operon=m_operon, bms=m_bms, pysr=m_pysr)
+LABEL = dict(ours="ours (autofe / macro)", sisso="SISSO-style (ours)", autofeat="autofeat", operon="Operon", bms="BMS (Guimerà)", pysr="PySR", tabpfn="TabPFN v2")
 
 # ---------------------------------------------------------------- autofe truths: same keys / score as bench_autofe
 def keyset(expr, truth, p):
