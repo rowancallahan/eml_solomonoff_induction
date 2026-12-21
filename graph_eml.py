@@ -414,5 +414,5 @@ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
-    if not m.expanded: return m, tr
-    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
+    if m.expanded: m, tr = run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
+    [m.state(*a) for s in sorted(m.cache.values(), key=lambda s: -s.lp)[:30] if np.isfinite(s.lp) and (a := m.img(s))]; return m, tr  # exact check: the log / product images of the 30 best states
