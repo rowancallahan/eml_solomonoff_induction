@@ -2,7 +2,7 @@
 usage: python fm_tabpfn.py classic|autofe|lin [SEEDS] >> results/fm_tabpfn_{classic,autofe,lin}.jsonl      python fm_tabpfn.py table|plot
 classic: 40 equations, 5% noise, N=300 (bench_classic), refit of our macro formula (results/classic_macro.jsonl) on the same noisy train data.
 autofe: bench_autofe truths, p=5, N=1000, SNR 10, box [.5,3] (gravity as in baselines_fm.run_tab).  lin: bench_linreg.REGIMES, in-distribution only
-(x ~ N(0,1) has no box; extrapolation = train on x_1 < median-ish is not defined there), N=2000 subsampled to NSUB=500 (N=2000,p=100 took 445 s per fit on 4 CPUs)."""
+(x ~ N(0,1) has no box; extrapolation = train on x_1 < median-ish is not defined there), N=2000 full N, 5 regimes x seed 0 (N=2000,p=100 takes ~450 s per fit on CPU)."""
 import os, sys, re, json, time, itertools, numpy as np
 from baselines_fm import tabpfn, boxes
 import bench_classic as BC, bench_autofe as B, bench_linreg as L
@@ -51,10 +51,10 @@ def run_autofe(seeds):
         y = f + f.std() / 10 * rng.standard_normal(len(f)); t = time.time(); m = tabpfn(X, y); pi, pe = m(Xi), m(Xe)
         emit(bench="autofe", target=truth, seed=seed, p=5, secs=time.time() - t, **metrics(pi, fn(Xi), "in_tabpfn"), **metrics(pe, fn(Xe), "ext_tabpfn"))
 
-NSUB = int(os.environ.get("NSUB", 500))
+REG = {k: L.REGIMES[k] for k in ("p100", "p100_int", "p500_n50", "p1000_n50_int")} | {"p250": dict(p=250)}  # owner-chosen 5 regimes, full N, seed 0
 def run_lin(seeds):
-    for (name, kw), seed in itertools.product(L.REGIMES.items(), seeds):
-        X, y, Xt, yt, beta, gamma = L.sim(kw["p"], seed, **{k: v for k, v in kw.items() if k != "p"}); n = min(len(y), NSUB)
+    for (name, kw), seed in itertools.product([(n, REG[n]) for n in (os.environ.get("REGS") or ",".join(REG)).split(",")], seeds):
+        X, y, Xt, yt, beta, gamma = L.sim(kw["p"], seed, **{k: v for k, v in kw.items() if k != "p"}); n = len(y)
         ft = yt - 0  # noisy test target; noise-free mean not returned, so R^2 is vs noisy yt (ceiling ~ SNR^2/(1+SNR^2) = 0.99)
         t = time.time(); m = tabpfn(X[:n], y[:n]); pr = m(Xt)
         ols = np.linalg.lstsq(np.c_[np.ones(n), X[:n]], y[:n], rcond=None)[0] if n > kw["p"] + 1 else None
