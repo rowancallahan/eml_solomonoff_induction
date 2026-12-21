@@ -1,0 +1,1 @@
+{"suite": "srb", "id": "feynman_III_7_38@0.01", "p": 3, "secs": 111.4, "ok": false, "acc": true, "r2_clean": 0.999999759612999, "model": "12.5669*B*mom/h - 0.0191685", "truth": "4*pi*B*mom/h", "key": "mul(div(x2, x3), x1)", "mass": 0.9638720968516356, "mass_fam": 0.9638720968516356, "rule_noise": "lognormal"}

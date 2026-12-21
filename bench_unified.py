@@ -10,7 +10,7 @@ from scipy.special import logsumexp
 import graph_eml as G
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
-def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
+def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees) + "".join(f" | {'a' if i == 0 else 'b%d' % i} = {r}" for i, r in st.fix)
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
 def fit1(X, y, noise, **kw):
@@ -28,13 +28,13 @@ def fit(X, y, noise, **kw):
 
 def check(r, Xg, fg, tol):
     """Refit the MAP structure to the noiseless target; exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
-    st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15)
+    st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15, fix=st.fix); ix = [i for i in range(len(st.v)) if i not in dict(st.fix)]
     if v is None: return False, None
     mu = pred(st, Xg, v); F = M2.design(st.trees, v[1 + K:])[:, 1:]; sc = np.abs(v[1:1 + K]) * F.std(0) / np.std(np.log(fg) if st.top else fg)
     ok = bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
-    _, _, J = m.fit(st.top, st.trees, st.v[1 + K:]); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
+    _, _, J = m.fit(st.top, st.trees, st.v[1 + K:], fix=st.fix); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
     A = np.linalg.pinv(J.T @ J); h = np.minimum(np.einsum('ij,jk,ik->i', J, A, J), .99); hc = np.sqrt(np.diag(A @ (J.T * (rr / (1 - h)) ** 2) @ J @ A))  # HC3 sandwich (robust to unequal variances)
-    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), covered90=(np.abs(st.v - v) <= 1.645 * se).tolist(), covered90_hc3=(np.abs(st.v - v) <= 1.645 * hc).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
+    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), fix=[[i, str(r)] for i, r in st.fix], covered90=(np.abs(st.v - v)[ix] <= 1.645 * se).tolist(), covered90_hc3=(np.abs(st.v - v)[ix] <= 1.645 * hc).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
                     test_rmse=float(np.sqrt(np.mean((pred(st, Xg) - fg) ** 2) / np.mean(fg ** 2))))
 
 def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):

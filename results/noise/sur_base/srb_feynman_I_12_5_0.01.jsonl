@@ -1,0 +1,1 @@
+{"suite": "srb", "id": "feynman_I_12_5@0.01", "p": 2, "secs": 47.2, "ok": false, "acc": true, "r2_clean": 0.9999991750907931, "model": "1.00066*Ef*q2 - 0.00909615", "truth": "Ef*q2", "key": "mul(x1, x2)", "mass": 0.9802231208051966, "mass_fam": 0.9802231208051966, "rule_noise": "normal"}

@@ -92,7 +92,7 @@ def library(X, vs, level, cap):
             if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, b))
     return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
 class State:
-    def __init__(s, top, trees, lev, lpr, v): s.top, s.trees, s.lev, s.lpr, s.v, s.lp = top, trees, lev, lpr, v, lev + lpr
+    def __init__(s, top, trees, lev, lpr, v, fix=()): s.top, s.trees, s.lev, s.lpr, s.v, s.lp, s.fix = top, trees, lev, lpr, v, lev + lpr, fix  # fix: ((i, rational), ...) snapped entries of (a, b)
     def items(s):  # [(tree, its fitted constants)]
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
@@ -115,22 +115,25 @@ class Model:
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
-    def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
+    def fit(s, top, trees, th0, tol=1e-9, fix=()):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v (free entries only; fix: snapped entries of (a, b))
         K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # only the columns with free constants change
             for k in var: D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
             return D
-        f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
-        def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
+        fx = dict(fix); ix = np.array([i for i in range(1 + K + n) if i not in fx], int); v0 = np.zeros(1 + K + n); v0[list(fx)] = [float(r) for r in fx.values()]
+        def full(u): v = v0.copy(); v[ix] = u; return v
+        f = lambda u: s.res(top, des((v := full(u))[1 + K:]) @ v[:1 + K])
+        def jac(u): return jfull(full(u))[:, ix]
+        def jfull(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
             for i in range(n): t2 = th.copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i] += hi; J[:, 1 + K + i] = g * (des(t2) @ c - eta) / hi
             return J
-        w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
-        if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
-        rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+        w, t = s.work(top); sw = np.sqrt(w); lin = ix[ix <= K]; v = np.r_[np.linalg.lstsq(D[:, lin] * sw[:, None], (t - D @ v0[:1 + K]) * sw, rcond=None)[0], th0]
+        if (n or (s.noise, top) not in (("normal", 0), ("lognormal", 1))) and len(v): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
+        rr, J, v = f(v), jac(v), full(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False) if len(ix) else [1]; return (s.lev(rr @ rr, len(ix) - 1) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
@@ -138,15 +141,15 @@ class Model:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
             s.th0[e] = [V[i][1] for i in np.argsort(-np.array(c), kind="stable")]
         return s.th0[e][k % len(s.th0[e])] if s.th0[e] else None
-    def state(s, top, items):
+    def state(s, top, items, fix=()):
         """Cached exact log posterior of a structure (a function of the structure only: NST fixed starts, start d puts copy j at grid variant d + 4 j; passed constants unused)."""
-        trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
+        trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees, fix) if fix else (top, trees)  # fix indexes (a, b) in sorted-tree order
         if k not in s.cache:
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
-                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if None not in th0 else (-INF, None, None)
+                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float), fix=fix) if None not in th0 else (-INF, None, None)
                 if l2 > lev or v is None: lev, v = l2, v2
-            s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
+            s.cache[k] = State(top, trees, lev, s.lprior(top, trees) - LN2 * sum(CR - CF + rat_bits(r) for _, r in fix), v, fix)  # a coefficient is free (3/4, inside the 1 bit per root) or rational (1/4)
         return s.cache[k]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
@@ -157,6 +160,13 @@ class Model:
                     R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i])]
                     for e2 in [sub(e, q, (*sub(e, q), r)) for r in R] + [sub(e, q, sub(e, q)[1])]:
                         c = s.state(st.top, [x if j != k else (rep(canon(e2)), th[:i] + th[i + 1:] if rep(canon(e2)) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
+            if best is st: break
+            st = best
+        while True:  # then the collapsed coefficients (a, b): a nearby small rational (a: also 0) where the exact score improves
+            best, fx = st, dict(st.fix)
+            for i in [i for i in range(1 + len(st.trees)) if i not in fx]:
+                R = {r for r in {Fraction(round(st.v[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - st.v[i]) < .05 * abs(st.v[i])} | ({Fraction(0)} if i == 0 else set())
+                for r in R: best = max(best, s.state(st.top, st.items(), tuple(sorted((fx | {i: r}).items()))), key=lambda x: x.lp)
             if best is st: return st
             st = best
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
