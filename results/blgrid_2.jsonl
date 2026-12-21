@@ -1,0 +1,12 @@
+{"suite": "wide", "case": "x^2|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 131.1, "expr": "x1**2"}
+{"suite": "wide", "case": "x^3|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.5, "expr": "x1**3"}
+{"suite": "wide", "case": "x^3|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.4, "expr": "x1**3"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 2, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "sqrt(x1)"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999997621077699, "secs": 120.3, "expr": "1.9995134*x1**(3/2)"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999996419278836, "secs": 120.3, "expr": "2.00060390882353*x1**(3/2)"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9998646492881134, "secs": 120.4, "expr": "3.1959596 - 8.122896/(x1 + 1.8872643)"}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 0.9999999442451497, "secs": 120.3, "expr": "exp(-0.499838052470999*x1**2)"}
+{"suite": "wide", "case": "Gaussian exp(-x^2/2)|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 0.9999827128989575, "secs": 120.4, "expr": "exp(-0.49709377*x1**2)"}
+{"suite": "wide", "case": "sin(x)|rel", "seed": 2, "method": "pysr", "exact": 0, "r2": 0.9999842275132845, "secs": 120.2, "expr": "(0.20077461*(x1 - 1.569922)**2 - 1.2474245)**2 - 0.5563132"}
+{"suite": "wide", "case": "x*y|rel", "seed": 0, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "x1*x2"}
+{"suite": "wide", "case": "x*y|abs", "seed": 1, "method": "pysr", "exact": 1, "r2": 1.0, "secs": 120.2, "expr": "x1*x2"}
