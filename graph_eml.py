@@ -97,7 +97,7 @@ class State:
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
     def __init__(s, X, y, noise="normal"):
-        s.X, s.y, s.noise, s.cache, s.th0, s.rep = X, np.asarray(y, float), noise, {}, {}, {}; s.N, s.p = N, p = X.shape
+        s.X, s.y, s.noise, s.cache, s.th0, s.rep, s.extra, s.tilt = X, np.asarray(y, float), noise, {}, {}, {}, [], None; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -169,11 +169,16 @@ class Model:
         for r in res:  # pairwise products over ALL inputs screened against each residual on <= 200 rows (an interaction may carry no main effect): the best 100 join the pool
             Z = s.X[:200] - s.X[:200].mean(0); C = (Z.T @ (Z * r[:200, None])) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-300); C[np.tril_indices(p)] = 0
             ents += [(e, (), ev(e, s.X, None), bits([e], p)) for i in np.argsort(-C.ravel())[:100] if (e := canon(("mul", ("x", int(i // p)), ("x", int(i % p))))) and not any(l[0] == e for l in ents)]
+        have = {l[0] for l in ents} if s.extra else (); new = []  # optional outside proposals (neural_hook.py): trees forced into the pool, one per affine class
+        for e in s.extra:
+            if e in have or not nth(e) and s.rep.setdefault(fkey(ev(e, s.Pf, None)), e) != e: e = e if nth(e) else s.rep[fkey(ev(e, s.Pf, None))]
+            new += [(e, th, None, bits([e], p)) for _, th in variants(e, s.X)[:8]]
+        force = set(range(len(ents), len(ents) + len(new))); ents = ents + new
         s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
         [space(t) for t in s.tops]
-        sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist()) | {i for i, l in enumerate(ents) if shallow(l[0])}
+        sel = set(range(len(ents))) if len(ents) <= keep else set(np.argsort(lb, kind="stable")[:keep // 3].tolist()) | {i for i, l in enumerate(ents) if shallow(l[0])} | force
         col = lambda ix: np.array([ev(ents[i][0], s.X, iter(ents[i][1])) for i in ix]).reshape(len(ix), s.N)
         def An(t, F): A = s.cen(t, F); return A / (np.linalg.norm(A, axis=1)[:, None] + 1e-300)
         def scan(f, n=2 ** 22 // s.N + 1):  # f(top, normalised centred columns) per chunk of n entries, each chunk evaluated once (lazy map): memory O(n x N)
@@ -229,7 +234,7 @@ class Model:
         add = beta * s.pre(t, R + g, K + 1 + n0 + s.nE) + pr(1, s.bE)
         dele = beta * s.pre(t, R - b[kp] ** 2 / ai[kp], K - 1 + n0 - nk) + pr(-1, -bk)
         sw = beta * s.pre(t, R + g[:, None] - (b[kp] - U[:, kp] * (c / d)[:, None]) ** 2 / (ai[kp] + U[:, kp] ** 2 / d[:, None]), K + n0 + s.nE[:, None] - nk) + pr(0, s.bE[:, None] - bk)
-        E = np.nan_to_num(np.c_[add, sw], nan=-INF); E[np.isin(s.tid, [s.tix[e] for e in st.trees if e in s.tix])] = -INF; Tm = np.maximum.reduceat(E, s.starts, 0)
+        E = np.nan_to_num(np.c_[add, sw], nan=-INF); E[np.isin(s.tid, [s.tix[e] for e in st.trees if e in s.tix])] = -INF; Tm = np.maximum.reduceat(E, s.starts, 0) + (0 if s.tilt is None else s.tilt[:, None])  # tilt: fixed extra log weight per tree (a proposal weight; the reverse move uses the same function)
         return np.r_[Tm[:, 0], np.nan_to_num(dele, nan=-INF), Tm[:, 1:].T.ravel()], beta * s.pre(t, R, K + n0) + pr(0, 0), E, kp
     def tables(s, t, rest, beta):
         """Fast scores of every single tree (s1) and pair (s2) among the T best pool trees to join the roots `rest`. -> tree ids, entry ids, s1, s2"""
@@ -384,17 +389,19 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
 
 LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
-def fast(X, y, noise="normal", chains=4, seed=0, **kw):
+def fast(X, y, noise="normal", chains=4, seed=0, hook=None, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
     m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
+    if hook: hook.propose(m, b)
     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:
         R, _, _, _, c, d, _ = m.proj(b.top, b); g = np.nan_to_num(m.pre(b.top, R + c * c / d, K + 1 + m.nE) - LN2 * m.bE, nan=-INF); g[[shallow(m.pt[j]) for j in m.tid]] = -INF
         [m.state(b.top, b.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])]
     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
     for k, e in [(k, e) for k, e in enumerate(b.items()) if e[0][0] == "mul"]: [m.state(b.top, it + [(canon(("mul", e[0], ("x", j))), ())]) for j in vs for it in (b.items(), b.items()[:k] + b.items()[k + 1:])]  # a product root grows by one factor
+    if hook: hook.seed(m, b)
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
     if not m.expanded: return m, tr
