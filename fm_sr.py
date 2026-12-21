@@ -36,16 +36,17 @@ def m_sindy(X, y, fourier=False):  # pde_ode.fit_sindy: STLSQ threshold .05, alp
 
 METH = dict(operon=m_operon, bms=m_bms, sisso=m_sisso, gplearn=m_gplearn, sindy=m_sindy, sindy_fourier=lambda X, y: m_sindy(X, y, True))
 
-def refit(e, p, Xg, fg, tol):  # all floats free, LM on the noiseless target: (recovered, max rel. error, smallest additive term's sd / sd(f))
+def refit(e, p, Xg, fg, tol):  # all floats free, LM on the noiseless target: (recovered, max rel. error, smallest additive term's sd / sd(f), smallest |constant|)
     k = sorted(e.atoms(sp.Float), key=str); cs = sp.symbols(f"k0:{len(k) + 1}"); T = e.subs(dict(zip(k, cs))); xs = SYM(p)
-    g = sp.lambdify([cs, xs], T, "numpy"); gt = [sp.lambdify([cs, xs], t, "numpy") for t in sp.Add.make_args(T) if t.free_symbols & set(xs)]
+    g = sp.lambdify([cs, xs], T, "numpy"); VT = [t for t in sp.Add.make_args(T) if t.free_symbols & set(xs)]; gt = [sp.lambdify([cs, xs], t, "numpy") for t in VT]
+    used = [i for i, c in enumerate(cs[:-1]) if any(c in t.free_symbols for t in VT)]  # constants inside variable-dependent terms (the intercept is free)
     with np.errstate(all="ignore"):
         res = lambda z: np.broadcast_to(np.asarray(g(list(z) + [0], list(Xg.T)), float), fg.shape) - fg
         k0 = np.array([float(c) for c in k]); z = least_squares(res, k0, method="lm", xtol=1e-15, ftol=1e-15, max_nfev=5000).x if len(k) and np.isfinite(res(k0)).all() else k0
         err = np.abs(res(z)).max() / np.abs(fg).max()
         term = min([np.std(np.broadcast_to(np.asarray(t(list(z) + [0], list(Xg.T)), float), fg.shape)) for t in gt], default=0.) / np.std(fg)
-    # terms that refit to ~0 are spurious (bench_classic.close: term > 1e-6)
-    return bool(np.isfinite(err) and err < tol and term > 1e-6), float(err) if np.isfinite(err) else None, float(term) if np.isfinite(term) else None
+    zmin = float(np.abs(z[used]).min()) if len(used) else np.inf  # a constant refit to ~0 switches its subtree off: also spurious (bench_unified.check: |th| > 1e-8)
+    return bool(np.isfinite(err) and err < tol and term > 1e-6 and zmin > 1e-6), float(err) if np.isfinite(err) else None, float(term) if np.isfinite(term) else None, zmin
 
 # ---------------------------------------------------------------- data
 def data_single(name, seed):  # bench_unified.single
@@ -90,9 +91,9 @@ def job(a):
     else:
         import bench_wide as BW; X, y, Xg, fg = BW.data(name, extra, seed); tol = 1e-8; tgt = dict(target=name, noise=extra)
     fn = METH[m]; e, f = fn(X, y, seed) if m in ("operon", "gplearn") else fn(X, y); secs = time.time() - t0
-    rec, err, term = refit(e, X.shape[1], Xg, fg, tol)
+    rec, err, term, zmin = refit(e, X.shape[1], Xg, fg, tol)
     with np.errstate(all="ignore"): pr = np.asarray(f(Xg), float); r2 = float(1 - np.mean((pr - fg) ** 2) / np.var(fg))
-    return json.dumps(dict(suite=suite, **tgt, method=m, seed=seed, recovered=rec, refit_err=err, min_term=term, r2_grid=r2 if np.isfinite(r2) else None, secs=round(secs, 1), expr=str(e)[:400]))
+    return json.dumps(dict(suite=suite, **tgt, method=m, seed=seed, recovered=rec, refit_err=err, min_term=term, min_const=zmin if np.isfinite(zmin) else None, r2_grid=r2 if np.isfinite(r2) else None, secs=round(secs, 1), expr=str(e)[:400]))
 
 def jobs(which, methods):
     import bench_wide as BW, bench as B
