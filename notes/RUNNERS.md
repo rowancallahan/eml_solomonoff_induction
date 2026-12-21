@@ -63,3 +63,6 @@ Later, not now: more noise terms (negative binomial, ...), learned noise, a gene
 
 ## Holdout (frozen)
 - Branch holdout / data/holdout/: frozen test set. Do not read, run on, or tune against it until the owner says so.
+
+## Fable cap (owner, 2026-12-21)
+At most 2 Fable sessions run at once. Active: graph-v2, deep-search. Paused queue (in order): calibration (structure-mass overconfidence), sampler-check (NumPyro vs custom chain, Lean detailed balance). Resume the next one when a slot frees.
