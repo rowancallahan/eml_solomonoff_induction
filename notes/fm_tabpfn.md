@@ -52,6 +52,6 @@ Recovered = (ours) MAP structure refit to the noiseless train-box target within 
 | x1x2/x3^2 | -0.3/-0.1 | -0.063/-0.470 | 1.000/0.999 | 1.09 / 1.12 / 0.016 | 0/2 | 2/2 | 96 / 0.09 / 8 |
 | ln(x1)*x2 | -2.3/-2.1 | 0.571/0.719 | 1.000/1.000 | 1.78 / 0.59 / 0.010 | 0/2 | 2/2 | 98 / 0.05 / 9 |
 | 3lin+2inter | 0.7/0.7 | 0.990/0.995 | 0.828/0.968 | 0.52 / 0.08 / 0.297 | 0/2 | 0/2 | 98 / 0.04 / 8 |
-- Ours: exact structure 12/16 and extrapolation R2 >= 0.99 on 5 of 8 truths. Misses: exp(.5 x1)+x2x3 (finds `x2 x3 + x1^2 + x1`, a polynomial stand-in, R2 0.99 but NRMSE 0.10-0.11 and would degrade further out; non-grid constant 0.5 inside exp) and 3lin+2inter (needs 5 roots, kmax = 4; R2 0.83/0.97).
+- Ours: exact structure 12/16 and extrapolation R2 >= 0.99 on 5 of 8 truths. Misses: exp(.5 x1)+x2x3 (finds `x2 x3 + x1^2 + x1`, a polynomial stand-in, R2 0.99 but NRMSE 0.10-0.11 and would degrade further out; non-grid constant 0.5 inside exp) and 3lin+2inter (5 roots needed, kmax = 4 — likely cause, not tested; R2 0.83/0.97).
 - Lasso with pairwise products is the right tool only when the truth lives in its library: it gets R2 0.99 on lin+1.5x1x2 and 3lin+2inter, but never recovers the exact support (non-zero spurious terms, ~16), and fails (R2 -0.5 .. 0.9) on ratio, ln, x1^2 x2, three-way and gravity truths.
 - TabPFN: negative extrapolation R2 on 6/8 truths, best 0.86 on the ratio and 0.73 on 3lin+2inter. Seconds per run: TabPFN ~100, ours 7-18, lasso < 0.1 (4 procs in parallel, 1 thread each).
