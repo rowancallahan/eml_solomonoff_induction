@@ -1,1 +1,0 @@
-{"suite": "srb", "id": "feynman_II_38_14@0.01", "p": 2, "secs": 56.9, "ok": false, "acc": true, "r2_clean": 0.9999957727540941, "model": "0.524439*Y**1.00047/(sigma + 1.07118)**1.02157", "truth": "Y/(2*sigma + 2)", "key": "exp: ln((c + x2)) + ln(x1)", "mass": 0.4775825891580465, "rule_noise": "normal"}
