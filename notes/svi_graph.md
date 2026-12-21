@@ -69,3 +69,30 @@ Baseline (LassoCV, same data, 12 runs): all true inputs found at every p (12/12 
   nonlinear / compositional structure at large p, which was NOT tested here (all scale truths are linear).
 - Caveats: few seeds (1-3 per cell, 1 at p=5x10^4), one set of untuned-per-task hyperparameters, classics n=1 per equation. The p=100
   point and sanity table may shift by a case or two with other seeds.
+
+## 3. bench_linreg regimes (shared simulator, N=2000 unless noted, 5 seeds, `results/svi_linreg*.jsonl`)
+SVI trains on the first 300 rows only (cost), widths (8,4), K=k+3, 2000 steps, dropout m=2048 for p>250. Snap is pruned and scored on all N with `bench_linreg.score`. "SVI->MCMC" = `G.run` 20 sweeps x 1 chain initialised from the snap (time includes SVI). tp = true inputs found / total true; int = interaction found (seeds).
+
+| regime | SVI tp | SVI fp | SVI->MCMC tp | MCMC fp | int (SVI / SVI->MCMC) | secs SVI / SVI->MCMC |
+|---|---|---|---|---|---|---|
+| p100 | 24/25 | 0 | 25/25 | 0 | - | 257 / 288 |
+| p100_int | 19/25 | 1 | 25/25 | 0 | 0/5 / 5/5 | 252 / 282 |
+| p250 | 52/60 | 0 | 60/60 | 0 | - | 545 / 622 |
+| p250_int | 42/60 | 1 | 60/60 | 1 | 0/5 / 4/5 | 556 / 639 |
+| p500 | 85/125 | 1 | 104/125 | 1 | - | 832 / 976 |
+| p500_int | 93/125 | 0 | 114/125 | 1 | 0/5 / 4/5 | 761 / 899 |
+| p500_n50 | 10/25 | 0 | 23/25 | 0 | - | 217 / 221 |
+| p1000_n50 | 7/25 | 0 | 23/25 | 0 | - | 212 / 222 |
+| p1000 | 98/250 | 0 | 102/150 (3 seeds) | 0 | - | 647 / 880 |
+| p1000_int | 85/250 | 0 | 118/200 (4 seeds) | 0 | 0/5 / 0/4 | 777 / 995 |
+
+Missing: SVI->MCMC rows for p1000 seeds 3-4 and p1000_int seed 4 (subprocess died after the SVI row; stderr was suppressed, cause not diagnosed). p500_n50_int / p1000_n50_int not run.
+
+k=5, SVI alone, seed 0, N=2000 (1 run each; no MCMC, Gram matrix too large): p=10000: 0/5 found, 0 fp, 17 min, 2.5 GB. p=50000: 0/5, 0 fp, 32 min, 9.7 GB.
+
+**Time to recovery vs pure MCMC (graph-linear numbers from coordinator: 0.1 s / 1.3 s / 8 s at p=100/500/1000):** SVI->MCMC takes 288 / 976 / 880-995 s: ~3000x, ~750x, ~110x slower, and at p=500-1000 it still misses 15-60% of true inputs. At p=100-250 SVI->MCMC recovers everything but so does pure MCMC in 0.1 s. I have no regime where SVI wins on time or on recovery.
+The one visible effect: MCMC from the snap repairs SVI's misses (e.g. p500_n50 10/25 -> 23/25), but the snap's value as an initializer was not compared against MCMC from a default init at equal budget here; given pure-MCMC times, that comparison would favour pure MCMC.
+SVI alone never finds the interaction (0/20 seeds) and misses true inputs increasingly with p (96% -> 68% -> 39% at p=100/500/1000 with N=2000); at p>=10^4 with k=5 it found none.
+
+## 4. Line counts (reproduction budget 500)
+`graph_eml.py` 217 + `svi_graph.py` 95 + `bench_svi.py` 119 (incl. driver, scoring, plot) + `bench_linreg.py` 24 = 455. NumPyro model+forward is within `svi_graph.py` (<100 lines). Plot is `plot()` in `bench_svi.py` (~10 lines, covers only the section-2 scaling files).
