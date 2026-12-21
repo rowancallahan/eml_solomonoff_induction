@@ -1069,8 +1069,8 @@
 {"suite": "poisson", "case": "inter", "method": "v2", "rec": 4.0, "n": 6}
 {"suite": "poisson", "case": "linoff", "method": "v2", "rec": 6.0, "n": 6}
 {"suite": "poisson", "case": "mm", "method": "v2", "rec": 0.0, "n": 6}
-{"suite": "poisson", "case": "sp50a", "method": "v2", "rec": 2.0, "n": 6}
-{"suite": "poisson", "case": "sp50b", "method": "v2", "rec": 3.0, "n": 6}
+{"suite": "poisson", "case": "sp50a", "method": "v2", "rec": 1.0, "n": 6}
+{"suite": "poisson", "case": "sp50b", "method": "v2", "rec": 0.0, "n": 6}
 {"suite": "sindy-rhs", "case": "lorenz: dx0/dt = 10*(x1-x0)", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "sindy-rhs", "case": "lorenz: dx1/dt = x0*(28-x2)-x1", "method": "v2", "rec": 1.0, "n": 1}
 {"suite": "sindy-rhs", "case": "lorenz: dx2/dt = x0*x1-8/3*x2", "method": "v2", "rec": 1.0, "n": 1}

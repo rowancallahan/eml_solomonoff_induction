@@ -12,6 +12,8 @@
 | single | 9/19 | graph-v2 results/v2_single.jsonl @ 19b5e75 | current |
 | ode | 8/8 | graph-v2 results/v2_ode.jsonl @ 19b5e75 | current |
 | odd | 15/16 | graph-v2 results/v2_odd.jsonl @ 19b5e75 | current |
+| poisson | 18/48 | graph-v2 results/v2_poisson.jsonl @ 19b5e75 | current |
+| srbench (v2 rows only) | 25/92 | srbench results/srb_run.jsonl; v2 rows are from fast-path 473bdb0, older code than fbadc8b | older code |
 | 9 search misses (gap) | 4/9 | fast-path results/final_gap.jsonl | (fast-path) |
 
 Earlier measurement of the deep moves (fast-path `bc7cca9`, `notes/deep_lines.md`): classic 211/240 with them against 207/240 without, at +55% wall time; 7 runs gained and 4 lost, so part of the difference is search noise. 
@@ -32,7 +34,7 @@ graph-v2 status: results for N3finemap, autofe, classic, linreg, nguyen, odd, od
 | ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | srbench | 25/92 |  | 18/101 |  | 24/107 | 37/105 |  |  |  | 10/66 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 15/16 |  |  |  |  |  |  |  |  |  | 0/16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| poisson | 22/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| poisson | 18/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | nguyen | 19/36 |  |  |  | 7/36 |  |  |  |  | 7/36 |  |  |  |  |  | 31/36 |  |  |  |  |  |  |  |  |  |  |  |  |
 | sindy-rhs | 9/9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | N3finemap | 0/2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0/2 |  |  | 0/2 |  |  |  |  |  |  |  |
@@ -46,7 +48,7 @@ Per suite:
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline n/a
 - **srbench**: old graph n/a; graph-v2 25/92; best baseline bms 37.0/105 **(baseline ahead of graph-v2)**
 - **odd**: old graph n/a; graph-v2 15/16; best baseline lasso 0.0/16
-- **poisson**: old graph n/a; graph-v2 22/48; best baseline n/a
+- **poisson**: old graph n/a; graph-v2 18/48; best baseline n/a
 - **nguyen**: old graph n/a; graph-v2 19/36; best baseline pysr 31.0/36 **(baseline ahead of graph-v2)**
 - **sindy-rhs**: old graph n/a; graph-v2 9/9; best baseline n/a
 - **N3finemap**: old graph n/a; graph-v2 0/2; best baseline susier 0.0/2
@@ -104,7 +106,7 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 | ode | 5.9 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | srbench | 49.8 |  | 71.4 |  | 120.6 | 120.8 |  |  |  | 120.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 38.5 |  |  |  |  |  |  |  |  |  | 0.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| poisson | 20.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| poisson | 21.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | nguyen | 9.1 |  |  |  | 30.0 |  |  |  |  | 30.2 |  |  |  |  |  | 30.2 |  |  |  |  |  |  |  |  |  |  |  |  |
 | sindy-rhs | 28.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | N3finemap | 8.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2.1 |  |  | 13.6 |  |  |  |  |  |  |  |
