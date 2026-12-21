@@ -18,3 +18,90 @@
 {"group": "moves", "config": "all", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": false, "key": "ln(cube(x1) + c)", "fam": "gaussian", "secs": 39.0}
 {"group": "moves", "config": "all", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": false, "key": "ln(x1 + c) + ln(x1 + c)", "fam": "gaussian", "secs": 44.3}
 {"group": "moves", "config": "all", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": false, "key": "div(x1, exp(x1)) + x1", "fam": "gaussian", "secs": 41.4}
+{"group": "moves", "config": "all", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": false, "key": "div(x1, exp(x1)) + x1", "fam": "gaussian", "secs": 37.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 39.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 39.2}
+{"group": "moves", "config": "all", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 40.7}
+{"group": "moves", "config": "all", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 31.0}
+{"group": "moves", "config": "all", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 35.0}
+{"group": "moves", "config": "all", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 35.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 33.9}
+{"group": "moves", "config": "all", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 39.1}
+{"group": "moves", "config": "all", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": false, "key": "ln(exp(x1) + c) + ln(exp(x1) + c)", "fam": "gaussian", "secs": 31.8}
+{"group": "moves", "config": "all", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 46.8}
+{"group": "moves", "config": "all", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": false, "key": "ln(exp(x1) + c) + ln(exp(x1) + c)", "fam": "gaussian", "secs": 37.5}
+{"group": "moves", "config": "all", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": false, "key": "cos(c*x1) + div(cos(c*x1), exp(c*x1)) + mul(cos(c*x1), exp(c*x1)) + sq(sin(x1))", "fam": "gaussian", "secs": 31.2}
+{"group": "moves", "config": "all", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": false, "key": "cos(c*x1) + cos(c*x1) + div(cos(c*x1), exp(c*x1)) + mul(cos(c*x1), exp(c*x1))", "fam": "gaussian", "secs": 21.8}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3", "fam": "gaussian", "secs": 2.4}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3", "fam": "gaussian", "secs": 2.2}
+{"group": "moves", "config": "all", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": false, "key": "ln(exp(x1) + c) + ln(x1 + c) + x1", "fam": "gaussian", "secs": 41.9}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3", "fam": "gaussian", "secs": 2.3}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "fam": "gaussian", "secs": 2.6}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "fam": "gaussian", "secs": 2.3}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": true, "key": "x1 + x2 + x3 + x4 + x5", "fam": "gaussian", "secs": 2.6}
+{"group": "moves", "config": "all", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": false, "key": "div(cos(c*x1), exp(c*x1)) + mul(cos(c*x1), exp(c*x1)) + mul(x1, sin(c*x1))", "fam": "gaussian", "secs": 34.7}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 25.6}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 25.7}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 26.3}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "ln(add(x1, div(x2, x3)))", "fam": "lognormal", "secs": 19.9}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": false, "key": "ln(div(x2, cube(x1)))", "fam": "lognormal", "secs": 36.1}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": true, "key": "ln(x1) + ln(x2)", "fam": "lognormal", "secs": 37.7}
+{"group": "moves", "config": "all", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": true, "key": "ln(x1) + ln(x2)", "fam": "lognormal", "secs": 37.7}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "ln(div(sq(x1), cos(x2)))", "fam": "lognormal", "secs": 24.6}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "ln(div(exp(ln(x1 + c)), cos(div(x2, x3))))", "fam": "lognormal", "secs": 24.2}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "exp(mul(ln(x1 + c), ln(x2)))", "fam": "gaussian", "secs": 27.1}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "sq(mul(ln(ln(sq(x1) + c)), ln(sq(x2) + c)))", "fam": "gaussian", "secs": 26.2}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "ln(div(x1, exp(x2)) + c)", "fam": "gaussian", "secs": 27.1}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "inv(eml(exp(exp(c*x1)), ln(x2 + c)))", "fam": "lognormal", "secs": 33.0}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "sq(mul(inv(ln(x1 + c)), ln(add(exp(exp(c*x2)), ln(x1 + c)))))", "fam": "gaussian", "secs": 23.7}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "ln(div(x1, exp(x2)) + c)", "fam": "gaussian", "secs": 29.1}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "ln(add(inv(x1), exp(c*x1)) + c)", "fam": "lognormal", "secs": 30.2}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln(add(inv(x1), exp(c*x1)) + c)", "fam": "lognormal", "secs": 34.1}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "ln(add(inv(x1), exp(c*x1)) + c)", "fam": "lognormal", "secs": 35.8}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": false, "key": "ln(div(x3, add(x1, x2)))", "fam": "lognormal", "secs": 34.5}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 1, "recovered": false, "key": "ln(div(add(x1, x2), x3) + c)", "fam": "lognormal", "secs": 30.6}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 2, "recovered": false, "key": "ln(div(x3, add(x1, x2)) + c)", "fam": "lognormal", "secs": 22.8}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 0, "recovered": true, "key": "inv(add(0.5, x1))", "fam": "gaussian", "secs": 39.7}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 0, "recovered": false, "key": "ln(cube(x1) + c)", "fam": "gaussian", "secs": 27.5}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 1, "recovered": true, "key": "inv(add(0.5, x1))", "fam": "gaussian", "secs": 45.0}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Michaelis-Menten 2 S/(0.5 + S)", "seed": 2, "recovered": true, "key": "inv(sub(neg(x1), 0.5))", "fam": "gaussian", "secs": 40.8}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 2, "recovered": false, "key": "ln(add(x1, inv(x1)) + c)", "fam": "gaussian", "secs": 30.6}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "ideal gas n R T/V", "seed": 0, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 23.3}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "ideal gas n R T/V", "seed": 1, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 21.8}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "Arrhenius 5 exp(-4/T)", "seed": 1, "recovered": false, "key": "ln(add(x1, inv(x1)) + c)", "fam": "gaussian", "secs": 38.5}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 0, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 25.2}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 1, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 25.9}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "ideal gas n R T/V", "seed": 2, "recovered": true, "key": "ln(mul(x1, div(x2, x3)))", "fam": "lognormal", "secs": 29.6}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "pendulum 2pi sqrt(L/g)", "seed": 2, "recovered": true, "key": "sqrt(div(x1, x2))", "fam": "gaussian", "secs": 26.4}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "kinetic m v^2/2", "seed": 1, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 23.5}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "kinetic m v^2/2", "seed": 0, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 32.7}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "kinetic m v^2/2", "seed": 2, "recovered": true, "key": "mul(x1, sq(x2))", "fam": "gaussian", "secs": 32.1}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 0, "recovered": false, "key": "inv(add(sin(ln(cos(x1) + c)), sq(ln(exp(x1) + c))))", "fam": "gaussian", "secs": 28.7}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 0, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "fam": "gaussian", "secs": 11.0}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 1, "recovered": true, "key": "mul(cos(c*x1), exp(c*x1))", "fam": "gaussian", "secs": 13.4}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 3, False)", "seed": 0, "recovered": false, "key": "add(add(x1, x3), sin(x2))", "fam": "gaussian", "secs": 1.8}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 3, False)", "seed": 1, "recovered": false, "key": "sub(x1, add(neg(x3), x2))", "fam": "gaussian", "secs": 1.8}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 1, "recovered": false, "key": "inv(add(cos(ln(exp(x1) + c)), sq(ln(sq(x1) + c))))", "fam": "gaussian", "secs": 28.5}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 3, False)", "seed": 2, "recovered": false, "key": "sub(sqrt(eml(x1, 0.3333)), add(x2, x3))", "fam": "gaussian", "secs": 1.8}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 5, True)", "seed": 0, "recovered": false, "key": "add(add(neg(x3), x1), add(neg(x4), x2))", "fam": "gaussian", "secs": 2.2}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 5, True)", "seed": 1, "recovered": false, "key": "sub(inv(eml(x1, ln(2))), add(x3, x5))", "fam": "gaussian", "secs": 2.3}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('lin', 5, True)", "seed": 2, "recovered": false, "key": "sub(neg(add(neg(x2), x1)), sub(neg(x3), x5))", "fam": "gaussian", "secs": 2.2}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "damped exp(-0.3 t) cos(2 t)", "seed": 2, "recovered": true, "key": "div(cos(c*x1), exp(c*x1))", "fam": "gaussian", "secs": 13.9}
+{"group": "moves", "config": "gibbs only", "kind": "classic", "target": "logistic 10/(1 + 9 exp(-0.8 t))", "seed": 2, "recovered": false, "key": "sq(sub(sin(ln(x1 + c)), exp(cos(c*x1))))", "fam": "gaussian", "secs": 29.2}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 1, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 19.6}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 0, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 21.4}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('allometric', 1, None)", "seed": 2, "recovered": true, "key": "ln(x1)", "fam": "lognormal", "secs": 20.7}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 0, "recovered": false, "key": "ln(div(x2, cube(x1)))", "fam": "lognormal", "secs": 19.6}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 1, "recovered": false, "key": "ln(div(x2, cube(x1)))", "fam": "lognormal", "secs": 18.9}
+{"group": "moves", "config": "gibbs only", "kind": "sanity", "target": "('powlaw2', 2, None)", "seed": 2, "recovered": false, "key": "ln(div(x2, cube(x1)))", "fam": "lognormal", "secs": 19.8}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 1, "recovered": false, "key": "ln(cos(div(x2, x3)) + c) + ln(x1)", "fam": "lognormal", "secs": 38.9}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 0, "recovered": false, "key": "ln(cos(div(x2, x3)) + c) + ln(x1)", "fam": "lognormal", "secs": 42.9}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "relativistic m0/sqrt(1-v^2/c^2)", "seed": 2, "recovered": false, "key": "div(mul(x1, x2), sub(x2, x3)) + ln(x2) + x1", "fam": "gaussian", "secs": 43.0}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 0, "recovered": false, "key": "div(x1, x2) + ln(add(x1, x2)) + ln(x1)", "fam": "lognormal", "secs": 49.5}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 1, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2)", "fam": "lognormal", "secs": 45.9}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Planck nu^3/(exp(nu/T) - 1)", "seed": 2, "recovered": false, "key": "div(x1, x2) + ln(x1) + ln(x2 + c)", "fam": "lognormal", "secs": 52.3}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 0, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 40.2}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 1, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x1 + c) + ln(x2 + c)", "fam": "gaussian", "secs": 39.0}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 36.7}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "ln(add(inv(x1), exp(x1))) + x1", "fam": "lognormal", "secs": 46.4}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln(exp(x1) + c) + x1", "fam": "lognormal", "secs": 47.9}

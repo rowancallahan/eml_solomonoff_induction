@@ -86,7 +86,7 @@ def main(grp, procs):
 
 if __name__ == "__main__":
     if sys.argv[1] == "test": print(job(("moves", "all", CLASSIC[5], 0)), job(("moves", "all", SANITY[0], 0)))
-    else: main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+    elif sys.argv[1] in CFG: main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4)
 
 def table():  # recovery / wall time per config, split classic vs sanity
     import glob, collections
