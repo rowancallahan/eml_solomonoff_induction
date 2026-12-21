@@ -33,22 +33,13 @@ def fullcheck(names=None, seeds=(0,)):
 
 def gap(deep="0"):
     """The 9 search misses of graph-ablation notes/score_gap_other.md (truth not in the pool): wide abs noise normal(th; sig) / G m1 m2 (1/r2 - 1/r1) seeds 0-2,
-    Coulomb seeds 0, 1; classic Doppler 5% seed 2. deep = "1": deep moves in the expanded phase."""
-    import bench_wide as BW, bench_classic as BC, deep_moves as DM
+    Coulomb seeds 0, 1; classic Doppler 5% seed 2. deep = "1": headline G.MOVES (with deep); "0": deep removed."""
+    import bench_wide as BW, bench_classic as BC
     W = [("I.6.2 normal(th; sig)", s) for s in (0, 1, 2)] + [("I.13.12 G m1 m2 (1/r2 - 1/r1)", s) for s in (0, 1, 2)] + [("I.12.2 Coulomb q1 q2/(4 pi eps r^2)", s) for s in (0, 1)]
-    kw = dict(mv=DM.MOVES) if deep[0] == "1" else {}
+    kw = {} if deep[0] == "1" else dict(mv={k: w for k, w in G.MOVES.items() if k != "deep"})
     for name, seed in shard(W + [("Doppler f0 c/(c - v)", 2)]):
         if "Doppler" in name: X, y, Xg, fg = BC.data(name, .05, seed); row("gap", X, y, "normal", Xg, fg, 1e-6, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
         else: X, y, Xg, fg = BW.data(name, "abs", seed); row("gap", X, y, "normal", Xg, fg, 1e-8, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
-
-def ablate(variant="full"):
-    """Classic suite with graph_eml.deep in the expanded phase. variant: full (v2 moves + deep), noedit (edit removed), flip (wrap reduced to the exp-top flip), both."""
-    import bench_classic as BC; v = variant[0] if isinstance(variant, list) else variant; M = dict(G.MOVES)
-    G.Model.flip = lambda s, ch: ch.mh(s.state(1 - ch.st.top, ch.st.items()), 0.) if 1 - ch.st.top in s.tops else None
-    if v in ("noedit", "both"): M.pop("edit")
-    if v in ("flip", "both"): M = {("flip" if k == "wrap" else k): w for k, w in M.items()}
-    for name, lvl, seed in shard(itertools.product(list(BC.T), (.01, .05), (0, 1, 2))):
-        X, y, Xg, fg = BC.data(name, lvl, seed); row("ablate_" + v, X, y, "normal", Xg, fg, 1e-6, dict(target=name, lvl=lvl, seed=seed, p=X.shape[1]), seed=seed, mv=M)
 
 if __name__ == "__main__":
     globals()[sys.argv[1]](*([sys.argv[2:]] if len(sys.argv) > 2 else []))

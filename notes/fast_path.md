@@ -155,3 +155,32 @@ inclusion probabilities from the fast path are overconfident there. Adding add /
 - Hard data: classic is unchanged run by run (205/240) at 23% less time. Odd-term is 14/16 against 12/16 (one new search failure, two new recoveries).
 - Not shown: the full suites with the deep moves inside the fast path, and the wide / autofe / sanity / single / ode suites under the fast path.
 - Budget: graph_eml.py is 372 lines, + bench_unified.py 242. The headline path is still over the 500-line budget, as it already was at fa6b1a6 (342 + 218).
+
+## Deep in the headline (branch from graph-v2 2967601)
+
+Headline = graph_eml.py 401 + bench_unified.py 99 = **500 lines**. Moves: `informed .45, block .25, wrap .1, deep .04`.
+- Cut 1: wide / autofe / single / ode drivers and the sympy export moved to bench_suites.py (outside the headline; `equation` is a post hook there).
+- Cut 2: `deep` compressed from deep_moves.py to about 80 lines. deep2 / factor stay optional in deep_moves.py. `python check_v2.py deepcheck`: qto equals the proposal, detailed balance holds to 4e-19, visits are within .007 of π.
+- Cut 3: `edit` (subtree regrow from the prior, with lp0 / draw0 / qedit / DMAX / OPS) removed. 8 blank lines and some docstrings were shortened.
+- Cut 4 (wrap reduced to the exp-top flip) was **rejected**. Classic barely changed (207 vs 209 full), but odd lost ln(x1)*x2 on both seeds, which the node wrap needs. Checked on the pre-cut code: nodeep / full / noedit recover both seeds; the flip variant recovers neither.
+
+Classic ablation (240 runs, deep in all variants, results/fast_ablate_*.jsonl; the final code reproduces the noedit rows exactly, checked on 4 rows incl. acceptance counts):
+
+| variant | recovered | rule | median s |
+|---|---|---|---|
+| graph-v2 2967601 (no deep, edit) | 207 | 206 | 16.0 |
+| full (edit + deep) | 209 | 207 | 16.6 |
+| **noedit = final** | **212** | **209** | 17.7 |
+| flip (wrap -> exp-top flip) | 207 | 204 | 16.2 |
+| both | 210 | 208 | 16.4 |
+
+Final vs graph-v2 run by run: +5 (Doppler 5% s2, Haldane 1% s0, competitive inhib. 1% s0 / s2, relativistic 1% s0), 0 losses. Mean time 18.8 -> 20.9 s.
+
+| suite | graph-v2 2967601 | final | note |
+|---|---|---|---|
+| sanity | 80/80 | 80/80 | same MAP on 80/80; median 8.2 s both |
+| classic | 207 (rule 206) | 212 (rule 209) | above |
+| odd | 16/16 | **15/16** | exp(.5x1)+x2x3 seed 1: MAP `mul(x2,x3) + sq(c + x1)` at lp 170.16, which beats v2's true-form MAP (170.09). The full move set (with edit) found `sqrt(exp(x1))` at 173.09. So: one edit-dependent search miss, plus a 0.07-nat near-tie in the score |
+| 9-gap (score_gap_other) | 0/9 (rule 3/9) | 4/9 (rule 4/9) | G m1 m2 (1/r2 - 1/r1) 3/3, Doppler 1/1. normal(th; sig) 0/3: deep never builds it. Coulomb 0/2: never expands (the one-step check misses it) |
+
+Honest failures: odd is one run worse than graph-v2 (traced to removing edit). The gap suite's normal(th; sig) and Coulomb are unchanged misses. Timings under 4 parallel shards.
