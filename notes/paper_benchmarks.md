@@ -29,41 +29,34 @@ Allowed hosts used: raw.githubusercontent.com, media.githubusercontent.com, PyPI
 | ESL / Hastie | original prostate.data | `web.stanford.edu` blocked (lasso2 copy used instead) |
 | other blocked hosts met | | `zenodo.org`, `huggingface.co` (401) / `hf.co`, `cs.cmu.edu`, `www4.stat.ncsu.edu`, `cran.r-project.org` |
 
-## Runs (graph-v2 f4cac5a + baselines, `run_paper.py`, 1 thread, 4 cores, results/paper_*.jsonl)
-Branch `paper-benchmarks` merged origin/graph-v2 (f4cac5a) and origin/baselines (conflict in bench_autofe.py resolved to graph-v2's copy; not used here). v2 = `bench_unified.fit` with the generating noise (normal), exact criterion of `bench_unified.check` (MAP structure, free constants refit to the noiseless target, tol 1e-6, no cancelling roots); the domain-rule column gave the same count everywhere. Baselines had 1 seed each trait / 3 seeds per Nguyen set; y has 1% noise (sd = 1% rms) for Nguyen and SINDy.
-**Criteria differ**: v2 `recovered` is structural (strict). Baselines' `recovered` is numeric only (max |model - truth| < 1% of max |truth| on the noiseless grid; no symbolic check). R2 = test R2 against the noiseless truth on a 1000-point uniform draw inside the training box.
+## Runs (v2 = origin/graph-v2 fbadc8b merged; reference baselines; `run_paper.py`, 1 thread/process, results/paper_*.jsonl)
+The first round (f4cac5a, ports of SuSiE / spike-and-slab) is superseded and removed from the results (see git history). Reference packages: susieR 0.14.2 and BoomSpikeSlab 1.2.7 (conda-forge env `ref`, `bl_ref.py` settings: susie L=10, PIP > .5; lm.spike 3000 iterations, expected model size 5, inclusion > .5), PySR 2.7.3 (pip, Julia from julialang-s3; `pkg.julialang.org` was refused and the run worked anyway), pyoperon, gplearn. Operon / gplearn rows are unchanged from round 1 (same code, same data).
+v2 = `bench_unified.fit` (G.fast) with the generating noise (normal); `v2 strict` = bench_unified.check (MAP structure, constants refit to the noiseless target, tol 1e-6, no cancelling roots). `v2 numeric` / baselines = max |model - truth| < 1% of max |truth| on a 1000-point noiseless grid inside the training box (same check for every method, no symbolic check). R2 = test R2 vs the noiseless truth. Nguyen: 100 points, 1% noise (sd = 1% rms), 3 seeds; baselines 30 s wall, 1 thread.
 
-### SuSiE N3finemapping (p = 1001, N = 574, 3 causal SNPs per trait; truth = true_coef support, 0-indexed)
-| trait | truth | v2 (secs) | SuSiE L=10 (secs) | spike-and-slab NUTS (secs) |
-|---|---|---|---|---|
-| 0 | 402, 652, 772 | 385, 652, 776 (61 s): 1 TP, 2 FP | 652, 772 (0.07 s): 2 TP, 0 FP | 652, 776 (56 s): 1 TP, 1 FP |
-| 1 | 473, 613, 794 | 794 (60 s): 1 TP, 0 FP | 794 (0.05 s): 1 TP, 0 FP | 613, 794 (53 s): 2 TP, 0 FP |
-Exact support recovered: 0/2 for every method. The SNPs are in strong linkage disequilibrium, so neighbours (385 vs 402, 776 vs 772) are near-equivalent; v2's chains agree on the MAP in only 25% of chain-runs, i.e. it is not mixing at p = 1001 in the run length used. The `baselines_fm` SuSiE is the author's simplified version (no prior-variance optimisation / purity filter), not the susieR package.
+### Nguyen 1-12: recoveries per 3 seeds, median test R2
+| target | v2 strict | v2 numeric | PySR | Operon MSE-sel. | Operon MDL (default) | gplearn |
+|:---|:---|:---|:---|:---|:---|:---|
+| nguyen1 | 0/3, 1.000 | 3/3, 1.000 | 3/3, 1.000 | 2/3, 1.000 | 0/3, 0.993 | 1/3, 0.996 |
+| nguyen2 | 0/3, 0.999 | 0/3, 0.999 | 3/3, 1.000 | 3/3, 1.000 | 0/3, 0.991 | 1/3, 0.984 |
+| nguyen3 | 0/3, 0.999 | 0/3, 0.999 | 3/3, 1.000 | 1/3, 1.000 | 0/3, 0.983 | 1/3, 0.965 |
+| nguyen4 | 0/3, 0.998 | 0/3, 0.998 | 3/3, 1.000 | 0/3, 1.000 | 0/3, 0.997 | 0/3, 0.961 |
+| nguyen5 | 0/3, 1.000 | 3/3, 1.000 | 3/3, 1.000 | 0/3, 0.999 | 0/3, -0.010 | 0/3, 0.594 |
+| nguyen6 | 0/3, 1.000 | 0/3, 1.000 | 3/3, 1.000 | 0/3, 1.000 | 0/3, 0.959 | 0/3, 0.932 |
+| nguyen7 | 0/3, 0.999 | 0/3, 0.999 | 3/3, 1.000 | 0/3, 0.987 | 0/3, 0.999 | 0/3, 0.997 |
+| nguyen8 | 3/3, 1.000 | 3/3, 1.000 | 3/3, 1.000 | 0/3, 0.999 | 0/3, 0.962 | 3/3, 1.000 |
+| nguyen9 | 3/3, 1.000 | 3/3, 1.000 | 3/3, 1.000 | 0/3, 1.000 | 0/3, 0.514 | 0/3, 0.960 |
+| nguyen10 | 1/3, 1.000 | 1/3, 1.000 | 3/3, 1.000 | 1/3, 1.000 | 0/3, 0.877 | 1/3, 0.986 |
+| nguyen11 | 3/3, 1.000 | 3/3, 1.000 | 1/3, 0.998 | 0/3, 0.999 | 0/3, 0.541 | 0/3, 0.559 |
+| nguyen12 | 0/3, 1.000 | 3/3, 1.000 | 0/3, 1.000 | 0/3, 1.000 | 0/3, 0.878 | 0/3, 0.888 |
+| total | 10/36 (median R2 0.9998, 9.1 s) | 19/36 | 31/36 (1.000, 30 s) | 7/36 (0.9997, 30 s) | 0/36 (0.960) | 7/36 (0.961) |
+PySR is clearly the strongest on this suite (31/36 numeric). v2 numeric 19/36: on nguyen2, 3, 4, 6, 7 it reaches R2 ~ 0.999-1.000 but its max error on the grid exceeds 1% (cheaper exp / sin / log approximations of the polynomials and of sin(x) + sin(x + x^2)); nguyen12 is numeric-only (strict structure fails). The strict-to-numeric gap (10 -> 19) shows that about half of v2's strict failures are near-equivalent functions that the 2^-bits prior prefers. Operon's default MDL selection returns near-constant models (nguyen5 R2 -0.01); the MSE-selected variant is the fair accuracy comparison. PySR operators: + - * / exp log sqrt square sin cos, maxsize 30; the first PySR call also installed Julia (its `secs` is not a run time; the nguyen1 seed 0 row is wrong by ~270 s, the reported median is unaffected).
 
-### Nguyen 1-12 (3 seeds each, 100 points, noise 1%): structural/numeric recoveries and median test R2
-| target | v2 | Operon, MDL-selected (default), 30 s | Operon, MSE-selected, 30 s | gplearn, 30 s |
-|:---|:---|:---|:---|:---|
-| nguyen1 | 0/3, 1.000 | 0/3, 0.993 | 2/3, 1.000 | 1/3, 0.996 |
-| nguyen2 | 0/3, 0.999 | 0/3, 0.991 | 3/3, 1.000 | 1/3, 0.984 |
-| nguyen3 | 0/3, 0.999 | 0/3, 0.983 | 1/3, 1.000 | 1/3, 0.965 |
-| nguyen4 | 0/3, 0.998 | 0/3, 0.997 | 0/3, 1.000 | 0/3, 0.961 |
-| nguyen5 | 0/3, 1.000 | 0/3, -0.010 | 0/3, 0.999 | 0/3, 0.594 |
-| nguyen6 | 0/3, 1.000 | 0/3, 0.959 | 0/3, 1.000 | 0/3, 0.932 |
-| nguyen7 | 0/3, 0.999 | 0/3, 0.999 | 0/3, 0.987 | 0/3, 0.997 |
-| nguyen8 | 3/3, 1.000 | 0/3, 0.962 | 0/3, 0.999 | 3/3, 1.000 |
-| nguyen9 | 3/3, 1.000 | 0/3, 0.514 | 0/3, 1.000 | 0/3, 0.960 |
-| nguyen10 | 0/3, 1.000 | 0/3, 0.877 | 1/3, 1.000 | 1/3, 0.986 |
-| nguyen11 | 3/3, 1.000 | 0/3, 0.541 | 0/3, 0.999 | 0/3, 0.559 |
-| nguyen12 | 0/3, 0.999 | 0/3, 0.878 | 0/3, 1.000 | 0/3, 0.888 |
-| total | 9/36, median R2 0.9997, 4.6 s | 0/36, 0.960, 30 s | 7/36, 0.9997, 30 s | 7/36, 0.961, 30 s |
-Notes. (1) v2 reaches R2 ~ 1 everywhere but recovers the structure only on nguyen8, 9, 11: on the polynomials 1-4 it prefers a cheaper non-polynomial fit (e.g. nguyen1 -> `exp(x) + sin(x) + x`, R2 1.000, 3 roots), which the strict criterion counts as a failure. (2) Operon's default model selection (minimum description length) returns a near-constant model on several sets (nguyen5 R2 -0.01); the MSE-selected variant is reported separately and is the fair accuracy comparison. The `baselines_fm.m_operon` setting (500k evaluations, a few s) gave the same MDL-selected 0/36. Operon symbols: add sub mul div exp log sqrt square sin cos; gplearn: add sub mul div sin cos log sqrt. Results files: paper_nguyen_{v2,operon,operon30,operon30mse,gplearn}.jsonl.
+### SINDy right-hand sides (v2 only; 1000 training points, 1% noise on dx/dt, test on other trajectory points)
+Lorenz 3/3, Lotka-Volterra 2/2, Roessler 3/3, Michaelis-Menten 1/1 (500 train / 500 test points), strict and numeric, test R2 >= 0.99999, 6-36 s per component at fbadc8b. Michaelis-Menten parameters (0.6, 0.3) are ours, not verified against the SINDy-PI paper.
 
-### SINDy right-hand sides (1000 training points of the trajectory, 1% noise on dx/dt, test on 2000 other points, tol 1e-6), v2 only
-| system | components | v2 recovered | test R2 | secs/run |
-|---|---|---|---|---|
-| lorenz | 3 | 3/3 | 1.000 | 13-22 |
-| lotka_volterra | 2 | 2/2 | 1.000 | 13-22 |
-| roessler | 3 | 3/3 | 1.000 | 13-23 |
-| michaelis_menten | 1 | 1/1 (500 train / 500 test points: the trajectory has only 1000) | 1.000 | 4 |
-
-SINDy note: all 9 right-hand-side components recovered exactly (structure + constants within the Laplace intervals). Noise-free derivatives are the SINDy setting; with 1% noise v2 still finds the true form because these sets are polynomial / rational, the Michaelis-Menten form `-0.6 + 0.18/(x + 0.3)` is the same function as -0.6 x/(0.3 + x). No baseline was run on SINDy sets (not requested). Files: paper_sindy.jsonl.
+### SuSiE N3finemapping (p = 1001, N = 574, 3 causal SNPs per trait; 0-indexed truth)
+| trait | truth | v2 fbadc8b (secs) | v2, 4 chains, 3x sweeps, no early stop (secs) | susieR L=10 (secs) | BoomSpikeSlab (secs) |
+|---|---|---|---|---|---|
+| 0 | 402, 652, 772 | 385, 652, 776: 1 TP, 2 FP (6 s) | same MAP (440 s) | 652, 772: 2 TP, 0 FP (2 s) | 652, 772: 2 TP, 0 FP (14 s) |
+| 1 | 473, 613, 794 | 794: 1 TP, 0 FP (10 s) | same MAP (478 s) | 794: 1 TP, 0 FP (2 s) | 794: 1 TP, 0 FP (13 s) |
+No method recovers the exact support on either trait (the SNPs are in strong linkage disequilibrium with neighbours). The two R packages agree with each other and find more on trait 0 (2/3, no FP) than v2. Is the 25% chain agreement a mixing problem? v2's default run (4 chains, fast driver): all four chains reach the same best state (log posterior -1386.5 trait 0, -1001.04 trait 1; modal-state agreement 0.25 and 1.00). The long run (3x sweeps, no early stop) finds the same MAP, but only the two chains that start at the screen's best state stay there; the two chains started from the empty state remain at -1931.9 / -1953.8 (trait 0) and -1568.7 / -1599.9 (trait 1) after 120 sweeps, 550-950 nats worse, i.e. they have not mixed at all, so tripling the sweeps does not fix it. The MAP is not verified to be the posterior mode: no state with the true support {402, 652, 772} was scored against it here. v2 is slower than susieR (3-5x) and Boom (about 1-1.5x of the default v2 run) on this suite, and less accurate on trait 0.
