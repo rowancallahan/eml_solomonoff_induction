@@ -242,7 +242,7 @@ def run_ts(seeds=range(3), n=1000, noise=.01, npre=100):
                               ex=dict(t=t[::5].tolist(), Z=Z[::5].tolist(), Zn=Zn[:n:5].tolist(), **{k: v[::5].tolist() for k, v in pred.items()}) if seed == 0 else None)), flush=True)
 
 # ---------------------------------------------------------------- sparse linear regression at scale (bench_linreg)
-LIN_BUDGET = int(os.environ.get("LIN_BUDGET", 300))  # wall seconds per fit for every search method (BMS, Operon, gplearn)
+LIN_BUDGET = int(os.environ.get("LIN_BUDGET", 120))  # wall seconds per fit for every search method (BMS, Operon, gplearn)
 def lin_operon(X, y, seed):
     from pyoperon.sklearn import SymbolicRegressor
     o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,constant,variable", objectives=["r2", "length"], max_length=max(30, 4 * X.shape[1] // 10),
