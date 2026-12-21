@@ -1,6 +1,6 @@
 # Graph model v2: one posterior over EML graphs (branch graph-v2)
 
-Code: `graph_eml.py` (346 lines, model + sampler), `bench_unified.py` (suites, report), `linreg_mcmc.py` (the earlier support sampler, kept only as a baseline).
+Code: `graph_eml.py` (342 lines, model + sampler), `bench_unified.py` (suites, report), `linreg_mcmc.py` (the earlier support sampler, kept only as a baseline).
 Results: `results/v2_*.jsonl`. Figure: `figures/v2_recovery.png`. Reproduce: `./par.sh SUITE` (4 processes), then `python bench_unified.py report`.
 
 ![recovery](../figures/v2_recovery.png)
@@ -223,7 +223,7 @@ accepted moves, classic (cold chains): {'informed': 5480, 'block': 1974, 'screen
 
 - All rows in `results/v2_{sanity,linreg,classic,wide,autofe,single,ode}.jsonl` come from one commit (fa6b1a6). The same suites run one commit earlier gave the same MAP in 536 of 536 runs, so runs are deterministic given (target, seed, noise). Rows committed before 6807f06 were from older code and should not be compared.
 - fa6b1a6 fixes one bug found by the deep-search branch: two copies of a free-constant tree reached without given constants started at the same value and scored -inf. Copies now start at different grid variants (up to 6 tries). Bateman's two exponentials then score 401.9 from a cold start; no benchmark row changed.
-- Line counts: `graph_eml.py` 346, `bench_unified.py` 218, `linreg_mcmc.py` 46 (baseline only). **610 lines in total: over the 500-line review budget.** The ablation branch reports that the `screen` and `indep` proposals can be removed without changing recovery; that and a split of the report code would be the first cuts. Not done here.
+- Line counts: `graph_eml.py` 342, `bench_unified.py` 218, `linreg_mcmc.py` 46 (baseline only). **606 lines in total: over the 500-line review budget.** The ablation branch reports that the `screen` and `indep` proposals can be removed without changing recovery; that and a split of the report code would be the first cuts. Not done here.
 - Requested by the coordinator after the run started and **not done**: cross-check of the custom chain against NumPyro DiscreteHMCGibbs; Zellner-Siow prior on g; exact constant codes (`codes.py`); merging `deep_moves.py`; the new autofe simulator (this suite uses the 21-run stub); named reusable subgraphs.
 - The constant intervals reported here are flat-prior Laplace intervals (s^2 (J'J)^-1), not g-prior intervals.
 
