@@ -166,7 +166,7 @@
 {"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "sissopp", "rec": 0.0, "n": 6}
-{"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "v2", "rec": 1.0, "n": 6}
+{"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "v2", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Haldane 2 S/(0.5 + S + S^2/3)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "method": "autofeat", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "method": "bms", "rec": 0.0, "n": 1}
@@ -220,7 +220,7 @@
 {"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "sissopp", "rec": 0.0, "n": 6}
-{"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "v2", "rec": 5.0, "n": 6}
+{"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "v2", "rec": 4.0, "n": 6}
 {"suite": "classic", "case": "Hill n=3 S^3/(1.2^3 + S^3)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "autofeat", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "I.6.2 normal(th; sig)", "method": "bms", "rec": 0.0, "n": 1}
@@ -472,7 +472,7 @@
 {"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "sissopp", "rec": 0.0, "n": 6}
-{"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "v2", "rec": 0.0, "n": 6}
+{"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "v2", "rec": 1.0, "n": 6}
 {"suite": "classic", "case": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "damped exp(-0.3 t) cos(2 t)", "method": "autofeat", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "damped exp(-0.3 t) cos(2 t)", "method": "bms", "rec": 0.0, "n": 1}
@@ -616,7 +616,7 @@
 {"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "sindy", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "sisso", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "sissopp", "rec": 0.0, "n": 6}
-{"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "v2", "rec": 3.0, "n": 6}
+{"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "v2", "rec": 4.0, "n": 6}
 {"suite": "classic", "case": "logistic 10/(1 + 9 exp(-0.8 t))", "method": "wide", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "oscillator A cos(1.5 t)", "method": "autofeat", "rec": 0.0, "n": 6}
 {"suite": "classic", "case": "oscillator A cos(1.5 t)", "method": "bms", "rec": 1.0, "n": 1}
@@ -1042,6 +1042,13 @@
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "macro", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_II_11_27", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "gplearn", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_28", "method": "operon", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_3", "method": "bms", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_3", "method": "macro", "rec": 0.0, "n": 1}
+{"suite": "srbench", "case": "feynman_II_11_3", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_base", "rec": 6.0, "n": 6}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_eml", "rec": 0.0, "n": 5}
 {"suite": "wide", "case": "Arrhenius 3 exp(-2/T)", "method": "g_flat", "rec": 6.0, "n": 6}

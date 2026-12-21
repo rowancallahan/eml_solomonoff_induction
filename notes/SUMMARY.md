@@ -14,7 +14,7 @@ graph-v2 status: results for autofe, classic, linreg, odd, ode, poisson, single,
 | linreg | 48/60 |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 | 46/60 | 10/40 | 49/60 |  |  |  |  |  |  |
 | single | 8/19 | 7/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ode | 8/8 | 8/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 3/16 |  | 7/18 | 6/18 |  |  |  | 0/11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 3/18 |  | 7/20 | 6/20 |  |  |  | 0/12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 12/16 |  |  |  |  |  |  |  |  |  | 0/16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | poisson | 22/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -25,7 +25,7 @@ Per suite:
 - **linreg**: old graph n/a; graph-v2 48/60; best baseline boom 49.0/60
 - **single**: old graph 7/19; graph-v2 8/19; best baseline n/a
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline n/a
-- **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 7.0/18
+- **srbench**: old graph n/a; graph-v2 not yet pushed; best baseline operon 7.0/20
 - **odd**: old graph n/a; graph-v2 12/16; best baseline lasso 0.0/16
 - **poisson**: old graph n/a; graph-v2 22/48; best baseline n/a
 
@@ -50,7 +50,7 @@ Only the 88 runs where graph-v2 recovered the exact equation (same runs in every
 | macro grammar, train box only | 0.008 | 0.036 |
 | graph-v2, train box only | 0.009 | 0.043 |
 
-Lean: 197/197 exported graphs Lean-certified; `assume_holds_on_box=false` on 5: classic_Doppler_f0_c__c___v__0_05_0.json, classic_Doppler_f0_c__c___v__0_05_1.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2.json. graph-v2 MAPs: 262/262 expressible exports certified.
+Lean: 197/197 exported graphs Lean-certified; `assume_holds_on_box=false` on 5: classic_Doppler_f0_c__c___v__0_05_0.json, classic_Doppler_f0_c__c___v__0_05_1.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_01_2.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_0.json, classic_Nernst_0_0862_T_ln_Co_Ci__0_05_2.json. graph-v2 MAPs: 298/298 expressible exports certified.
 
 ## 3. Are the error bars calibrated?
 Laplace coverage at nominal 90%: constants 0.897, predictions 0.898; fraction of constant cells below 0.85: 0.02. These are simulations of single-formula cases, not every suite.
@@ -74,13 +74,13 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 
 | suite (median s/run) | graph-v2 | old graph | macro grammar | pure-EML wide | Operon | BMS | SISSO | autofeat | SINDy | gplearn | lasso | stability lasso | SuSiE | spike-slab | SuSiE pairs | PySR [ref pkg] | SISSO++ [ref pkg] | susieR L=10 [ref pkg] | susieR L=p/10 [ref pkg] | susieR+pairs [ref pkg] | BoomSpikeSlab [ref pkg] | gram:base | gram:eml | gram:flat | gram:pure | gram:pure0 | gram:std |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| classic | 10.6 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.5 | 12.4 |  |  |  |  | 20.5 | 33.3 | 22.9 | 4.4 | 5.2 | 22.2 |
+| classic | 15.7 | 38.0 | 31.4 | 4.1 | 6.9 | 120.2 | 1.0 | 3.1 | 0.1 | 5.7 |  |  |  |  |  | 120.5 | 12.4 |  |  |  |  | 20.5 | 33.3 | 22.9 | 4.4 | 5.2 | 22.2 |
 | wide | 11.0 | 40.0 |  | 3.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22.4 | 30.6 | 20.1 | 4.7 | 5.2 | 19.1 |
 | autofe | 16.9 | 7.0 |  |  | 15.1 |  | 1.4 | 11.7 | 0.1 |  | 0.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | linreg | 39.9 |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 | 5.3 | 44.2 | 7.9 |  |  |  |  |  |  |
 | single | 5.2 | 16.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ode | 4.5 | 11.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench |  |  | 74.5 |  | 120.8 | 120.8 |  |  |  | 121.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 34.9 |  |  |  |  |  |  |  |  |  | 0.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | poisson | 20.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -159,6 +159,22 @@ Recovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5%
 | logistic | 0/6 | 0/6 | 3/6 | 6/6 | 6/6 | 6/6 |
 | relativistic | 0/6 | 0/6 | 0/6 | 0/6 |  |  |
 
+## Real data: TabPFN v2 vs graph-v2 (bl-tabpfn `fm_tabpfn_real.jsonl`)
+SRBench Feynman / Strogatz and two tabular sets; NRMSE on held-out data (ext = upper box not seen in training).
+
+| kind / split | rows | median NRMSE TabPFN | median NRMSE v2 | v2 better in |
+|---|---|---|---|---|
+| ext / ext | 34 | 0.939 | 0.000 | 91% |
+| in / 0 | 36 | 0.035 | 0.004 | 61% |
+| in / 1 | 36 | 0.040 | 0.003 | 69% |
+
+## Other results (headline numbers copied from branch notes, not recomputed)
+- **graph-v2 fixes A + B** (commit e5f0fe6): lp is now a function of the structure alone (fixed multi-start), and the code is Kraft-valid (constant flag, top 4/5 : 1/5, pointer mass). Sanity 80/80, classic 206/240 unchanged; only classic and sanity were rerun after the fix, other suites not.
+- **SVI** (graph-svi `notes/svi_graph.md`): never wins. Sanity+classic correctness 17/24 SVI alone, 23/24 SVI-init + MCMC, 24/24 plain MCMC. Linreg time to recovery is 110-3000x slower than the sampler, and it still misses 15-60% of true inputs at p = 500-1000; SVI alone finds the interaction in 0/20 seeds.
+- **Sampler check** (sampler-check `notes/sampler_check.md`): on tiny graphs no move shows a detailed-balance error (45 tests, max |z| 2.6, as expected under the null); the chain needs about 2x more draws than i.i.d. sampling. The caveat that mattered was in graph-v2's own target (lp depended on the first visit's constants), which is what fix A addresses.
+- **Theory** (sampler-check `notes/theory.md`): at fa6b1a6 the 2^-bits code failed Kraft as coded (fixed by fix B) and the honest name is two-part MDL / Bayesian model selection over EML programs; "Solomonoff" without a qualifier does not fit since the class is not universal.
+- **Deep search** (deep-search `notes/deep_search.md`): Bateman, Haldane, relativistic and Planck are score problems at N = 300 that flip to the truth by N = 1000-3000; competitive inhibition is a search problem. The coordinator also reported deep moves recovering 4 of 9 search misses and a fast-path memory fix; I could not find either in the pushed notes (the fast-path task is listed there as queued), so they are not reported here.
+
 ## Where we lose
 Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
 
@@ -166,10 +182,10 @@ Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = m
 |---|---|---|---|---|---|
 | classic | Bateman 5(exp(-0.2 t) - exp(-1.5 t)) | 0.00 | 1.00 | bms | prior; search at large N (N=10000, median d_lp +16.9, 0/6 recovered) |
 | classic | Doppler f0 c/(c - v) | 0.83 | 1.00 | sissopp | search |
-| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.17 | 0.33 | pysr | prior |
-| classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.83 | 1.00 | macro | tie |
-| classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.00 | 0.83 | pysr | search |
-| classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.50 | 0.83 | macro | prior |
+| classic | Haldane 2 S/(0.5 + S + S^2/3) | 0.00 | 0.33 | pysr | prior |
+| classic | Hill n=3 S^3/(1.2^3 + S^3) | 0.67 | 1.00 | macro | tie |
+| classic | competitive inhib. 2 S/(0.5(1 + I/0.3) + S) | 0.17 | 0.83 | pysr | search |
+| classic | logistic 10/(1 + 9 exp(-0.8 t)) | 0.67 | 0.83 | macro | prior |
 | wide | I.12.2 Coulomb q1 q2/(4 pi eps r^2) | 0.67 | 1.00 | wide | search |
 | wide | I.13.12 G m1 m2 (1/r2 - 1/r1) | 0.50 | 1.00 | wide | search |
 | wide | I.6.2 normal(th; sig) | 0.50 | 0.67 | wide | search |

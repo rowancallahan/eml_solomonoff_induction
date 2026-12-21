@@ -147,6 +147,10 @@ OT = J("graph-ablation", "score_gap_other.jsonl")  # wide / Doppler / linreg mis
 GP = J("graph-v2", "v2_gap_pn.jsonl")  # p > n interaction regime: truth vs MAP score
 CAUSE["linreg", "p500_n50_int"] = "search" if all(r["truth_minus_map"] > 0 for r in GP) else "mixed"
 for k, t in {(r["kind"], r["target"]) for r in OT}: CAUSE[k, t] = maj([cause_gap(r["d_lp"], r["d_lev"]) for r in OT if (r["kind"], r["target"]) == (k, t)])
+TR = J("bl-tabpfn", "fm_tabpfn_real.jsonl")  # real data: TabPFN v2 vs graph-v2 (n_train given in the rows)
+t_real = md(["kind / split", "rows", "median NRMSE TabPFN", "median NRMSE v2", "v2 better in"],
+            [[f"{k} / {sp}", len(g), f"{np.median([r['nrmse_tabpfn'] for r in g]):.3f}", f"{np.median([r['nrmse_v2'] for r in g]):.3f}", f"{np.mean([r['nrmse_v2'] < r['nrmse_tabpfn'] for r in g]):.0%}"]
+             for k, sp in sorted({(r["kind"], r["split"]) for r in TR}) for g in [[r for r in TR if (r["kind"], r["split"]) == (k, sp)]]])
 NSR = J("graph-ablation", "n_scaling_v2.jsonl")
 def big_n(t):  # search-limited at large N: at the largest N run, truth outscores the MAP (median d_lp > 0) yet is not recovered
     r = [x for x in NSR if t.startswith(x["eq"])]
@@ -206,7 +210,19 @@ Linear regression (p = 100-1000) false positives; a method is parsimonious when 
 
 {t_fp}
 
-## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right? **Pre-fix numbers** (g = N evidence, equivalent graphs counted separately). After the fix in calibration `de10e70` (Zellner-Siow, snapped/free forms of one structure merged; `notes/structure_mass.md`): Brier 0.080, ECE 0.096 (pre-fix state mass: Brier 0.131, ECE 0.159), copied from that note, not recomputed here.\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Where we lose
+## Robustness to a mismatched generator (stress branch)\nExact-support recovery (5 seeds x regimes p100, p500_n50 pooled); `v2 (domain rule)` rows come from the domain-rule rerun.\n\n{t_str}\n\n## Calibration of the structure posterior (calibration branch)\nDoes the reported posterior mass of the MAP structure track how often it is exactly right? **Pre-fix numbers** (g = N evidence, equivalent graphs counted separately). After the fix in calibration `de10e70` (Zellner-Siow, snapped/free forms of one structure merged; `notes/structure_mass.md`): Brier 0.080, ECE 0.096 (pre-fix state mass: Brier 0.131, ECE 0.159), copied from that note, not recomputed here.\n\n{t_mass}\n\n## Larger grids\nautofe 800-run grid (p 5/10, N 200/1000, SNR 2/10):\n\n{t_a8}\n\nRecovery vs N for the prior-miss equations (graph-ablation `n_scaling_v2`, 1%/5% noise, 3 seeds each pooled):\n\n{t_ns}\n\n## Real data: TabPFN v2 vs graph-v2 (bl-tabpfn `fm_tabpfn_real.jsonl`)
+SRBench Feynman / Strogatz and two tabular sets; NRMSE on held-out data (ext = upper box not seen in training).
+
+{t_real}
+
+## Other results (headline numbers copied from branch notes, not recomputed)
+- **graph-v2 fixes A + B** (commit e5f0fe6): lp is now a function of the structure alone (fixed multi-start), and the code is Kraft-valid (constant flag, top 4/5 : 1/5, pointer mass). Sanity 80/80, classic 206/240 unchanged; only classic and sanity were rerun after the fix, other suites not.
+- **SVI** (graph-svi `notes/svi_graph.md`): never wins. Sanity+classic correctness 17/24 SVI alone, 23/24 SVI-init + MCMC, 24/24 plain MCMC. Linreg time to recovery is 110-3000x slower than the sampler, and it still misses 15-60% of true inputs at p = 500-1000; SVI alone finds the interaction in 0/20 seeds.
+- **Sampler check** (sampler-check `notes/sampler_check.md`): on tiny graphs no move shows a detailed-balance error (45 tests, max |z| 2.6, as expected under the null); the chain needs about 2x more draws than i.i.d. sampling. The caveat that mattered was in graph-v2's own target (lp depended on the first visit's constants), which is what fix A addresses.
+- **Theory** (sampler-check `notes/theory.md`): at fa6b1a6 the 2^-bits code failed Kraft as coded (fixed by fix B) and the honest name is two-part MDL / Bayesian model selection over EML programs; "Solomonoff" without a qualifier does not fit since the class is not universal.
+- **Deep search** (deep-search `notes/deep_search.md`): Bateman, Haldane, relativistic and Planck are score problems at N = 300 that flip to the truth by N = 1000-3000; competitive inhibition is a search problem. The coordinator also reported deep moves recovering 4 of 9 search misses and a fast-path memory fix; I could not find either in the pushed notes (the fast-path task is listed there as queued), so they are not reported here.
+
+## Where we lose
 Every (suite, case) where a baseline's recovery rate beats graph-v2's. Cause = majority class of the diagnosed misses in the score-gap notes: *search* (truth scores higher than the MAP, sampler missed it), *prior* / *likelihood* (the target prefers the MAP), *tie*, *out of grammar* (truth not scorable). Diagnosed: nine classic equations, autofe cells, Doppler, three wide equations, linreg p250 / p250_int.
 
 {t_lose}
