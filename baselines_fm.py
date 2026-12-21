@@ -4,6 +4,7 @@ usage: python baselines_fm.py fe TRUTH [METHODS] >> results/fm_autofe.jsonl     
        python baselines_fm.py classic [METHODS] >> results/fm_classic.jsonl      40 equations (bench_classic.data)
        python baselines_fm.py tab >> results/fm_tabpfn.jsonl                     in-distribution vs extrapolation R^2
        python baselines_fm.py ts >> results/fm_chronos.jsonl                     forecasting vs our learned ODE
+       python baselines_fm.py lin [METHODS] >> results/fm_linreg.jsonl           sparse linear regression p=100..1000 (bench_linreg)
        python baselines_fm.py table | plot
 Recovery criteria are the ones of bench_autofe.score_run (term-key set) and bench_classic.refit_sympy (refit floats)."""
 import os
@@ -176,8 +177,8 @@ def tabpfn(X, y):
     torch.set_num_threads(int(os.environ.get("TORCH_THREADS", 2)))
     m = TabPFNRegressor.create_default_for_version(ModelVersion.V2, device="cpu", ignore_pretraining_limits=True).fit(X, y); return m.predict
 
-def boxes(lo, hi, n, rng, ext):  # train: lower 60% of each side; test: upper 40%
-    lo, hi = np.asarray(lo, float), np.asarray(hi, float); cut = lo + .6 * (hi - lo)
+def boxes(lo, hi, n, rng, ext):  # train: lower 70% of each side; test: upper 30%
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float); cut = lo + .7 * (hi - lo)
     return rng.uniform(*((cut, hi) if ext else (lo, cut)), (n, len(lo)))
 
 def run_tab():
@@ -239,6 +240,57 @@ def run_ts(seeds=range(3), n=1000, noise=.01, npre=100):
         print(json.dumps(dict(system=name, seed=seed, eqs=[e["eq"] for e in fl], fit_secs=fit_s, T=T,
                               cont={k: errs(v, Zt, dt, T) for k, v in pred.items()}, newic={k: errs(v, Yt, dt, T) for k, v in newic.items()},
                               ex=dict(t=t[::5].tolist(), Z=Z[::5].tolist(), Zn=Zn[:n:5].tolist(), **{k: v[::5].tolist() for k, v in pred.items()}) if seed == 0 else None)), flush=True)
+
+# ---------------------------------------------------------------- sparse linear regression at scale (bench_linreg)
+LIN_BUDGET = int(os.environ.get("LIN_BUDGET", 300))  # wall seconds per fit for every search method (BMS, Operon, gplearn)
+def lin_operon(X, y, seed):
+    from pyoperon.sklearn import SymbolicRegressor
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,constant,variable", objectives=["r2", "length"], max_length=max(30, 4 * X.shape[1] // 10),
+                          optimizer_iterations=10, max_evaluations=10 ** 9, max_time=LIN_BUDGET, n_threads=1, random_state=seed).fit(X, y)
+    loc = {f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))}; return sp.sympify(o.get_model_string(o.model_, 8), locals=loc)
+
+def lin_gplearn(X, y, seed):  # no time limit in gplearn: warm-start generations until the wall budget is used
+    from gplearn.genetic import SymbolicRegressor
+    g = SymbolicRegressor(population_size=500, generations=1, function_set=("add", "sub", "mul", "div"), parsimony_coefficient=.01, warm_start=True, random_state=seed)
+    t0 = time.time(); k = 0
+    while time.time() - t0 < LIN_BUDGET: k += 1; g.set_params(generations=k); g.fit(X, y)
+    loc = {f"X{j}": s for j, s in enumerate(SYM(X.shape[1]))} | dict(add=lambda a, b: a + b, sub=lambda a, b: a - b, mul=lambda a, b: a * b, div=lambda a, b: a / b)
+    return sp.sympify(str(g._program), locals=loc)
+
+def lin_bms(X, y, seed):  # no Prior file exists for nv > 39: nv39/np39 prior used for all p (documented deviation)
+    sys.path[:0] = [BMS_DIR, BMS_DIR + "/Prior"]; from bms import BMS, available_priors
+    p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; pf = [q[3] for q in available_priors(BMS_DIR + "/Prior") if q[:2] == (39, 39)][0]
+    b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), variables=cols, npar=10, prior_par=pf, seed=seed, quiet=True)
+    b.sample(max_time=LIN_BUDGET, quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
+    loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
+    return sp.sympify(t.pr(show_pow=True), locals=loc)
+
+def lin_coef(e, p):  # coefficient vector over x_j; terms not linear in a single x_j are false positives (n_nl)
+    xs = SYM(p); bh = np.zeros(p); nl = 0
+    for m, c in sp.expand(e).as_coefficients_dict().items():
+        num, m = m.as_independent(*xs, as_Add=False)
+        if not m.free_symbols: continue
+        if m in xs: bh[xs.index(m)] += float(c * num)
+        else: nl += 1
+    return bh, nl
+
+def job_lin(a):
+    import bench_linreg as L; from sklearn.linear_model import LassoCV
+    m, p, seed = a; X, y, Xt, yt, beta = L.sim(p, seed); t = time.time(); nl = 0
+    if m == "lasso": bh = LassoCV(cv=5, n_jobs=1, random_state=seed).fit(X, y).coef_
+    elif m == "ols_oracle":
+        S = np.flatnonzero(beta); bh = np.zeros(p); bh[S] = np.linalg.lstsq(np.c_[np.ones(len(y)), X[:, S]], y, rcond=None)[0][1:]
+    else: e = dict(operon=lin_operon, gplearn=lin_gplearn, bms=lin_bms)[m](X, y, seed); bh, nl = lin_coef(e, p)
+    sc = L.score(beta, bh); sc["fp"] += nl; sc["n_nonlinear_terms"] = nl
+    r2 = float(1 - np.mean((yt - (Xt @ bh + np.mean(y - X @ bh))) ** 2) / np.var(yt))
+    return json.dumps(dict(p=p, seed=seed, method=m, secs=time.time() - t, budget=LIN_BUDGET if m in ("operon", "gplearn", "bms") else None, r2_test=r2, **sc))
+
+def run_lin(methods):
+    import multiprocessing as mp
+    done = {(r["method"], r["p"], r["seed"]) for r in load("results/fm_linreg.jsonl")}
+    jobs = [(m, p, s) for m in methods for p in (100, 500, 1000) for s in range(5) if (m, p, s) not in done]
+    with mp.get_context("spawn").Pool(int(os.environ.get("NPROC", 2))) as pool:
+        for line in pool.imap_unordered(job_lin, jobs): print(line, flush=True)
 
 # ---------------------------------------------------------------- tables and figure
 load = lambda f: [json.loads(l) for l in open(f)] if os.path.exists(f) else []
@@ -307,7 +359,7 @@ def plot():
     for k, (m, mk) in enumerate((("ours", "o"), ("tabpfn", "s"), ("operon", "^"), ("sisso", "v"))):
         g = [r for r in T if r["method"] == m]
         ax[1].scatter(cl([r["r2_in"] for r in g]), cl([r["r2_ext"] for r in g]), s=22, marker=mk, color=C4[k], alpha=.75, label=LABEL[m])
-    ax[1].plot([-1, 1], [-1, 1], c="gray", lw=.6, ls=":"); ax[1].set(xlabel="R² in-distribution (clipped at −1)", ylabel="R² extrapolation (train lower 60% of box, test upper 40%)")
+    ax[1].plot([-1, 1], [-1, 1], c="gray", lw=.6, ls=":"); ax[1].set(xlabel="R² in-distribution (clipped at −1)", ylabel="R² extrapolation (train lower 70% of box, test upper 30%)")
     ax[1].set_title("(b) every classic equation + autofe truth (p=5): TabPFN vs symbolic", fontsize=9); ax[1].legend(fontsize=7, frameon=False)
     S = load("results/fm_chronos.jsonl")
     for k, m in enumerate(("ours", "chronos_s1", "chronos_s5", "persistence")):
@@ -329,5 +381,6 @@ if __name__ == "__main__":
     if c in ("table", "plot", "run_tab", "run_ts"): globals()[c]()
     elif c == "fe": run_fe(sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else ["sisso", "autofeat", "operon", "bms"])
     elif c == "classic": run_classic(sys.argv[2].split(",") if len(sys.argv) > 2 else ["sisso", "autofeat", "operon"])
+    elif c == "lin": run_lin(sys.argv[2].split(",") if len(sys.argv) > 2 else ["lasso", "ols_oracle", "operon", "gplearn", "bms"])
     elif c == "tab": run_tab()
     elif c == "ts": run_ts()
