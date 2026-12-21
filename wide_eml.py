@@ -12,6 +12,7 @@ from scipy.optimize import least_squares
 from numpyro.infer import SVI, Trace_ELBO, autoguide
 jax.config.update("jax_enable_x64", True)
 EXPS = [-3, -2, -1.5, -1, -.5, .5, 1, 1.5, 2, 3]
+JOINT_EVIDENCE = False  # pde_ode.py sets True; False keeps the published wide-benchmark numbers reproducible
 rat_bits = lambda r: 1 + 2 * np.log2(abs(Fraction(r).numerator) + 1) + 2 * np.log2(Fraction(r).denominator)
 
 def ceml(l, r):
@@ -91,7 +92,7 @@ def screen(Phi, y, link, lp, B=200, smax=4, M=24, pilot=None):
         for S in beam:
             Q = np.linalg.qr(A[:, list(S)])[0]; r = r0 - Q @ (Q.T @ r0); R = A - Q @ (Q.T @ A)
             g = (R.T @ r) ** 2 / np.maximum((R ** 2).sum(0), 1e-12); g[list(S)] = -np.inf
-            new |= {tuple(sorted(S + (k,))) for k in np.argsort(-(g / (r @ r) * N / 2 + lp))[:20]}
+            new |= {tuple(sorted(S + (k,))) for k in np.argsort(-(g / (r @ r) * N / 2 + lp))[:min(20, K - len(S))]}
         new = list(new); beam = [new[i] for i in np.argsort(-approx_scores(A, r0, lp, new))[:B]]; sets += beam
     return sets + [S for s in range(3, smax + 1) for S in itertools.combinations(sorted(np.argsort(lp)[::-1][:M]), s)]
 
@@ -128,6 +129,12 @@ def exact(S, link, Phi, y, lp, max_combo=81):
         mu, bf, sf = fit_free(F, y, link, fixed); rss = np.sum((y - mu) ** 2)
         sk = np.std(transform(y, link)[0]) / np.std(F[:, [i for i in range(len(S)) if i not in fixed]], 0)  # prior sd of b
         cost = sum(rat_bits(r) for r in fixed.values()) * np.log(2) + np.sum(np.log1p(sk ** 2 / sf ** 2) / 2 + bf ** 2 / (2 * (sk ** 2 + sf ** 2)))
+        if JOINT_EVIDENCE and len(bf):  # exact Gaussian evidence with the joint LS covariance C (the line above uses diag C,
+            assert link == "id"         # which makes collinear extra columns cheap: they inflate the marginal sd's)
+            Mf = np.c_[np.ones(N), F[:, [i for i in range(len(S)) if i not in fixed]]]
+            C = rss / N * np.linalg.inv(Mf.T @ Mf)[1:, 1:]; Sk = np.diag(sk ** 2)
+            cost = sum(rat_bits(r) for r in fixed.values()) * np.log(2) + np.linalg.slogdet(np.eye(len(bf)) + Sk @ np.linalg.inv(C))[1] / 2 \
+                + bf @ np.linalg.solve(Sk + C, bf) / 2
         sc = -N / 2 * np.log(rss / N + 1e-300) - cost + lp[list(S)].sum() + np.log(.5)
         if np.isfinite(sc): out.append((sc, fixed, mu))
     return out

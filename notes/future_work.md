@@ -1,5 +1,14 @@
 # Future work (deferred items agreed with the user)
 
+**Status as of 2026-12-21.** In progress now:
+- i as a leaf, plus complex weights (complex_eml.py).
+- Rational snapping of fitted coefficients and exponents, with a bit cost (wide_eml.py).
+- Float constants at ½·log2 N bits.
+- Macro grammar = family-weighting layer (macro_eml.py).
+- Coupled ODEs and PDEs (pde_ode.py).
+- Depth bounds table (notes/depth_table.md, done).
+Deferred: everything else below, notably making rationals the *only* constants, with a formal code length and a Kraft check.
+
 ## 1. Constant prior: rationals with a code length (agreed 2026-12-21)
 - Constants are rationals p/q, plus named constants e, π, i. No free floats.
 - Code length of p/q: an Elias-style integer code, about log2|p| + log2 q + 2·log2 log2 bits. A max-denominator / bit-budget knob sets how complex a rational is allowed.
