@@ -1,0 +1,89 @@
+"""Checks of graph_eml.py v2, outside the headline path. usage: python check_v2.py check13 | mixcheck | kernelcheck | gap_pn | kraft > results/v2_NAME.jsonl"""
+import sys, numpy as np
+from scipy.special import logsumexp
+import graph_eml as G
+from bench_unified import emit, key
+x = ("x", 0); LNC = ("ln", ("sh", x))
+
+def check13():
+    """allometric, Michaelis-Menten, Arrhenius (bench_classic truths, 1% noise, seed 0): truth = pipeline's form; old = the old graph MCMC's MAP
+    (notes/single_graph_posterior.md). The old Michaelis-Menten MAP has two copies of ln(x + c): best over all pairs of grid starts."""
+    import bench_classic as BC
+    C = {"allometric 3.4 M^0.75": ((1, [("ln", x)]), (0, [("sqrt", x), x])), "Michaelis-Menten 2 S/(0.5 + S)": ((1, [("ln", ("sh", ("inv", x)))]), (0, [LNC, LNC])),
+         "Arrhenius 5 exp(-4/T)": ((1, [("inv", x)]), (0, [("ln", ("sh", ("cube", x)))]))}
+    for name, (tr, old) in C.items():
+        X, y, _, _ = BC.data(name, .01, 0); m = G.Model(X, y); a = m.state(tr[0], [(e, None) for e in tr[1]]); V = [th for _, th in G.variants(LNC, X)]
+        lo = max(m.fit(0, (LNC, LNC), np.r_[t1, t2])[0] for t1 in V for t2 in V if t1 < t2) + m.lprior(0, (LNC, LNC)) if old[1][0] == LNC else m.state(old[0], [(e, None) for e in old[1]]).lp
+        emit(dict(suite="check13", target=name, truth_lp=round(a.lp, 2), old_map_lp=round(lo, 2), truth_minus_old=round(a.lp - lo, 2), truth_fit=a.v.tolist()))
+        assert a.lp > lo, name
+
+def mixcheck(sweeps=1500, chains=8):
+    """MH exactness: 8 cold chains (4 from the screen's best state, 4 from the empty graph), pooled visits after burn-in vs the posterior mass among all scored structures."""
+    import bench_classic as BC
+    rng = np.random.default_rng(0); Xl = rng.standard_normal((60, 3)); P = {"linear p=3, weak signal": (Xl, 1 + .35 * Xl[:, 0] + .25 * Xl[:, 1] + rng.standard_normal(60))}
+    X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); P["Michaelis-Menten, N=40, 5% noise"] = (X, y)
+    for name, (X, y) in P.items():
+        m, tr = G.run(X, y, chains=chains, betas=(1.,), sweeps=sweeps, steps=5); h = [s for t in tr for s in t[sweeps // 5:]]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
+        top = sorted(m.cache.values(), key=lambda s: -s.lp)[:6]; fr = [h.count(s) / len(h) for s in top]; ms = [float(np.exp(s.lp - Z)) for s in top]; per = [[t[sweeps // 5:].count(s) / (sweeps - sweeps // 5) for s in top[:2]] for t in tr]
+        sh = float(np.max(np.abs(np.array(fr) / sum(fr) - np.array(ms) / sum(ms))))  # shares among the 6: mass is normalised over scored structures only, visits also go to others
+        emit(dict(suite="mixcheck", problem=name, states=[key(s) for s in top], visit=np.round(fr, 3).tolist(), mass=np.round(ms, 3).tolist(), max_abs_diff=round(max(abs(a - b) for a, b in zip(fr, ms)), 3),
+                  max_share_diff=round(sh, 3), per_chain_top2=np.round(per, 2).tolist(), n_scored=len(m.cache), acc=m.acc))
+        assert sh < .05, (name, fr, ms)
+
+def kernelcheck(n=20000):
+    """Proposal ratios: from a state x propose n times with each move (nothing accepted); for the most proposed x' propose n times back.
+    The log ratio the move reports must equal log(freq(x' -> x) / freq(x -> x')). (block reaches a state by several paths, each with its own ratio: range shown.)"""
+    import bench_classic as BC, collections
+    X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); m = G.Model(X, y); m.build(); ln = ("ln", x)
+    class Rec(G.Chain):
+        def mh(s, st2, lq): s.log.append((st2, lq))
+    def props(st, mv, seed):
+        ch = Rec(st, 1., seed); ch.log = []; [getattr(m, mv)(ch) for _ in range(n)]; c = collections.Counter(s for s, _ in ch.log); return {s: (c[s] / n, [l for s2, l in ch.log if s2 is s]) for s in c}
+    for mv in G.MOVES:
+        x0 = m.state(0, [(ln, None)] + [(x, None)] * (mv == "block")); P = props(x0, mv, 1)
+        for x2 in sorted([s for s in P if s is not x0 and np.isfinite(s.lev)], key=lambda s: -P[s][0])[:4]:
+            Q = props(x2, mv, 2); emp = float(np.log(Q[x0][0] / P[x2][0])); used = (min(P[x2][1]), max(P[x2][1])); se = float(np.sqrt(1 / (n * Q[x0][0]) + 1 / (n * P[x2][0])))
+            emit(dict(suite="kernelcheck", move=mv, x=key(x0), x2=key(x2), q_fwd=round(P[x2][0], 4), q_rev=round(Q[x0][0], 4), log_ratio_empirical=round(emp, 3), log_ratio_used=np.round(used, 3).tolist(), se=round(se, 3)))
+            assert used[0] - 4 * se - 1e-9 <= emp <= used[1] + 4 * se + 1e-9, (mv, key(x2), emp, used, se)
+
+def gap_pn():
+    """p > n with one interaction (bench_linreg, N = 50): exact log posterior of the true graph (5 inputs + the product) vs the reported MAP, the empty graph and the main effects alone."""
+    import json, bench_linreg as BL
+    rows = {(r["regime"], r["seed"]): r for r in map(json.loads, open("results/v2_linreg.jsonl"))}
+    for name, seed in [(n, s) for n in ("p500_n50_int", "p1000_n50_int") for s in range(5)]:
+        X, y, _, _, beta, g = BL.sim(seed=seed, **BL.REGIMES[name]); m = G.Model(X, y); T = [(("x", int(j)), None) for j in np.flatnonzero(beta)]
+        e, a, b = m.state(0, []), m.state(0, T), m.state(0, T + [(G.canon(("mul", ("x", g[0]), ("x", g[1]))), None)]); r = rows[name, seed]
+        emit(dict(suite="gap_pn", regime=name, seed=seed, map_lp=r["lp"], map_K=r["K"], empty_lp=round(e.lp, 1), main_effects_lp=round(a.lp, 1), truth_lp=round(b.lp, 1), truth_minus_map=round(b.lp - r["lp"], 1)))
+
+def deepcheck(steps=40000):
+    """graph_eml.deep on a tiny space (p = 1, N = 40, unaries exp / ln, <= 3 nodes per root, <= 2 roots), closed under the move by enumeration: (1) qto() (summed label
+    weights) equals the proposal's actual distribution over states; (2) the exact transition matrix of the deep kernel is in detailed balance with the posterior."""
+    G.UN, G.NMAX, G.KMAX = ["exp", "ln"], 3, 2; G.table.cache_clear(); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
+    m = G.Model(X, np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40)); m.build(level=0); S, Q, todo = {}, {}, [m.state(0, [])]
+    while todo:
+        x = todo.pop()
+        if x in S: continue
+        S[x] = len(S); T = G.table(m, x); w = G.lw(T, 1.); w = np.exp(w - logsumexp(w)); Q[x] = {}
+        for i in np.flatnonzero(w > 0): z = m.state(x.top, G.build(T, i)); Q[x][z] = Q[x].get(z, 0) + w[i]
+        todo += [z for z in Q[x] if z.lev > -G.INF]
+    pi = np.array([x.lp for x in S]); pi = np.exp(pi - logsumexp(pi)); P = np.zeros((len(S), len(S))); nq = 0
+    for x, i in S.items():
+        for z, q in Q[x].items():
+            if z in S and z is not x: nq += 1; assert abs(np.exp(G.qto(x, G.table(m, x), z, 1.)) - q) < 1e-9 * q; P[i, S[z]] = q * min(1, pi[S[z]] * Q[z].get(x, 0) / (pi[i] * q))
+    P[np.diag_indices(len(S))] = 1 - P.sum(1); fl = pi[:, None] * P; db = np.abs(fl - fl.T).max()
+    ch = G.Chain(m.state(0, []), 1., 0); ch.mv = "deep"; cnt = np.zeros(len(S))  # the real kernel (two-stage accept included): visit frequencies vs pi
+    for _ in range(steps): m.deep(ch); cnt[S[ch.st]] += 1
+    emit(dict(suite="deepcheck", states=len(S), state_pairs=nq, max_db_violation=db, max_stationarity_violation=np.abs(pi @ P - pi).max(), steps=steps, max_visit_minus_pi=np.abs(cnt / steps - pi).max()))
+    assert db < 1e-12 and P.min() >= -1e-12 and np.abs(cnt / steps - pi).max() < .02
+
+def kraft():
+    """(B) The code is a prefix code: per-node symbol sum <= 1 (rationals summed to 3000), top sum = 1, K sum = 1. (A) lp is a function of the structure: two fresh models, different visit orders."""
+    import bench_classic as BC, math
+    R = sum(2. ** -G.rat_bits(G.Fraction(sg * n, d)) for n in range(1, 3000) for d in range(1, 3000 // n + 1) if math.gcd(n, d) == 1 for sg in (1, -1)); assert R <= 1.061, R
+    const = 2. ** -G.CF + 2. ** -G.CR * R; node = (.75 + .5 + G.ZOP - (1 - const) * (2. ** -G.BITS["sc"] + 2. ** -G.BITS["sh"])) / 2 ** G.LZ; top = (1 + .25) / 1.25
+    assert const <= 1 and node <= 1 and abs(top - 1) < 1e-12, (const, node, top)
+    X, y, _, _ = BC.data("damped exp(-0.3 t) cos(2 t)", .05, 0); S = [(0, [(("sin", ("sc", x)), None)]), (0, [(("exp", ("sc", x)), None), (x, None)]), (1, [(LNC, None)]), (0, [(("exp", ("sc", x)), None)] * 2)]
+    a, b = G.Model(X, y), G.Model(X, y); b.build(); la = [a.state(*t).lp for t in S]; lb = [b.state(t, [(e, (9.9,) * G.nth(e)) for e, _ in it]).lp for t, it in S[::-1]][::-1]
+    emit(dict(suite="kraft", rational_sum=R, constant_sum=const, node_sum=node, top_sum=top, lp_first=la, lp_other_order_and_starts=lb)); assert la == lb, (la, lb)
+
+if __name__ == "__main__": globals()[sys.argv[1]]()

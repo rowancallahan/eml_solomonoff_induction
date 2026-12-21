@@ -6,14 +6,6 @@
 {"suite": "kernelcheck", "move": "block", "x": "ln(x1) + x1", "x2": "exp(x1) + ln(x1) + x1", "q_fwd": 0.0587, "q_rev": 0.1948, "log_ratio_empirical": 1.199, "log_ratio_used": [1.074, 1.419], "se": 0.033}
 {"suite": "kernelcheck", "move": "block", "x": "ln(x1) + x1", "x2": "ln(x1) + sq(x1) + x1", "q_fwd": 0.0358, "q_rev": 0.1935, "log_ratio_empirical": 1.688, "log_ratio_used": [1.635, 1.98], "se": 0.041}
 {"suite": "kernelcheck", "move": "block", "x": "ln(x1) + x1", "x2": "ln(x1) + sin(x1) + x1", "q_fwd": 0.0321, "q_rev": 0.1935, "log_ratio_empirical": 1.795, "log_ratio_used": [1.713, 2.058], "se": 0.043}
-{"suite": "kernelcheck", "move": "screen", "x": "ln(x1)", "x2": "ln(x1) + x1", "q_fwd": 0.0926, "q_rev": 0.612, "log_ratio_empirical": 1.888, "log_ratio_used": [1.895, 1.895], "se": 0.025}
-{"suite": "kernelcheck", "move": "screen", "x": "ln(x1)", "x2": "exp: ", "q_fwd": 0.0532, "q_rev": 0.612, "log_ratio_empirical": 2.444, "log_ratio_used": [2.511, 2.511], "se": 0.032}
-{"suite": "kernelcheck", "move": "screen", "x": "ln(x1)", "x2": "", "q_fwd": 0.049, "q_rev": 0.612, "log_ratio_empirical": 2.526, "log_ratio_used": [2.511, 2.511], "se": 0.033}
-{"suite": "kernelcheck", "move": "screen", "x": "ln(x1)", "x2": "exp: sqrt(inv(x1))", "q_fwd": 0.0157, "q_rev": 0.612, "log_ratio_empirical": 3.663, "log_ratio_used": [3.673, 3.673], "se": 0.057}
-{"suite": "kernelcheck", "move": "indep", "x": "ln(x1)", "x2": "", "q_fwd": 0.336, "q_rev": 0.2535, "log_ratio_empirical": -0.282, "log_ratio_used": [-0.28, -0.28], "se": 0.019}
-{"suite": "kernelcheck", "move": "indep", "x": "ln(x1)", "x2": "ln(x1) + x1", "q_fwd": 0.0089, "q_rev": 0.1639, "log_ratio_empirical": 2.913, "log_ratio_used": [2.953, 2.953], "se": 0.077}
-{"suite": "kernelcheck", "move": "indep", "x": "ln(x1)", "x2": "x1", "q_fwd": 0.0086, "q_rev": 0.2514, "log_ratio_empirical": 3.381, "log_ratio_used": [3.366, 3.366], "se": 0.078}
-{"suite": "kernelcheck", "move": "indep", "x": "ln(x1)", "x2": "ln((c + x1)) + ln(x1)", "q_fwd": 0.006, "q_rev": 0.165, "log_ratio_empirical": 3.314, "log_ratio_used": [3.51, 3.51], "se": 0.093}
 {"suite": "kernelcheck", "move": "edit", "x": "ln(x1)", "x2": "x1", "q_fwd": 0.0641, "q_rev": 0.0085, "log_ratio_empirical": -2.02, "log_ratio_used": [-2.037, -2.037], "se": 0.082}
 {"suite": "kernelcheck", "move": "edit", "x": "ln(x1)", "x2": "ln((c + x1))", "q_fwd": 0.0052, "q_rev": 0.0466, "log_ratio_empirical": 2.192, "log_ratio_used": [2.324, 2.324], "se": 0.103}
 {"suite": "kernelcheck", "move": "edit", "x": "ln(x1)", "x2": "sq(x1)", "q_fwd": 0.0042, "q_rev": 0.0043, "log_ratio_empirical": 0.047, "log_ratio_used": [0.347, 0.347], "se": 0.153}
