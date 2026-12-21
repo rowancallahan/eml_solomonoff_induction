@@ -118,7 +118,9 @@ def fit(X, y, fam="gaussian", T=20, polish=3, kmax=2, top=20):
             C = np.array([S for S in allS if len(S) == k], int).reshape(sum(len(S) == k for S in allS), k); I = np.c_[np.tile(np.arange(p), (len(C), 1)), p + C]
             sc.append(np.where(st0["ok"][I].all(1), lev(st0, rss(st0, I), I.shape[1]), -np.inf))
         sc = np.concatenate(sc) + np.array([lp_S([Lb[i] for i in S], kmax) for S in allS])
-        for S in {T_ for i in np.argsort(-sc)[:T] for r in range(len(allS[i]) + 1) for T_ in itertools.combinations(allS[i], r)}: evaluate(S)  # + subsets
+        strat = [max((i for i in range(K) if Lb[i]["kind"] == "exp" and Lb[i]["v"] == (j,)), key=lambda i: sc[1 + i], default=None) for j in range(p)]  # best grid rate per variable (rates are refined in evaluate)
+        cand = {allS[i] for i in np.argsort(-sc)[:T]} | {(i,) for i in strat if i is not None}  # stratified: no exp variable is lost to the screen's noisy ranking
+        for S in {T_ for S_ in cand for r in range(len(S_) + 1) for T_ in itertools.combinations(S_, r)}: evaluate(S)  # + subsets
         for _ in range(3):  # 1-swap polish around the best `polish` sets (screened in their own expansion)
             n0 = len(done)
             for st, ss, S, _ in sorted(done.values(), key=lambda d: -d[3])[:polish]:

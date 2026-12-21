@@ -74,3 +74,16 @@ false special term in MAP (linear + control, 160 runs): ours 0.000, lasso 1.000,
 | 6 | 0.35 / 0.05 | 0.35 / 0.00 | 0.90 / 0.00 |
 
   A 6-bit discount helps on the hard subset and keeps control at 0 false specials. Not adopted as default: this is a prior tuned on the benchmark's own exp truths, single-exp-sat, p=10 and the full 80-run grids were not rerun, and a discount of this size means a free-rate exp costs about as much as `ln x`. Needs a full rerun (all 10 truths) before changing the default.
+
+## Search misses (17 runs where the true set was never scored) and graph-v2 harness
+Cause: the screen ranks every (S, rate-grid) candidate with the full block and evaluates only the top T=20; at low SNR / N=200 / p=10 the true exp(c·x_j) sits at rank 37-49
+(grid rates -0.5, -1 vs true -0.7 are too coarse to separate it from noise), so it is never rate-refined or block-enumerated. Not a prior or Laplace issue.
+Fix (`autofe.py`, `strat`): also evaluate the best-screened grid rate of every exp variable (<= p extra S; `evaluate` refines the rate). As an MCMC proposal this is an
+independence proposal q(S) = 1/2 softmax(screen score) + 1/2 uniform over variables' best-screened exp singletons; the mixture density is evaluated in the MH ratio,
+so the ratio stays exact (same screen-as-mixture structure graph-v2 already uses).
+Before / after (full 80 runs): true set never scored 17 -> 0 (lin+exp 15 -> 0, single-exp-sat 2 -> 0); exact lin+exp 0.05 -> 0.05, single-exp 0.31 -> 0.31, single-exp-sat 0.66 -> 0.68;
+false special 0.475 / 0.69 / 0.34 -> 0.475 / 0.69 / 0.33; control exact 0.93, false special 0.00 unchanged; median s/run 6.2 / 7.4 / 7.6 vs 3.9 / 4.2 / 4.2 (control 3.1 -> 3.9).
+So the misses were real but not what limits exp recovery: those runs lose to a near-equivalent model (see above), now scored with a finite gap.
+graph-v2 check: origin/graph-v2 only ran 21 autofe rows on its own older simulator (results/unified_autofe.jsonl, p=5, N=1000, SNR 10), so it cannot be compared on these 17;
+the harness below can run it on them.
+`v2_autofe.py`: runs graph-v2 (`V2_DIR` = checkout of the stable commit) on this simulator and the same 800-run grid, rows to results/v2_autofe800.jsonl (key `v2`); smoke-tested on one row.
