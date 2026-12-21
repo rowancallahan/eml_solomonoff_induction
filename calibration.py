@@ -154,7 +154,9 @@ def const():
 
 
 # ---------------------------------------------------------------- sparse linear regimes (bench_linreg + a weak-signal regime)
-LIN = {"p=100 (N=2000, SNR 10)": (100, 600, 200), "p=500": (500, 600, 100), "p=1000": (1000, 1200, 100), "weak p=100 (N=200, |beta| in .1-.5, sd 1)": (100, 2000, 200)}
+LIN = {"p=100 (N=2000, SNR 10)": (100, 600, 200, "bbp"), "p=500": (500, 600, 100, "bbp"), "p=1000": (1000, 1200, 100, "bbp"), "weak p=100 (N=200, |beta| in .1-.5, sd 1)": (100, 2000, 200, "bbp"),
+       "weak, BB(1,1) support prior": (100, 2000, 200, "bb"), "weak, Poisson(1) support prior (graph default)": (100, 2000, 200, "poisson"),
+       "weak, BB(1,1) + local empirical-Bayes g": (100, 2000, 200, "bb+eb")}
 def simlin(reg, seed):
     import bench_linreg as B
     if not reg.startswith("weak"): return B.sim(LIN[reg][0], seed)
@@ -165,13 +167,18 @@ def linone(args):
     """Intervals for all p coefficients and for predictions. sel_*: conditional on the median-probability support (excluded coefficients
     are a point mass at 0); bma_*: mixture over the supports visited by the sampler (one exact draw per chain state)."""
     from linreg_mcmc import Lin
-    reg, seed = args; p, T, _ = LIN[reg]; X, y, Xt, yt, beta = simlin(reg, seed); n = len(y); rng = np.random.default_rng([seed, 5]); t0 = time.time()
-    Ss = [tuple(S) for S in Lin(X, y, "bbp", seed=seed).run(T)[0][T // 2:]]; secs = time.time() - t0; pip = np.zeros(p)
+    reg, seed = args; p, T, _, prior = LIN[reg]; X, y, Xt, yt, beta = simlin(reg, seed); n = len(y); rng = np.random.default_rng([seed, 5]); t0 = time.time()
+    geb = lambda R, K, yy: np.maximum(R / K / ((yy - R) / (n - 1 - K)) - 1, 1e-9)  # local empirical Bayes: g maximising the evidence of each support
+    class LinEB(Lin):
+        def lev(s, R, K): g = geb(R, K, s.yy); return s.c0 + (n - 1 - K) / 2 * np.log1p(g) - (n - 1) / 2 * np.log1p(g * (1 - R / s.yy))
+    eb = prior.endswith("+eb"); Ss = [tuple(S) for S in (LinEB if eb else Lin)(X, y, prior.split("+")[0], seed=seed).run(T)[0][T // 2:]]; secs = time.time() - t0; pip = np.zeros(p)
     for S in Ss: pip[list(S)] += 1 / len(Ss)
     Xt = Xt[:50]; sig = np.std(y - 1 - X @ beta)  # noise sd (realised)
     tests = [(Xt, 1 + Xt @ beta, 1 + Xt @ beta + sig * rng.standard_normal(50)), (3 * Xt, 1 + 3 * Xt @ beta, 1 + 3 * Xt @ beta + sig * rng.standard_normal(50))]
     def draws(S, g, k):  # k exact draws of (coefficient vector, intercept, sigma) given support S
-        S = list(S); m, V, s2, dof, Fm = lin(X[:, S].T, y, g); sg = np.sqrt(dof * s2 / rng.chisquare(dof, k)); b = np.zeros((k, p))
+        S = list(S); m, V, s2, dof, Fm = lin(X[:, S].T, y, np.inf)
+        if g == n and eb: g = geb((y - y.mean()) @ (y - y.mean()) - s2 * dof, len(S), (y - y.mean()) @ (y - y.mean()))
+        m, V, s2, dof, Fm = lin(X[:, S].T, y, g); sg = np.sqrt(dof * s2 / rng.chisquare(dof, k)); b = np.zeros((k, p))
         b[:, S] = m + sg[:, None] * (rng.standard_normal((k, len(S))) @ np.linalg.cholesky(V).T); return b, y.mean() - b[:, S] @ Fm + sg / np.sqrt(n) * rng.standard_normal(k), sg
     sel = tuple(np.flatnonzero(pip > .5)); uniq = {S: Ss.count(S) for S in set(Ss)}; top = max(uniq, key=uniq.get); o = {}
     for m, g, sup in (("sel_gN", n, {sel: 1000}), ("sel_ref", np.inf, {sel: 1000}), ("bma_gN", n, uniq), ("bma_ref", np.inf, uniq)):
@@ -192,9 +199,9 @@ def linone(args):
         pw.append([float(np.median(2 * tq * so * np.sqrt(u))) / (2 * 1.645 * sig) for u in (v, 1 + v)])
     row["m"]["full_ols"] = dict(nz=c[nz].mean(), zero=c[~nz].mean(), w=float(np.median(2 * tq * sdb[nz])), pred=pr, pw=pw); return row
 
-def linear():
-    with Pool(4) as pool, open("results/calib_linear.jsonl", "w") as f:
-        for r in pool.imap(linone, [(reg, s) for reg in LIN for s in range(LIN[reg][2])], chunksize=1): f.write(json.dumps(r, default=float) + "\n"); f.flush()
+def linear(*regs):  # no arguments: all regimes (rewrites the file); with regime names: append those
+    with Pool(4) as pool, open("results/calib_linear.jsonl", "a" if regs else "w") as f:
+        for r in pool.imap(linone, [(reg, s) for reg in (regs or LIN) for s in range(LIN[reg][2])], chunksize=1): f.write(json.dumps(r, default=float) + "\n"); f.flush()
 
 # ---------------------------------------------------------------- structure search: mass vs recovery, MAP vs structure-averaged predictions
 STRUCT = ("kinetic m v^2/2", "sin x", "pendulum 2pi sqrt(L/g)", "x^2 + y^2", "Hill n=2 1.5 S^2/(1 + S^2)", "Henderson-Hasselbalch 4.76 + log10(A/HA)")
