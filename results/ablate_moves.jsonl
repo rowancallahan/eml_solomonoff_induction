@@ -105,3 +105,5 @@
 {"group": "moves", "config": "-gibbs", "kind": "classic", "target": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "seed": 2, "recovered": false, "key": "div(x1, add(x1, x2)) + ln(add(x2, sq(x1))) + ln(x2 + c) + x1", "fam": "gaussian", "secs": 36.7}
 {"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 0, "recovered": false, "key": "ln(add(inv(x1), exp(x1))) + x1", "fam": "lognormal", "secs": 46.4}
 {"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 1, "recovered": false, "key": "ln(exp(x1) + c) + x1", "fam": "lognormal", "secs": 47.9}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "seed": 2, "recovered": false, "key": "ln(x1 + c) + ln(x1) + x1", "fam": "lognormal", "secs": 55.3}
+{"group": "moves", "config": "-gibbs", "kind": "classic", "target": "gravity G m1 m2/r^2", "seed": 0, "recovered": false, "key": "ln(add(c*x3, mul(x1, x2))) + ln(x3)", "fam": "lognormal", "secs": 44.2}
