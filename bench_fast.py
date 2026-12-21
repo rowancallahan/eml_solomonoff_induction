@@ -31,5 +31,15 @@ def fullcheck(names=None, seeds=(0,)):
         emit(dict(suite="fullcheck", regime=name, seed=seed, fast_key=key(bf)[:200], full_key=key(b2)[:200], same_map=key(bf) == key(b2), full_minus_fast_lp=round(b2.lp - bf.lp, 2),
                   added_mass=float(np.exp(lz(new) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if new else 0., added_deep_mass=float(np.exp(lz(dn) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if (dn := [s for s in new if not all(map(G.shallow, s.trees))]) else 0., deep_mass_estimate=mf.deep_mass, fast_secs=round(tf, 1), full_secs=round(time.time() - t - tf, 1)))
 
+def gap(deep="0"):
+    """The 9 search misses of graph-ablation notes/score_gap_other.md (truth not in the pool): wide abs noise normal(th; sig) / G m1 m2 (1/r2 - 1/r1) seeds 0-2,
+    Coulomb seeds 0, 1; classic Doppler 5% seed 2. deep = "1": deep moves in the expanded phase."""
+    import bench_wide as BW, bench_classic as BC, deep_moves as DM
+    W = [("I.6.2 normal(th; sig)", s) for s in (0, 1, 2)] + [("I.13.12 G m1 m2 (1/r2 - 1/r1)", s) for s in (0, 1, 2)] + [("I.12.2 Coulomb q1 q2/(4 pi eps r^2)", s) for s in (0, 1)]
+    kw = dict(mv=DM.MOVES) if deep[0] == "1" else {}
+    for name, seed in shard(W + [("Doppler f0 c/(c - v)", 2)]):
+        if "Doppler" in name: X, y, Xg, fg = BC.data(name, .05, seed); row("gap", X, y, "normal", Xg, fg, 1e-6, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
+        else: X, y, Xg, fg = BW.data(name, "abs", seed); row("gap", X, y, "normal", Xg, fg, 1e-8, dict(target=name, seed=seed, deep=deep[0]), seed=seed, **kw)
+
 if __name__ == "__main__":
     globals()[sys.argv[1]](*([sys.argv[2:]] if len(sys.argv) > 2 else []))
