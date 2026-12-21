@@ -86,3 +86,7 @@ Deferred: everything else below, notably making rationals the *only* constants, 
    transformers, SINDy variants, Bayesian variable selection packages, GAMs / EBMs for regression).
 4. Short literature read on what the combination (exact formula + calibrated posterior + universal approximation) buys over
    each line of prior work; feeds the blog post.
+
+## Speed (owner, 2026-12-21; later)
+- First, speed up inference at the same quality: same posterior, cheaper moves and scoring, warm starts, fewer redundant proposals, vectorised lstsq, early stopping on chain agreement.
+- Optional "fast mode" for mostly-linear data: start with the linear/interaction sampler (graph-linear) and only expand to deeper EML subgraphs when the evidence justifies it. If it also biases toward simpler or linear equations, that is a different prior and must be declared as a separate named prior with fixed codes, never mixed into the headline numbers silently.
