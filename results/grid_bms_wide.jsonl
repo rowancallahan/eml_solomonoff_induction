@@ -1,0 +1,8 @@
+{"suite": "wide", "case": "x^2|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^2|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^2|rel", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^2|abs", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^2|abs", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^2|abs", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
+{"suite": "wide", "case": "x^3|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "x^3|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
