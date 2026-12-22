@@ -361,6 +361,13 @@ The linreg count is support only, for every method: exactly the true inputs and 
 - By separate coefficients Operon passes pysr_pick; first place is the same in every reading.
 - SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
 
+## Rule for the next column, fixed before its run
+Decided by the coordinating session, committed here before the first row exists:
+
+> OUR COLUMN = the equation WITHOUT the intercept test: that is the settled default, and the owner hasn't approved the optional intercept. The one with the test is a side number on every suite. The only thing that can swap them is an explicit yes from the owner before the first grid row is read by anyone; after that the column is fixed whatever the numbers say.
+
+Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `eq_ic.solved` (side number). Seeds >= 900,000 stay off limits, with one recorded exception given by the coordinating session: grading the new rows of the suite breadth on 960,000-960,095.
+
 ## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
 `audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:
 - B fails mark 3 only: near, error in range +4.07% (limit +2%); beyond -2.71%. One draw of 48 causes it (764040, 0.0018 -> 0.0024). Mark 2 passes exactly at its limit (right -1).
