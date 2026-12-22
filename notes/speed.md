@@ -223,6 +223,9 @@ In the score (fit returns -inf), against no condition (`results/speed/box/`):
 
 The condition in the score changes the path in about half of these runs, in both directions (the formulas lost are finite on the box themselves; pole states were stepping stones).
 
+Decision (coordinator): selection only (3964542). The posterior is conditioned on "finite on the box of the training inputs"; the sampler visits the wider space, and answer, logZ and mass use only the finite set. `Model.finite()` is the one place; `bench_unified.fit1` asserts the reported equation is finite.
+Verified: sanity 80 / 80 same MAP and lp, 80 recovered; classic seed 0: 80 / 80 same generating-noise MAP, recovered 72 = 72, rule 71 = 71, one rule MAP changed (centripetal 0.01 seed 0: the MAP with the pole at x3 = e is replaced by a pole-free one, 0 non-finite of 2000 points, relative MSE 2e-4, still not exact). `results/speed/box/selection_*.jsonl`.
+
 ## 9c. 600 s and p > n
 
 The 31 former no-answer runs at 600 s reference (0de6748): 31 / 31 answers, 18 exact (120 s: 16), longest 557.9 s, peak RSS 7.3 GB. 7 runs had to be repeated two at a time: four fits of up to 7 GB side by side were killed by the 15 GB container (the batch runner now sets max_gb = total / fits).
