@@ -595,7 +595,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined | operon | level (5:12, p 0.14) | behind (0.0013 [0.00028, 0.0026]) | level (0.056 [-0.018, 0.13]) |
 | srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
-| srbench0 | combined | sissopp | ahead (13:0, p 0.00024) | - | - |
+| srbench0 | combined | sissopp | ahead (13:0, p 0.00024) | ahead (-0.041 [-0.074, -0.016]) | ahead (-0.089 [-0.18, -0.0057]) |
 | srbench0 | v2_600 | bms_600 | level (9:5, p 0.42) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | v2_600 | pysr_600 | level (4:11, p 0.12) | - | - |
