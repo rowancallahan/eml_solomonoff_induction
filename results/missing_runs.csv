@@ -1351,35 +1351,27 @@ wide,Gaussian exp(-x^2/2)|rel,1,autofeat
 wide,Gaussian exp(-x^2/2)|rel,2,operon
 wide,Gaussian exp(-x^2/2)|rel,2,sindy
 wide,Gaussian exp(-x^2/2)|rel,2,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,0,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,0,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,0,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,0,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,2,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,2,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,2,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,2,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,0,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,0,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,0,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,0,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,2,pysr
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,2,operon
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,2,sindy
 wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,2,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,autofeat
@@ -1387,15 +1379,12 @@ wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,autofeat
@@ -1447,15 +1436,12 @@ wide,I.34.8 q v B/p|rel,2,pysr
 wide,I.34.8 q v B/p|rel,2,operon
 wide,I.34.8 q v B/p|rel,2,sindy
 wide,I.34.8 q v B/p|rel,2,autofeat
-wide,I.6.2 normal(th; sig)|abs,0,pysr
 wide,I.6.2 normal(th; sig)|abs,0,operon
 wide,I.6.2 normal(th; sig)|abs,0,sindy
 wide,I.6.2 normal(th; sig)|abs,0,autofeat
-wide,I.6.2 normal(th; sig)|abs,1,pysr
 wide,I.6.2 normal(th; sig)|abs,1,operon
 wide,I.6.2 normal(th; sig)|abs,1,sindy
 wide,I.6.2 normal(th; sig)|abs,1,autofeat
-wide,I.6.2 normal(th; sig)|abs,2,pysr
 wide,I.6.2 normal(th; sig)|abs,2,operon
 wide,I.6.2 normal(th; sig)|abs,2,sindy
 wide,I.6.2 normal(th; sig)|abs,2,autofeat
@@ -1465,7 +1451,6 @@ wide,I.6.2 normal(th; sig)|rel,0,autofeat
 wide,I.6.2 normal(th; sig)|rel,1,operon
 wide,I.6.2 normal(th; sig)|rel,1,sindy
 wide,I.6.2 normal(th; sig)|rel,1,autofeat
-wide,I.6.2 normal(th; sig)|rel,2,pysr
 wide,I.6.2 normal(th; sig)|rel,2,operon
 wide,I.6.2 normal(th; sig)|rel,2,sindy
 wide,I.6.2 normal(th; sig)|rel,2,autofeat
@@ -1487,28 +1472,22 @@ wide,KE m v^2/2|rel,1,autofeat
 wide,KE m v^2/2|rel,2,operon
 wide,KE m v^2/2|rel,2,sindy
 wide,KE m v^2/2|rel,2,autofeat
-wide,KE+PE m v^2/2 + m g h|abs,0,pysr
 wide,KE+PE m v^2/2 + m g h|abs,0,operon
 wide,KE+PE m v^2/2 + m g h|abs,0,gplearn
 wide,KE+PE m v^2/2 + m g h|abs,0,sindy
 wide,KE+PE m v^2/2 + m g h|abs,0,autofeat
-wide,KE+PE m v^2/2 + m g h|abs,1,pysr
 wide,KE+PE m v^2/2 + m g h|abs,1,operon
 wide,KE+PE m v^2/2 + m g h|abs,1,sindy
 wide,KE+PE m v^2/2 + m g h|abs,1,autofeat
-wide,KE+PE m v^2/2 + m g h|abs,2,pysr
 wide,KE+PE m v^2/2 + m g h|abs,2,operon
 wide,KE+PE m v^2/2 + m g h|abs,2,sindy
 wide,KE+PE m v^2/2 + m g h|abs,2,autofeat
-wide,KE+PE m v^2/2 + m g h|rel,0,pysr
 wide,KE+PE m v^2/2 + m g h|rel,0,operon
 wide,KE+PE m v^2/2 + m g h|rel,0,sindy
 wide,KE+PE m v^2/2 + m g h|rel,0,autofeat
-wide,KE+PE m v^2/2 + m g h|rel,1,pysr
 wide,KE+PE m v^2/2 + m g h|rel,1,operon
 wide,KE+PE m v^2/2 + m g h|rel,1,sindy
 wide,KE+PE m v^2/2 + m g h|rel,1,autofeat
-wide,KE+PE m v^2/2 + m g h|rel,2,pysr
 wide,KE+PE m v^2/2 + m g h|rel,2,operon
 wide,KE+PE m v^2/2 + m g h|rel,2,sindy
 wide,KE+PE m v^2/2 + m g h|rel,2,autofeat
@@ -1530,53 +1509,41 @@ wide,Kepler 2 a^1.5|rel,1,autofeat
 wide,Kepler 2 a^1.5|rel,2,operon
 wide,Kepler 2 a^1.5|rel,2,sindy
 wide,Kepler 2 a^1.5|rel,2,autofeat
-wide,gravity G m1 m2/r^2|abs,0,pysr
 wide,gravity G m1 m2/r^2|abs,0,operon
 wide,gravity G m1 m2/r^2|abs,0,gplearn
 wide,gravity G m1 m2/r^2|abs,0,sindy
 wide,gravity G m1 m2/r^2|abs,0,autofeat
-wide,gravity G m1 m2/r^2|abs,1,pysr
 wide,gravity G m1 m2/r^2|abs,1,operon
 wide,gravity G m1 m2/r^2|abs,1,sindy
 wide,gravity G m1 m2/r^2|abs,1,autofeat
-wide,gravity G m1 m2/r^2|abs,2,pysr
 wide,gravity G m1 m2/r^2|abs,2,operon
 wide,gravity G m1 m2/r^2|abs,2,sindy
 wide,gravity G m1 m2/r^2|abs,2,autofeat
-wide,gravity G m1 m2/r^2|rel,0,pysr
 wide,gravity G m1 m2/r^2|rel,0,operon
 wide,gravity G m1 m2/r^2|rel,0,gplearn
 wide,gravity G m1 m2/r^2|rel,0,sindy
 wide,gravity G m1 m2/r^2|rel,0,autofeat
-wide,gravity G m1 m2/r^2|rel,1,pysr
 wide,gravity G m1 m2/r^2|rel,1,operon
 wide,gravity G m1 m2/r^2|rel,1,sindy
 wide,gravity G m1 m2/r^2|rel,1,autofeat
-wide,gravity G m1 m2/r^2|rel,2,pysr
 wide,gravity G m1 m2/r^2|rel,2,operon
 wide,gravity G m1 m2/r^2|rel,2,sindy
 wide,gravity G m1 m2/r^2|rel,2,autofeat
-wide,ideal gas P V/T|abs,0,pysr
 wide,ideal gas P V/T|abs,0,operon
 wide,ideal gas P V/T|abs,0,sindy
 wide,ideal gas P V/T|abs,0,autofeat
-wide,ideal gas P V/T|abs,1,pysr
 wide,ideal gas P V/T|abs,1,operon
 wide,ideal gas P V/T|abs,1,sindy
 wide,ideal gas P V/T|abs,1,autofeat
-wide,ideal gas P V/T|abs,2,pysr
 wide,ideal gas P V/T|abs,2,operon
 wide,ideal gas P V/T|abs,2,sindy
 wide,ideal gas P V/T|abs,2,autofeat
-wide,ideal gas P V/T|rel,0,pysr
 wide,ideal gas P V/T|rel,0,operon
 wide,ideal gas P V/T|rel,0,sindy
 wide,ideal gas P V/T|rel,0,autofeat
-wide,ideal gas P V/T|rel,1,pysr
 wide,ideal gas P V/T|rel,1,operon
 wide,ideal gas P V/T|rel,1,sindy
 wide,ideal gas P V/T|rel,1,autofeat
-wide,ideal gas P V/T|rel,2,pysr
 wide,ideal gas P V/T|rel,2,operon
 wide,ideal gas P V/T|rel,2,sindy
 wide,ideal gas P V/T|rel,2,autofeat
@@ -1897,22 +1864,16 @@ odd,x1x2/x3^2,0,sindy
 odd,x1x2/x3^2,0,autofeat
 odd,x1x2/x3^2,1,sindy
 odd,x1x2/x3^2,1,autofeat
-poisson,exp1|100,0,operon
 poisson,exp1|100,0,bms
 poisson,exp1|100,0,sindy
-poisson,exp1|100,1,operon
 poisson,exp1|100,1,bms
 poisson,exp1|100,1,sindy
-poisson,exp1|100,2,operon
 poisson,exp1|100,2,bms
 poisson,exp1|100,2,sindy
-poisson,exp1|1000,0,operon
 poisson,exp1|1000,0,bms
 poisson,exp1|1000,0,sindy
-poisson,exp1|1000,1,operon
 poisson,exp1|1000,1,bms
 poisson,exp1|1000,1,sindy
-poisson,exp1|1000,2,operon
 poisson,exp1|1000,2,bms
 poisson,exp1|1000,2,sindy
 poisson,exp2|100,0,operon
@@ -2044,32 +2005,23 @@ nguyen,nguyen1,2,pysr
 nguyen,nguyen1,2,bms
 nguyen,nguyen1,2,sissopp
 nguyen,nguyen10,0,pysr
-nguyen,nguyen10,0,operon
 nguyen,nguyen10,0,bms
 nguyen,nguyen10,1,pysr
-nguyen,nguyen10,1,operon
 nguyen,nguyen10,1,bms
 nguyen,nguyen10,2,pysr
-nguyen,nguyen10,2,operon
 nguyen,nguyen10,2,bms
 nguyen,nguyen11,0,pysr
-nguyen,nguyen11,0,operon
 nguyen,nguyen11,0,bms
 nguyen,nguyen11,1,pysr
-nguyen,nguyen11,1,operon
 nguyen,nguyen11,1,bms
 nguyen,nguyen11,2,pysr
-nguyen,nguyen11,2,operon
 nguyen,nguyen11,2,bms
 nguyen,nguyen11,2,autofeat
 nguyen,nguyen12,0,pysr
-nguyen,nguyen12,0,operon
 nguyen,nguyen12,0,bms
 nguyen,nguyen12,1,pysr
-nguyen,nguyen12,1,operon
 nguyen,nguyen12,1,bms
 nguyen,nguyen12,2,pysr
-nguyen,nguyen12,2,operon
 nguyen,nguyen12,2,bms
 nguyen,nguyen12,2,autofeat
 nguyen,nguyen2,0,pysr
@@ -2108,53 +2060,39 @@ nguyen,nguyen5,0,bms
 nguyen,nguyen5,0,sissopp
 nguyen,nguyen5,0,gplearn
 nguyen,nguyen5,1,pysr
-nguyen,nguyen5,1,operon
 nguyen,nguyen5,1,bms
 nguyen,nguyen5,1,sissopp
 nguyen,nguyen5,2,pysr
-nguyen,nguyen5,2,operon
 nguyen,nguyen5,2,bms
 nguyen,nguyen5,2,sissopp
 nguyen,nguyen5,2,gplearn
 nguyen,nguyen6,0,pysr
-nguyen,nguyen6,0,operon
 nguyen,nguyen6,0,bms
 nguyen,nguyen6,0,sissopp
 nguyen,nguyen6,1,pysr
-nguyen,nguyen6,1,operon
 nguyen,nguyen6,1,bms
 nguyen,nguyen6,1,sissopp
 nguyen,nguyen6,2,pysr
-nguyen,nguyen6,2,operon
 nguyen,nguyen6,2,bms
 nguyen,nguyen6,2,sissopp
 nguyen,nguyen7,0,pysr
-nguyen,nguyen7,0,operon
 nguyen,nguyen7,0,bms
 nguyen,nguyen7,1,pysr
-nguyen,nguyen7,1,operon
 nguyen,nguyen7,1,bms
 nguyen,nguyen7,2,pysr
-nguyen,nguyen7,2,operon
 nguyen,nguyen7,2,bms
 nguyen,nguyen8,0,pysr
-nguyen,nguyen8,0,operon
 nguyen,nguyen8,0,bms
 nguyen,nguyen8,1,pysr
-nguyen,nguyen8,1,operon
 nguyen,nguyen8,1,bms
 nguyen,nguyen8,2,pysr
-nguyen,nguyen8,2,operon
 nguyen,nguyen8,2,bms
 nguyen,nguyen9,0,pysr
-nguyen,nguyen9,0,operon
 nguyen,nguyen9,0,bms
 nguyen,nguyen9,0,autofeat
 nguyen,nguyen9,1,pysr
-nguyen,nguyen9,1,operon
 nguyen,nguyen9,1,bms
 nguyen,nguyen9,2,pysr
-nguyen,nguyen9,2,operon
 nguyen,nguyen9,2,bms
 nguyen,nguyen9,2,autofeat
 new_forms,N01 log wind profile|0.01,0,pysr
@@ -3334,12 +3272,10 @@ random,rand_rand,98,autofeat
 random,rand_rand,100,operon
 random,rand_rand,104,pysr
 random,rand_rand,104,operon
-random,rand_rand,110,operon
 random,rand_rand,110,sindy
 random,rand_rand,112,pysr
 random,rand_rand,112,operon
 random,rand_rand,112,sindy
-random,rand_rand,115,operon
 random,rand_rand,115,sindy
 random,rand_rand,116,pysr
 random,rand_rand,116,operon
@@ -3347,9 +3283,7 @@ random,rand_rand,116,sindy
 random,rand_rand,117,pysr
 random,rand_rand,117,operon
 random,rand_rand,117,sindy
-random,rand_rand,118,operon
 random,rand_rand,118,sindy
-random,rand_rand,119,operon
 random,rand_rand,123,pysr
 random,rand_rand,123,operon
 random,rand_rand,123,sindy
@@ -3367,7 +3301,6 @@ random,rand_rand,129,autofeat
 random,rand_rand,131,pysr
 random,rand_rand,131,operon
 random,rand_rand,131,sindy
-random,rand_rand,132,operon
 random,rand_rand,133,pysr
 random,rand_rand,133,operon
 random,rand_rand,133,sindy
@@ -3386,7 +3319,6 @@ random,rand_rand,153,operon
 random,rand_rand,153,sindy
 random,rand_rand,163,pysr
 random,rand_rand,163,operon
-random,rand_rand,168,operon
 random,rand_rand,168,sindy
 random,rand_rand,170,pysr
 random,rand_rand,170,operon
@@ -3395,7 +3327,6 @@ random,rand_rand,175,operon
 random,rand_rand,176,pysr
 random,rand_rand,176,operon
 random,rand_rand,176,sindy
-random,rand_rand,180,operon
 random,rand_rand,180,sindy
 random,rand_rand,189,pysr
 random,rand_rand,189,operon

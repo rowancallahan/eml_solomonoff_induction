@@ -2,7 +2,8 @@
 Key: (suite, case, seed, method, budget_class). `use` empty = good row; a timeout / oom / nonpositive is a good row (a real result of the method), a crash is not.
 `budget` is what the runner recorded (v2 ran with 300 s in the `standard` class, packages with 120 s).
 Errors (mae, rel_mae = mae / mae of the median(y_train) constant) are joined from origin/grid-mae results/grid_mae.jsonl; blank where that file has not scored this very run."""
-import re, csv, json, glob, subprocess, collections
+import os, re, sys, statistics, csv, json, glob, tempfile, functools, subprocess, collections
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
 def J(ref, f): return [json.loads(l) for l in sh("git", "show", f"origin/{ref}:results/{f}").splitlines() if l.strip()]
@@ -16,6 +17,12 @@ SKIP = r"_(calib|cal|host|mdl1|raw120)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
          (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2")]
+here = os.getcwd(); TOOLS = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {TOOLS} && git show origin/grid-audit:operon_pick.py > {TOOLS}/operon_pick.py", shell=True, check=True)
+sys.path.insert(0, TOOLS); os.chdir(TOOLS); import grid_mae as G, data_papers, operon_pick as OP; os.chdir(here)
+@functools.lru_cache(maxsize=None)
+def data(suite, case, seed):
+    os.chdir(TOOLS); d = G.data(suite, case, seed); os.chdir(here); return d
+def formula_of(x): return x["expr"].replace("^", "**").replace("X", "x")
 FILES = []
 for f in sorted(HAVE):
     if f.startswith("grid_") and f.endswith(".jsonl") and not re.search(SKIP, f):
@@ -33,7 +40,7 @@ def use(r):
     m, e, s = r["method"], r["equation"], r["status"]
     if s.startswith("crash") or s == "error": return "crashed"
     if m == "v2_473bdb0": return "old code"
-    if m == "operon": return "final pick pending" if r["front"] else "noise sd assumed 1"
+    if m == "operon" and not r.get("picked"): return "final pick pending" if r["front"] else "noise sd assumed 1"
     if m == "pysr" and r["suite"] in ("classic", "wide", "autofe", "odd", "poisson", "nguyen") and not r["source"].startswith("grid-trig-pysr-"): return "no sin/cos"
     if s.startswith(("timeout", "oom", "nonpositive")): return ""
     if len(e) in (300, 400): return "equation cut"
@@ -51,12 +58,23 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
     r = dict(suite=suite, case=case, seed=seed, method=method, exact="" if exact is None else int(str(exact) == "True"),
              rel_mae_in=q.get("in_", ""), rel_mae_ex=q.get("ex", ""), mae_in=q.get("mae_in") if ok else None, mae_ex=q.get("mae_ex") if ok else None,
              secs=raw.get("secs"), budget=budget, host_factor=raw.get("host_factor"), status=str(status or "ok")[:80], source=src, equation=equation or "", front=front, budget_class=cls)
+    r["front_exact"] = "" if raw.get("front_exact") is None else int(str(raw["front_exact"]) == "True")
+    for i, k in enumerate(("in", "ex")):  # MSE / MSE of the training median on the same points; 1 for a failed run, as for MAE
+        if ok and q.get(f"mse_{k}") is not None: _, y, pts = data(suite, case, seed); r[f"rel_mse_{k}"] = q[f"mse_{k}"] / float(((pts[i][1] - statistics.median(y)) ** 2).mean())
+        elif q and not ok and f"mse_{k}" in q: r[f"rel_mse_{k}"] = 1
     r["use"] = use(r); RUNS.append((prio, r))
 
+def pick_front(x):  # the last row added: replace the file's formula by operon_pick's (MDL at the estimated noise sd)
+    r = RUNS[-1][1]
+    if r["case"] != x["case"].split("|")[0] and x["suite"] == "random": return
+    if str(r["status"]).startswith(("crash", "timeout", "oom")): return
+    X, y, _ = data(r["suite"], r["case"], r["seed"]); q = x["front"][OP.pick(X, y, x["front"])["mdl"]]; e = formula_of(q)
+    r.update(equation=e, exact="" if q.get("exact") is None else int(str(q["exact"]) == "True"), front=False, picked=True); r["use"] = use(r)
 for b, f in FILES:
     for x in J(b, f):
         m = x["method"]; v2 = m == "v2"
         add(0, f"{b}:results/{f}", f, "nomem" if "nomem" in f else "", x["suite"], x["case"], x["seed"], m, x, (x.get("key") or x.get("expr")) if v2 else x.get("expr"), x.get("exact"), x.get("status"), "front" in x)
+        if m == "operon" and x.get("front") and RUNS: pick_front(x)
 for f in sorted(glob.glob("results/grid_gplearn_*.jsonl")):  # gap fills made on this branch (gap_gplearn.py)
     for x in map(json.loads, open(f)):
         add(0, f"report:{f}", None, "", x["suite"], x["case"], x["seed"], x["method"], x, x["expr"], x["exact"], x["status"])
@@ -78,13 +96,10 @@ for _, r in RUNS:
     a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
     if not a or a["secs"] != r["secs"]: continue
     for k in ("strict", "lenient", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])
-    if r["method"] == "operon" and r["front"] and a["status"] == "ok":
-        r.update(equation=a["expr"], exact=r["audit_strict"], rel_mae_in="", rel_mae_ex="", mae_in=None, mae_ex=None)  # errors on record belong to the file's formula
-        r["use"] = "equation cut" if len(a["expr"]) in (300, 400) else "" if a["expr"] else "equation not saved"
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
-COLS = "suite case seed method budget_class exact audit_strict audit_lenient audit_close rel_mae_in rel_mae_ex mae_in mae_ex secs budget host_factor status use source equation".split()
+COLS = "suite case seed method budget_class exact audit_strict audit_lenient audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)
@@ -105,7 +120,7 @@ def real_row(x):
     return {"suite": "real", "case": x["dataset"], "seed": x.get("seed", 0), "method": m, "budget_class": "standard" if float(x["budget"]) < 600 else "600 s", "split": side, f"rel_mae_{side}": x.get("score"), f"mae_{side}": x.get("mae"),
             "secs": x.get("secs"), "budget": x["budget"], "host_factor": x.get("host_factor"), "status": st[:80], "use": why, "source": "grid-mae:results/grid_mae_real.jsonl", "equation": e}
 RR = [real_row(x) for x in R]; key = lambda r: (r["case"], r["seed"], r["method"], r["budget_class"], r["split"]); assert len({key(r) for r in RR}) == len(RR)
-write("results/all_runs_real.csv", [c for c in COLS if not c.startswith("audit_")][:5] + ["split"] + [c for c in COLS if not c.startswith("audit_")][5:], sorted(RR, key=key))
+write("results/all_runs_real.csv", [c for c in COLS if not c.startswith(("audit_", "front_"))][:5] + ["split"] + [c for c in COLS if not c.startswith(("audit_", "front_"))][5:], sorted(RR, key=key))
 
 have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard" and (r["case"], r["seed"]) in GRID.get(r["suite"], ()))
 table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \

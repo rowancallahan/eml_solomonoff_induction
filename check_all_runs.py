@@ -6,7 +6,7 @@ d = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C
 os.chdir(d); import grid_mae as G; os.chdir(repo)
 os.chdir(d); import data_papers; os.chdir(repo)  # reads data/papers/ relative to the source tree
 R = [r for r in csv.DictReader(open("results/all_runs.csv")) if not r["use"] and r["mae_in"] and not r["suite"].startswith("srbench")]  # srbench rows need the downloaded PMLB files: not checked here
-for r in random.Random(0).sample(R, 200):
+for r in random.Random(0).sample(R, 200) + [r for r in R if r["method"] == "operon"]:  # every Operon row: its pick is made here
     suite, case, seed = r["suite"], r["case"], int(r["seed"]); os.chdir(d); X, y, pts = G.data(suite, case, seed); os.chdir(repo)  # some generators read files of the source tree
     if r["method"] == "v2":
         branch, f = r["source"].split(":")
@@ -15,4 +15,4 @@ for r in random.Random(0).sample(R, 200):
     else: fn = G.formula(r["equation"], "x1", r["method"] == "bms")
     mae = np.abs(fn(pts[0][0]) - pts[0][1]).mean()
     assert abs(mae - float(r["mae_in"])) <= 1e-6 * float(r["mae_in"]) + 1e-12, (suite, case, seed, r["method"], mae, r["mae_in"])
-print("200 rows reproduced")
+print("200 random rows and every Operon row reproduced")
