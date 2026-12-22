@@ -225,3 +225,6 @@ The deadline bug is not the main reason of the loss: with only the prior in `ado
 - `P`: fbcde1e + the change of peel in e4542bd (`notes/core_P_on_fbcde1e.patch`): every pilot's answer is improved, scores on up to 1,000 rows
 - `F`: fbcde1e + one more starting state from units + factors
   (`notes/core_F_on_fbcde1e.patch`, 18 lines added, 1 changed): `monostart`, the monomial screen. The sets lost are sums of squares and products, a cube and a ratio at p = 50, i.e. sparse regressions on monomials; no other part of units + factors is needed for them. Greedy on the exact score, triples for p <= 12, screened on up to 1,000 rows, at most half of the time left. The settings were chosen on about a dozen of these seen sets.
+- `E`: P + a root that is never empty (`notes/core_E_on_fbcde1e.patch`, 3 lines changed), no `monostart`. For 720253, x6*x8*x10 on a symmetric box, no single term or pair pays: the root regression was empty, so no context was grown and the search stopped after 0.4 s. Now it starts from any one term.
+
+Choice, fixed by the coordinating session at about 15:05 UTC before any result of E or F was read (P was known): E if it has at least as many right equations as `units` with an MSE not higher; F (or E + monostart) only if it has at least 3 more right equations than E. Then one fresh test of the chosen one on 720,324-720,431, marks as above.
