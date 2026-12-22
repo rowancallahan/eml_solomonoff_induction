@@ -126,16 +126,17 @@ Requested by the coordinating session after the first version. Rule and code: `a
 
 | suite (n) | v2 strict / lenient, no time limit | **v2 strict at 120 s (compare this one)** | PySR | BMS | Operon | next best |
 |---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (16): 12 / 13 | SISSO++ 37 / 76 |
+| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (35): 24 / 26 | SISSO++ 37 / 76 |
 | fair_term (120) | 47 / 47 | 47 | **57 / 57** | 43 / 45 | rerun pending | SISSO++ 16 / 24 |
 | random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | rerun pending | susieR 17 / 18 |
-| nguyen (36) | 10 / 10 | 10 | rerun pending | **12 / 12** | partial (13): 1 / 2 | SISSO++ 3 / 3 |
+| nguyen (36) | 10 / 10 | 10 | none yet | 12 / 12 | 11 / 13 | SISSO++ 3 / 3 |
 | odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | **16 / 16** | gplearn 4 / 4 |
 | autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | 13 / 18 | SISSO++ 2 / 15 |
-| poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | none yet | susieR 5 / 6 |
-| wide (108) | 96 / 97 | 96 | partial (19): 16 / 19 | 84 / 88 | rerun pending | log-linear susieR / boom 62 / 62 |
-| classic (240) | 209 / 213 | 209 | partial (96): 89 / 89 | partial (98): 70 / 72 | rerun pending | log-linear susieR / boom 48 / 57 |
+| poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | partial (6): 1 / 1 | susieR 5 / 6 |
+| wide (108) | 96 / 97 | 96 | partial (62): 49 / 56 | 84 / 88 | none yet | log-linear susieR / boom 62 / 62 |
+| classic (240) | 209 / 213 | 209 | partial (123): 116 / 116 | partial (98): 70 / 72 | none yet | log-linear susieR / boom 48 / 57 |
 
+- **nguyen: the order depends on the rule.** BMS 12 / 12, Operon 11 / 13, v2 10 / 10; Operon has the truth on all 36 fronts.
 - **nguyen changes most.** Of v2's 19 stored successes 10 are the true formula, of BMS's 29 only 12. SINDy has 33 close fits and no true formula. The statement above that v2 trails clearly on nguyen holds for close fits, not for recovery.
 - **v2 also had one false success:** N15 at 5% noise, seed 1, carries an extra 0.0005 cos(x1) that v2's own check accepts.
 - **The 10x limit matters for PySR on new_forms.** 7 rows (N07, N13, N35) have the right structure but dropped a scale constant, so the fitted curve is 13-19 times further from f than estimation error allows. With a looser limit (20x) PySR has 146. v2 always fits a scale, so it cannot fail this way.
@@ -170,6 +171,34 @@ v2 at 120 s: 7 / 15 / 0 / 8 / 9 / 1 = 40. SINDy, autofeat and lasso have no stri
 - BMS leads on mult_log, susieR (linear) on sparse_lin. lin_odd and rational: at most 1 of 17 for any method.
 - With 17 draws per family, differences of 1-3 mean nothing.
 
+## Does v2's lead survive a better pick for PySR?
+Operon's default pick was replaced by a better one; PySR's was not. `front` = truth anywhere on PySR's front: an upper bound, and a looser check than strict.
+
+| suite | PySR default pick | PySR front | v2 at 120 s |
+|---|---|---|---|
+| new_forms (210) | 139 | 154 | 162 |
+| fair_term (120) | 57 | 60 | 47 |
+| random (102) | 24 | 53 | 40 |
+| odd (16) | 9 | 16 | 11 |
+| autofe (21) | 13 | 19 | 16 |
+| poisson (48) | 0 | 16 | 19 |
+
+- v2 leads on new_forms and poisson even against a perfect pick.
+- **random, odd and autofe are open** until PySR's fronts are stored and picked by a data-only rule. The stored PySR rows have no fronts, so they need reruns.
+
+## Operon on autofe
+Strict 13, lenient 18. All 5 differences carry junk; no closeness limit makes them pass. gravity (3): spurious sin/cos/exp pieces, and also outside the limit. single-exp (2): 1.12 exp(-x1 + cos(0.11 x5)) and the same with exp(-0.009 x2) for 3 exp(-x1); inside the limit, but they contain an input that the truth does not. The length rule does not rescue any of the 5. Front: 21 of 21. Winner: v2 at 120 s has 16 under both rules, Operon 13 strict and 18 lenient.
+
+## Partial columns, same cases only
+| suite | package | cases | package strict | v2 at 120 s on the same cases | package front |
+|---|---|---|---|---|---|
+| classic | pysr | 123 | 116 | 115 | 116 |
+| classic | bms | 98 | 70 | 89 | - |
+| wide | pysr | 62 | 49 | 60 | 58 |
+| new_forms | bms | 194 | 118 | 146 | - |
+| new_forms | operon | 35 | 24 | 34 | 31 |
+| poisson | operon | 6 | 1 | 3 | 3 |
+
 ## Files and refresh
 `results/audit_rows.jsonl`: every judged row (linreg and srbench not included). `audit_cells.py refresh` fetches, judges only new or changed rows and rewrites both files. It takes a rescaled file once complete, the `_raw120` one until then.
 
@@ -195,7 +224,7 @@ v2 has + - * / square cube sqrt inverse exp log sin cos.
 PySR and Operon have no cube or inverse node, but reach both with * and /.
 
 ## Final pick of the other packages
-- **PySR:** the default "best" is right here. On 16 dev cases (45 s) best 5, accuracy 0, score 0, and 5 on the front. Small sample.
+- **PySR: the default "best" fails at high noise.** It takes the best score among all formulas with loss up to 1.5x the lowest, so an underfit formula can win. (An earlier version of this note called the default right, from 16 cases with little noise. That was wrong as a general statement.) Fresh draws, 45 s: random, 24 draws: default 1, length rule (N log mse + complexity log N) 6, truth on the front 9. Poisson suite, 12 fits at N = 1000: 0, 5, 6. See the next section.
 - **BMS:** the model with the minimum description length, as its authors propose.
-- **SISSO++: BIC is the wrong rule.** 23 laws, fresh draws (seed 50), each without and with sin/cos (45 fits); most laws were chosen because the BIC version had recovered them in the grid, which favours BIC. In 28 fits some dimension is the exact truth. Picked by BIC 7, 5-fold CV minimum 21, CV with the one-standard-error rule 28; where the truth needs two terms (9): 2, 6, 9. BIC charges for coefficients but not for the search over thousands of features. The package has no selection rule (its wrapper predicts with the largest dimension, default 1) and its default operators include sin and cos. The SISSO++ paper (arXiv 2305.01242) states CV for the number of residuals, not for the dimension; the package docs could not be reached. Every stored SISSO++ row needs a rerun. Data: `results/audit_sisso_dim.jsonl`.
+- **SISSO++: BIC is the wrong rule.** 23 laws, fresh draws (seed 50), each without and with sin/cos (46 fits); most laws were chosen because the BIC version had recovered them in the grid, which favours BIC. In 29 fits some dimension is the exact truth. Picked by BIC 8, 5-fold CV minimum 22, CV with the one-standard-error rule 29; where the truth is not one term (10): 3, 7, 10. BIC charges for coefficients but not for the search over thousands of features. The package has no selection rule (its wrapper predicts with the largest dimension, default 1) and its default operators include sin and cos. The SISSO++ paper (arXiv 2305.01242) states CV for the number of residuals, not for the dimension; the package docs could not be reached. Every stored SISSO++ row needs a rerun. Data: `results/audit_sisso_dim.jsonl`.
 - **gplearn:** the fittest program of the last generation with its default parsimony; that is the package default.
