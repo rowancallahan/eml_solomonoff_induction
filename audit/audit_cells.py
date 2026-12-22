@@ -162,6 +162,9 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
         if m == "pysr_600" and s == "srbench1": f = (r.get("info") or {}).get("front") or []; yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=f, expr=r["expr"] if f else ""), w  # a failed run has no front: no answer
     for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/srb54_combined_d0c08b9_ref600.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()):  # combined, clean, 600 s; secs were raw on a 1.37x slower host
         yield "combined_600", "srbench0", r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"], secs=r["secs"] / 1.37, status="ok"), "speed:srb54_combined_d0c08b9_ref600"
+    for s in SR:  # combined at 120 reference seconds (secs are already scaled); solved = None: the official check gave no answer, counted as no
+        Q = show("additive-regress", f"grid_combined_{s}"); assert len(Q) == 54 and {(r["code"], r["budget"]) for r in Q} == {("d0c08b9", 120)}
+        for r in Q: yield "combined", s, r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"]), f"additive-regress:grid_combined_{s}"
     if "results/srb54_noise1_0de6748.jsonl" in has("noise"):  # history: the version of v2_new at 600 s, 1% noise
         for r in show("noise", "srb54_noise1_0de6748"): yield "v2_new_600", "srbench1", r["problem"], 0, r | dict(model=r["equation"], expr=r["equation"], exact=r["strict"], solved=r["strict"]), "noise:srb54_noise1_0de6748"
 def one(m, s, c, k, r, w):

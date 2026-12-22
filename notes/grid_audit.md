@@ -308,6 +308,23 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 ## Random at 600 s
 `audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. PySR lin_odd has no fronts yet, so only its default pick is judged there. v2 was never run at 600 s on this suite; its column had up to 300 s.
 
+## SRBench at 120 s: combined (d0c08b9)
+54 problems per level, one seed, unit = problem. Wins:losses are combined's.
+
+| level | grade | combined | PySR default | pysr_pick | BMS |
+|---|---|---|---|---|---|
+| clean | strict | 33 | 37 (5:9, p .42, level) | 36 (6:9, p .61, level) | 23 (12:2, p .013, ahead) |
+| clean | official | 31 | 36 (4:9, p .27, level) | 36 (5:10, p .30, level) | 19 (13:1, p .002, ahead) |
+| 1% | strict | 28 | 30 (5:7, p .77, level) | 31 (5:8, p .58, level) | 21 (8:1, p .039, ahead) |
+| 1% | official | 11 | 26 (1:16, p .0003, BEHIND) | 26 (1:16, p .0003, BEHIND) | 17 (3:9, p .15, level) |
+
+- Official = the run-time `solved` count, because the rivals' official counts are run-time counts too; a cleaned count (33 / 9) exists for combined only.
+- The verdict at 1% depends on the grade. 19 combined rows are right and not official: they keep a small leftover constant (-0.011) or exponents such as 1.0007, which our strict grade accepts after a refit and the official check rejects. PySR has 4 such rows. The equations as printed are not the exact law.
+- No sympy verdict: 3 clean and 6 rows at 1%, counted unsolved; all nine are wrong by the strict grade as well.
+- Official passes that are not the law: clean feynman_test_1, feynman_test_20; 1% feynman_test_1, feynman_I_50_26. Without them combined has 29 and 9.
+- Without the five problems whose laws were used for tuning, all strict verdicts stay the same.
+- 600 s does not help combined on clean data: 33 at both times.
+
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
 - **The main count has no guard.** The grade was declared final before this was seen, every flip hits a rival, and no conclusion depends on it.
@@ -557,8 +574,18 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | v2_new | sissopp | ahead (6:0, p 0.031) | ahead (-0.98 [-1, -0.95]) | ahead (-0.87 [-1, -0.65]) |
 | random:p>=50,N=200 | v2_new | sissopp | ahead (12:0, p 0.00049) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
 | random:p>=50,N=1000 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
+| srbench0 | combined | bms | ahead (12:2, p 0.013) | - | - |
+| srbench0 | combined | operon | level (13:5, p 0.096) | - | - |
+| srbench0 | combined | pysr | level (5:9, p 0.42) | - | - |
+| srbench0 | combined | pysr_pick | level (6:9, p 0.61) | - | - |
+| srbench0 | combined | sissopp | ahead (20:0, p 0) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench1 | combined | bms | ahead (8:1, p 0.039) | - | - |
+| srbench1 | combined | operon | level (11:5, p 0.21) | - | - |
+| srbench1 | combined | pysr | level (5:7, p 0.77) | - | - |
+| srbench1 | combined | pysr_pick | level (5:8, p 0.58) | - | - |
+| srbench1 | combined | sissopp | ahead (20:1, p 2e-05) | - | - |
 | wide | combined | bms | ahead (17:1, p 0.047) | level (-0.00038 [-0.0011, 2.5e-05]) | level (-0.019 [-0.048, 0.00068]) |
 | wide | combined | operon | ahead (45:0, p 3e-05) | ahead (-0.0058 [-0.017, -1.1e-05]) | ahead (-0.023 [-0.045, -0.0061]) |
 | wide | combined | pysr | ahead (27:1, p 0.0012) | ahead (-0.003 [-0.0074, -7.3e-05]) | level (-0.0012 [-0.0043, 0.00096]) |
