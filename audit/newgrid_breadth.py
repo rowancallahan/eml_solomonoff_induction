@@ -11,4 +11,4 @@ if __name__ == "__main__":
     print("| arm | rival | ours | rival | wins:losses | p | verdict |\n|---|---|---|---|---|---|---|", file=o)
     for n in dict.fromkeys(q["arm"] for q in Q):
         a = {(q["case"], q["seed"] % 2): bool(q["right"]) and q["secs"] <= 121 for q in Q if q["arm"] == n}
-        for b in ("v2", "pysr", "pysr_pick", "operon", "bms"): v = {(r["id"], r["s"]): bool(r["right"]) for r in G if r["method"] == b}; assert set(v) == set(a); z = L.right(a, v, "breadth"); print(f"| {n} | {b} | {sum(a.values())} | {sum(v.values())} | {z['wins']}:{z['losses']} | {z['p']:.2g} | {z['verdict']} |", file=o)
+        for b in ("v2", "pysr", "pysr_pick", "operon", "operon_default", "bms"): v = {(r["id"], r["s"]): bool(r["right"]) for r in G if r["method"] == b}; assert set(v) == set(a); z = L.right(a, v, "breadth"); print(f"| {n} | {b} | {sum(a.values())} | {sum(v.values())} | {z['wins']}:{z['losses']} | {z['p']:.2g} | {z['verdict']} |", file=o)

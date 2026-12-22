@@ -2,7 +2,7 @@
 usage, in the run directory of audit_cells: newgrid.py TAG CODE NAME=FIELD [NAME=FIELD ...]  (tonight: ours=eq side_ic=eq_ic; ours is the column, fixed in notes/grid_audit.md before the run; FIELD = row field with the equation; FIELD.exact, FIELD.solved for its own verdicts, FIELD "expr" uses exact, solved)  |  newgrid.py test
 Left out: real, core, bigp (errors only, not graded here) and breadth (newgrid_breadth.py; the one recorded exception to "no seeds >= 900,000").  Partial suites are counted but not compared."""
 import sys, json, subprocess, collections, multiprocessing, audit_cells as A, leads as L
-SKIP = ("real", "core", "bigp", "breadth"); RIVALS = ("combined", "pysr", "pysr_pick", "operon", "bms", "sissopp")
+SKIP = ("real", "core", "bigp", "breadth"); RIVALS = ("combined", "pysr", "pysr_pick", "operon", "operon_default", "bms", "sissopp")
 def ident(r): return ("srbench" + {"0.0": "0", "0.01": "1"}[r["case"].split("@")[1]], r["case"].split("@")[0], r["seed"]) if r["suite"] == "srbench" else (r["suite"], r["case"], r["seed"])
 def load(tag, code):
     F = sorted(f[8:-6] for f in A.has("search-additive") if f.startswith(f"results/grid_{tag}_all_")); assert F, "no file yet"; R = [r for f in F for r in A.show("search-additive", f) if r["suite"] not in SKIP]
@@ -19,7 +19,8 @@ def report(Q, out):
     print("| suite | arm | rows | right | nearly | official | failed | over 121 s | " + " | ".join(RIVALS) + " |\n|" + "---|" * (8 + len(RIVALS)), file=out)
     for (n, s), q in sorted(W.items(), key=lambda x: x[0][::-1]):
         full = len(q) == A.N[s]; v = [V[s, b] for b in RIVALS]; assert not full or set(q) == set(v[0]), s
-        t = [f"{sum(map(ok, b.values()))} ({(z := L.right({k: ok(r) for k, r in q.items()}, {k: ok(r) for k, r in b.items()}, s))['wins']}:{z['losses']}, p {z['p']:.2g}, {z['verdict']})" if full and len(b) == A.N[s] else "-" for b in v]
+        z_ = {m: L.right({k: ok(r) for k, r in q.items()}, {k: ok(r) for k, r in V[s, m].items()}, s)["verdict"] for m in ("operon", "operon_default")} if full else {}; both = len(set(z_.values())) == 2 and z_["operon"] == "ahead"  # ahead of the declared pick only: not "ahead of Operon"
+        t = [f"{sum(map(ok, b.values()))} ({(z := L.right({k: ok(r) for k, r in q.items()}, {k: ok(r) for k, r in b.items()}, s))['wins']}:{z['losses']}, p {z['p']:.2g}, {'level: not ahead of the default pick' if both and m == 'operon' else z['verdict']})" if full and len(b) == A.N[s] else "-" for m, b in zip(RIVALS, v)]
         print(f"| {s} | {n} | {len(q)}/{A.N[s]} | {sum(map(ok, q.values()))} | {sum(bool(r['nearly']) for r in q.values())} | {sum(bool(r.get('official')) for r in q.values()) if s in A.SR else '-'} | {sum(r['status'] != 'ok' for r in q.values())} | {sum((r['secs'] or 0) > 121 for r in q.values())} | " + " | ".join(t) + " |", file=out)
 def test():  # the rows of `combined` in the new layout must give the known grades
     old = {(r["suite"], r["case"], r["seed"]): r for r in L.J("audit_rows") if r["method"] == "combined"}; R = []

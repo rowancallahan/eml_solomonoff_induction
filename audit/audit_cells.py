@@ -93,7 +93,11 @@ def v2_expr(key, X, y, noise):  # best training fit of the stored structure
     S = [np.ones(0)] if n == 0 else [np.array(z) for z in ([.5] * n, [1.] * n, [-1.] * n, [2.] * n, [.1] * n)] + list(rng.choice([-1, 1], (300, n), p=[.3, .7]) * np.exp(rng.uniform(-3, 2, (300, n))))
     q = max((M.fit(top, R, z) for z in S), key=lambda q: q[0]); return BS.equation(types.SimpleNamespace(top=top, trees=R, v=q[1]), X.shape[1])
 
-def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
+def rows():  # every row, and for Operon at 120 s a side row with its own default pick (MDL at noise sd 1, stored as "mdl" of the front members)
+    for q in rows_():
+        yield q
+        if q[0] == "operon" and q[4].get("front"): yield "operon_default", *q[1:]
+def rows_():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
     if len(show("bl-grid", "grid_bms_random120")) == N["random"]: have["bms", "random"] = "bl-grid:grid_bms_random120"  # rerun at the scaled budget, once complete
     if len(show("grid-bms-b", "grid_bms_fair_term")) == N["fair_term"]: have["bms", "fair_term"] = "grid-bms-b:grid_bms_fair_term"
@@ -186,6 +190,7 @@ def one(m, s, c, k, r, w):
     X, y, Xc, fc = data(s, c, k); cut = 10 ** 9 if m == "combined" else {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
     elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
+    if m == "operon_default": f = min(r["front"], key=lambda f: f["mdl"]); x = f["expr"].replace("^", "**"); out |= dict(stored=None, front=bool(r["front_exact"])) | (dict(official=bool(r["solved_mdl1"])) if s in SR else {})
     if m in ("operon", "operon_600") and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2_new" and "constants" not in r and r["expr"] or m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) == cut and not m.endswith("_pick"): return out | (dict(nearly=False if out["stored"] else None) if LR else dict(strict=False, lenient=None, close=None, nearly=None))  # text cut at the cap

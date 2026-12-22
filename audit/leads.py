@@ -71,6 +71,9 @@ def main():
         for a in ("combined", "v2new", "v2") if b != "v2new" else ("combined",):
             A = R.get((c, t, a), {})
             if b not in ("v2", "combined") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
+    side = {(r["suite"], r["method"], r["measure"]): r for r in out if r["rival"] == "operon_default"}
+    for r in out:  # "ahead of Operon" must hold against both picks, otherwise "level"
+        if r["rival"] == "operon" and r["measure"] == "right" and (d := side.get((r["suite"], r["method"], "right"))): r["verdict_declared_pick"] = r["verdict"]; r["verdict"] = "level" if r["verdict"] == "ahead" and d["verdict"] != "ahead" else r["verdict"]
     for r in out: r["few_laws"] = r["laws"] < 10; r["tuned_on"] = r["method"] == "combined" and r["suite"] == "fair_term"; r["tuned_overlap"] = {"fair_term": "used for tuning", "classic": "all 40 laws", "wide": "10 of 18 laws", "new_forms": "2 of 40 laws"}.get(r["suite"]) if r["method"] == "combined" else None  # the factor screen was designed and selected on these 40 laws
     open(f"{H}/results/audit_leads.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in out)); print(len(out), "pairs", collections.Counter((r["measure"], r["verdict"]) for r in out if r["method"] == "v2_new"))
 if __name__ == "__main__": main()

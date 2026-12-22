@@ -361,6 +361,26 @@ The linreg count is support only, for every method: exactly the true inputs and 
 - By separate coefficients Operon passes pysr_pick; first place is the same in every reading.
 - SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
 
+## Operon: declared pick and its own default pick
+The declared pick takes the noise sd from the best front member. That member overfits when inputs are many and rows few (N = 50, p >= 50: the estimate is about 0.4 of the true sd on linreg), and the pick then takes too long an equation. Side row `operon_default`: Operon's own choice (MDL at noise sd 1) from the same stored fronts, same grade, 120 s. **"Ahead of Operon" must hold against both picks, otherwise "level".** Right answers; brackets: wins:losses of `combined`.
+
+| suite | combined | declared pick | default pick | verdict in the table |
+|---|---|---|---|---|
+| classic | 213 | 186 (35:8, p 0.028, ahead) | 96 (120:3, p 0, ahead) | ahead |
+| wide | 101 | 56 (45:0, p 3e-05, ahead) | 62 **better pick here** (39:0, p 0.0039, ahead) | ahead |
+| autofe | 18 | 13 (6:1, p 0.5, level) | 4 (14:0, p 0.062, level) | level |
+| odd | 15 | 16 (0:1, p 1, level) | 15 (1:1, p 1, level) | level |
+| poisson | 20 | 17 (7:4, p 0.66, level) | 7 (16:3, p 0.12, level) | level |
+| nguyen | 12 | 11 (2:1, p 1, level) | 0 (12:0, p 0.062, level) | level |
+| new_forms | 166 | 165 (25:24, p 1, level) | 121 (61:16, p 0.029, ahead) | level |
+| fair_term | 66 | 54 (18:6, p 0.11, level) | 13 (53:0, p 0, ahead) | level |
+| random | 54 | 25 (33:4, p 0, ahead) | 26 **better pick here** (30:2, p 0, ahead) | ahead |
+| linreg | 51 | 18 (34:1, p 0, ahead) | 23 **better pick here** (29:1, p 0, ahead) | ahead |
+| srbench0 | 33 | 40 (5:12, p 0.14, level) | 26 (13:6, p 0.17, level) | level |
+| srbench1 | 28 | 40 (2:14, p 0.0042, behind) | 22 (11:5, p 0.21, level) | behind |
+
+The default pick is better on wide, random and linreg (on linreg's 20 rows with N = 50: 5 against 0), worse or much worse elsewhere. No verdict of `combined` changes. The rule covers the right answers; errors of the default pick are not scored yet.
+
 ## Rule for the next column, fixed before its run
 Decided by the coordinating session, committed here before the first row exists:
 
@@ -399,15 +419,19 @@ The refit in the grader can push a constant to an extreme where another formula 
 | suite | method | right | right with the guard |
 |---|---|---|---|
 | classic | operon | 186 | 184 |
+| classic | operon_default | 96 | 92 |
 | fair_term | operon | 54 | 53 |
+| fair_term | operon_default | 13 | 12 |
 | new_forms | operon | 165 | 160 |
 | nguyen | bms | 12 | 11 |
+| poisson | operon_default | 7 | 6 |
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
 | random | operon_600 | 23 | 22 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
+| wide | operon_default | 62 | 60 |
 
 ## Is a lead real?
 `results/audit_leads.jsonl` (`audit/leads.py`), all rivals. Rule fixed before the first run, the same for every suite and not to be changed: the law is the independent unit, not the seed. Right answers: exact sign-flip test over laws, ahead / behind if p < 0.05. Squared error (capped at 1): 95% bootstrap interval over laws. Otherwise "level"; "unknown" if equations cut in storage could change the verdict.
@@ -524,10 +548,10 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:mult_log | combined | operon | ahead (10:0, p 0.0019) | level (-0.078 [-0.21, 0.0079]) | level (0.014 [-0.16, 0.19]) |
 | random:periodic | combined | operon | level (7:1, p 0.07) | level (-0.0056 [-0.013, 0.00023]) | level (-0.05 [-0.21, 0.072]) |
 | random:rational | combined | operon | level (2:0, p 0.5) | level (-0.00052 [-0.0015, 0.00018]) | level (-0.0041 [-0.014, 0.0043]) |
-| random:sparse_lin | combined | operon | ahead (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
+| random:sparse_lin | combined | operon | level (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
 | random:linear | combined | operon | level (8:2, p 0.11) | level (-0.0046 [-0.018, 0.012]) | ahead (-0.093 [-0.19, -0.016]) |
 | random:p>=50 | combined | operon | ahead (14:1, p 0.00098) | ahead (-0.037 [-0.092, -0.0024]) | level (-0.046 [-0.14, 0.042]) |
-| random:p>=50,N=50 | combined | operon | ahead (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
+| random:p>=50,N=50 | combined | operon | level (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
 | random:p>=50,N=200 | combined | operon | ahead (6:0, p 0.031) | ahead (-0.073 [-0.19, -0.0014]) | ahead (-0.078 [-0.2, -0.0029]) |
 | random:p>=50,N=1000 | combined | operon | level (2:1, p 1) | level (-0.0024 [-0.0067, 2.4e-05]) | level (0.034 [-2e-05, 0.1]) |
 | random | combined | pysr | ahead (32:3, p 0) | ahead (-0.034 [-0.064, -0.011]) | ahead (-0.096 [-0.17, -0.03]) |
@@ -596,10 +620,10 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:mult_log | v2_new | operon | ahead (10:0, p 0.0019) | level (-0.078 [-0.21, 0.0073]) | level (0.014 [-0.16, 0.19]) |
 | random:periodic | v2_new | operon | level (7:1, p 0.07) | level (-0.0056 [-0.013, 0.0003]) | level (-0.05 [-0.2, 0.074]) |
 | random:rational | v2_new | operon | level (2:0, p 0.5) | level (-0.00052 [-0.0015, 0.00018]) | level (-0.0041 [-0.014, 0.0043]) |
-| random:sparse_lin | v2_new | operon | ahead (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
+| random:sparse_lin | v2_new | operon | level (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
 | random:linear | v2_new | operon | level (8:4, p 0.39) | level (0.017 [-0.021, 0.082]) | level (-0.09 [-0.21, 0.023]) |
 | random:p>=50 | v2_new | operon | ahead (14:3, p 0.013) | ahead (-0.036 [-0.09, -0.0011]) | level (-0.046 [-0.14, 0.042]) |
-| random:p>=50,N=50 | v2_new | operon | ahead (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
+| random:p>=50,N=50 | v2_new | operon | level (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
 | random:p>=50,N=200 | v2_new | operon | ahead (6:0, p 0.031) | ahead (-0.072 [-0.19, -0.0003]) | ahead (-0.079 [-0.2, -0.0037]) |
 | random:p>=50,N=1000 | v2_new | operon | level (2:3, p 1) | level (0.00012 [-0.0059, 0.0068]) | behind (0.035 [0.0003, 0.1]) |
 | random | v2_new | pysr | ahead (30:5, p 2e-05) | level (-0.026 [-0.06, 0.0057]) | ahead (-0.1 [-0.17, -0.039]) |
