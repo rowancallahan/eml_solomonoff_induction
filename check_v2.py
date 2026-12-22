@@ -58,7 +58,7 @@ def gap_pn():
 def deepcheck(steps=40000):
     """graph_eml.deep on a tiny space (p = 1, N = 40, unaries exp / ln, <= 3 nodes per root, <= 2 roots), closed under the move by enumeration: (1) qto() (summed label
     weights) equals the proposal's actual distribution over states; (2) the exact transition matrix of the deep kernel is in detailed balance with the posterior."""
-    G.UN, G.NMAX, G.KMAX = ["exp", "ln"], 3, 2; G.table.cache_clear(); rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
+    G.UN, G.NMAX, G.KMAX = ["exp", "ln"], 3, 2; rng = np.random.default_rng(0); X = rng.uniform(.5, 3, (40, 1))
     m = G.Model(X, np.exp(.3 * X[:, 0]) + .8 * np.exp(-X[:, 0]) + .35 * rng.standard_normal(40)); m.build(level=0); S, Q, todo = {}, {}, [m.state(0, [])]
     while todo:
         x = todo.pop()
