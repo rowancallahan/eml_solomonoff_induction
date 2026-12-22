@@ -139,8 +139,11 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
             m = r["method"].replace("v2b", "v2"); s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; m2 = m + "_600" * (r["budget"] > 120); q = dict(r, expr=r.get("model"), exact=r["solved"], status="error" if "error" in r else "ok"); L.setdefault((m2, s, r["problem"]), (q, f"srbench:{f}"))
             if m == "v2" and f == "srb_run" and s == "srbench0" and r["solved"]: L.setdefault(("v2_600", s, r["problem"]), (q, f"srbench:{f}"))
     for s in SR:  # PySR at 120 reference seconds, with fronts, once complete
-        if f"results/grid_pysr_{s}.jsonl" in has("grid-pysr-a") and len(Q := show("grid-pysr-a", f"grid_pysr_{s}")) == 54:
-            for r in Q: yield_ += [("pysr", s, r["case"], r | dict(model=r["expr"]), f"grid-pysr-a:grid_pysr_{s}")] + [("pysr_pick", s, r["case"], r, f"grid-pysr-a:grid_pysr_{s}")] * bool(r["front"])  # "model": the default pick is in the data's column names, the front in x1, x2, ...
+        B = [b for b in subprocess.run(["git", "for-each-ref", "--format=%(refname:lstrip=3)", "refs/remotes/origin"], capture_output=True, text=True, check=True).stdout.split() if b != "HEAD" and "holdout" not in b and f"results/grid_pysr_{s}.jsonl" in has(b)]  # the runner's branch is not fixed
+        B = [b for b in B if len(show(b, f"grid_pysr_{s}")) == 54]; assert len({json.dumps(sorted(show(b, f"grid_pysr_{s}"), key=str)) for b in B}) <= 1, (s, B)
+        if B:
+            b = B[0]; Q = show(b, f"grid_pysr_{s}")
+            for r in Q: yield_ += [("pysr", s, r["case"], r | dict(model=r["expr"]), f"{b}:grid_pysr_{s}")] + [("pysr_pick", s, r["case"], r, f"{b}:grid_pysr_{s}")] * bool(r["front"])  # "model": the default pick is in the data's column names, the front in x1, x2, ...
     for m, s, c, q, w in yield_: yield m, s, c, 0, q, w
     for (m, s, c), (r, w) in L.items():
         yield m, s, c, 0, r, w
