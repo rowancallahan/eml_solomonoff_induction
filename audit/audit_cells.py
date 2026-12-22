@@ -31,7 +31,7 @@ N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
     f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b); raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
-    return f"{b}:{f}" if n == N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
+    return f"{b}:{f}" if n >= N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
 show = lambda b, f: [r if r.get("suite") != "classic" or "case" in r else dict(r, case=f"{r['target']}|{r['noise']}") for r in map(json.loads, subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines())]
 
 @functools.lru_cache(maxsize=4)
@@ -112,8 +112,9 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
     for (m, c, k), (r, w) in U.items():
         yield m + "_600", "random", c, k, r, w
         if m == "pysr" and r.get("front"): yield "pysr_600_pick", "random", c, k, r, w
-    for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic was not repeated (120 s, not scaled)
-        if r["noise"] == .05 and r["seed"] == 0: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
+    new = {(r["case"], r["seed"]) for r in show("grid-bms-a", "grid_bms_classic")}
+    for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic: old rows (120 s, not scaled) until the rerun has them
+        if r["noise"] == .05 and r["seed"] == 0 and (f"{r['target']}|{r['noise']}", 0) not in new: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
     for m, b, f, x0 in (("sindy", "main", "classic_sindy", 0), ("gplearn", "main", "classic_gplearn", 0), ("autofeat", "baselines", "fm_classic", 1), ("sissopp", "bl-ref", "bl_ref_classic_sissopp", 1)):  # classic columns that were run before the grid, until the grid file is complete
         if (m, "classic") not in have:
             Q = {(r["target"], r["noise"], r["seed"]): r for r in show(b, f) if r["method"] == m}; assert len(Q) == 240, (m, len(Q))

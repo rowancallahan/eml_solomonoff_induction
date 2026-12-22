@@ -1,8 +1,7 @@
-36 of 156 columns open
+35 of 156 columns open
 v2_new: srbench0, srbench1: none
 pysr: srbench0: none
 pysr_pick: srbench0: none
-operon: classic: 227/240
 operon: srbench0, srbench1: old: default pick, no front
 bms: fair_term: old: 120 s of a 1.69x slower host
 sissopp: odd, autofe, poisson, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
