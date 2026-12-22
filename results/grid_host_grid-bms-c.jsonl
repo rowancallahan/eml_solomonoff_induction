@@ -5,3 +5,4 @@
 {"utc": "2026-12-22T08:46:07Z", "host_factor": 1.505, "seconds": [29.5, 30.6, 30.5, 31.0], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 49 to the next entry"}
 {"utc": "2026-12-22T09:47:24Z", "host_factor": 1.475, "seconds": [29.4, 30.4, 31.5, 28.8], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 65 to the next entry"}
 {"utc": "2026-12-22T11:02:26Z", "host_factor": 1.722, "seconds": [34.9, 34.6, 35.0, 35.7], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 85 to the next entry"}
+{"utc": "2026-12-22T12:12:23Z", "host_factor": 1.583, "seconds": [32.3, 32.0, 31.9, 33.3], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 101 to the next entry"}
