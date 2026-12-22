@@ -3,7 +3,7 @@ import json, itertools, random, collections, os
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results"); C = [json.loads(l) for l in open(f"{R}/audit_cells.jsonl")]; A = [json.loads(l) for l in open(f"{R}/audit_rows.jsonl")]
 S = collections.defaultdict(dict)
 for r in C:
-    if r["complete"] and not r["suite"].startswith("random_"): b = "600 s" if r["method"].endswith("_600") else "120 s"; S[r["suite"], b][r["method"]] = (r["right_120s"], r["right_120s"] + r["nearly_120s"]) if r["method"] in ("v2", "v2_new") else (r["right"], r["right"] + r["nearly"])
+    if r["complete"] and not r["suite"].startswith("random_"): b = "600 s" if r["method"].endswith("_600") else "120 s"; S[r["suite"], b][r["method"]] = (r["right_120s"], r["right_120s"] + r["nearly_120s"]) if r["method"] in ("v2", "v2_new", "combined") else (r["right"], r["right"] + r["nearly"])
 sg = lambda a, b: (a > b) - (a < b)
 for (s, b), D in S.items():
     MAIN = [m for m in D if m.split("_")[0] in ("v2", "pysr", "operon", "bms")]; f = [f"{x} {D[x][0]}:{D[y][0]} {y} -> {D[x][1]}:{D[y][1]}" for x, y in itertools.combinations(MAIN, 2) if sg(D[x][0], D[y][0]) != sg(D[x][1], D[y][1])]

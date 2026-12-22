@@ -1,6 +1,6 @@
 """First and second method per suite by right (complete columns; v2 columns at 120 s).  python ranking.py [older audit_cells.jsonl]: prints only what changed"""
 import json, sys, os, collections
-P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results/audit_cells.jsonl"); V = ("v2", "v2_new")
+P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results/audit_cells.jsonl"); V = ("v2", "v2_new", "combined")
 def rank(f):
     D = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in map(json.loads, open(f)):

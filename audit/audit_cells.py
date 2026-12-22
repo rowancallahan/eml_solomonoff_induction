@@ -113,6 +113,10 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
         if f"results/grid_v2new_{s}.jsonl" in has("additive-regress"):
             Q = show("additive-regress", f"grid_v2new_{s}"); V |= {(s, r["case"], r["seed"]): (r, f"additive-regress:grid_v2new_{s}") for r in Q}; assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s]
     for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/anytime/noanswer31_ref120.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()): V.setdefault((r["suite"], r["case"], r["seed"]), (r, "speed:anytime"))
+    for s in GRID + ["linreg"]:  # combined version = v2_new + factor screen
+        if f"results/grid_combined_{s}.jsonl" in has("search-additive"):
+            Q = show("search-additive", f"grid_combined_{s}"); assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s] and {r["mode"] for r in Q} == {"main"}
+            for r in Q: yield "combined", s, r["case"], r["seed"], r, f"search-additive:grid_combined_{s}"
     for (s, c, k), (r, w) in V.items(): yield "v2_new", s, c, k, dict(r, expr=r["expr"] if "constants" in r else r["key"]), w
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
@@ -132,12 +136,12 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
     for (m, s, c), (r, w) in L.items(): yield m, s, c, 0, r, w
 def one(m, s, c, k, r, w):
     print(m, s, c, k, file=sys.stderr, flush=True) if os.environ.get("V") else None
-    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg("v2" if m == "v2_new" else m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
+    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg("v2" if m in ("v2_new", "combined") else m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
     if LR: out |= dict(strict=out["stored"], lenient=out["stored"])
     if s in SR and "solved" in r: out["official"] = bool(r["solved"])
     if LR and not x and out["status"] in ("ok", "empty"): return out | dict(nearly=False if out["stored"] else None)
     if out["status"] != "ok" or not x: return out | (no if not LR else dict(nearly=False))
-    X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
+    X, y, Xc, fc = data(s, c, k); cut = 10 ** 9 if m == "combined" else {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
     elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
     if m == "operon" and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
@@ -195,8 +199,8 @@ def cells(R):
         C[r["suite"] if r["suite"] != "linreg" else "linreg_interaction" if "int" in r["case"] else "linreg_no_interaction", r["method"]].append(r)
         if r["suite"] == "random": C["random_" + FAM[r["case"].split("|")[0], r["seed"]], r["method"]].append(r)
     for (s, m), q in sorted(C.items()):
-        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = " + ".join(k for k, _ in collections.Counter(r["src"] for r in q).most_common());  y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src.split(" + ")[0], HOST.get(src.split(":")[0], dict(host="not measured", host_known=False, host_factor=None))); b, f = src.split(" + ")[0].split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = 30 if s.startswith("linreg") else N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m in ("v2", "v2_new") else None
-        un = lambda k: sum(r[k] is None for r in q); v2 = m in ("v2", "v2_new"); has_ = lambda k: any(k in r for r in q)
+        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = " + ".join(k for k, _ in collections.Counter(r["src"] for r in q).most_common());  y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src.split(" + ")[0], HOST.get(src.split(":")[0], dict(host="not measured", host_known=False, host_factor=None))); b, f = src.split(" + ")[0].split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = 30 if s.startswith("linreg") else N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m in ("v2", "v2_new", "combined") else None
+        un = lambda k: sum(r[k] is None for r in q); v2 = m in ("v2", "v2_new", "combined"); has_ = lambda k: any(k in r for r in q)
         out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, right=y("right"), nearly=y("nearly"), right_form=y("right_form"), nearly_unknown=un("nearly"), right_form_unknown=un("right_form"), right_120s=lim("right"), nearly_120s=lim("nearly"), right_form_120s=lim("right_form"),
                         official=y("official") if has_("official") else None, stored_exact=y("stored"), front_exact=y("front") if has_("front") else None, close_fit=y("close") if s == "nguyen" else None, close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=y("assumed") if m.endswith("_pick") else None, copied=y("copied") if m == "v2_new" else None,
                         copied_55_to_120s=sum(bool(r.get("copied")) and 55 < (r["secs"] or 0) <= 121 for r in q) if m == "v2_new" else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, setup=setup(s, m, src), **w) | (dict(can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss")) if s.startswith("linreg") else {}))

@@ -8,7 +8,7 @@ v2 and v2_new count at 120 s only (later answers: wrong, error 1).  *_600 method
 usage: python leads.py   (after git fetch)"""
 import json, os, subprocess, collections, numpy as np
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: [json.loads(l) for l in open(f"{H}/results/{f}.jsonl")]; G = lambda ref: [json.loads(l) for l in subprocess.run(["git", "-C", H, "show", ref], capture_output=True, text=True, check=True).stdout.splitlines()]
-ALPHA, B = .05, 10_000; OURS = ("v2_new", "v2", "v2_600"); law = lambda s, c, k: (c, k) if s in ("random", "linreg") else c.split("|")[0]
+ALPHA, B = .05, 10_000; OURS = ("combined", "v2_new", "v2", "v2_600"); law = lambda s, c, k: (c, k) if s in ("random", "linreg") else c.split("|")[0]
 def signflip(d):  # exact two-sided p of |sum of +-d_i|
     P = {0: 1.}
     for x in d:
@@ -40,10 +40,10 @@ def main():
     test(); out = []; C = {(r["suite"], r["method"]): r for r in J("audit_cells")}; V = collections.defaultdict(dict)
     for r in J("audit_rows"): V[r["suite"], r["method"]][r["case"].split("|")[0] if r["suite"] == "random" else r["case"], r["seed"]] = r
     N = {s: len(V[s, "v2"]) for s, m in V if m == "v2"}; full = lambda s, m: len(V.get((s, m), ())) == N[s]
-    ok = lambda r: bool(r["right"]) and (r["method"] not in ("v2", "v2_new") or r["secs"] <= 121)
+    ok = lambda r: bool(r["right"]) and (r["method"] not in ("v2", "v2_new", "combined") or r["secs"] <= 121)
     lost = lambda r: r["status"] == "ok" and r["nearly"] is None and not r["right"]  # equation cut: right is not known
     info = lambda s, a, b: dict(setup=(C.get((s if s != "linreg" else "linreg_interaction", b)) or {}).get("setup"), setup_ours=(C.get((s if s != "linreg" else "linreg_interaction", a)) or {}).get("setup"))
-    pairs = [(s, a, b) for s in N for a in OURS for q, b in list(V) if q == s and b not in OURS and full(s, a) and full(s, b) and (a == "v2_600") == b.endswith("_600")]
+    pairs = [(s, a, b) for s in N for a in OURS for q, b in list(V) if q == s and (b not in OURS or (a, b) == ("combined", "v2_new")) and full(s, a) and full(s, b) and (a == "v2_600") == b.endswith("_600")]
     F = {k: (r["fam"], r["p"], r["N"]) for k, r in V["random", "v2"].items()}; P = {f"random:{f}": (lambda q, f=f: q[0] == f) for f in sorted({q[0] for q in F.values()})} | {"random:linear": lambda q: q[0] in ("sparse_lin", "lin_odd"), "random:p>=50": lambda q: q[1] >= 50} | {f"random:p>=50,N={n}": (lambda q, n=n: q[1] >= 50 and q[2] == n) for n in (50, 200, 1000)}
     def parts(s): return [(s, lambda k: True)] + [(g, lambda k, f=f: f(F[k])) for g, f in P.items()] * (s == "random")
     for s, a, b, g, in_ in [(*q, *x) for q in pairs for x in parts(q[0])]: A, Q = ({k: r for k, r in V[s, m].items() if in_(k)} for m in (a, b)); assert set(A) == set(Q); out.append(dict(suite=g, measure="right", method=a, rival=b, **right({k: ok(r) for k, r in A.items()}, {k: None if lost(r) and s != "linreg" else ok(r) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
@@ -54,19 +54,23 @@ def main():
         if (s, "v2") in M and not s.startswith("srbench"):
             v = {k: late(r) for k, r in M[s, "v2"].items()}; n = {k: late(r) for k, r in M.get((s, "v2new"), {}).items()}; x = {(r["case"], r["seed"]): dict(r, status="ok") for r in G("origin/speed:results/speed/anytime/noanswer31_ref120.jsonl") if r["suite"] == s}; M[s, "v2"] = v
             M[s, "v2_new"] = {k: dict(n.get(k) or x.get(k) or v[k], copied=k not in n and k not in x) for k in v}
+    seen = subprocess.run(["git", "-C", H, "ls-tree", "--name-only", "origin/search-additive", "results/"], capture_output=True, text=True, check=True).stdout; one_ = lambda r: late(dict(r, mse_in=1. if r["mse_in"] is None else r["mse_in"], mse_ex=1. if r["mse_ex"] is None else r["mse_ex"], status="ok"))  # no answer or not finite: error 1
+    for s in N:
+        if f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/search-additive:results/grid_combined_{s}.jsonl")}
     for (s, b), Q in list(M.items()):
-        if b in ("v2", "v2_new", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or s.startswith("srbench"): continue
-        for a in ("v2_new", "v2"):
-            A = M[s, a]
+        if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or s.startswith("srbench"): continue
+        for a in ("combined", "v2_new", "v2") if b != "v2_new" else ("combined",):
+            A = M.get((s, a), {})
             if len(A) == len(Q) == N[s] and set(A) == set(Q) and not (a == "v2_new" and s == "linreg"):
                 for c in ("in", "ex"):
                     for g, in_ in parts(s): x = [k for k in A if in_(k)]; out.append(dict(suite=g, measure="mse_" + c, method=a, rival=b, **error({k: E(A[k], c) for k in x}, {k: E(Q[k], c) for k in x}, s), n=len(x), copied=sum(bool(A[k].get("copied")) for k in x), **info(s, a, b)))
     R = collections.defaultdict(dict)
     for r in G("origin/grid-mae:results/grid_mae_real.jsonl"): assert (r["dataset"], 0) not in R[r["split"], r["budget"], r["method"]], r; R[r["split"], r["budget"], r["method"]][r["dataset"], 0] = min(1., r["score_mse"])
-    for (c, t, b), Q in R.items():
-        for a in ("v2new", "v2"):
+    for c in ("in", "ex"): R[next(q for q, *_ in R if q.startswith(c)), 120, "combined"] = {(r["case"], 0): min(1., one_(r)["mse_" + c]) for r in G("origin/search-additive:results/grid_combined_real.jsonl")}
+    for (c, t, b), Q in list(R.items()):
+        for a in ("combined", "v2new", "v2") if b != "v2new" else ("combined",):
             A = R.get((c, t, a), {})
-            if b not in ("v2", "v2new") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
-    for r in out: r["few_laws"] = r["laws"] < 10
+            if b not in ("v2", "combined") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
+    for r in out: r["few_laws"] = r["laws"] < 10; r["tuned_on"] = r["method"] == "combined" and r["suite"] == "fair_term"  # the factor screen was designed and selected on these 40 laws
     open(f"{H}/results/audit_leads.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in out)); print(len(out), "pairs", collections.Counter((r["measure"], r["verdict"]) for r in out if r["method"] == "v2_new"))
 if __name__ == "__main__": main()
