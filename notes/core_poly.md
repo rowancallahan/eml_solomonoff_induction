@@ -82,7 +82,7 @@ None of these sets was used for a choice. Same 120 s x 1.43, interleaved, 4 fits
 
 ## The one screen against units + factor screen (same 108 sets)
 Rule set beforehand by the coordinating session: swap if the one screen has at most 2 fewer exact answers and at most 5% higher error. **Not met: 4 fewer, 48% higher in-range capped mean MSE. No swap.**
-The comparison arm is this code with only the screens swapped back (`units` of abc599f, `factors` of f438a70, the old pair loop). It ran after the other three arms, not interleaved with them, with 4 fits in parallel as well.
+The comparison arm (`git apply notes/core_units_factors.patch`) is this code with only the screens swapped back (`units` of abc599f, `factors` of f438a70, the old pair loop). It ran after the other three arms, not interleaved with them, with 4 fits in parallel as well.
 
 108 data sets
 
