@@ -1,0 +1,1 @@
+{"host": "grid-sisso", "script": "rand_like.py fair_term 109 (origin/rand-bench-2)", "ref_secs": 20.3, "secs": 23.94, "factor": 1.179, "load": "3 autofeat fits + timing on 4 cores", "runs": [25.31, 23.94, 23.9]}
