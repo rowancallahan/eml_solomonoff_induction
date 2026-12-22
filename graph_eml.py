@@ -202,7 +202,7 @@ class Model:
                 if per[ents[i][0]] <= 4: sel.add(int(i)); n += 1
                 if n >= keep // 3: break
         E = [(l[0], l[1], c, l[3]) for l, c in zip([ents[i] for i in sorted(sel)], col(sorted(sel)))]
-        if level >= 1: E += [(e, th, ev(e, s.X, iter(th)), bits([e], p)) for e, th in factors(s, ents, vs, (col(range(i, min(i + 2 ** 22 // s.N, len(ents)))) for i in range(0, len(ents), 2 ** 22 // s.N)))]
+        if level >= 1 and vs: E += [(e, th, ev(e, s.X, iter(th)), bits([e], p)) for e, th in factors(s, ents, vs, (col(range(i, min(i + 2 ** 22 // s.N, len(ents)))) for i in range(0, len(ents), 2 ** 22 // s.N)))]
         n0 = len(E)
         for t in () if lite else s.tops:  # one refined variant per tree with constants and top: the constants of its exact single-root fit (fast scores of singles become near exact)
             Pc = s.cen(t, np.array([l[2] for l in E[:n0]])); g = np.nan_to_num((Pc @ s.W[t].tc) ** 2 / (Pc ** 2).sum(1)); best = {}
