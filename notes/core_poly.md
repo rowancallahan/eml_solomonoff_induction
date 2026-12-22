@@ -118,3 +118,5 @@ Suites: classic noise seed 0 (80 runs), linreg (60), sim_rand 4,100-4,159 (60), 
 Mark set by the coordinating session: right equations down by at most 2 in total, MSE at most 3% higher.
 MSE here = squared error on noise-free test points / that of median(y_train), capped at 1 per run, mean over all 270 runs; no answer or more than 138 s = 1 and not right.
 Right = the suite's own criterion (domain rule for the noise family; linreg: exactly the true inputs and product; sim_rand: also no more roots than true terms).
+
+Interruption during the run: `units` built triples for every p and ran out of memory on linreg with p >= 500, in both arms alike (no earlier test here had p > 50). Fixed: triples only for p <= 50, pairs above. The 160 classic rows (few inputs, code path unchanged) were kept; all linreg rows made so far were discarded (`results/core_harm_discarded.jsonl`) and rerun in both arms. Only the failure status of the rows was looked at before this decision, no comparison of the arms.

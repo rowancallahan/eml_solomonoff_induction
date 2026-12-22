@@ -115,9 +115,9 @@ def _lib(Xb, shape, vs, level, cap):
     return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
 UNITS = True
 def units(s, r, Q, n=60, rows=200):
-    """Monomials as units: every product of up to 3 different inputs to the powers -2, -1, 1, 2 (negative ones only for inputs without a sign change), scored by its gain on r next to the columns Q (both on <= rows points) -> the n best trees."""
+    """Monomials as units: every product of up to 3 (p > 50: 2) different inputs to the powers -2, -1, 1, 2 (negative ones only for inputs without a sign change), scored by its gain on r next to the columns Q (both on <= rows points) -> the n best trees."""
     ix = np.linspace(0, s.N - 1, min(s.N, rows)).astype(int); X, p = s.X[ix], s.p; Q = np.linalg.qr(np.c_[np.ones(len(ix)), Q[ix]])[0]; r = r[ix] - Q @ (Q.T @ r[ix]); lab = [(j, a) for j in range(p) for a in (1, 2, -1, -2) if a > 0 or s.X[:, j].min() * s.X[:, j].max() > 0] + [(p, 0)]
-    F = np.array([X[:, j] ** float(a) if a else np.ones(len(ix)) for j, a in lab]); F /= np.sqrt((F * F).mean(1))[:, None]; J = np.array([j for j, _ in lab]); a, b = np.nonzero((J[:, None] < J) & (J[:, None] < p)); P = F[a] * F[b]
+    F = np.array([X[:, j] ** float(a) if a else np.ones(len(ix)) for j, a in lab]); F /= np.sqrt((F * F).mean(1))[:, None]; J = np.array([j for j, _ in lab]); a, b = np.nonzero((J[:, None] < J) & (J[:, None] < p)) if p <= 50 else (np.full(len(J) - 1, len(J) - 1), np.arange(len(J) - 1)); P = F[a] * F[b]  # p > 50: pairs only
     c, d2 = (P * r) @ F.T, (P * P) @ (F * F).T; d = d2 - sum(((P * q) @ F.T) ** 2 for q in Q.T); g = np.where((d > 1e-6 * d2) & ((J > J[b][:, None]) | (J == p)), c * c / d, 0.); top = np.argpartition(-g, min(4 * n, g.size - 1), axis=None)[:4 * n]; i, k = np.unravel_index(top[np.argsort(-g.ravel()[top])], g.shape)
     return list(dict.fromkeys(laurent(tuple(lab[f] for f in (a[x], b[x], z) if lab[f][1])) for x, z in zip(i, k) if g[x, z] > 0))[:n]
 def factors(s, ents, vs, chunks, n=60):
