@@ -12,6 +12,7 @@ MARKS for B and for C, each against A (all must hold; squared error relative to 
   4 classic: squared error at most 2% higher, right not down by more than 1        5 rand + wide: squared error at most 2% higher, right not down by more than 2
   6 mixed: squared error at most 2% higher, right not down by more than 1 (added after the review of C, which prices k linear terms lower alone than beside a non-linear root)
 First start (15:06 UTC, shard 7 of 8, one host) stopped after a minute: arm C crashed in an assertion on 2 draws of the group few; only status and error text were read, its rows were discarded, scores are unchanged by the fix.
+Count data (noise poisson): the script of 0d65c30 stopped before the fit (a missing dictionary key); exactly these draws are run again with this version, their later rows count.
 Reported, no mark: p > N, absolute error, extrapolation, size, time, share of dense answers, wins and losses, 90% intervals.
 Right: linear groups: the roots are exactly the true inputs; the others: refit to the noiseless target within 1e-6 (bench_unified.check) and not the all-inputs answer.
 A and B: one run (B only adds a state to the scored ones, key "dense" in the cache), so nothing else differs; C: a second run, back to back on the same host. Rows hold the whole structure and all constants at full precision.
@@ -44,7 +45,7 @@ def data(seed):
     import bench_rand as BR; D = (BR.rand_classic if g == "classic" else BR.sim_rand)(seed); D["noise"] = BR.FIT[D["meta"]["noise_family"]]; D["lim"] = (lambda top: BR.nroots(D["terms"], top)) if D["meta"]["fam"] != "law" else None; D["meta"] |= dict(group=g, kind=D["meta"]["fam"], seed=seed); return D
 def one(seed, B):
     import graph_eml as G, bench_unified as U; assert G.__file__.startswith(sys.path[0]), G.__file__; D = data(seed); X, y, two = D["X"], D["y"], D["y"].min() > 0 and D["noise"] != "poisson"; med, t0, R = np.median(y), time.time(), {}
-    for n in [D["noise"]] + [{"normal": "lognormal", "lognormal": "normal"}[D["noise"]]] * bool(two): R[n] = U.fit1(X, y, n, seed=seed, max_gb=3, budget=B / 2 if two and not R else B - (time.time() - t0))  # as bench_unified.fit
+    for n in [D["noise"]] + ["lognormal" if D["noise"] == "normal" else "normal"] * bool(two): R[n] = U.fit1(X, y, n, seed=seed, max_gb=3, budget=B / 2 if two and not R else B - (time.time() - t0))  # as bench_unified.fit
     secs = time.time() - t0
     assert "normal" not in R or "dense" in R["normal"]["m"].cache, "the all-inputs state is missing"
     for ans in ["full"] + ["nodense"] * any("dense" in r["m"].cache for r in R.values()):
@@ -59,7 +60,7 @@ def draw1(d, s, B, f, extra):
     open(f, "a").write("".join(json.dumps(l | extra) + "\n" for l in L)); return L[0]["status"][:7]
 def run(b, c, part, F=None):
     D = dict(B=os.path.abspath(b), C=os.path.abspath(c)); k, n = map(int, part.split("/")); f = f"{HERE}/results/final_{k}.jsonl"; code = {a: subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True).strip() for a, d in D.items()}; assert [("def dense(" in t, "def pk(" in t) for d in D.values() for t in [open(d + "/model.py").read()]] == [(True, False), (True, True)]
-    assert not any(subprocess.check_output(["git", "-C", d, "status", "--porcelain", "-uno"], text=True) for d in D.values()); J = [OFF[g] + i for g in SIZE for i in range(SIZE[g])][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
+    assert not any(subprocess.check_output(["git", "-C", d, "status", "--porcelain", "-uno"], text=True) for d in D.values()); J = [OFF[g] + i for g in SIZE for i in range(SIZE[g])][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f)) if "KeyError: 'poisson'" not in r["status"]} if os.path.exists(f) else set()
     W, git = "/tmp/ref_7f6ec0d", lambda *a: subprocess.check_output(["git", "-C", HERE, *a], text=True)  # reference seconds: `rand_like.py fair_term 109` = 20.3 s with the code of 7f6ec0d (the later scripts it needs come from 39e780c)
     if not os.path.exists(W): git("worktree", "add", "--detach", W, "7f6ec0d"); [open(f"{W}/{x}", "w").write(git("show", f"39e780c:{x}")) for x in git("ls-tree", "--name-only", "39e780c").split() if x.endswith(".py") and not os.path.exists(f"{W}/{x}")]
     assert subprocess.check_output(["git", "-C", W, "rev-parse", "HEAD"], text=True).startswith("7f6ec0d")
