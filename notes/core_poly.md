@@ -248,3 +248,33 @@ Host factors: E 0.99 (all 108 sets), the others as above; the comparison is betw
 Seeds, runner, budget, tables and mark as registered above in 1ca431e. The `move` arm is `root` = search-additive 6aac3e1 + `notes/core_root_fix_on_6aac3e1.patch` (3 lines). 6aac3e1 contains the deadline fix and the change of P; against arm E it differs only in clock checks. `units` = e2aff9e. Checksums: `results/fresh_sha256.txt`.
 Mark: at most 2 fewer right equations and at most 5% higher capped mean MSE in range. One comparison, after all 216 rows are there.
 Three hosts, both arms of a set on the same host: 720,324-720,359, 720,360-720,395, 720,396-720,431 (instead of two).
+
+### Result of the fresh test: FAIL
+Right equations 69 to 65 (-4; mark: at most -2): missed. Capped mean MSE in range 0.85 times `units` (mark: at most 1.05): met. By host 24/23, 26/24, 19/18.
+216 rows, all ok; `units` has one late run (720336, 141 s, counted as a failure). Rows: `results/core_fresh_{unit,root}.jsonl`.
+
+108 data sets
+
+| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| units | 0.00026, 0.0678 | 0.0011, 0.0987 | 0.019, 0.1118 | 0.035, 0.1519 | 69/108 | 68/84 | 1, 1 | 6 | 1 | 24, 141 |
+| move | 0.0003, 0.0576 | 0.0011, 0.0981 | 0.019, 0.1011 | 0.033, 0.1534 | 65/108 | 64/84 | 1, 1 | 6 | 0 | 120, 124 |
+
+| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | exact only b / only a (McNemar p) | MSE in lower / higher by > 5% (sign test p) |
+|---|---|---|---|---|---|
+| move against units | 0.85 [0.62, 0.99] | 0.99 [0.82, 1.18] | -4 [-9, 1] | 3 / 7 (p = 0.34) | 10 / 9 (p = 1) |
+
+| form | n | units: exact, MSE in, MAE in (capped means) | move: exact, MSE in, MAE in (capped means) |
+|---|---|---|---|
+| product | 12 | 10, 0.0057, 0.038 | 10, 0.0057, 0.038 |
+| ratio | 18 | 16, 0.0428, 0.075 | 16, 0.0428, 0.075 |
+| power | 12 | 10, 0.0210, 0.060 | 10, 0.0210, 0.060 |
+| poly | 18 | 10, 0.0546, 0.077 | 6, 0.0547, 0.078 |
+| quad | 24 | 10, 0.1955, 0.249 | 9, 0.1523, 0.207 |
+| sparsequad | 6 | 4, 0.0074, 0.056 | 3, 0.0074, 0.057 |
+| interaction | 18 | 9, 0.0283, 0.102 | 11, 0.0247, 0.094 |
+
+- The lower MSE is almost entirely that one late run: without 720336 the ratio is 0.98 (0.0591, 0.0581).
+- 7 sets lost, 3 won. In 5 of the 7 the move's wrong equation scores 0.1 to 3.8 nats HIGHER than the truth (720332, 720338, 720369, 720387, 720405: a polynomial replaced by sin, cos, exp or 1/exp of the same input); 2 are search failures (720333, 720354). `units` got those 5 because its search did not reach the better scoring wrong equation, so more search does not restore them.
+- Median time 120 s against 24 s: most runs of the move use the whole budget.
+- The root fix acts only when no term pays, but `peel` is also called with the current equation frozen, and there "nothing more pays" is the normal case at a good equation. In 720019 the fallback ran in 22 of 31 such calls and in 0 of 16 calls with nothing frozen.
