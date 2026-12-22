@@ -1,47 +1,7 @@
 suite,case,seed,method
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,0,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,autofeat
-classic,Doppler f0 c/(c - v)|0.01,0,autofeat
-classic,Doppler f0 c/(c - v)|0.01,1,autofeat
-classic,Doppler f0 c/(c - v)|0.05,1,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,sindy
-classic,I.6.2 normal(th; sig)|0.01,0,autofeat
-classic,I.6.2 normal(th; sig)|0.01,2,autofeat
-classic,I.6.2 normal(th; sig)|0.05,1,autofeat
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,autofeat
-classic,Lorentz q (E + v B)|0.01,0,autofeat
-classic,Lorentz q (E + v B)|0.01,1,autofeat
-classic,Lorentz q (E + v B)|0.05,0,autofeat
-classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,autofeat
-classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.01,2,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,autofeat
 classic,distance sqrt(x^2 + y^2)|0.05,0,sindy
-classic,gravity G m1 m2/r^2|0.01,0,autofeat
-classic,gravity G m1 m2/r^2|0.01,1,autofeat
-classic,gravity G m1 m2/r^2|0.01,2,autofeat
-classic,gravity G m1 m2/r^2|0.05,0,autofeat
-classic,gravity G m1 m2/r^2|0.05,2,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,0,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,1,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,2,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,0,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,2,autofeat
-classic,projectile v^2 sin(2 th)/g|0.01,0,autofeat
-classic,projectile v^2 sin(2 th)/g|0.01,1,autofeat
-classic,projectile v^2 sin(2 th)/g|0.01,2,autofeat
-classic,projectile v^2 sin(2 th)/g|0.05,0,autofeat
-classic,projectile v^2 sin(2 th)/g|0.05,2,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,autofeat
 linreg,p1000,2,gplearn
 linreg,p1000_n50,0,gplearn
 linreg,p1000_n50,2,gplearn
