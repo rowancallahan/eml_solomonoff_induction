@@ -1,0 +1,18 @@
+"""200 random good rows with an error: evaluate the stored equation on the suite's held-out points, assert it reproduces the stored in-range MAE.
+usage: python check_all_runs.py  (uses the data generators of origin/grid-mae; v2 rows store the structure only, so its constants are refit as grid_mae does)"""
+import os, csv, sys, json, random, subprocess, tempfile, numpy as np
+repo = os.getcwd()
+d = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {d}", shell=True, check=True); sys.path.insert(0, d)
+import grid_mae as G
+os.chdir(d); import data_papers; os.chdir(repo)  # reads data/papers/ relative to the source tree
+R = [r for r in csv.DictReader(open("results/all_runs.csv")) if not r["use"] and r["mae_in"]]
+for r in random.Random(0).sample(R, 200):
+    suite, case, seed = r["suite"], r["case"], int(r["seed"]); X, y, pts = G.data(suite, case, seed)
+    if r["method"] == "v2":
+        branch, f = r["source"].split(":")
+        raw = [x for x in map(json.loads, G.sh("git", "show", f"origin/{branch}:{f}").splitlines()) if (x["suite"], x["case"].split("|")[0] if suite == "random" else x["case"], int(x["seed"])) == (suite, case, seed)]
+        assert len(raw) == 1, (r, len(raw)); fn = G.refit(dict(expr=r["equation"], noise=raw[0]["rule_noise"], suite=suite, case=case, seed=seed), X, y, pts)[0]
+    else: fn = G.formula(r["equation"], "x1", r["method"] == "bms")
+    mae = np.abs(fn(pts[0][0]) - pts[0][1]).mean()
+    assert abs(mae - float(r["mae_in"])) <= 1e-6 * float(r["mae_in"]) + 1e-12, (suite, case, seed, r["method"], mae, r["mae_in"])
+print("200 rows reproduced")

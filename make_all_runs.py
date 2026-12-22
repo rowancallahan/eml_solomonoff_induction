@@ -1,0 +1,94 @@
+"""One row per benchmark run -> results/all_runs.csv, results/missing_runs.csv, results/all_runs_real.csv.  usage: python make_all_runs.py  (git fetch first)
+Key: (suite, case, seed, method, budget_class). `use` empty = good row; a timeout / oom / nonpositive is a good row (a real result of the method), a crash is not.
+`budget` is what the runner recorded (v2 ran with 300 s in the `standard` class, packages with 120 s).
+Errors (mae, rel_mae = mae / mae of the median(y_train) constant) are joined from origin/grid-mae results/grid_mae.jsonl; blank where that file has not scored this very run."""
+import re, csv, json, subprocess, collections
+
+sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
+def J(ref, f): return [json.loads(l) for l in sh("git", "show", f"origin/{ref}:results/{f}").splitlines() if l.strip()]
+BR = [b[7:] for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split()
+      if re.match(r"origin/(grid-|random-|additive-regress$|rand-bench-2$)", b) and b != "origin/grid-audit"]
+assert not any("holdout" in b for b in BR)
+HAVE = collections.defaultdict(list)
+for b in BR:
+    for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
+SKIP = r"_(calib|cal|host|mdl1|raw120)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
+OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600_b", "random-600-b"),
+         (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
+         (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2")]
+FILES = []
+for f in sorted(HAVE):
+    if f.startswith("grid_") and f.endswith(".jsonl") and not re.search(SKIP, f):
+        pat = next(o for p, o in OWNER if re.match(p, f)); own = [b for b in HAVE[f] if re.match(pat, b)]
+        assert own, (f, pat, HAVE[f]); copies = {b: sh("git", "show", f"origin/{b}:results/{f}") for b in own}
+        FILES.append((max(own, key=lambda b: len(copies[b])), f))
+
+MAE = {(r["suite"], r["case"], r["seed"], r["method"], r["src"]): r for r in J("grid-mae", "grid_mae.jsonl")}
+DROP = ("N05", "N06", "N11", "N18", "N26")
+SIZE = dict(classic=240, wide=108, autofe=21, linreg=60, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench_clean=54, srbench_noise1=54)
+METHODS = "v2 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
+
+def use(r):
+    "why a row is not good ('' = good)"
+    m, e, s = r["method"], r["equation"], r["status"]
+    if s.startswith("crash") or s == "error": return "crashed"
+    if m == "v2_473bdb0": return "old code"
+    if m == "operon": return "final pick pending" if r["front"] else "noise sd assumed 1"
+    if m == "pysr" and r["suite"] in ("classic", "wide", "autofe", "odd", "poisson", "nguyen") and not r["source"].startswith("grid-trig-pysr-"): return "no sin/cos"
+    if s.startswith(("timeout", "oom", "nonpositive")): return ""
+    if len(e) in (300, 400): return "equation cut"
+    return "" if e else "equation not saved"
+
+RUNS = []  # (priority, row)
+def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equation, exact, status, front=False):
+    if suite == "new_forms" and case.startswith(DROP): return
+    seed = int(seed); assert seed < 900_000
+    budget = raw.get("budget"); b = float(budget or 0)
+    cls = "no-memory-limit" if budget_file == "nomem" else "1800 s" if b >= 1800 else "600 s" if b >= 600 else "standard"
+    q = MAE.get((suite, case, seed, method, mae_src)); q = q if q and q["secs"] == raw.get("secs") else {}
+    ok = q.get("status") == "ok"
+    r = dict(suite=suite, case=case, seed=seed, method=method, exact="" if exact is None else int(str(exact) == "True"),
+             rel_mae_in=q.get("in_", ""), rel_mae_ex=q.get("ex", ""), mae_in=q.get("mae_in") if ok else None, mae_ex=q.get("mae_ex") if ok else None,
+             secs=raw.get("secs"), budget=budget, host_factor=raw.get("host_factor"), status=str(status or "ok")[:80], source=src, equation=equation or "", front=front, budget_class=cls)
+    r["use"] = use(r); RUNS.append((prio, r))
+
+for b, f in FILES:
+    for x in J(b, f):
+        m = x["method"]; v2 = m == "v2"
+        add(0, f"{b}:results/{f}", f, "nomem" if "nomem" in f else "", x["suite"], x["case"], x["seed"], m, x, (x.get("key") or x.get("expr")) if v2 else x.get("expr"), x.get("exact"), x.get("status"), "front" in x)
+for i in range(4):
+    for x in J("bl-grid", f"blgrid_{i}.jsonl"): add(2, f"bl-grid:results/blgrid_{i}.jsonl", "blgrid", "", x["suite"], x["case"], x["seed"], x["method"], x, x["expr"], x["exact"], "ok")
+for f in ("bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"):
+    for x in J("bl-ref", f): add(3, f"bl-ref:results/{f}", f, "", "classic", f"{x['target']}|{x['noise']}", x["seed"], x["method"], x, x["expr"], x["recovered"], "ok")
+for f, prio in (("srb_run601", 0), ("srb_run600", 1), ("srb_run", 0), ("srb_run1800", 0), ("srb_pysr600", 0)):
+    for x in J("srbench", f + ".jsonl"):
+        m = {"v2b": "v2", "v2": "v2_473bdb0"}.get(x["method"], x["method"]); s = {0.0: "srbench_clean", 0.01: "srbench_noise1"}[float(x["noise"])]
+        add(prio, f"srbench:results/{f}.jsonl", None, "", s, x["problem"], x["seed"], m, x, x.get("model"), x.get("solved"), "error" if x.get("error") else "ok")
+
+best = {}
+for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
+ROWS = [best[k] for k in sorted(best)]
+COLS = "suite case seed method budget_class exact rel_mae_in rel_mae_ex mae_in mae_ex secs budget host_factor status use source equation".split()
+def write(path, cols, rows):
+    w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
+assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)
+write("results/all_runs.csv", COLS, ROWS)
+
+# the full grid = the (case, seed) pairs v2 was asked to run
+GRID = {s: {(r["case"], r["seed"]) for r in ROWS if r["suite"] == s and r["method"] == "v2" and r["budget_class"] == "standard"} for s in SIZE}
+assert {s: len(v) for s, v in GRID.items()} == SIZE, {s: len(v) for s, v in GRID.items()}
+good = {(r["suite"], r["case"], r["seed"], r["method"]) for r in ROWS if not r["use"]}
+MISS = [dict(suite=s, case=c, seed=k, method=m) for s in SIZE for c, k in sorted(GRID[s]) for m in METHODS if (s, c, k, m) not in good]
+write("results/missing_runs.csv", "suite case seed method".split(), MISS)
+
+real = sh("git", "ls-tree", "--name-only", "origin/grid-mae", "results/grid_mae_real.jsonl").strip()
+R = J("grid-mae", "grid_mae_real.jsonl") if real else []
+write("results/all_runs_real.csv", COLS[:5] + ["split"] + COLS[5:], R)
+
+have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard")
+table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \
+        ["| " + m + " | " + " | ".join(str(have[m, s]) for s in SIZE) + " |" for m in METHODS]
+open("results/coverage.md", "w").write("Good standard-budget rows per method and suite (suite size in brackets).\n\n" + "\n".join(table) + "\n")
+print("\n".join(table))
+print(len(ROWS), "rows;", sum(not r["use"] for r in ROWS), "good;", sum(not r["use"] and r["mae_in"] is not None for r in ROWS), "good with MAE;", len(MISS), "missing; real rows", len(R))
+print(collections.Counter(r["use"] for r in ROWS))
