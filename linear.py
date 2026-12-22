@@ -55,7 +55,7 @@ def bridge(a, d):  # log Z_{k+1} / Z_k from the log ratios of every add of the s
     for _ in range(20): e = e + logsumexp(-np.logaddexp(0, e - a)) - np.log(len(a)) - logsumexp(-np.logaddexp(0, -d - e)) + np.log(len(d))
     return e
 GUIDES = [(0, t) for t in (1, 2, 3, 4, 5, 7)] + [(3, 2), (3, 4), (5, 3), (5, 5)]  # (lam, tau) indices
-def grow(m, rng, P, R, drop=30.):
+def grow(m, rng, P, R, drop=15.):
     """Sequential Monte Carlo over k = |S|, so no barrier in k has to be crossed. Each guide scale h has P particles S ~ p(S, h | y, k): R informed swaps, then one more input j with probability prop. to
     p(S + j, h | y), resampling by the sum of these; Z_{k+1, h} / Z_{k, h} by the bridge from both sizes. The scale is fixed along a path: a wrong S sits at a tiny tau or on the dense term, where swaps are blind.
     Then all samples of size k are reweighted to the full target (every scale): w(S) = sum_h p(S, h | y) / sum_g n_g p(S, g | y) / Z_{k, g}. -> log Z_k, mean beta and inclusion per k"""
@@ -88,7 +88,7 @@ def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add 
             if np.log(rng.random()) < new[2] - lp + new[0][back] - new[1] - w[i] + z: S, cur = V, new
         b += m.coef(h, S) / T; inc[S] += 1 / T; pk[len(S)] += 1 / T
     return h, S, (b, inc, pk)
-def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=6e6):
+def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
     """Two independent SMC runs, pooled with weights Z. If their predictions differ by more than tol x noise sd: M chains started from the pooled weighted samples, T steps at a time, until the means of
     the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip; S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
     m = Linear(X, y); Z = (X - m.mu) / m.sd; rng = np.random.default_rng((seed, 2)); runs = [grow(m, np.random.default_rng((seed, r)), P, R) for r in range(2)]; w = np.array([logsumexp(r[0]) for r in runs]); logZ, steps = logsumexp(w) - np.log(2), 0

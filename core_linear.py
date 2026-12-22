@@ -1,5 +1,5 @@
 """Linear truths only: is the fit close to the lowest held-out MAE, in every regime? Development seeds 700,000-719,999.
-usage: python core_linear.py list                 -> every dataset id "cell seed"
+usage: python core_linear.py list [OFFSET SEEDS]   -> every dataset id "cell seed" (default 700000 5; fresh check: 710000 3)
        python core_linear.py run CELL SEED METHOD  -> one JSON row (METHOD: base = all baselines, graph = graph_eml.fast, lin = linear.fit); LIMIT seconds (600 reference), then killed
 SNR = var(signal) / var(noise). mae = held-out error against the noiseless mean, maey = against noisy y; both also given for the training median ("med").
 Cells: every factor varied one at a time from BASE, then two-level corners. s = nonzero coefficients (s = p: dense)."""
@@ -57,7 +57,7 @@ def lin(X, y, Xt):  # the linear object alone (linear.py): the averaged equation
     import linear as L; t = time.time(); f = L.fit(X, y); t = time.time() - t; m = f["m"]; u = m.coef(f["h"], list(f["S"])) / m.sd; b = np.zeros(m.p); b[list(f["S"])] = u[list(f["S"])]
     return dict(avg=(f["a"] + Xt @ f["beta"], f["beta"] * (f["pip"] > .5), t), map=(m.ym + (Xt - m.mu) @ u, b, t)), dict(h=f["h"], lp=round(f["lp"], 2), logZ=round(f["logZ"], 2), gap=round(f["gap"], 3), steps=f["steps"], k=float(f["pk"] @ np.arange(m.p + 1)))
 if __name__ == "__main__":
-    if sys.argv[1] == "list": [print(n, 700_000 + 10 * i + s) for i, n in enumerate(CELLS) for s in range(5)]; sys.exit()
+    if sys.argv[1] == "list": o, k = map(int, sys.argv[2:4] or (700_000, 5)); [print(n, o + 10 * i + s) for i, n in enumerate(CELLS) for s in range(k)]; sys.exit()
     n, seed, meth = sys.argv[2], int(sys.argv[3]), sys.argv[4]; c = CELLS[n]; X, y, Xt, yt, ft, beta = sim(c, seed); signal.alarm(int(600 * FAC) if meth != "base" else 0)
     r, ex = (baselines(X, y, Xt, np.flatnonzero(beta)), {}) if meth == "base" else globals()[meth](X, y, Xt)
     print(json.dumps(dict(cell=n, seed=seed, method=meth, **{k: score(p, yt, ft, beta, b) | dict(secs=round(t / FAC, 2)) for k, (p, b, t) in r.items()}, **ex), default=lambda o: o.item()))
