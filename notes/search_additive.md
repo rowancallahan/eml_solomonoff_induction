@@ -118,3 +118,17 @@ nguyen (36 runs) is done here; no baseline rows yet.
 - **The ridge floor is not met**: MSE more than 10% above ridge on 1 set in range and 6 in extrapolation (speed: 1 and 8). Worst: kin8nm .885 vs .309, no2 1.0 vs .583.
 - **The package rows above were run on unscaled inputs** and are being rerun with scaled ones (grid-mae). Operon rerun, 27 sets, MSE in / extrapolation: Operon .363 / .479, combined .356 / .423, so nearly level in range. PySR and BMS at 120 s: not rerun yet, so the comparison with them is provisional.
 - Nothing was run at 600 s: that waits for the version with the shorter screen and the linear part.
+
+## Suites the combined version had not seen (120 s, d0c08b9 vs speed 0de6748)
+| suite | n | recovered v2 / new | gained | lost | MSE in v2 / new | MAE in v2 / new | MSE ex v2 / new | MAE ex v2 / new | no answer | s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| classic | 240 | 209 / 213 | 6 | 2 | 0.0043 / 0.0001 | 0.0110 / 0.0062 | 0.0071 / 0.0010 | 0.0209 / 0.0121 | 0 / 0 | 23 / 27 |
+| new_forms | 210 | 163 / 169 | 9 | 3 | 0.0003 / 0.0003 | 0.0092 / 0.0083 | 0.0258 / 0.0311 | 0.0413 / 0.0433 | 0 / 0 | 16 / 22 |
+| nguyen | 36 | 19 / 20 | 1 | 0 | 0.0005 / 0.0005 | 0.0191 / 0.0188 | 0.2052 / 0.1690 | 0.2732 / 0.2366 | 0 / 0 | 7 / 6 |
+| poisson | 48 | 18 / 19 | 1 | 0 | 0.0932 / 0.0874 | 0.2341 / 0.2221 | 0.3132 / 0.2929 | 0.4151 / 0.3978 | 0 / 0 | 14 / 20 |
+
+`wide` is run by another session. With the first table: 853 paired runs, recovered 589 -> 625, 41 gained, 5 lost.
+- **new_forms** (not used to develop the screen): 9 gained (Shannon capacity 4, parallel resistors 3, one saturation law, two tones), 3 lost. Extrapolation MSE is slightly worse (.026 -> .031), all of it from the chirp `sin(c x^2)`: one run per noise level goes from 0 to 1.
+- The 3 losses are search misses, 25 to 46 nats below speed's MAP: `sin(c x1 + c' x2)` twice, `sin(c x^2)` once.
+- Chain seeds (`results/combined_chain_seeds.jsonl`; those 3 runs plus chirp 5% seed 1, 6 new chain seeds, one noise model): truth found in 3 of 24 runs by speed, 1 of 24 by combined. Both nearly always miss, so speed's original successes were largely luck. On chirp 5%, however, all six combined runs score below all six speed runs: there the larger pool seems to hurt. Not fixed.
+- classic: the same 6 gained and 2 lost as without a deadline. Its MSE drop in range (.0043 -> .0001) is one run (centripetal 1% seed 0) where speed's formula is not finite.
