@@ -2,7 +2,7 @@
   G = (top, S):  mu = a + sum_{k in S} b_k root_k   (top = 0)   or   mu = eml(a + sum b_k root_k, 1) = exp(.)   (top = 1: one more EML node, 2 bits)
   root = tree over x_j with node types U, B (proven EML subgraphs, chosen BITS), sc = c*., sh = c + .  (c: free real, or a rational at rat_bits)
   S is a SET of canonical trees (commutative arguments sorted); a subgraph used twice costs a pointer (DAG price).
-  Prior: the leaf roots are ONE object, a subset of k of the p inputs: 2^-(k + 1) / C(p, k) (linear.py),
+  Prior: the leaf roots are ONE object, a subset of k of the p inputs: 1 / ((k + 1) (k + 2)) / C(p, k) (linear.py; next to a non-linear root it also pays for one root),
   the other K roots cost log2 p = log2 K! - (K + 1) - bits(S) - 2 top   (K ~ Geometric(1/2), roots i.i.d. 2^-bits as a set).
   Noise is SET per run: normal N(mu, sigma) | lognormal LogN(ln mu, sigma) | poisson Poisson(mu).
   Evidence: a, b, sigma collapsed under Zellner's g-prior (g = N) in closed form when the mean is linear (normal + top 0, lognormal + top 1);
@@ -99,7 +99,7 @@ class State:
 class Model:
     def __init__(s, X, y, noise="normal"):
         s.X, s.y, s.noise, s.cache, s.th0, s.rep = X, np.asarray(y, float), noise, {}, {}, {}; s.N, s.p = N, p = X.shape
-        s.ls = np.r_[lsub(np.arange(p + 1.), p), -INF, -INF]
+        s.ls = np.r_[lsub(np.arange(p + 1.), p), -INF, -INF]; k = np.arange(p + 3.); s.lr = s.ls + np.log((k + 1) * (k + 2) / np.maximum(k * (k + 1), 1) * (p + 1) ** 2 / (p * (p + 2)))  # 1 / ((k + 1) (k + 2)) on 0..p -> 1 / (k (k + 1)) on 1..p
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -136,7 +136,8 @@ class Model:
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         L = sum(e[0] == "x" for e in trees); trees = [e for e in trees if e[0] != "x"]
         return s.pk(len(trees), min(L, s.p + 1)) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
-    def pk(s, n, l): return gammaln(np.maximum(n, 0) + 1) - LN2 * n + s.ls[l]  # log prior of n other roots (up to their bits) and one subset of l leaves
+    def pk(s, n, l):  # log prior of n other roots (up to their bits) and one subset of l leaves. n = 0: lsub. n > 0: the linear part is one more root and pays for it (position, K, leaf token), then P(l) = (p + 1) / (p l (l + 1)) and 1 / C(p, l)
+        n = np.maximum(n, 0); return np.where(n == 0, s.ls[l], np.where(np.equal(l, 0), gammaln(n + 1) - LN2 * n, gammaln(n + 2) - LN2 * (n + 2 + LZ) + s.lr[l]))
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
@@ -408,7 +409,7 @@ def beyond(m, f):
     """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both; returns the first one found above T_BF. Roots: the 100 pairwise
     products over ALL inputs that correlate best with the residual, the exp top, then the shallow library over the inputs (p > 12: over S), level by level, with refined constants."""
     X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 else S; r = m.y - f["a"] - X @ f["beta"]; n = 2 ** 22 // N + 1; lv = lambda s: s.lp
-    g = lambda E: np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th, _, _ in E[i:i + n]])), nan=-INF, posinf=-INF) for i in range(0, len(E), n)])[1:] - np.array([LN2 * (1 + b) + len(th) / 2 * log(N) for _, th, _, b in E])
+    g = lambda E: np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th, _, _ in E[i:i + n]])), nan=-INF, posinf=-INF) for i in range(0, len(E), n)])[1:] + float(m.pk(1, len(S)) - m.pk(0, len(S))) - np.array([LN2 * b + len(th) / 2 * log(N) for _, th, _, b in E])
     Z = (X[:200] - X[:200].mean(0)).astype(np.float32); C = (Z.T @ (Z * r[:200, None].astype(np.float32))) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-30); C[np.tril_indices(p)] = 0; top = min(100, p * (p - 1) // 2)
     P = [canon(("mul", ("x", int(i // p)), ("x", int(i % p)))) for i in (np.argpartition(-C.ravel(), top - 1)[:top] if top else [])]; best = max([-INF, *g([(e, (), None, bits([e], p)) for e in P])])
     if best <= T_BF and S and (m.y > 0).mean() > .5: best = max(best, lv(m.state(1, [(("x", j), ()) for j in S])) - lv(m.state(0, [(("x", j), ()) for j in S])))
