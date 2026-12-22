@@ -8,7 +8,6 @@ classic,Arrhenius 5 exp(-4/T)|0.01,1,autofeat
 classic,Arrhenius 5 exp(-4/T)|0.01,2,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.01,2,sindy
 classic,Arrhenius 5 exp(-4/T)|0.01,2,autofeat
-classic,Arrhenius 5 exp(-4/T)|0.05,0,bms
 classic,Arrhenius 5 exp(-4/T)|0.05,0,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.05,0,sindy
 classic,Arrhenius 5 exp(-4/T)|0.05,0,autofeat
@@ -27,7 +26,6 @@ classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,1,autofeat
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,autofeat
-classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,bms
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,autofeat
@@ -100,7 +98,6 @@ classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,1,autofeat
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,autofeat
-classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,bms
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,autofeat
@@ -119,7 +116,6 @@ classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,1,autofeat
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,autofeat
-classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,bms
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,autofeat
@@ -138,7 +134,6 @@ classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,1,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,autofeat
-classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,autofeat
@@ -229,7 +224,6 @@ classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,autofeat
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,autofeat
@@ -302,7 +296,6 @@ classic,Nernst 0.0862 T ln(Co/Ci)|0.01,1,autofeat
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,autofeat
-classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,autofeat
@@ -339,7 +332,6 @@ classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,autofeat
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,autofeat
@@ -394,7 +386,6 @@ classic,allometric 3.4 M^0.75|0.01,1,autofeat
 classic,allometric 3.4 M^0.75|0.01,2,gplearn
 classic,allometric 3.4 M^0.75|0.01,2,sindy
 classic,allometric 3.4 M^0.75|0.01,2,autofeat
-classic,allometric 3.4 M^0.75|0.05,0,bms
 classic,allometric 3.4 M^0.75|0.05,0,gplearn
 classic,allometric 3.4 M^0.75|0.05,0,sindy
 classic,allometric 3.4 M^0.75|0.05,0,autofeat
@@ -431,7 +422,6 @@ classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,autofeat
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,autofeat
@@ -522,7 +512,6 @@ classic,half-life N0 2^(-t/tau)|0.01,1,autofeat
 classic,half-life N0 2^(-t/tau)|0.01,2,gplearn
 classic,half-life N0 2^(-t/tau)|0.01,2,sindy
 classic,half-life N0 2^(-t/tau)|0.01,2,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,0,bms
 classic,half-life N0 2^(-t/tau)|0.05,0,gplearn
 classic,half-life N0 2^(-t/tau)|0.05,0,sindy
 classic,half-life N0 2^(-t/tau)|0.05,0,autofeat
@@ -577,7 +566,6 @@ classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,1,autofeat
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,autofeat
-classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,autofeat
@@ -848,52 +836,32 @@ linreg,p100,3,bms
 linreg,p100,3,sissopp
 linreg,p100,4,bms
 linreg,p100,4,sissopp
-linreg,p1000,0,bms
 linreg,p1000,0,sissopp
-linreg,p1000,1,bms
 linreg,p1000,1,sissopp
-linreg,p1000,2,bms
 linreg,p1000,2,sissopp
 linreg,p1000,2,gplearn
-linreg,p1000,3,bms
 linreg,p1000,3,sissopp
-linreg,p1000,4,bms
 linreg,p1000,4,sissopp
-linreg,p1000_int,0,bms
 linreg,p1000_int,0,sissopp
-linreg,p1000_int,1,bms
 linreg,p1000_int,1,sissopp
-linreg,p1000_int,2,bms
 linreg,p1000_int,2,sissopp
-linreg,p1000_int,3,bms
 linreg,p1000_int,3,sissopp
-linreg,p1000_int,4,bms
 linreg,p1000_int,4,sissopp
-linreg,p1000_n50,0,bms
 linreg,p1000_n50,0,sissopp
 linreg,p1000_n50,0,gplearn
-linreg,p1000_n50,1,bms
 linreg,p1000_n50,1,sissopp
-linreg,p1000_n50,2,bms
 linreg,p1000_n50,2,sissopp
 linreg,p1000_n50,2,gplearn
-linreg,p1000_n50,3,bms
 linreg,p1000_n50,3,sissopp
 linreg,p1000_n50,3,gplearn
-linreg,p1000_n50,4,bms
 linreg,p1000_n50,4,sissopp
 linreg,p1000_n50,4,gplearn
-linreg,p1000_n50_int,0,bms
 linreg,p1000_n50_int,0,sissopp
 linreg,p1000_n50_int,0,gplearn
-linreg,p1000_n50_int,1,bms
 linreg,p1000_n50_int,1,sissopp
-linreg,p1000_n50_int,2,bms
 linreg,p1000_n50_int,2,sissopp
 linreg,p1000_n50_int,2,gplearn
-linreg,p1000_n50_int,3,bms
 linreg,p1000_n50_int,3,sissopp
-linreg,p1000_n50_int,4,bms
 linreg,p1000_n50_int,4,sissopp
 linreg,p100_int,0,bms
 linreg,p100_int,0,sissopp
@@ -998,75 +966,13 @@ odd,x1x2/x3^2,0,sindy
 odd,x1x2/x3^2,0,autofeat
 odd,x1x2/x3^2,1,sindy
 odd,x1x2/x3^2,1,autofeat
-poisson,exp1|1000,0,sindy
-poisson,exp1|1000,1,sindy
-poisson,exp1|1000,2,sindy
-poisson,exp2|100,0,sindy
-poisson,exp2|100,1,sindy
-poisson,exp2|100,2,sindy
-poisson,exp2|1000,0,sindy
-poisson,exp2|1000,1,sindy
-poisson,exp2|1000,2,sindy
-poisson,hill2|100,0,sindy
-poisson,hill2|100,1,sindy
-poisson,hill2|100,2,sindy
-poisson,hill2|1000,0,sissopp
-poisson,hill2|1000,0,sindy
-poisson,hill2|1000,1,sissopp
-poisson,hill2|1000,1,sindy
-poisson,hill2|1000,2,sissopp
-poisson,hill2|1000,2,sindy
-poisson,hill2|1000,2,autofeat
-poisson,inter|100,0,sindy
-poisson,inter|100,1,sindy
-poisson,inter|100,2,sindy
-poisson,inter|1000,0,sindy
-poisson,inter|1000,1,sindy
-poisson,inter|1000,2,sindy
-poisson,linoff|100,0,sissopp
-poisson,linoff|100,0,sindy
-poisson,linoff|100,1,sissopp
-poisson,linoff|100,1,sindy
-poisson,linoff|100,2,sissopp
-poisson,linoff|100,2,sindy
-poisson,linoff|1000,0,sissopp
-poisson,linoff|1000,0,sindy
-poisson,linoff|1000,1,sissopp
-poisson,linoff|1000,1,sindy
-poisson,linoff|1000,2,sissopp
-poisson,linoff|1000,2,sindy
-poisson,mm|100,0,sindy
-poisson,mm|100,1,sindy
-poisson,mm|100,2,sindy
-poisson,mm|1000,0,sindy
-poisson,mm|1000,1,sindy
-poisson,mm|1000,2,sindy
-poisson,sp50a|100,0,sissopp
-poisson,sp50a|100,1,sissopp
-poisson,sp50a|100,2,sissopp
-poisson,sp50a|1000,0,sissopp
-poisson,sp50a|1000,1,sissopp
-poisson,sp50a|1000,2,sissopp
-poisson,sp50b|100,0,sissopp
-poisson,sp50b|100,0,sindy
-poisson,sp50b|100,1,sissopp
-poisson,sp50b|100,1,sindy
-poisson,sp50b|100,2,sissopp
-poisson,sp50b|100,2,sindy
-poisson,sp50b|1000,0,sissopp
-poisson,sp50b|1000,1,sissopp
-poisson,sp50b|1000,2,sissopp
 nguyen,nguyen1,0,gplearn
-nguyen,nguyen11,2,autofeat
-nguyen,nguyen12,2,autofeat
 nguyen,nguyen2,0,gplearn
 nguyen,nguyen3,1,gplearn
 nguyen,nguyen4,0,gplearn
 nguyen,nguyen4,2,gplearn
 nguyen,nguyen5,0,gplearn
 nguyen,nguyen5,2,gplearn
-nguyen,nguyen9,0,autofeat
-nguyen,nguyen9,2,autofeat
 new_forms,N01 log wind profile|0.05,1,operon
 new_forms,N01 log wind profile|0.05,2,operon
 new_forms,N02 braking distance|0.01,0,operon
@@ -1136,428 +1042,197 @@ new_forms,N15 two tones|0.05,0,operon
 new_forms,N15 two tones|0.05,1,operon
 new_forms,N15 two tones|0.05,2,operon
 new_forms,N16 density|0.01,0,operon
-new_forms,N16 density|0.01,0,sindy
 new_forms,N16 density|0.01,1,operon
-new_forms,N16 density|0.01,1,sindy
 new_forms,N16 density|0.01,2,operon
-new_forms,N16 density|0.01,2,sindy
 new_forms,N16 density|0.05,0,operon
-new_forms,N16 density|0.05,0,sindy
 new_forms,N16 density|0.05,1,operon
-new_forms,N16 density|0.05,1,sindy
 new_forms,N16 density|0.05,2,operon
-new_forms,N16 density|0.05,2,sindy
 new_forms,N17 Beer-Lambert|0.01,0,operon
 new_forms,N17 Beer-Lambert|0.01,1,operon
-new_forms,N17 Beer-Lambert|0.01,1,sindy
 new_forms,N17 Beer-Lambert|0.01,2,operon
-new_forms,N17 Beer-Lambert|0.01,2,sindy
 new_forms,N17 Beer-Lambert|0.05,0,operon
-new_forms,N17 Beer-Lambert|0.05,0,sindy
 new_forms,N17 Beer-Lambert|0.05,1,operon
-new_forms,N17 Beer-Lambert|0.05,1,sindy
 new_forms,N17 Beer-Lambert|0.05,2,operon
-new_forms,N17 Beer-Lambert|0.05,2,sindy
 new_forms,N19 log of a sum|0.01,0,operon
 new_forms,N19 log of a sum|0.01,1,operon
 new_forms,N19 log of a sum|0.01,2,operon
 new_forms,N19 log of a sum|0.05,0,operon
-new_forms,N19 log of a sum|0.05,0,sindy
 new_forms,N19 log of a sum|0.05,1,operon
-new_forms,N19 log of a sum|0.05,1,sindy
 new_forms,N19 log of a sum|0.05,2,operon
-new_forms,N19 log of a sum|0.05,2,sindy
 new_forms,N20 phase difference|0.01,0,operon
 new_forms,N20 phase difference|0.01,1,operon
-new_forms,N20 phase difference|0.01,1,sindy
 new_forms,N20 phase difference|0.01,2,operon
-new_forms,N20 phase difference|0.01,2,sindy
 new_forms,N20 phase difference|0.05,0,operon
-new_forms,N20 phase difference|0.05,0,autofeat
 new_forms,N20 phase difference|0.05,1,operon
-new_forms,N20 phase difference|0.05,1,sindy
 new_forms,N20 phase difference|0.05,2,operon
-new_forms,N20 phase difference|0.05,2,sindy
 new_forms,N21 exponential decay|0.01,0,operon
 new_forms,N21 exponential decay|0.01,1,operon
-new_forms,N21 exponential decay|0.01,1,autofeat
 new_forms,N21 exponential decay|0.01,2,operon
 new_forms,N21 exponential decay|0.05,0,operon
 new_forms,N21 exponential decay|0.05,1,operon
 new_forms,N21 exponential decay|0.05,2,operon
 new_forms,N22 force component|0.01,0,operon
-new_forms,N22 force component|0.01,0,sindy
 new_forms,N22 force component|0.01,1,operon
-new_forms,N22 force component|0.01,1,sindy
 new_forms,N22 force component|0.01,2,operon
-new_forms,N22 force component|0.01,2,sindy
 new_forms,N22 force component|0.05,0,operon
-new_forms,N22 force component|0.05,0,sindy
 new_forms,N22 force component|0.05,1,operon
-new_forms,N22 force component|0.05,1,sindy
 new_forms,N22 force component|0.05,2,operon
 new_forms,N22 force component|0.05,2,gplearn
-new_forms,N22 force component|0.05,2,sindy
 new_forms,N23 Gaussian 2D|0.01,0,operon
-new_forms,N23 Gaussian 2D|0.01,0,sindy
 new_forms,N23 Gaussian 2D|0.01,1,operon
 new_forms,N23 Gaussian 2D|0.01,2,operon
 new_forms,N23 Gaussian 2D|0.05,0,operon
 new_forms,N23 Gaussian 2D|0.05,1,operon
 new_forms,N23 Gaussian 2D|0.05,2,operon
-new_forms,N23 Gaussian 2D|0.05,2,sindy
 new_forms,N24 linear + quadratic|0.01,0,operon
 new_forms,N24 linear + quadratic|0.01,1,operon
 new_forms,N24 linear + quadratic|0.01,1,sindy
 new_forms,N24 linear + quadratic|0.01,2,operon
 new_forms,N24 linear + quadratic|0.05,0,operon
-new_forms,N24 linear + quadratic|0.05,0,sindy
 new_forms,N24 linear + quadratic|0.05,1,operon
-new_forms,N24 linear + quadratic|0.05,1,sindy
 new_forms,N24 linear + quadratic|0.05,2,operon
-new_forms,N24 linear + quadratic|0.05,2,sindy
 new_forms,N25 parallel resistors|0.01,0,operon
-new_forms,N25 parallel resistors|0.01,0,sindy
 new_forms,N25 parallel resistors|0.01,1,operon
 new_forms,N25 parallel resistors|0.01,2,operon
 new_forms,N25 parallel resistors|0.05,0,operon
 new_forms,N25 parallel resistors|0.05,1,operon
 new_forms,N25 parallel resistors|0.05,2,operon
 new_forms,N27 travelling wave|0.01,0,operon
-new_forms,N27 travelling wave|0.01,0,sindy
 new_forms,N27 travelling wave|0.01,1,operon
-new_forms,N27 travelling wave|0.01,1,sindy
 new_forms,N27 travelling wave|0.01,2,operon
-new_forms,N27 travelling wave|0.01,2,sindy
 new_forms,N27 travelling wave|0.05,0,operon
-new_forms,N27 travelling wave|0.05,0,sindy
 new_forms,N27 travelling wave|0.05,1,operon
-new_forms,N27 travelling wave|0.05,1,sindy
 new_forms,N27 travelling wave|0.05,2,operon
-new_forms,N27 travelling wave|0.05,2,sindy
 new_forms,N28 Breit-Wigner|0.01,0,operon
 new_forms,N28 Breit-Wigner|0.01,1,operon
-new_forms,N28 Breit-Wigner|0.01,1,sindy
 new_forms,N28 Breit-Wigner|0.01,2,operon
-new_forms,N28 Breit-Wigner|0.01,2,sindy
 new_forms,N28 Breit-Wigner|0.05,0,operon
-new_forms,N28 Breit-Wigner|0.05,0,sindy
 new_forms,N28 Breit-Wigner|0.05,1,operon
-new_forms,N28 Breit-Wigner|0.05,1,sindy
 new_forms,N28 Breit-Wigner|0.05,2,operon
-new_forms,N28 Breit-Wigner|0.05,2,sindy
 new_forms,N29 v0 + a t|0.01,0,operon
-new_forms,N29 v0 + a t|0.01,0,sindy
 new_forms,N29 v0 + a t|0.01,1,operon
 new_forms,N29 v0 + a t|0.01,2,operon
-new_forms,N29 v0 + a t|0.01,2,sindy
 new_forms,N29 v0 + a t|0.05,0,operon
-new_forms,N29 v0 + a t|0.05,0,sindy
 new_forms,N29 v0 + a t|0.05,1,operon
-new_forms,N29 v0 + a t|0.05,1,sindy
 new_forms,N29 v0 + a t|0.05,2,operon
-new_forms,N29 v0 + a t|0.05,2,sindy
 new_forms,N30 discharge|0.01,0,operon
-new_forms,N30 discharge|0.01,0,sindy
-new_forms,N30 discharge|0.01,0,autofeat
 new_forms,N30 discharge|0.01,1,operon
-new_forms,N30 discharge|0.01,1,sindy
-new_forms,N30 discharge|0.01,1,autofeat
 new_forms,N30 discharge|0.01,2,operon
-new_forms,N30 discharge|0.01,2,sindy
-new_forms,N30 discharge|0.01,2,autofeat
 new_forms,N30 discharge|0.05,0,operon
-new_forms,N30 discharge|0.05,0,sindy
 new_forms,N30 discharge|0.05,1,operon
-new_forms,N30 discharge|0.05,1,sindy
 new_forms,N30 discharge|0.05,2,operon
-new_forms,N30 discharge|0.05,2,sindy
-new_forms,N30 discharge|0.05,2,autofeat
 new_forms,N31 Newton cooling|0.01,0,operon
 new_forms,N31 Newton cooling|0.01,1,operon
 new_forms,N31 Newton cooling|0.01,2,operon
 new_forms,N31 Newton cooling|0.05,0,operon
-new_forms,N31 Newton cooling|0.05,0,sindy
 new_forms,N31 Newton cooling|0.05,1,operon
 new_forms,N31 Newton cooling|0.05,2,operon
-new_forms,N31 Newton cooling|0.05,2,sindy
 new_forms,N32 series circuit|0.01,0,operon
-new_forms,N32 series circuit|0.01,0,sindy
 new_forms,N32 series circuit|0.01,1,operon
-new_forms,N32 series circuit|0.01,1,sindy
-new_forms,N32 series circuit|0.01,1,autofeat
 new_forms,N32 series circuit|0.01,2,operon
-new_forms,N32 series circuit|0.01,2,sindy
-new_forms,N32 series circuit|0.01,2,autofeat
 new_forms,N32 series circuit|0.05,0,operon
-new_forms,N32 series circuit|0.05,0,sindy
 new_forms,N32 series circuit|0.05,1,operon
-new_forms,N32 series circuit|0.05,1,sindy
 new_forms,N32 series circuit|0.05,2,operon
-new_forms,N32 series circuit|0.05,2,sindy
 new_forms,N33 standing wave|0.01,0,operon
-new_forms,N33 standing wave|0.01,0,sindy
 new_forms,N33 standing wave|0.01,1,operon
-new_forms,N33 standing wave|0.01,1,sindy
-new_forms,N33 standing wave|0.01,1,autofeat
 new_forms,N33 standing wave|0.01,2,operon
-new_forms,N33 standing wave|0.01,2,sindy
 new_forms,N33 standing wave|0.05,0,operon
-new_forms,N33 standing wave|0.05,0,sindy
-new_forms,N33 standing wave|0.05,0,autofeat
 new_forms,N33 standing wave|0.05,1,operon
-new_forms,N33 standing wave|0.05,1,sindy
 new_forms,N33 standing wave|0.05,2,operon
-new_forms,N33 standing wave|0.05,2,sindy
-new_forms,N33 standing wave|0.05,2,autofeat
 new_forms,N34 Bernoulli|0.01,0,operon
-new_forms,N34 Bernoulli|0.01,0,sindy
 new_forms,N34 Bernoulli|0.01,1,operon
 new_forms,N34 Bernoulli|0.01,2,operon
 new_forms,N34 Bernoulli|0.05,0,operon
-new_forms,N34 Bernoulli|0.05,0,sindy
 new_forms,N34 Bernoulli|0.05,1,operon
-new_forms,N34 Bernoulli|0.05,1,sindy
 new_forms,N34 Bernoulli|0.05,2,operon
-new_forms,N34 Bernoulli|0.05,2,sindy
 new_forms,N35 Vmax S/(K + S)|0.01,0,operon
-new_forms,N35 Vmax S/(K + S)|0.01,0,sindy
-new_forms,N35 Vmax S/(K + S)|0.01,0,autofeat
 new_forms,N35 Vmax S/(K + S)|0.01,1,operon
-new_forms,N35 Vmax S/(K + S)|0.01,1,autofeat
 new_forms,N35 Vmax S/(K + S)|0.01,2,operon
-new_forms,N35 Vmax S/(K + S)|0.01,2,sindy
-new_forms,N35 Vmax S/(K + S)|0.01,2,autofeat
 new_forms,N35 Vmax S/(K + S)|0.05,0,operon
-new_forms,N35 Vmax S/(K + S)|0.05,0,sindy
 new_forms,N35 Vmax S/(K + S)|0.05,1,operon
-new_forms,N35 Vmax S/(K + S)|0.05,1,sindy
 new_forms,N35 Vmax S/(K + S)|0.05,2,operon
-new_forms,N35 Vmax S/(K + S)|0.05,2,sindy
 new_forms,N36 norm in 3D|0.01,0,operon
-new_forms,N36 norm in 3D|0.01,0,sindy
-new_forms,N36 norm in 3D|0.01,0,autofeat
 new_forms,N36 norm in 3D|0.01,1,operon
-new_forms,N36 norm in 3D|0.01,1,autofeat
 new_forms,N36 norm in 3D|0.01,2,operon
-new_forms,N36 norm in 3D|0.01,2,sindy
-new_forms,N36 norm in 3D|0.01,2,autofeat
 new_forms,N36 norm in 3D|0.05,0,operon
-new_forms,N36 norm in 3D|0.05,0,sindy
-new_forms,N36 norm in 3D|0.05,0,autofeat
 new_forms,N36 norm in 3D|0.05,1,operon
-new_forms,N36 norm in 3D|0.05,1,sindy
 new_forms,N36 norm in 3D|0.05,2,operon
-new_forms,N36 norm in 3D|0.05,2,sindy
 new_forms,N37 Shannon capacity|0.01,0,operon
-new_forms,N37 Shannon capacity|0.01,0,sindy
 new_forms,N37 Shannon capacity|0.01,1,operon
-new_forms,N37 Shannon capacity|0.01,1,sindy
-new_forms,N37 Shannon capacity|0.01,1,autofeat
 new_forms,N37 Shannon capacity|0.01,2,operon
-new_forms,N37 Shannon capacity|0.01,2,sindy
 new_forms,N37 Shannon capacity|0.05,0,operon
-new_forms,N37 Shannon capacity|0.05,0,sindy
 new_forms,N37 Shannon capacity|0.05,1,operon
-new_forms,N37 Shannon capacity|0.05,1,sindy
 new_forms,N37 Shannon capacity|0.05,2,operon
-new_forms,N37 Shannon capacity|0.05,2,sindy
 new_forms,N38 rotation|0.01,0,operon
-new_forms,N38 rotation|0.01,0,sindy
 new_forms,N38 rotation|0.01,1,operon
-new_forms,N38 rotation|0.01,1,sindy
-new_forms,N38 rotation|0.01,1,autofeat
 new_forms,N38 rotation|0.01,2,operon
-new_forms,N38 rotation|0.01,2,sindy
-new_forms,N38 rotation|0.01,2,autofeat
 new_forms,N38 rotation|0.05,0,operon
-new_forms,N38 rotation|0.05,0,sindy
 new_forms,N38 rotation|0.05,1,operon
-new_forms,N38 rotation|0.05,1,sindy
 new_forms,N38 rotation|0.05,2,operon
-new_forms,N38 rotation|0.05,2,sindy
-new_forms,N38 rotation|0.05,2,autofeat
 new_forms,N39 two products|0.01,0,operon
 new_forms,N39 two products|0.01,1,operon
-new_forms,N39 two products|0.01,1,sindy
 new_forms,N39 two products|0.01,2,operon
-new_forms,N39 two products|0.01,2,sindy
 new_forms,N39 two products|0.05,0,operon
-new_forms,N39 two products|0.05,0,sindy
 new_forms,N39 two products|0.05,1,operon
-new_forms,N39 two products|0.05,1,sindy
 new_forms,N39 two products|0.05,2,operon
-new_forms,N39 two products|0.05,2,sindy
 new_forms,N40 heat conduction|0.01,0,operon
-new_forms,N40 heat conduction|0.01,0,sindy
-new_forms,N40 heat conduction|0.01,0,autofeat
 new_forms,N40 heat conduction|0.01,1,operon
-new_forms,N40 heat conduction|0.01,1,sindy
-new_forms,N40 heat conduction|0.01,1,autofeat
 new_forms,N40 heat conduction|0.01,2,operon
-new_forms,N40 heat conduction|0.01,2,sindy
-new_forms,N40 heat conduction|0.01,2,autofeat
 new_forms,N40 heat conduction|0.05,0,operon
-new_forms,N40 heat conduction|0.05,0,sindy
-new_forms,N40 heat conduction|0.05,0,autofeat
 new_forms,N40 heat conduction|0.05,1,operon
-new_forms,N40 heat conduction|0.05,1,sindy
-new_forms,N40 heat conduction|0.05,1,autofeat
 new_forms,N40 heat conduction|0.05,2,operon
-new_forms,N40 heat conduction|0.05,2,sindy
-new_forms,N40 heat conduction|0.05,2,autofeat
-fair_term,Coulomb q1 q2/(4 pi eps r^2),0,sindy
-fair_term,Coulomb q1 q2/(4 pi eps r^2),0,autofeat
-fair_term,Coulomb q1 q2/(4 pi eps r^2),1,sindy
-fair_term,Coulomb q1 q2/(4 pi eps r^2),1,autofeat
-fair_term,Coulomb q1 q2/(4 pi eps r^2),2,sindy
-fair_term,Coulomb q1 q2/(4 pi eps r^2),2,autofeat
-fair_term,Doppler f0 c/(c - v),0,sindy
-fair_term,Doppler f0 c/(c - v),1,sindy
-fair_term,Doppler f0 c/(c - v),1,autofeat
-fair_term,Doppler f0 c/(c - v),2,sindy
-fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),1,sindy
-fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),2,sindy
-fair_term,I.6.2 normal(th; sig),0,autofeat
-fair_term,I.6.2 normal(th; sig),2,sindy
-fair_term,I.6.2 normal(th; sig),2,autofeat
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),0,sindy
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),1,sindy
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),2,sindy
-fair_term,Lorentz q (E + v B),0,sindy
-fair_term,Lorentz q (E + v B),0,autofeat
-fair_term,Lorentz q (E + v B),1,sindy
-fair_term,Lorentz q (E + v B),2,sindy
-fair_term,Nernst 0.0862 T ln(Co/Ci),0,sindy
-fair_term,Nernst 0.0862 T ln(Co/Ci),1,sindy
-fair_term,Nernst 0.0862 T ln(Co/Ci),2,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),0,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),1,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),2,sindy
-fair_term,Snell n2 = n1 sin t1/sin t2,0,sindy
-fair_term,Snell n2 = n1 sin t1/sin t2,1,sindy
-fair_term,Snell n2 = n1 sin t1/sin t2,2,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,0,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,1,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,2,sindy
-fair_term,centripetal m v^2/r,0,sindy
-fair_term,centripetal m v^2/r,1,sindy
-fair_term,centripetal m v^2/r,2,sindy
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),0,autofeat
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,sindy
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,autofeat
-fair_term,distance sqrt(x^2 + y^2),0,sindy
-fair_term,distance sqrt(x^2 + y^2),1,sindy
-fair_term,distance sqrt(x^2 + y^2),2,sindy
-fair_term,grav. potential G M m/r,0,sindy
-fair_term,grav. potential G M m/r,1,sindy
-fair_term,grav. potential G M m/r,2,sindy
 fair_term,grav. potential G M m/r,2,autofeat
-fair_term,gravity G m1 m2/r^2,0,sindy
-fair_term,gravity G m1 m2/r^2,0,autofeat
-fair_term,gravity G m1 m2/r^2,1,sindy
-fair_term,gravity G m1 m2/r^2,2,sindy
-fair_term,gravity G m1 m2/r^2,2,autofeat
-fair_term,half-life N0 2^(-t/tau),0,sindy
-fair_term,half-life N0 2^(-t/tau),0,autofeat
-fair_term,half-life N0 2^(-t/tau),1,autofeat
-fair_term,half-life N0 2^(-t/tau),2,sindy
-fair_term,half-life N0 2^(-t/tau),2,autofeat
-fair_term,ideal gas n R T/V,0,sindy
-fair_term,ideal gas n R T/V,1,sindy
-fair_term,ideal gas n R T/V,2,sindy
-fair_term,kinetic m v^2/2,0,sindy
-fair_term,kinetic m v^2/2,1,sindy
-fair_term,kinetic m v^2/2,2,sindy
-fair_term,oscillator A cos(1.5 t),0,sindy
-fair_term,oscillator A cos(1.5 t),1,sindy
-fair_term,oscillator A cos(1.5 t),2,sindy
-fair_term,pendulum 2pi sqrt(L/g),2,sindy
-fair_term,potential m g h,0,sindy
-fair_term,potential m g h,1,sindy
-fair_term,potential m g h,2,sindy
-fair_term,projectile v^2 sin(2 th)/g,0,sindy
-fair_term,projectile v^2 sin(2 th)/g,0,autofeat
-fair_term,projectile v^2 sin(2 th)/g,1,sindy
-fair_term,projectile v^2 sin(2 th)/g,1,autofeat
-fair_term,projectile v^2 sin(2 th)/g,2,sindy
-fair_term,projectile v^2 sin(2 th)/g,2,autofeat
-fair_term,relativistic m0/sqrt(1-v^2/c^2),0,sindy
-fair_term,relativistic m0/sqrt(1-v^2/c^2),1,sindy
-fair_term,relativistic m0/sqrt(1-v^2/c^2),2,sindy
-fair_term,spring k x^2/2,0,sindy
-fair_term,spring k x^2/2,1,sindy
-fair_term,spring k x^2/2,2,sindy
-fair_term,x^2 + y^2,0,sindy
-fair_term,x^2 + y^2,1,sindy
-fair_term,x^2 + y^2,2,sindy
 srbench_clean,feynman_III_10_19,0,operon
 srbench_clean,feynman_III_10_19,0,sissopp
-srbench_clean,feynman_III_10_19,0,sindy
 srbench_clean,feynman_III_10_19,0,autofeat
 srbench_clean,feynman_III_14_14,0,operon
 srbench_clean,feynman_III_14_14,0,sissopp
-srbench_clean,feynman_III_14_14,0,sindy
 srbench_clean,feynman_III_14_14,0,autofeat
 srbench_clean,feynman_III_15_27,0,operon
 srbench_clean,feynman_III_15_27,0,sissopp
-srbench_clean,feynman_III_15_27,0,sindy
 srbench_clean,feynman_III_15_27,0,autofeat
 srbench_clean,feynman_III_21_20,0,operon
 srbench_clean,feynman_III_21_20,0,sissopp
-srbench_clean,feynman_III_21_20,0,sindy
 srbench_clean,feynman_III_21_20,0,autofeat
 srbench_clean,feynman_III_7_38,0,operon
 srbench_clean,feynman_III_7_38,0,sissopp
-srbench_clean,feynman_III_7_38,0,sindy
 srbench_clean,feynman_III_7_38,0,autofeat
 srbench_clean,feynman_II_10_9,0,operon
 srbench_clean,feynman_II_10_9,0,sissopp
-srbench_clean,feynman_II_10_9,0,sindy
 srbench_clean,feynman_II_10_9,0,autofeat
 srbench_clean,feynman_II_11_28,0,operon
 srbench_clean,feynman_II_11_28,0,sissopp
 srbench_clean,feynman_II_11_28,0,autofeat
 srbench_clean,feynman_II_13_23,0,operon
 srbench_clean,feynman_II_13_23,0,sissopp
-srbench_clean,feynman_II_13_23,0,sindy
 srbench_clean,feynman_II_13_23,0,autofeat
 srbench_clean,feynman_II_15_5,0,operon
 srbench_clean,feynman_II_15_5,0,sissopp
-srbench_clean,feynman_II_15_5,0,sindy
 srbench_clean,feynman_II_15_5,0,autofeat
 srbench_clean,feynman_II_27_16,0,operon
 srbench_clean,feynman_II_27_16,0,sissopp
-srbench_clean,feynman_II_27_16,0,sindy
 srbench_clean,feynman_II_34_11,0,operon
 srbench_clean,feynman_II_34_11,0,sissopp
-srbench_clean,feynman_II_34_11,0,sindy
 srbench_clean,feynman_II_34_11,0,autofeat
 srbench_clean,feynman_II_34_29b,0,operon
 srbench_clean,feynman_II_34_29b,0,sissopp
-srbench_clean,feynman_II_34_29b,0,sindy
 srbench_clean,feynman_II_34_29b,0,autofeat
 srbench_clean,feynman_II_35_21,0,operon
 srbench_clean,feynman_II_35_21,0,sissopp
-srbench_clean,feynman_II_35_21,0,sindy
 srbench_clean,feynman_II_35_21,0,autofeat
 srbench_clean,feynman_II_38_14,0,operon
 srbench_clean,feynman_II_38_14,0,sissopp
 srbench_clean,feynman_II_4_23,0,operon
 srbench_clean,feynman_II_4_23,0,sissopp
-srbench_clean,feynman_II_4_23,0,sindy
 srbench_clean,feynman_II_4_23,0,autofeat
 srbench_clean,feynman_II_6_15b,0,operon
 srbench_clean,feynman_II_6_15b,0,sissopp
-srbench_clean,feynman_II_6_15b,0,sindy
 srbench_clean,feynman_II_6_15b,0,autofeat
 srbench_clean,feynman_I_10_7,0,operon
 srbench_clean,feynman_I_10_7,0,sissopp
-srbench_clean,feynman_I_10_7,0,sindy
 srbench_clean,feynman_I_10_7,0,autofeat
 srbench_clean,feynman_I_12_11,0,operon
 srbench_clean,feynman_I_12_11,0,sissopp
-srbench_clean,feynman_I_12_11,0,sindy
 srbench_clean,feynman_I_12_11,0,autofeat
 srbench_clean,feynman_I_12_5,0,operon
 srbench_clean,feynman_I_12_5,0,sissopp
@@ -1566,28 +1241,22 @@ srbench_clean,feynman_I_14_3,0,sissopp
 srbench_clean,feynman_I_14_3,0,autofeat
 srbench_clean,feynman_I_15_3t,0,operon
 srbench_clean,feynman_I_15_3t,0,sissopp
-srbench_clean,feynman_I_15_3t,0,sindy
 srbench_clean,feynman_I_15_3t,0,autofeat
 srbench_clean,feynman_I_18_12,0,operon
 srbench_clean,feynman_I_18_12,0,sissopp
-srbench_clean,feynman_I_18_12,0,sindy
 srbench_clean,feynman_I_18_12,0,autofeat
 srbench_clean,feynman_I_24_6,0,operon
 srbench_clean,feynman_I_24_6,0,sissopp
 srbench_clean,feynman_I_24_6,0,gplearn
-srbench_clean,feynman_I_24_6,0,sindy
 srbench_clean,feynman_I_24_6,0,autofeat
 srbench_clean,feynman_I_27_6,0,operon
 srbench_clean,feynman_I_27_6,0,sissopp
-srbench_clean,feynman_I_27_6,0,sindy
 srbench_clean,feynman_I_27_6,0,autofeat
 srbench_clean,feynman_I_30_3,0,operon
 srbench_clean,feynman_I_30_3,0,sissopp
-srbench_clean,feynman_I_30_3,0,sindy
 srbench_clean,feynman_I_30_3,0,autofeat
 srbench_clean,feynman_I_32_5,0,operon
 srbench_clean,feynman_I_32_5,0,sissopp
-srbench_clean,feynman_I_32_5,0,sindy
 srbench_clean,feynman_I_32_5,0,autofeat
 srbench_clean,feynman_I_34_27,0,operon
 srbench_clean,feynman_I_34_27,0,sissopp
@@ -1652,43 +1321,32 @@ srbench_clean,strogatz_bacres2,0,sindy
 srbench_clean,strogatz_barmag1,0,operon
 srbench_clean,strogatz_barmag1,0,sissopp
 srbench_clean,strogatz_barmag1,0,sindy
-srbench_clean,strogatz_barmag2,0,pysr
 srbench_clean,strogatz_barmag2,0,operon
 srbench_clean,strogatz_barmag2,0,sissopp
 srbench_clean,strogatz_barmag2,0,sindy
-srbench_clean,strogatz_glider1,0,pysr
 srbench_clean,strogatz_glider1,0,operon
 srbench_clean,strogatz_glider1,0,sissopp
-srbench_clean,strogatz_glider2,0,pysr
 srbench_clean,strogatz_glider2,0,operon
 srbench_clean,strogatz_glider2,0,sissopp
 srbench_clean,strogatz_glider2,0,sindy
-srbench_clean,strogatz_lv1,0,pysr
 srbench_clean,strogatz_lv1,0,operon
 srbench_clean,strogatz_lv1,0,sissopp
 srbench_clean,strogatz_lv1,0,sindy
-srbench_clean,strogatz_lv2,0,pysr
 srbench_clean,strogatz_lv2,0,operon
 srbench_clean,strogatz_lv2,0,sissopp
-srbench_clean,strogatz_predprey1,0,pysr
 srbench_clean,strogatz_predprey1,0,operon
 srbench_clean,strogatz_predprey1,0,sissopp
-srbench_clean,strogatz_predprey2,0,pysr
 srbench_clean,strogatz_predprey2,0,operon
 srbench_clean,strogatz_predprey2,0,sissopp
-srbench_clean,strogatz_shearflow1,0,pysr
 srbench_clean,strogatz_shearflow1,0,operon
 srbench_clean,strogatz_shearflow1,0,sissopp
 srbench_clean,strogatz_shearflow1,0,sindy
 srbench_clean,strogatz_shearflow1,0,autofeat
-srbench_clean,strogatz_shearflow2,0,pysr
 srbench_clean,strogatz_shearflow2,0,operon
 srbench_clean,strogatz_shearflow2,0,sissopp
 srbench_clean,strogatz_shearflow2,0,sindy
-srbench_clean,strogatz_vdp1,0,pysr
 srbench_clean,strogatz_vdp1,0,operon
 srbench_clean,strogatz_vdp1,0,sissopp
-srbench_clean,strogatz_vdp2,0,pysr
 srbench_clean,strogatz_vdp2,0,operon
 srbench_clean,strogatz_vdp2,0,sissopp
 srbench_noise1,feynman_III_10_19,0,v2

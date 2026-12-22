@@ -13,10 +13,10 @@ assert not any("holdout" in b for b in BR)
 HAVE = collections.defaultdict(list)
 for b in BR:
     for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
-SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
+SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real|p1000)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_(wide|linreg)", "grid-v2-wide"), (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
-         (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress")]
+         (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress"), (r"grid_combined_", "additive-regress")]
 here = os.getcwd(); TOOLS = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {TOOLS} && git show origin/grid-audit:operon_pick.py > {TOOLS}/operon_pick.py", shell=True, check=True)
 sys.path.insert(0, TOOLS); os.chdir(TOOLS); import grid_mae as G, data_papers, operon_pick as OP; os.chdir(here)
 @functools.lru_cache(maxsize=None)
@@ -68,11 +68,16 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
 def pick_front(x):  # the last row added: replace the file's formula by operon_pick's (MDL at the estimated noise sd)
     r = RUNS[-1][1]
     if r["case"] != x["case"].split("|")[0] and x["suite"] == "random": return
-    if str(r["status"]).startswith(("crash", "timeout", "oom")): return
+    if str(r["status"]).startswith(("crash", "timeout", "oom")) or r["suite"].startswith("srbench"): return  # srbench training data is not here: those stay `final pick pending`
     X, y, _ = data(r["suite"], r["case"], r["seed"]); q = x["front"][OP.pick(X, y, x["front"])["mdl"]]; e = formula_of(q)
     r.update(equation=e, md5=md5(q["expr"]), exact="" if q.get("exact") is None else int(str(q["exact"]) == "True"), front=False, picked=True); r["use"] = use(r)
 for b, f in FILES:
-    X_ = J(b, f)
+    def norm(x):  # srbench rows carry other keys: suite `srbench` + noise, or only `problem` (then the file name gives the suite)
+        if x.get("suite") == "srbench": x = dict(x, suite={0.0: "srbench0", 0.01: "srbench1"}[float(x["noise"])], case=x["problem"])
+        if "suite" not in x:  # srbench-style rows (method `combined`): suite from the file name, the problem is the case
+            x = dict(x, suite=re.search(r"_(srbench[01])\.jsonl", f)[1], case=x["problem"], expr=x["equation"], exact=x["solved"])
+        return x
+    X_ = [norm(x) for x in J(b, f)]
     if f.startswith("grid_pysr_"):  # a rerun with a stored front replaces the older row of the same run (both can be in the file)
         new = {(x["suite"], x["case"], x["seed"], x["method"]) for x in X_ if "front" in x}; X_ = [x for x in X_ if "front" in x or (x["suite"], x["case"], x["seed"], x["method"]) not in new]
         assert len({(x["suite"], x["case"], x["seed"], x["method"]) for x in X_}) == len(X_), (b, f)
