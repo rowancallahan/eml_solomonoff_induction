@@ -122,6 +122,22 @@ for _, r in RUNS:
     if not abs(mae - r["mae_in"]) <= 1e-6 * r["mae_in"] + 1e-12:
         STALE.append(r["method"]); r.update(rel_mae_in="", rel_mae_ex="", rel_mse_in="", rel_mse_ex="", mae_in=None, mae_ex=None)
 print("stale errors dropped:", collections.Counter(STALE))
+# suite p1000 (20 sets, tools_speed/p1000.py of branch speed; own file layout): rel_mae / rel_mse are stored by the runner, relative to the training median; included once all 60 baseline rows exist
+def p1000(src, x, method, expr, exact, mae, mse, budget, front_exact=None):
+    assert x["seed"] < 900_000; e = expr or ""
+    r = dict(suite="p1000", case=f"k{x['k']}|{x['n']}", seed=x["seed"], method=method, budget_class="600 s", exact=int(exact), front_exact="" if front_exact is None else int(front_exact), rel_mae_in=mae, rel_mae_ex="", rel_mse_in=mse,
+             rel_mse_ex="", mae_in=None, mae_ex=None, secs=x["secs"], budget=budget, host_factor=x.get("host_factor"), status="ok", source=src, equation=e, use="equation cut" if len(e) in (300, 400) else "" if e else "equation not saved")
+    RUNS.append((0, r))
+P = J("grid-trig-pysr-a", "grid_pysr_p1000.jsonl")
+if len(P) == 60:
+    for x in P:
+        src = "grid-trig-pysr-a:results/grid_pysr_p1000.jsonl"; m = x["method"]
+        p1000(src, x, m, x["expr"], x["exact"], x["mae"], x["mse"], x.get("budget"), x.get("front_exact"))  # pysr: PySR's own pick
+        if "expr_pick" in x: p1000(src, x, m + "_pick", x["expr_pick"], x["exact_pick"], x["mae_pick"], x["mse_pick"], x["budget"], x.get("front_exact"))  # pysr_pick.py on the stored front
+    for m, f in (("synthesis", "p1000_synthesis_f258d6a.jsonl"), ("combined", "p1000_combined_d0c08b9.jsonl")):
+        Q = J("speed", f"speed/bigp/{f}"); assert len(Q) == 20
+        for x in Q: p1000(f"speed:results/speed/bigp/{f}", x, m, x["key"], x["exact"], x["mae"], x["mse"], x["ref"])
+else: print("p1000 not complete:", len(P), "of 60")
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
