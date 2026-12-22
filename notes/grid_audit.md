@@ -107,13 +107,13 @@ PySR has only 20 problems, at 600 s: 14 solved, BMS 10, Operon 9; v2 has rows fo
 ## 7. Reruns
 99 stored rows were rerun with the runners' own code (5 per package and suite where the suite was fast, 4 for v2 on random, 2 for BMS on fair_term and random, 1 for susieR on random). **Every verdict matched.** Formulas matched exactly for v2, SINDy, SISSO++, gplearn, susieR and lasso; BMS, PySR, autofeat and BoomSpikeSlab sometimes returned a different formula with the same verdict. Not rerun: Operon, and PySR on random and new_forms.
 
-## What stays open in the 120 s grid (22 December, 19:20 UTC): 5 of 156 columns
+## What stays open in the 120 s grid (22 December, 19:35 UTC): 3 of 156 columns
 | column | why | can it change a verdict of `combined`? |
 |---|---|---|
-| BMS, srbench0 and srbench1 | 120 wall seconds on a host of unknown speed | YES: no "ahead of BMS" there until the rerun at 120 reference seconds |
 | SINDy, classic | first run (branch main), never rerun; 2 of 240 equations cut | no: ahead (197:0) with the 2 counted for or against SINDy |
 | gplearn, srbench0 and srbench1 | constants stored with 3 decimals; the newer files are 600 s runs and do not replace it | very unlikely: ahead 27:1 and 22:0 |
 
+BMS on SRBench is closed (grid-bms-a bb53a96, 120 reference seconds, factor 1.36 before, 1.49 after): 25 / official 20 clean, 22 / 18 at 1% noise (before: 23 / 19, 21 / 17). Against `combined` by our grade: clean ahead (9:1, p .021), 1% now LEVEL (8:2, p .11; was "ahead" 8:1); official: clean ahead (11:0), 1% level (3:10, p .09). final1 by our grade: ahead on both (11:0, 15:1); official: clean ahead (15:0), 1% level (5:10, p .30).
 autofeat on classic is closed (47224ce): the 40 cut equations were rerun, 200 rows carried over from the first run; 22 right, `combined` ahead 192:1.
 
 ## Before any claim
@@ -276,7 +276,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | pysr_pick | 36 / 5 / 0 | 36 | 31 / 5 / 0 | 26 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 40 / 3 / 0 | 20 | 40 / 6 / 0 | 9 |
-| bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
+| bms | 25 / 4 / 0 | 20 | 22 / 2 / 0 | 18 |
 | sissopp | 20 / 1 / 0 | - | 15 / 0 / 4 | - |
 | gplearn | 7 / 0 / 0 | 6 | 6 / 0 / 0 | 5 |
 
@@ -335,7 +335,7 @@ Host speed of the srbench runner: factor 1.49 (warm) to 2.08 (cold cache), measu
 | combined, clean | BMS | official | 31 v 20, p .013, ahead | 29 v 20, p .049, ahead | 27 v 20, p .14, level |
 | 0de6748 and f258d6a, 1% | all | both | | no verdict changes | no verdict changes |
 
-At 120 s the two "ahead of BMS" by strict grade (12:2 and 8:1) are not safe: against BMS with 600 wall seconds `combined` at 120 reference seconds is level (33 v 29, 28 v 28), and at 1% officially behind (11 v 22, p .007). Both BMS cells are open until a rerun at 120 reference seconds.
+At 120 s the two "ahead of BMS" by strict grade (12:2 and 8:1) are not safe: against BMS with 600 wall seconds `combined` at 120 reference seconds is level (33 v 29, 28 v 28), and at 1% officially behind (11 v 22, p .007). Both BMS cells were rerun at 120 reference seconds on 22 December, 19:30 UTC: clean stays ahead (9:1, p .021), 1% is level (8:2, p .11).
 Random at 600 s: all five files (PySR 2, Operon 2, BMS 1) used 600 reference seconds, budget_raw / host_factor = 599-600 on every row.
 
 ## SRBench at 600 s: finished table
@@ -467,8 +467,8 @@ Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `
 | odd | **16** of 16 | 15 level | 9 level | 15 level | 16 level | 15 level | 11 level | 6 level |
 | poisson | **24** of 48 | 20 level | 0 ahead | 7 ahead | 17 level | 7 ahead | 10 ahead | 2 ahead |
 | random | **60** of 102 | 54 level | 25 ahead | 31 ahead | 25 ahead | 26 ahead | 32 ahead | 18 ahead |
-| srbench0 | **36** of 54 | 33 level | 37 level | 36 level | 40 level | 26 ahead | 23 (open: too little time) | 20 ahead |
-| srbench1 | **36** of 54 | 28 ahead | 30 level | 31 level | 40 level | 22 ahead | 21 (open: too little time) | 15 ahead |
+| srbench0 | **36** of 54 | 33 level | 37 level | 36 level | 40 level | 26 ahead | 25 ahead | 20 ahead |
+| srbench1 | **36** of 54 | 28 ahead | 30 level | 31 level | 40 level | 22 ahead | 22 ahead | 15 ahead |
 | wide | **101** of 108 | 101 level | 75 ahead | 70 ahead | 56 ahead | 62 ahead | 85 ahead | 53 ahead |
 
 breadth (96 rows, the recorded exception):
@@ -766,7 +766,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | v2_new | sissopp | level (4:0, p 0.12) | level (-0.0076 [-0.034, 0.022]) | level (-0.084 [-0.38, 0.22]) |
 | random:p>=50,N=200 | v2_new | sissopp | ahead (10:0, p 0.0019) | ahead (-0.04 [-0.084, -0.0079]) | ahead (-0.16 [-0.29, -0.05]) |
 | random:p>=50,N=1000 | v2_new | sissopp | level (3:0, p 0.25) | ahead (-0.015 [-0.034, -0.0022]) | level (-0.012 [-0.081, 0.084]) |
-| srbench0 | combined | bms | ahead (12:2, p 0.013) | ahead (-0.042 [-0.071, -0.018]) | level (-0.11 [-0.23, 0.0039]) |
+| srbench0 | combined | bms | ahead (9:1, p 0.021) | ahead (-0.042 [-0.071, -0.018]) | level (-0.11 [-0.23, 0.0039]) |
 | srbench0 | combined | operon | level (5:12, p 0.14) | behind (0.0013 [0.00028, 0.0026]) | level (0.056 [-0.018, 0.13]) |
 | srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
@@ -777,7 +777,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined_600 | bms_600 | level (9:5, p 0.42) | - | - |
 | srbench0 | combined_600 | operon_600 | level (4:12, p 0.077) | - | - |
 | srbench0 | combined_600 | pysr_600 | level (5:12, p 0.14) | - | - |
-| srbench1 | combined | bms | ahead (8:1, p 0.039) | ahead (-0.037 [-0.062, -0.017]) | ahead (-0.13 [-0.25, -0.025]) |
+| srbench1 | combined | bms | level (8:2, p 0.11) | ahead (-0.037 [-0.062, -0.017]) | ahead (-0.13 [-0.25, -0.025]) |
 | srbench1 | combined | operon | behind (2:14, p 0.0042) | level (0.00088 [-0.00036, 0.0024]) | level (0.05 [-0.0056, 0.11]) |
 | srbench1 | combined | pysr | level (5:7, p 0.77) | level (0.00056 [-0.00064, 0.0021]) | level (0.022 [-0.035, 0.088]) |
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |

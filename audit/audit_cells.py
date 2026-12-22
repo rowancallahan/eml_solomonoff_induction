@@ -163,11 +163,13 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
             for r in Q: yield_ += [("pysr", s, r["case"], r | dict(model=r["expr"], solved=r["exact"]), f"{b}:grid_pysr_{s}")] + [("pysr_pick", s, r["case"], r | dict(solved=r["exact_pick"]), f"{b}:grid_pysr_{s}")] * bool(r["front"])  # "model": the default pick is in the data's column names, the front in x1, x2, ...
     for m, s, c, q, w in yield_: yield m, s, c, 0, q, w
     for (m, s, c), (r, w) in L.items():
-        if m in ("operon", "operon_600"): continue  # old default pick without a front, replaced below
+        if m in ("operon", "operon_600", "bms"): continue  # operon: old default pick without a front; bms: 120 wall seconds on an unmeasured host; both replaced below
         yield m, s, c, 0, r, w
         if m == "pysr_600" and s == "srbench1": f = (r.get("info") or {}).get("front") or []; yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=f, expr=r["expr"] if f else ""), w  # a failed run has no front: no answer
     for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/srb54_combined_d0c08b9_ref600.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()):  # combined, clean, 600 s; secs were raw on a 1.37x slower host
         yield "combined_600", "srbench0", r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"], secs=r["secs"] / 1.37, status="ok"), "speed:srb54_combined_d0c08b9_ref600"
+    Q = show("grid-bms-a", "srb_bms120ref"); assert len({(r["problem"], r["noise"]) for r in Q}) == len(Q) == 108
+    for r in Q: yield "bms", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"], status="ok", fac_fixed=True), "grid-bms-a:srb_bms120ref"
     L_ = {(r["suite"], r["problem"]): r for r in map(json.loads, open(f"{ROOT}/results/audit_operon_srb.jsonl"))}  # Operon at 120 s with fronts: official check of our pick and truth on the front, from operon_srb.py
     for r in show("grid-trig-operon", "grid_operon_srbench"):
         s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; q = L_[s, r["problem"]]; yield "operon", s, r["problem"], 0, {k: v for k, v in r.items() if k != "model"} | dict(solved=q["solved"], exact=q["solved"], front_exact=q["front_exact"]), "grid-trig-operon:grid_operon_srbench"
