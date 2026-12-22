@@ -203,6 +203,10 @@ Losers: (a) nan_to_num in `bench_unified.pred` (725b073): taken out again on the
 (b) no weight for a formula not finite on 256 uniform points of the box: does not catch a thin pole (2 of 2000 points).
 In test: interval arithmetic over the graph on the box of the training inputs (`tools_speed/boxcheck.py`): argument of ln / sqrt > 0, no zero in a denominator, exp argument < 700. It flags the centripetal MAP (inv).
 
+Budget split between the two noise models, losers (dropped on the coordinator's word: the half / half split loses none of the 37 right runs that took 55-120 s, measured by another session at 0de6748):
+- resume by replay, reusing the fits of the cut pass: exact (same MAP, lp, logZ, visited set) but a replay costs ~30 % of the original time (101 s run: replay 31 s).
+- turns of budget / 16 with pausable generators (`speed_patches/split_by_turns.patch`, +13 lines): smoke-tested only, no measured gain.
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.

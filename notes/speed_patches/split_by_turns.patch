@@ -1,0 +1,80 @@
+diff --git a/bench_unified.py b/bench_unified.py
+index 885e4b0..ba5330e 100644
+--- a/bench_unified.py
++++ b/bench_unified.py
+@@ -13,17 +13,27 @@ def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); retur
+ def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
+ def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
+ 
+-def fit1(X, y, noise, **kw):
+-    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
++def post(m, tr, noise, secs):  # the result row of one finished search
++    st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
+     return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+-                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
++                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=secs,
+                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
++def fit1(X, y, noise, **kw): t = time.time(); return post(*G.fast(X, y, noise, **kw), noise, time.time() - t)
+ 
+ def fit(X, y, noise, **kw):
+-    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
+-    two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
+-    if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
++    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood.
++    budget (seconds, one deadline for both): the searches take turns of budget / 16 (they pause after a sweep and resume, nothing is recomputed); once each has had budget / 8 and one's best
++    log posterior leads by more than 10 nats it runs first to its end; whatever a finished search leaves goes to the other. Without a budget: one after the other, as before."""
++    B = kw.pop("budget", G.INF); t0 = time.time(); N = [noise] + ["lognormal" if noise == "normal" else "normal"] * bool(y.min() > 0 and noise != "poisson"); g, r, ms, use = {}, {}, {}, dict.fromkeys(N, 0.)
++    while len(r) < len(N):
++        best = sorted((max(s.lp for s in ms[n].cache.values()), n) for n in ms); lead = len(best) == len(N) > 1 and min(use.values()) >= B / 8 and best[-1][0] > best[0][0] + 10 and best[-1][1]
++        n = lead if lead and lead not in r else min((n for n in N if n not in r), key=use.get); g[n] = g.get(n) or G.step(G.fast_(X, y, n, budget=B - (time.time() - t0), **kw)); t = time.time()
++        for out in g[n]:
++            if isinstance(out, tuple): r[n] = post(*out, n, use[n] + time.time() - t)
++            else: ms[n] = out
++            if n in r or time.time() - t > B / 16: break
++        use[n] += time.time() - t
+     return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
+ 
+ def check(r, Xg, fg, tol):
+diff --git a/graph_eml.py b/graph_eml.py
+index 2114d43..b404ebb 100644
+--- a/graph_eml.py
++++ b/graph_eml.py
+@@ -357,7 +357,7 @@ class Chain:
+         if ok: s.st = st2
+ def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
+ 
+-def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, t_end=INF, max_gb=8, **kw):
++def run_(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, t_end=INF, max_gb=8, **kw):
+     """-> model (cache: every scored state), cold traces. Even chains start at the screen's best state, odd ones empty. p > 12: stage 1 leaves only, stage 2 the shallow
+     library over the chains' variables. stop = M: a stage ends once all chains' modal states of the last M sweeps agree and none improved (truncates the chain, not the prior)."""
+     keep, m = m is not None and X.shape[1] <= 12, m or Model(X, y, noise); m.t_end, m.max_gb = t_end, max_gb; steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
+@@ -378,16 +378,18 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
+                 for i in range(len(l) - 1):
+                     if np.log(l[0].rng.random()) < (l[i].beta - l[i + 1].beta) * (l[i + 1].st.lev - l[i].st.lev): l[i].st, l[i + 1].st = l[i + 1].st, l[i].st
+                 tr[c].append(l[0].st)
+-            hb.append(max([hb[-1]] + [t[-1].lp for t in tr]))
++            hb.append(max([hb[-1]] + [t[-1].lp for t in tr])); yield m  # a generator: the caller may pause here (after every sweep) and resume later
+             if time.time() > t_end or stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break  # t_end: wall-clock stop (truncates the chain)
+     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
+ 
++def step(g): r = yield from g; yield r  # a generator's yields, then its return value
++run = lambda *a, **k: [*step(run_(*a, **k))][-1]
+ LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
+ def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
+-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
++def fast_(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
+     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
+     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). budget: wall-clock seconds, checked once per sweep. -> model, traces"""
+-    t_end = time.time() + budget; m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN, t_end=t_end, max_gb=max_gb); b = max(m.cache.values(), key=lambda s: s.lp)
++    t_end = time.time() + budget; m, tr = yield from run_(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN, t_end=t_end, max_gb=max_gb); b = max(m.cache.values(), key=lambda s: s.lp)
+     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
+     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
+     if b.top in m.W:
+@@ -398,4 +400,5 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
+     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
+     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
+     if not m.expanded: return m, tr
+-    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, t_end=t_end, max_gb=max_gb, **kw)  # same model: its cache (every scored state) and library are kept
++    return (yield from run_(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, t_end=t_end, max_gb=max_gb, **kw))  # same model: its cache (every scored state) and library are kept
++fast = lambda *a, **k: [*step(fast_(*a, **k))][-1]
