@@ -52,7 +52,10 @@ def draw1(d, s, B, f, extra):
 def run(b, c, part, F=None):
     D = dict(B=os.path.abspath(b), C=os.path.abspath(c)); k, n = map(int, part.split("/")); f = f"{HERE}/results/final_{k}.jsonl"; code = {a: subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True).strip() for a, d in D.items()}; assert [("def dense(" in t, "def llin(" in t) for d in D.values() for t in [open(d + "/model.py").read()]] == [(True, False), (True, True)]
     assert not any(subprocess.check_output(["git", "-C", d, "status", "--porcelain", "-uno"], text=True) for d in D.values()); J = [OFF[g] + i for g in SIZE for i in range(SIZE[g])][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
-    ref = lambda _: (time.time(), subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=D["B"], check=True, capture_output=True), time.time())
+    W, git = "/tmp/ref_7f6ec0d", lambda *a: subprocess.check_output(["git", "-C", HERE, *a], text=True)  # reference seconds: `rand_like.py fair_term 109` = 20.3 s with the code of 7f6ec0d (the later scripts it needs come from 39e780c)
+    if not os.path.exists(W): git("worktree", "add", "--detach", W, "7f6ec0d"); [open(f"{W}/{x}", "w").write(git("show", f"39e780c:{x}")) for x in git("ls-tree", "--name-only", "39e780c").split() if x.endswith(".py") and not os.path.exists(f"{W}/{x}")]
+    assert subprocess.check_output(["git", "-C", W, "rev-parse", "HEAD"], text=True).startswith("7f6ec0d")
+    ref = lambda _: (time.time(), subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=W, check=True, capture_output=True), time.time())
     with ThreadPool(4) as P:
         F = float(F or np.median([b - a for a, _, b in P.map(ref, range(4), chunksize=1)]) / 20.3); B = .92 * 120 * F; print("host factor", round(F, 3), len(J), "draws", flush=True)
         go = lambda s: (s, [draw1(d, s, B, f, dict(arm=a, F=F, code=code[a])) for a, d in list(D.items())[::1 if s // n % 2 else -1] if (s, a) not in done])
