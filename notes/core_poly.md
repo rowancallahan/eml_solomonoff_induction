@@ -278,3 +278,18 @@ Right equations 69 to 65 (-4; mark: at most -2): missed. Capped mean MSE in rang
 - 7 sets lost, 3 won. In 5 of the 7 the move's wrong equation scores 0.1 to 3.8 nats HIGHER than the truth (720332, 720338, 720369, 720387, 720405: a polynomial replaced by sin, cos, exp or 1/exp of the same input); 2 are search failures (720333, 720354). `units` got those 5 because its search did not reach the better scoring wrong equation, so more search does not restore them.
 - Median time 120 s against 24 s: most runs of the move use the whole budget.
 - The root fix acts only when no term pays, but `peel` is also called with the current equation frozen, and there "nothing more pays" is the normal case at a good equation. In 720019 the fallback ran in 22 of 31 such calls and in 0 of 16 calls with nothing frozen.
+
+### The 5 lost sets where a wrong equation scores higher (after the fact, on seen sets)
+The rows do not hold the list of scored equations, so these 5 searches were rerun with the tested program (same answer in all 5). `core_ties.py`, `results/core_fresh_near_ties.jsonl`. Distances are rms over the 2,000 noise-free test points, in units of the noise sd.
+
+| seed | wrong instead of true part | N | score above the truth | distance of the two in range | error in range: wrong, true | error outside: wrong, true | truth in the search's list within 3 nats |
+|---|---|---|---|---|---|---|---|
+| 720332 | sin(x) for x^3 | 5000 | 1.0 | 0.006 | 0.025, 0.023 | 0.53, 0.32 | yes, rank 3 |
+| 720338 | sin(x8) for x8^2 | 1000 | 0.1 | 0.041 | 0.138, 0.133 | 1.29, 0.20 | yes, rank 2 |
+| 720369 | exp(x) + (c + x)^4 for x^2 + x^3 + x^4 | 1000 | 0.8 | 0.041 | 0.082, 0.069 | 10.6, 2.2 | yes, rank 2 |
+| 720405 | cos(x) + exp(c x) for x^2 + x^3 + x^4 | 5000 | 1.1 | 0.023 | 0.052, 0.047 | 3.1, 0.9 | no: never scored |
+| 720387 | exp(-x) for x + x^3 + x^4 | 200 | 3.8 | 0.46 | 0.51, 0.11 | 27, 1.0 | no: scored, rank 16 |
+
+- A "runner-up within 3 nats" line shows the true equation in 3 of 5, provided it lists all near ties and not only the first (3 to 14 equations per set lie within 3 nats).
+- In 4 of 5 the two equations are the same in range (at most 0.04 noise sd apart), so the data cannot separate them. Outside the range the wrong one is worse in all 5, by 1.6 to 26 times.
+- 720387 is not a tie: the wrong equation fits clearly worse and wins by its shorter code (N = 200).
