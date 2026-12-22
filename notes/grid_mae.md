@@ -46,6 +46,15 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **`operon_default`**: Operon's own pick on the same fits, the front member with the smallest stored MDL (noise sd fixed at 1). It is much worse than the fair pick `operon` wherever the data are not on that scale; "ahead of Operon" should hold against both, and against `operon` is the harder test.
 
+**`final1`** (code 6aac3e1, branch search-additive 7450fb9, all ten files): our column, field `eq`; `final1_ic` = `eq_ic`, after the intercept test, a side number. Breadth rows (seeds >= 900,000) are dropped unread. Structure and constants as stored; every run gives the runner's own errors (1e-7). Two failed runs count as error 1: wide I.6.2 seed 1 (crash), SRBench 1% I.50.26 (timeout). Paired differences, capped at 1, 90% intervals (grid_mae_pairs.md, real_mae_tables.md, core_mae_tables.md):
+- Against `combined`: better in-range on random (-.006 [-.012, -.001]) and linreg (-.019 [-.047, -.000]), better in extrapolation on SRBench 1% (-.061 [-.115, -.013]); no clear difference in-range elsewhere. Real data: in-range level (-.005 [-.027, +.017]), extrapolation higher but inside the noise (+.062 [-.014, +.147]).
+- Against Operon's fair pick: better on random, poisson, linreg, classic (in-range by .001), autofe. **Worse** on SRBench clean (+.014 [+.001, +.034]; extrapolation +.075 [+.025, +.134]), nguyen in-range (+.014 [+.007, +.023]) and slightly new_forms in-range (+.002). Level on real data.
+- Against Operon's default pick: better everywhere in-range; on real data in extrapolation not clearly.
+- Against PySR and `pysr_pick`: **worse** on nguyen in-range and SRBench clean in extrapolation (+.070, +.052); better on random, linreg, poisson, classic extrapolation, fair_term.
+- Against TabPFN on real data: **worse** in-range (+.071 [+.030, +.114]).
+- In-range on wide and SRBench 1% most of the gap to `combined` is the one failed run (without it +.001 and +.005).
+- core_poly 720,108-215 (`core_grid.py`, development data): 69 of 108 right, Operon 37, `pysr_pick` 49, BMS 24. An earlier arm of our own, units+factors, had 75 and slightly lower error.
+
 **Joining.** `md5` in `results/grid_mae.jsonl` = first 12 digits of the md5 of the stored equation text (`expr`, SRBench `model`; for Operon picks the chosen front member). Join on it, not on file and seconds: reruns keep both. Nothing is cached, each run of the script scores the current equations.
 
 ## Checks
@@ -95,7 +104,7 @@ The error results, combined against each package:
 - Our method is told the noise family on random, poisson, wide and autofe.
 - BMS on linreg: 20 of 60 runs fail on memory (all at p = 1000, 13.8 GB even when run alone) and score 1.
 - TabPFN (seed 0, a reference only; a run over 600 s counts as failed). On random, 86 of 102 draws were run, 5 of them over the cap; 16 are left out to save time, every second one per training-set size from 10,000 cells (rows x inputs) on, chosen by position. On linreg all 6 cases tried hit the cap (100 inputs with 2,000 rows, 500 and 1000 inputs with 50 rows); the 6 with 250 or more inputs and 2,000 rows were not run. That cell says nothing about its accuracy.
-- Cut equations (lasso on random, odd, poisson, SRBench; autofeat on 40 classic runs) are bounds, not results. SINDy is stored in full since 14:45 UTC; its cells before that were bounds and looked much worse than they are (odd: in-range average 1.0 before, .09 now). autofeat on random is being rerun (60 of 102).
+- Cut equations (lasso on random, odd, poisson, SRBench; autofeat on 40 classic runs) are bounds, not results. SINDy is stored in full since 14:45 UTC; its cells before that were bounds and looked much worse than they are (odd: in-range average 1.0 before, .09 now). SINDy on poisson is being rerun (42 of 48).
 - All suites are development data for our method.
 
 ## Results on real data (28 DEVELOPMENT datasets)
