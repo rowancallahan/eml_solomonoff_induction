@@ -181,6 +181,13 @@ if __name__ == "__main__":
             if r.get("model") and r["problem"] in SUBSET:
                 X, y, Xt, yt, ft, truth, s = load(r["problem"], r["noise"], r["seed"])
                 print(json.dumps(dict(method=r["method"], problem=r["problem"], noise=r["noise"], budget=r["budget"], struct=struct(sp.sympify(r["model"], locals={str(v): v for v in s} | FN), Xt, ft, s))), flush=True)
+    elif c == "final1":  # python srbench.py final1 grid_final1_all_0.jsonl > results/srb_final1_600.jsonl : grid_all.py rows -> srbench rows (strict guarded by r2_clean > .9999, struct, acc)
+        for l in open(sys.argv[2]):
+            r = json.loads(l); name, z = r["case"].split("@"); X, y, Xt, yt, ft, truth, s = load(name, float(z), 0); model = sp.sympify(r["model"], locals={str(v): v for v in s} | FN)
+            print(json.dumps(dict(method="final1", code=r["code"], problem=name, seed=0, noise=float(z), budget=r["budget"], secs=r["secs"], wall=r["wall"], measured_host_factor=r["measured_host_factor"], host_factor_used=r["host_factor"],
+                                  status=r["status"], p=r["p"], model=r["model"], truth=r["truth"], r2_test=r["r2_test"], r2_clean=r["r2_clean"], acc=bool(r["r2_test"] > .999), solved=r["eq.solved"], solved_clean=r["eq.solved_clean"],
+                                  strict=bool(r["eq.solved"] and r["r2_clean"] > .9999), clean=bool(r["eq.solved_clean"] and r["r2_clean"] > .9999), struct=struct(model, Xt, ft, s),
+                                  eq_exact_1e6=r.get("eq.exact"), rerun_after_driver_fault=False)), flush=True)
     elif c == "diag": print(json.dumps(diag(sys.argv[2])))
     elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
     elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure

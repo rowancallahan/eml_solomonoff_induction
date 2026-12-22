@@ -173,3 +173,24 @@ a timed-out check is now killed with `p.kill()` (a process that loaded Julia blo
 were rerun: no strict verdict changed.
 Honest reading: at 600 s PySR is clearly the strongest on exact recovery (39/54 at noise 0, 27/54 at 1%); BMS keeps its count under noise (20 -> 22); Operon with the full budget and its MDL pick has top R2 (52/54 at 0, 49/54 at 1%) but the exact formula far less often (20 -> 9 strict; 31 -> 9 after float cleanup at 0 vs 1%).
 v2b at 600 s on the problems it failed at 120 s (33 of 54 within 600 s) is below PySR and above BMS / Operon at noise 0; there is no like-for-like v2b number at 1% noise at 600 s.
+
+---
+# Final version (CODE 6aac3e15, search-additive) at 600 s wall: `results/srb_final1_600.jsonl`
+Driver `grid_all.py` 77a2a7f (+ bc68726 fix: the fit's row is printed before the intercept test) from origin/search-additive, run from a scratch worktree; the only local change: host factor F fixed to 1.0
+(fit budget .92 x 600 = 552 s, ~600 s wall in total, as the rivals' 600-615 s), the calibration value is stored in every row as `measured_host_factor` (1.379 for the first 43 rows, 1.839 after the restart on the fixed driver;
+this host's speed drifts, so use the per-row value). 4 parallel jobs, 1 thread each, 9 GB address space, same 4 wide as the rivals. 54 problems x noise 0 and 0.01, seed 0, 108 rows, all status ok.
+Data / check code: pinned `srbench.py` 343ced2 (has the crashed-check and p.kill fixes). Column = `eq` (fixed beforehand); `strict` = SRBench check and r2_clean > .9999 (the guard; changed 0 of 108 rows); struct = refit with every Float free to the noiseless target, 1e-6 relative.
+Rows: the host had the fixed driver for all rows from 43 on; 43 rows ran on the first driver. `feynman_I_50_26@0.01` was reported lost on another host by the old driver bug; here its row was complete (status ok), so no rerun was needed (`rerun_after_driver_fault` = false in all rows).
+
+| noise | method | strict | clean | struct | R2 > .999 | median secs |
+|--:|:--|--:|--:|--:|--:|--:|
+| 0 | **final1 (ours)** | 36 | 36 | 38 | 51 | 279 (stops early) |
+| 0 | PySR | 39 | 39 | 42 | 52 | 615 |
+| 0 | Operon full (MDL) | 20 | 31 | 41 | 52 | 601 |
+| 0 | BMS | 20 | 23 | 32 | 41 | 601 |
+| 0.01 | **final1 (ours)** | 13 | 13 | 38 | 46 | 218 |
+| 0.01 | PySR | 27 | 27 | 32 | 46 | 623 |
+| 0.01 | Operon full (MDL) | 9 | 9 | 41 | 49 | 601 |
+| 0.01 | BMS | 21 | 21 | 29 | 37 | 601 |
+Plain reading: at 600 s wall the final version is 3 below PySR on the strict count at noise 0 (36 vs 39) and 14 below at 1% (13 vs 27), where strict mostly tests constant formatting; on structure it is ahead of PySR at 1% (38 vs 32)
+and level with Operon (38 vs 41), and the R2 > .999 count equals PySR's (46). The previous v2b (fbadc8b) had 33 strict at noise 0 with a mixed 120/600 s budget.
