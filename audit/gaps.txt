@@ -1,6 +1,6 @@
 7 of 156 columns open
 bms: srbench0, srbench1: old: 120 wall seconds on a host whose speed was not measured
-sindy: poisson: 42/48
 sindy: classic: 2 equations cut
+autofeat: poisson: 39/48
 autofeat: classic: 40 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals

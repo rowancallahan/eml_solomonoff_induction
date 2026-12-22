@@ -24,7 +24,7 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 | SISSO++ 1.2.6 | bd3128217ec2, branch grid-sisso-sindy-autofeat (notes/sisso_frozen.md) |
 | driver, dry run clean | pending |
 | audit/new_laws.py, new_laws_known.json | 58fcd2685e86d5e2, 55bca91c4e33dc16 |
-| audit/new_law_run.py | pending (after its test) |
+| audit/new_law_run.py | d2bb6f41bbd87c49 (its test passes; reading PySR's and Operon's fronts still to be checked on the dry-run rows) |
 
 **The draw starts only when no line says pending.**
 

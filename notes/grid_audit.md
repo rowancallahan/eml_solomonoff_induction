@@ -829,7 +829,7 @@ In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to t
 ## Operators
 v2 has + - * / square cube sqrt inverse exp log sin cos.
 
-Corrected on 22 December, 19:05 UTC: until then this table described the first runs, before the reruns. For the current cells:
+Corrected on 22 December, 18:58 UTC: until then this table described the first runs, before the reruns. For the current cells:
 
 | package | missing | where |
 |---|---|---|
