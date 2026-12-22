@@ -3,13 +3,17 @@ Fit = rand_base.pysr unchanged, 120 s * host_factor raw per fit, 4 worker proces
 exact / front_exact: rand_base.score (refit on the suite's noise-free points), PySR's selected formula / any front member, at the suite's tolerance.
 poisson has two methods: pysr (squared error) and pysr_poisson = LossFunctions.jl PoissonLoss (log link: mu = exp(formula)) plus the data-only term t*log(t) - t,
 which keeps the loss >= 0 so that PySR's default log loss_scale and "best" selection still apply.
+front: every member of model.equations_ (expr as PySR prints it, variables x1.., Float32 constants; pysr_poisson wrapped in exp so every expr is mu; loss as PySR minimised it).
+nguyen: criterion of grid_v2: max |formula - f| < 1% of max |f| on the noise-free points, NO refit; evaluated with real (not positive) symbols as inputs can be negative.
+Rows without a front (first pass) are rerun after everything that has no row at all.
 host_factor = time of `rand_like.py fair_term 109` / 20.3, at the start (4 in parallel) and hourly (in one of the 4 slots)."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "JULIA_NUM_THREADS", "PYTHON_JULIACALL_THREADS"): os.environ[v] = "1"
 import sys, json, time, functools, subprocess, multiprocessing as mp, numpy as np, sympy as sp
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 import rand_base as R, grid_v2 as G
-SUITES, REF = ("odd", "autofe", "poisson", "wide"), 20.3
+SUITES, REF = ("odd", "autofe", "poisson", "wide", "nguyen"), 20.3
+RERUN = ("poisson", "odd", "autofe", "wide", "nguyen")
 POISSON = "poisson_dev(p, t) = exp(p) - t * p + (t > 0 ? t * log(t) - t : zero(t))"
 C3 = "1 + 1.2*x4 + -0.8*x5 + 1.6*x6"; LIN = "1 + 2*x1 + -1.5*x2 + x3"
 TRUTH = dict(
@@ -25,12 +29,20 @@ TRUTH = dict(
 
 def parse(s, p): return sp.sympify(s, locals={f"x{j + 1}": v for j, v in enumerate(R.SYM(p))} | dict(square=lambda a: a ** 2))
 def data(s, c, k): X, y, _, Xt, ft, tol = G.data(s, c, k); return dict(X=X, y=y, Xt=Xt, ft=ft), tol
-def truth(s, c): return TRUTH[s][c if s in ("odd", "autofe") else c.split("|")[0]]
+def truth(s, c):
+    if s == "nguyen": import data_papers as P; t = P.gen(c)[2]; return str(sp.sympify(t, locals={"x0": sp.Symbol("x1"), "x1": sp.Symbol("x2")}))
+    return TRUTH[s][c if s in ("odd", "autofe") else c.split("|")[0]]
 def passes(e, D, tol): ok, err, _ = R.score(e, D); return bool(ok and err < tol), err
+
+def close(s_, D, tol):  # nguyen: no refit
+    p = D["X"].shape[1]; xs = sp.symbols(f"x1:{p + 1}", real=True); e = sp.sympify(s_, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2))
+    mu = np.broadcast_to(np.asarray(sp.lambdify(xs, e, "numpy")(*D["Xt"].T), complex), D["ft"].shape); err = float(np.abs(mu - D["ft"]).max() / np.abs(D["ft"]).max()); return bool(err < tol), err if np.isfinite(err) else None
 
 def check():
     np.seterr(all="ignore"); n = w = 0
-    for s in SUITES:
+    for c, k in G.jobs("nguyen"):
+        D, tol = data("nguyen", c, k); t = truth("nguyen", c); assert close(t, D, tol)[0], (c, t, close(t, D, tol)); assert not close(f"1.1*({t})", D, tol)[0], c
+    for s in SUITES[:4]:
         for c, k in G.jobs(s):
             D, tol = data(s, c, k); p = D["X"].shape[1]; xs = R.SYM(p); e = parse(truth(s, c), p); assert np.allclose(sp.lambdify(xs, e, "numpy")(*D["Xt"].T), D["ft"], rtol=1e-10, atol=1e-12), (s, c)
             off = e.xreplace({a: a * 1.013 for a in e.atoms(sp.Float)})
@@ -46,21 +58,27 @@ def check():
 def fitp(X, y, seed, method):
     import pysr; orig = pysr.PySRRegressor
     if method == "pysr_poisson": pysr.PySRRegressor = functools.partial(orig, elementwise_loss=POISSON)
-    E = R.pysr(X, y, seed); pysr.PySRRegressor = orig
-    return [sp.exp(e) for e in E] if method == "pysr_poisson" else E
+    fit0 = orig.fit; models = []
+    def keep(self, *a, **k): models.append(self); return fit0(self, *a, **k)
+    orig.fit = keep; E = R.pysr(X, y, seed); orig.fit = fit0; pysr.PySRRegressor = orig; (m,) = models; poi = method == "pysr_poisson"
+    front = [dict(expr=f"exp({q.equation})" if poi else q.equation, loss=float(q.loss), complexity=int(q.complexity)) for q in m.equations_.itertuples()]
+    assert len(front) == len(E) - 1; return ([sp.exp(e) for e in E] if poi else E), front, m.get_best()["equation"]
 def warm():
     np.seterr(all="ignore"); R.BUDGET = 5; rng = np.random.default_rng(0); X = rng.uniform(1, 2, (100, 2))
     for m in ("pysr", "pysr_poisson"): fitp(X, rng.poisson(3 * X[:, 0]).astype(float), 0, m)
 def one(s, c, k, m, F):
-    D, tol = data(s, c, k); R.BUDGET = 120 * F; t = time.time(); E = fitp(D["X"], D["y"], k, m); raw = time.time() - t; Q = [passes(e, D, tol) for e in E]
-    return dict(suite=s, case=c, seed=k, method=m, secs_raw=round(raw, 1), host_factor=round(F, 3), secs=round(raw / F, 1), exact=Q[0][0], front_exact=any(q[0] for q in Q), maxerr=Q[0][1], expr=str(E[0]), truth=truth(s, c))
+    D, tol = data(s, c, k); R.BUDGET = 120 * F; t = time.time(); E, front, best = fitp(D["X"], D["y"], k, m); raw = time.time() - t
+    Q = [close(q, D, tol) for q in [best, *(f["expr"] for f in front)]] if s == "nguyen" else [passes(e, D, tol) for e in E]
+    return dict(suite=s, case=c, seed=k, method=m, secs_raw=round(raw, 1), host_factor=round(F, 3), secs=round(raw / F, 1), exact=Q[0][0], front_exact=any(q[0] for q in Q), maxerr=Q[0][1], expr=best if s == "nguyen" else str(E[0]), truth=truth(s, c), front=front)
 def cal():
     t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], capture_output=True, check=True); return (time.time() - t) / REF
 
 def path(s): return f"results/grid_pysr_{s}.jsonl"
 def run():
-    done = {(s, r["case"], r["seed"], r["method"]) for s in SUITES if os.path.exists(path(s)) for r in map(json.loads, open(path(s)))}
+    done = {(s, r["case"], r["seed"], r["method"], "front" in r) for s in SUITES if os.path.exists(path(s)) for r in map(json.loads, open(path(s)))}
+    had = {d[:4] for d in done}; done = {d[:4] for d in done if d[4]}
     todo = [(s, c, k, m) for s in SUITES for c, k in G.jobs(s) for m in (("pysr", "pysr_poisson") if s == "poisson" else ("pysr",)) if (s, c, k, m) not in done]
+    todo.sort(key=lambda j: (j in had, (RERUN if j in had else SUITES).index(j[0])))  # stable: job order within a suite
     with ProcessPoolExecutor(4, mp_context=mp.get_context("spawn"), initializer=warm) as P:
         F = float(np.median([f.result() for f in [P.submit(cal) for _ in range(4)]])); last = time.time(); busy = {}; print("host factor", round(F, 3), "todo", len(todo), flush=True)
         while todo or busy:
