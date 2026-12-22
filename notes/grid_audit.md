@@ -480,7 +480,19 @@ breadth (96 rows, the recorded exception):
 - Failures: wide I.6.2 seed 1 (SVD did not converge in the search); srbench1 feynman_I_50_26 (timeout in the driver's side test after the fit had ended; graded as a failure as agreed; at most +1). Two N28 rows over 121 s count as not solved; both are wrong anyway.
 - Limit guard: 51 right answers looked at, 0 right only in a limit.
 - The runner's own `exact` is not used: on nguyen it accepts 8 approximations that this grade rejects.
-- Errors of final1 are not scored here yet; bigp, core and real are not graded here.
+- bigp and core are not graded here.
+
+### Errors of final1 (grid-mae 1d1cb6b, capped relative MSE, 95% bootstrap by law)
+Full tables: audit/newgrid_errors.txt (newgrid_errors.py final1); sensitivity: newgrid_errors_side.py final1.
+- Against `combined`: level in all 24 comparisons.
+- BEHIND PySR, pysr_pick and Operon in extrapolation on clean SRBench (+0.082, +0.058, +0.073): mostly 4 to 5 problems with error 1 (I_50_26, I_30_3, shearflow1, barmag1, test_20). `combined` was level there with pysr_pick and Operon.
+- BEHIND in range by small amounts: nguyen against PySR, pysr_pick, Operon (+0.0004); clean SRBench against Operon (+0.002); new_forms against Operon (+0.010, almost all from the two late rows; still behind without them); wide against BMS (+0.009, one crash; level without it).
+- Four failed or late rows (error 1 by the rule fixed for `combined`) decide several verdicts: with them the leads of `combined` in range on wide over PySR, pysr_pick, Operon and SISSO++ become level. Without them they are ahead again; that is a side number that favours us, not the result.
+
+| real, 28 sets | combined | PySR | pysr_pick | Operon | Operon default | BMS | SISSO++ |
+|---|---|---|---|---|---|---|---|
+| in | -0.0091 [-0.052, +0.03] level | -0.1 [-0.16, -0.048] ahead | -0.06 [-0.11, -0.013] ahead | -0.016 [-0.046, +0.019] level | -0.14 [-0.24, -0.065] ahead | -0.072 [-0.11, -0.037] ahead | -0.11 [-0.19, -0.035] ahead |
+| ex | +0.086 [-0.029, +0.21] level | +0.051 [-0.044, +0.16] level | +0.085 [-0.009, +0.19] level | +0.032 [-0.03, +0.1] level | -0.033 [-0.15, +0.084] level | +0.035 [-0.093, +0.17] level | +0.018 [-0.11, +0.15] level |
 
 ## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
 `audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:

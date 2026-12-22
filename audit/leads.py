@@ -58,7 +58,7 @@ def main():
     for s in N:
         if s == "wide" or f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/{dict(wide='noise').get(s, 'search-additive')}:results/grid_combined_{s}.jsonl") if "ModuleNotFoundError" not in r["status"]}
     for (s, b), Q in list(M.items()):
-        if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or all(r["status"] in ("timeout", "fail") for r in Q.values()): continue
+        if b in ("v2", "combined", "v2new", "v2_fbadc8b", "final1", "final1_ic") or b.endswith("_old") or s not in N or all(r["status"] in ("timeout", "fail") for r in Q.values()): continue
         for a in ("combined", "v2_new", "v2") if b != "v2_new" else ("combined",):
             A = M.get((s, a), {})
             if len(A) == len(Q) == N[s] and set(A) == set(Q) and not (a == "v2_new" and s == "linreg"):
@@ -70,7 +70,7 @@ def main():
     for (c, t, b), Q in list(R.items()):
         for a in ("combined", "v2new", "v2") if b != "v2new" else ("combined",):
             A = R.get((c, t, a), {})
-            if b not in ("v2", "combined") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
+            if b not in ("v2", "combined", "final1", "final1_ic") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
     side = {(r["suite"], r["method"], r["measure"]): r for r in out if r["rival"] == "operon_default"}
     for r in out:  # "ahead of Operon" must hold against both picks, otherwise "level"
         if r["rival"] == "operon" and (d := side.get((r["suite"], r["method"], r["measure"]))): r["verdict_declared_pick"] = r["verdict"]; r["verdict"] = "level" if r["verdict"] == "ahead" and d["verdict"] != "ahead" else r["verdict"]
