@@ -57,15 +57,20 @@ def member(s, e, pred, X, Xt, ft):  # -> exact, max rel. error, exact_refit, max
     ok, err = (False, None) if e.has(*BAD) else judge(s, e, X, Xt, ft); raw = float(np.abs(pred - ft).max() / np.abs(ft).max())
     return (raw < TOL[s], raw, ok, err) if s == "nguyen" else (ok, err, ok, err)
 num = lambda v: None if v is None or not np.isfinite(v) else float(v)
+def solved(truth, model):  # srbench.solved, but a check process that dies counts as unsolved (fix of branch grid-operon-gplearn; theirs blocks on q.get())
+    import srbench as S, multiprocessing as mp
+    q = mp.Queue(); p = mp.Process(target=S.check, args=(truth, model, q)); p.start(); p.join(S.SIMP)
+    if p.is_alive(): p.terminate(); return None, None
+    return tuple(q.get()) if p.exitcode == 0 else (None, None)
 def srb(c, k, B):  # srbench.py (branch srbench, unchanged): m_operon_full, default MDL pick, their data and solved check
     import pyoperon.sklearn as ps, srbench as S
     class Keep(ps.SymbolicRegressor):
         def fit(self, X, y): global O; O = self; return super().fit(X, y)
-    ps.SymbolicRegressor = Keep; S.BUDGET = B; name, noise = c.split("|"); r = S.one("operon_full", name, k, float(noise)); st = O.stats_
+    ps.SymbolicRegressor = Keep; S.BUDGET = B; S.solved = solved; name, noise = c.split("|"); r = S.one("operon_full", name, k, float(noise)); st = O.stats_
     assert O.model_selection_criterion == "minimum_description_length" and O.model_ is min(O.pareto_front_, key=lambda m: m[O.model_selection_criterion])["tree"]
     evals = st["residual_evaluations"] + st["jacobian_evaluations"]; stop = "time" if r["secs"] >= B else "generations" if st["generations"] >= 10 ** 6 else "evaluations" if evals >= 10 ** 9 else "other"
     front = [dict(expr=O.get_model_string(m["tree"], 17), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[BIC]), mdl=float(m["minimum_description_length"])) for m in O.pareto_front_]
-    keep = {q: r[q] for q in ("problem", "noise", "truth", "r2_test", "r2_clean", "acc", "solved", "solved_clean")}
+    keep = {q: r[q] for q in ("problem", "noise", "truth", "r2_test", "r2_clean", "acc", "solved", "solved_clean")} | dict(check_failed=r["solved"] is None)
     print(json.dumps(dict(keep, secs_raw=r["secs"], exact=bool(r["solved"]), expr=r["model"], model=O.get_model_string(O.model_, 17), criterion=O.model_selection_criterion, stop=stop, generations=st["generations"], evaluations=evals, front=front)))
 def one(s, c, k, B):
     if s == "srbench": return srb(c, k, B)
