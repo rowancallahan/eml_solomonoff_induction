@@ -300,7 +300,7 @@ class Peel:
     def col(s, e):
         if e not in s.memo: s.memo[e] = ev(e, s.X, None)
         return s.memo[e]
-    def cost(s, R, low=None): return R * s.N / s.n / 2 if s.m.noise == "poisson" else s.N / 2 * np.log(np.maximum(R, 1e-9 * s.tot if low is None else low))  # - log evidence up to a constant: the scale of the noise is known for counts only
+    def cost(s, R, low=None): return s.N / 2 * np.log(np.maximum(R, 1e-9 * s.tot if low is None else low))  # - log evidence up to a constant; the noise scale is estimated also for counts, whose Poisson scale is too small when they are over-dispersed (proposals only)
     def table(s, r, F, Q, sw):  # r ~ rest (projected out) + F f (a + b phi): cost of the best phi for every further factor f
         H = s.fv * F * sw; k = Q.shape[1]; H1 = H - (H @ Q) @ Q.T; R = r @ r; a = s.V @ (H * r).T; P = (s.V @ (H[:, :, None] * Q[None]).transpose(1, 0, 2).reshape(s.n, -1)).reshape(len(s.E), len(H), k); q = s.V2 @ (H * H).T; d = q - (P ** 2).sum(2)
         x = s.V @ (H * H1).T; ff = (H1 * H1).sum(1); fr = H1 @ r; det = d * ff - x * x; g0 = np.where(d > 1e-7 * q, a * a / d, 0); g1 = np.where(det > 1e-7 * q * ff, (a * a * ff - 2 * a * x * fr + d * fr * fr) / det, 0)
@@ -353,7 +353,9 @@ class Peel:
         Z, Q0 = s.rest(rest, icpt); seen, out, front = set(), [], [e for e in [s.entry((), None, 0., Z, Q0)] if e]
         for d in range(depth + 1):
             out += front; cand = []
+            if time.time() > s.m.t_end: break
             for e in sorted(front, key=lambda e: e["c"])[:beam] if d < depth else ():
+                if time.time() > s.m.t_end: break
                 ctx, base = e["ctx"], e["base"]; sw = e["sw"]; Q = Q0 if s.m.noise == "normal" else np.linalg.qr((Z * sw).T)[0]; rr = e["r"] * sw; rr = rr - Q @ (Q.T @ rr); cand += [(v + base, ctx + ((*s.f[i][:2], 0),), base + s.fc[i], None) for i, v in enumerate(s.table(rr, e["F"], Q, sw))]
                 for o in GROW:
                     if ctx and (ctx[-1][0], o) in (("inv", "inv"), ("sq", "sqrt"), ("sqrt", "sq"), ("exp", "ln"), ("ln", "exp")): continue
@@ -361,7 +363,7 @@ class Peel:
                         if (h := s.back(ctx + ((o,),), u)) and (n := s.entry(ctx + ((o,),), ("data", *h), base + LN2 * (BITS[o] + LZ), Z, Q0)): cand.append((n["c"], n["ctx"], n["base"], n))
             front = []
             for c, ctx, base, e in sorted(cand, key=lambda e: e[0]):
-                if ctx in seen or len(front) == wide: continue
+                if ctx in seen or len(front) == wide or time.time() > s.m.t_end: continue
                 seen.add(ctx); h = e is None and not all(len(c) > 1 for c in ctx) and s.back(ctx, s.y); e = e or ((h or h is False) and s.entry(ctx, ("data", *(h or ())), base, Z, Q0)); front += [e] if e else []
         return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in out]
     def local(s, st):  # every node of the equation, given everything else: pilots = its current value, and the data
@@ -407,8 +409,8 @@ class Peel:
     def climb(s, st, rounds=4):  # residual moves on the current equation: a new root or each root given the others, and every node given everything else
         for _ in range(rounds):
             R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; new = s.best(s.local(st), st)
-            for k in range(len(R) + 1) if R else (): new = s.best(s.peel(R[:k] + R[k + 1:], depth=2, beam=5), new)
-            if new.lp <= st.lp + 1e-6: break
+            for k in [k for k, e in enumerate(R) if e[0] != "x"] + [len(R)] * bool(R): new = s.best(s.peel(R[:k] + R[k + 1:], depth=2, beam=5), new)
+            if new.lp <= st.lp + 1e-6 or time.time() > s.m.t_end: return max(st, new, key=lambda x: x.lp)
             st = new
         return st
 def pairs(X, r, p, n=40, chunk=500):  # one pass over all products and ratios of two inputs against the residual r (centred, unit) -> the n best (gain in nats - price, i, j)
@@ -420,11 +422,12 @@ def pairs(X, r, p, n=40, chunk=500):  # one pass over all products and ratios of
     return sorted(out, reverse=True)[:2 * n]
 def pick(m, st, big, cap=12):
     """p > 12: which inputs matter. The same regression with the list {x_j, u(x_j)} for all p inputs: y, its undone forms, and the residual of the current equation; then every pair of inputs against what is left. -> at most cap inputs"""
-    vs = list(dict.fromkeys(j for e in st.trees for j in sorted(xv(e)))); Z0, Q0 = big.rest([]); R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; Z, Q = big.rest(R); L = []
+    vs = []; Z0, Q0 = big.rest([]); R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; Z, Q = big.rest(R); L = []
     E = [big.entry((), None, 0., Z, Q, 6), big.entry((), None, 0., Z0, Q0, 6)] + [big.entry(((o,),), ("data", *h), 0., Z0, Q0, 6) for o in GROW[:4] if (h := big.back(((o,),), big.y))]
     for ctx, e in zip([(), ()] + [((o,),) for o in GROW[:4] if big.back(((o,),), big.y)], E):
         t, sw = (big.back(ctx, big.y) if ctx else (big.y, big.sw)); C = [big.one] + [big.V[i - 1] for i, _ in (e["sol"] if e else ()) if i] + ([big.col(x) for x in R] if e is E[0] else []); A = np.array(C) * sw; r = t * sw; r = r - A.T @ np.linalg.lstsq(A.T, r, rcond=None)[0]; r = r / (np.linalg.norm(r) + 1e-300)
         L.append([j for i, _ in (e["sol"] if e else ()) if i for j in sorted(xv(big.E[i - 1]))] + [j for _, _, i, k in pairs(big.X, r, m.p)[:6] for j in (i, k)])
+    L.append([j for e in st.trees for j in sorted(xv(e))])
     for i in range(max(map(len, L))): vs += [l[i] for l in L if i < len(l)]
     return sorted(list(dict.fromkeys(vs))[:cap])
 def xv(e): return {e[1]} if e[0] == "x" else set().union(*map(xv, kids(e)))
