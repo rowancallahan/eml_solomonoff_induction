@@ -1,6 +1,5 @@
-22 of 156 columns open
+21 of 156 columns open
 operon: srbench0, srbench1: old: default pick, no front
-bms: fair_term: old: 120 s of a 1.69x slower host
 sissopp: autofe, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: odd: 16 equations cut
 sindy: autofe: 21 equations cut
