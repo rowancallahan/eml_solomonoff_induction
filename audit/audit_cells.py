@@ -16,7 +16,7 @@ GRID = "classic wide autofe odd poisson nguyen new_forms fair_term random".split
 SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once it is complete, else its _raw120 version, else the partial rescaled one
  "v2": dict(classic="grid-v2-classic", wide="grid-v2-wide", poisson="grid-v2-wide") | {s: "rand-bench-2" for s in ("autofe", "odd", "nguyen", "new_forms", "fair_term", "random")},
  "pysr": dict(classic="grid-trig-pysr-a", new_forms="grid-pysr-a", fair_term="grid-pysr-b", random="grid-pysr-b") | {s: "grid-trig-pysr-b" for s in ("wide", "autofe", "odd", "poisson", "nguyen")},
- "operon": dict(new_forms="bl-grid", fair_term="bl-grid", random="bl-grid") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
+ "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="bl-grid") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
  "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c"),
  "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")}} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
 OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
@@ -89,7 +89,7 @@ def one(m, s, c, k, r, w):
     if out["status"] != "ok" or not x: return out | no
     X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
-    elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; x = f"exp({x})" if "poisson" in m else x; out["stored"] = None
+    elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
     if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) >= cut and not m.endswith("_pick"): return out | dict(strict=False, lenient=None, close=None)

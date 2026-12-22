@@ -126,17 +126,18 @@ Requested by the coordinating session after the first version. Rule and code: `a
 
 | suite (n) | v2 strict / lenient, no time limit | **v2 strict at 120 s (compare this one)** | PySR | BMS | Operon | next best |
 |---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (57): 39 / 42 | SISSO++ 37 / 76 |
-| fair_term (120) | 47 / 47 | 47 | **57 / 57** | 43 / 45 | rerun pending | SISSO++ 16 / 24 |
-| random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | rerun pending | susieR 17 / 18 |
-| nguyen (36) | 10 / 10 | 10 | none yet | 12 / 12 | 11 / 13 | SISSO++ 3 / 3 |
-| odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | **16 / 16** | gplearn 4 / 4 |
+| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (115): 85 / 90 | SISSO++ 37 / 76 |
+| fair_term (120) | 47 / 47 | 47 | 57 / 57 | 43 / 45 | 54 / 59 | SISSO++ 16 / 24 |
+| random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | none yet | susieR 17 / 18 |
+| nguyen (36) | 10 / 10 | 10 | 22 / 25 | 12 / 12 | 11 / 13 | SISSO++ 3 / 3 |
+| odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | 16 / 16 | gplearn 4 / 4 |
 | autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | 13 / 18 | SISSO++ 2 / 15 |
-| poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | partial (6): 1 / 1 | susieR 5 / 6 |
-| wide (108) | 96 / 97 | 96 | partial (95): 67 / 79 | 84 / 88 | none yet | log-linear susieR / boom 62 / 62 |
-| classic (240) | 209 / 213 | 209 | partial (124): 117 / 117 | partial (98): 70 / 72 | none yet | log-linear susieR / boom 48 / 57 |
+| poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | 17 / 18 | susieR 5 / 6 |
+| wide (108) | 96 / 97 | 96 | 75 / 90 | 84 / 88 | none yet | log-linear susieR / boom 62 / 62 |
+| classic (240) | 209 / 213 | 209 | partial (156): 134 / 134 | partial (98): 70 / 72 | partial (8): 8 / 8 | log-linear susieR / boom 48 / 57 |
 
-- **nguyen: the order depends on the rule.** BMS 12 / 12, Operon 11 / 13, v2 10 / 10; Operon has the truth on all 36 fronts.
+- **nguyen: PySR leads clearly.** Strict 22 with its default pick, 25 with the length rule; BMS 12, Operon 11 (lenient 13), v2 10.
+- **fair_term: v2 is third.** PySR 57, Operon 54, v2 47.
 - **nguyen changes most.** Of v2's 19 stored successes 10 are the true formula, of BMS's 29 only 12. SINDy has 33 close fits and no true formula. The statement above that v2 trails clearly on nguyen holds for close fits, not for recovery.
 - **v2 also had one false success:** N15 at 5% noise, seed 1, carries an extra 0.0005 cos(x1) that v2's own check accepts.
 - **The 10x limit matters for PySR on new_forms.** 7 rows (N07, N13, N35) have the right structure but dropped a scale constant, so the fitted curve is 13-19 times further from f than estimation error allows. With a looser limit (20x) PySR has 146. v2 always fits a scale, so it cannot fail this way.
@@ -193,12 +194,26 @@ Strict 13, lenient 18. All 5 differences carry junk; no closeness limit makes th
 ## Partial columns, same cases only
 | suite | package | cases | package strict | v2 at 120 s on the same cases | package front |
 |---|---|---|---|---|---|
-| classic | pysr | 124 | 117 | 116 | 117 |
+| classic | pysr | 156 | 134 | 142 | 137 |
+| classic | operon | 8 | 8 | 8 | 8 |
 | classic | bms | 98 | 70 | 89 | - |
-| wide | pysr | 95 | 67 | 84 | 82 |
+| new_forms | operon | 115 | 85 | 91 | 100 |
 | new_forms | bms | 194 | 118 | 146 | - |
-| new_forms | operon | 57 | 39 | 45 | 51 |
-| poisson | operon | 6 | 1 | 3 | 3 |
+
+## PySR, second pick (`pysr_pick`), first rows
+Only rows with a stored front. **These are not a random sample** (many are reruns of rows that failed), so compare the columns with each other, not with full cells.
+
+| suite | method | rows | default pick | length rule | front | v2 at 120 s |
+|---|---|---|---|---|---|---|
+| classic | pysr | 32 | 17 | 20 | 20 | 26 |
+| fair_term | pysr | 56 | 11 | 13 | 13 | 8 |
+| nguyen | pysr | 36 | 22 | 25 | 33 | 10 |
+| poisson | pysr | 22 | 0 | 4 | 8 | 11 |
+| poisson | pysr_poisson | 21 | 0 | 5 | 13 | 11 |
+| wide | pysr | 13 | 8 | 6 | 11 | 12 |
+
+- The length rule is not always better: on wide it loses 2 rows that the default gets right. So "already exact, no front" must not be counted as exact for `pysr_pick`.
+- PySR's stored loss is Float32. Long members such as sin(4.5e10 / x^2) fit its rounding errors, and their loss is not reproducible in exact arithmetic. `pysr_pick` therefore recomputes the mse in double precision; on the squared-loss rows checked (81 in classic, nguyen and wide) this changes no pick.
 
 **Storage loss in the Operon files.** Constants are printed with 17 fixed decimals, so a tiny one (1e-18 in front of exp(41)) is cut to 0 or a few digits. Such front members cannot be scored and are skipped (`front_unscored`): 2 members in 1 of the stored rows so far, and that row is still strict. New runs should print with %.17g.
 
