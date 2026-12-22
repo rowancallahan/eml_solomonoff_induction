@@ -42,7 +42,7 @@ def rows():
     B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/additive-regress")]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and ("v2new" in f) == (b == "origin/additive-regress"): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic", "_nofront"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and ("v2new" in f) == (b == "origin/additive-regress"): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), md5=hashlib.md5((k.pop("raw", None) or r.get("expr") or r.get("model") or "").encode()).hexdigest()[:12], **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
@@ -55,7 +55,11 @@ def rows():
             if m == "pysr" and s in OLDS and "trig" not in b: m = "pysr_old"  # reruns with sin / cos: grid-trig-pysr-a / -b only
             if f.endswith(("_3dec.jsonl", "_bic.jsonl")): assert m in ("gplearn", "sissopp"), (f, m); m += "_old"  # rows replaced by reruns in progress
             if m == "bms": k = dict(shift=not (r.get("fac_fixed") or (f, c, r["seed"]) in {("grid_bms_random.jsonl", "rand_rand", q) for q in (23, 31, 128)}))  # those rows already store gamma(z + 1)
-            if m == "operon" and "front" in r: add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"]); m = "operon_bic"  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick
+            f = f.replace("_nofront", "")  # the same runs, split over two files
+            if m in ("pysr", "pysr_poisson") and r.get("front"): add(r, f, s, c, r["seed"], m + "_pick", "pick", None, front=r["front"], default=(r["expr"], r["exact"]))  # second pick on the same fit: pysr_pick.py
+            if m == "operon" and "front" in r:  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick, in newer files the MDL pick with the BIC pick beside it
+                add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"], raw="", default=(r["expr"], r["exact"]) if "expr_bic" in r else None); m = "operon_bic"
+                if "expr_bic" in r: r = r | dict(expr=r["expr_bic"], exact=r["exact_bic"])
             elif m == "operon": m = "operon_old"  # no front: old selection rule
             add(r, f, s, c, r["seed"], m, key if v2 else re.sub(r"\bX(\d+)", r"x\1", r["expr"].replace("^", "**")) if m == "operon_bic" else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
     for i in range(4):
@@ -100,7 +104,8 @@ def job(a):
     fam = BR.sim_rand(k)["meta"]["fam"] if c == "rand_rand" else "law" if s == "random" else None
     for r in list(Q):  # Operon fronts: the fixed rule of operon_pick on this fit's training data
         if r["expr"] == "front":
-            import operon_pick as OP; P = OP.pick(X, y, r["front"]); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["front"][P[q]].get("exact"), md5=hashlib.md5(r["front"][P[q]]["expr"].encode()).hexdigest()[:12]) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
+            import operon_pick as OP; P = OP.pick(X, y, r["front"]); assert not r["default"] or r["front"][P["mdl"]]["expr"] == r["default"][0], (s, c, k); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["default"][1] if q == "mdl" and r["default"] else r["front"][P[q]].get("exact"), md5=hashlib.md5(r["front"][P[q]]["expr"].encode()).hexdigest()[:12]) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
+        if r["expr"] == "pick": import pysr_pick as PP; e = r["front"][PP.pick(X, y, r["front"], "poisson" in r["method"])]["expr"]; r |= dict(expr=e, exact=bool(r["default"][1]) if e == r["default"][0] else None, md5=hashlib.md5(e.encode()).hexdigest()[:12])
     for r in Q:
         o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact", "md5")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] not in ("v2", "v2new"))
         if cut and r["method"] == "v2" and s == "linreg" and r["exact"]: r["expr"], cut = linreg_key(r["expr"], c, k), False
@@ -121,7 +126,7 @@ def cells(R):
         for col in ("in", "ex"):
             Q = [r for r in Q0 if r["in_" if col == "in" else "ex"] is not None]
             v = np.array([r["in_" if col == "in" else "ex"] for r in Q]); cut = np.array([r["status"] == "cut" for r in Q]); w = np.array([r["mse_" + col] for r in Q]); g = lambda v, p="": {p + "median": float(np.median(v)), p + "capped_mean": float(np.minimum(v, 1).mean()), p + "share_lt_01": float((v < .01).mean()), p + "share_gt_1": float((v > 1).mean())}
-            out.append(dict(suite=s, method=m, column=col, n=len(Q), n_suite=SIZE.get(s, 17), n_fail=sum(r["status"] == "fail" or col in r.get("nonfinite", []) for r in Q), n_cut=int(cut.sum()), exact=None if Q[0]["exact"] is None else sum(r["exact"] for r in Q), src=Q[0]["src"], budget=Q[0]["budget"]) | g(v) | g(w, "mse_") | ({k + "_best": x for k, x in (g(np.where(cut, 0, v)) | g(np.where(cut, 0, w), "mse_")).items()} if cut.any() else {}))
+            out.append(dict(suite=s, method=m, column=col, n=len(Q), n_suite=SIZE.get(s, 17), n_fail=sum(r["status"] == "fail" or col in r.get("nonfinite", []) for r in Q), n_cut=int(cut.sum()), exact=None if any(r["exact"] is None for r in Q) else sum(r["exact"] for r in Q), src=Q[0]["src"], budget=Q[0]["budget"]) | g(v) | g(w, "mse_") | ({k + "_best": x for k, x in (g(np.where(cut, 0, v)) | g(np.where(cut, 0, w), "mse_")).items()} if cut.any() else {}))
     return out
 def g(x): return "0" if x == 0 else f"{x:.0e}".replace("e-0", "e-") if x < .001 else f"{x:.3f}" if x < 10 else f"{x:.0f}" if x < 1e4 else f"{x:.0e}"
 def table():

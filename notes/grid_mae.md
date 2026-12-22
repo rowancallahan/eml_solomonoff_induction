@@ -40,6 +40,8 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **`v2new`** (suites: `results/grid_v2new_*.jsonl` on additive-regress, 120 s; real data: `real_runs.jsonl`): the version that always answers at its deadline. Its stored constants are used, not refitted; every row reproduces the runner's own errors to 1e-6.
 
+**`pysr_pick`, `pysr_poisson_pick`**: second pick on the same PySR fits, `pysr_pick.py` of grid-audit unchanged (N log mse + complexity log N on the stored front). Only runs with a stored front: classic 179 of 240, wide 97 of 108, fair_term 56 of 120. Exactness is known here only where both picks are the same equation, so those cells show `?`; the audit grades them. **Operon**: newer files store the MDL pick as `expr` and the BIC pick beside it; my own pick is asserted to be the same. Before 2026-12-22 09:30 the `operon_bic` cell of fair_term was the MDL pick by mistake.
+
 **Joining.** `md5` in `results/grid_mae.jsonl` = first 12 digits of the md5 of the stored equation text (`expr`, SRBench `model`; for Operon picks the chosen front member). Join on it, not on file and seconds: reruns keep both. Nothing is cached, each run of the script scores the current equations.
 
 ## Checks
