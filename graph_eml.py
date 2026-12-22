@@ -196,7 +196,7 @@ class Model:
         """Cached exact log posterior of a structure (a function of the structure only: NST fixed starts, start d puts copy j at grid variant d + 4 j; passed constants unused)."""
         trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
         if k not in s.cache and (time.time() < s.t_end or not trees):  # past the deadline nothing new is fitted (the constant model excepted): an unscored structure is a -inf state, not cached
-            ok = all(norm(e) == e and (nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e) for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+            ok = 1 + len(trees) + sum(map(nth, trees)) < s.N and all(norm(e) == e and (nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e) for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
                 th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if None not in th0 else (-INF, None, None)
                 if l2 > lev or v is None: lev, v = l2, v2
