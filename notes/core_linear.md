@@ -34,3 +34,34 @@ RESULTS_HERE
 - With few strong terms the averaged equation is 10-25% above the best baseline on the noiseless mean, because it keeps a little weight on extra inputs; against noisy y this is about 1%.
 - n = 200, p = 500, s = 40: still behind lasso; the sampler has not fully equilibrated there.
 - The deep move's table cache is unchanged, so a non-linear truth at p >= 500 can still run out of memory.
+
+## Reporting rule, chosen on development seeds before any row of the frozen fresh-seed run was opened
+Pick: **the sparse equation at P > 3/4** as the one equation to show, with the posterior mean kept for prediction. On 134 development runs, against P > 1/2, it has fewer extra terms and more exact supports with few true terms, at equal or lower error.
+The posterior mean is not a sparse equation: it has a (mostly tiny) coefficient on all p inputs, and its "extra terms" column counts only the listed support. With many weak terms or a dense truth no sparse equation predicts as well as it does.
+
+| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | extra terms | missed terms | exact |
+|---|---|---|---|---|---|---|---|---|
+| few (s <= 5) | 74 | now | 0.959 | 25/37 | 37/37 | 0.01 | 0.89 | 72% |
+| few (s <= 5) | 74 | P > 1/2 | 0.978 | 29/37 | 33/37 | 0.14 | 0.77 | 69% |
+| few (s <= 5) | 74 | P > 3/4 | 1.022 | 27/37 | 31/37 | 0.01 | 0.89 | 72% |
+| few (s <= 5) | 74 | v2 | 0.957 | 27/37 | 31/37 | 0.14 | 0.99 | 70% |
+| few (s <= 5) | 74 | susieR | 1.041 | 32/37 | 34/37 | 0.12 | 1.08 | 65% |
+| few (s <= 5) | 74 | lasso | 1.757 | 12/37 | 28/37 | 18.85 | 0.46 | 0% |
+| many (s >= 10) | 42 | now | 0.918 | 19/21 | 20/21 | 0.36 | 19.14 | 14% |
+| many (s >= 10) | 42 | P > 1/2 | 1.186 | 8/21 | 11/21 | 1.10 | 18.21 | 5% |
+| many (s >= 10) | 42 | P > 3/4 | 1.230 | 8/21 | 9/21 | 0.36 | 19.14 | 14% |
+| many (s >= 10) | 42 | v2 | 1.338 | 6/21 | 9/21 | 0.62 | 20.29 | 5% |
+| many (s >= 10) | 42 | susieR | 1.332 | 6/21 | 11/21 | 0.33 | 21.57 | 0% |
+| many (s >= 10) | 42 | lasso | 1.031 | 20/21 | 20/21 | 32.93 | 10.52 | 0% |
+| dense | 16 | now | 1.006 | 8/8 | 8/8 | 0.00 | 40.00 | 38% |
+| dense | 16 | P > 1/2 | 1.319 | 3/8 | 3/8 | 0.00 | 40.00 | 38% |
+| dense | 16 | P > 3/4 | 1.319 | 3/8 | 3/8 | 0.00 | 40.00 | 38% |
+| dense | 16 | v2 | 1.693 | 1/8 | 1/8 | 0.00 | 54.56 | 12% |
+| dense | 16 | susieR | 1.414 | 1/8 | 4/8 | 0.00 | 54.81 | 12% |
+| dense | 16 | lasso | 1.211 | 2/8 | 6/8 | 0.00 | 18.88 | 31% |
+| null | 2 | now | 1.015 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
+| null | 2 | P > 1/2 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
+| null | 2 | P > 3/4 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
+| null | 2 | v2 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
+| null | 2 | susieR | 1.013 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
+| null | 2 | lasso | 1.055 | 1/1 | 1/1 | 1.50 | 0.00 | 50% |
