@@ -104,6 +104,14 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
             yield r["method"], s, r["case"], r["seed"], r, w
             if m == "pysr" and (r.get("front") or "front" in r and r["exact"]): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front; front null + exact: the default pick is ASSUMED to be the length pick too
     yield from linrows(); yield from srbrows()
+    U = {}  # random at 600 reference seconds, several hosts: a row with its front beats one without
+    for b, f in (("random-600", "grid_pysr_random600"), ("grid-trig-pysr-b", "random600_pysr"), ("random-600", "grid_operon_random600"), ("grid-bms-c", "grid_bms_random600"), ("random-600-b", "grid_pysr_random600_b"), ("grid-v2-classic", "grid_pysr_random600_c")):
+        for r in show(b, f):
+            k = r["method"], r["case"], r["seed"]
+            if k not in U or r.get("front") and not U[k][0].get("front"): U[k] = r, f"{b}:{f}"
+    for (m, c, k), (r, w) in U.items():
+        yield m + "_600", "random", c, k, r, w
+        if m == "pysr" and r.get("front"): yield "pysr_600_pick", "random", c, k, r, w
     for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic was not repeated (120 s, not scaled)
         if r["noise"] == .05 and r["seed"] == 0: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
     for m, b, f, x0 in (("sindy", "main", "classic_sindy", 0), ("gplearn", "main", "classic_gplearn", 0), ("autofeat", "baselines", "fm_classic", 1), ("sissopp", "bl-ref", "bl_ref_classic_sissopp", 1)):  # classic columns that were run before the grid, until the grid file is complete
@@ -165,7 +173,7 @@ def one(m, s, c, k, r, w):
     X, y, Xc, fc = data(s, c, k); cut = 10 ** 9 if m == "combined" else {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
     elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
-    if m == "operon" and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
+    if m in ("operon", "operon_600") and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2_new" and "constants" not in r and r["expr"] or m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) == cut and not m.endswith("_pick"): return out | (dict(nearly=False if out["stored"] else None) if LR else dict(strict=False, lenient=None, close=None, nearly=None))  # text cut at the cap
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
@@ -174,7 +182,7 @@ def one(m, s, c, k, r, w):
     cols = {}
     if s in SR and "model" in r: import srbench as S; cols = dict(zip(map(str, S.load(c, 0, 0)[6]), xs))
     if r.get("x0") == 0: x = re.sub(r"\b[xX](\d+)\b", lambda g: f"x{int(g[1]) + 1}", x)  # inputs numbered from 0
-    e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
+    e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + m.startswith('operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
     e = dust(e, xs, Xc)
     if LR and r.get("front") and m != "pysr": import truths as T; j = judge(e, xs, X, y, T.fun(s, c, k)(X), Xc, fc); out["strict"] = out["lenient"] = bool(j["match"] and not j["junk"])  # our pick from the front, by the linreg rule for every method: exactly the true inputs and product, constants not judged

@@ -1,0 +1,22 @@
+| part | rival at 600 s | draws | combined 120 s | rival | on its front | rival 120 s | v2 (300 s) | combined's wins:losses | p | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sparse_lin | pysr_600 | 17 | 15 | 9 | 14 | 9 | 15 | 7:1 | 0.07 | level |
+| sparse_lin | pysr_600_pick | 17 | 15 | 10 | 14 | 10 | 15 | 6:1 | 0.12 | level |
+| sparse_lin | operon_600 | 17 | 15 | 8 | 17 | 8 | 15 | 7:0 | 0.016 | ahead |
+| sparse_lin | bms_600 | 17 | 15 | 11 | - | 10 | 15 | 4:0 | 0.12 | level |
+| lin_odd | pysr_600 | 17 | 3 | 2 | 5 | 2 | 0 | 2:1 | 1 | level |
+| lin_odd | operon_600 | 17 | 3 | 3 | 7 | 4 | 0 | 2:2 | 1 | level |
+| lin_odd | bms_600 | 17 | 3 | 0 | - | 0 | 0 | 3:0 | 0.25 | level |
+| mult_log | bms_600 | 17 | 14 | 14 | - | 14 | 9 | 2:2 | 1 | level |
+| law | bms_600 | 17 | 9 | 7 | - | 6 | 8 | 3:1 | 0.62 | level |
+| periodic | pysr_600 | 17 | 11 | 4 | 9 | 4 | 9 | 7:0 | 0.016 | ahead |
+| periodic | pysr_600_pick | 17 | 11 | 6 | 9 | 6 | 9 | 5:0 | 0.062 | level |
+| periodic | bms_600 | 17 | 11 | 1 | - | 0 | 9 | 10:0 | 0.0019 | ahead |
+| linear | pysr_600 | 34 | 18 | 11 | 19 | 11 | 15 | 9:2 | 0.065 | level |
+| linear | pysr_600_pick | 17 | 15 | 10 | 14 | 10 | 15 | 6:1 | 0.12 | level |
+| linear | operon_600 | 34 | 18 | 11 | 24 | 12 | 15 | 9:2 | 0.065 | level |
+| linear | bms_600 | 34 | 18 | 11 | - | 10 | 15 | 7:0 | 0.016 | ahead |
+| all so far | pysr_600 | 63 | 33 | 17 | 33 | 18 | 27 | 18:2 | 0.0004 | ahead |
+| all so far | pysr_600_pick | 42 | 29 | 18 | 27 | 18 | 26 | 12:1 | 0.0034 | ahead |
+| all so far | operon_600 | 37 | 20 | 11 | 26 | 12 | 16 | 11:2 | 0.022 | ahead |
+| all so far | bms_600 | 92 | 53 | 35 | - | 32 | 42 | 22:4 | 0.00053 | ahead |

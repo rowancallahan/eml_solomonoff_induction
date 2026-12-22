@@ -1,4 +1,4 @@
-38 of 156 columns open
+36 of 156 columns open
 v2_new: srbench0, srbench1: none
 pysr: srbench0: none
 pysr_pick: srbench0: none
@@ -8,10 +8,9 @@ bms: fair_term: old: 120 s of a 1.69x slower host
 sissopp: odd, autofe, poisson, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut
-sindy: random: 66/102
 sindy: odd: 16 equations cut
 sindy: autofe: 21 equations cut
-sindy: poisson: 39 equations cut
+sindy: poisson: 12/48
 sindy: wide: 38 equations cut
 sindy: classic: 2 equations cut
 sindy: linreg: 30/60
@@ -19,7 +18,6 @@ sindy: srbench0: 43 equations cut
 sindy: srbench1: 42 equations cut
 autofeat: new_forms, wide: 28 equations cut
 autofeat: fair_term: 17 equations cut
-autofeat: random: 10 equations cut
 autofeat: nguyen: 4 equations cut
 autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
