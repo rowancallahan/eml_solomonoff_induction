@@ -71,10 +71,20 @@ for f, prio in (("srb_run601", 0), ("srb_run600", 1), ("srb_run", 0), ("srb_run1
         m = {"v2b": "v2", "v2": "v2_473bdb0"}.get(x["method"], x["method"]); s = {0.0: "srbench_clean", 0.01: "srbench_noise1"}[float(x["noise"])]
         add(prio, f"srbench:results/{f}.jsonl", None, "", s, x["problem"], x["seed"], m, x, x.get("model"), x.get("solved"), "error" if x.get("error") else "ok")
 
+# judged rows of grid-audit: attached only when the audit judged this very run (same branch:file, same secs). Operon: the audit's pick (operon_pick.py) replaces the file's formula.
+AUD = {(a["method"], a["suite"], a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl")}
+for _, r in RUNS:
+    branch, f = r["source"].split(":", 1); src = "bl-grid:blgrid" if branch == "bl-grid" else f"{branch}:{f[8:-6]}"
+    a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
+    if not a or a["secs"] != r["secs"]: continue
+    for k in ("strict", "lenient", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])
+    if r["method"] == "operon" and r["front"] and a["status"] == "ok":
+        r.update(equation=a["expr"], exact=r["audit_strict"], rel_mae_in="", rel_mae_ex="", mae_in=None, mae_ex=None)  # errors on record belong to the file's formula
+        r["use"] = "equation cut" if len(a["expr"]) in (300, 400) else "" if a["expr"] else "equation not saved"
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
-COLS = "suite case seed method budget_class exact rel_mae_in rel_mae_ex mae_in mae_ex secs budget host_factor status use source equation".split()
+COLS = "suite case seed method budget_class exact audit_strict audit_lenient audit_close rel_mae_in rel_mae_ex mae_in mae_ex secs budget host_factor status use source equation".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)
@@ -95,7 +105,7 @@ def real_row(x):
     return {"suite": "real", "case": x["dataset"], "seed": x.get("seed", 0), "method": m, "budget_class": "standard" if float(x["budget"]) < 600 else "600 s", "split": side, f"rel_mae_{side}": x.get("score"), f"mae_{side}": x.get("mae"),
             "secs": x.get("secs"), "budget": x["budget"], "host_factor": x.get("host_factor"), "status": st[:80], "use": why, "source": "grid-mae:results/grid_mae_real.jsonl", "equation": e}
 RR = [real_row(x) for x in R]; key = lambda r: (r["case"], r["seed"], r["method"], r["budget_class"], r["split"]); assert len({key(r) for r in RR}) == len(RR)
-write("results/all_runs_real.csv", COLS[:5] + ["split"] + COLS[5:], sorted(RR, key=key))
+write("results/all_runs_real.csv", [c for c in COLS if not c.startswith("audit_")][:5] + ["split"] + [c for c in COLS if not c.startswith("audit_")][5:], sorted(RR, key=key))
 
 have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard" and (r["case"], r["seed"]) in GRID.get(r["suite"], ()))
 table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \
