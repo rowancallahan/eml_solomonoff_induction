@@ -569,6 +569,9 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | linreg | combined | bms | - | ahead (-0.73 [-0.81, -0.64]) | ahead (-0.78 [-0.86, -0.69]) |
 | real_120s | combined | operon | - | level (-0.0069 [-0.037, 0.034]) | level (-0.054 [-0.16, 0.044]) |
 | real_120s | v2_new | operon | - | level (0.0071 [-0.025, 0.049]) | level (0.019 [-0.089, 0.12]) |
+| real_600s | v2_new | sissopp | - | level (-0.065 [-0.16, 0.008]) | level (0.054 [-0.073, 0.18]) |
+| real_120s | combined | sissopp | - | ahead (-0.097 [-0.18, -0.037]) | level (-0.068 [-0.15, 0.011]) |
+| real_120s | v2_new | sissopp | - | ahead (-0.083 [-0.16, -0.026]) | level (0.0051 [-0.12, 0.13]) |
 | real_600s | v2_new | operon | - | level (-0.012 [-0.072, 0.04]) | level (0.053 [-0.08, 0.18]) |
 | real_600s | v2_new | pysr | - | level (-0.054 [-0.11, 0.0025]) | level (0.069 [-0.058, 0.21]) |
 | real_600s | v2_new | pysr_pick | - | level (-0.044 [-0.12, 0.022]) | level (0.088 [-0.037, 0.22]) |
