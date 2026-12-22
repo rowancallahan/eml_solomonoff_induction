@@ -2,8 +2,14 @@
 Data, noise, settings and check: srbench.py (branch srbench, m_pysr and solved). expr / exact = PySR's default pick, expr_pick / exact_pick = pysr_pick.py on the stored front."""
 import os, sys, json, subprocess, multiprocessing.pool
 os.environ["BUDGET"] = "194"  # 120 s x host factor 1.62
-import numpy as np, sympy as sp, srbench as S, pysr_pick as PP
+import multiprocessing as mp, numpy as np, sympy as sp, srbench as S, pysr_pick as PP
 BUDGET, NOISES = 194, (0.0,)  # the 1% level is run by another session
+
+def solved(truth, model):  # from grid_run.py (branch grid-operon-gplearn): a check process that dies counts as unsolved (srbench.py blocks on q.get() for ever)
+    q = mp.Queue(); p = mp.Process(target=S.check, args=(truth, model, q)); p.start(); p.join(S.SIMP)
+    if p.is_alive(): p.terminate(); return None, None
+    return tuple(q.get()) if p.exitcode == 0 else (None, None)
+S.solved = solved  # S.one uses it
 
 def job(name, noise):
     r = S.one("pysr", name, 0, noise); X, y, Xt, yt, ft, truth, s = S.load(name, noise, 0); front = r["info"]["front"]
