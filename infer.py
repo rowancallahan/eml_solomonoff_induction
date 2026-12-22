@@ -39,7 +39,7 @@ class Model(model.Model):
         if k not in s.cache and (time.time() < s.t_end or not trees):  # past the deadline nothing new is fitted (the constant model excepted): an unscored structure is a -inf state, not cached
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees)  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
             s.cache[k] = s.score(top, trees) if ok else State(top, trees, -INF, s.lprior(top, trees), None)
-        return s.cache.get(k) or State(top, trees, -INF, 0., None)
+        return s.cache.get(k) or State(top, trees, -INF, s.lprior(top, trees), None)  # (the prior is kept: adopt reads it)
     def adopt(s, st):  # a state found by peel: its class representatives, scored from the fixed starts and from the constants found, the better optimum counts
         x = s.state(st.top, [(e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e), th) for e, th in st.items()])
         if st.lp > x.lp + 1e-9 and x.trees == st.trees:  # the value counted is that of a refit from these constants (a fit that stopped early can hide a rank-deficient optimum)
