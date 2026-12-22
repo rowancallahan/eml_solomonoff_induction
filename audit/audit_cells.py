@@ -129,9 +129,9 @@ def linrows():  # one row per method, case, seed: earlier sources win, failed re
     L = {}; bad = ("oom", "timeout")
     def P(b, f, ok=lambda r: True): [L.setdefault((r["method"], linreg(r["method"], r)[1], r["seed"]), (r, f"{b}:{f}")) for r in show(b, f) if ok(r)]
     P("grid-v2-wide", "grid_v2_linreg"); whole = lambda b, f: f"results/{f}.jsonl" in has(b) and len(show(b, f)) == N["linreg"]
-    P(*("bl-grid", "grid_bms_linreg120") if whole("bl-grid", "grid_bms_linreg120") else ("grid-bms-a", "grid_bms_linreg"))
+    P("bl-grid", "grid_bms_linreg120", lambda r: r["status"] == "ok")
     P("grid-pysr-a", "grid_pysr_linreg" if whole("grid-pysr-a", "grid_pysr_linreg") else "grid_pysr_linreg_nofront"); [P(b, "grid_operon_linreg") for b in ("grid-v2-wide", "grid-trig-operon") if whole(b, "grid_operon_linreg")]; P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
-    [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; P("report", "grid_gplearn_linreg"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
+    [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; P("report", "grid_gplearn_linreg"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad); P("bl-grid", "grid_bms_linreg120", lambda r: r["status"] != "ok")
     for (m, c, k), (r, w) in L.items():
         yield m, "linreg", c, k, r, w
         if m == "pysr" and r.get("front"): yield "pysr_pick", "linreg", c, k, r, w
@@ -199,6 +199,7 @@ def rand_truth(c, k):  # sim_rand / rand_classic do not return f at X: capture i
 def linreg(m, r):  # exact = exactly the true inputs, and exactly the true product where there is one; -> exact, regime
     if m == "v2": return bool(r["exact"]), r["case"]
     if "tp" in r and "regime" in r: return bool(r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0 and (r["interaction"] in (None, True) or r["interaction"] == 1.) and not (r["interaction"] is None and "int" in r["regime"])), r["regime"]
+    if r.get("status") == "crash": return False, r.get("case") or r["regime"]
     return bool(r["exact"]), r["case"]
 def final(r):  # judged row -> the three columns
     if r["method"].endswith("_pick") and ":grid_pysr_srbench" not in r["src"]: r.pop("official", None)  # the stored check is the default pick's
