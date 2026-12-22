@@ -60,3 +60,15 @@ Repeated-shape suites, 40 data sets each, seeds 780,000-780,039; linear answers 
 - Mark: Bg right >= A right AND Bg mean mse <= A mean mse (capped at 1, no answer = 1), point values. If both arms were equally good the mse part alone would pass about half the time, so a narrow pass or a narrow failure says little; the intervals are given.
 - High SNR = N x (noise share of var y) < 1, from the generating noise level (not from a refit as written above): 70 of the 200; 8 gamma-noise sets have no single level and count as not high.
 - nguyen, autofe and odd have a fixed list of truths, so there only the inputs / noise are new (nguyen: only the noise); random, poly, rep_* draw new truths.
+
+## Fresh test: Bg FAILS the mark (tables: results/shape/fresh_tables.txt, script shape_fresh.py)
+| part | n | mse A | mse Bg | Bg - A (95%) | mae A | mae Bg | right A | right Bg | gained / lost | extra roots A / Bg |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all (the mark) | 200 | .0714 | .0727 | +.0013 [-.0152, +.0188] | .114 | .111 | 96 | 104 | +12 / -4 | 2.40 / 2.82 |
+| high SNR | 70 | .0437 | .0329 | -.0108 [-.0381, +.0059] | .060 | .050 | 34 | 37 | +6 / -3 | 3.05 / 3.92 |
+| rest | 130 | .0863 | .0941 | +.0078 [-.0126, +.0317] | .143 | .144 | 62 | 67 | +6 / -1 | 2.20 / 2.48 |
+| noiseless (outside the mark) | 20 | .0134 | .0119 | -.0015 [-.0037, -.0001] | .041 | .027 | 12 | 12 | +3 / -3 | .09 / .64 |
+- Right: pass (104 >= 96; 12 against 4 is p = .08 two-sided, so not established either). Mse: fail (.0727 > .0714). The rule needs both. The interval is wide on both sides: the test shows neither that Bg is worse nor that it is as good.
+- What moves the mean are a few random draws near the cap, both ways (781,026 for Bg; 781,043, 781,050 for A). 781,043: Bg returns an equation with a pole inside the input range (uncapped mse 3.6e5).
+- Gains in right equations: sums of ln / Hill terms (+6 / -0), polynomials (+2 / -0). No gain on sums of products (+0 / -1): all five largest losses there are linear answers, the one-extra-term check again.
+- Bg uses more terms (extra roots 2.82 against 2.40).
