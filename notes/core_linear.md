@@ -170,6 +170,11 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - f8b04d6 limits the scale of the all-inputs state to lam <= 1. Rerun of the 8 sets with p <= 20 (`results/core_linear_gn_dev_f8b04d6_p20.jsonl`), the only ones the limit can reach: the evidence moves by at most .59 nats, only at p = 5; the same answers. That commit also changes the peel search, which was not rerun on the other 124 sets.
 - Few terms: only the subset prior moves anything (.90 [.71, 1.08], not established): it adds 1-2 false terms in 3 sets, near-ties of .07-.60 nats, and finds the whole truth in 3 sets where v2 stops early.
 
+### Review of the merged form, aad1952 (branch synthesis: all-inputs state + size prior for purely linear equations)
+- Same as the variant on the 132 development sets: MSE / v2 .715 against .711, exact 67 / 67, empty 34 / 34. Best sparse score equal on 120, higher there on 8, higher here on 2 (700621, a real miss of 6.25 nats; 700291, no effect).
+- Prior mass of the linear class .4 (enumerated); fast scores exact for moves between the linear and the graph class. Off by up to 14 nats for roots that share a subexpression (inherited, proposals only).
+- **Weakness of its prior:** the size prior holds for purely linear equations only. Next to a non-linear root the linear terms pay the old price, so k linear terms alone are 3 (k = 2) to 24 nats (k = 10) cheaper than the same terms plus a root. 36 sets with k = 2, 5, 10 linear terms and one non-linear root (seeds 705,000-705,011, n 200, p 20; `results/core_linear_mixed_dev.jsonl`): root found in 31 with f8b04d6 and in 27 with aad1952, 4 lost and 0 gained (sign test p = .125), mean MSE for k = 2 .020 to .056, for k = 5 .063 to .099, for k = 10 .164 to .162. All 4 lost roots are sin(2x); in each the linear answer scores above the truth, by 1.9 to 7.6 nats, so it is the prior and not the search. The q code prices the linear part next to other roots with the size prior too (`pk`), which avoids this.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|

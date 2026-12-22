@@ -1,0 +1,72 @@
+{"dir": "syn1", "k": 5, "seed": 705000, "nonlinear": 0, "has": false, "dense": false, "K": 6, "mse": 0.26344840631924693, "secs": 5.9, "key": "x12 + x14 + x18 + x19 + x9 + x10"}
+{"dir": "C", "k": 5, "seed": 705000, "nonlinear": 0, "has": false, "dense": false, "K": 6, "mse": 0.26344840631924693, "secs": 6.1, "key": "x12 + x14 + x18 + x19 + x9 + x10"}
+{"dir": "syn1", "k": 10, "seed": 705000, "nonlinear": 0, "has": false, "dense": true, "K": 20, "mse": 0.3367823453898274, "secs": 5.7, "key": "x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15 + x16 + x17 + x18 + x19 + x20"}
+{"dir": "C", "k": 10, "seed": 705000, "nonlinear": 0, "has": false, "dense": false, "K": 10, "mse": 0.309456304786429, "secs": 6.9, "key": "x2 + x11 + x13 + x15 + x17 + x18 + x19 + x5 + x6 + x7"}
+{"dir": "syn1", "k": 2, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.016284106485610402, "secs": 41.5, "key": "sq(x14) + x16 + x19"}
+{"dir": "syn1", "k": 2, "seed": 705000, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.06801001793155523, "secs": 55.0, "key": "sin(c*x4) + x15 + x19"}
+{"dir": "C", "k": 2, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.016284106485610402, "secs": 42.3, "key": "sq(x14) + x16 + x19"}
+{"dir": "C", "k": 2, "seed": 705000, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.06801001793155523, "secs": 58.5, "key": "sin(c*x4) + x15 + x19"}
+{"dir": "syn1", "k": 5, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.061498344381467604, "secs": 45.0, "key": "sq(x5) + x17 + x19 + x20 + x8 + x10"}
+{"dir": "C", "k": 5, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.061498344381467604, "secs": 56.4, "key": "sq(x5) + x17 + x19 + x20 + x8 + x10"}
+{"dir": "C", "k": 10, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.049121574908797254, "secs": 78.6, "key": "sq(x12) + x1 + x17 + x18 + x3 + x4 + x5 + x6 + x7 + x8 + x9"}
+{"dir": "syn1", "k": 10, "seed": 705001, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.049121574908797254, "secs": 82.9, "key": "sq(x12) + x1 + x17 + x18 + x3 + x4 + x5 + x6 + x7 + x8 + x9"}
+{"dir": "syn1", "k": 2, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.0112471802837578, "secs": 56.9, "key": "exp(x19) + x12 + x4"}
+{"dir": "C", "k": 2, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.0112471802837578, "secs": 57.3, "key": "exp(x19) + x12 + x4"}
+{"dir": "syn1", "k": 5, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03517543246537738, "secs": 57.8, "key": "exp(x11) + x15 + x18 + x4 + x9 + x10"}
+{"dir": "C", "k": 5, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03517543246537738, "secs": 61.4, "key": "exp(x11) + x15 + x18 + x4 + x9 + x10"}
+{"dir": "C", "k": 2, "seed": 705003, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.008362087208979354, "secs": 23.8, "key": "sin(c*x12) + x17 + x4"}
+{"dir": "syn1", "k": 10, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.05790869541622628, "secs": 76.5, "key": "exp(x7) + x2 + x11 + x12 + x13 + x16 + x18 + x4 + x6 + x9 + x10"}
+{"dir": "C", "k": 10, "seed": 705002, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.05790869541622628, "secs": 73.5, "key": "exp(x7) + x2 + x11 + x12 + x13 + x16 + x18 + x4 + x6 + x9 + x10"}
+{"dir": "syn1", "k": 2, "seed": 705003, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.008362087208979354, "secs": 49.8, "key": "sin(c*x12) + x17 + x4"}
+{"dir": "C", "k": 5, "seed": 705003, "nonlinear": 0, "has": false, "dense": false, "K": 5, "mse": 0.2911778073992735, "secs": 16.2, "key": "x15 + x17 + x18 + x19 + x6"}
+{"dir": "C", "k": 10, "seed": 705003, "nonlinear": 0, "has": false, "dense": false, "K": 10, "mse": 0.34289754381925586, "secs": 11.7, "key": "x1 + x2 + x11 + x17 + x20 + x4 + x5 + x7 + x8 + x10"}
+{"dir": "syn1", "k": 2, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.004818178280490746, "secs": 49.3, "key": "sq(x20) + x2 + x12"}
+{"dir": "C", "k": 2, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.004818178280490746, "secs": 49.6, "key": "sq(x20) + x2 + x12"}
+{"dir": "syn1", "k": 5, "seed": 705003, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.06911484660100657, "secs": 54.8, "key": "sin(c*x13) + x15 + x17 + x18 + x19 + x6"}
+{"dir": "syn1", "k": 10, "seed": 705003, "nonlinear": 0, "has": false, "dense": true, "K": 20, "mse": 0.3434075026876049, "secs": 69.4, "key": "x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15 + x16 + x17 + x18 + x19 + x20"}
+{"dir": "C", "k": 5, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.05987803818523316, "secs": 49.6, "key": "cos(x3) + x11 + x12 + x17 + x4 + x7"}
+{"dir": "syn1", "k": 5, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.05987803818523316, "secs": 56.8, "key": "cos(x3) + x11 + x12 + x17 + x4 + x7"}
+{"dir": "syn1", "k": 10, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.07224551438231451, "secs": 56.9, "key": "sq(x13) + x2 + x12 + x14 + x17 + x18 + x4 + x5 + x8 + x9 + x10"}
+{"dir": "C", "k": 10, "seed": 705004, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.07224551438231451, "secs": 56.5, "key": "sq(x13) + x2 + x12 + x14 + x17 + x18 + x4 + x5 + x8 + x9 + x10"}
+{"dir": "syn1", "k": 2, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.005968332145569148, "secs": 53.8, "key": "exp(x20) + x12 + x7"}
+{"dir": "C", "k": 2, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.005968332145569148, "secs": 53.2, "key": "exp(x20) + x12 + x7"}
+{"dir": "syn1", "k": 5, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03947719427606873, "secs": 53.6, "key": "exp(x20) + x1 + x2 + x16 + x4 + x6"}
+{"dir": "C", "k": 5, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03947719427606873, "secs": 52.0, "key": "exp(x20) + x1 + x2 + x16 + x4 + x6"}
+{"dir": "syn1", "k": 2, "seed": 705006, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.0341890877223797, "secs": 15.9, "key": "sin(c*x7) + x20 + x5"}
+{"dir": "C", "k": 2, "seed": 705006, "nonlinear": 0, "has": false, "dense": false, "K": 3, "mse": 0.23230699487082343, "secs": 11.4, "key": "x20 + x5 + x7"}
+{"dir": "syn1", "k": 10, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.13643694871299167, "secs": 58.4, "key": "exp(x1) + x11 + x12 + x13 + x14 + x16 + x17 + x18 + x3 + x7 + x8"}
+{"dir": "C", "k": 5, "seed": 705006, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.05933007932396315, "secs": 29.7, "key": "sin(c*x14) + x1 + x11 + x12 + x19 + x7"}
+{"dir": "syn1", "k": 5, "seed": 705006, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.05933007932396315, "secs": 48.9, "key": "sin(c*x14) + x1 + x11 + x12 + x19 + x7"}
+{"dir": "C", "k": 10, "seed": 705006, "nonlinear": 0, "has": false, "dense": false, "K": 10, "mse": 0.33095990875544296, "secs": 12.8, "key": "x1 + x2 + x11 + x13 + x16 + x18 + x5 + x6 + x8 + x10"}
+{"dir": "C", "k": 10, "seed": 705005, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.13643694871299167, "secs": 79.8, "key": "exp(x1) + x11 + x12 + x13 + x14 + x16 + x17 + x18 + x3 + x7 + x8"}
+{"dir": "C", "k": 2, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.014445007875581343, "secs": 46.6, "key": "sq(x16) + x15 + x5"}
+{"dir": "syn1", "k": 10, "seed": 705006, "nonlinear": 0, "has": false, "dense": true, "K": 20, "mse": 0.33350489092431623, "secs": 71.2, "key": "x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15 + x16 + x17 + x18 + x19 + x20"}
+{"dir": "syn1", "k": 2, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.014445007875581343, "secs": 52.2, "key": "sq(x16) + x15 + x5"}
+{"dir": "syn1", "k": 5, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.024961595510246518, "secs": 56.8, "key": "sq(x6) + x11 + x12 + x16 + x4 + x9"}
+{"dir": "C", "k": 5, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.024961595510246518, "secs": 48.2, "key": "sq(x6) + x11 + x12 + x16 + x4 + x9"}
+{"dir": "syn1", "k": 10, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.08092700703907749, "secs": 60.4, "key": "sq(x10) + x2 + x11 + x15 + x16 + x17 + x18 + x3 + x6 + x7 + x8"}
+{"dir": "syn1", "k": 2, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.012723328986368276, "secs": 50.6, "key": "exp(x4) + x15 + x16"}
+{"dir": "C", "k": 10, "seed": 705007, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.08092700703907749, "secs": 68.4, "key": "sq(x10) + x2 + x11 + x15 + x16 + x17 + x18 + x3 + x6 + x7 + x8"}
+{"dir": "C", "k": 2, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.012723328986368276, "secs": 50.0, "key": "exp(x4) + x15 + x16"}
+{"dir": "syn1", "k": 5, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03136664927007584, "secs": 68.1, "key": "exp(x12) + x11 + x18 + x5 + x6 + x7"}
+{"dir": "syn1", "k": 10, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.06467243038315885, "secs": 69.7, "key": "exp(x14) + x2 + x11 + x15 + x17 + x19 + x20 + x3 + x4 + x9 + x10"}
+{"dir": "syn1", "k": 2, "seed": 705009, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.015333038250199596, "secs": 14.1, "key": "sin(c*x12) + x18 + x19"}
+{"dir": "C", "k": 5, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.03136664927007584, "secs": 82.7, "key": "exp(x12) + x11 + x18 + x5 + x6 + x7"}
+{"dir": "C", "k": 2, "seed": 705009, "nonlinear": 0, "has": false, "dense": false, "K": 2, "mse": 0.25406854883300417, "secs": 11.7, "key": "x18 + x19"}
+{"dir": "C", "k": 5, "seed": 705009, "nonlinear": 0, "has": false, "dense": false, "K": 6, "mse": 0.2462663289420359, "secs": 17.4, "key": "x2 + x12 + x16 + x20 + x6 + x10"}
+{"dir": "C", "k": 10, "seed": 705008, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.06467243038315885, "secs": 76.6, "key": "exp(x14) + x2 + x11 + x15 + x17 + x19 + x20 + x3 + x4 + x9 + x10"}
+{"dir": "C", "k": 10, "seed": 705009, "nonlinear": 0, "has": false, "dense": false, "K": 10, "mse": 0.3624921105139546, "secs": 12.0, "key": "x1 + x2 + x13 + x16 + x18 + x20 + x3 + x4 + x7 + x9"}
+{"dir": "syn1", "k": 5, "seed": 705009, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.028732796706456693, "secs": 53.7, "key": "sin(c*x20) + x2 + x12 + x16 + x6 + x10"}
+{"dir": "syn1", "k": 2, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.02494767232579652, "secs": 36.2, "key": "sq(x3) + x2 + x16"}
+{"dir": "C", "k": 2, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.02494767232579652, "secs": 37.0, "key": "sq(x3) + x2 + x16"}
+{"dir": "syn1", "k": 10, "seed": 705009, "nonlinear": 0, "has": false, "dense": true, "K": 20, "mse": 0.3635421279656218, "secs": 73.0, "key": "x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15 + x16 + x17 + x18 + x19 + x20"}
+{"dir": "syn1", "k": 5, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.045274560614742373, "secs": 44.0, "key": "sq(x19) + x15 + x20 + x5 + x7 + x8"}
+{"dir": "C", "k": 5, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.045274560614742373, "secs": 44.9, "key": "sq(x19) + x15 + x20 + x5 + x7 + x8"}
+{"dir": "syn1", "k": 10, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.09040509681274296, "secs": 71.5, "key": "sq(x8) + x2 + x11 + x12 + x16 + x18 + x20 + x5 + x6 + x7 + x9"}
+{"dir": "syn1", "k": 2, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.01865803261666139, "secs": 48.6, "key": "exp(x12) + x20 + x9"}
+{"dir": "C", "k": 10, "seed": 705010, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.09040509681274296, "secs": 75.3, "key": "sq(x8) + x2 + x11 + x12 + x16 + x18 + x20 + x5 + x6 + x7 + x9"}
+{"dir": "C", "k": 2, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 3, "mse": 0.01865803261666139, "secs": 57.1, "key": "exp(x12) + x20 + x9"}
+{"dir": "syn1", "k": 5, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.0314619290812423, "secs": 59.1, "key": "exp(x11) + x15 + x16 + x5 + x6 + x9"}
+{"dir": "C", "k": 5, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 6, "mse": 0.0314619290812423, "secs": 59.2, "key": "exp(x11) + x15 + x16 + x5 + x6 + x9"}
+{"dir": "syn1", "k": 10, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.042963541033215716, "secs": 64.9, "key": "exp(x12) + x2 + x11 + x14 + x19 + x20 + x3 + x4 + x7 + x8 + x9"}
+{"dir": "C", "k": 10, "seed": 705011, "nonlinear": 1, "has": true, "dense": false, "K": 11, "mse": 0.042963541033215716, "secs": 64.3, "key": "exp(x12) + x2 + x11 + x14 + x19 + x20 + x3 + x4 + x7 + x8 + x9"}
