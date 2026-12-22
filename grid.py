@@ -9,7 +9,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_N
 import sys, json, time, types, signal, resource, itertools, subprocess, tempfile, multiprocessing.pool, numpy as np, sympy as sp
 MEM, CHECK = 8 * 2 ** 30, 300
 FACTOR = json.loads(open("results/grid_host_grid-sisso.jsonl").readline())["factor"]  # this host / reference host
-SETTINGS = dict(sindy=(3, 2, 1), autofeat=(2, 1, 0), sissopp=(None,))  # polynomial degree: next one on oom only; feateng_steps: next on oom or timeout
+SETTINGS = dict(sindy=(3, 2, 1), autofeat=(2, 1, 0), sissopp=(None,))  # polynomial degree / feateng_steps: the next one on oom or timeout
 budget = lambda suite: 600 if suite.startswith("srbench") else 120
 
 def keys(suite):
@@ -160,7 +160,7 @@ def attempt(pkg, suite, case, seed, setting):
 def job(pkg, suite, case, seed):
     for setting in SETTINGS[pkg]:
         r = attempt(pkg, suite, case, seed, setting)
-        if r["status"] not in dict(sindy=("oom",), autofeat=("oom", "timeout"), sissopp=())[pkg]: break
+        if pkg == "sissopp" or r["status"] not in ("oom", "timeout"): break
     return r
 
 path = lambda pkg, suite, tag="": f"results/grid_{pkg}_{suite}{tag}.jsonl"
@@ -182,9 +182,8 @@ def redo(pkg, suite, which):  # which = fail (rows that ended in oom / timeout) 
     import shutil
     out, old = path(pkg, suite), path(pkg, suite, "_fixedlib")
     if not os.path.exists(old): shutil.copy(out, old)
-    bad = (lambda r: r["status"] in ("oom", "timeout")) if which == "fail" else (lambda r: r["status"] == "check_timeout" or len(r["expr"] or "") == 400)
+    bad = (lambda r: r["status"] in ("oom", "timeout") and ("setting" not in r or r["setting"] != SETTINGS[pkg][-1])) if which == "fail" else (lambda r: r["status"] == "check_timeout" or len(r["expr"] or "") == 400)
     R = load(out); keep = [r for r in R if not bad(r)]; gone = {(r["case"], r["seed"]): r for r in R if bad(r)}
-    if not gone: return
     with open(out, "w") as f: f.writelines(json.dumps(r) + "\n" for r in keep)
     run(pkg, suite)
     if which == "cut":  # same seeds and settings: verdict and maxerr must match
