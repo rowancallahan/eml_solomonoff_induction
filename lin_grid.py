@@ -10,7 +10,7 @@ from sympy.printing.str import StrPrinter
 class Full(StrPrinter):  # floats at round-trip precision, equations never cut
     def _print_Float(self, e): return repr(float(e))
 show = Full().doprint
-BUDGET, MEM = 120, int(3.5e9)
+BUDGET, MEM = 120, int(float(os.environ.get("MEM", 3.5e9)))
 M = ["boom", "susier_Lp", "susier_pairs", "lasso"]; PKG = dict(boom="boom", susier_Lp="susier", susier_pairs="susier", lasso="lasso")
 SUITES = ["random", "fair_term", "classic", "new_forms", "wide", "nguyen", "poisson", "srbench0", "srbench1", "linreg", "odd", "autofe"]
 RANDLIKE = ("random", "fair_term", "classic", "new_forms"); SKIP = ("N05", "N06", "N11", "N18", "N26")
@@ -128,6 +128,13 @@ def recut(s):  # rerun rows whose equation was cut at 400 characters; replace th
         open(fn, "w").write("".join(json.dumps(r) + "\n" for r in out))
     for b in bad: print("DIFF", s, *b)
     print(s, "recut", len(old), "differ", len(bad))
+
+def oom(s):  # rerun the oom rows one at a time with 12 GB address space; each replaces its row as soon as it finishes
+    os.environ["MEM"] = "12e9"
+    for fn in glob.glob(f"results/grid_*_{s}.jsonl"):
+        for k in [(r["case"], r["seed"], r["method"]) for r in map(json.loads, open(fn)) if r["status"] == "oom"]:
+            new = json.loads(go((s, *k))) | dict(mem_gb=12); rows = [json.loads(l) for l in open(fn)]; out = [new if (r["case"], r["seed"], r["method"]) == k else r for r in rows]
+            open(fn, "w").write("".join(json.dumps(r) + "\n" for r in out)); print(*k, new["status"], new["exact"], new["secs"], flush=True)
 
 def check():  # every scorer accepts a correct answer and rejects the same answer with one junk feature
     def t(s, case, seed, T, a, log, want):

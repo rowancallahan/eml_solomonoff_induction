@@ -3,7 +3,9 @@ Code: `lin_grid.py` (`run SUITE`, `check`, `table`); fits go through `bl_grid.m_
 Rows: `results/grid_{boom,susier,lasso}_SUITE.jsonl`. 120 s wall per fit, 1 thread, 4 processes, 3.5 GB address space per fit.
 
 - Methods: boom, susier_Lp (x); susier_pairs, lasso ([x, x_i x_j]); `_log` = log x -> log y, status `nonpositive` (counted as not recovered) if any x or y <= 0.
-- linreg: all four methods, 60 each, no `_log` (Gaussian x). susier_pairs: 0 fits finish (50 oom, 10 timeout); older susier_pairs (L=10) and x-only lasso columns are other settings.
+- linreg (60 each): boom 29, susier_Lp 24, susier_pairs 0, lasso 0, lasso_x 0 exact. boom / susier_Lp / lasso_x come from `lin_x.py` and carry held-out `rel_mae`(`_ex`) and `rel_mae_avg`(`_ex`).
+  susier_pairs / lasso oom cases were rerun one at a time with 12 GB (`mem_gb` = 12): none finishes (susier_pairs 40 oom, 20 timeout; lasso 10 oom, 10 timeout). The 9 empty lasso rows are LassoCV choosing no term (N = 50).
+- Real data: `results/real_{pysr,bms}600.jsonl` (28 sets each, all ok), grid-mae's `real_grid.py` unedited; host factor 1.418 (PySR), 1.623 (BMS).
 - odd (16) and autofe (21): same data and check as bl-grid; `exact` equals bl-grid's on all 148 shared rows.
 - `expr` is never cut. New and rerun rows have round-trip floats, the others 15 significant digits. Rows that were cut at 400 characters were rerun: 0 differ in exact / status / maxerr.
 - Checks: each suite's own. random / fair_term / classic / new_forms: `rand_base.score`; `_log` rows also fail if dropping any feature still passes.
@@ -88,10 +90,10 @@ srbench1 boom_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 0.3 s
 srbench1 susier_Lp_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 2.0 s
 srbench1 susier_pairs_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 2.4 s
 srbench1 lasso_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 0.7 s
-linreg boom: 29/60 timeout 0 oom 0 crash 0 empty 1 nonpos 0 med 7.4 s
-linreg susier_Lp: 24/60 timeout 2 oom 0 crash 0 empty 2 nonpos 0 med 6.0 s
-linreg susier_pairs: 0/60 timeout 10 oom 50 crash 0 empty 0 nonpos 0 med 120.0 s
-linreg lasso: 0/60 timeout 0 oom 20 crash 0 empty 9 nonpos 0 med 40.0 s
+linreg boom: 29/60 timeout 0 oom 0 crash 0 empty 1 nonpos 0 med 7.0 s
+linreg susier_Lp: 24/60 timeout 2 oom 0 crash 0 empty 2 nonpos 0 med 5.5 s
+linreg susier_pairs: 0/60 timeout 20 oom 40 crash 0 empty 0 nonpos 0 med 120.0 s
+linreg lasso: 0/60 timeout 10 oom 10 crash 0 empty 9 nonpos 0 med 55.5 s
 odd boom: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.3 s
 odd susier_Lp: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 1.9 s
 odd susier_pairs: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 2.9 s

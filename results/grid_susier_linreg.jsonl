@@ -1,63 +1,63 @@
-{"suite": "linreg", "case": "p500", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
+{"suite": "linreg", "case": "p500", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
 {"suite": "linreg", "case": "p100", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
-{"suite": "linreg", "case": "p250", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
+{"suite": "linreg", "case": "p250", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
 {"suite": "linreg", "case": "p100", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
 {"suite": "linreg", "case": "p100_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
-{"suite": "linreg", "case": "p250_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
+{"suite": "linreg", "case": "p250_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
 {"suite": "linreg", "case": "p100_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
-{"suite": "linreg", "case": "p250_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p250_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
+{"suite": "linreg", "case": "p250_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
+{"suite": "linreg", "case": "p250_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout", "mem_gb": 12}
 {"suite": "linreg", "case": "p100_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": 120, "exact": 0, "maxerr": null, "expr": "", "status": "timeout"}
-{"suite": "linreg", "case": "p500_n50", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p500_n50_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
-{"suite": "linreg", "case": "p1000_n50_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom"}
+{"suite": "linreg", "case": "p500_n50", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p500_n50_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50_int", "seed": 0, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50_int", "seed": 1, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50_int", "seed": 2, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50_int", "seed": 3, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
+{"suite": "linreg", "case": "p1000_n50_int", "seed": 4, "method": "susier_pairs", "budget": 120, "secs": null, "exact": 0, "maxerr": null, "expr": "", "status": "oom", "mem_gb": 12}
 {"suite": "linreg", "case": "p100", "seed": 0, "method": "susier_Lp", "budget": 120, "secs": 2.4, "exact": 1, "maxerr": 0.004320466632438493, "expr": "1.0040896198285227 + 1.5944078827082289*x27 + 1.3209562044797325*x31 + -1.3955570012832461*x51 + 1.8686878392051887*x62 + -1.8902726205851654*x82", "status": "ok", "nfeat": 5, "rel_mae": 0.005540802370713918, "rel_mae_ex": 0.0238924811178104, "rel_mae_avg": 0.005540802370713899, "rel_mae_avg_ex": 0.02389248111781031}
 {"suite": "linreg", "case": "p100", "seed": 1, "method": "susier_Lp", "budget": 120, "secs": 2.3, "exact": 1, "maxerr": 0.004564324629556359, "expr": "0.9925759511094149 + 1.7387851033413242*x4 + 0.5475545883760388*x46 + -1.1335935764161238*x50 + 1.1074365547612346*x75 + 1.3236679408467182*x95", "status": "ok", "nfeat": 5, "rel_mae": 0.0042923639403458225, "rel_mae_ex": 0.0013670210102511827, "rel_mae_avg": 0.004292363940345793, "rel_mae_avg_ex": 0.0013670210102511827}
 {"suite": "linreg", "case": "p100", "seed": 2, "method": "susier_Lp", "budget": 120, "secs": 2.7, "exact": 1, "maxerr": 0.005410391463835717, "expr": "0.9825220622489862 + -0.7909221329863294*x11 + -0.9099759841461277*x26 + 1.5988577429802284*x30 + -1.484500671416382*x42 + 0.5820404221459813*x81", "status": "ok", "nfeat": 5, "rel_mae": 0.008702603055357198, "rel_mae_ex": 0.005770662806642595, "rel_mae_avg": 0.008702603055357153, "rel_mae_avg_ex": 0.00577066280664258}
