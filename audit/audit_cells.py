@@ -1,0 +1,130 @@
+"""One recovery rule for every method, v2 included -> results/audit_cells.jsonl.   usage: cd grid-linear checkout (data loaders); python audit_cells.py judge K/N OUT | cells OUT_DIR
+A fitted formula = a + sum b_k term_k(x; c).  All constants (a, b_k, c; a missing a counts as 0, a missing b_k as 1) are refit to the noiseless f on the check points.
+ match   max rel. error < 1e-6, and no additive term larger than 1000 max|f| (excludes limits such as C x^.0001 - C for ln x)
+ junk    a term or an inner constant that has no effect after the refit
+ near    the FITTED formula is the truth up to estimation error: every constant moves by <= 5%, or  N mean((fit - f)^2 at the training inputs) <= 10 k mean((y - f)^2), k = number of constants (expected value 1 x k for a least-squares fit)
+ lenient = match          strict = match, no junk, near
+linreg: exactly the true inputs, product included, for both.  nguyen: the same rule; close_fit = max |fit - f| < 1% of max |f| (the old count).
+v2 rows without stored constants (new_forms, fair_term, random): the stored structure is refit to the training data under its stored noise family first."""
+import os
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
+import sys, json, re, types, subprocess, collections, functools; sys.path[:0] = [os.getcwd(), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]; sys.modules["bench"] = types.SimpleNamespace(TARGETS={})
+import numpy as np, sympy as sp
+from scipy.optimize import least_squares
+np.seterr(all="ignore"); TOL, BIG = 1e-6, 1e3
+SRC = {  # method: suite -> branch:file ('' = none yet); note
+ "v2": dict(classic="grid-v2-classic:grid_v2_classic", wide="grid-v2-wide:grid_v2_wide", autofe="rand-bench-2:grid_v2_autofe", odd="rand-bench-2:grid_v2_odd", poisson="grid-v2-wide:grid_v2_poisson", nguyen="rand-bench-2:grid_v2_nguyen", new_forms="rand-bench-2:grid_v2_new_forms", fair_term="rand-bench-2:grid_v2_fair_term", random="rand-bench-2:grid_v2_random"),
+ "pysr": dict(classic="grid-trig-pysr-a:grid_pysr_classic", autofe="grid-trig-pysr-b:grid_pysr_autofe", odd="grid-trig-pysr-b:grid_pysr_odd", poisson="grid-trig-pysr-b:grid_pysr_poisson", new_forms="grid-pysr-a:grid_pysr_new_forms_raw120", fair_term="grid-pysr-b:grid_pysr_fair_term_raw120", random="grid-pysr-b:grid_pysr_random_raw120"),
+ "operon": dict(autofe="grid-trig-operon:grid_operon_autofe", odd="grid-trig-operon:grid_operon_odd"),
+ "bms": dict(classic="grid-bms-a:grid_bms_classic_raw120", poisson="grid-bms-a:grid_bms_poisson_raw120", nguyen="grid-bms-b:grid_bms_nguyen_raw120", new_forms="grid-bms-b:grid_bms_new_forms_raw120", fair_term="grid-bms-c:grid_bms_fair_term", random="grid-bms-c:grid_bms_random"),
+ "gplearn": {s: f"grid-operon-gplearn:grid_gplearn_{s}" for s in ("new_forms", "fair_term", "poisson", "random")}} | {m: {s: f"grid-sisso-sindy-autofeat:grid_{m}_{s}" for s in ("new_forms", "fair_term", "random", "nguyen")} for m in ("sissopp", "sindy", "autofeat")}
+LIN = {m: {s: f"grid-linear:grid_{m}_{s}" for s in ("classic", "wide", "poisson", "nguyen", "new_forms", "fair_term", "random")} for m in ("boom", "susier", "lasso")}
+OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
+N = dict(classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102)
+show = lambda b, f: [json.loads(l) for l in subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()]
+
+@functools.lru_cache(maxsize=4)
+def data(s, c, k):  # -> X, y, Xc, fc
+    import lin_grid as LG, bl_grid as B
+    if s in ("autofe", "odd"): return B.data(s, c, k)[:4]
+    X, y, D = LG.data(s, f"{c.split('|')[0]}|{k}" if s == "random" else c, k); return X, y, D["Xt"], np.asarray(D["ft"], float)
+
+def judge(e, xs, X, y, f, Xc, fc):  # f: noiseless truth at the training inputs
+    T = [t.as_coeff_Mul() for t in sp.Add.make_args(e)]; a0 = float(sum(c * t for c, t in T if not t.free_symbols)); T = [(float(c), t) for c, t in T if t.free_symbols]
+    fl = sorted({q for _, t in T for q in t.atoms(sp.Float)}, key=float); cs = sp.symbols(f"k0:{len(fl)}"); n, m = len(fl), len(T); g = sp.lambdify([cs, xs], [t.xreplace(dict(zip(fl, cs))) for _, t in T], ["numpy", "scipy"]); z0 = np.array([float(q) for q in fl]); b0 = np.array([a0] + [c for c, _ in T])
+    def A_(th, X): A = np.column_stack([np.ones(len(X))] + [np.broadcast_to(np.asarray(v, dtype=float), len(X)) for v in g(list(th), list(X.T))]); return np.clip(np.nan_to_num(A, nan=1e6, posinf=1e12, neginf=-1e12), -1e12, 1e12)
+    s, sd = np.abs(fc).max(), fc.std(); fit_c = A_(z0, Xc) @ b0; close = bool(np.abs(fit_c - fc).max() < .01 * s)
+    if m + n > 60: return dict(match=False, junk=None, near=None, close=close, err=None, skipped=True)
+    def proj(th, X, f): A = A_(th, X); w = np.abs(A).max(0) + 1e-300; b = np.linalg.lstsq(A / w, f, rcond=1e-14)[0] / w; return A, b, np.nan_to_num((A @ b - f) / s, nan=1e3, posinf=1e3, neginf=-1e3)
+    solve = lambda th, X, f, it: least_squares(lambda t: proj(t, X, f)[2], th, x_scale="jac", xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=it).x
+    best = (np.inf, z0); e0 = np.abs(proj(z0, Xc, fc)[2]).max()
+    if n and e0 < 5:
+        for k in range(3):
+            th = solve(z0 * (1 + .1 * k * np.random.default_rng(k).standard_normal(n)), Xc[:400], fc[:400], 80); th = solve(th, Xc, fc, 15); err = np.abs(proj(th, Xc, fc)[2]).max(); best = min(best, (err, th), key=lambda q: q[0])
+            if err < TOL or best[0] > .3: break
+    else: best = (e0, z0)
+    err, th = best; A, b, _ = proj(th, Xc, fc); size = np.abs(b[1:]) * A[:, 1:].std(0) / sd; match = bool(err < TOL and (np.abs(b[1:]) * np.abs(A[:, 1:]).max(0)).max() < BIG * s); out = dict(match=match, err=float(err), close=close, junk=None, near=None)
+    if not match: return out
+    dead = [i for i in range(n) if abs(th[i]) < 1e-8 or np.abs(A_(np.where(np.arange(n) == i, th * 1.001, th), Xc) @ b - fc).max() / s < 1e-8]; move = np.abs(np.r_[b[1:] / b0[1:], th / z0] - 1).max(); r = A_(z0, X) @ b0
+    ratio = float(len(y) * np.mean((r - f) ** 2) / ((1 + m + n) * np.mean((y - f) ** 2) + 1e-300)); return out | dict(junk=bool(size.min() < 1e-6 or dead), near=bool((move <= .05 and abs(b[0] - a0) <= .05 * max(sd, abs(b[0]))) or ratio <= 10), move=float(move), ratio=ratio)
+
+def tree(s):  # inverse of graph_eml.show
+    from fractions import Fraction as Fr
+    def go(i):
+        if s[i] == "x": j = re.match(r"x(\d+)", s[i:]); return ("x", int(j[1]) - 1), i + j.end()
+        if s[i] == "(":
+            j = re.match(r"\((-?[\d/]+|c) \+ ", s[i:]); a, i = go(i + j.end()); assert s[i] == ")"; return ("sh", a, *([] if j[1] == "c" else [Fr(j[1])])), i + 1
+        if j := re.match(r"(-?[\d/]+|c)\*", s[i:]): a, i = go(i + j.end()); return ("sc", a, *([] if j[1] == "c" else [Fr(j[1])])), i
+        if s[i] == "1": return ("1",), i + 1
+        j = re.match(r"(\w+)\(", s[i:]); o, i, A = j[1], i + j.end(), []
+        while True:
+            a, i = go(i); A.append(a)
+            if s[i] == ")": return (o, *A), i + 1
+            assert s[i:i + 2] == ", ", (s, i); i += 2
+    top = s.startswith("exp: "); s = s.removeprefix("exp: "); R, i = [], 0
+    while i < len(s): a, i = go(i); R.append(a); assert s[i:i + 3] in ("", " + "), (s, i); i += 3
+    return int(top), tuple(R)
+def v2_expr(key, X, y, noise):  # best training fit of the stored structure
+    import graph_eml as G, bench_suites as BS, bench_unified as U
+    top, R = tree(key); assert U.key(types.SimpleNamespace(top=top, trees=R)) == key; M = G.Model(X, y, noise); n = sum(map(G.nth, R)); rng = np.random.default_rng(0)
+    S = [np.ones(0)] if n == 0 else [np.array(z) for z in ([.5] * n, [1.] * n, [-1.] * n, [2.] * n, [.1] * n)] + list(rng.choice([-1, 1], (300, n), p=[.3, .7]) * np.exp(rng.uniform(-3, 2, (300, n))))
+    q = max((M.fit(top, R, z) for z in S), key=lambda q: q[0]); return BS.equation(types.SimpleNamespace(top=top, trees=R, v=q[1]), X.shape[1])
+
+def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
+    for m, D in (SRC | LIN).items():
+        for s, w in D.items():
+            for r in show(*w.split(":")): yield r["method"], s, r["case"], r["seed"], r, w
+    have = {(m, s) for m, D in SRC.items() for s in D}
+    for i in range(4):
+        for r in show("bl-grid", f"blgrid_{i}"):
+            if r["method"] in OLD and r["suite"] in N and (r["method"], r["suite"]) not in have: yield r["method"], r["suite"], r["case"], r["seed"], r | dict(status="ok"), "bl-grid:blgrid"
+def one(m, s, c, k, r, w):
+    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False); x = r.get("expr") or ""
+    if out["status"] != "ok" or not x: return out | no
+    X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
+    if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=bool(f[q["mdl"]]["exact"]), front=bool(r["front_exact"]))
+    elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
+    elif len(x) >= cut: return out | dict(strict=False, lenient=None, close=None)
+    if "front_exact" in r: out["front"] = bool(r["front_exact"])
+    p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True})); e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)})
+    if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | no
+    q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); return out | q | dict(strict=q["match"] and not q["junk"] and q["near"], lenient=q["match"] if not q.get("skipped") else None, expr=str(e)[:200])
+def truth(s, c, k, X):  # noiseless f at the training inputs: the truth is a function of x, so a dense refit is not needed: rebuild it from the generators
+    import bench_classic as BC, new_forms as NF, bench_wide as BW, bench_odd as BO, bench_poisson as BP, bench_autofe as BA, data_papers as DP, bench_rand as BR
+    if s == "classic": return BC.f_of(c.split("|")[0], X)
+    if s == "wide": return BW.T[c.split("|")[0]][0](X)
+    if s == "odd": return BO.TRUTHS[c][0](X)
+    if s == "poisson": t = BP.T[c.split("|")[0]]; return t[2](X, t[3])
+    if s == "new_forms": return NF.NEW[c.split("|")[0]][0](*X.T)
+    if s == "nguyen": return DP.gen(c)[1]
+    if s == "fair_term": lo, hi = np.array(BC.T[c][2], float).T; Z = np.random.default_rng(12345).uniform(lo, hi, (20000, len(lo))); return BC.f_of(c, X) + BC.f_of(c, Z).std() / Z[:, 0].std() * X[:, 0]
+    if s == "autofe": return BA.TR[c][0](X)
+    return rand_truth(c.split("|")[0], k)
+def rand_truth(c, k):  # sim_rand / rand_classic do not return f at X: capture it from the noise step
+    import bench_rand as BR; D = (BR.sim_rand if c == "rand_rand" else BR.rand_classic)(k); from sklearn.linear_model import LinearRegression as L; assert D["X"].shape[0]; import inspect
+    got = {}; src = inspect.getsource(BR.draw).replace("return dict(X=X,", "return dict(f_train=f, X=X,"); assert "f_train" in src; ns = dict(vars(BR)); exec(src, ns); D2 = ns["draw"](k, "law" if c == "rand_classic" else None); assert np.array_equal(D2["y"], D["y"]); return D2["f_train"]
+def linreg(m, r):  # exact = exactly the true inputs, and exactly the true product where there is one; -> exact, regime
+    if m == "v2": return bool(r["exact"]), r["case"]
+    if "tp" in r and "regime" in r: return bool(r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0 and (r["interaction"] in (None, True) or r["interaction"] == 1.) and not (r["interaction"] is None and "int" in r["regime"])), r["regime"]
+    return bool(r["exact"]), r["case"]
+def cells(d):
+    R = [json.loads(l) for k in range(4) for l in open(f"{d}/j{k}.jsonl")]; C = collections.defaultdict(list); out = []; HOST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "host_factor.json")))
+    for r in R: C[r["suite"], r["method"]].append(r)
+    for (s, m), q in sorted(C.items()):
+        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = q[0]["src"]; y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src, HOST.get(src.split(":")[0]))
+        out.append(dict(suite=s, method=m, n=len(q), n_full=N[s], complete=len(q) == N[s], exact_strict=y("strict"), exact_lenient=y("lenient"), lenient_unknown=sum(r.get("lenient") is None for r in q), stored_exact=y("stored"), front_exact=y("front") if any("front" in r for r in q) else None,
+                        close_fit=y("close") if s == "nguyen" else None, exact_strict_120s=sum(bool(r["strict"]) and (r["secs"] or 0) <= 121 for r in q) if m == "v2" else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w))
+    L = collections.defaultdict(list); P = lambda b, f, ok=lambda r: True: [L[r["method"]].append((*linreg(r["method"], r), r["seed"], f"{b}:{f}")) for r in show(b, f) if ok(r)]
+    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg_raw120"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso"))
+    for m, q in sorted(L.items()):
+        q = list({(c, sd): (ok, c, sd, f) for ok, c, sd, f in q}.values())
+        for part, t in (("no_interaction", [x for x in q if "int" not in x[1]]), ("interaction", [x for x in q if "int" in x[1]])):
+            if t: k = sum(x[0] for x in t); out.append(dict(suite="linreg_" + part, method=m, n=len(t), n_full=30, complete=len(t) == 30, exact_strict=k, exact_lenient=k, source=t[0][3], **HOST.get(t[0][3], HOST.get(t[0][3].split(":")[0])), can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss", "lasso")))
+    print("\n".join(map(json.dumps, out)))
+if __name__ == "__main__":
+    if sys.argv[1] == "judge":
+        k, n = map(int, sys.argv[2].split("/")); only = os.environ.get("ONLY", ""); R = [r for r in rows() if only in f"{r[0]} {r[1]}"]; R = sorted(R, key=lambda r: (r[1], r[2].split("|")[0] if r[1] == "random" else r[2], r[3])); G = {q: i for i, q in enumerate(dict.fromkeys((r[1], r[2], r[3]) for r in R))}
+        done = sum(1 for _ in open(sys.argv[3])) if os.path.exists(sys.argv[3]) else 0
+        with open(sys.argv[3], "a") as o:
+            for r in [r for r in R if G[r[1], r[2], r[3]] % n == k][done:]: print(json.dumps(one(*r)), file=o, flush=True)
+    else: cells(sys.argv[2])

@@ -113,3 +113,68 @@ PySR has only 20 problems, at 600 s: 14 solved, BMS 10, Operon 9; v2 has rows fo
 3. Use one scorer for every package and suite: v2's rule (free scale and intercept, no constant without effect).
 4. Report v2 at 120 s, with the same host correction for everyone.
 5. Split linreg by interaction and srbench by noise and budget.
+
+---
+# Addendum: one rule for every method (`results/audit_cells.jsonl`)
+Requested by the coordinating session after the first version. Rule and code: `audit/audit_cells.py`. It judges the fitted formula itself, the same way for every package and v2. **These counts replace the stored ones above.**
+
+- All constants are refit to the noiseless f, with a free intercept and one scale per term. *Match* = max relative error < 1e-6, with no term above 1000 max|f|.
+- **strict** = match, no junk constant or term, and the *fitted* formula was already the truth up to estimation error: every constant moves by at most 5%, or the fit's squared distance to f is at most 10 times what the number of constants explains. This rejects c S^-0.32 for 0.25/S + 0.5.
+- **lenient** = match only. Junk may refit to 0 and constants may move any distance, for v2 too.
+- nguyen uses the same rule; `close_fit` keeps the old count (error under 1%). linreg: the full truth, product included, for both columns.
+- The per-additive-term limit on random is gone from both rules; strict already rejects extra terms.
+
+| suite (n) | v2 strict / lenient | v2 strict at 120 s | PySR | BMS | Operon | next best |
+|---|---|---|---|---|---|---|
+| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | rerun pending | SISSO++ 37 / 76 |
+| fair_term (120) | 47 / 47 | 47 | **57 / 57** | 43 / 45 | rerun pending | SISSO++ 16 / 24 |
+| random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | rerun pending | susieR 17 / 18 |
+| nguyen (36) | 10 / 10 | 10 | rerun pending | **12 / 12** | rerun pending | SISSO++ 3 / 3 |
+| odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | **16 / 16** | gplearn 4 / 4 |
+| autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | partial (8): 8 / 8 | SISSO++ 2 / 15 |
+| poisson (48) | 19 / 19 | 19 | partial | 11 / 12 | none yet | susieR 5 / 6 |
+| wide (108) | 96 / 97 | 96 | rerun pending | 84 / 88 | rerun pending | log-linear susieR / boom 62 / 62 |
+| classic (240) | 209 / 213 | 209 | partial | partial | rerun pending | log-linear susieR / boom 48 / 57 |
+
+- **nguyen changes most.** Of v2's 19 stored successes 10 are the true formula, of BMS's 29 only 12. SINDy has 33 close fits and no true formula. The statement above that v2 trails clearly on nguyen holds for close fits, not for recovery.
+- **v2 also had one false success:** N15 at 5% noise, seed 1, carries an extra 0.0005 cos(x1) that v2's own check accepts.
+- **The 10x limit matters for PySR on new_forms.** 7 rows (N07, N13, N35) have the right structure but dropped a scale constant, so the fitted curve is 13-19 times further from f than estimation error allows. With a looser limit (20x) PySR has 146. v2 always fits a scale, so it cannot fail this way.
+- `lenient_unknown` counts rows whose formula was cut off in storage. SINDy, autofeat and lasso have many, so their lenient counts are lower bounds.
+- v2 rows for new_forms, fair_term and random store only the structure; its constants were refit to the training data first.
+- srbench is not in the file: it uses its own criterion and is still being rerun.
+
+linreg, exact truth:
+
+| | v2 | boom | susieR (L = p/10) | susieR + products | SuSiE port + products | Operon |
+|---|---|---|---|---|---|---|
+| no interaction | 29/30 | 29/30 | 26/30 | 5/20 | 10/19 | 12/30 |
+| interaction | 22/30 | 0/30, cannot express it | 0/30, cannot express it | 5/20 | 9/15 | 6/30 |
+
+Lasso on x: 0/30 and 0/30. A lasso with products has not been run on linreg.
+
+## Host speed
+In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.
+- Corrected: v2 on classic, wide, linreg, poisson, odd, nguyen, autofe; the sin/cos reruns of PySR and Operon.
+- Known but **not** corrected, so these packages had less than 120 reference seconds: PySR new_forms 1.62, fair_term and random 1.75; BMS 1.69-2.23.
+- Unknown: gplearn, SISSO++, SINDy, autofeat, linear packages, bl-grid, bl-ref. Most of these stop well before the limit.
+
+## Operators
+v2 has + - * / square cube sqrt inverse exp log sin cos.
+
+| package | missing | where |
+|---|---|---|
+| PySR | sin, cos | old classic, wide, autofe, odd, ode, single, poisson; present on new_forms, fair_term, random, nguyen, srbench |
+| Operon | sin, cos | old classic, wide, autofe, odd, ode, single; present elsewhere |
+| BMS | none (it also has tan, sinh, cosh, tanh, powers, factorial) | all suites |
+| gplearn | none; exp is missing on the old nguyen rows only | |
+| SISSO++ | sin, cos, cube | all suites; both exist in the package, cube is reachable as a product |
+| SINDy | sqrt, quotients | fixed library: cubic polynomials, sin, cos, exp, log, 1/x |
+| autofeat | sin, cos | all suites; this is its default list |
+
+PySR and Operon have no cube or inverse node, but reach both with * and /.
+
+## Final pick of the other packages
+- **PySR:** the default "best" is right here. On 16 dev cases (45 s) best 5, accuracy 0, score 0, and 5 on the front. Small sample.
+- **BMS:** the model with the minimum description length, as its authors propose.
+- **SISSO++:** the package does not choose the dimension; we use BIC. Its authors use cross-validation. Lenient counts far above strict ones (76 vs 37 on new_forms) show our choice keeps extra terms, so this is worth testing.
+- **gplearn:** the fittest program of the last generation with its default parsimony; that is the package default.
