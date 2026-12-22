@@ -1,7 +1,7 @@
 """What is missing for a complete 120 s grid: columns with no rows, too few rows, or an old setup; and equations cut in storage.  python gaps.py"""
 import json, os, collections
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C = {(r["suite"], r["method"]): r for r in map(json.loads, open(f"{H}/results/audit_cells.jsonl"))}
-S = "new_forms fair_term random nguyen odd autofe poisson wide classic linreg srbench0 srbench1".split(); M = "v2_new pysr pysr_pick operon bms sissopp sindy autofeat gplearn boom susier_Lp susier_pairs lasso".split(); left = collections.defaultdict(list); n = 0
+S = "new_forms fair_term random nguyen odd autofe poisson wide classic linreg srbench0 srbench1".split(); M = "combined pysr pysr_pick operon bms sissopp sindy autofeat gplearn boom susier_Lp susier_pairs lasso".split(); left = collections.defaultdict(list); n = 0
 for m in M:
     for s in S:
         r = C.get((s if s != "linreg" else "linreg_interaction", m)); t = r and r["n"] * (2 if s == "linreg" else 1); full = r and r["n_full"] * (2 if s == "linreg" else 1)

@@ -1,5 +1,5 @@
 35 of 156 columns open
-v2_new: srbench0, srbench1: none
+combined: srbench0, srbench1: none
 pysr: srbench0: none
 pysr_pick: srbench0: none
 operon: srbench0, srbench1: old: default pick, no front
