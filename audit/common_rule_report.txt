@@ -1,0 +1,141 @@
+bl_grid autofe bms stored exact 9 of 21 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid autofe gplearn stored exact 0 of 21 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/1
+bl_grid autofe operon stored exact 3 of 21 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid autofe pysr stored exact 10 of 21 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid autofe sissopp stored exact 1 of 21 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid odd bms stored exact 11 of 16 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid odd gplearn stored exact 4 of 16 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid odd operon stored exact 14 of 16 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid odd pysr stored exact 11 of 16 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid odd sissopp stored exact 2 of 16 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid ode bms stored exact 8 of 8 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid ode gplearn stored exact 4 of 8 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid ode operon stored exact 5 of 8 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid ode pysr stored exact 5 of 8 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid ode sissopp stored exact 3 of 8 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid poisson pysr_pois stored exact 0 of 48 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid wide bms stored exact 84 of 108 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid wide gplearn stored exact 50 of 108 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/3
+bl_grid wide operon stored exact 56 of 108 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid wide pysr stored exact 84 of 108 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_grid wide sissopp stored exact 25 of 108 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_ref_classic classic pysr stored exact 143 of 240 | FALSE NEG 3 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+bl_ref_classic_sissopp classic sissopp stored exact 79 of 250 | FALSE NEG 0 | lenient pass (junk) 26 | stored exact not confirmed 0 | truncated ok/rej 0/0
+fm_classic classic autofeat stored exact 24 of 240 | FALSE NEG 0 | lenient pass (junk) 2 | stored exact not confirmed 0 | truncated ok/rej 0/40
+fm_classic classic bms stored exact 25 of 40 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+fm_classic classic operon stored exact 97 of 240 | FALSE NEG 1 | lenient pass (junk) 5 | stored exact not confirmed 0 | truncated ok/rej 0/0
+fm_classic classic sisso stored exact 73 of 240 | FALSE NEG 0 | lenient pass (junk) 21 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid fair_term autofeat stored exact 5 of 120 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/17
+grid fair_term bms stored exact 44 of 120 | FALSE NEG 1 | lenient pass (junk) 1 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid fair_term gplearn stored exact 0 of 120 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid fair_term pysr stored exact 50 of 98 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid fair_term sindy stored exact 3 of 120 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/67
+grid fair_term sissopp stored exact 16 of 120 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid new_forms autofeat stored exact 5 of 210 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/28
+grid new_forms gplearn stored exact 29 of 210 | FALSE NEG 0 | lenient pass (junk) 5 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid new_forms sindy stored exact 13 of 210 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/103
+grid new_forms sissopp stored exact 37 of 204 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid poisson bms stored exact 5 of 48 | FALSE NEG 7 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid poisson gplearn stored exact 0 of 48 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid random bms stored exact 0 of 2 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid random gplearn stored exact 1 of 102 | FALSE NEG 1 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+grid random pysr stored exact 0 of 2 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+rand_base60 classic pysr stored exact 54 of 80 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+rand_base60 fair_term pysr stored exact 17 of 40 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+rand_base60 new_forms pysr stored exact 47 of 70 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 0 | truncated ok/rej 0/0
+rand_base60 random bms stored exact 15 of 40 | FALSE NEG 0 | lenient pass (junk) 0 | stored exact not confirmed 1 | truncated ok/rej 0/0
+rand_base60 random operon stored exact 28 of 102 | FALSE NEG 3 | lenient pass (junk) 2 | stored exact not confirmed 0 | truncated ok/rej 0/0
+rand_base60 random pysr stored exact 33 of 102 | FALSE NEG 0 | lenient pass (junk) 7 | stored exact not confirmed 0 | truncated ok/rej 0/0
+NEG  bl_grid autofe sissopp lin+x1x2|2 exact 2.367136859007285e-15 | 1.4948584237893516*x1*x2 + 2.0156963536291034*x1 - 1.4948584237893516*x2 + 1.0078481768145517*x3 + 0.971262755334007
+NEG  bl_grid wide bms I.13.12 G m1 m2 (1/r2 - 1/r1)|rel|0 exact 1.5434806211800253e-09 | x1*x2*(x3**(-1.45358532688543) - 0.692958253190915/x4)*(x4 - 9.96189181266367)
+NEG  bl_grid autofe pysr lin+x1x2|1 exact 2.5615867800424073e-16 | x3 + (x1 - 0.7459398)*(x2 + 2.72188) + 1.9298447
+NEG  bl_ref_classic classic pysr Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05|2 exact 2.9431766495899367e-16 | log(sqrt(x1)/sqrt(x2)) + 4.759672
+PASS bl_ref_classic_sissopp classic sissopp gravity G m1 m2/r^2|0.01|1 junk 6.951189408849221e-16 | 6.651967246506068*x1*x2/x3**2 - 1.1506359856349506e-11*exp(x2**2) + 0.006455107497954942*exp(x2/x3) + 0.016793240984399653
+PASS bl_ref_classic_sissopp classic sissopp potential m g h|0.01|1 junk 6.572492579335617e-16 | 0.0035147802024813432*x1*x2*exp(x1) + 9.77013292612811*x1*x2 - 0.005621137187132363
+PASS bl_ref_classic_sissopp classic sissopp Lorentz q (E + v B)|0.01|1 junk 3.451714530508352e-16 | 1.0061709895258977*x1*x2 + 1.000828684244226*x1*x3*x4 - 0.02932459099597478*(-x2 + x4)*(-x3 + x4) - 0.028888132722640625
+PASS bl_ref_classic_sissopp classic sissopp kinetic m v^2/2|0.05|1 junk 6.732057291986301e-16 | 0.4851149707472555*x1*x2**2 + 0.0017024219191198301*exp(x1)*exp(x2) - 0.015405180718498659
+PASS bl_ref_classic_sissopp classic sissopp spring k x^2/2|0.05|1 junk 3.229003952024136e-16 | 0.4962977854648554*x1*x2**2 + 0.00021370638183194882*x1*x2*exp(x1) - 0.04319189366421611
+PASS bl_ref_classic_sissopp classic sissopp grav. potential G M m/r|0.01|2 junk 2.6961080500589093e-15 | 6.719134965630593*x1*x2/x3 - 0.15383475276368322*x1 + 0.15383475276368322*x1/x2 + 0.15383475276368322*x3 - 0.009733219916559527*(-x1 + x2)/l
+PASS bl_ref_classic_sissopp classic sissopp centripetal m v^2/r|0.01|2 junk 1.416142278895689e-15 | 1.0034797010285466*x1*x2**2/x3 - 0.05768043687588493*x1 + 0.05768043687588493*x1/x2 + 0.05768043687588493*x3 - 0.0065710431916097935*(-x1 + 
+PASS bl_ref_classic_sissopp classic sissopp Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01|2 junk 4.414764974384905e-16 | -0.00023466022002136962*x1/(x2*log(x1)) + 0.4355656092648843*log(x1/x2) + 4.76048537868716
+PASS bl_ref_classic_sissopp classic sissopp gravity G m1 m2/r^2|0.05|2 junk 3.66460191600769e-16 | 6.859940747871819*x1*x2/x3**2 - 0.7110556945608598*x1/x3 + 1.5850542936429657*x1/(x2*x3**2) + 0.7110556945608598*x3 - 1.5588259088075493
+PASS bl_ref_classic_sissopp classic sissopp Doppler f0 c/(c - v)|0.05|2 junk 5.771412417864845e-16 | 1.007852536592313*x1*x3/(-x2 + x3) + 0.15315995702363083*x2*x3 - 0.15315995702363083*log(x2) - 0.30634058774666373
+PASS fm_classic classic sisso Lorentz q (E + v B)|0.01|0 junk 3.22585105008979e-15 | 0.121198135748181*sqrt(x1)*x3*x4 + 1.00822407361051*x1*x2 + 0.974011635666436*x1*x3*x4 - 0.112111937667314*x1 - 0.112111937667314*x2 - 0.026
+PASS fm_classic classic sisso potential m g h|0.01|1 junk 6.572492579335617e-16 | 0.00351478020248335*x1*x2*exp(x1) + 9.77013292612811*x1*x2 - 0.00562113718704228
+PASS fm_classic classic sisso kinetic m v^2/2|0.05|1 junk 9.42488020878082e-16 | 0.485114970747255*x1*x2**2 + 0.00170242191911983*exp(x1)*exp(x2) - 0.0154051807184951
+PASS fm_classic classic sisso spring k x^2/2|0.05|1 junk 4.843505928036204e-16 | 0.492635851856338*x1*x2**2 + 0.000274853730990506*exp(x1 + x2) - 0.0222317925884142
+PASS fm_classic classic sisso Lorentz q (E + v B)|0.05|1 junk 2.8764287754236267e-16 | -0.0286025945750146*sqrt(x1)*x3*x4 + 1.04135978028107*x1*x2 + 1.00588176833051*x1*x3*x4 + 0.292653817984184*x3*x4 - 0.748705962296882*x3 - 0
+PASS fm_classic classic sisso grav. potential G M m/r|0.01|2 junk 8.987026833529698e-16 | 6.78337010179207*x1*x2/x3 - 0.318808424391757*x1*log(x2)/x3 - 0.0423510767190493
+PASS fm_classic classic sisso ideal gas n R T/V|0.01|2 junk 1.0099974010316103e-15 | 8.4502455838027*x1*x2/x3 - 0.397149122024733*x1*log(x2)/x3 - 0.0527579939829468
+PASS fm_classic classic sisso centripetal m v^2/r|0.01|2 junk 6.157140343024735e-16 | 1.00139285188112*x1*x2**2/x3 + 0.0580259908916254*x1/x2 - 0.159844701603874 + 0.0580259908916254*x3/x1
+PASS fm_classic classic sisso Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01|2 junk 5.886353299179873e-16 | -0.000234660220021337*x1/(x2*log(x1)) - 0.435565609264885*log(x2/x1) + 4.76048537868716
+PASS fm_classic classic sisso gravity G m1 m2/r^2|0.05|2 junk 5.496902874011535e-16 | 7.01124191837674*x1*x2/x3**2 - 0.00565611503305318*x2*exp(x1)/x3 + 0.113532212936086 - 2.71222003149433*log(x2)/x3**2
+PASS fm_classic classic sisso Doppler f0 c/(c - v)|0.05|2 junk 7.695216557153127e-16 | -0.996877732390825*x1*x3/(x2 - x3) - 4.41076032211534*x1*exp(-x1)/x3 - 1.14059430987953*log(x1 + x3) + 2.19193223526358
+PASS fm_classic classic operon Nernst 0.0862 T ln(Co/Ci)|0.05|1 junk 5.924780939301923e-16 | 0.0826448030315242*x1*log(1.05736612423149*x2/x3) + 0.0609377479717954191*x2/x3 + 0.191647484899
+PASS fm_classic classic autofeat spring k x^2/2|0.01|1 junk 3.229003952024136e-16 | 0.49850713588358*x1*x2**2 + 0.000110738131228992*x2**2*exp(x1) - 0.00390929485003788
+PASS fm_classic classic autofeat spring k x^2/2|0.05|1 junk 3.229003952024136e-16 | 0.4925356794179*x1*x2**2 + 0.000553690656145033*x2**2*exp(x1) - 0.0195464742501841
+PASS rand_base60 random pysr jitter[centripetal m v^2/r]|50022 junk 2.1748986735982796e-16 | x1*x2**2*(0.021198707*sin(x1*(6.560083 - x3)) + 0.6822669/x3)
+PASS rand_base60 random pysr jitter[Gaussian exp(-x^2/2)]|50014 junk 5.342418074723574e-16 | (0.105918385*cos(x1 + log(x1))**2*cos((1.0394194*exp(x2) + 0.7979868)**2) + 0.7979868)**2*exp(-0.50346512*x1**2)
+PASS rand_base60 random pysr 2.38*x35^-2.0|104 junk 2.822223692003988e-16 | (2.1741927 + 0.27104777*sqrt(x75)/(sqrt(x62)*x82))/x35**2
+NEG  rand_base60 random operon -0.435*x3 + 1.15*x2 + -0.847|32 exact 5.115245913533628e-09 | 1.17519711343405*x2 - 1.021249651909*exp(0.267402946949*x3) + 0.019298538566
+PASS rand_base60 random operon jitter[ideal gas n R T/V] + -2.43*x2 + 9.93|50019 junk 5.238111328000495e-15 | -2.48683712826832*x2 + 9.80396714205256 + 0.0204565018867106*(31.196489334106*x2 - 0.002847491531*x2/cos(0.316473513842*x1))*(-16439.875*x1*
+PASS rand_base60 random bms jitter[Doppler f0 c/(c - v)]|50012 no 0.5211247458222387 | x1/(-1.31110925034766*x2/x3 + 1.18095175848299)**0.728866953474462
+NEG  grid poisson bms exp2|1000|2 exact 4.027128182557413e-16 | 0.62475618639699**x2*2.20273857496549**x1
+NEG  grid poisson bms inter|1000|2 exact 7.43025217140324e-16 | 1.90247557838666**(x1*x2) + 0.758119214615776
+NEG  grid poisson bms linoff|100|2 exact 7.804654731161528e-16 | 2.52893575961769*x1 + 2.52893575961769
+NEG  grid poisson bms linoff|1000|2 exact 2.22154551471458e-16 | 2.52434381726365*x1 + 2.52434381726365
+PASS grid new_forms gplearn N16 density|0.01|2 junk 3.6848305769669647e-16 | 2.14579986207823*sqrt(x1)*sqrt(2.32450331125828*x1 + 0.0964239137083628)/x2
+PASS grid new_forms gplearn N33 standing wave|0.05|0 junk 4.734275405978764e-16 | (0.83443535869579*x1 + 0.303596299453474)*cos(x2*x3 - 1.56455240675329)
+NEG  bl_grid autofe bms lin+x1x2|0 exact 4.569523800828384e-16 | x1*(x2 + 1.86212676121132)**1.19315306602786 - 1.50965111174543*x2 + x3 + 0.988273762958069
+NEG  bl_ref_classic classic pysr Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05|0 exact 2.961389690627284e-16 | log(sqrt(x1)/sqrt(x2)) + 4.7443166
+NEG  bl_ref_classic classic pysr Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05|1 exact 4.439137369141596e-16 | 4.7379665 - log(sqrt(x2)/sqrt(x1))
+PASS bl_ref_classic_sissopp classic sissopp grav. potential G M m/r|0.01|1 junk 3.823663373781731e-16 | 6.647797900547284*x1*x2/x3 - 1.79855521239398e-11*exp(x2**2) + 0.057726718366427864 + 0.006771107666761362*exp(x2)/x3**2
+PASS bl_ref_classic_sissopp classic sissopp ideal gas n R T/V|0.01|1 junk 4.604124853852408e-16 | 8.28135926657928*x1*x2/x3 - 2.2405136403720203e-11*exp(x2**2) + 0.07191188739863162 + 0.008434969904323044*exp(x2)/x3**2
+PASS bl_ref_classic_sissopp classic sissopp gravity G m1 m2/r^2|0.05|1 junk 5.347068776037862e-16 | 6.563836232530345*x1*x2/x3**2 - 5.753179928174705e-11*exp(x2**2) + 0.03227553748977304*exp(x2/x3) + 0.08396620492199222
+PASS bl_ref_classic_sissopp classic sissopp potential m g h|0.05|1 junk 6.572492579335617e-16 | 0.01757390101240696*x1*x2*exp(x1) + 9.610664630640558*x1*x2 - 0.028105685935645615
+PASS bl_ref_classic_sissopp classic sissopp grav. potential G M m/r|0.05|2 junk 9.436378175206183e-16 | 6.899674828152983*x1*x2/x3 - 0.7691737638184386*x1 + 0.7691737638184386*x1/x2 + 0.7691737638184386*x3 - 0.04866609958279683*(-x1 + x2)/log(x
+PASS bl_ref_classic_sissopp classic sissopp ideal gas n R T/V|0.05|2 junk 6.492840435203209e-16 | 8.595129835370674*x1*x2/x3 - 0.9581825999979728*x1 + 0.9581825999979728*x1/x2 + 0.9581825999979728*x3 - 0.06062480550365188*(-x1 + x2)/log(x
+PASS bl_ref_classic_sissopp classic sissopp centripetal m v^2/r|0.05|2 junk 9.235710514537103e-16 | 1.0173985051427317*x1*x2**2/x3 - 0.2884021843794134*x1 + 0.2884021843794134*x1/x2 + 0.2884021843794134*x3 - 0.032855215958048675*(-x1 + x2)/
+PASS bl_ref_classic_sissopp classic sissopp Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05|2 junk 4.414764974384905e-16 | -0.001173301100106878*x1/(x2*log(x1)) + 0.4406501187114151*log(x1/x2) + 4.762426893435804
+PASS fm_classic classic sisso Lorentz q (E + v B)|0.05|0 junk 8.064627625224475e-16 | 0.784394612380284*x1*x2 + 1.0630772691307*x1*x3*x4 - 0.386950500314839*x1 - 0.0849108523650961*x1*x3*x4/x2 + 1.36288258805025*sqrt(x2)*log(x
+PASS fm_classic classic sisso potential m g h|0.05|1 junk 4.929369434501713e-16 | 0.0175739010124067*x1*x2*exp(x1) + 9.61066463064056*x1*x2 - 0.0281056859355625
+PASS fm_classic classic sisso grav. potential G M m/r|0.05|2 junk 8.987026833529698e-16 | 7.2208505089603*x1*x2/x3 - 1.59404212195878*x1*log(x2)/x3 - 0.211755383595086
+PASS fm_classic classic sisso ideal gas n R T/V|0.05|2 junk 2.1642801450677365e-16 | 8.99522791901348*x1*x2/x3 - 1.98574561012366*x1*log(x2)/x3 - 0.263789969914548
+PASS fm_classic classic sisso centripetal m v^2/r|0.05|2 junk 5.387497800146643e-16 | 1.00696425940559*x1*x2**2/x3 + 0.290129954458123*x1/x2 - 0.799223508019322 + 0.290129954458123*x3/x1
+PASS fm_classic classic sisso Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05|2 junk 4.414764974384905e-16 | -0.00117330110010682*x1/(x2*log(x1)) + 0.440650118711416*log(x1/x2) + 4.7624268934358
+PASS fm_classic classic operon Lorentz q (E + v B)|0.05|0 junk 2.0811942258643808e-16 | 0.990878164768*(0.019658217207*x1 - 0.000534770137*x4)*(51.87858581543*x2 - 0.241787195206*x3*(5.63996887207*x1 - 224.454513549805*x4)) + 0.
+PASS fm_classic classic operon Nernst 0.0862 T ln(Co/Ci)|0.05|0 junk 5.817033505655299e-16 | 0.0423560623550005*x1*(0.006618209183*x2 + log(1.064705562725293*x2**2/x3**2)) - 0.41854980588
+PASS fm_classic classic operon potential m g h|0.01|2 junk 3.346443902978e-16 | -1.627100467682*x1*(-6.029208183289*x2 - 0.009561616927) - 0.027063801885
+PASS rand_base60 random pysr 1.55*x6^3.0|45 junk 3.39811554011296e-16 | 1.5543386*x6**2*(x6 - 0.08256145*sin(1.45136246360999*x39*x42)/(x2*sin(x6)))
+NEG  rand_base60 random operon 1.86*x4 + -2.38*x9 + -0.00331|123 exact 3.395072819378868e-08 | -2.30002743707813*x9 + 1.117961287498*exp(0.568104565144*x4) - 0.119097612798
+NEG  rand_base60 random operon 13.9*(0.675*x3^0.5*x2^2.0)|116 exact 1.4883306194751686e-08 | 0.918309011309658*x2**2*(10.1501946341358*sqrt(x3) - 0.339425832033*x3*(sin(181.573287963867*x3) - sin(7.110353469849*x2 - 6.806095600128*x3
+NEG  grid poisson bms linoff|100|0 exact 5.00120208006071e-16 | 2.45294338376001*x1 + 2.45294338376001
+NEG  grid fair_term bms oscillator A cos(1.5 t)|0 exact 6.813451992940541e-16 | 2.49180018479007*x1 - 2.49180018479007*tan(0.326919017508085*x1*sin(1.50322645945508*x2 + 10.9938422004411))
+PASS grid new_forms gplearn N16 density|0.01|1 junk 1.425988490682872e-14 | 2.54633886968646*x1**(3/4)*(1.27878171369091*x1**(7/8)*(1.15087067529687*sqrt(x1)*sqrt(1.32450331125828*x1 + sqrt(Abs(log(x1)))) + 1.3245033
+PASS grid new_forms gplearn N16 density|0.05|1 junk 7.682092879099646e-16 | 2.37357488200042*sqrt(x1)*sqrt(Abs(2*x1 - 0.156676291371216))/x2
+NEG  bl_grid poisson pysr_pois linoff|100|1 exact 2.2221201961707774e-16 | x1 + 3.9039423
+NEG  bl_grid odd operon 3lin+2inter|1 exact 1.3487080659131315e-09 | 1.53331635805185*x1 - 0.993742136952568*x2 + 1.4992860105733*x4*x5 - 1.16707078864352*x6*x7 + 0.997721016407*exp(0.438294529915*x3) + 0.1110
+PASS bl_ref_classic_sissopp classic sissopp kinetic m v^2/2|0.01|1 junk 8.078468750383561e-16 | 0.49702299414945117*x1*x2**2 + 0.00034048438382397114*exp(x1)*exp(x2) - 0.00308103614369966
+PASS bl_ref_classic_sissopp classic sissopp spring k x^2/2|0.01|1 junk 1.1301513832084476e-15 | 0.499259557092971*x1*x2**2 + 4.274127636639042e-5*x1*x2*exp(x1) - 0.008638378732843607
+PASS bl_ref_classic_sissopp classic sissopp grav. potential G M m/r|0.05|1 junk 5.735495060672597e-16 | 6.542989502736405*x1*x2/x3 - 8.992776061970594e-11*exp(x2**2) + 0.2886335918321255 + 0.033855538333810824*exp(x2)/x3**2
+PASS bl_ref_classic_sissopp classic sissopp ideal gas n R T/V|0.05|1 junk 6.138833138469877e-16 | 8.150796332896384*x1*x2/x3 - 1.1202568201861456e-10*exp(x2**2) + 0.35955943699314985 + 0.04217484952162187*exp(x2)/x3**2
+PASS bl_ref_classic_sissopp classic sissopp gravity G m1 m2/r^2|0.01|2 junk 4.580752395009613e-16 | 6.7111881495743635*x1*x2/x3**2 - 0.1422111389121728*x1/x3 + 0.3170108587286001*x1/(x2*x3**2) + 0.1422111389121728*x3 - 0.31176518176151086
+PASS bl_ref_classic_sissopp classic sissopp ideal gas n R T/V|0.01|2 junk 6.492840435203209e-16 | 8.370225967074132*x1*x2/x3 - 0.19163651999958958*x1 + 0.19163651999958958*x1/x2 + 0.19163651999958958*x3 - 0.012124961100730481*(-x1 + x2)/l
+PASS bl_ref_classic_sissopp classic sissopp Doppler f0 c/(c - v)|0.01|2 junk 2.6452306915213875e-16 | 1.001570507318463*x1*x3/(-x2 + x3) + 0.03063199140472415*x2*x3 - 0.03063199140472415*log(x2) - 0.061268117549331966
+PASS bl_ref_classic_sissopp classic sissopp Lorentz q (E + v B)|0.01|2 junk 2.1439314605560833e-15 | 0.9968002317674216*x1*x2 + 0.9918478975541899*x1*x3*x4 + 0.00034726456593137583*x3*x4*exp(x1) + 0.08239150979709728
+PASS fm_classic classic sisso kinetic m v^2/2|0.01|1 junk 8.078468750383561e-16 | 0.497022994149451*x1*x2**2 + 0.000340484383823952*exp(x1)*exp(x2) - 0.00308103614369729
+PASS fm_classic classic sisso spring k x^2/2|0.01|1 junk 4.843505928036204e-16 | 0.498527170371269*x1*x2**2 + 5.49707461981081e-5*exp(x1)*exp(x2) - 0.004446358517708
+PASS fm_classic classic sisso gravity G m1 m2/r^2|0.01|2 junk 5.496902874011535e-16 | 6.74144838367534*x1*x2/x3**2 - 0.00113122300662059*x2*exp(x1)/x3 + 0.02270644258726 - 0.542444006298862*log(x2)/x3**2
+PASS fm_classic classic sisso Doppler f0 c/(c - v)|0.01|2 junk 5.771412417864845e-16 | -0.999375546478165*x1*x3/(x2 - x3) - 0.882152064423074*x1*exp(-x1)/x3 - 0.228118861975907*log(x1 + x3) + 0.43838644705272
+PASS fm_classic classic operon ideal gas n R T/V|0.05|1 junk 5.9086268957772565e-15 | -0.084005840123 + 0.303182177794547*(27.4067772231583*x1*x2 + (123.394989013672*x1 - 112.79850769043*x2)/(-149.864883422852*x2 + 232.8573150
+NEG  fm_classic classic operon Stefan-Boltzmann 5.67 A T^4|0.05|1 exact 5.014771597589749e-07 | 0.634708268650265*x2**4*(7.333619594574*x1 + exp(0.557818830013*x1)) - 0.311104267836
+NEG  fm_classic classic bms Hill n=2 1.5 S^2/(1 + S^2)|0.05|0 exact 6.291372597169011e-16 | (x1**(-2.41657781082596) + 0.568167356073774)**(-0.669924710257513)
+PASS rand_base60 random pysr jitter[x^2 + y^2]|50017 junk 3.608700308059446e-16 | 0.71841893235044*x1**2 + 0.71841893235044*(x2 - 0.025409034*x3**2*sin((x1 - 0.47485474)**2)**2)**2
+PASS rand_base60 random pysr 0.716*x4^2.0*x7^1.0|29 junk 5.57870513187089e-16 | x4**2*x7*(-(-0.0053550936*x1 - 0.0053550936*x2*cos(1.5381349*x7**2))*cos((1.5393208 - 1.5708317*x7**2)**2) + 0.7146855)
+PASS rand_base60 random pysr 1.58*x3^3.0*x5^-2.0|66 junk 6.235071881644672e-16 | 1.6010201*x3*(x3/x5 + 0.0076112836*x8 - 0.03925987*cos(x10*sin(x8)/x9))**2
+PASS rand_base60 random operon 2.3*x8^1.0*x93^2.0|87 junk 8.366276236935612e-13 | 0.296129227682764*x8*x93**2*(428.598510742188*x8*(-0.011008853093*x60 - 0.015808533877*x93)**2*(-0.782892167568*x90*(0.192349940538*x76 - 0.
+NEG  grid poisson bms linoff|100|1 exact 2.2221201961707774e-16 | x1 + 3.96818766392962
+NEG  grid poisson bms linoff|1000|1 exact 4.460393248757529e-16 | (x1 + 1.64854370824959)**1.64854370824959
+PASS grid fair_term bms gravity G m1 m2/r^2|1 junk 5.311108123917958e-16 | 16.2430169227319*x1*(-0.402980428754622*x2/(0.0216486437233129 - x3) + x3)/x3
+PASS grid new_forms gplearn N21 exponential decay|0.05|2 junk 2.632452292992065e-16 | 1.53265266172402*exp(-0.427*x2)*sqrt(Abs((x1 - 0.787)/(sqrt(0.11058052598977*exp(0.854*x2) + 1/x1)/sqrt(Abs(x1 - 0.787)) + 0.11058052598977*
+NEG  grid random gplearn rand_rand|153 exact 9.70739454699167e-07 | sqrt(sqrt(Abs(cos(1/x5))) + 2.14278096479791)/sqrt(x5)
