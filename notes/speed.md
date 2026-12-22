@@ -169,6 +169,9 @@ Classic seed 0, whole-run wall time (data + both noise fits; `tools_speed/tsuite
 | 7f6ec0d | 38.0 | 3408 | 62 | 79 | 56 | 70 |
 | subset | 35.6 | 3104 | 67 | 79 | 60 | 70 |
 
+All seeds, stopped by the coordinator at 218 of 240 pairs: 218 / 218 identical MAP and lp; 7f6ec0d median 35.8 s, <= 60 s 170, <= 120 s 213, rule-recovered and <= 60 s 154, <= 120 s 191;
+subset median 31.1 s, <= 60 s 186, <= 120 s 216, rule-recovered and <= 60 s 169, <= 120 s 194.
+
 Library cache and memory at p = 100 (rand DEV 1004, full run, peak RSS, `tools_speed/rss.py`): 7f6ec0d 2469 MB; cache 1 / 2 / 4: 2496 / 2495 / 2495 MB. +1 % at any size.
 
 Verdict: identical results everywhere checked, ~1.1x faster. It does not change the SRBench cap count; only the budget argument (or LM chunks, at a recovery cost) does.
