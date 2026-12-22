@@ -30,7 +30,7 @@ def monomials(form, rng):  # -> list of {input: power}
 def col(m, X): return np.prod([X[:, j] ** float(k) for j, k in m.items()], axis=0)
 def name(m): return "*".join(f"x{j + 1}" + (f"**{k}" if k != 1 else "") for j, k in sorted(m.items()))
 def data(seed):
-    assert 720_000 <= seed < 740_000; block, i = divmod(seed - 720_000, 36); rng = np.random.default_rng(seed); form, lin = CELLS[i]
+    assert 720_000 <= seed < 740_000 or 780_000 <= seed < 790_000; block, i = divmod(seed - 720_000, 36); rng = np.random.default_rng(seed); form, lin = CELLS[i]
     N, p, snr, noise = [COND[j] for b in range(3) for j in np.random.default_rng([block // 6, b, 5]).permutation(72)][(seed - 720_000) % 216]
     M = monomials(form, rng); used = sorted({j for m in M for j in m}); new = max(used) + 1
     for _ in range(int(rng.integers(1, 4)) if lin else 0):  # a linear term: an input of the form without one (1/2), else a new input

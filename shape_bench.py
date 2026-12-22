@@ -20,20 +20,37 @@ def runs(s):
     if s == "linear": import core_linear as CL; return [(c, 700_000 + 10 * i) for i, c in enumerate(CL.CELLS)]
     if s == "linear10": return runs("linear")[::7]
     if s == "random": return [(r["suite"], r["seed"]) for r in map(json.loads, open("results/rand_102_7f6ec0d.jsonl"))]
-    if s == "fresh": return [("rand_rand", k) for k in range(781_000, 781_060)]
+    if s == "fresh":  # 200 unseen data sets, the mixture of the first 100 development sets x 2, seeds 781,000-781,199
+        import bench_odd as BO, bench_classic as BC; r = np.random.default_rng(781); mix = dict(random=52, fair_term=22, nguyen=28, poly=18, rep_fn=34, rep_prod=22, autofe=16, odd=8)
+        pick = dict(random=lambda: "rand_classic" if r.random() < 17 / 102 else "rand_rand", fair_term=lambda: str(r.choice(list(BC.T))), nguyen=lambda: f"nguyen{r.integers(1, 13)}", autofe=lambda: str(r.choice(GV.AF)), odd=lambda: str(r.choice(list(BO.TRUTHS))), poly=lambda: "poly", rep_fn=lambda: "rep_fn", rep_prod=lambda: "rep_prod")
+        return [(f"{t}:{pick[t]()}", 781_000 + i) for i, t in enumerate(t for t, n in mix.items() for _ in range(n))]
+    if s == "noiseless":  # 20 nonlinear random draws without noise, seeds 781,500.. (a linear draw is skipped, the next from 781,520 on takes its place)
+        import bench_rand as BR; lin = lambda k: (lambda D: np.abs((A := np.c_[np.ones(2000), D["Xt"]]) @ np.linalg.lstsq(A, D["ft"], rcond=None)[0] - D["ft"]).max() < 1e-6 * np.abs(D["ft"]).max())((BR.rand_classic if k % 6 == 0 else BR.sim_rand)(k))
+        return [("rand_classic" if k % 6 == 0 else "rand_rand", k) for k in [k for k in range(781_500, 781_580) if not lin(k)][:20]]
     if s == "fair_term": return [("fair_term", i) for i in range(0, 120, 3)]  # one seed per law
     if s == "poly": return [("poly", k) for k in range(720_000, 720_036)]
     if s in ("rep_prod", "rep_fn"): return [(s, k) for k in range(780_000, 780_040)]
     return GV.jobs(s)
 def data(s, c, k):  # -> X, y, noise, new points, noiseless f there, number of true terms (None: unknown), tolerance
     import bench_rand as BR
-    if s in ("random", "fresh"): D = (BR.sim_rand if c == "rand_rand" else BR.rand_classic)(k); m = D["meta"]; return D["X"], D["y"], BR.FIT[m["noise_family"]], D["Xt"], D["ft"], None if m["fam"] == "law" else max(len(D["terms"]), BR.nroots(D["terms"], 1)), 1e-6
+    if s == "fresh": s, c = c.split(":"); s, k = ("fair_new", k) if s == "fair_term" else (s, k); tol = 1e-6; return *data(s, c, k)[:6], tol  # right = the true structure to 1e-6 in every suite
+    if s == "fair_new": import bench_classic as BC; _, f, box = BC.T[c]; lo, hi = np.array(box, float).T; Z = np.random.default_rng(12345).uniform(lo, hi, (20000, len(box))); b = f(*Z.T).std() / Z[:, 0].std(); X, y, Xt, ft = BC.data(c, .05, k); return X, y + b * X[:, 0], "normal", Xt, ft + b * Xt[:, 0], 2, 1e-6
+    if s == "noiseless": D = (BR.sim_rand if c == "rand_rand" else BR.rand_classic)(k); m = D["meta"]; N = m["N"]; return D["Xt"][:N], D["ft"][:N], "normal", D["Xt"][N:], D["ft"][N:], None if m["fam"] == "law" else max(len(D["terms"]), BR.nroots(D["terms"], 1)), 1e-6
+    if s == "random": D = (BR.sim_rand if c == "rand_rand" else BR.rand_classic)(k); m = D["meta"]; return D["X"], D["y"], BR.FIT[m["noise_family"]], D["Xt"], D["ft"], None if m["fam"] == "law" else max(len(D["terms"]), BR.nroots(D["terms"], 1)), 1e-6
     if s == "fair_term": import rand_like as RL; X, y, Xt, ft, nz, _, _ = RL.cell(c, k); return X, y, nz, Xt, ft, 2, 1e-6
     if s == "poly": import core_poly as CP; D = CP.data(k); return D["X"], D["y"], D["noise"], D["Xt"], D["ft"], len(D["M"]), 1e-6
     if s in ("rep_prod", "rep_fn"): return *rep(c, k), 1e-6
     if s[:6] == "linear": import core_linear as CL; X, y, Xt, _, ft, beta = CL.sim(CL.CELLS[c], k); return X, y, "normal", Xt, ft, set(np.flatnonzero(beta).tolist()), 1e-6
     if s == "linreg": import bench_linreg as BL; X, y, Xt, _, b, g = BL.sim(seed=k, **BL.REGIMES[c]); return X, y, "normal", Xt, 1 + Xt @ b + (g[2] * Xt[:, g[0]] * Xt[:, g[1]] if g else 0), len(np.flatnonzero(b)) + bool(g), 1e-6
     import grid_v2 as GV; T = dict(zip(GV.AF, (3, 4, 4, 4, 4, 1, 1))) | {n: t for n, t in zip(__import__("bench_odd").TRUTHS, (4, 4, 2, 2, 1, 2, 1, 5))}; X, y, nz, Xt, ft, tol = GV.data(s, c, k); return X, y, nz, Xt, ft, T.get(c), tol
+def share(s, c, k):  # N x the noise share of var(y) from the generating noise level (< 1: high signal / noise), None if the noise has no single level
+    s, c = c.split(":"); import bench_rand as BR; X, y, nz, Xt, ft, T, tol = data("fresh", f"{s}:{c}", k); N = len(y); r = lambda l, f: l * l * np.mean(f ** 2) / (np.var(f) + l * l * np.mean(f ** 2)); q = lambda z: 1 / (1 + z * z)
+    if s == "random": z = (BR.sim_rand if c == "rand_rand" else BR.rand_classic)(k)["meta"]["snr"]; return None if z == "shape5" else N * q(float(z))
+    if s == "poly": import core_poly as CP; return N * q(CP.data(k)["meta"]["snr"])
+    if s in ("rep_prod", "rep_fn"): g = np.random.default_rng([k, s == "rep_fn"]); z = [int(g.choice(v)) for v in ((5, 10, 20), (100, 300, 1000), (2, 5, 10))]; assert z[1] == N; return N * q(z[2])
+    if s == "autofe": return N * q(5.)
+    if s == "fair_term": import bench_classic as BC; b = np.array(BC.T[c][2], float).T; f = BC.T[c][1](*np.random.default_rng(5).uniform(*b, (20000, b.shape[1])).T); e = .0025 * np.mean(f ** 2); return N * e / (np.var(ft) + e)
+    return N * r(.01 if s == "nguyen" else .05, ft)
 def one(s, c, k, ref, F, gb):
     import bench_unified as U, graph_eml as G; X, y, nz, Xt, ft, T, tol = data(s, c, k); t = time.time(); g, d = U.fit(X, y, nz, seed=k % 1000, budget=.92 * ref * F, max_gb=gb); raw = time.time() - t; st, m = d["st"], d["m"]; f = getattr(m, "linear", None)
     if f and m.beta: import core_linear as CL; S = sorted(f["support"].tolist()); a, b = CL.sparse(f, S); mu = a + Xt @ b; trees = [("x", j) for j in S]; key = " + ".join(f"x{j + 1}" for j in S)

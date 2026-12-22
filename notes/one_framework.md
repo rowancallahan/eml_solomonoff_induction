@@ -43,3 +43,20 @@ Repeated-shape suites, 40 data sets each, seeds 780,000-780,039; linear answers 
 - **The price, B - L:** right +11 / -1 over the 80 (rep_fn +8 / -0, rep_prod +3 / -1), error unchanged within noise (rep_fn -.0003 [-.0008, +.0003], rep_prod -.0065 [-.0184, +.0000]). So where shapes repeat it finds the right equation more often; it does not predict measurably better.
 - **Against speed, B - A:** rep_fn right +6 / -0, mse +.0041 [-.0003, +.0110]; rep_prod right +2 / -9, mse +.0173 [-.0051, +.0413]. L loses the same 9 or so: the loss comes with the linear part (12 of B's 40 rep_prod answers are linear), not with the price.
 - The two suites were built to favour the shape price. On the mixed 100 the price was +4 / -3.
+
+## Ag / Bg on the development sets (101 sets; decides only "goes on or stops")
+| arm | mse | mae | right (suite rule) | right (true structure everywhere) | extra roots |
+|---|---|---|---|---|---|
+| A | .0102 | .042 | 52 | 51 | .18 |
+| Ag = A + scale rule | .0135 | .044 | 60 | 52 | .17 |
+| B | .0130 | .052 | 48 | 47 | .37 |
+| Bg = B + scale rule + dense k = p | .0100 | .040 | 63 | 55 | .32 |
+- The suite rule of nguyen is "error < 1%"; most of the gains there are close imitations, not the true equation. With the true structure asked everywhere, Bg - A is +8 / -4 and Ag - A is +3 / -2.
+- Ag fails the mark on mse, by one data set (rand_rand 143, at the time limit): it stops. Bg passes narrowly: mse -.0002 [-.0026, +.0021].
+
+## Fresh test, details fixed before the run (code: frozen_scale_md5.txt; shape_bench.py suites fresh, noiseless)
+- Arms A and Bg only. 200 sets, seeds 781,000-781,199, the mixture of the 101 development sets (x 2), arms next to each other, nothing else running. Plus 20 noiseless sets, reported separately, not in the mark.
+- Right = the true structure (refit to 1e-6) in every suite, nguyen included. Linear answers of Bg: joint MAP of (subset, dense).
+- Mark: Bg right >= A right AND Bg mean mse <= A mean mse (capped at 1, no answer = 1), point values. If both arms were equally good the mse part alone would pass about half the time, so a narrow pass or a narrow failure says little; the intervals are given.
+- High SNR = N x (noise share of var y) < 1, from the generating noise level (not from a refit as written above): 70 of the 200; 8 gamma-noise sets have no single level and count as not high.
+- nguyen, autofe and odd have a fixed list of truths, so there only the inputs / noise are new (nguyen: only the noise); random, poly, rep_* draw new truths.

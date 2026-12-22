@@ -1,0 +1,74 @@
+| suite | n | arm | mse | median mse | mae | right | no answer | extra roots | roots | nodes | s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| autofe | 8 | A | 0.0000 | 0.0000 | 0.0041 | 4 | 0 | 0.25 | 3.12 | 5.8 | 53 |
+| autofe | 8 | Ag | 0.0000 | 0.0000 | 0.0036 | 4 | 0 | 0.25 | 3.38 | 5.8 | 23 |
+| autofe | 8 | B | 0.0000 | 0.0000 | 0.0039 | 4 | 0 | 0.25 | 3.38 | 6.2 | 19 |
+| autofe | 8 | Bg | 0.0000 | 0.0000 | 0.0039 | 4 | 0 | 0.25 | 3.38 | 6.2 | 22 |
+| autofe | 8 | L | 0.0000 | 0.0000 | 0.0037 | 4 | 0 | 0.25 | 3.38 | 5.8 | 50 |
+| fair_term | 11 | A | 0.0002 | 0.0001 | 0.0101 | 2 | 0 | 0.36 | 2.36 | 6.8 | 31 |
+| fair_term | 11 | Ag | 0.0001 | 0.0000 | 0.0093 | 3 | 0 | 0.36 | 2.27 | 6.8 | 24 |
+| fair_term | 11 | B | 0.0004 | 0.0001 | 0.0152 | 2 | 0 | 0.55 | 2.45 | 6.4 | 31 |
+| fair_term | 11 | Bg | 0.0001 | 0.0000 | 0.0082 | 3 | 0 | 0.64 | 2.64 | 7.2 | 23 |
+| fair_term | 11 | L | 0.0003 | 0.0001 | 0.0145 | 3 | 0 | 0.36 | 2.27 | 5.8 | 30 |
+| nguyen | 14 | A | 0.0005 | 0.0002 | 0.0199 | 6 | 0 | 0.00 | 1.64 | 4.3 | 8 |
+| nguyen | 14 | Ag | 0.0000 | 0.0000 | 0.0042 | 14 | 0 | 0.00 | 2.50 | 7.3 | 11 |
+| nguyen | 14 | B | 0.0031 | 0.0005 | 0.0346 | 3 | 0 | 0.00 | 1.93 | 4.3 | 6 |
+| nguyen | 14 | Bg | 0.0000 | 0.0000 | 0.0046 | 14 | 0 | 0.00 | 2.71 | 7.6 | 10 |
+| nguyen | 14 | L | 0.0031 | 0.0005 | 0.0319 | 5 | 0 | 0.00 | 1.79 | 4.1 | 7 |
+| odd | 4 | A | 0.0001 | 0.0000 | 0.0084 | 3 | 0 | 0.25 | 4.00 | 8.0 | 14 |
+| odd | 4 | Ag | 0.0001 | 0.0000 | 0.0084 | 3 | 0 | 0.25 | 4.00 | 8.0 | 14 |
+| odd | 4 | B | 0.0001 | 0.0000 | 0.0084 | 3 | 0 | 0.50 | 4.25 | 8.0 | 16 |
+| odd | 4 | Bg | 0.0001 | 0.0000 | 0.0084 | 3 | 0 | 0.50 | 4.25 | 8.0 | 20 |
+| odd | 4 | L | 0.0001 | 0.0000 | 0.0084 | 3 | 0 | 0.25 | 4.00 | 8.0 | 14 |
+| poly | 9 | A | 0.0619 | 0.0003 | 0.1150 | 4 | 0 | 0.44 | 3.56 | 7.2 | 17 |
+| poly | 9 | Ag | 0.0596 | 0.0003 | 0.1087 | 4 | 0 | 0.44 | 3.67 | 7.9 | 18 |
+| poly | 9 | B | 0.0610 | 0.0003 | 0.1088 | 5 | 0 | 0.44 | 4.11 | 10.3 | 25 |
+| poly | 9 | Bg | 0.0549 | 0.0003 | 0.0948 | 5 | 0 | 0.44 | 5.00 | 13.2 | 20 |
+| poly | 9 | L | 0.0614 | 0.0002 | 0.1098 | 4 | 0 | 0.22 | 3.56 | 7.0 | 19 |
+| random | 27 | A | 0.0077 | 0.0007 | 0.0487 | 17 | 0 | 0.08 | 2.07 | 3.7 | 14 |
+| random | 27 | Ag | 0.0200 | 0.0005 | 0.0645 | 16 | 0 | 0.08 | 2.07 | 4.0 | 14 |
+| random | 27 | B | 0.0127 | 0.0007 | 0.0636 | 15 | 0 | 0.17 | 2.30 | 4.0 | 12 |
+| random | 27 | Bg | 0.0093 | 0.0005 | 0.0532 | 16 | 0 | 0.17 | 2.19 | 4.0 | 10 |
+| random | 27 | L | 0.0229 | 0.0007 | 0.0770 | 14 | 0 | 0.12 | 2.22 | 3.7 | 13 |
+| rep_fn | 17 | A | 0.0033 | 0.0012 | 0.0415 | 6 | 0 | 0.12 | 3.47 | 6.6 | 26 |
+| rep_fn | 17 | Ag | 0.0049 | 0.0012 | 0.0438 | 6 | 0 | 0.06 | 3.41 | 6.7 | 21 |
+| rep_fn | 17 | B | 0.0097 | 0.0012 | 0.0555 | 7 | 0 | 0.41 | 4.00 | 6.7 | 42 |
+| rep_fn | 17 | Bg | 0.0030 | 0.0007 | 0.0377 | 9 | 0 | 0.29 | 4.00 | 6.9 | 25 |
+| rep_fn | 17 | L | 0.0094 | 0.0012 | 0.0565 | 6 | 0 | 0.35 | 3.82 | 6.5 | 36 |
+| rep_prod | 11 | A | 0.0185 | 0.0007 | 0.0684 | 10 | 0 | 0.00 | 4.55 | 11.8 | 5 |
+| rep_prod | 11 | Ag | 0.0185 | 0.0007 | 0.0684 | 10 | 0 | 0.00 | 4.55 | 11.8 | 4 |
+| rep_prod | 11 | B | 0.0191 | 0.0009 | 0.0831 | 9 | 0 | 0.55 | 5.27 | 12.0 | 4 |
+| rep_prod | 11 | Bg | 0.0191 | 0.0009 | 0.0828 | 9 | 0 | 0.27 | 5.00 | 11.7 | 5 |
+| rep_prod | 11 | L | 0.0390 | 0.0009 | 0.1210 | 8 | 0 | 0.64 | 5.36 | 11.4 | 4 |
+| all | 101 | A | 0.0102 | 0.0003 | 0.0422 | 52 | 0 | 0.18 | 2.84 | 6.2 | 14 |
+| all | 101 | Ag | 0.0135 | 0.0001 | 0.0440 | 60 | 0 | 0.17 | 2.97 | 6.7 | 15 |
+| all | 101 | B | 0.0130 | 0.0004 | 0.0522 | 48 | 0 | 0.37 | 3.20 | 6.5 | 12 |
+| all | 101 | Bg | 0.0100 | 0.0001 | 0.0402 | 63 | 0 | 0.32 | 3.35 | 7.3 | 14 |
+| all | 101 | L | 0.0179 | 0.0003 | 0.0597 | 47 | 0 | 0.30 | 3.06 | 5.9 | 13 |
+Ag - A autofe: mse -0.0000 [-0.0000, +0.0000], mae -0.0005, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Ag - A fair_term: mse -0.0000 [-0.0000, -0.0000], mae -0.0009, lower / higher mse 0 / 0, right gained / lost 1 / 0
+Ag - A nguyen: mse -0.0005 [-0.0008, -0.0002], mae -0.0158, lower / higher mse 8 / 0, right gained / lost 8 / 0
+Ag - A odd: mse +0.0000 [+0.0000, +0.0000], mae +0.0000, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Ag - A poly: mse -0.0023 [-0.0061, +0.0000], mae -0.0063, lower / higher mse 3 / 0, right gained / lost 0 / 0
+Ag - A random: mse +0.0123 [-0.0014, +0.0384], mae +0.0159, lower / higher mse 2 / 3, right gained / lost 1 / 2
+Ag - A rep_fn: mse +0.0017 [-0.0001, +0.0052], mae +0.0023, lower / higher mse 3 / 1, right gained / lost 0 / 0
+Ag - A rep_prod: mse +0.0000 [+0.0000, +0.0000], mae +0.0000, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Ag - A all: mse +0.0033 [-0.0006, +0.0106], mae +0.0018, lower / higher mse 16 / 4, right gained / lost 10 / 2
+Bg - A autofe: mse -0.0000 [-0.0000, +0.0000], mae -0.0003, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Bg - A fair_term: mse -0.0000 [-0.0001, +0.0000], mae -0.0019, lower / higher mse 1 / 0, right gained / lost 2 / 1
+Bg - A nguyen: mse -0.0005 [-0.0008, -0.0002], mae -0.0153, lower / higher mse 8 / 0, right gained / lost 8 / 0
+Bg - A odd: mse +0.0000 [+0.0000, +0.0000], mae -0.0000, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Bg - A poly: mse -0.0070 [-0.0202, +0.0005], mae -0.0202, lower / higher mse 4 / 1, right gained / lost 1 / 0
+Bg - A random: mse +0.0016 [-0.0008, +0.0055], mae +0.0045, lower / higher mse 5 / 5, right gained / lost 1 / 2
+Bg - A rep_fn: mse -0.0002 [-0.0005, +0.0000], mae -0.0038, lower / higher mse 6 / 2, right gained / lost 3 / 0
+Bg - A rep_prod: mse +0.0006 [-0.0170, +0.0187], mae +0.0144, lower / higher mse 1 / 1, right gained / lost 0 / 1
+Bg - A all: mse -0.0002 [-0.0026, +0.0021], mae -0.0020, lower / higher mse 25 / 9, right gained / lost 15 / 4
+Bg - B autofe: mse +0.0000 [-0.0000, +0.0000], mae +0.0000, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Bg - B fair_term: mse -0.0002 [-0.0006, -0.0000], mae -0.0070, lower / higher mse 3 / 0, right gained / lost 1 / 0
+Bg - B nguyen: mse -0.0031 [-0.0083, -0.0004], mae -0.0300, lower / higher mse 12 / 0, right gained / lost 11 / 0
+Bg - B odd: mse +0.0000 [+0.0000, +0.0000], mae +0.0000, lower / higher mse 0 / 0, right gained / lost 0 / 0
+Bg - B poly: mse -0.0061 [-0.0182, +0.0000], mae -0.0140, lower / higher mse 2 / 0, right gained / lost 0 / 0
+Bg - B random: mse -0.0034 [-0.0098, +0.0001], mae -0.0104, lower / higher mse 4 / 2, right gained / lost 2 / 1
+Bg - B rep_fn: mse -0.0066 [-0.0192, +0.0000], mae -0.0179, lower / higher mse 4 / 1, right gained / lost 2 / 0
+Bg - B rep_prod: mse -0.0000 [-0.0001, +0.0000], mae -0.0003, lower / higher mse 1 / 0, right gained / lost 0 / 0
+Bg - B all: mse -0.0030 [-0.0062, -0.0006], mae -0.0120, lower / higher mse 26 / 3, right gained / lost 16 / 1
