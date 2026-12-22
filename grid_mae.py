@@ -82,6 +82,8 @@ def rows():
             if r["method"] == "v2b" and r["noise"] == 0 and r["seed"] == 0 and r["problem"] in SUB and (f != "srb_run" or r["problem"] not in done and r["solved"]): add(r, "srb v2 600 s", "srbench0", r["problem"], 0, "v2_fbadc8b", r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
             m = {"v2b": "v2", "operon": "operon_old"}.get(r["method"], r["method"])
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
+    for r in J("origin/grid-trig-operon", "grid_operon_srbench.jsonl"):  # fair pick from the front; the runner's own pick (MDL at sd 1, `model`) only lends its exactness where both picks agree
+        add(r, "grid_operon_srbench.jsonl", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], r["seed"], "operon", "front", None, front=[m | dict(exact=bool(r["solved"])) if m["expr"] == r["model"] else m for m in r["front"]], default=None, raw="")
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r in R: C[r["suite"], r["method"]][r["src"]][r["case"], r["seed"]] = r  # reruns are appended to the same file: the last row wins
     out = []
