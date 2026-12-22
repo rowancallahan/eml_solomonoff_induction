@@ -26,3 +26,35 @@
 {"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 100, "res": 10, "secs": 16.4, "right": [false, true, false], "form": [false, true, true]}
 {"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 200, "res": 1, "secs": 167.5, "right": [false, true, false], "form": [false, true, true]}
 {"case": "ideal gas n R T/V", "seed": 51, "sis": 100, "res": 1, "secs": 16.5, "right": [false, false, false], "form": [false, false, false]}
+{"case": "spring k x^2/2", "seed": 50, "sis": 150, "res": 1, "secs": 52.8, "right": [false, false, false], "form": [false, true, false]}
+{"case": "spring k x^2/2", "seed": 50, "sis": 100, "res": 1, "secs": 16.1, "right": [false, false, false], "form": [false, false, false]}
+{"case": "x^2 + y^2", "seed": 50, "sis": 150, "res": 1, "secs": 53.7, "right": [false, true, false], "form": [false, true, false]}
+{"case": "x^2 + y^2", "seed": 50, "sis": 100, "res": 1, "secs": 16.5, "right": [false, true, false], "form": [false, true, false]}
+{"case": "spring k x^2/2", "seed": 51, "sis": 150, "res": 1, "secs": 51.6, "right": [false, true, false], "form": [false, true, true]}
+{"case": "spring k x^2/2", "seed": 51, "sis": 100, "res": 1, "secs": 16.6, "right": [false, false, false], "form": [false, false, false]}
+{"case": "x^2 + y^2", "seed": 51, "sis": 150, "res": 1, "secs": 55.3, "right": [false, true, false], "form": [false, true, true]}
+{"case": "x^2 + y^2", "seed": 51, "sis": 100, "res": 1, "secs": 15.9, "right": [false, true, false], "form": [false, true, true]}
+{"case": "kinetic m v^2/2", "seed": 50, "sis": 150, "res": 1, "secs": 53.1, "right": [false, true, false], "form": [false, true, true]}
+{"case": "kinetic m v^2/2", "seed": 50, "sis": 100, "res": 1, "secs": 15.9, "right": [false, false, false], "form": [false, false, false]}
+{"case": "potential m g h", "seed": 50, "sis": 150, "res": 1, "secs": 55.2, "right": [false, false, false], "form": [false, false, false]}
+{"case": "potential m g h", "seed": 50, "sis": 100, "res": 1, "secs": 14.2, "right": [false, false, false], "form": [false, false, false]}
+{"case": "kinetic m v^2/2", "seed": 51, "sis": 150, "res": 1, "secs": 54.8, "right": [false, true, false], "form": [false, true, true]}
+{"case": "kinetic m v^2/2", "seed": 51, "sis": 100, "res": 1, "secs": 14.0, "right": [false, false, false], "form": [false, false, false]}
+{"case": "potential m g h", "seed": 51, "sis": 150, "res": 1, "secs": 56.8, "right": [false, true, false], "form": [false, true, false]}
+{"case": "potential m g h", "seed": 51, "sis": 100, "res": 1, "secs": 14.8, "right": [false, true, false], "form": [false, true, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 50, "sis": 150, "res": 1, "secs": 54.3, "right": [false, false, false], "form": [false, false, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 50, "sis": 100, "res": 1, "secs": 15.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "grav. potential G M m/r", "seed": 50, "sis": 150, "res": 1, "secs": 55.0, "right": [false, true, false], "form": [false, true, true]}
+{"case": "grav. potential G M m/r", "seed": 50, "sis": 100, "res": 1, "secs": 16.2, "right": [false, false, false], "form": [false, false, true]}
+{"case": "gravity G m1 m2/r^2", "seed": 51, "sis": 150, "res": 1, "secs": 52.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 51, "sis": 100, "res": 1, "secs": 16.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "grav. potential G M m/r", "seed": 51, "sis": 150, "res": 1, "secs": 53.0, "right": [false, true, false], "form": [false, true, true]}
+{"case": "grav. potential G M m/r", "seed": 51, "sis": 100, "res": 1, "secs": 16.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "ideal gas n R T/V", "seed": 50, "sis": 150, "res": 1, "secs": 56.5, "right": [false, true, false], "form": [false, true, true]}
+{"case": "ideal gas n R T/V", "seed": 50, "sis": 100, "res": 1, "secs": 16.7, "right": [false, false, false], "form": [false, false, true]}
+{"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 150, "res": 1, "secs": 53.1, "right": [false, true, false], "form": [false, true, true]}
+{"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 100, "res": 1, "secs": 13.1, "right": [false, true, false], "form": [false, true, true]}
+{"case": "ideal gas n R T/V", "seed": 51, "sis": 150, "res": 1, "secs": 49.3, "right": [false, true, false], "form": [false, true, true]}
+{"case": "ideal gas n R T/V", "seed": 51, "sis": 100, "res": 1, "secs": 15.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "Doppler f0 c/(c - v)", "seed": 51, "sis": 150, "res": 1, "secs": 54.9, "right": [false, false, false], "form": [false, false, false]}
+{"case": "Doppler f0 c/(c - v)", "seed": 51, "sis": 100, "res": 1, "secs": 16.6, "right": [false, false, false], "form": [false, false, false]}
