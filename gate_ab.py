@@ -3,11 +3,11 @@ usage: WT=dir python gate_ab.py run LO HI FILE | report.  Draws LO..HI-1 -> resu
 WT/base, WT/G = the two arms (differ in that one line), WT/v2 = the calibration code (all made if missing).
 120 draws bench_rand.sim_rand(3000..3119), fitted and scored by bench_synth.one as in the frozen test (noise = BR.FIT of the draw's family with the domain rule, max_gb = 3, errors capped at 1).
 budget = .92 x 120 x F, F as in grid_v2new.cal; 4 processes, the arms of a draw back to back (order alternating); no answer = not right, errors 1, secs = budget.
-T_BF = -inf alone is not the deletion: the condition also asks for a non-shallow root.  Report reads results/open_gate*.jsonl.
+T_BF = -inf alone is not the deletion: the condition also asks for a non-shallow root.  redo: the draws the deadline bug can have touched, again with 1f2ca96 in both arms; report prints only the corrected table.
 Mark fixed before the run: G goes in if right is not down by more than 2 and err (MSE, in and ex averaged) is at least 2% lower; if err is within 2% either way, prefer G only if median time is at most 1.5 x base."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, io, glob, json, time, contextlib, subprocess, numpy as np
+import sys, io, json, time, contextlib, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
 import grid_v2new as V
 ROOT, BASE = V.ROOT, "f258d6a"
@@ -50,8 +50,34 @@ def run(lo, hi, name):
         for s, st in P.imap_unordered(lambda s: (s, [draw(a, s, F, OUT) for a in (("base", "G") if (s // 4) % 2 else ("G", "base")) if (s, a) not in done]), J, chunksize=1): print(s, st, flush=True)
     print("ALL DONE", flush=True)
 
-def report():
-    R = [json.loads(l) for f in sorted(glob.glob(f"{ROOT}/results/open_gate*.jsonl")) for l in open(f)]; B, G = ({r["seed"]: r for r in R if r["arm"] == a} for a in ("base", "G")); S = list(range(3000, 3120)); assert len(R) == 240 and all(s in B and s in G for s in S)
+FIX, BUG = "1f2ca96", "return s.cache.get(k) or State(top, trees, -INF, 0., None)"  # deadline bug: a state made after the deadline had prior 0
+def rows(f): return [json.loads(l) for l in open(f)]
+def original(): return [r for f in ("open_gate", "open_gate_2") for r in rows(f"{ROOT}/results/{f}.jsonl")]
+def hit():  # redo_deadline.py's selection (branch synthesis): either arm reached 97% of the budget, or of half of it when two noise models are fitted
+    sys.path.append(f"{os.environ['WT']}/base"); import bench_rand as BR
+    R = original(); J = []
+    for s in range(3000, 3120):
+        D = BR.sim_rand(s); two = D["y"].min() > 0 and BR.FIT[D["meta"]["noise_family"]] != "poisson"; q = [r for r in R if r["seed"] == s]; assert len(q) == 2
+        if any(r["secs"] >= .97 * .92 * 120 / (1 + two) for r in q): J.append(s)
+    return J
+
+def redo():  # the hit draws again with the fix, both arms on this host, the budget of this host's first pass -> results/open_gate_redo.jsonl
+    trees(); fix = subprocess.check_output(["git", "-C", ROOT, "show", f"{FIX}:infer.py"], text=True); new = next(l for l in fix.splitlines() if "(the prior is kept" in l).strip()
+    for a in ("base", "G"):
+        d = f"{os.environ['WT']}/{a}_fix"
+        if not os.path.exists(d):
+            V.git(ROOT, "worktree", "add", "--detach", d, BASE); s = open(f"{os.environ['WT']}/{a}/infer.py").read(); assert s.count(BUG) == 1; open(f"{d}/infer.py", "w").write(s.replace(BUG, new))
+        assert len(set(open(f"{d}/infer.py").read().splitlines()) - set(open(f"{os.environ['WT']}/{a}/infer.py").read().splitlines())) == 1
+    F = {r["F"] for r in rows(f"{ROOT}/results/open_gate.jsonl")}; assert len(F) == 1; F = F.pop(); J = hit(); OUT = f"{ROOT}/results/open_gate_redo.jsonl"; done = {(r["seed"], r["arm"]) for r in rows(OUT)} if os.path.exists(OUT) else set()
+    print(len(J), "of 120 draws to rerun, F", F, flush=True)
+    with ThreadPool(4) as P:
+        for s, st in P.imap_unordered(lambda s: (s, [draw(a + "_fix", s, F, OUT) for a in (("base", "G") if (s // 4) % 2 else ("G", "base")) if (s, a + "_fix") not in done]), J, chunksize=1): print(s, st, flush=True)
+    print("ALL DONE", flush=True)
+
+def report():  # corrected table: the rerun draws replace both arms of the first pass
+    new = [r | dict(arm=r["arm"].removesuffix("_fix")) for r in rows(f"{ROOT}/results/open_gate_redo.jsonl")]; J = {r["seed"] for r in new}; assert J == set(hit()) and len(new) == 2 * len(J)
+    R = [r for r in original() if r["seed"] not in J] + new; B, G = ({r["seed"]: r for r in R if r["arm"] == a} for a in ("base", "G")); S = list(range(3000, 3120)); assert len(R) == 240 and all(s in B and s in G for s in S)
+    print(f"deadline bug fixed ({FIX}): {len(J)} of 120 draws rerun, both arms\n")
     p = {s: B[s]["p"] or G[s]["p"] for s in S}; m = lambda A, T, k: float(np.mean([A[s][k] for s in T])); err = lambda A, T: (m(A, T, "mse_in") + m(A, T, "mse_ex")) / 2
     print("| draws | n | right base / G | gained, lost | err base / G | MSE in | MSE ex | MAE in | MAE ex | mean s | median s | full run |\n|" + "---|" * 12)
     for n, T in (("all", S), ("p <= 13", [s for s in S if p[s] < 50]), ("p >= 50", [s for s in S if p[s] >= 50])):
