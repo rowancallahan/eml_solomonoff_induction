@@ -9,3 +9,10 @@ Arms: A = speed 0de6748, L = core-linear unchanged, B = shape code (one price). 
 - **Dense term as size k = p** (linear.DENSE_K): on the 20 linear answers right 7 against 6, same mse, 2.6 against 2.95 terms.
 - **Reporting:** the MAP subset without its dense part is misleading (B .061 instead of .013); the joint MAP of (subset, dense) is used.
 - **Noise budget** (budget_check.py): right by margin < 0: 7 of 67, 0-10: 3 of 13, 10-100: 11 of 44, 100-300: 23 of 40, > 300: 36 of 57. A version from fitted quantities only was too weak and was removed.
+
+## One scale rule (linear.slab), arms Ag = A + rule, Bg = B + rule + dense term as size k = p (mass 1 / (p + 1)^2, the rest for the few-term sets)
+b ~ N(0, tau s2 I) on standardised roots, tau averaged over the same grid for every graph. Averaging Zellner's g over the grid was close but not equal to the linear part (176.4 against 175.8), so graphs take the linear part's own prior.
+- Same linear equation, same score: asserted in graph_eml.fast and check_shape.py scale (worst difference 1e-10; also = the multivariate t density).
+- Not linear in the mean (exp output, Poisson, plain output with lognormal noise): the same formula on the tangent at the one mode. exp output against numerical integration: within .02 nats in 4 cases (N 50-300). Poisson and lognormal-plain use the same code but were not integrated numerically.
+- A constant inside a tree still costs 1/2 log(1 + N), at every scale.
+- Families among the 100 development answers of A: linear in the mean 69, inner constants only 18, exp output 8, plain output with lognormal noise 4, Poisson 2 (102 rows, two data sets beyond the 100).

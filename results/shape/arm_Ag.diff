@@ -1,0 +1,38 @@
+8,9c8,9
+<   Evidence: a, b, sigma collapsed under Zellner's g-prior (g = N) in closed form when the mean is linear (normal + top 0, lognormal + top 1);
+<   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
+---
+>   Evidence: a, b, sigma collapsed in closed form when the mean is linear (normal + top 0, lognormal + top 1): b ~ N(0, tau sigma^2) on standardised roots, tau averaged over a grid (linear.slab, the same for every graph);
+>   otherwise Gauss-Newton (LM) from a working-LS start, then the same formula on the tangent at the mode; 1/2 log(1 + N) per free constant inside a tree.
+13c13
+< from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln, logsumexp
+---
+> from linear import slab, TAU; from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln, logsumexp
+111,113c111,116
+<     def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
+<         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
+<         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+---
+>     def lev(s, top, r, J, v, K):
+>         """log evidence at the mode v = (a, b, theta): r = residuals, J = their Jacobian. The mean is replaced by its tangent there (exact if it is linear), so one regression of t = r - J_b b on J_b given a, under the one
+>         scale rule (linear.slab); each constant inside a tree costs 1/2 log(1 + N) (unit information). Poisson: the same with s2 = 1."""
+>         q = J[:, 0] / np.linalg.norm(J[:, 0]); C = -J[:, 1:1 + K]; t = r + C @ v[1:1 + K]; t = t - q * (q @ t); C = C - np.outer(q, q @ C); C = C / np.sqrt((C * C).mean(0)); n = len(v) - 1 - K; c = s.c0 - n / 2 * np.log1p(s.N) - np.log(len(TAU))
+>         if s.noise == "poisson": A = C.T @ C + np.eye(K) / TAU[:, None, None]; x = C.T @ t; return c - np.log(s.N) / 2 + float(logsumexp(-(t @ t - np.linalg.solve(A, np.tile(x, (len(TAU), 1))[..., None])[..., 0] @ x) / 2 - (K * np.log(TAU) + np.linalg.slogdet(A)[1]) / 2))
+>         return c + (s.N - 1) / 2 * np.log(s.zz) + float(logsumexp(slab(C.T @ C, C.T @ t, t @ t, s.N)))
+125c128
+<             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
+---
+>             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = np.full(s.N, -1.) if (s.noise, top) in (("normal", 0), ("lognormal", 1)) else (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
+132c135
+<         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+---
+>         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(top, rr, J, v, K) if sv[-1] > RANK * sv[0] else -INF), v, J
+162,164c165,168
+<     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
+<         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
+<         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+---
+>     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R: g-prior at its best g = N tau within the grid
+>         d = np.asarray(d, float); lo, hi = s.N * TAU[0], s.N * TAU[-1]
+>         if s.noise == "poisson": g = np.clip(R / np.maximum(d, 1e-9) - 1, lo, hi); return R * g / (1 + g) / 2 - d / 2 * np.log1p(g)
+>         q = np.maximum(1 - R / s.W[t].zz, 1e-15); g = np.clip((s.N - 1 - d - (s.N - 1) * q) / (q * np.maximum(d, 1e-9)), lo, hi); return (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * q)

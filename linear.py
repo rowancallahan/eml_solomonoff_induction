@@ -10,26 +10,26 @@ import numpy as np
 np.seterr(divide="ignore")  # log 0 = -inf: an impossible move
 from scipy.special import gammaln
 LN2, RHO, TAU = np.log(2), (.1, .3, 1., 3., 10., 30.), np.array([.01, .03, .1, .3, 1., 3., 10., 30.])
-DENSE_K = False  # True: no switch bit, the dense term is priced as the size k = p, 1 / ((p + 1) (p + 2)) (the few-term sets keep their price; S = all is then counted twice)
+def ldense(p): return -2 * np.log(p + 1.)  # log mass of the dense term = the size rule at k = p, 1 / (p + 1)^2; the few-term sets share the rest
 def logsumexp(x, axis=None):  # scipy.special.logsumexp without its overhead
     x = np.asarray(x); m = np.max(x, axis, keepdims=True); r = m + np.log(np.sum(np.exp(x - np.where(np.isfinite(m), m, 0.)), axis, keepdims=True)); return r.item() if axis is None else np.squeeze(r, axis)
+def slab(G, xy, zz, N):  # THE scale rule, for every graph: b ~ N(0, tau s2 I) on standardised columns (squared norm N), a flat, 1 / s2: log evidence at each tau of TAU up to c(N); G = X'X, xy = X'y, zz = y'y (batches allowed)
+    k = xy.shape[-1]; W = np.empty((*np.shape(zz), len(TAU), k + 1, k + 1)); W[..., :k, :k] = G[..., None, :, :]; W[..., k, :k] = W[..., :k, k] = xy[..., None, :]; W[..., k, k] = np.asarray(zz)[..., None]
+    W[..., range(k), range(k)] += 1 / TAU[:, None]; d = 2 * np.log(np.diagonal(np.linalg.cholesky(W), axis1=-2, axis2=-1)); return -(N - 1) / 2 * d[..., k] - (k * np.log(TAU) + d[..., :k].sum(-1)) / 2  # last pivot^2 = zz - R
 def lsub(k, p): return np.log(p + 2) - np.log(p + 1) - np.log((k + 1.) * (k + 2.)) - gammaln(p + 1) + gammaln(k + 1) + gammaln(p - k + 1)  # log prior of one subset of size k; sums to 1 over all 2^p
 class Linear:
     def __init__(s, X, y):
         s.N, s.p = N, p = X.shape; s.seen = {}; s.mu, s.sd, s.ym = X.mean(0), X.std(0), y.mean(); s.sd = np.where(s.sd > 0, s.sd, 1.); Z, yc = (X - s.mu) / s.sd, y - s.ym
         d, Q = np.linalg.eigh(Z @ Z.T); ok = d > 1e-9 * d[-1]; d, Q = d[ok], Q[:, ok]; A, t = Q.T @ Z, Q.T @ yc; e0 = max(yc @ yc - t @ t, 0.); s.Q, s.d, s.t, s.yc = Q, d, t, yc; s.lam = np.r_[0., np.array(RHO) * (N - 1) / d.sum()]
         s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
-        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + (-LN2 * (not DENSE_K) + (l > 0) * (DENSE_K * lsub(p, p) - np.log(len(RHO)))), {}))
+        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + (np.log1p(-np.exp(ldense(p))) if l == 0 else ldense(p) - np.log(len(RHO))), {}))
         s.gc = s.c + np.array([[l[4]] for l in s.L]); s.pk = np.r_[lsub(np.arange(p + 1.), p), -np.inf]
     def rows(s, l, S):  # Gram rows B'B[:, S], cached
         B, *_, G = s.L[l]
         for j in S: G[j] = G[j] if j in G else B.T @ B[:, j]
         return np.array([G[j] for j in S]).reshape(len(S), s.p)
     def ev(s, l, t, R, ldA, k): zz, ld = s.L[l][3:5]; return s.c + ld - (s.N - 1) / 2 * np.log(np.maximum(zz - R, 1e-12 * zz)) - (k * np.log(TAU[t]) + ldA) / 2 + s.pk[k]
-    def grid(s, S):  # exact log posterior of S at every (lam, tau): one batched Cholesky of [[A, xy], [xy', zz]]; its last pivot^2 is zz - R
-        k, a = len(S), len(s.lam); W = np.empty((a, len(TAU), k + 1, k + 1))
-        for l in range(a): BS = s.L[l][0][:, S]; W[l, :, :k, :k] = BS.T @ BS; W[l, :, k, :k] = W[l, :, :k, k] = s.L[l][1][S]; W[l, :, k, k] = s.L[l][3]
-        W[:, :, range(k), range(k)] += 1 / TAU[:, None]; d = 2 * np.log(np.diagonal(np.linalg.cholesky(W), axis1=2, axis2=3)); return s.gc - (s.N - 1) / 2 * d[..., k] - (k * np.log(TAU) + d[..., :k].sum(-1)) / 2 + s.pk[k]
+    def grid(s, S): return s.gc + slab(np.array([(B := l[0][:, S]).T @ B for l in s.L]), np.array([l[1][S] for l in s.L]), np.array([l[3] for l in s.L]), s.N) + s.pk[len(S)]  # exact log posterior of S at every (lam, tau)
     def post(s, S): k = tuple(sorted(S)); s.seen[k] = s.seen[k] if k in s.seen else s.grid(list(k)); return s.seen[k]  # grid, cached
     def proj(s, h, S):  # Gram rows, (G + 1 / tau)^-1, posterior mean of b on S
         P = s.rows(h[0], S); A = P[:, S] + np.eye(len(S)) / TAU[h[1]]; return P, A, (Ai := np.linalg.inv(A)), Ai @ s.L[h[0]][1][S]

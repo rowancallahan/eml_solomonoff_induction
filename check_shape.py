@@ -1,5 +1,5 @@
-"""Checks of the shape code (graph_eml.py). usage: python check_shape.py prior | fast   (each < 1 min; asserts only)
-prior: = lsub on linear graphs; symmetry and canonical form = brute force over slot permutations; M = number of distinct trees; the sum over an enumerated case (p = 3, depth <= 1) is at most 1, by formula and by listing sets.
+"""Checks of the shape code (graph_eml.py). usage: python check_shape.py prior | fast | scale   (each < 1 min; asserts only)
+prior: = lsub on linear graphs (up to the constants); symmetry and canonical form = brute force over slot permutations; M = number of distinct trees; the sum over an enumerated case (p = 3, depth <= 1) is at most 1, by formula and by listing sets.
 fast: the fast prior tables (pr1, pr2, nbr, tables, the deep labels) = differences of the exact prior."""
 import sys, itertools, numpy as np, graph_eml as G
 from math import lgamma
@@ -15,7 +15,7 @@ def rtree(d, p):  # random tree
     return (o, *[rtree(d - 1, p) for _ in range(2 if o in G.B else 1)])
 def prior():
     for p in (1, 2, 5): 
-        for k in range(p + 1): assert abs(G.lpset(tuple(x[:k]), p) + G.LN2 - G.lsub(k, p)) < 1e-9  # LN2: no other shape
+        for k in range(p + 1): assert abs(G.lpset(tuple(x[:k]), p) + G.LN2 - G.lsub(k, p) - np.log1p(-np.exp(G.ldense(p)))) < 1e-9  # LN2: no other shape; ldense: the dense term's share
     T = [G.canon(rtree(3, 4)) for _ in range(4000)]; A, B = {}, {}
     for e in T: h, d, a = G.shape(e); b, d2, a2 = brute(e); assert (d, a) == (d2, a2), e; assert A.setdefault(h, b) == b and B.setdefault(b, h) == h, e
     print("shape = brute force on", len(set(T)), "trees,", len(A), "shapes")
@@ -48,4 +48,20 @@ def fast():
             t = G.table(m, st); I = np.argsort(t.pen - t.gain, kind="stable")[:5]
             for i in I: assert np.isfinite(t.gain[i]) and abs(t.pen[i] - st.lpr + m.lprior(0, tuple(e for e, _ in G.build(t, i)))) < 1e-6
         print("p", p, "pool", len(pool), "shapes", len(m.F))
+def scale():
+    """One scale rule: linear graph = linear part = multivariate t density; the tangent (Laplace) version against numerical integration over (a, b) for one root under the exp output (s2 in closed form)."""
+    import linear as L; from math import log, pi
+    r = np.random.default_rng(1); w = 0
+    for N, p, sn in ((30, 5, .001), (100, 4, .01), (300, 8, 1.), (1000, 6, .1), (50, 200, .5)):
+        X = r.uniform(.2, 3, (N, p)) @ (np.eye(p) + .5 * r.random((p, p)) / p); y = 5 + X[:, 0] - 2 * X[:, 1] + sn * r.standard_normal(N); m = G.Model(X, y); li = L.Linear(X, y)
+        for k in range(5): S = sorted(r.choice(p, k, replace=False).tolist()); w = max(w, abs(m.state(0, [(("x", j), ()) for j in S]).lp + G.LN2 * (1 + np.log2(1.25)) - float(L.logsumexp(li.post(S)[0]))))
+        if N > 100: continue
+        S = [0, 1]; Q = np.linalg.qr(np.c_[np.ones(N), np.eye(N)[:, 1:]])[0][:, 1:]; Z = (X[:, S] - X[:, S].mean(0)) / X[:, S].std(0); z, n = Q.T @ y, N - 1; V = [np.eye(n) + t * (Q.T @ Z) @ (Q.T @ Z).T for t in L.TAU]
+        ev = [lgamma(n / 2) - n / 2 * log(pi) - np.linalg.slogdet(v)[1] / 2 - n / 2 * np.log(z @ np.linalg.solve(v, z)) - log(N) / 2 - log(len(V)) for v in V]; assert abs(m.state(0, [(x[0], ()), (x[1], ())]).lev - G.logsumexp(ev)) < 1e-6
+    assert w < 1e-8; print("graph = linear part, worst difference", w)
+    for N, sn in ((50, .05), (100, .5), (100, 1.5), (300, 3.)):
+        X = r.uniform(.2, 3, (N, 1)); y = np.exp(.5 + .7 * X[:, 0]) + sn * r.standard_normal(N); m = G.Model(X, y); st = m.state(1, [(x[0], ())]); _, v, J = m.fit(1, (x[0],), np.zeros(0)); J = -J; q = J[:, 0] / np.linalg.norm(J[:, 0]); C = J[:, 1] - q * (q @ J[:, 1]); c = np.sqrt(C @ C / N)  # C / c: the standardised tangent column
+        e = m.res(1, v[0] + v[1] * X[:, 0]); s2 = e @ e / N; cov = np.linalg.inv(J.T @ J) * s2; Lc = np.linalg.cholesky(cov); u = np.linspace(-9, 9, 181); A, B_ = np.meshgrid(u, u, indexing="ij"); T = np.array(v)[:, None] + Lc @ np.array([A.ravel(), B_.ravel()]); rss = ((y[:, None] - np.exp(T[0] + T[1] * X[:, :1])) ** 2).sum(0)
+        k = (N + 1) / 2; lt = [G.logsumexp(lgamma(k) - k * log(pi) - .5 * log(t) + log(c) - k * np.log(rss + (c * T[1]) ** 2 / t)) for t in L.TAU]  # c b ~ N(0, tau s2), da |Ja| / sqrt N, ds2 / s2
+        num = float(G.logsumexp(np.array(lt))) - log(len(L.TAU)) + 2 * log(u[1] - u[0]) + log(np.linalg.det(Lc)) + log(np.linalg.norm(J[:, 0]) / np.sqrt(N)); assert abs(num - st.lev) < 1, (num, st.lev); print("exp output, N", N, "noise sd", sn, "tangent", round(st.lev, 2), "integral", round(num, 2))
 if __name__ == "__main__": globals()[sys.argv[1]]()

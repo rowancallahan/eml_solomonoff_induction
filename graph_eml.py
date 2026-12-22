@@ -5,13 +5,13 @@
   Prior (shape code): S is a set of shapes, a shape = a tree with its inputs blanked out. m shapes: m! 2^-(m + 1), each paid once at 2^-bits(skeleton); then its number of copies, P(n) ~ 1 / (n (n + 1));
   then which inputs fill them, 1 / C(M, n), M = p! / (p - d)! / symmetry for d slots (shapes with free constants: multisets). The shape x is always there with n >= 0: 1 / ((k + 1) (k + 2) C(p, k)), linear.py. 2 bits for top.
   Noise is SET per run: normal N(mu, sigma) | lognormal LogN(ln mu, sigma) | poisson Poisson(mu).
-  Evidence: a, b, sigma collapsed under Zellner's g-prior (g = N) in closed form when the mean is linear (normal + top 0, lognormal + top 1);
-  otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
+  Evidence: a, b, sigma collapsed in closed form when the mean is linear (normal + top 0, lognormal + top 1): b ~ N(0, tau sigma^2) on standardised roots, tau averaged over a grid (linear.slab, the same for every graph);
+  otherwise Gauss-Newton (LM) from a working-LS start, then the same formula on the tangent at the mode; 1/2 log(1 + N) per free constant inside a tree.
 Inference (MH on this exact target; fast scores only build proposals and starts): informed add / delete / swap over a screened pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() = adaptive depth with early stop. notes/graph_v2.md, notes/fast_path.md."""
 import numpy as np, functools, time; from collections import Counter; from math import log, lgamma, comb, perm; from types import SimpleNamespace as NS; from fractions import Fraction; from itertools import product
 from scipy.optimize import least_squares, minimize; from scipy.special import xlogy, gammaln, betaln, logsumexp
-from linear import lsub, fit as linear_fit
+from linear import lsub, ldense, slab, TAU, fit as linear_fit
 np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
@@ -50,7 +50,7 @@ def lset(n, M, fr, b):  # log prior of n copies of one shape: b bits once, 1 / (
 def lset1(e, n, p): h, d, a = shape(e); return lset(n, nfill(d, a, p), nth(e) > 0, sbits(h))
 def lnum(m): return gammaln(m + 1.) - LN2 * (m + 1)  # m different shapes
 def lpset(trees, p):  # log prior of a set of roots
-    g = Counter(shape(e)[0] for e in trees if e[0] != "x"); one = {shape(e)[0]: e for e in trees}; return lsub(len(trees) - sum(g.values()), p) + lnum(len(g)) + sum(float(lset1(one[h], n, p)) for h, n in g.items())
+    g = Counter(shape(e)[0] for e in trees if e[0] != "x"); one = {shape(e)[0]: e for e in trees}; return np.log1p(-np.exp(ldense(p))) + lsub(len(trees) - sum(g.values()), p) + lnum(len(g)) + sum(float(lset1(one[h], n, p)) for h, n in g.items())
 def bits(trees, p): return -lpset(trees, p) / LN2
 def price(e, p): return (np.log(3 * p) if e[0] == "x" else LN2 - float(lset1(e, 1, p))) / LN2  # bits of one more root of a new shape
 def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
@@ -128,9 +128,12 @@ class Model:
         mu = np.exp(np.minimum(eta, 700)) if top else eta
         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
         return np.where(np.isfinite(r), r, s.big)
-    def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
-        if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
-        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+    def lev(s, top, r, J, v, K):
+        """log evidence at the mode v = (a, b, theta): r = residuals, J = their Jacobian. The mean is replaced by its tangent there (exact if it is linear), so one regression of t = r - J_b b on J_b given a, under the one
+        scale rule (linear.slab); each constant inside a tree costs 1/2 log(1 + N) (unit information). Poisson: the same with s2 = 1."""
+        q = J[:, 0] / np.linalg.norm(J[:, 0]); C = -J[:, 1:1 + K]; t = r + C @ v[1:1 + K]; t = t - q * (q @ t); C = C - np.outer(q, q @ C); C = C / np.sqrt((C * C).mean(0)); n = len(v) - 1 - K; c = s.c0 - n / 2 * np.log1p(s.N) - np.log(len(TAU))
+        if s.noise == "poisson": A = C.T @ C + np.eye(K) / TAU[:, None, None]; x = C.T @ t; return c - np.log(s.N) / 2 + float(logsumexp(-(t @ t - np.linalg.solve(A, np.tile(x, (len(TAU), 1))[..., None])[..., 0] @ x) / 2 - (K * np.log(TAU) + np.linalg.slogdet(A)[1]) / 2))
+        return c + (s.N - 1) / 2 * np.log(s.zz) + float(logsumexp(slab(C.T @ C, C.T @ t, t @ t, s.N)))
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
     def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
         K, n = len(trees), len(th0); nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0); own = np.repeat(range(K), nt); at = [np.array(th0, float)]
@@ -142,14 +145,14 @@ class Model:
             return D
         f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
         def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one evaluation of its own tree per free constant
-            c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
+            c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = np.full(s.N, -1.) if (s.noise, top) in (("normal", 0), ("lognormal", 1)) else (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
             for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, 1 + k].copy(); D[:, 1 + k] = ev(trees[k], s.X, iter(t2)); J[:, 1 + K + i] = g * (D @ c - eta) / hi; D[:, 1 + k] = d
             return J
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(top, rr, J, v, K) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees): return lpset(trees, s.p) - LN2 * (2 * top + np.log2(1.25))  # top: 4/5 and 1/5
     def cnt(s, trees):  # copies of every pool shape (0: x), and the number of different shapes besides x
         n = np.zeros(len(s.F), int); [np.add.at(n, s.hix[h], 1) for h in (shape(e)[0] for e in trees) if h in s.hix]; return n, len({shape(e)[0] for e in trees if e[0] != "x"})
@@ -184,9 +187,10 @@ class Model:
             if best is st: return st
             st = best
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
-    def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
-        if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
-        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+    def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R: g-prior at its best g = N tau within the grid
+        d = np.asarray(d, float); lo, hi = s.N * TAU[0], s.N * TAU[-1]
+        if s.noise == "poisson": g = np.clip(R / np.maximum(d, 1e-9) - 1, lo, hi); return R * g / (1 + g) / 2 - d / 2 * np.log1p(g)
+        q = np.maximum(1 - R / s.W[t].zz, 1e-15); g = np.clip((s.N - 1 - d - (s.N - 1) * q) / (q * np.maximum(d, 1e-9)), lo, hi); return (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * q)
     def build(s, vs=None, level=None, keep=None, T=600, res=(), lite=False):  # res: extra residuals to screen against (stage 2: the chains' current fits); lite: pool + Grams only
         if time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
@@ -447,7 +451,8 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, **kw):
     -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None.
     budget: wall-clock seconds; it cuts the non-linear search only (the linear fit has its own work limit)"""
     if noise != "normal": m, tr = search(X, y, noise, chains, seed, budget, **kw); m.linear = m.beta = None; return m, tr
-    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in f["support"]]
+    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in f["support"]]; q = m.state(0, [(("x", int(j)), ()) for j in f["S"]]); lin = float(logsumexp(f["m"].post(f["S"])[0])) - LN2 * (1 + np.log2(1.25))
+    assert q.lev == -INF or abs(q.lp - lin) < 1e-9 * max(1, abs(lin)), (q.lp, lin)  # one model: a linear equation scores the same as a graph and in the linear part
     if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, budget - (time.time() - t0), **kw)
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
     nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["logZ"] -= LN2 * (1 + np.log2(1.25)); f["odds"] = f["logZ"] - (logsumexp(nl) if nl else -INF)  # no other shape, top 0

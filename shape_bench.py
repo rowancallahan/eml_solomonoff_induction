@@ -48,7 +48,7 @@ def go(a):
     arm, s, c, k, ref, F = a; t = time.time(); p = subprocess.run(["bash", "-c", f'ulimit -v 7000000; exec timeout -s KILL {int(1.5 * ref * F + 60)} "$@"', "_", sys.executable, "shape_bench.py", "one", s, c, str(k), str(ref), str(F), "3.5"], capture_output=True, text=True, cwd=arm)
     return dict(arm=os.path.basename(arm.rstrip("/")), suite=s, case=c, seed=k, ref=ref, host=F) | (json.loads(p.stdout.splitlines()[-1]) if p.returncode == 0 else dict(status="oom" if "Memory" in p.stderr else "timeout" if p.returncode in (124, 137, -9) else "crash: " + p.stderr[-400:], secs=round((time.time() - t) / F, 1), mse=1., mae=1., right=False))
 def run(out, suites, arms, ref, F):
-    done = {(r["arm"], r["suite"], r["case"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); J = [(s, *j) for s in suites.split(",") for j in runs(s)]; J = [J[i] for i in np.random.default_rng(0).permutation(len(J))]  # random order: every prefix is a fair sample
+    done = {(r["arm"], r["suite"], r["case"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); J = [(s, *j) for s in suites.split(",") for j in runs(s)]; J = [J[i] for i in np.random.default_rng(0).permutation(len(J))][:int(os.environ.get("LIMIT", 10 ** 6))]  # random order: every prefix is a fair sample
     J = [(a, *j, float(ref), float(F)) for j in J for a in arms.split(",") if (os.path.basename(a), *j) not in done]; print(len(J), "runs", flush=True)
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(out, "a") as f:
         for r in P.imap_unordered(go, J, chunksize=1): f.write(json.dumps(r) + "\n"); f.flush()
