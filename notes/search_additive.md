@@ -74,3 +74,10 @@ Classic: 6 gained (Planck 4, competitive inhibition 2), 2 lost (logistic 5% seed
 - For p > 12 the screen only sees the inputs the shallow stage kept.
 
 Rows: `results/search_additive_{variants,fair_term,fair_term_diag,common,common_v2,checks,sanity,odd,classic}.jsonl`. In `fair_term`, 37 of the 40 seed-0 rows are from B2 before it was shortened; the 3 rerun with the final code gave the same formula and lp.
+
+# Combined version starts here
+From this commit on, `search-additive` holds the combined version: factor screen (f438a70) + speed 0de6748 (deadline `budget=`, memory cap `max_gb=8`). The score of a graph is the same in all three. f438a70 is the factor screen alone; every number above is from it.
+- No deadline: the same formula and lp as f438a70 on 4 of 4 fair_term runs (33, 45, 48, 105).
+- `budget=60`, one noise model: an answer on 5 of 5 draws that had none before (sim_rand 1000, 1006, 1032, 1102, rand_classic 61008), in 60-67 s and at most 1.5 GB. None of the five is the true formula.
+- `kernelcheck`, `mixcheck`, `deepcheck` pass without a deadline. `deepcheck` needed one stale cache call removed.
+- Not done yet: the suites at 120 s and 600 s, the merged-mass line, the linear part, the split into model.py / infer.py, the ablation, the fresh draws.
