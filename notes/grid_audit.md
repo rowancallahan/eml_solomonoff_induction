@@ -259,7 +259,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | pysr_600 | 41 / 4 / 1 | 39 | 31 / 3 / 0 | 27 |
 | pysr_600_pick | none yet | - | 31 / 6 / 0 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 | 20 | 18 / 3 / 1 of 29 | 18 |
+| bms_600 | 28 / 4 / 2 | 20 | 19 / 3 / 1 of 30 | 19 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -287,6 +287,12 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - Our grade: 33 of 54 right, 4 nearly; PySR 41 (4:12, p 0.077, level), BMS 28 (9:4) and Operon 27 (12:6), both level. PySR has the most right answers. The old v2 had 33 as well (2:2).
 - Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. The same false pass on this problem is in v2_600 (33, so 32) and in v2_new_600 at 1% noise (10, so 9); BMS at 1% has one too (feynman_III_10_19). The tables keep the stored official counts. Three rows go the other way: the same function as the truth, written differently.
 - Time: ours used at most 92% of 600 reference seconds; the speed of the packages' host was not measured.
+
+## SRBench: rows lost in the check
+`solved()` in srbench.py blocks for ever if its sympy process dies; the model is then lost and the row says "hard timeout" (found by the gplearn runner). A fit that runs over says "budget exceeded" instead. Suspect rows at 600 s: PySR clean feynman_I_6_2b, PySR 1% strogatz_bacres1 and feynman_test_20, BMS clean strogatz_shearflow1; none of ours. They count as "unknown" in the leads until they are rerun. **If PySR has I_6_2b right, `combined` is behind PySR on the clean level (3:12, p 0.035) instead of level (4:12, p 0.077).**
+
+## SRBench: overlap with the 40 tuning laws
+5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 36 (4:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7).
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
@@ -529,14 +535,14 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | v2_new | sissopp | ahead (6:0, p 0.031) | ahead (-0.98 [-1, -0.95]) | ahead (-0.87 [-1, -0.65]) |
 | random:p>=50,N=200 | v2_new | sissopp | ahead (12:0, p 0.00049) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
 | random:p>=50,N=1000 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
-| srbench0 | v2_600 | bms_600 | level (9:4, p 0.27) | - | - |
+| srbench0 | v2_600 | bms_600 | level (9:5, p 0.42) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
-| srbench0 | v2_600 | pysr_600 | level (3:11, p 0.057) | - | - |
-| srbench0 | combined_600 | bms_600 | level (9:4, p 0.27) | - | - |
+| srbench0 | v2_600 | pysr_600 | unknown (2:11, p 0.022) | - | - |
+| srbench0 | combined_600 | bms_600 | level (9:5, p 0.42) | - | - |
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
-| srbench0 | combined_600 | pysr_600 | level (4:12, p 0.077) | - | - |
-| srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
-| srbench1 | v2_new_600 | pysr_600_pick | level (7:7, p 1) | - | - |
+| srbench0 | combined_600 | pysr_600 | unknown (3:12, p 0.035) | - | - |
+| srbench1 | v2_new_600 | pysr_600 | level (7:9, p 0.8) | - | - |
+| srbench1 | v2_new_600 | pysr_600_pick | level (7:9, p 0.8) | - | - |
 | wide | combined | bms | ahead (18:1, p 0.047) | level (-0.00037 [-0.00099, 9e-06]) | level (-0.011 [-0.029, 0.00019]) |
 | wide | combined | pysr | ahead (27:1, p 0.0012) | ahead (-0.003 [-0.0074, -7.3e-05]) | level (-0.0012 [-0.0043, 0.00096]) |
 | wide | combined | pysr_pick | ahead (33:2, p 0.00043) | ahead (-0.00086 [-0.0022, -3e-06]) | ahead (-0.013 [-0.033, -0.00094]) |
@@ -556,6 +562,8 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | real_120s | v2_new | pysr | - | ahead (-0.079 [-0.15, -0.014]) | level (0.038 [-0.085, 0.17]) |
 | real_120s | combined | pysr_pick | - | level (-0.051 [-0.1, 0.0058]) | level (-0.0011 [-0.096, 0.089]) |
 | real_120s | v2_new | pysr_pick | - | level (-0.037 [-0.092, 0.017]) | level (0.072 [-0.059, 0.2]) |
+| real_120s | combined | bms | - | ahead (-0.063 [-0.11, -0.0074]) | level (-0.05 [-0.14, 0.04]) |
+| real_120s | v2_new | bms | - | level (-0.049 [-0.097, 0.003]) | level (0.023 [-0.1, 0.15]) |
 
 ### Random suite, right answers by part (120 s; in brackets: truth somewhere on the front)
 | part | n | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | susier_Lp | susier_pairs | boom | lasso |

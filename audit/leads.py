@@ -41,7 +41,7 @@ def main():
     for r in J("audit_rows"): V[r["suite"], r["method"]][r["case"].split("|")[0] if r["suite"] == "random" else r["case"], r["seed"]] = r
     N = {s: len(V[s, "v2"]) for s, m in V if m == "v2"}; full = lambda s, m: len(V.get((s, m), ())) == N[s]
     ok = lambda r: bool(r["right"]) and (r["method"] not in ("v2", "v2_new", "combined") or r["secs"] <= 121)
-    lost = lambda r: r["status"] == "ok" and r["nearly"] is None and not r["right"]  # equation cut: right is not known
+    lost = lambda r: r["status"] == "lost" or r["status"] == "ok" and r["nearly"] is None and not r["right"]  # equation cut: right is not known
     info = lambda s, a, b: dict(setup=(C.get((s if s != "linreg" else "linreg_interaction", b)) or {}).get("setup"), setup_ours=(C.get((s if s != "linreg" else "linreg_interaction", a)) or {}).get("setup"))
     pairs = [(s, a, b) for s in N for a in OURS for q, b in list(V) if q == s and (b not in OURS or (a, b) == ("combined", "v2_new")) and full(s, a) and full(s, b) and a.endswith("_600") == ("_600" in b)]
     F = {k: (r["fam"], r["p"], r["N"]) for k, r in V["random", "v2"].items()}; P = {f"random:{f}": (lambda q, f=f: q[0] == f) for f in sorted({q[0] for q in F.values()})} | {"random:linear": lambda q: q[0] in ("sparse_lin", "lin_odd"), "random:p>=50": lambda q: q[1] >= 50} | {f"random:p>=50,N={n}": (lambda q, n=n: q[1] >= 50 and q[2] == n) for n in (50, 200, 1000)}

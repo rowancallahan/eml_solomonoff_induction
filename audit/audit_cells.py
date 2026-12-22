@@ -136,8 +136,8 @@ def linrows():  # one row per method, case, seed: earlier sources win, failed re
 def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus the runs already solved at 120 s (they were not repeated)
     import srbench as S; L = {}; yield_ = []; ok = lambda r: r["problem"] in S.SUBSET and r["seed"] == 0 and r["method"] in ("v2b", "operon", "bms", "gplearn", "pysr"); assert len(S.SUBSET) == 54
     for f in ("srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001", "srb_bms600_n001", "srb_run"):
-        for r in filter(ok, show("srbench", f)):
-            m = r["method"].replace("v2b", "v2"); s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; m2 = m + "_600" * (r["budget"] > 120); q = dict(r, expr=r.get("model"), exact=r["solved"], status="error" if "error" in r else "ok"); L.setdefault((m2, s, r["problem"]), (q, f"srbench:{f}"))
+        for r in sorted(filter(ok, show("srbench", f)), key=lambda r: r.get("error") == "hard timeout"):  # a rerun beats a lost row
+            m = r["method"].replace("v2b", "v2"); s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; m2 = m + "_600" * (r["budget"] > 120); q = dict(r, expr=r.get("model"), exact=r["solved"], status="lost" if r.get("error") == "hard timeout" else "error" if "error" in r else "ok"); L.setdefault((m2, s, r["problem"]), (q, f"srbench:{f}"))
             if m == "v2" and f == "srb_run" and s == "srbench0" and r["solved"]: L.setdefault(("v2_600", s, r["problem"]), (q, f"srbench:{f}"))
     for s in SR:  # PySR at 120 reference seconds, with fronts, once complete
         B = [b for b in subprocess.run(["git", "for-each-ref", "--format=%(refname:lstrip=3)", "refs/remotes/origin"], capture_output=True, text=True, check=True).stdout.split() if b != "HEAD" and "holdout" not in b and f"results/grid_pysr_{s}.jsonl" in has(b)]  # the runner's branch is not fixed

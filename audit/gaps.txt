@@ -27,7 +27,7 @@ autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
 autofeat: poisson: 1 equations cut
 autofeat: classic: 40 equations cut
-autofeat: linreg: 40/60
+autofeat: linreg: 42/60
 autofeat: srbench0: 37 equations cut
 autofeat: srbench1: 33 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals
