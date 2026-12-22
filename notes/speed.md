@@ -236,7 +236,7 @@ p > n (`tools_speed/big_p.py`, c1678ad, max_gb 6, `results/speed/bigp/`): no fai
 ## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
 
 Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.
-v2 31 of 54 (PySR 600 s: 39); both 28; v2 only 3 (III.10.19, I.6.2b, barmag1); PySR only 11. No run without an answer, none non-finite; R2 > .999: 46; median 93 reference s, longest 552, 4 runs over 500 s; peak RSS 2.4 GB.
+v2 30 of 54 (PySR 600 s: 39); both 27; v2 only 3 (III.10.19, I.6.2b, barmag1); PySR only 12. (The stored `solved` flags give 31: feynman_test_1 is a false pass of the SRBench check, found by the audit: rounding turns 1 / 149551 into 0, so the difference simplifies to 0.) No run without an answer, none non-finite; R2 > .999: 46; median 93 reference s, longest 552, 4 runs over 500 s; peak RSS 2.4 GB.
 PySR solves, v2 does not:
 | problem | v2 after (ref s) | r2 | cause |
 |---|---|---|---|
@@ -250,6 +250,7 @@ PySR solves, v2 does not:
 | bacres1, bacres2 x y / (.5 x^2 + 1) | 12, 37 | .99998, .99996 | prior / score: div(x2, c + x1) is shorter and nearly as good on this range; stops in 12-37 s |
 | predprey1 | 58 | .9996 | search: seed-dependent (6 of 10 chain seeds solve it) |
 | shearflow1 cos x cot y | 41 | .9996 | grammar: no tan / cot; needs div(cos, sin) inside a product |
+| test_1 Rutherford 1 / sin^4(t / 2) | - | .99999 | form: log link with sqrt(t) + t in place of -4 ln sin(t / 2); off by up to 1.2 % |
 Only test_18 is limited by time; the others stop on their own with the wrong structure.
 
 ## 7. Future work (measured, not done)
