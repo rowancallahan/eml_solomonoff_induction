@@ -214,10 +214,10 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 56 of 102 | 17 | 23 | 39 | 31 |
+| random | pysr_600 | 64 of 102 | 18 | 26 | 42 | 32 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
-| srbench1 | pysr_600 | 50 of 54 | 29 | 29 | 0 | 21 |
+| srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
 | srbench1 | pysr | 54 of 54 | 30 | 31 | 0 | 21 |
 | wide | pysr | 108 of 108 | 75 | 70 | 93 | 96 |
 
@@ -259,17 +259,17 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | combined_600 | 33 / 4 / 0 | 31 | none yet | - |
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
-| pysr_600 | 30 / 5 / 0 of 43 | 29 | 29 / 3 / 0 of 50 | 25 |
-| pysr_600_pick | none yet | - | 29 / 6 / 0 of 50 | - |
+| pysr_600 | 40 / 5 / 1 | 39 | 31 / 3 / 0 | 27 |
+| pysr_600_pick | none yet | - | 31 / 6 / 0 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 of 53 | 20 | 19 / 3 / 1 of 34 | 19 |
+| bms_600 | 28 / 4 / 2 of 53 | 20 | 28 / 4 / 1 | 22 |
 | pysr | 37 / 5 / 0 | 36 | 30 / 3 / 0 | 26 |
 | pysr_pick | 36 / 5 / 0 | 36 | 31 / 5 / 0 | 26 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
 | sissopp | 13 / 3 / 0 | - | 9 / 2 / 3 | - |
-| gplearn | 7 / 0 / 0 of 52 | 6 | 6 / 0 / 0 of 53 | 5 |
+| gplearn | 7 / 0 / 0 | 6 | 6 / 0 / 0 | 5 |
 
 - The official check rounds constants to 3 decimals and so rejects correct answers: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. It rejects 11 (clean) and 15 (1% noise) right answers of Operon, 0 and 14 of v2 at 120 s. It also accepts two wrong ones.
 - Best method per suite and 12 random nearly rows: `audit/nearly_report.txt`.
@@ -284,12 +284,12 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
 `v2_new_600` in the tables. Same rows and noise draw as the packages (loader code is the same).
-- Our grade: 31 of 54 right, 3 nearly; the same 31 as the runner's "exact structure". PySR, complete: also 31 (7:7). On the 28 problems BMS has: 19 and 17 (3:1). Both level. Operon has no 600 s run at 1% noise.
-- **Official check: 10 for ours (9 without the false pass on feynman_test_1, see above), 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS on its 28 problems 0:12, p < 0.001. That is a real difference in the answer, so show the official count next to ours.
+- Our grade: 31 of 54 right, 3 nearly; PySR 31 with either pick (7:7), BMS 28 (7:4, p 0.55): level. Official: 10 against PySR 27 (1:18, p 0.0001) and BMS 22 (1:13, p 0.002): BEHIND both. Reason as at 120 s: leftover constants and exponents near an integer. All three columns complete, PySR with the 6 reruns. Operon has no 600 s run at 1% noise yet.
+- **Official check: 10 for ours (9 without the false pass on feynman_test_1, see above), 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS 1:13, p 0.002. That is a real difference in the answer, so show the official count next to ours.
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
 ## SRBench, clean, 600 s: `combined`
-- Our grade: 33 of 54 right, 4 nearly; PySR 41 (4:12, p 0.077, level), BMS 28 (9:4) and Operon 27 (12:6), both level. PySR has the most right answers. The old v2 had 33 as well (2:2).
+- Our grade: 33 of 54 right, 4 nearly; PySR 40 (5:12, p 0.14, level), Operon 27 (12:6, old pick) and BMS 28 on 53 (9:4), both level. Official: 31 against PySR 39 (3:11, p 0.057, level, just); without our false pass on feynman_test_1 it is 30 against 39 (3:12, p 0.035, BEHIND), BMS 20 on 53 (14:3, p 0.013, ahead), Operon 14 (17:0, old pick). PySR has the most right answers. PySR includes the 13 reruns: feynman_I_6_2b is not solved; strogatz_barmag1 found another equation and is now wrong (41 -> 40). BMS shearflow1 is still to be repeated. The old v2 had 33 as well (2:2).
 - Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. The same false pass on this problem is in v2_600 (33, so 32) and in v2_new_600 at 1% noise (10, so 9); BMS at 1% has one too (feynman_III_10_19). The tables keep the stored official counts. Three rows go the other way: the same function as the truth, written differently.
 - Time: ours used at most 92% of 600 reference seconds; the speed of the packages' host was not measured.
 
@@ -303,7 +303,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - 120 s: at 1% the runner dropped its 6 affected rows itself; the clean level has no timed-out check so far.
 
 ## SRBench: overlap with the 40 tuning laws
-5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 36 (4:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7).
+5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
 
 ## Random at 600 s
 `audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. PySR lin_odd has no fronts yet, so only its default pick is judged there. v2 was never run at 600 s on this suite; its column had up to 300 s.
@@ -580,12 +580,17 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | - | - |
 | srbench0 | combined | sissopp | ahead (20:0, p 0) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | v2_600 | pysr_600 | level (4:11, p 0.12) | - | - |
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | combined_600 | pysr_600 | level (5:12, p 0.14) | - | - |
 | srbench1 | combined | bms | ahead (8:1, p 0.039) | - | - |
 | srbench1 | combined | operon | level (11:5, p 0.21) | - | - |
 | srbench1 | combined | pysr | level (5:7, p 0.77) | - | - |
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | - | - |
 | srbench1 | combined | sissopp | ahead (20:1, p 2e-05) | - | - |
+| srbench1 | v2_new_600 | bms_600 | level (7:4, p 0.55) | - | - |
+| srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
+| srbench1 | v2_new_600 | pysr_600_pick | level (7:7, p 1) | - | - |
 | wide | combined | bms | ahead (17:1, p 0.047) | level (-0.00038 [-0.0011, 2.5e-05]) | level (-0.019 [-0.048, 0.00068]) |
 | wide | combined | operon | ahead (45:0, p 3e-05) | ahead (-0.0058 [-0.017, -1.1e-05]) | ahead (-0.023 [-0.045, -0.0061]) |
 | wide | combined | pysr | ahead (27:1, p 0.0012) | ahead (-0.003 [-0.0074, -7.3e-05]) | level (-0.0012 [-0.0043, 0.00096]) |
