@@ -115,10 +115,11 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
             Q = show("additive-regress", f"grid_v2new_{s}"); V |= {(s, r["case"], r["seed"]): (r, f"additive-regress:grid_v2new_{s}") for r in Q}; assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s]
     for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/anytime/noanswer31_ref120.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()): V.setdefault((r["suite"], r["case"], r["seed"]), (r, "speed:anytime"))
     for s in GRID + ["linreg"]:  # combined version = v2_new + factor screen
-        if f"results/grid_combined_{s}.jsonl" in has("search-additive"):
-            Q = show("search-additive", f"grid_combined_{s}"); assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s] and {r["mode"] for r in Q} == {"main"}
+        b = {"wide": "noise"}.get(s, "search-additive")
+        if f"results/grid_combined_{s}.jsonl" in has(b):
+            Q = show(b, f"grid_combined_{s}"); assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s] and {r["mode"] for r in Q} == {"main"}
             for r in Q:
-                if "ModuleNotFoundError" not in r["status"]: yield "combined", s, r["case"], r["seed"], r, f"search-additive:grid_combined_{s}"
+                if "ModuleNotFoundError" not in r["status"]: yield "combined", s, r["case"], r["seed"], r, f"{b}:grid_combined_{s}"
     for (s, c, k), (r, w) in V.items(): yield "v2_new", s, c, k, dict(r, expr=r["expr"] if "constants" in r else r["key"]), w
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):

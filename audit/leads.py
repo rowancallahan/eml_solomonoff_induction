@@ -56,7 +56,7 @@ def main():
             M[s, "v2_new"] = {k: dict(n.get(k) or x.get(k) or v[k], copied=k not in n and k not in x) for k in v}
     seen = subprocess.run(["git", "-C", H, "ls-tree", "--name-only", "origin/search-additive", "results/"], capture_output=True, text=True, check=True).stdout; one_ = lambda r: late(dict(r, mse_in=1. if r["mse_in"] is None else r["mse_in"], mse_ex=1. if r["mse_ex"] is None else r["mse_ex"], status="ok"))  # no answer or not finite: error 1
     for s in N:
-        if f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/search-additive:results/grid_combined_{s}.jsonl") if "ModuleNotFoundError" not in r["status"]}
+        if s == "wide" or f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/{dict(wide='noise').get(s, 'search-additive')}:results/grid_combined_{s}.jsonl") if "ModuleNotFoundError" not in r["status"]}
     for (s, b), Q in list(M.items()):
         if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or s.startswith("srbench"): continue
         for a in ("combined", "v2_new", "v2") if b != "v2_new" else ("combined",):
@@ -71,6 +71,6 @@ def main():
         for a in ("combined", "v2new", "v2") if b != "v2new" else ("combined",):
             A = R.get((c, t, a), {})
             if b not in ("v2", "combined") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
-    for r in out: r["few_laws"] = r["laws"] < 10; r["tuned_on"] = r["method"] == "combined" and r["suite"] == "fair_term"  # the factor screen was designed and selected on these 40 laws
+    for r in out: r["few_laws"] = r["laws"] < 10; r["tuned_on"] = r["method"] == "combined" and r["suite"] == "fair_term"; r["tuned_overlap"] = {"fair_term": "used for tuning", "classic": "all 40 laws", "wide": "10 of 18 laws", "new_forms": "2 of 40 laws"}.get(r["suite"]) if r["method"] == "combined" else None  # the factor screen was designed and selected on these 40 laws
     open(f"{H}/results/audit_leads.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in out)); print(len(out), "pairs", collections.Counter((r["measure"], r["verdict"]) for r in out if r["method"] == "v2_new"))
 if __name__ == "__main__": main()
