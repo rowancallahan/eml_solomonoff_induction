@@ -3,7 +3,7 @@ import json, collections, numpy as np
 import bench_rand as BR, rand_base as B
 S = B.subset(); R = [json.loads(l) for l in open("results/rand_base.jsonl")]; M = collections.defaultdict(dict)
 for r in R:
-    if r["suite"] != "one_term": M[r["method"]][r["suite"], r["seed"]] = r
+    if (r["suite"], r["seed"]) in {(q["suite"], q["seed"]) for q in S}: M[r["method"]][r["suite"], r["seed"]] = r
 def v2(r):  # strict with the corrected root count; v2 seconds = every fit that was run (two when y > 0 under a normal / lognormal fit), an upper bound
     if r.get("status"): return dict(strict=False, numeric=False, secs=300)
     ex = r["fam"] == "mult_log" and r["rule_maxerr"] is not None and r["rule_maxerr"] < 1e-6 and r["rule_key"].startswith("exp: ") and r["rule_K"] <= BR.nroots(r["terms"], 1)

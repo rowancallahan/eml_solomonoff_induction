@@ -141,8 +141,8 @@ PySR 2.7.3 (+ - * / exp log sqrt square sin cos, maxsize 30, serial, squared err
 | new_forms | 70 | 56 | 56 (median 21 s, p90 47 s) | 47 | 50 | 14 / 5 |
 | fair_term | 40 | 16 | 15 (median 32 s, p90 72 s) | 17 | 17 | 3 / 4 |
 
-- **New forms are not harder in general.** PySR: 54/80 = 68% on the classic list, 47/70 = 67% on the new forms. v2: 89% -> 80%. So v2's lead over PySR falls from 21 to 13 points off its own list. That is the size of its home advantage here, with wide error bars (one noise seed).
-- **With the fair added term v2's lead is gone: 16 vs 17 of 40.** On the same laws at 5% noise without the term, v2 has 34 and PySR 24. v2 loses 18, PySR 7. The term makes the problem harder for both, but more than half of v2's extra loss is v2's own.
+- **New forms are not harder in general.** PySR: 54/80 = 68% on the classic list, 47/70 = 67% on the new forms. v2: 89% -> 80%. So v2's lead over PySR falls from 21 to 13 points off its own list. The change in the lead is -8 points, 90% interval [-24, 7] resampling forms: compatible with no home advantage at all.
+- **With the fair added term v2's lead is gone: 16 vs 17 of 40.** On the same laws at 5% noise without the term, v2 has 34 and PySR 24. v2 loses 18, PySR 7. The difference between the two losses is 28 points, 90% interval [10, 45] resampling laws. The term makes the problem harder for both, but most of v2's loss is its own weakness.
 - v2's classic rows have no wall time and come from another machine, so its 60 s count there is approximate.
 
 ### 102 random draws (17 per function family, well-specified noise)
