@@ -6,9 +6,13 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, glob, signal, threading, resource, shutil, subprocess, tempfile, itertools, multiprocessing.pool, numpy as np, sympy as sp
 import bl_grid as B, rand_base as RB
+from sympy.printing.str import StrPrinter
+class Full(StrPrinter):  # floats at round-trip precision, equations never cut
+    def _print_Float(self, e): return repr(float(e))
+show = Full().doprint
 BUDGET, MEM = 120, int(3.5e9)
 M = ["boom", "susier_Lp", "susier_pairs", "lasso"]; PKG = dict(boom="boom", susier_Lp="susier", susier_pairs="susier", lasso="lasso")
-SUITES = ["random", "fair_term", "classic", "new_forms", "wide", "nguyen", "poisson", "srbench0", "srbench1", "linreg"]
+SUITES = ["random", "fair_term", "classic", "new_forms", "wide", "nguyen", "poisson", "srbench0", "srbench1", "linreg", "odd", "autofe"]
 RANDLIKE = ("random", "fair_term", "classic", "new_forms"); SKIP = ("N05", "N06", "N11", "N18", "N26")
 
 def keys(s):  # -> [(case, seed)]
@@ -16,17 +20,12 @@ def keys(s):  # -> [(case, seed)]
     if s == "classic": import rand_like as L; return [(f"{n}|{l}", sd) for n, l, sd in L.GRID]
     if s == "new_forms": import rand_like as L, new_forms as NF; return [(f"{n}|{l}", sd) for n, l, sd in itertools.product(NF.NEW, L.BC.LVL, (0, 1, 2)) if n[:3] not in SKIP]
     if s == "fair_term": import bench_classic as BC; return [(n, sd) for n, sd in itertools.product(BC.T, (0, 1, 2))]
-    if s in ("wide", "poisson"): return B.keys(s)
+    if s in ("wide", "poisson", "odd", "autofe"): return B.keys(s)
     if s == "nguyen": return [(f"nguyen{k}", sd) for k, sd in itertools.product(range(1, 13), range(3))]
     if s.startswith("srbench"): import srbench as S; return [(n, 0) for n in S.SUBSET]
     import bench_linreg as BL; return [(n, sd) for n, sd in itertools.product(BL.REGIMES, range(5))]
 
-def methods(s):  # linreg: boom, susieR and lasso-on-x rows exist (bl-ref, baselines); only the missing pair variants run
-    return ["susier_pairs", "lasso"] if s == "linreg" else M + [m + "_log" for m in M]
-def exists(s, case, m):  # linreg susier_pairs rows of bl-ref: p <= 250 or N = 50
-    import bench_linreg as BL; c = BL.REGIMES[case] if s == "linreg" else None
-    return s == "linreg" and m == "susier_pairs" and (c["p"] <= 250 or c.get("N", 2000) == 50)
-
+def methods(s): return M if s == "linreg" else M + [m + "_log" for m in M]  # Gaussian x in linreg: no _log
 def data(s, case, seed):  # -> X, y, info for the scorer
     if s in RANDLIKE:
         import rand_like as L, bench_rand as BR
@@ -35,7 +34,7 @@ def data(s, case, seed):  # -> X, y, info for the scorer
             i = [k for k in range({"classic": 240, "new_forms": 240, "fair_term": 120}[s]) if named(s, k) == (case, seed)]; assert len(i) == 1
             X, y, Xt, ft, _, me, _ = L.cell(s, i[0]); D = dict(X=X, y=y, Xt=Xt, ft=ft, terms=me["terms"], meta=dict(seed=seed, fam="law"))
         return D["X"], D["y"], D
-    if s in ("wide", "poisson"): X, y, Xc, fc, _, _, tol, _ = B.data(s, case, seed); return X, y, dict(Xt=Xc, ft=fc, tol=tol)
+    if s in ("wide", "poisson", "odd", "autofe"): X, y, Xc, fc, _, _, tol, _ = B.data(s, case, seed); return X, y, dict(Xt=Xc, ft=fc, tol=tol)
     if s == "nguyen":
         import run_paper as P; X, y0, t = P.D.gen(case); y = y0 + .01 * np.sqrt(np.mean(y0 ** 2)) * np.random.default_rng(seed).standard_normal(len(y0))
         Xg = P.grid(X); return X, y, dict(Xt=Xg, ft=P.truth_fn(t, X.shape[1])(*Xg.T))
@@ -72,7 +71,7 @@ def score(s, e, T, info, log):  # e: the fitted formula, T: [(coef, feature)] ->
         if len(feats) > 30: return dict(exact=0, maxerr=err)  # junk exponents could only pass by refitting to 0, which the drop-one test rejects
         ok, err, n = RB.score(e, info); ok = ok and n <= RB.nroots(info) and not (len(T) > 1 and any(RB.score(monomial(float(sp.log(e.as_coeff_Mul()[0])), T[:i] + T[i + 1:]), info)[0] for i in range(len(T))))
         return dict(exact=int(ok), maxerr=err)
-    if s in ("wide", "poisson"): return dict(exact=int(len(e.atoms(sp.Float)) <= 60 and B.exact(e, info["Xt"], info["ft"], info["tol"])), maxerr=err)
+    if s in ("wide", "poisson", "odd", "autofe"): return dict(exact=int(len(e.atoms(sp.Float)) <= 60 and B.exact(e, info["Xt"], info["ft"], info["tol"])), maxerr=err)
     if s == "linreg": return dict(exact=int(set(feats) == info["true"]), maxerr=err)
     with np.errstate(all="ignore"): mu = np.broadcast_to(np.asarray(B.F.lam(e, info["Xt"].shape[1])(info["Xt"]), float), info["ft"].shape)
     err = float(np.abs(mu - info["ft"]).max() / np.abs(info["ft"]).max()) if np.isfinite(mu).all() else None
@@ -83,15 +82,16 @@ def score(s, e, T, info, log):  # e: the fitted formula, T: [(coef, feature)] ->
 
 def one(s, case, seed, m):
     seed = int(seed); X, y, info = data(s, case, seed); print("DATA", flush=True); base, log = m.removesuffix("_log"), m.endswith("_log"); row = dict(suite=s, case=case, seed=seed, method=m, budget=BUDGET)
+    if s == "new_forms": row |= dict(law=case.split("|")[0], lvl=float(case.split("|")[1]))  # join by name; seed = noise seed
     if log and (X.min() <= 0 or y.min() <= 0): return row | dict(secs=0, exact=0, maxerr=None, expr="", status="nonpositive")
     hard = resource.getrlimit(resource.RLIMIT_AS)[1]; resource.setrlimit(resource.RLIMIT_AS, (MEM, hard))  # soft limit: lifted again for scoring
     def kill(): print("TIMEOUT", flush=True); os.killpg(0, signal.SIGKILL)  # group of the outer `timeout`: python and Rscript
     w = threading.Timer(BUDGET, kill); w.daemon = True; w.start(); t = time.time(); e, _ = B.m_lin(base, np.log(X) if log else X, np.log(y) if log else y, seed % 2 ** 32); secs = round(time.time() - t, 1); w.cancel(); print("FITDONE", flush=True)
     resource.setrlimit(resource.RLIMIT_AS, (hard, hard))
     a, T = split(e)
-    if not T: return row | dict(secs=secs, exact=0, maxerr=None, expr=str(e)[:400], status="empty")
+    if not T: return row | dict(secs=secs, exact=0, maxerr=None, expr=show(e), status="empty")
     if log: e = monomial(a, T)
-    return row | dict(secs=secs, expr=str(e)[:400], status="ok", nfeat=len(T)) | score(s, e, T, info, log)
+    return row | dict(secs=secs, expr=show(e), status="ok", nfeat=len(T)) | score(s, e, T, info, log)
 
 def go(j):
     s, case, seed, m = j; d = tempfile.mkdtemp()
@@ -109,7 +109,7 @@ def go(j):
 path = lambda s, m: f"results/grid_{PKG[m.removesuffix('_log')]}_{s}.jsonl"
 def run(s, n=None):
     done = {(r["case"], r["seed"], r["method"]) for fn in glob.glob(f"results/grid_*_{s}.jsonl") for r in map(json.loads, open(fn))}
-    jobs = [(s, c, sd, m) for c, sd in keys(s) for m in methods(s) if (c, sd, m) not in done and not exists(s, c, m)]
+    jobs = [(s, c, sd, m) for c, sd in keys(s) for m in methods(s) if (c, sd, m) not in done]
     if n: jobs = jobs[:int(n)]
     with multiprocessing.pool.ThreadPool(4) as P:
         for line in P.imap_unordered(go, jobs):
@@ -117,6 +117,17 @@ def run(s, n=None):
             else:
                 with open(path(s, json.loads(line)["method"]), "a") as f: f.write(line + "\n")
     print(s, "done", len(jobs))
+
+def recut(s):  # rerun rows whose equation was cut at 400 characters; replace them; print every exact / status / maxerr mismatch
+    old = {(r["case"], r["seed"], r["method"]): r for fn in glob.glob(f"results/grid_*_{s}.jsonl") for r in map(json.loads, open(fn)) if len(r["expr"]) == 400}
+    with multiprocessing.pool.ThreadPool(4) as P: new = {(r["case"], r["seed"], r["method"]): r for r in map(json.loads, P.imap_unordered(go, [(s, *k) for k in old]))}
+    same = lambda a, b: a == b if a is None or b is None else bool(np.isclose(a, b, rtol=1e-4, atol=1e-9))
+    bad = [(k, old[k]["exact"], new[k]["exact"], old[k]["status"], new[k]["status"], old[k]["maxerr"], new[k]["maxerr"]) for k in old if not (old[k]["exact"] == new[k]["exact"] and old[k]["status"] == new[k]["status"] and same(old[k]["maxerr"], new[k]["maxerr"]))]
+    for fn in glob.glob(f"results/grid_*_{s}.jsonl"):
+        rows = [json.loads(l) for l in open(fn)]; out = [new.get((r["case"], r["seed"], r["method"]), r) for r in rows]; assert len(out) == len(rows)
+        open(fn, "w").write("".join(json.dumps(r) + "\n" for r in out))
+    for b in bad: print("DIFF", s, *b)
+    print(s, "recut", len(old), "differ", len(bad))
 
 def check():  # every scorer accepts a correct answer and rejects the same answer with one junk feature
     def t(s, case, seed, T, a, log, want):
