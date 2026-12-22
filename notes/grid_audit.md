@@ -357,7 +357,8 @@ The linreg count is support only, for every method: exactly the true inputs and 
 | autofeat | 2 | 2 | 2 |
 
 - Separate coefficients: every number in the raw equation is refitted to the noiseless truth; an input printed without a number keeps coefficient 1. sympy expands `1.44*(x27 + x31)` into two terms, so the grade of the other suites does not see ties; it rejects them only when the shared value is not near the truth. Ties can therefore pass on every suite, not only here.
-- The order of the methods changes (Operon passes pysr_pick), first place does not.
+- **Decision (coordinating session): the declared grade stays.** linreg "right" = right variables for every method, labelled as such: it was fixed beforehand and is the reading more generous to the rivals. "Constants near the truth" is the side number (combined 51 / 51, pysr_pick 24 / 23, Operon 18 / 18, SISSO++ 14 / 9, PySR default 15 / 4). No cell changes.
+- By separate coefficients Operon passes pysr_pick; first place is the same in every reading.
 - SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
 
 ## Right only in a limit: side count
