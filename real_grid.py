@@ -127,13 +127,21 @@ def paired(a="v2", B=4000):  # v2 minus method on the sets both have (scores cap
             for f in ("score", "score_mse"):
                 for c in ("in", "ex"): d = np.array([min(1, D[a, b, c, n][f]) - min(1, D[m, b, c, n][f]) for n in N]); lo, hi = np.quantile(d[I].mean(1), (.05, .95)); C.append(f"{d.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]")
             print(f"| {b} | {m} | {len(N)} | " + " | ".join(C) + " |")
-EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600", "grid-pysr-b": "real_pysr120", "bl-grid": "real_bms120"}  # fits run by other sessions with this script, read from their branches
+EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600", "grid-pysr-b": "real_pysr120", "bl-grid": "real_bms120"}  # real_bms120 is made from grid_bms_real120 (format of real_mae.py) by bms120()  # fits run by other sessions with this script, read from their branches
 def pull():
     subprocess.run(["git", "fetch", "-q", "origin"], check=True)
     for b, F in EXT.items():
         have = subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()
         for f in [f"results/{f}.jsonl" for f in F.split()]:
             if f in have: open(f, "w").write(subprocess.run(["git", "show", f"origin/{b}:{f}"], capture_output=True, text=True, check=True).stdout)
+def bms120():  # BMS at 120 reference seconds, run with real_mae.bms (same loader, split, settings): parameters put in, each equation must give the stored errors
+    import run_real as R, data_papers as DP; np.seterr(all="ignore"); out = []
+    for r in map(json.loads, subprocess.run(["git", "show", "origin/bl-grid:results/grid_bms_real120.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()):
+        t, P = r["eq"].split(" | "); P = list(json.loads(P).values())[0]; e = re.sub(r"_a\d+_", lambda m: f"({P[m[0]]})", t); X, y, j, tr, te, ex = R.split(*DP.load(r["dataset"])[:2]); assert r["status"] == "ok" and r["host_factor"] == 1.491; o = dict(dataset=r["dataset"], method="bms", budget=120, host_factor=1.491, secs=r["secs_ref"], secs_raw=r["secs"], status="ok", p=r["p"], n_train=r["n_train"], size=r["size"], equation=e)
+        for c, i, k in (("in", te, "in_"), ("ex", ex, "ex")):
+            v = value(e, X[i]); mae = np.abs(v - y[i]).mean(); ok = bool(np.isfinite(v).all()); assert abs(mae - r["mae_" + c]) < 1e-6 * r["base_" + c] if ok else r[k] >= 1, (r["dataset"], c, mae, r["mae_" + c]); o[c] = dict(ok=ok, mae=r["mae_" + c], mae_median=r["base_" + c], score=r[k], r2=r["r2_" + c], eq_err=float(abs(mae - r["mae_" + c]) / r["base_" + c]) if ok else None)
+        out.append(o)
+    assert len(out) == 28; open("results/real_bms120.jsonl", "w").write("".join(json.dumps(o) + "\n" for o in out))
 FILES = lambda: [RUNS] + [f"results/{f}.jsonl" for F in EXT.values() for f in F.split() if os.path.exists(f"results/{f}.jsonl")]
 def nnodes(e):  # nodes of a printed equation: operators, functions, variables, constants (a weighted input = 3 nodes)
     import ast; T = list(ast.walk(ast.parse(e.strip(), mode="eval"))); return sum(isinstance(t, (ast.BinOp, ast.Call, ast.Constant)) for t in T) + sum(isinstance(t, ast.Name) for t in T) - sum(isinstance(t, ast.Call) for t in T) + sum(isinstance(t, ast.UnaryOp) and not isinstance(t.operand, ast.Constant) for t in T)
