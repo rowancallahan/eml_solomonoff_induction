@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 93 of 102 | 23 | 30 | 54 | 39 |
+| random | pysr_600 | 97 of 102 | 23 | 30 | 54 | 39 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
@@ -268,7 +268,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 40 / 3 / 0 | 20 | 40 / 6 / 0 | 9 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
-| sissopp | 13 / 3 / 0 | - | 9 / 2 / 3 | - |
+| sissopp | 20 / 1 / 0 | - | 9 / 2 / 3 | - |
 | gplearn | 7 / 0 / 0 | 6 | 6 / 0 / 0 | 5 |
 
 - The official check rounds constants to 3 decimals and so rejects correct answers: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. It rejects 11 (clean) and 15 (1% noise) right answers of Operon, 0 and 14 of v2 at 120 s. It also accepts two wrong ones.
@@ -595,7 +595,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined | operon | level (5:12, p 0.14) | behind (0.0013 [0.00028, 0.0026]) | level (0.056 [-0.018, 0.13]) |
 | srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
-| srbench0 | combined | sissopp | ahead (20:0, p 0) | - | - |
+| srbench0 | combined | sissopp | ahead (13:0, p 0.00024) | - | - |
 | srbench0 | v2_600 | bms_600 | level (9:5, p 0.42) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | v2_600 | pysr_600 | level (4:11, p 0.12) | - | - |
