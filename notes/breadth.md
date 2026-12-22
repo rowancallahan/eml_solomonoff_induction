@@ -84,14 +84,18 @@ Branch `breadth` (from speed 0de6748). This file and `breadth_eqs.py` were commi
 6. Sources are cited from memory, not page-checked: any write-up must say "textbook forms" until someone checks them.
 These results are a measurement, not a development set: the method is not changed on their basis.
 
-## Grade change after seeing results (disclosed): the limit guard, 2026-12-22
-Seen first: Operon on C2_inverse_sq s0, `a - 3.9e6 log(cos(c / x1))`. The constant refit drives c -> 0, where the formula matches 1/x1^2 to 1e-6, so the rule graded it right.
-Guard, every method alike, fixed from now on: "right" also requires that the refit moves no coefficient or inner constant by more than a factor of 10 or through 0 (intercept exempt);
-a match that only arises that way is right_form. Both counts are stored (right_before_guard, right).
-| method | right before | right after | classes at least half, before | after | verdicts flipped |
+## Limit matches: a guard tried and reversed, 2026-12-22 (disclosed)
+Seen first: Operon on C2_inverse_sq s0, `a - 3.9e6 log(cos(c / x1))`. The constant refit drives c -> 0, where the formula matches 1/x1^2 to 1e-6, so the rule grades it right.
+First guard (b74fa1c): right requires that the refit the grader found moves no constant by more than 10x or through 0. REVERSED: on the main grid it also flips 15 rows with the truth's own form,
+where a scale only wandered between two constants (auditor). Rule now, the same on both benchmarks, not to be changed again:
+- MAIN count `right`: the audit rule with no guard.
+- SIDE count `right_bounded` (audit/limit_guard.py, grid-audit e94ab0b): right, and a match still exists with every constant within a factor 10 of its stored value and with its sign (intercept free, 8 starts).
+| method (120 s) | right (main) | classes at least half | right_bounded (side) | classes | removed by the side count |
 |---|---|---|---|---|---|
-| ours (v2) | 72 | 72 | 10 | 10 | 0 |
-| operon (MDL pick) | 54 | 53 | 7 | 6 | 1 (C2_inverse_sq s0) |
-| operon, length rule | 51 | 51 | 6 | 6 | 0 |
-| operon, default model | 41 | 39 | 6 | 6 | 2 (P1_coulomb s0, C4_holling2 s1) |
-C2_inverse_sq s1 (same log(cos) form) stays right: its stored constants are already in the limit (argument about .003 / x1), so the string equals c / x1^2 to the tolerance without moving any constant.
+| ours (v2) | 72 | 10 | 72 | 10 | none (no constant of ours moved 10x) |
+| operon (MDL pick) | 54 | 7 | 53 | 6 | C2_inverse_sq s0 (bounded error 2.7e-6) |
+| operon, length rule | 51 | 6 | 51 | 6 | none |
+| operon, default model | 41 | 6 | 39 | 6 | P1_coulomb s0, C4_holling2 s1 |
+On breadth the first guard and the bounded version flip the same rows. C2_inverse_sq s1 (same log(cos) form, constants already in the limit) is right under both.
+Paired, ours vs Operon MDL pick, main count: data sets both 49, ours only 23, Operon only 5, neither 19; by law (48, right of 2 seeds): ours better 15, Operon better 4, equal 29,
+mean difference .375 per law, sign-flip test two-sided p = .005. Side count: 48 / 24 / 5 / 19; laws 16 / 4 / 28, p = .003.
