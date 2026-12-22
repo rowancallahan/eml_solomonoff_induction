@@ -13,7 +13,7 @@ assert not any("holdout" in b for b in BR)
 HAVE = collections.defaultdict(list)
 for b in BR:
     for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
-SKIP = r"_(calib|cal|host|mdl1|raw120)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
+SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
          (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress")]
@@ -62,6 +62,8 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
     r["front_exact"] = "" if raw.get("front_exact") is None else int(str(raw["front_exact"]) == "True")
     r["suite"] = dict(srbench0="srbench_clean", srbench1="srbench_noise1").get(suite, suite)
     r["use"] = use(r); RUNS.append((prio, r))
+    # BMS stored its fac(z) = z! as gamma(z): write gamma(1 + z) so the CSV equation means what it says (rows already fixed by the runner: fac_fixed, and the three grid_mae names)
+    if method == "bms" and not (raw.get("fac_fixed") or (src.endswith("grid_bms_random.jsonl") and case == "rand_rand" and seed in (23, 31, 128))): r["equation"] = r["equation"].replace("gamma(", "gamma(1 + ")
 
 def pick_front(x):  # the last row added: replace the file's formula by operon_pick's (MDL at the estimated noise sd)
     r = RUNS[-1][1]
@@ -111,7 +113,7 @@ for _, r in RUNS:  # join the errors (rows made on this branch already carry the
 STALE = []
 for _, r in RUNS:
     if r["mae_in"] is None or r["method"].startswith("v2") or r["suite"].startswith("srbench") or r["source"].startswith("report:"): continue
-    _, _, pts = data(r["suite"], r["case"], r["seed"]); mae = abs(G.formula(r["equation"], "x1", r["method"] == "bms")(pts[0][0]) - pts[0][1]).mean()
+    _, _, pts = data(r["suite"], r["case"], r["seed"]); mae = abs(G.formula(r["equation"], "x1")(pts[0][0]) - pts[0][1]).mean()
     if not abs(mae - r["mae_in"]) <= 1e-6 * r["mae_in"] + 1e-12:
         STALE.append(r["method"]); r.update(rel_mae_in="", rel_mae_ex="", rel_mse_in="", rel_mse_ex="", mae_in=None, mae_ex=None)
 print("stale errors dropped:", collections.Counter(STALE))

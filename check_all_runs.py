@@ -12,7 +12,7 @@ for r in random.Random(0).sample(R, 200) + [r for r in R if r["method"] == "oper
         branch, f = r["source"].split(":")
         raw = [x for x in map(json.loads, G.sh("git", "show", f"origin/{branch}:{f}").splitlines()) if (x["suite"], x["case"].split("|")[0] if suite == "random" else x["case"], int(x["seed"])) == (suite, case, seed)]
         assert len(raw) == 1, (r, len(raw)); fn = G.refit(dict(expr=r["equation"], noise=raw[0]["rule_noise"], suite=suite, case=case, seed=seed), X, y, pts)[0]
-    else: fn = G.formula(r["equation"], "x1", r["method"] == "bms")
+    else: fn = G.formula(r["equation"], "x1")
     mae = np.abs(fn(pts[0][0]) - pts[0][1]).mean()
     assert abs(mae - float(r["mae_in"])) <= 1e-6 * float(r["mae_in"]) + 1e-12, (suite, case, seed, r["method"], mae, r["mae_in"])
 print("200 random rows and every Operon row reproduced")
