@@ -38,16 +38,18 @@ def combined(X, y, B):  # no fit: the stored row of the combined version (branch
 def v2new(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=.92 * B)  # margin as in tools_speed/real_any.py
 def syms(X): import sympy as sp, baselines_fm as F; S = sp.symbols(f"x1:{X.shape[1] + 1}", **({"positive": True} if X.min() > 0 else {"real": True})); F.SYM = lambda p: S; return S
 def sindy(X, y, B):  # polynomials to degree 3, sin, cos, exp, log, 1/x; threshold by BIC (bench_classic.run_sindy)
-    import bench_classic as BC; BC.refit_sympy = lambda *a: False; e = re.sub(r"\bx(\d+)", lambda m: f"x{int(m[1]) + 1}", BC.run_sindy(X, y, None, None)["expr"]); return (lambda Z: value(e, Z)), nnodes(e), e, {}
+    import bench_classic as BC; BC.refit_sympy = lambda *a: False; L = BC.sindy_lib
+    def lib(X): T, nm = L(X); k = np.abs(T).max(0) > 0; return T[:, k], [n for n, q in zip(nm, k) if q]  # exp of a large negative input is 0 everywhere: such a column cannot be normalized
+    BC.sindy_lib = lib; e = re.sub(r"\bx(\d+)", lambda m: f"x{int(m[1]) + 1}", BC.run_sindy(X, y, None, None)["expr"]); return (lambda Z: value(e, Z)), nnodes(e), e, {}
 def autofeat(X, y, B):  # feateng_steps 2, on timeout or memory 1, then 0 (go)
-    import autofeat as A, functools, sympy as sp, baselines_fm as F; syms(X); k = int(os.environ["AF_STEPS"]); A.AutoFeatRegressor = functools.partial(A.AutoFeatRegressor, feateng_steps=k); e, p = F.m_autofeat(X, y); e = sp.sstr(e, full_prec=True); return p, nnodes(e), e, dict(steps=k)
+    import autofeat as A, functools, sympy as sp, baselines_fm as F; k = int(os.environ["AF_STEPS"]); A.AutoFeatRegressor = functools.partial(A.AutoFeatRegressor, feateng_steps=k); K = np.flatnonzero(np.ptp(X, axis=0) > 0); syms(X[:, K]); e, p = F.m_autofeat(X[:, K], y); e = re.sub(r"\bx(\d+)", lambda m: f"x{K[int(m[1]) - 1] + 1}", sp.sstr(e, full_prec=True)); return (lambda Z: p(Z[:, K])), nnodes(e), e, dict(steps=k)  # an input that is constant in training gives NaN features: left out
 def sissopp(X, y, B):  # sisso_dims.py: rung 2, dimension 1..3 by 5-fold CV, one-standard-error rule. Cap on the main fit; CV timed apart (secs_cv)
     import tempfile; d = tempfile.mkdtemp(); np.save(d + "/X.npy", X); np.save(d + "/y.npy", y); T = []
     def w(mode, cap):
         t = time.time(); p = subprocess.run(["timeout", str(round(cap)), os.path.expanduser("~/miniconda/envs/sisso/bin/python"), "sisso_dims.py", d + "/X.npy", d + "/y.npy", mode], capture_output=True, text=True); T.append(time.time() - t)
         if p.returncode: print(p.stderr[-400:], file=sys.stderr); sys.exit(p.returncode)
         return json.loads([l for l in p.stdout.splitlines() if l.startswith("OUT ")][-1][4:])
-    D = w("fit", B); M = np.nan_to_num(np.array(w("cv", 5 * B), float), nan=np.inf); m = M.mean(0); i = m.argmin(); k = int(np.argmax(m <= m[i] + M[:, i].std(ddof=1) / 5 ** .5)); e = D[k]["expr"]; return (lambda Z: value(e, Z)), nnodes(e), e, dict(dim=k + 1, dims=D, secs_fit=T[0], secs_cv=T[1])
+    D = w("fit", B); M = np.nan_to_num(np.array(w("cv", 5 * B), float), nan=np.inf); m = M.mean(0); i = m.argmin(); k = int(np.argmax(m <= m[i] + M[:, i].std(ddof=1) / 5 ** .5)); e = D[k]["expr"].replace("ln(", "log("); return (lambda Z: value(e, Z)), nnodes(e), e, dict(dim=k + 1, dims=D, secs_fit=T[0], secs_cv=T[1])
 def gplearn(X, y, B): import real_mae as M; f, n, s = M.gplearn(X, y); return f, n, "", dict(program=s)
 def pysr(X, y, B):
     from pysr import PySRRegressor; m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=B, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False, temp_equation_file=True, input_stream="devnull")
@@ -81,10 +83,10 @@ def go(a):
 def go1(a, k):
     n, m, b, F = a; B = round(b * F); t = time.time(); lim = "" if m in ("pysr", "tabpfn") else "ulimit -v 12000000; "; p = subprocess.run(["bash", "-c", f'{lim}exec timeout {6 * B + 60 if m == "sissopp" else B + (300 if m in ANY else 30)} "$@"', "_", PY(m), "real_grid.py", "one", n, m, str(B)], capture_output=True, text=True, env=os.environ | dict(AF_STEPS=k))
     r = dict(status="ok") | json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else dict(secs_raw=round(time.time() - t, 1), status="timeout" if p.returncode == 124 else "oom" if "MemoryError" in p.stderr or p.returncode in (-9, 137) else "crash", err=p.stderr[-400:]); return dict(dataset=n, method=m, budget=b, host_factor=round(F, 3), secs=round(r["secs_raw"] / F, 1)) | r
-def WIDE(): import data_papers as D; return {n for n in names() if D.load(n)[0].shape[1] >= 9}  # v2new may use 8 GB per fit: SETS=wide NPROC=2, SETS=narrow NPROC=4
+def WIDE(): import data_papers as D; return {n for n in names() if D.load(n)[0].shape[1] >= 9}  # v2new may use 8 GB per fit: SETS=wide NPROC=2, SETS=narrow NPROC=4; SETS may also list data sets
 def cal(i): import grid_v2 as V; t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", str(i)], capture_output=True, check=True); return (time.time() - t) / V.REF[i]
 def run(*M):
-    import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names() if os.environ.get("SETS", n) in (n, "wide" if n in WIDE() else "narrow")]
+    import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); S = os.environ.get("SETS"); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names() if not S or n in S.split(",") or S == ("wide" if n in WIDE() else "narrow")]
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(RUNS, "a") as f:
         fs = [float(os.environ["FACTOR"])] if "FACTOR" in os.environ else P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
         for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)

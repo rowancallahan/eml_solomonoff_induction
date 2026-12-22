@@ -36,14 +36,14 @@ def data(suite, case, seed):
     fe = f(Xe); k = np.isfinite(fe); assert k.all() or suite.startswith('srbench'), (suite, case); return X, y, [(Xi, fi), (Xe[k], fe[k]) if k.sum() >= 200 else None]
 
 # ---------------------------------------------------------------- stored rows -> suite, case, seed, method, expr, status, src, exact, cap, x0 (name of the first input), check
-OWN = dict(v2new="origin/additive-regress", combined="origin/search-additive")  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
+OWN = dict(v2new=["origin/additive-regress"], combined=["origin/search-additive", "origin/noise"])  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
 OLD = dict(pysr="pysr_old", operon="operon_old")
 import srbench as SB; SUB = set(SB.SUBSET); assert len(SUB) == 54
 def rows():
-    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/bl-grid", *OWN.values())]; assert not any("holdout" in b for b in B); R, F = [], {}
+    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/bl-grid", *sum(OWN.values(), []))]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic", "_nofront", "120"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and next((OWN[m] for m in OWN if m in f), None) == (b if b in OWN.values() else None): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic", "_nofront", "120"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and (b in next((OWN[m] for m in OWN if m in f), [])) == (b in sum(OWN.values(), []) or any(m in f for m in OWN)): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), md5=hashlib.md5((k.pop("raw", None) or r.get("expr") or r.get("model") or "").encode()).hexdigest()[:12], **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
