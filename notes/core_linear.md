@@ -36,32 +36,39 @@ RESULTS_HERE
 - The deep move's table cache is unchanged, so a non-linear truth at p >= 500 can still run out of memory.
 
 ## Reporting rule, chosen on development seeds before any row of the frozen fresh-seed run was opened
-Pick: **the sparse equation at P > 3/4** as the one equation to show, with the posterior mean kept for prediction. The reason is parsimony, not error. On 134 development runs with few true terms, against P > 1/2, it has .01 extra terms against .14 and 72% exact against 69%, and pays for it with 4% more error (1.022 against .978 of the best baseline) and .12 more missed terms.
-The posterior mean is not a sparse equation: it has a (mostly tiny) coefficient on all p inputs, and its "extra terms" column counts only the listed support. With many weak terms or a dense truth no sparse equation predicts as well as it does.
+**The one equation: inputs with P > 3/4.** The posterior mean is a second column, "averaged": it has a (mostly tiny) coefficient on all p inputs, so it predicts well but is not a short equation.
+- Against P > 1/2 the reason is parsimony, not error: for s <= 5, .01 extra terms against .14, for 4% more error and .12 more missed terms.
+- Decoupled (`linear.decouple`, after Hahn and Carvalho 2015: smallest projection of the averaged fit within the posterior variance of the fit) was tried and dropped. The criterion, fixed beforehand, was: better than P > 3/4 for s >= 10 and for dense truths, not worse for s <= 5. It is better for s >= 10 (1.148 against 1.216) but worse on dense truths (1.564 against 1.319). For s <= 5 it has the lowest error of all rules (.924), with more extra terms (.30) and fewer exact supports (64% against 71%).
 
-| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | extra terms | missed terms | exact |
-|---|---|---|---|---|---|---|---|---|
-| few (s <= 5) | 74 | now | 0.959 | 25/37 | 37/37 | 0.01 | 0.89 | 72% |
-| few (s <= 5) | 74 | P > 1/2 | 0.978 | 29/37 | 33/37 | 0.14 | 0.77 | 69% |
-| few (s <= 5) | 74 | P > 3/4 | 1.022 | 27/37 | 31/37 | 0.01 | 0.89 | 72% |
-| few (s <= 5) | 74 | v2 | 0.957 | 27/37 | 31/37 | 0.14 | 0.99 | 70% |
-| few (s <= 5) | 74 | susieR | 1.041 | 32/37 | 34/37 | 0.12 | 1.08 | 65% |
-| few (s <= 5) | 74 | lasso | 1.757 | 12/37 | 28/37 | 18.85 | 0.46 | 0% |
-| many (s >= 10) | 42 | now | 0.918 | 19/21 | 20/21 | 0.36 | 19.14 | 14% |
-| many (s >= 10) | 42 | P > 1/2 | 1.186 | 8/21 | 11/21 | 1.10 | 18.21 | 5% |
-| many (s >= 10) | 42 | P > 3/4 | 1.230 | 8/21 | 9/21 | 0.36 | 19.14 | 14% |
-| many (s >= 10) | 42 | v2 | 1.338 | 6/21 | 9/21 | 0.62 | 20.29 | 5% |
-| many (s >= 10) | 42 | susieR | 1.332 | 6/21 | 11/21 | 0.33 | 21.57 | 0% |
-| many (s >= 10) | 42 | lasso | 1.031 | 20/21 | 20/21 | 32.93 | 10.52 | 0% |
-| dense | 16 | now | 1.006 | 8/8 | 8/8 | 0.00 | 40.00 | 38% |
-| dense | 16 | P > 1/2 | 1.319 | 3/8 | 3/8 | 0.00 | 40.00 | 38% |
-| dense | 16 | P > 3/4 | 1.319 | 3/8 | 3/8 | 0.00 | 40.00 | 38% |
-| dense | 16 | v2 | 1.693 | 1/8 | 1/8 | 0.00 | 54.56 | 12% |
-| dense | 16 | susieR | 1.414 | 1/8 | 4/8 | 0.00 | 54.81 | 12% |
-| dense | 16 | lasso | 1.211 | 2/8 | 6/8 | 0.00 | 18.88 | 31% |
-| null | 2 | now | 1.015 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
-| null | 2 | P > 1/2 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
-| null | 2 | P > 3/4 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
-| null | 2 | v2 | 1.000 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
-| null | 2 | susieR | 1.013 | 1/1 | 1/1 | 0.00 | 0.00 | 100% |
-| null | 2 | lasso | 1.055 | 1/1 | 1/1 | 1.50 | 0.00 | 50% |
+130 of the 134 development runs (the other 4, all slow cells with s >= 10, were still running; every dense run is included). Error = MAE / best baseline of the cell, geometric mean over cells.
+
+| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | terms | extra terms | missed terms | exact |
+|---|---|---|---|---|---|---|---|---|---|
+| few (s <= 5) | 73 | averaged | 0.966 | 25/37 | 37/37 | 696.4 | 692.51 | 0.00 | 0% |
+| few (s <= 5) | 73 | decoupled | 0.924 | 29/37 | 37/37 | 3.4 | 0.30 | 0.79 | 64% |
+| few (s <= 5) | 73 | P > 1/2 | 0.991 | 28/37 | 32/37 | 3.3 | 0.14 | 0.78 | 68% |
+| few (s <= 5) | 73 | P > 3/4 | 1.035 | 26/37 | 30/37 | 3.0 | 0.01 | 0.90 | 71% |
+| few (s <= 5) | 73 | v2 | 0.969 | 27/37 | 31/37 | 3.1 | 0.14 | 1.00 | 70% |
+| few (s <= 5) | 73 | susieR | 1.034 | 33/37 | 35/37 | 3.0 | 0.12 | 1.05 | 66% |
+| few (s <= 5) | 73 | lasso | 1.760 | 12/37 | 28/37 | 22.0 | 18.51 | 0.47 | 0% |
+| many (s >= 10) | 39 | averaged | 0.917 | 19/21 | 20/21 | 528.2 | 506.15 | 0.00 | 0% |
+| many (s >= 10) | 39 | decoupled | 1.148 | 7/21 | 12/21 | 7.6 | 2.87 | 17.28 | 0% |
+| many (s >= 10) | 39 | P > 1/2 | 1.164 | 9/21 | 11/21 | 4.4 | 0.82 | 18.49 | 5% |
+| many (s >= 10) | 39 | P > 3/4 | 1.216 | 8/21 | 9/21 | 3.2 | 0.33 | 19.21 | 13% |
+| many (s >= 10) | 39 | v2 | 1.346 | 6/21 | 9/21 | 2.4 | 0.36 | 20.03 | 5% |
+| many (s >= 10) | 39 | susieR | 1.342 | 6/21 | 11/21 | 0.8 | 0.18 | 21.38 | 0% |
+| many (s >= 10) | 39 | lasso | 1.031 | 20/21 | 20/21 | 41.6 | 30.21 | 10.62 | 0% |
+| dense | 16 | averaged | 1.006 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% |
+| dense | 16 | decoupled | 1.564 | 1/8 | 2/8 | 16.6 | 0.00 | 39.00 | 12% |
+| dense | 16 | P > 1/2 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% |
+| dense | 16 | P > 3/4 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% |
+| dense | 16 | v2 | 1.693 | 1/8 | 1/8 | 1.1 | 0.00 | 54.56 | 12% |
+| dense | 16 | susieR | 1.414 | 1/8 | 4/8 | 0.8 | 0.00 | 54.81 | 12% |
+| dense | 16 | lasso | 1.211 | 2/8 | 6/8 | 36.8 | 0.00 | 18.88 | 31% |
+| null | 2 | averaged | 1.015 | 1/1 | 1/1 | 500.0 | 500.00 | 0.00 | 0% |
+| null | 2 | decoupled | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
+| null | 2 | P > 1/2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
+| null | 2 | P > 3/4 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
+| null | 2 | v2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
+| null | 2 | susieR | 1.013 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
+| null | 2 | lasso | 1.055 | 1/1 | 1/1 | 1.5 | 1.50 | 0.00 | 50% |
