@@ -107,13 +107,14 @@ PySR has only 20 problems, at 600 s: 14 solved, BMS 10, Operon 9; v2 has rows fo
 ## 7. Reruns
 99 stored rows were rerun with the runners' own code (5 per package and suite where the suite was fast, 4 for v2 on random, 2 for BMS on fair_term and random, 1 for susieR on random). **Every verdict matched.** Formulas matched exactly for v2, SINDy, SISSO++, gplearn, susieR and lasso; BMS, PySR, autofeat and BoomSpikeSlab sometimes returned a different formula with the same verdict. Not rerun: Operon, and PySR on random and new_forms.
 
-## What stays open in the 120 s grid (22 December, 19:15 UTC): 6 of 156 columns
+## What stays open in the 120 s grid (22 December, 19:20 UTC): 5 of 156 columns
 | column | why | can it change a verdict of `combined`? |
 |---|---|---|
 | BMS, srbench0 and srbench1 | 120 wall seconds on a host of unknown speed | YES: no "ahead of BMS" there until the rerun at 120 reference seconds |
 | SINDy, classic | first run (branch main), never rerun; 2 of 240 equations cut | no: ahead (197:0) with the 2 counted for or against SINDy |
-| autofeat, classic | first run (branch baselines), never rerun; 40 of 240 equations cut | no: ahead (154:3) with all 40 counted for autofeat |
 | gplearn, srbench0 and srbench1 | constants stored with 3 decimals; the newer files are 600 s runs and do not replace it | very unlikely: ahead 27:1 and 22:0 |
+
+autofeat on classic is closed (47224ce): the 40 cut equations were rerun, 200 rows carried over from the first run; 22 right, `combined` ahead 192:1.
 
 ## Before any claim
 1. Rerun Operon everywhere with sin/cos and the full budget; pick with `operon_pick.py`.
