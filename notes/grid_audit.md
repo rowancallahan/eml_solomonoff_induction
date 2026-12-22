@@ -268,7 +268,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 40 / 3 / 0 | 20 | 40 / 6 / 0 | 9 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
-| sissopp | 20 / 1 / 0 | - | 9 / 2 / 3 | - |
+| sissopp | 20 / 1 / 0 | - | 15 / 0 / 4 | - |
 | gplearn | 7 / 0 / 0 | 6 | 6 / 0 / 0 | 5 |
 
 - The official check rounds constants to 3 decimals and so rejects correct answers: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. It rejects 11 (clean) and 15 (1% noise) right answers of Operon, 0 and 14 of v2 at 120 s. It also accepts two wrong ones.
@@ -606,7 +606,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench1 | combined | operon | behind (2:14, p 0.0042) | level (0.00088 [-0.00036, 0.0024]) | level (0.05 [-0.0056, 0.11]) |
 | srbench1 | combined | pysr | level (5:7, p 0.77) | level (0.00056 [-0.00064, 0.0021]) | level (0.022 [-0.035, 0.088]) |
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |
-| srbench1 | combined | sissopp | ahead (20:1, p 2e-05) | - | - |
+| srbench1 | combined | sissopp | ahead (14:1, p 0.00098) | - | - |
 | srbench1 | v2_new_600 | bms_600 | level (7:4, p 0.55) | - | - |
 | srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
 | srbench1 | v2_new_600 | pysr_600_pick | level (7:7, p 1) | - | - |

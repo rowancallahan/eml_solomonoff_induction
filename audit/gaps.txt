@@ -1,5 +1,5 @@
-7 of 156 columns open
-sissopp: linreg, srbench1: old: BIC pick, no sin/cos
+6 of 156 columns open
+sissopp: linreg: old: BIC pick, no sin/cos
 sindy: classic: 2 equations cut
 sindy: linreg: 10/60
 autofeat: classic: 40 equations cut
