@@ -260,6 +260,11 @@ Linear groups of the frozen test (already seen; error relative to the training m
 - **Limit: low noise with very few inputs.** The all-inputs state then beats the true sparse equation: p = 3, two true inputs, noise sd .05: 4 of 12; with a near-copy among the inputs 12 of 12, also at p = 6. Not seen at p = 6 or 20 with independent inputs. This follows from the prior as specified; not tuned.
 - Median .9 s, slowest 8.2 s of CPU time on this host.
 
+### Repair of the low-noise failure: plan, written before any run
+- Cause: the two priors differ in shape, not in size. In the 12 near-copy and 12 independent cases (p = 3, noise sd .05) the largest scale, lam = 1, holds at least 75% of the all-inputs state. The ridge prior shrinks a signal along a high-variance direction less than g = N does, worth up to 23 nats at low noise. With g = N for the full set too, the truth leads by at least 1.4 nats in all 24.
+- Form 2, the only alternative tried: the full set gets g = N wherever that is defined (p < N - 1, full rank), the ridge state only elsewhere. Adopted only if the low-noise failure goes away and the MSE over the 132 development sets rises by at most 2%; otherwise form 1 stays and the docstring states the limit.
+- Fresh check of the form that remains, with v2, susieR and lasso: core_linear.py `sim`, 60 of the 69 cells (`np.random.default_rng(712).permutation(69)[:60]`), one draw each, seed 712,000 + 10 x cell index. 711,000-711,682 were used by block 2. Reported: exact, MSE, MAE; no mark.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
