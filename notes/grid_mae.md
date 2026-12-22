@@ -107,7 +107,7 @@ Averages, in-range / extrapolation:
 | TabPFN (no equation) | .477 / .558 (1 timeout) | .310 / .406 | .466 / .541 | .290 / .380 |
 | gradient boosting (no equation) | .544 / .625 | .351 / .478 | same | same |
 
-SINDy, autofeat, SISSO++, spike-and-slab, boom and susieR are in the tables file. All that are complete are worse than combined, with intervals clear of 0 in-range.
+SINDy, autofeat, SISSO++, spike-and-slab, boom and susieR are in the tables file. All are worse than combined in-range, with intervals clear of 0 (SISSO++ -.089 [-.148, -.036], autofeat -.055 [-.113, -.007], SINDy -.098 [-.161, -.045]).
 
 combined at 120 s minus the other at 120 s, MAE, [90% interval over datasets], and sets where combined is better / worse by more than .02:
 
