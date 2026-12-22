@@ -112,6 +112,63 @@ Patch on ee94280: `results/core_linear_gn.patch`. A sparse linear equation then 
 
 Against q: squared error .957 [.88, 1.01], exact +1 / -0. With one all-inputs state instead of a dense switch on every subset (the smaller form), 130 of 132 answers are the same; the other two are near-copies (n1000 p1000 s40), one 2% and one 33% worse.
 
+### Which part gives the gain: subset prior or all-inputs state (same 132 development sets)
+The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The small form 917d6b4 (branch synthesis) keeps v2's price per term and only adds the all-inputs state; f258d6a is the same search without that state. "New prior, no all-inputs" is read from the saved states of the variant, not a run of its own.
+
+| group (sets) | arm | MSE / v2 [95%] | exact | gained / lost against v2 | extra, sparse answers | empty | dense |
+|---|---|---|---|---|---|---|---|
+| few, p <= N (16) | v2 (0de6748) | 1.000 [1.00, 1.00] | 16 | 0 / 0 | 0.00 | 0 | 0% |
+| few, p <= N (16) | old prior, no all-inputs (f258d6a) | 1.000 [1.00, 1.00] | 16 | 0 / 0 | 0.00 | 0 | 0% |
+| few, p <= N (16) | old prior + all-inputs (917d6b4) | 1.119 [0.97, 1.44] | 15 | 0 / 1 | 0.00 | 0 | 19% |
+| few, p <= N (16) | new prior, no all-inputs | 1.131 [0.96, 1.53] | 14 | 0 / 2 | 0.12 | 0 | 0% |
+| few, p <= N (16) | new prior + all-inputs (my variant) | 1.131 [0.95, 1.48] | 14 | 0 / 2 | 0.12 | 0 | 0% |
+| few, p <= N (16) | q (ee94280) | 1.132 [0.96, 1.57] | 14 | 0 / 2 | 0.12 | 0 | 0% |
+| few, p > N (60) | v2 (0de6748) | 1.000 [1.00, 1.00] | 38 | 0 / 0 | 0.17 | 11 | 0% |
+| few, p > N (60) | old prior, no all-inputs (f258d6a) | 1.015 [1.00, 1.07] | 38 | 0 / 0 | 0.17 | 11 | 0% |
+| few, p > N (60) | old prior + all-inputs (917d6b4) | 1.015 [1.00, 1.07] | 38 | 0 / 0 | 0.17 | 11 | 0% |
+| few, p > N (60) | new prior, no all-inputs | 0.855 [0.64, 1.06] | 40 | 3 / 1 | 0.22 | 7 | 0% |
+| few, p > N (60) | new prior + all-inputs (my variant) | 0.855 [0.63, 1.06] | 40 | 3 / 1 | 0.22 | 7 | 0% |
+| few, p > N (60) | q (ee94280) | 0.918 [0.68, 1.18] | 39 | 3 / 2 | 0.25 | 7 | 0% |
+| few, all (76) | v2 (0de6748) | 1.000 [1.00, 1.00] | 54 | 0 / 0 | 0.13 | 11 | 0% |
+| few, all (76) | old prior, no all-inputs (f258d6a) | 1.012 [1.00, 1.07] | 54 | 0 / 0 | 0.13 | 11 | 0% |
+| few, all (76) | old prior + all-inputs (917d6b4) | 1.036 [1.00, 1.11] | 53 | 0 / 1 | 0.14 | 11 | 4% |
+| few, all (76) | new prior, no all-inputs | 0.907 [0.72, 1.09] | 54 | 3 / 3 | 0.20 | 7 | 0% |
+| few, all (76) | new prior + all-inputs (my variant) | 0.907 [0.72, 1.09] | 54 | 3 / 3 | 0.20 | 7 | 0% |
+| few, all (76) | q (ee94280) | 0.959 [0.74, 1.18] | 53 | 3 / 4 | 0.22 | 7 | 0% |
+| 10+, p <= N (10) | v2 (0de6748) | 1.000 [1.00, 1.00] | 2 | 0 / 0 | 2.40 | 1 | 0% |
+| 10+, p <= N (10) | old prior, no all-inputs (f258d6a) | 1.001 [1.00, 1.00] | 2 | 0 / 0 | 2.50 | 1 | 0% |
+| 10+, p <= N (10) | old prior + all-inputs (917d6b4) | 0.840 [0.39, 2.24] | 0 | 0 / 2 | 0.00 | 0 | 100% |
+| 10+, p <= N (10) | new prior, no all-inputs | 0.903 [0.77, 1.00] | 2 | 0 / 0 | 3.40 | 0 | 0% |
+| 10+, p <= N (10) | new prior + all-inputs (my variant) | 0.601 [0.39, 0.92] | 2 | 0 / 0 | 0.33 | 0 | 70% |
+| 10+, p <= N (10) | q (ee94280) | 0.614 [0.41, 0.87] | 2 | 0 / 0 | 3.00 | 0 | 50% |
+| 10+, p > N (32) | v2 (0de6748) | 1.000 [1.00, 1.00] | 0 | 0 / 0 | 0.06 | 27 | 0% |
+| 10+, p > N (32) | old prior, no all-inputs (f258d6a) | 1.004 [1.00, 1.02] | 0 | 0 / 0 | 0.06 | 27 | 0% |
+| 10+, p > N (32) | old prior + all-inputs (917d6b4) | 0.850 [0.71, 0.99] | 0 | 0 / 0 | 0.00 | 24 | 22% |
+| 10+, p > N (32) | new prior, no all-inputs | 0.567 [0.30, 0.94] | 3 | 3 / 0 | 0.56 | 22 | 0% |
+| 10+, p > N (32) | new prior + all-inputs (my variant) | 0.543 [0.29, 0.87] | 3 | 3 / 0 | 0.32 | 21 | 12% |
+| 10+, p > N (32) | q (ee94280) | 0.568 [0.32, 0.89] | 3 | 3 / 0 | 0.52 | 22 | 9% |
+| dense truth (14) | v2 (0de6748) | 1.000 [1.00, 1.00] | 0 | 0 / 0 | 0.00 | 12 | 0% |
+| dense truth (14) | old prior, no all-inputs (f258d6a) | 1.000 [1.00, 1.00] | 0 | 0 / 0 | 0.00 | 12 | 0% |
+| dense truth (14) | old prior + all-inputs (917d6b4) | 0.398 [0.20, 0.76] | 8 | 8 / 0 | 0.00 | 6 | 57% |
+| dense truth (14) | new prior, no all-inputs | 0.961 [0.63, 1.09] | 1 | 1 / 0 | 0.00 | 7 | 0% |
+| dense truth (14) | new prior + all-inputs (my variant) | 0.398 [0.18, 0.76] | 8 | 8 / 0 | 0.00 | 6 | 57% |
+| dense truth (14) | q (ee94280) | 0.395 [0.19, 0.77] | 8 | 8 / 0 | 0.00 | 6 | 29% |
+| 10+ and dense (56) | v2 (0de6748) | 1.000 [1.00, 1.00] | 2 | 0 / 0 | 0.46 | 40 | 0% |
+| 10+ and dense (56) | old prior, no all-inputs (f258d6a) | 1.002 [1.00, 1.01] | 2 | 0 / 0 | 0.48 | 40 | 0% |
+| 10+ and dense (56) | old prior + all-inputs (917d6b4) | 0.701 [0.53, 0.91] | 8 | 8 / 2 | 0.00 | 30 | 45% |
+| 10+ and dense (56) | new prior, no all-inputs | 0.703 [0.46, 0.94] | 6 | 4 / 0 | 0.93 | 29 | 0% |
+| 10+ and dense (56) | new prior + all-inputs (my variant) | 0.512 [0.33, 0.72] | 13 | 11 / 0 | 0.27 | 27 | 34% |
+| 10+ and dense (56) | q (ee94280) | 0.526 [0.36, 0.73] | 13 | 11 / 0 | 0.68 | 28 | 21% |
+| all (132) | v2 (0de6748) | 1.000 [1.00, 1.00] | 56 | 0 / 0 | 0.27 | 51 | 0% |
+| all (132) | old prior, no all-inputs (f258d6a) | 1.008 [1.00, 1.04] | 56 | 0 / 0 | 0.28 | 51 | 0% |
+| all (132) | old prior + all-inputs (917d6b4) | 0.878 [0.77, 1.00] | 61 | 8 / 3 | 0.10 | 41 | 21% |
+| all (132) | new prior, no all-inputs | 0.814 [0.64, 0.96] | 60 | 7 / 3 | 0.51 | 36 | 0% |
+| all (132) | new prior + all-inputs (my variant) | 0.711 [0.57, 0.87] | 67 | 14 / 3 | 0.22 | 34 | 14% |
+| all (132) | q (ee94280) | 0.743 [0.58, 0.90] | 66 | 14 / 4 | 0.39 | 35 | 9% |
+
+- Both parts help, about independently (squared error over all cells): the state .871 [.75, .98] under the old prior and .874 [.78, .96] under the new one; the new subset prior .808 [.65, .94] without the state and .810 [.65, .96] with it.
+- Few terms: only the subset prior moves anything (.90 [.71, 1.08], not established): it adds 1-2 false terms in 3 sets, near-ties of .07-.60 nats, and finds the whole truth in 3 sets where v2 stops early.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
