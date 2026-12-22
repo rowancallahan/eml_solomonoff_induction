@@ -7,3 +7,4 @@
 {"time": "2026-12-22 10:02:23", "why": "hourly", "secs": [36.64], "host_factor": 1.805}
 {"time": "2026-12-22 11:04:06", "why": "hourly", "secs": [35.2], "host_factor": 1.734}
 {"time": "2026-12-22 11:50:18", "why": "start", "secs": [29.42, 28.34, 30.41, 27.97], "host_factor": 1.423}
+{"time": "2026-12-22 12:51:34", "why": "hourly", "secs": [26.93], "host_factor": 1.326}
