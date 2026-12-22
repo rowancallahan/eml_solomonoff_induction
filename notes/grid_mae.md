@@ -52,7 +52,7 @@ Definitions, written and committed before any error was computed. Later changes 
 - Printed constants are precise enough. Exact rows with a visible error miss a constant (`1.953*log(x1 + x2)` for a true 1.9), mostly gplearn and PySR. The exact criterion frees constants, MAE does not.
 - Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
-## Results on the ten suites (state 2026-12-22, about 11:50 UTC)
+## Results on the ten suites (state 2026-12-22, about 12:15 UTC)
 All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% intervals, MAE and MSE: `notes/grid_mae_pairs.md`. Our method is `combined` at 120 s.
 
 | suite (runs) | exact: combined | PySR default | Operon (MDL) | BMS |
@@ -60,7 +60,7 @@ All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% int
 | random (102) | 54 | 32 | 31 | 32 |
 | fair_term (120) | 66 | 58 | 58 | 25 of 44 |
 | new_forms (210) | 169 | 148 | 165 | 146 |
-| classic (240) | 213 | 177 | 180 of 227 | 170 |
+| classic (240) | 213 | 177 | 191 | BMSC |
 | wide (108) | 101 | 88 | 66 | 85 |
 | autofe (21) | 18 | 15 | 18 | 9 |
 | odd (16) | 15 | 9 | 16 | 11 |
@@ -84,7 +84,7 @@ The error results, combined against each package:
 - Averages are capped at 1 and are moved by few bad runs; the counts of closer runs often point the other way. Both are in the pairs table.
 - Columns ending in `_old` are rows replaced by reruns. `_raw120` sources had 120 s of wall time on slower hosts. The source and budget of each cell are listed at the end of the tables file.
 - Our method is told the noise family on random, poisson, wide and autofe.
-- 40 of the 240 BMS runs on classic (5% noise, seed 0) are old and unscaled.
+- BMS on linreg: the 25 crashed runs at p = 500 and 1000 are being repeated by their owner, so the cell shows 35 finished runs only.
 - Cut equations (SINDy, some lasso and autofeat cells) are bounds, not results.
 - All suites are development data for our method.
 
