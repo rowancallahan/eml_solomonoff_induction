@@ -28,3 +28,17 @@ b ~ N(0, tau s2 I) on standardised roots, tau averaged over the same grid for ev
 - Not linear in the mean (exp output, Poisson, plain output with lognormal noise): the same formula on the tangent at the one mode. exp output against numerical integration: within .02 nats in 4 cases (N 50-300). Lognormal noise with plain output, Poisson plain and Poisson exp: within .05 nats in 5 cases (check_shape.py scale).
 - A constant inside a tree still costs 1/2 log(1 + N), at every scale.
 - Families among the 100 development answers of A: linear in the mean 69, inner constants only 18, exp output 8, plain output with lognormal noise 4, Poisson 2 (102 rows, two data sets beyond the 100).
+
+## Step 1b, final (old evidence, before the scale rule; results/shape/main_joint.jsonl, main_tables.txt)
+Repeated-shape suites, 40 data sets each, seeds 780,000-780,039; linear answers by the joint MAP:
+| suite | arm | mse | mae | right | extra roots | roots | nodes |
+|---|---|---|---|---|---|---|---|
+| rep_fn | A | .0059 | .050 | 13 | .12 | 3.65 | 6.9 |
+| rep_fn | L | .0102 | .059 | 11 | .65 | 4.22 | 7.2 |
+| rep_fn | B | .0100 | .056 | 19 | .65 | 4.42 | 7.5 |
+| rep_prod | A | .0319 | .084 | 34 | .00 | 4.12 | 10.6 |
+| rep_prod | L | .0556 | .146 | 25 | 1.02 | 5.38 | 10.2 |
+| rep_prod | B | .0491 | .132 | 27 | 1.02 | 5.40 | 10.6 |
+- **The price, B - L:** right +11 / -1 over the 80 (rep_fn +8 / -0, rep_prod +3 / -1), error unchanged within noise (rep_fn -.0003 [-.0008, +.0003], rep_prod -.0065 [-.0184, +.0000]). So where shapes repeat it finds the right equation more often; it does not predict measurably better.
+- **Against speed, B - A:** rep_fn right +6 / -0, mse +.0041 [-.0003, +.0110]; rep_prod right +2 / -9, mse +.0173 [-.0051, +.0413]. L loses the same 9 or so: the loss comes with the linear part (12 of B's 40 rep_prod answers are linear), not with the price.
+- The two suites were built to favour the shape price. On the mixed 100 the price was +4 / -3.
