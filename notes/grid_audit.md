@@ -236,7 +236,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 15 / 0 / 0 of 16 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 105 / 4 / 1 of 143 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 66 / 0 / 0 | 57 / 0 / 0 | none yet | 54 / 1 / 5 | 43 / 0 / 2 | 12 / 0 / 4 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 54 / 0 / 0 | 25 / 0 / 13 | 31 / 0 / 9 | 25 / 3 / 17 | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 5 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 12 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | 7 / 0 / 0 |
@@ -309,7 +309,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | autofe | v2_new | sissopp | ahead (16:0, p 0.031) | ahead (-0.004 [-0.011, -0.00012]) | level (-0.0055 [-0.017, 0.00051]) |
 | classic | v2_new | bms | ahead (51:9, p 0.0021) | - | - |
 | classic | v2_new | pysr | ahead (40:6, p 0.0022) | level (0.0032 [-0.0015, 0.012]) | ahead (-0.027 [-0.061, -0.0025]) |
-| classic | v2_new | pysr_pick | ahead (29:6, p 0.02) | - | - |
+| classic | v2_new | pysr_pick | ahead (29:6, p 0.02) | level (-4.1e-05 [-0.013, 0.012]) | level (-0.017 [-0.045, 0.0029]) |
 | classic | v2_new | sissopp | ahead (165:3, p 0) | level (-0.017 [-0.044, 0.0043]) | ahead (-0.2 [-0.29, -0.11]) |
 | fair_term | combined | bms | ahead (28:5, p 0.0065) | ahead (-0.0093 [-0.021, -0.00095]) | ahead (-0.07 [-0.14, -0.016]) |
 | fair_term | combined | operon | level (18:6, p 0.11) | level (1e-06 [-0.00024, 0.00025]) | level (-0.0064 [-0.022, 0.0039]) |
@@ -322,7 +322,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | fair_term | v2_new | sissopp | ahead (37:2, p 2e-05) | ahead (-0.0053 [-0.0098, -0.0017]) | ahead (-0.084 [-0.18, -0.0034]) |
 | linreg | combined | bms | ahead (51:0, p 0) | - | - |
 | linreg | combined | operon | ahead (34:1, p 0) | - | - |
-| linreg | combined | pysr | ahead (38:3, p 0) | ahead (-0.17 [-0.27, -0.074]) | ahead (-0.22 [-0.33, -0.11]) |
+| linreg | combined | pysr | ahead (38:3, p 0) | ahead (-0.18 [-0.28, -0.078]) | ahead (-0.23 [-0.35, -0.12]) |
 | linreg | combined | sissopp | ahead (51:0, p 0) | - | - |
 | linreg | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
 | linreg | v2_new | bms | ahead (51:0, p 0) | - | - |
