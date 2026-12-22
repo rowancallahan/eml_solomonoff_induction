@@ -33,7 +33,7 @@ def job(suite, case, seed, i):
     X, y, Xt, _, beta, gamma = BL.sim(seed=seed, **BL.REGIMES[case]); t = time.time(); e = F.m_pysr(X, y, budget=BUDGET)[0]; secs = time.time() - t
     ok, err = lin_exact(e, X.shape[1], Xt, beta, gamma); return dict(secs=secs, exact=ok, maxerr=err, expr=str(e), front=front())
 
-def row(suite, case, seed, d, status): return json.dumps(dict(suite=suite, case=case, seed=seed, method="pysr", budget=BUDGET) | d | dict(secs=round(d["secs"], 1), expr=d["expr"][:400], status=status))
+def row(suite, case, seed, d, status): return json.dumps(dict(suite=suite, case=case, seed=seed, method="pysr", budget=BUDGET) | d | dict(secs=round(d["secs"], 1), status=status) | (dict(form=case.split("|")[0], lvl=float(case.split("|")[1])) if suite == "new_forms" else {}))
 def done(out): return {(r["case"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
 
 def work(suite, out, k, n):
