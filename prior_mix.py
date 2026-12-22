@@ -1,4 +1,5 @@
-"""Priors for notes/prior_mix.md. python prior_mix.py split = the bits by which the truth loses in results/rand_diag.jsonl, by price."""
+"""Priors for notes/prior_mix.md. usage: python prior_mix.py split | pairs | kraft | dump SEED OUT.pkl | rescore DIR [ROWS.jsonl] | ceiling DIR SEED STEPS
+split, pairs: results/rand_diag.jsonl only. dump: one v2 run on a DEV draw, every scored state saved. rescore, ceiling: other priors on those states (no new search). kraft: every prior sums to <= 1."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, pickle, collections, types, numpy as np
@@ -35,7 +36,8 @@ def dump(seed, out):  # one v2 run (both noises of the domain rule): every cache
     enc = [(t, tuple(sorted(map(G.canon, T), key=repr))) for t, T in D.truths(d["terms"], d["meta"]["fam"])]; M2 = G.Model(d["Xt"], d["ft"]); enc = [(t, T) for t, T in enc if D.exact(M2, t, T)[0] < 1e-6]
     for n in [n0] + [m for m in ("normal", "lognormal") if m != n0 and n0 != "poisson" and y.min() > 0]:
         r = BU.fit1(X, y, n, seed=int(seed)); m = r["m"]; g = lambda: {(s.top, s.trees): (s.lev, s.v) for s in m.cache.values() if np.isfinite(s.lev)}; a = g()
-        T = [m.polish(m.state(t, [(e, None) for e in S])) for t, S in enc]; R[n] = dict(states=a, map=(r["st"].top, r["st"].trees), secs=r["secs"], truth=[((s.top, s.trees), s.lev, s.v) for s in T if np.isfinite(s.lev)])
+        rep = lambda e: e if G.nth(e) else m.rep.get(G.fkey(G.ev(e, m.Pf, None)), e)  # v2 keeps one tree per affine class
+        T = [m.polish(s) for t, S in enc if np.isfinite((s := m.state(t, [(rep(e), None) for e in S])).lev)]; R[n] = dict(states=a, map=(r["st"].top, r["st"].trees), secs=r["secs"], truth=[((s.top, s.trees), s.lev, s.v) for s in T if np.isfinite(s.lev)])
     pickle.dump(dict(meta=d["meta"], truth=d["truth"], terms=d["terms"], runs=R), open(out, "wb"))
 SY = [*G.BITS, "x", "1", "ptr"]; IX = {k: i for i, k in enumerate(SY)}; W0 = np.array([*G.BITS.values(), 1, 2, 1.])  # v2: P(symbol) = 2^-(W0 + LZ); a pointer then names its target, x its input, a constant its value
 def feat(top, trees, p):  # (symbol counts, bits no variant changes, linear graph?)
@@ -101,10 +103,13 @@ class Saved:  # the saved DEV runs: MAP and recovery under any prior
         for i, r in enumerate(z.R):
             b = {n: (logsumexp(lp), int(np.argmax(lp))) for n, q in r["runs"].items() for lp in [np.where(q["new"] & (not full), -np.inf, q["lev"] + G.LN2 * f(q["F"]))]}; n = max(b, key=lambda n: b[n][0]); out.append(z.ok(i, n, b[n][1]))
         return np.array(out)
-def rescore(d):
+def rescore(d, rows=None):
     """Every prior on the saved states of the DEV runs: recovered draws, against v2. cache: states v2 scored; + truth: the truth's states added (what a perfect search could see)."""
     z = Saved(d); base = [z(P["v2"], f) for f in (0, 1)]; print(f"n = {len(z.R)}: " + ", ".join(f"{f} {sum(z.fam == f)}" for f in BR.FUNC)); print("| prior | cache | gained | lost | + truth | gained | lost | " + " | ".join(BR.FUNC) + " |\n|" + "---|" * 13)
-    for nm, f in P.items(): a, c = z(f, 0), z(f, 1); g = lambda x, y: f"{x.sum()} | {(x & ~y).sum()} | {(~x & y).sum()}"; print(f"| {nm} | {g(a, base[0])} | {g(c, base[1])} | " + " | ".join(str(c[z.fam == f].sum()) for f in BR.FUNC) + " |", flush=True)
+    out = [dict(r["meta"], truth=r["truth"], cache={}, plus_truth={}) for r in z.R]
+    for nm, f in P.items():
+        a, c = z(f, 0), z(f, 1); [(o["cache"].update({nm: bool(u)}), o["plus_truth"].update({nm: bool(v)})) for o, u, v in zip(out, a, c)]; g = lambda x, y: f"{x.sum()} | {(x & ~y).sum()} | {(~x & y).sum()}"; print(f"| {nm} | {g(a, base[0])} | {g(c, base[1])} | " + " | ".join(str(c[z.fam == f].sum()) for f in BR.FUNC) + " |", flush=True)
+    if rows: open(rows, "w").writelines(json.dumps(o, default=lambda v: v.item()) + "\n" for o in out)
 def ceiling(d, seed=0, steps=400):
     """How far ANY fixed symbol prices can go: hill climbing on all 19 prices (Kraft renormalised) for the number of recovered draws, on one random half; the other half is the honest number."""
     z = Saved(d); rng = np.random.default_rng(int(seed)); h = rng.permutation(len(z.R)) % 2 == 0; w = W0.copy(); s0 = s = z(gram(w), 1)
