@@ -147,7 +147,7 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
     for m, s, c, q, w in yield_: yield m, s, c, 0, q, w
     for (m, s, c), (r, w) in L.items():
         yield m, s, c, 0, r, w
-        if m == "pysr_600" and (r.get("info") or {}).get("front"): yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=r["info"]["front"]), w
+        if m == "pysr_600" and s == "srbench1": f = (r.get("info") or {}).get("front") or []; yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=f, expr=r["expr"] if f else ""), w  # a failed run has no front: no answer
     if "results/srb54_noise1_0de6748.jsonl" in has("noise"):  # history: the version of v2_new at 600 s, 1% noise
         for r in show("noise", "srb54_noise1_0de6748"): yield "v2_new_600", "srbench1", r["problem"], 0, r | dict(model=r["equation"], expr=r["equation"], exact=r["strict"], solved=r["strict"]), "noise:srb54_noise1_0de6748"
 def one(m, s, c, k, r, w):
@@ -172,7 +172,7 @@ def one(m, s, c, k, r, w):
     e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
     e = dust(e, xs, Xc)
-    if LR and r.get("front") and m != "pysr": import truths as T; j = judge(e, xs, X, y, T.fun(s, c, k)(X), Xc, fc); out["strict"] = out["lenient"] = bool(j["match"] and not j["junk"] and j["near"])  # our pick from the front, not the runner's
+    if LR and r.get("front") and m != "pysr": import truths as T; j = judge(e, xs, X, y, T.fun(s, c, k)(X), Xc, fc); out["strict"] = out["lenient"] = bool(j["match"] and not j["junk"])  # our pick from the front, by the linreg rule for every method: exactly the true inputs and product, constants not judged
     if LR: q = grade(e, xs, s, c, k); return out | q | dict(nearly=not out["strict"] and q["values"], by="values" if not out["strict"] and q["values"] else None, expr=str(e)[:300])
     q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); strict = bool(q["match"] and not q["junk"] and q["near"]); lenient = q["match"] if not q.get("skipped") else None; h = grade(e, xs, s, c, k)
     return out | q | h | dict(strict=strict, lenient=lenient, nearly=False if strict else True if lenient or h["values"] else None if lenient is None and h["nodes"] <= 2 * h["nodes_truth"] else False, by=None if strict else "form" if lenient else "values" if h["values"] else None, expr=str(e)[:300])
@@ -226,7 +226,7 @@ def cells(R):
 def group(rs): return [dict(id=i, **one(*r)) for i, r in rs]
 def refresh():
     subprocess.run(["git", "fetch", "-q", "origin"], check=True); P = f"{ROOT}/results/audit_rows.jsonl"; old = {r["id"]: final(r) for f in (P, f"{P}.part") if os.path.exists(f) for r in map(json.loads, open(f))}
-    R = {hashlib.md5(json.dumps(["grades1", m, s, c, k, r]).encode()).hexdigest()[:12]: (m, s, c, k, r, w) for m, s, c, k, r, w in rows()}; G = collections.defaultdict(list); [G[r[1], r[2], r[3]].append((i, r)) for i, r in R.items() if i not in old]
+    R = {hashlib.md5(json.dumps(["grades1" + "b" * bool(s == "linreg" and m != "pysr" and r.get("front")), m, s, c, k, r]).encode()).hexdigest()[:12]: (m, s, c, k, r, w) for m, s, c, k, r, w in rows()}; G = collections.defaultdict(list); [G[r[1], r[2], r[3]].append((i, r)) for i, r in R.items() if i not in old]
     print(len(R), "rows,", sum(map(len, G.values())), "to judge", file=sys.stderr, flush=True)
     with multiprocessing.Pool(4) as p, open(f"{P}.part", "a") as o:
         for q in p.imap_unordered(group, G.values()):
