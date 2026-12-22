@@ -116,7 +116,8 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
     for s in GRID + ["linreg"]:  # combined version = v2_new + factor screen
         if f"results/grid_combined_{s}.jsonl" in has("search-additive"):
             Q = show("search-additive", f"grid_combined_{s}"); assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s] and {r["mode"] for r in Q} == {"main"}
-            for r in Q: yield "combined", s, r["case"], r["seed"], r, f"search-additive:grid_combined_{s}"
+            for r in Q:
+                if "ModuleNotFoundError" not in r["status"]: yield "combined", s, r["case"], r["seed"], r, f"search-additive:grid_combined_{s}"
     for (s, c, k), (r, w) in V.items(): yield "v2_new", s, c, k, dict(r, expr=r["expr"] if "constants" in r else r["key"]), w
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
@@ -124,9 +125,12 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
 def linrows():  # one row per method, case, seed: earlier sources win, failed reruns only fill gaps
     L = {}; bad = ("oom", "timeout")
     def P(b, f, ok=lambda r: True): [L.setdefault((r["method"], linreg(r["method"], r)[1], r["seed"]), (r, f"{b}:{f}")) for r in show(b, f) if ok(r)]
-    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg"); P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
+    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); whole = lambda b, f: f"results/{f}.jsonl" in has(b) and len(show(b, f)) == N["linreg"]
+    P("grid-pysr-a", "grid_pysr_linreg" if whole("grid-pysr-a", "grid_pysr_linreg") else "grid_pysr_linreg_nofront"); [P(b, "grid_operon_linreg") for b in ("grid-trig-operon", "grid-operon-gplearn", "bl-grid") if whole(b, "grid_operon_linreg")]; P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
     [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; P("report", "grid_gplearn_linreg"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
-    for (m, c, k), (r, w) in L.items(): yield m, "linreg", c, k, r, w
+    for (m, c, k), (r, w) in L.items():
+        yield m, "linreg", c, k, r, w
+        if m == "pysr" and r.get("front"): yield "pysr_pick", "linreg", c, k, r, w
 def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus the runs already solved at 120 s (they were not repeated)
     import srbench as S; L = {}; done = set(); ok = lambda r: r["problem"] in S.SUBSET and r["seed"] == 0 and r["method"] in ("v2b", "operon", "bms", "gplearn", "pysr"); assert len(S.SUBSET) == 54
     for f in ("srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001", "srb_bms600_n001", "srb_run"):
@@ -156,6 +160,7 @@ def one(m, s, c, k, r, w):
     e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
     e = dust(e, xs, Xc)
+    if LR and r.get("front") and m != "pysr": import truths as T; j = judge(e, xs, X, y, T.fun(s, c, k)(X), Xc, fc); out["strict"] = out["lenient"] = bool(j["match"] and not j["junk"] and j["near"])  # our pick from the front, not the runner's
     if LR: q = grade(e, xs, s, c, k); return out | q | dict(nearly=not out["strict"] and q["values"], by="values" if not out["strict"] and q["values"] else None, expr=str(e)[:300])
     q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); strict = bool(q["match"] and not q["junk"] and q["near"]); lenient = q["match"] if not q.get("skipped") else None; h = grade(e, xs, s, c, k)
     return out | q | h | dict(strict=strict, lenient=lenient, nearly=False if strict else True if lenient or h["values"] else None if lenient is None and h["nodes"] <= 2 * h["nodes_truth"] else False, by=None if strict else "form" if lenient else "values" if h["values"] else None, expr=str(e)[:300])

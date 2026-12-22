@@ -56,7 +56,7 @@ def main():
             M[s, "v2_new"] = {k: dict(n.get(k) or x.get(k) or v[k], copied=k not in n and k not in x) for k in v}
     seen = subprocess.run(["git", "-C", H, "ls-tree", "--name-only", "origin/search-additive", "results/"], capture_output=True, text=True, check=True).stdout; one_ = lambda r: late(dict(r, mse_in=1. if r["mse_in"] is None else r["mse_in"], mse_ex=1. if r["mse_ex"] is None else r["mse_ex"], status="ok"))  # no answer or not finite: error 1
     for s in N:
-        if f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/search-additive:results/grid_combined_{s}.jsonl")}
+        if f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/search-additive:results/grid_combined_{s}.jsonl") if "ModuleNotFoundError" not in r["status"]}
     for (s, b), Q in list(M.items()):
         if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or s.startswith("srbench"): continue
         for a in ("combined", "v2_new", "v2") if b != "v2_new" else ("combined",):

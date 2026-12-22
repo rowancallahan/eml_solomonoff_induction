@@ -207,6 +207,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 |---|---|---|---|---|---|---|
 | autofe | pysr | 21 of 21 | 13 | 15 | 19 | 16 |
 | classic | pysr | 211 of 240 | 146 | 157 | 158 | 180 |
+| new_forms | pysr | 210 of 210 | 140 | 154 | 156 | 162 |
 | nguyen | pysr | 36 of 36 | 22 | 25 | 33 | 10 |
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
@@ -235,13 +236,13 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | none yet | 139 / 0 / 8 | none yet | 165 / 2 / 6 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 15 / 0 / 0 of 16 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 66 / 0 / 0 | 57 / 0 / 0 | none yet | 54 / 1 / 5 | 43 / 0 / 2 | 12 / 0 / 4 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 54 / 0 / 0 | 25 / 0 / 13 | 31 / 0 / 9 | 25 / 3 / 17 | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 5 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 12 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | 7 / 0 / 0 |
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
-| poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | none yet | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
+| poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | none yet | 75 / 3 / 13 | 70 / 4 / 20 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 1 |
 | classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | none yet | 175 / 0 / 2 | 157 / 0 / 0 of 211 | 105 / 3 / 3 of 117 | 167 / 5 / 3 | 47 / 0 / 30 | 24 / 0 / 12 |
 
@@ -250,9 +251,9 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
-| pysr_600 | 41 / 4 / 1 | 39 | 23 / 3 / 0 of 40 | 20 |
+| pysr_600 | 41 / 4 / 1 | 39 | 27 / 3 / 0 of 46 | 24 |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 | 20 | 13 / 3 / 0 of 21 | 13 |
+| bms_600 | 28 / 4 / 2 | 20 | 14 / 3 / 0 of 23 | 14 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -267,7 +268,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
-**Incomplete columns that could change a row:** new_forms bms: 118 of 194, v2 on the same cases 146; classic operon: 105 of 117, v2 on the same cases 109.
+**Incomplete columns that could change a row:** classic operon: 105 of 117, v2 on the same cases 109.
 
 
 ## Is a lead real?
@@ -310,8 +311,10 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | linreg | v2_new | operon | ahead (34:1, p 0) | - | - |
 | linreg | v2_new | pysr | ahead (38:3, p 0) | - | - |
 | linreg | v2_new | sissopp | ahead (51:0, p 0) | - | - |
+| new_forms | v2_new | bms | level (40:19, p 0.17) | - | - |
 | new_forms | v2_new | operon | level (23:27, p 0.83) | - | - |
-| new_forms | v2_new | pysr | level (42:20, p 0.16) | level (-0.00042 [-0.0011, 0.0002]) | level (-0.023 [-0.1, 0.045]) |
+| new_forms | v2_new | pysr | level (42:21, p 0.18) | level (-0.00042 [-0.0011, 0.0002]) | level (-0.023 [-0.1, 0.045]) |
+| new_forms | v2_new | pysr_pick | level (31:24, p 0.66) | - | - |
 | new_forms | v2_new | sissopp | ahead (128:4, p 0) | - | - |
 | nguyen | combined | bms | level (4:4, p 1) | level (-0.00016 [-0.0015, 0.0007]) | level (-0.12 [-0.37, 0.091]) |
 | nguyen | combined | operon | level (2:1, p 1) | behind (0.00046 [0.00015, 0.00079]) | level (0.1 [-0.0074, 0.25]) |
@@ -335,6 +338,12 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | odd | v2_new | pysr | level (7:1, p 0.25) | ahead (-0.0021 [-0.0049, -0.0003]) | level (-0.00075 [-0.0018, 8.9e-05]) |
 | odd | v2_new | pysr_pick | level (1:1, p 1) | level (4e-06 [-6.2e-05, 5.6e-05]) | level (-0.0006 [-0.0021, 0.00024]) |
 | odd | v2_new | sissopp | ahead (14:0, p 0.0078) | ahead (-0.0019 [-0.0048, -0.00023]) | ahead (-0.027 [-0.066, -0.00034]) |
+| poisson | combined | bms | level (11:1, p 0.078) | ahead (-0.04 [-0.064, -0.013]) | level (-0.11 [-0.27, 0.057]) |
+| poisson | combined | operon | level (7:4, p 0.66) | ahead (-0.047 [-0.073, -0.017]) | level (-0.14 [-0.41, 0.08]) |
+| poisson | combined | pysr | ahead (20:0, p 0.016) | ahead (-0.3 [-0.32, -0.27]) | ahead (-0.26 [-0.51, -0.034]) |
+| poisson | combined | pysr_pick | ahead (13:0, p 0.016) | level (-0.019 [-0.043, 0.0061]) | level (-0.12 [-0.38, 0.13]) |
+| poisson | combined | sissopp | ahead (19:0, p 0.016) | - | - |
+| poisson | combined | v2_new | level (1:0, p 1) | level (-0.0057 [-0.016, 0]) | level (-0.02 [-0.06, 0]) |
 | poisson | v2_new | bms | level (10:1, p 0.12) | ahead (-0.034 [-0.053, -0.011]) | level (-0.091 [-0.27, 0.11]) |
 | poisson | v2_new | operon | level (7:5, p 0.84) | ahead (-0.041 [-0.072, -0.001]) | level (-0.12 [-0.41, 0.13]) |
 | poisson | v2_new | pysr | ahead (19:0, p 0.031) | ahead (-0.29 [-0.32, -0.26]) | level (-0.24 [-0.5, 0.019]) |

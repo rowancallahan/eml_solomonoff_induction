@@ -1,16 +1,15 @@
-62 of 156 columns open
+59 of 156 columns open
 v2_new: new_forms: 39 copied
 v2_new: wide: 104 copied
 v2_new: classic: 224 copied
 v2_new: srbench0, srbench1: none
-pysr: new_forms, fair_term: old: 120 s of a slower host
+pysr: fair_term: old: 120 s of a slower host
 pysr: srbench0, srbench1: none
-pysr_pick: new_forms, fair_term, linreg, srbench0, srbench1: none
+pysr_pick: fair_term, linreg, srbench0, srbench1: none
 pysr_pick: classic: 211/240
 operon: wide: none
 operon: classic: 117/240
 operon: linreg, srbench0, srbench1: old: default pick, no front
-bms: new_forms: 194/210
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: nguyen: old: 120 s of a slower host
 bms: odd, autofe, wide: old: 120 s, host speed unknown
