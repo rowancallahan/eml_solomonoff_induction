@@ -17,7 +17,7 @@ def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); b = max(m.cache.values(), key=lambda s: s.lp); C = list(m.cache.values()); lp = np.array([s.lp for s in C]); lp = lp[np.isfinite(lp)]
     m.rescore(); st = m.polish(m.cache[b.top, b.trees]); print("POLISH " + json.dumps(dict(noise=noise, pre=key(b), post=key(st))), file=sys.stderr, flush=True)  # structure, masses and logZ from the g = N search; the empirical-Bayes g only decides which constants and coefficients of that MAP are rationals
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
-    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(b.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in C if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+    return dict(m=m, st=st, st0=m.cache[b.top, b.trees], noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(b.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in C if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(C), acc=m.acc, secs=time.time() - t,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
