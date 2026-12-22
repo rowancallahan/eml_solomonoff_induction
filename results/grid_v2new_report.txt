@@ -1,0 +1,21 @@
+65 runs: right before 37, now 37 | lost 0, gained 0 []
+status Counter({'ok': 65}) | over 120 s 0 | max secs 98.8 | peak MB 3278
+
+=== all suites: v2 (7f6ec0d, counted at 120 s) vs 0de6748 (budgeted), BOTH by the run-time check (audit field stored; linreg: grid-v2-wide exact). Audit at 014e45d
+| suite | n | v2 at 120 s | new at 120 s | gained | lost | no answer | over 120 s | median s v2 -> new | peak MB |
+|---|---|---|---|---|---|---|---|---|---|
+  # odd gained [('lin+x1x2x3', 0), ('lin+x1x2x3', 1), ('x1^2*x2-x3', 0), ('x1x2/x3^2', 0)]
+| odd | 16 | 11 | 15 | 4 | 0 | 0 | 0 | 29 -> 28 | 1667 |
+  # autofe gained [('gravity', 2), ('lin+x1x2', 0)]
+| autofe | 21 | 16 | 18 | 2 | 0 | 0 | 0 | 19 -> 20 | 1202 |
+| fair_term | 120 | 47 | 47 | 0 | 0 | 0 | 0 | 30 -> 23 | 1187 |
+  # random gained [('rand_rand', 25), ('rand_rand', 83), ('rand_rand', 104), ('rand_rand', 115), ('rand_rand', 128), ('rand_rand', 142), ('rand_rand', 143), ('rand_rand', 149), ('rand_rand', 163)]
+| random | 102 | 40 | 49 | 9 | 0 | 0 | 1 | 13 -> 14 | 5820 |
+| linreg | 60 | 51 | 51 | 0 | 0 | 0 | 0 | 2 -> 2 | 697 |
+| nguyen | 36 | 19 | 19 | 0 | 0 | 0 | 0 | 7 -> 7 | 663 |
+| poisson | 48 | 18 | 18 | 0 | 0 | 0 | 0 | 11 -> 14 | 1666 |
+| new_forms | 210 | 163 | 163 | 0 | 0 | 0 | 0 | 20 -> 16 | 1214 |
+| wide | 108 | 96 | 96 | 0 | 0 | 0 | 0 | 15 -> 16 | 1601 |
+| classic | 240 | 209 | 209 | 0 | 0 | 0 | 0 | 21 -> 23 | 1355 |
+| all | 961 | 670 | 685 | 15 | 0 | 0 | 1 | 18 -> 17 | 5820 |
+not ok: []

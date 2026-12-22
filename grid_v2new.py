@@ -7,7 +7,7 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, tempfile, numpy as np
 from multiprocessing.pool import ThreadPool
-ROOT, CODE = os.path.dirname(os.path.abspath(__file__)), "0de6748"
+ROOT, CODE, AUDIT = os.path.dirname(os.path.abspath(__file__)), "0de6748", "014e45d"
 SUITES = "odd autofe fair_term random linreg nguyen poisson new_forms wide classic".split()
 
 def git(d, *a): return subprocess.check_output(["git", "-C", d, *a], text=True).strip()
@@ -63,7 +63,7 @@ def go(a):
     return dict(suite=s, case=c, seed=k, method="v2new", budget=120) | res | dict(secs=round(res["secs"] / F, 1), secs_raw=res["secs"], host_factor=round(F, 3), code=CODE, mode=mode)
 
 def audit():  # -> {(suite, case, seed): audit row of v2_new} (copied rows carry v2's verdict and time)
-    return {(r["suite"], r["case"], r["seed"]): r for r in rows("origin/grid-audit", "results/audit_rows.jsonl") if r["method"] == "v2_new"}
+    return {(r["suite"], r["case"], r["seed"]): r for r in rows(AUDIT, "results/audit_rows.jsonl") if r["method"] == "v2_new"}
 def step1(): A = audit(); K = [k for k, r in A.items() if r.get("copied") and 55 < (r["secs"] or 0) <= 121]; assert len(K) == 65 and sum(A[k]["right"] for k in K) == 37; return K
 def jobs(s):
     if s == "linreg": sys.path.append(f"{os.environ['WT']}/new"); import bench_linreg as BL; return [("linreg", c, k) for c in BL.REGIMES for k in range(5)]
