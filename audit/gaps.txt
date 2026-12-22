@@ -1,4 +1,5 @@
-5 of 156 columns open
+7 of 156 columns open
+bms: srbench0, srbench1: old: 120 wall seconds on a host whose speed was not measured
 sindy: classic: 2 equations cut
 autofeat: random: 60/102
 autofeat: classic: 40 equations cut

@@ -261,7 +261,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
 | pysr_600 | 40 / 5 / 1 | 39 | 31 / 3 / 0 | 27 |
 | pysr_600_pick | none yet | - | 31 / 6 / 0 | - |
-| operon_600 | 27 / 1 / 0 | 14 | 41 / 6 / 0 | 9 |
+| operon_600 | 41 / 3 / 0 | 20 | 41 / 6 / 0 | 9 |
 | bms_600 | 29 / 4 / 2 | 20 | 28 / 4 / 1 | 22 |
 | pysr | 37 / 5 / 0 | 36 | 30 / 3 / 0 | 26 |
 | pysr_pick | 36 / 5 / 0 | 36 | 31 / 5 / 0 | 26 |
@@ -289,7 +289,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
 ## SRBench, clean, 600 s: `combined`
-- Our grade: 33 of 54 right, 4 nearly; PySR 40 (5:12, p 0.14, level), Operon 27 (12:6, old pick, level) and BMS 29 (9:5, p 0.424, level). Official: 31 against PySR 39 (3:11, p 0.057, level, just); counting only official passes that are also right by our grade, on both sides: 30 against 37 (4:11, p 0.12, level). That drops our feynman_test_1 and PySR's feynman_II_27_16 and strogatz_shearflow1, which carry small extra terms, BMS 20 (14:3, p 0.013, ahead), Operon 14 (17:0, old pick). PySR has the most right answers. PySR includes the 13 reruns: feynman_I_6_2b is not solved; strogatz_barmag1 found another equation and is now wrong (41 -> 40). BMS includes the repeated strogatz_shearflow1, which it solves. The old v2 had 33 as well (2:2).
+- Our grade: 33 of 54 right, 4 nearly; PySR 40 (5:12, p 0.14, level), Operon 41 with the declared pick (4:12, p 0.077, level) and BMS 29 (9:5, p 0.424, level). Official: 31 against PySR 39 (3:11, p 0.057, level, just); counting only official passes that are also right by our grade, on both sides: 30 against 37 (4:11, p 0.12, level). That drops our feynman_test_1 and PySR's feynman_II_27_16 and strogatz_shearflow1, which carry small extra terms, BMS 20 (14:3, p 0.013, ahead), Operon 20 (13:2, p 0.007, ahead). PySR has the most right answers. PySR includes the 13 reruns: feynman_I_6_2b is not solved; strogatz_barmag1 found another equation and is now wrong (41 -> 40). BMS includes the repeated strogatz_shearflow1, which it solves. The old v2 had 33 as well (2:2).
 - Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. The same false pass on this problem is in v2_600 (33, so 32) and in v2_new_600 at 1% noise (10, so 9); BMS at 1% has one too (feynman_III_10_19). The tables keep the stored official counts. Three rows go the other way: the same function as the truth, written differently.
 - Time: ours used at most 92% of 600 reference seconds; the speed of the packages' host was not measured.
 
@@ -328,6 +328,24 @@ Host speed of the srbench runner: factor 1.49 (warm) to 2.08 (cold cache), measu
 
 At 120 s the two "ahead of BMS" by strict grade (12:2 and 8:1) are not safe: against BMS with 600 wall seconds `combined` at 120 reference seconds is level (33 v 29, 28 v 28), and at 1% officially behind (11 v 22, p .007). Both BMS cells are open until a rerun at 120 reference seconds.
 Random at 600 s: all five files (PySR 2, Operon 2, BMS 1) used 600 reference seconds, budget_raw / host_factor = 599-600 on every row.
+
+## SRBench at 600 s: finished table
+54 problems, one seed. strict / official. Time of each row set: section above; ours had 1.4-1.9 times the rivals' effective time, except v2_600.
+
+| method | clean | 1% noise |
+|---|---|---|
+| combined (d0c08b9) | 33 / 31 | not run |
+| 0de6748 | - | 31 / 10 |
+| f258d6a | - | 36 / 14 |
+| v2_600 (history) | 33 / 33 | - |
+| Operon, declared pick | 41 / 20 | 41 / 9 |
+| Operon, default pick | 27 / 14 | 22 / 7 |
+| PySR, default pick | 40 / 39 | 31 / 27 |
+| pysr_pick | no fronts stored | 31 / not run |
+| BMS | 29 / 20 | 28 / 22 |
+
+combined against Operon, clean (declared pick): strict 4:12, p .077, level as run, BEHIND within 403 s (p .049) and 288 s (p .012); official 13:2, p .007, ahead as run, level within 288 s. The truth is on Operon's front 41 times on each level and the declared pick finds it every time. Operon's default pick was recomputed with its own evaluator at noise sd 1; on the 108 rows at 120 s, where it is stored, the recomputed pick is the same every time.
+To be replaced: final1 with 600 wall seconds on the same host takes the place of the three rows of ours.
 
 ## SRBench: overlap with the 40 tuning laws
 5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
@@ -695,10 +713,10 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
 | srbench0 | combined | sissopp | ahead (13:0, p 0.00024) | ahead (-0.041 [-0.074, -0.016]) | ahead (-0.089 [-0.18, -0.0057]) |
 | srbench0 | v2_600 | bms_600 | level (9:5, p 0.42) | - | - |
-| srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | v2_600 | operon_600 | level (3:11, p 0.057) | - | - |
 | srbench0 | v2_600 | pysr_600 | level (4:11, p 0.12) | - | - |
 | srbench0 | combined_600 | bms_600 | level (9:5, p 0.42) | - | - |
-| srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | combined_600 | operon_600 | level (4:12, p 0.077) | - | - |
 | srbench0 | combined_600 | pysr_600 | level (5:12, p 0.14) | - | - |
 | srbench1 | combined | bms | ahead (8:1, p 0.039) | ahead (-0.037 [-0.062, -0.017]) | ahead (-0.13 [-0.25, -0.025]) |
 | srbench1 | combined | operon | behind (2:14, p 0.0042) | level (0.00088 [-0.00036, 0.0024]) | level (0.05 [-0.0056, 0.11]) |
