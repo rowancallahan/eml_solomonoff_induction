@@ -14,17 +14,20 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - **Grading:** `audit/new_law_run.py grade`, once, only when all 5 x 360 rows are there; it refuses an incomplete set, mixed code versions and a drifting host.
 - **Same equation:** every row carries the training error of the package's own prediction; the printed equation must reproduce it (1%), otherwise grading stops until the cause is settled, for any method alike.
 - **SISSO++:** main fit and cross-validation both count towards the time. **Memory:** 8 GB resident per process tree, every method.
+- **BMS with 3 inputs:** the package's only prior for 3 inputs allows 3 constants. Checked before the freeze whether this holds it back (rule fixed first, audit/bms_np8.py): with 8 constants 12 of 30 right on fair_term's 3-input cases, with 3 constants 14 (3:5, p .63). So the setting stays.
+- **Accepted differences:** our search uses .92 x 120 s, the rivals 120. SISSO++'s worker cannot fall back to a smaller space with 3 or more inputs; it matters only if the full space runs out of time or memory (0.17 GB, up to 16 s at N = 300), and would be reported as an adapter fault, not a failure of the package.
 - **Overlap:** the list of 416 known laws ends this morning; laws used in development since then are not in it. No law is removed after the draw; overlaps by form are counted and reported.
 - **Dry run:** `data_new_laws/dry.npz`, 8 old fair_term data sets in the same format. No method runs on the debug block.
 
 | frozen before the draw | hash |
 |---|---|
 | ours | a331ec8e55416e81169177b7ee5ca248ddc38194, branch search-additive; model.py 223c3c20892c515e, infer.py 04326360eb2dd39d, graph_eml.py 9deecc6118885a7a, bench_unified.py 5c36ddb8ea530d35, bench_suites.py 8d68c6e85a908044 (sha256 checked) |
-| PySR | pending |
-| Operon | pending |
-| BMS, clone 315b2d05af40 | pending (3 or 8 constants with 3 inputs: audit/bms_np8.py) |
+| PySR 2.7.3 | driver commit 656966a3dd016d9c3fb3ea99d4289abbabe91eae; SymbolicRegression 2.7.2, Julia 1.13.5, Manifest sha 9389ee2154e93a8e |
+| Operon, pyoperon 0.6.2 | driver commit 7a6c50a83d36558cf1af1452b605bffcb5f5ae1b |
+| BMS, clone 315b2d05af406e55 | driver commit 0a840d228e24ff02333365697662ccecdfb0c66c; constants for 1-4 inputs: 10, 10, 3, 8 (the package's own priors); seed 0 always; fac = gamma(a + 1) |
 | SISSO++ 1.2.6 | bd3128217ec2, branch grid-sisso-sindy-autofeat (notes/sisso_frozen.md) |
-| driver, dry run clean | pending |
+| driver | synthesis ab1ff29c20c0a5de1134415904e2b94e9dca2da1; Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, pandas 3.0.5; SISSO++ in its own environment |
+| dry run clean, its rows read by the grader | pending |
 | audit/new_laws.py, new_laws_known.json | 58fcd2685e86d5e2, 55bca91c4e33dc16 |
 | audit/new_law_run.py | pending (its test runs again after the last change; fronts to be checked on the dry-run rows) |
 
