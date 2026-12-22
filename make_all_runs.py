@@ -13,7 +13,7 @@ assert not any("holdout" in b for b in BR)
 HAVE = collections.defaultdict(list)
 for b in BR:
     for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
-SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real|p1000)\.jsonl$|^grid_(host|mae|cand|pair|v2pair|final1)"  # calibration, timing, superseded picks, too little time, candidates
+SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real|p1000)\.jsonl$|^grid_(host|mae|cand|pair|v2pair|final1|aside)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_(wide|linreg)", "grid-v2-wide"), (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
          (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress"), (r"grid_combined_", "additive-regress")]
