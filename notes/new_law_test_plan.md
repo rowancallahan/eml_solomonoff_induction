@@ -8,7 +8,7 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - **Test:** two-sided sign-flip test over laws on the paired differences (100,000 random flips, seed 0; exact for right answers), p < 0.05; 95% bootstrap interval beside it. Ahead of PySR or Operon only if ahead of both of its picks; behind if behind either one. "Best" only if ahead of all four packages.
 - **Methods:** ours = the reported equation of the frozen version, constant term optional; PySR default and length pick; Operon default (MDL at sd 1) and declared pick (MDL at the estimated sd); BMS; SISSO++ with the operators of the grid, sin and cos included.
 - **Time, the same for all:** 120 reference seconds of search; more than 125 in total = failure. Start-up and compiling are outside and reported.
-- **Failure** (crash of the method, timeout, no or invalid equation) = not right and error 1. Only a dead host or a missing row is rerun, same seed, any method alike.
+- **Failure** (crash of the method, timeout, no or invalid equation) = not right and error 1. Only a dead host, a missing row or status "oom_host" (killed by the machine, not by the 8 GB limit) is rerun, same seed, any method alike.
 - **Split by law:** each host runs all five methods on its own laws. Host factor before and after each shard; if they differ by more than 20%, the shard is rerun for all methods, before any grading.
 - **Files:** hosts get X and y only (`audit/new_law_run.py export`) with sha256 per data set. The generator's file also holds the noiseless targets and the truths; it stays in the grader's container and is not pushed in any form before all methods are complete. If it is lost, it is drawn again and must give the published hashes.
 - **Grading:** `audit/new_law_run.py grade`, once, only when all 5 x 360 rows are there; it refuses an incomplete set, mixed code versions and a drifting host.
@@ -26,12 +26,12 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 | Operon, pyoperon 0.6.2 | driver commit 7a6c50a83d36558cf1af1452b605bffcb5f5ae1b |
 | BMS, clone 315b2d05af406e55 | driver commit 0a840d228e24ff02333365697662ccecdfb0c66c; constants for 1-4 inputs: 10, 10, 3, 8 (the package's own priors); seed 0 always; fac = gamma(a + 1) |
 | SISSO++ 1.2.6 | bd3128217ec2, branch grid-sisso-sindy-autofeat (notes/sisso_frozen.md) |
-| driver | pending: ab1ff29c20c0 (synthesis) plus two changes that touch no method: no equations in the log, status "adapter fault" for SISSO++; Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, pandas 3.0.5; SISSO++ in its own environment |
+| driver | synthesis 37ad88a6344c0a0c11a7bac494eed18b6d049bbd, sha256 ad0d5b1f945c16ab (against the dry run's ab1ff29c: no equations in the log, a status "adapter fault" for SISSO++, one comment; checked by diff); Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, pandas 3.0.5; SISSO++ in its own environment |
 | dry run clean, its rows read by the grader | yes: synthesis 21f3ef85, 40 of 40 ok, every printed equation reproduces its package's training error, all 7 arms read (`new_law_run.py read`); host factor 1.57 -> 1.80 |
 | audit/new_laws.py, new_laws_known.json | 58fcd2685e86d5e2, 55bca91c4e33dc16 |
 | audit/new_law_run.py | d74c61062c328d96 (its test passes) |
 
-**The draw starts only when no line says pending.**
+**Nothing was open when the draw started.** It started after this commit, 22 December, about 20:41 UTC.
 
 **Question.** Does the final version recover `law + b x1` more often than PySR (length pick), Operon and BMS, on laws nobody has tuned on? The fair_term suite cannot answer this: the factor screen was designed and selected on its 40 laws.
 
@@ -79,4 +79,4 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - Debug block (50 laws, `audit/new_laws_debug.txt`): all finite in both ranges; 2-5 operators, median 4; depth 2-5, median 3; sd(y without noise) / noise sd from 8 to 39, median 24; for the law alone 4.5 to 20, median 15. The grader accepts all 50 truths, also with constants rounded to 6 digits, and rejects them without b x1 or with its sign flipped (`audit/new_laws_check.py`).
 - Limit: 94% of trees are refused because an input is unused, so laws with 4 inputs have more operators than laws with 1.
 - With version 1, two environments drew the same law in 49 of 50 cases; one borderline "known law" refit went the other way. So the block is drawn **once**, in the pinned environment (numpy 2.5.5, scipy 1.18.1, sympy 1.14.0), and every method reads that file: `FINAL_MODEL_APPROVED=yes python audit/new_laws.py save FILE`.
-- Without that variable the code refuses every seed outside the debug block, and always refuses 900,000 and above. Drawing takes about 75 minutes on 4 cores. **The real block has not been drawn.** Nobody runs a method on it before the owner has approved the final model.
+- Without that variable the code refuses every seed outside the debug block, and always refuses 900,000 and above. Drawing takes about 75 minutes on 4 cores. (Until 22 December, 20:41 UTC, the real block had not been drawn.) Nobody runs a method on it before the owner has approved the final model.
