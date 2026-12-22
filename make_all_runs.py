@@ -94,16 +94,18 @@ for f, prio in (("srb_run601", 0), ("srb_run600", 1), ("srb_run", 0), ("srb_run1
         add(prio, f"srbench:results/{f}.jsonl", None, "", s, x["problem"], x["seed"], m, x, x.get("model"), x.get("solved"), "error" if x.get("error") else "ok")
 
 # judged rows of grid-audit: attached only when the audit judged this very run (same branch:file, same secs). Operon: the audit's pick (operon_pick.py) replaces the file's formula.
-AUD = {(a["method"], a["suite"], a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl")}
+# audit method `x_600` = x at 600 s (the source file tells the runs apart); audit suites srbench0 / 1 carry the CSV's names. v2_new (reruns + copies of v2) is not a CSV method.
+SRB = dict(srbench0="srbench_clean", srbench1="srbench_noise1")
+AUD = {(a["method"].removesuffix("_600"), SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl")}
 for _, r in RUNS:
     branch, f = r["source"].split(":", 1); src = "bl-grid:blgrid" if branch == "bl-grid" else f"{branch}:{f[8:-6]}"
     a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
     if not a or a["secs"] != r["secs"]: continue
-    for k in ("strict", "lenient", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])
+    for k in ("right", "nearly", "right_form", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])  # right / nearly / right_form are disjoint; '' = not judged
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
-COLS = "suite case seed method budget_class exact audit_strict audit_lenient audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation".split()
+COLS = "suite case seed method budget_class exact audit_right audit_nearly audit_right_form audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)

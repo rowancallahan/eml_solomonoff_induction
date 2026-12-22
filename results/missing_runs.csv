@@ -77,22 +77,18 @@ classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,operon
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,operon
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,0,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,operon
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,operon
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,sindy
@@ -823,7 +819,6 @@ classic,distance sqrt(x^2 + y^2)|0.05,2,bms
 classic,distance sqrt(x^2 + y^2)|0.05,2,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,2,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,2,autofeat
-classic,grav. potential G M m/r|0.01,0,operon
 classic,grav. potential G M m/r|0.01,0,bms
 classic,grav. potential G M m/r|0.01,0,gplearn
 classic,grav. potential G M m/r|0.01,0,sindy
@@ -943,32 +938,26 @@ classic,ideal gas n R T/V|0.05,2,bms
 classic,ideal gas n R T/V|0.05,2,gplearn
 classic,ideal gas n R T/V|0.05,2,sindy
 classic,ideal gas n R T/V|0.05,2,autofeat
-classic,kinetic m v^2/2|0.01,0,operon
 classic,kinetic m v^2/2|0.01,0,bms
 classic,kinetic m v^2/2|0.01,0,gplearn
 classic,kinetic m v^2/2|0.01,0,sindy
 classic,kinetic m v^2/2|0.01,0,autofeat
-classic,kinetic m v^2/2|0.01,1,operon
 classic,kinetic m v^2/2|0.01,1,bms
 classic,kinetic m v^2/2|0.01,1,gplearn
 classic,kinetic m v^2/2|0.01,1,sindy
 classic,kinetic m v^2/2|0.01,1,autofeat
-classic,kinetic m v^2/2|0.01,2,operon
 classic,kinetic m v^2/2|0.01,2,bms
 classic,kinetic m v^2/2|0.01,2,gplearn
 classic,kinetic m v^2/2|0.01,2,sindy
 classic,kinetic m v^2/2|0.01,2,autofeat
-classic,kinetic m v^2/2|0.05,0,operon
 classic,kinetic m v^2/2|0.05,0,bms
 classic,kinetic m v^2/2|0.05,0,gplearn
 classic,kinetic m v^2/2|0.05,0,sindy
 classic,kinetic m v^2/2|0.05,0,autofeat
-classic,kinetic m v^2/2|0.05,1,operon
 classic,kinetic m v^2/2|0.05,1,bms
 classic,kinetic m v^2/2|0.05,1,gplearn
 classic,kinetic m v^2/2|0.05,1,sindy
 classic,kinetic m v^2/2|0.05,1,autofeat
-classic,kinetic m v^2/2|0.05,2,operon
 classic,kinetic m v^2/2|0.05,2,bms
 classic,kinetic m v^2/2|0.05,2,gplearn
 classic,kinetic m v^2/2|0.05,2,sindy
@@ -1063,32 +1052,26 @@ classic,pendulum 2pi sqrt(L/g)|0.05,2,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,2,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,2,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,2,autofeat
-classic,potential m g h|0.01,0,operon
 classic,potential m g h|0.01,0,bms
 classic,potential m g h|0.01,0,gplearn
 classic,potential m g h|0.01,0,sindy
 classic,potential m g h|0.01,0,autofeat
-classic,potential m g h|0.01,1,operon
 classic,potential m g h|0.01,1,bms
 classic,potential m g h|0.01,1,gplearn
 classic,potential m g h|0.01,1,sindy
 classic,potential m g h|0.01,1,autofeat
-classic,potential m g h|0.01,2,operon
 classic,potential m g h|0.01,2,bms
 classic,potential m g h|0.01,2,gplearn
 classic,potential m g h|0.01,2,sindy
 classic,potential m g h|0.01,2,autofeat
-classic,potential m g h|0.05,0,operon
 classic,potential m g h|0.05,0,bms
 classic,potential m g h|0.05,0,gplearn
 classic,potential m g h|0.05,0,sindy
 classic,potential m g h|0.05,0,autofeat
-classic,potential m g h|0.05,1,operon
 classic,potential m g h|0.05,1,bms
 classic,potential m g h|0.05,1,gplearn
 classic,potential m g h|0.05,1,sindy
 classic,potential m g h|0.05,1,autofeat
-classic,potential m g h|0.05,2,operon
 classic,potential m g h|0.05,2,bms
 classic,potential m g h|0.05,2,gplearn
 classic,potential m g h|0.05,2,sindy
@@ -2544,8 +2527,6 @@ random,rand_rand,0,operon
 random,rand_rand,0,sindy
 random,rand_rand,2,pysr
 random,rand_rand,2,operon
-random,rand_rand,5,pysr
-random,rand_rand,5,operon
 random,rand_rand,8,pysr
 random,rand_rand,8,operon
 random,rand_rand,8,autofeat
@@ -2594,8 +2575,6 @@ random,rand_rand,33,operon
 random,rand_rand,34,pysr
 random,rand_rand,34,operon
 random,rand_rand,36,sindy
-random,rand_rand,37,pysr
-random,rand_rand,37,operon
 random,rand_rand,41,pysr
 random,rand_rand,41,operon
 random,rand_rand,41,sindy
