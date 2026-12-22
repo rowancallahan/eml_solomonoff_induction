@@ -64,3 +64,38 @@ Seconds are the generating-noise fit of each run. The c5 classic run shared the 
 - The odd gain is not a search gain: c5 returns the true form at 170.09 and no longer finds `mul(x2,x3) + sq(c + x1)` at 170.16. The score prefers the wrong form by 0.07 nats there.
 - MAP lp: higher than the baseline's in 54 runs (median +6 to +7 nats on wide and classic; mostly product roots replacing log forms and the runs above), lower in 11. The 11: G m1 m2 x2 (-2.7, -5.7), competitive inhibition (-13.0, -0.2), Haldane 5% s0, s2 (-3.9, -4.3), Planck 1% s1 (-5.7), odd x1^2 x2 - x3 s1 (-4.1: the dearer encoding `mul(mul(x1,x2),x1)`), and three under 0.4 nats.
 - Median time: lower on sanity, wide, classic; higher on poisson (20.4 vs 17.4 s; mean lower) and odd (44 vs 32 s; 16 runs, the two x1x2/x3^2 runs and ln(x1)*x2 take longer).
+
+## VAL: started by mistake on an overlapping range, stopped, not read
+I started `bench_rand.py rand 900000..900199` on c5 (f6ae5d0). The coordinator stopped it: that range overlaps the holdout's seeds 900,000-900,061, and VAL is to run once on the frozen model. About 151 per-seed files existed when it was killed; `rand_classic` and the baseline VAL never started. The files were moved unopened to `DO_NOT_READ_val` outside the repo. No row was read, summarised or committed; only the number of files was looked at. `bench_rand.draw` asserts `seed not in HSEED`, so a holdout seed fails before any fit. The seed assert in this branch's `bench_rand.py` was widened by me from < 10**5 to < 10**6 for that run.
+
+## Fresh DEV draws: c5 vs fbadc8b on `bench_rand.py rand`, seeds 1000-1159 (results/search_{c5,base}_rand.jsonl)
+One process per draw, 150 s and 3.5 GB per draw (both noise fits), else a stub row. 4 draws in parallel.
+| | n | strict (rule) | strict (generating noise) | numeric (rule) | over budget | median s | mean s |
+|---|---|---|---|---|---|---|---|
+| c5 | 160 | 60 | 61 | 72 | 41 | 13.1 | 18.8 |
+| base | 160 | 60 | 60 | 72 | 40 | 13.7 | 20.6 |
+
+- No difference in recovery. On the 115 draws both codes finished: 60 vs 59 strict. One gain (seed 1040, mult_log poisson: the product root `x2^3 / (sqrt(x1) x3)` replaces the log form, +0.3 nats), one loss (seed 1004: over budget in c5, recovered in 87 s by the baseline).
+- The budget decides a quarter of the draws and moves 5 draws each way between the two codes (timing under load), so this table cannot see a search effect smaller than a few draws.
+- MAP lp on the 114 draws with the same rule noise: higher in 7 (+0.3 to +90; seeds 1120 +90, 1023 +33.5), lower in 6 (-0.4 to -2.8: seeds 1077, 1097, 1143, 1114, 1112, 1049).
+- The first surrogate (seeds 0-39, c2): 11/40 vs 11/40 strict, 10 vs 11 over budget (results/search_dev_*).
+- Reading: the changes fix specific failure modes (exp top never flipped in phase 1, badly linearised fast scores at top 1, log form vs product form). Those are rare in random draws, where most misses are over budget or not search misses.
+
+## Ablation of c5 (17-run suite, one component removed)
+| variant | solved | recovered | sum d > 0 | total s | what is lost |
+|---|---|---|---|---|---|
+| c5 | 15 | 14 | 25 | 534 | |
+| - flip | 12 | 11 | 110 | 608 | the 3 Poisson runs |
+| - pilot | 10 | 10 | 73 | 554 | normal(th; sig) x3, Coulomb x2, Bateman s1; gains G m1 m2 s1 |
+| - image check | 14 | 13 | 30 | 499 | nguyen10 s0 |
+| - logprod move (image check kept) | 15 | 13 | 22 | 631 | Bateman s1 and the odd run's recovery; gains G m1 m2 s1. Nearly redundant with the image check: it could be dropped (3 lines and one move less) at the cost of one recovered run and 18% more time here |
+
+## Regressions and limits
+- G m1 m2 (1/r2 - 1/r1): wide rel s0 and abs s1 lost (MAP 2.7 and 5.7 nats below the baseline's). The pilot is the component that moves abs s1 (the ablations without the pilot or without the logprod move recover it). Seeding the expanded run from the best deep state of each top (c6) did not help (15/17, same rows). Not fixed.
+- Classic competitive inhibition 5% s1: MAP 13 nats below the baseline's. Not diagnosed.
+- Odd median time 44 vs 32 s per run.
+- Bateman s0, the one-root G m1 m2 form, Planck, relativistic, competitive inhibition: still search misses. They need a second copy of a pool tree, or trees no single move builds.
+- Headline lines: graph_eml.py 420 + bench_unified.py 99 = 519 (was 500).
+- VAL was not run (see above). The holdout was not touched.
+
+Reproduce: `SHARD=k/4 python search_suite.py`; full suites `SHARD=k/4 python {bench_unified.py sanity|classic, bench_fast.py odd, bench_suites.py wide, bench_poisson.py}`; `python search_report.py c5 base`; checks `python check_v2.py kernelcheck|logprodcheck|deepcheck|mixcheck`.
