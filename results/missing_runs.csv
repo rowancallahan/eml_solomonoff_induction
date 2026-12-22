@@ -719,113 +719,10 @@ classic,x^2 + y^2|0.05,1,autofeat
 classic,x^2 + y^2|0.05,2,gplearn
 classic,x^2 + y^2|0.05,2,sindy
 classic,x^2 + y^2|0.05,2,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,0,sindy
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,sindy
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,1,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|abs,2,sindy
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,0,sindy
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,sindy
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,1,autofeat
-wide,I.10.7 m0/sqrt(1-v^2/c^2)|rel,2,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,sindy
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,sindy
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,sindy
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,0,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,sindy
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,sindy
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,sindy
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,autofeat
-wide,I.34.8 q v B/p|abs,0,sindy
-wide,I.34.8 q v B/p|abs,0,autofeat
-wide,I.34.8 q v B/p|abs,1,sindy
-wide,I.34.8 q v B/p|abs,1,autofeat
-wide,I.34.8 q v B/p|abs,2,sindy
-wide,I.34.8 q v B/p|abs,2,autofeat
-wide,I.34.8 q v B/p|rel,0,sindy
-wide,I.34.8 q v B/p|rel,0,autofeat
-wide,I.34.8 q v B/p|rel,1,sindy
-wide,I.34.8 q v B/p|rel,1,autofeat
-wide,I.34.8 q v B/p|rel,2,sindy
-wide,I.34.8 q v B/p|rel,2,autofeat
-wide,I.6.2 normal(th; sig)|rel,0,autofeat
-wide,I.6.2 normal(th; sig)|rel,1,autofeat
 wide,KE+PE m v^2/2 + m g h|abs,0,gplearn
-wide,KE+PE m v^2/2 + m g h|rel,0,sindy
-wide,KE+PE m v^2/2 + m g h|rel,1,sindy
-wide,KE+PE m v^2/2 + m g h|rel,2,sindy
 wide,gravity G m1 m2/r^2|abs,0,gplearn
-wide,gravity G m1 m2/r^2|abs,0,sindy
-wide,gravity G m1 m2/r^2|abs,0,autofeat
-wide,gravity G m1 m2/r^2|abs,1,sindy
-wide,gravity G m1 m2/r^2|abs,1,autofeat
-wide,gravity G m1 m2/r^2|abs,2,sindy
-wide,gravity G m1 m2/r^2|abs,2,autofeat
 wide,gravity G m1 m2/r^2|rel,0,gplearn
-wide,gravity G m1 m2/r^2|rel,0,sindy
-wide,gravity G m1 m2/r^2|rel,0,autofeat
-wide,gravity G m1 m2/r^2|rel,1,sindy
-wide,gravity G m1 m2/r^2|rel,1,autofeat
-wide,gravity G m1 m2/r^2|rel,2,sindy
-wide,gravity G m1 m2/r^2|rel,2,autofeat
-wide,ideal gas P V/T|abs,0,sindy
-wide,ideal gas P V/T|abs,0,autofeat
-wide,ideal gas P V/T|abs,1,sindy
-wide,ideal gas P V/T|abs,2,sindy
-wide,ideal gas P V/T|rel,0,sindy
-wide,ideal gas P V/T|rel,1,sindy
-wide,ideal gas P V/T|rel,2,sindy
-wide,x/y|abs,0,sindy
-autofe,gravity,0,sindy
-autofe,gravity,0,autofeat
-autofe,gravity,1,sindy
-autofe,gravity,1,autofeat
-autofe,gravity,2,sindy
-autofe,gravity,2,autofeat
-autofe,lin+exp,0,sindy
-autofe,lin+exp,0,autofeat
 autofe,lin+exp,1,gplearn
-autofe,lin+exp,1,sindy
-autofe,lin+exp,1,autofeat
-autofe,lin+exp,2,sindy
-autofe,lin+exp,2,autofeat
-autofe,lin+ln,0,sindy
-autofe,lin+ln,0,autofeat
-autofe,lin+ln,1,sindy
-autofe,lin+ln,1,autofeat
-autofe,lin+ln,2,sindy
-autofe,lin+ln,2,autofeat
-autofe,lin+x1x2,0,sindy
-autofe,lin+x1x2,1,sindy
-autofe,lin+x1x2,2,sindy
-autofe,lin+x3/x4,0,sindy
-autofe,lin+x3/x4,0,autofeat
-autofe,lin+x3/x4,1,sindy
-autofe,lin+x3/x4,1,autofeat
-autofe,lin+x3/x4,2,sindy
-autofe,linear,0,sindy
-autofe,linear,0,autofeat
-autofe,linear,1,sindy
-autofe,linear,1,autofeat
-autofe,linear,2,sindy
-autofe,linear,2,autofeat
-autofe,single-exp,0,sindy
-autofe,single-exp,0,autofeat
-autofe,single-exp,1,sindy
-autofe,single-exp,2,sindy
-autofe,single-exp,2,autofeat
 linreg,p100,0,bms
 linreg,p100,1,bms
 linreg,p100,2,bms
@@ -879,32 +776,16 @@ linreg,p500_n50_int,2,bms
 linreg,p500_n50_int,2,gplearn
 linreg,p500_n50_int,3,bms
 linreg,p500_n50_int,4,bms
-odd,3lin+2inter,0,sindy
 odd,3lin+2inter,0,autofeat
-odd,3lin+2inter,1,sindy
 odd,3lin+2inter,1,autofeat
-odd,exp(.5x1)+x2x3,0,sindy
 odd,exp(.5x1)+x2x3,0,autofeat
-odd,exp(.5x1)+x2x3,1,sindy
 odd,exp(.5x1)+x2x3,1,autofeat
-odd,lin+1.5x1x2,0,sindy
 odd,lin+1.5x1x2,0,autofeat
-odd,lin+1.5x1x2,1,sindy
 odd,lin+1.5x1x2,1,autofeat
-odd,lin+x1x2x3,0,sindy
 odd,lin+x1x2x3,0,autofeat
-odd,lin+x1x2x3,1,sindy
 odd,lin+x1x2x3,1,autofeat
-odd,ln(x1)*x2,0,sindy
 odd,ln(x1)*x2,0,autofeat
-odd,ln(x1)*x2,1,sindy
-odd,x1/x2+x3,0,sindy
-odd,x1/x2+x3,1,sindy
-odd,x1^2*x2-x3,0,sindy
-odd,x1^2*x2-x3,1,sindy
-odd,x1x2/x3^2,0,sindy
 odd,x1x2/x3^2,0,autofeat
-odd,x1x2/x3^2,1,sindy
 odd,x1x2/x3^2,1,autofeat
 nguyen,nguyen1,0,gplearn
 nguyen,nguyen2,0,gplearn
@@ -1160,87 +1041,50 @@ srbench_clean,feynman_test_12,0,operon
 srbench_clean,feynman_test_15,0,operon
 srbench_clean,feynman_test_18,0,operon
 srbench_clean,feynman_test_20,0,operon
-srbench_clean,feynman_test_20,0,sissopp
 srbench_clean,feynman_test_5,0,operon
-srbench_clean,feynman_test_5,0,sissopp
 srbench_clean,feynman_test_8,0,operon
-srbench_clean,feynman_test_8,0,sissopp
 srbench_clean,strogatz_bacres1,0,operon
-srbench_clean,strogatz_bacres1,0,sissopp
 srbench_clean,strogatz_bacres2,0,operon
-srbench_clean,strogatz_bacres2,0,sissopp
 srbench_clean,strogatz_barmag1,0,operon
-srbench_clean,strogatz_barmag1,0,sissopp
 srbench_clean,strogatz_barmag2,0,operon
-srbench_clean,strogatz_barmag2,0,sissopp
 srbench_clean,strogatz_glider1,0,operon
-srbench_clean,strogatz_glider1,0,sissopp
 srbench_clean,strogatz_glider2,0,operon
-srbench_clean,strogatz_glider2,0,sissopp
 srbench_clean,strogatz_lv1,0,operon
-srbench_clean,strogatz_lv1,0,sissopp
 srbench_clean,strogatz_lv2,0,operon
-srbench_clean,strogatz_lv2,0,sissopp
 srbench_clean,strogatz_predprey1,0,operon
-srbench_clean,strogatz_predprey1,0,sissopp
 srbench_clean,strogatz_predprey2,0,operon
-srbench_clean,strogatz_predprey2,0,sissopp
 srbench_clean,strogatz_shearflow1,0,operon
-srbench_clean,strogatz_shearflow1,0,sissopp
 srbench_clean,strogatz_shearflow2,0,operon
-srbench_clean,strogatz_shearflow2,0,sissopp
 srbench_clean,strogatz_vdp1,0,operon
-srbench_clean,strogatz_vdp1,0,sissopp
 srbench_clean,strogatz_vdp2,0,operon
-srbench_clean,strogatz_vdp2,0,sissopp
 srbench_noise1,feynman_III_10_19,0,v2
 srbench_noise1,feynman_III_10_19,0,operon
-srbench_noise1,feynman_III_10_19,0,sissopp
 srbench_noise1,feynman_III_14_14,0,v2
 srbench_noise1,feynman_III_14_14,0,operon
-srbench_noise1,feynman_III_14_14,0,sissopp
 srbench_noise1,feynman_III_15_27,0,operon
-srbench_noise1,feynman_III_15_27,0,sissopp
 srbench_noise1,feynman_III_21_20,0,operon
-srbench_noise1,feynman_III_21_20,0,sissopp
 srbench_noise1,feynman_III_7_38,0,operon
-srbench_noise1,feynman_III_7_38,0,sissopp
 srbench_noise1,feynman_II_10_9,0,operon
-srbench_noise1,feynman_II_10_9,0,sissopp
 srbench_noise1,feynman_II_11_28,0,operon
-srbench_noise1,feynman_II_11_28,0,sissopp
 srbench_noise1,feynman_II_13_23,0,operon
-srbench_noise1,feynman_II_13_23,0,sissopp
 srbench_noise1,feynman_II_15_5,0,operon
-srbench_noise1,feynman_II_15_5,0,sissopp
 srbench_noise1,feynman_II_27_16,0,v2
 srbench_noise1,feynman_II_27_16,0,operon
-srbench_noise1,feynman_II_27_16,0,sissopp
 srbench_noise1,feynman_II_34_11,0,operon
-srbench_noise1,feynman_II_34_11,0,sissopp
 srbench_noise1,feynman_II_34_29b,0,v2
 srbench_noise1,feynman_II_34_29b,0,operon
-srbench_noise1,feynman_II_34_29b,0,sissopp
 srbench_noise1,feynman_II_35_21,0,v2
 srbench_noise1,feynman_II_35_21,0,operon
-srbench_noise1,feynman_II_35_21,0,sissopp
 srbench_noise1,feynman_II_38_14,0,operon
-srbench_noise1,feynman_II_38_14,0,sissopp
 srbench_noise1,feynman_II_4_23,0,v2
 srbench_noise1,feynman_II_4_23,0,operon
-srbench_noise1,feynman_II_4_23,0,sissopp
 srbench_noise1,feynman_II_6_15b,0,v2
 srbench_noise1,feynman_II_6_15b,0,operon
-srbench_noise1,feynman_II_6_15b,0,sissopp
 srbench_noise1,feynman_I_10_7,0,operon
-srbench_noise1,feynman_I_10_7,0,sissopp
 srbench_noise1,feynman_I_12_11,0,v2
 srbench_noise1,feynman_I_12_11,0,operon
-srbench_noise1,feynman_I_12_11,0,sissopp
 srbench_noise1,feynman_I_12_5,0,operon
-srbench_noise1,feynman_I_12_5,0,sissopp
 srbench_noise1,feynman_I_14_3,0,operon
-srbench_noise1,feynman_I_14_3,0,sissopp
 srbench_noise1,feynman_I_15_3t,0,operon
 srbench_noise1,feynman_I_15_3t,0,sissopp
 srbench_noise1,feynman_I_18_12,0,operon
@@ -1276,31 +1120,24 @@ srbench_noise1,feynman_I_6_2b,0,sissopp
 srbench_noise1,feynman_test_1,0,v2
 srbench_noise1,feynman_test_1,0,operon
 srbench_noise1,feynman_test_1,0,sissopp
-srbench_noise1,feynman_test_1,0,autofeat
 srbench_noise1,feynman_test_12,0,v2
 srbench_noise1,feynman_test_12,0,operon
 srbench_noise1,feynman_test_12,0,sissopp
-srbench_noise1,feynman_test_12,0,autofeat
 srbench_noise1,feynman_test_15,0,v2
 srbench_noise1,feynman_test_15,0,operon
 srbench_noise1,feynman_test_15,0,sissopp
-srbench_noise1,feynman_test_15,0,autofeat
 srbench_noise1,feynman_test_18,0,v2
 srbench_noise1,feynman_test_18,0,operon
 srbench_noise1,feynman_test_18,0,sissopp
-srbench_noise1,feynman_test_18,0,autofeat
 srbench_noise1,feynman_test_20,0,v2
 srbench_noise1,feynman_test_20,0,operon
 srbench_noise1,feynman_test_20,0,sissopp
-srbench_noise1,feynman_test_20,0,autofeat
 srbench_noise1,feynman_test_5,0,v2
 srbench_noise1,feynman_test_5,0,operon
 srbench_noise1,feynman_test_5,0,sissopp
-srbench_noise1,feynman_test_5,0,autofeat
 srbench_noise1,feynman_test_8,0,v2
 srbench_noise1,feynman_test_8,0,operon
 srbench_noise1,feynman_test_8,0,sissopp
-srbench_noise1,feynman_test_8,0,autofeat
 srbench_noise1,strogatz_bacres1,0,operon
 srbench_noise1,strogatz_bacres1,0,sissopp
 srbench_noise1,strogatz_bacres2,0,operon
@@ -1323,7 +1160,6 @@ srbench_noise1,strogatz_predprey2,0,operon
 srbench_noise1,strogatz_predprey2,0,sissopp
 srbench_noise1,strogatz_shearflow1,0,operon
 srbench_noise1,strogatz_shearflow1,0,sissopp
-srbench_noise1,strogatz_shearflow1,0,autofeat
 srbench_noise1,strogatz_shearflow2,0,v2
 srbench_noise1,strogatz_shearflow2,0,operon
 srbench_noise1,strogatz_shearflow2,0,sissopp
