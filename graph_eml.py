@@ -9,7 +9,7 @@
   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
 Inference (MH on this exact target; fast scores only build proposals and starts): informed add / delete / swap over a screened pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() = adaptive depth with early stop. notes/graph_v2.md, notes/fast_path.md."""
-import numpy as np, functools, time; from collections import Counter; from math import log, sqrt, lgamma, comb, perm; from scipy.spatial import cKDTree; from types import SimpleNamespace as NS; from fractions import Fraction; from itertools import product
+import numpy as np, functools, time; from collections import Counter; from math import log, lgamma, comb, perm; from types import SimpleNamespace as NS; from fractions import Fraction; from itertools import product
 from scipy.optimize import least_squares, minimize; from scipy.special import xlogy, gammaln, betaln, logsumexp
 from linear import lsub, fit as linear_fit
 np.seterr(all="ignore"); LN2, INF = log(2), np.inf
@@ -452,11 +452,6 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, **kw):
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
     nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["logZ"] -= LN2 * (1 + np.log2(1.25)); f["odds"] = f["logZ"] - (logsumexp(nl) if nl else -INF)  # no other shape, top 0
     m.beta = (f["a"], f["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
-def budget_left(m, st):
-    """What the data can still pay for beyond the answer st, in nats: (N / 2 log(residual variance / noise variance), its standard error, price of the cheapest further term = one leaf).
-    Noise variance from the residual itself: half the mean squared difference between nearest neighbours in the answer's inputs (a function of other inputs looks like noise here)."""
-    K = len(st.trees); V = sorted(set().union(*map(xvars, st.trees))) or list(range(m.p)); e = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); Z = m.X[:, V] / m.X[:, V].std(0)
-    e = e - e.mean(); c = e * e[cKDTree(Z).query(Z, 2)[1][:, 1]] / e.var(); return -m.N / 2 * log(1 - min(c.mean(), .999)), sqrt(m.N) / 2 * c.std(), log(3 * m.p) + log(m.N) / 2
 def predict(m, X):  # the answer at new inputs
     if m.beta: return m.beta[0] + X @ m.beta[1]
     b = max(m.cache.values(), key=lambda s: s.lp); K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:], X) @ b.v[:1 + K]; return np.exp(eta) if b.top else eta
