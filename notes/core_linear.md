@@ -73,6 +73,24 @@ Both pass. The first mark has little power at 114 runs: over blocks 1 and 2 the 
 - Classic, seed 0: 72 of 80 strict and 71 of 80 with the domain rule, the same as v2; no linear answers.
 - Random draws 4,000-4,059 (243 s per draw): 42 answered, v2 39. The same verdict on all 39 that both answer (17 strict, 18 with the rule). No draw is lost; 18 have no answer in either.
 
+## The same check for three versions: 1 bit (93ed91d), q (ee94280), v2 (0de6748)
+Same limits for all (real sets 200 s, the others 243 s per task including the baselines). **The scale mismatch (first item under Limits) is still in both new versions; this has to be repeated once with the final combination.**
+
+| | 1 bit | q | v2 |
+|---|---|---|---|
+| 28 real sets, in range, mean / median error | .570 / .579 | .570 / .579 | .573 / .595 |
+| extrapolation, mean / median | 8.69 / .597 | 8.69 / .603 | 1.14 / .628 |
+| real sets with a linear answer | 14 | 14 | 4 |
+| classic seed 0, strict / rule, of 80 | 72 / 71 | 72 / 71 | 72 / 71 |
+| random draws answered, of 60; strict / rule | 42; 19 / 20 | 42; 19 / 20 | 43; 20 / 22 |
+| the 41 draws answered by all: strict / rule | 19 / 20 | 19 / 20 | 19 / 20 |
+
+- q gives the same linear / non-linear decision as 1 bit on all 28 real sets; errors differ on 2 (auto_mpg .537 against .520, energy_efficiency .064 against .059 in range, .071 against .133 in extrapolation).
+- Against v2 at the same speed, the in-range gain on real sets is only 2% (geometric mean); the larger gap in the table above came from an older v2.
+- Linear answers where v2 is not linear: 10 real sets and random draws 4009, 4014, 4019 (non-linear truths, wrong in all three versions). This is the direction the scale mismatch pushes.
+- Draw 4023 is solved by v2 and missing for the new code: 245 s against 226 s in total, limit 243 s. Without the limit all three give the same correct answer.
+- v2's extrapolation score on yacht is the fallback 1.000, because its prediction is not finite there.
+
 ## Limits
 - **Open: two scale rules.** The linear part averages over slab scales tau in TAU (g = N tau), non-linear graphs use g = N. At low noise the same equation scores very differently (nguyen7 "x1": 88.9 as a graph, 175.8 in the linear part, found on another branch), a head start of tens of nats for linear answers. Not to be merged into a non-linear search before one rule holds for both. Classic seed 0 is not affected (no linear answers). Real sets: 14 linear answers, v2 (stored, older version) is non-linear in 11 of them; in range v2 is more than 3% better in 3 of these (abalone, auto_mpg, BNG_breastTumor), worse in 3 (SWD, ERA, no2).
 - Non-linear graphs still use g = N and have no dense term, so a law plus many small linear effects is not covered. Lognormal and Poisson noise skip the linear object.
