@@ -272,12 +272,12 @@ def run(m, chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, st
   peel: contexts grown from the empty one (undo inv, sqrt, sq, exp; multiply by u(x_j)^+-1); local: the contexts are the nodes of the current equation. Proposals only: every state is scored by model.py."""
 C1 = lambda e, c: ("sc", e, float(c)); has = lambda c, *o: c[0] in o
 INV = dict(inv=lambda t: 1 / t, sqrt=lambda t: t * t, sq=np.sqrt, exp=np.log, cube=np.cbrt, neg=lambda t: -t, ln=np.exp); POS = ("sqrt", "sq", "exp"); GROW = ("inv", "sqrt", "sq", "exp", "ln")
-def simple(X, vs, N, single=False):  # trees (free constants frozen at grid values), columns, bits
+def simple(X, vs, N, single=False, extra=()):  # trees (free constants frozen at grid values), columns, bits
     p = X.shape[1]; x = [("x", j) for j in vs]; r = np.ptp(X, 0) + 1e-12; pr = [] if single else [(a, b) for a in x for b in x if a != b]
     E = x + [(u, a) for u in U if u != "neg" for a in x]
     if not single: E += [("mul", a, b) for a, b in pr if a < b] + [("div", a, b) for a, b in pr] + [("mul", ("sq", b), a) for a, b in pr] + [(o, a, b) for o in ("add", "sub") for a, b in pr if a < b] + [(u, C1(a, k * np.pi / r[a[1]])) for a in x for u in ("sin", "cos") for k in np.arange(.5, 6.1, .5)] + [("exp", C1(a, s * k / r[a[1]])) for a in x for s in (1, -1) for k in (.5, 1, 2, 4, 8)]
     if len(vs) <= 6 and not single: E += [(u, g) for a, b in pr for u in ("ln", "exp", "sin", "cos", "sqrt", "sq") for g in (("div", a, b), *([("mul", a, b)] if a < b else []))]
-    V = np.array([ev(e, X, None) for e in E]); ok = np.isfinite(V).all(1) & (np.ptp(V, 1) > 1e-9 * (1 + np.abs(V).max(1))) & (np.abs(V).max(1) < 1e9)
+    E = list(dict.fromkeys(E + list(extra))); V = np.array([ev(e, X, None) for e in E]); ok = np.isfinite(V).all(1) & (np.ptp(V, 1) > 1e-9 * (1 + np.abs(V).max(1))) & (np.abs(V).max(1) < 1e9)
     E = [e for e, o in zip(E, ok) if o]; return E, V[ok], np.array([bits([(z := split(e))[0]], p) + len(z[1]) * np.log2(N) / 2 for e in E])
 def path(e, q):  # the context of node q of the frozen tree e: [(op, other argument or constant, its side)], outermost first
     if not q: return ()
@@ -290,8 +290,8 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient 
     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
     return (("sh", e, float(a / b1)) if a else e), b1
 class Peel:
-    def __init__(s, m, vs, rows=300, single=False):
-        s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, single); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
+    def __init__(s, m, vs, rows=300, single=False, extra=()):
+        s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
         s.w = {"normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, m.noise)
         I = [i for i, e in enumerate(() if single else s.E) if has(e, "x") or e[0] in U and has(e[1], "x")]; T = [(o, s.E[i], s.V[i] ** (1 if o == "mul" else -1), LN2 * (s.pr[i] + BITS[o] + LZ)) for i in I for o in ("mul", "div") if not (o == "div" and has(s.E[i], "inv", "exp"))]
         s.f = [t for t in T if np.isfinite(t[2]).all()]; s.fv, s.fc = np.array([t[2] for t in s.f]), np.array([t[3] for t in s.f])
@@ -388,7 +388,7 @@ class Peel:
         return out
     def exact(s, top, R):  # exact score from the found constants
         T = sorted(map(split, R), key=lambda x: repr(x[0])); k = (top, tuple(t for t, _ in T))
-        if k not in s.tab: l, v, _ = s.m.fit(top, k[1], np.array([c for _, th in T for c in th], float)) if time.time() < s.m.t_end else (-INF, None, None); s.tab[k] = State(top, k[1], l if np.isfinite(l) else -INF, s.m.lprior(top, k[1]), v)
+        if k not in s.tab: l, v, _ = s.m.fit(top, k[1], np.array([c for _, th in T for c in th], float)) if time.time() < s.m.t_end and 1 + len(T) + sum(len(th) for _, th in T) < s.m.N else (-INF, None, None); s.tab[k] = State(top, k[1], l if np.isfinite(l) else -INF, s.m.lprior(top, k[1]), v)
         return s.tab[k]
     def guess(s, top, R):  # the exact score predicted by one Gauss-Newton step at the constants of the frozen roots R: one least squares
         k = (top, tuple(R)); C = [s.cols(e) for e in R]
@@ -427,17 +427,18 @@ def pairs(X, r, p, n=40, chunk=500):  # one pass over all products and ratios of
             k = np.argpartition(-q.ravel(), min(2 * n, q.size - 1))[:2 * n]; out += [(float(q.flat[a]), op, c + int(a // p), int(a % p)) for a in k if c + a // p != a % p]
     return sorted(out, reverse=True)[:2 * n]
 def pick(m, st, big, cap=14):
-    """p > 12: which inputs matter. Forward paths over {x_j, u(x_j)} and all pairs of the p inputs, for y, for its undone forms and for the residual of the current equation; also through steps that do not pay yet -> at most cap inputs"""
+    """p > 12: which inputs matter. Forward paths over {x_j, u(x_j)} and all pairs of the p inputs, for y, for its undone forms and for the residual of the current equation; also through steps that do not pay yet -> at most cap inputs, and the best pairs met (terms for the list)"""
+    pool = {}
     def path(t, sw, C, steps):
         V = big.V * sw; o = sw / np.linalg.norm(sw); n2 = (V * V).sum(1) - (V @ o) ** 2; out = []
         for _ in range(steps):
             A = np.array(C) * sw; r = t * sw; r = r - A.T @ np.linalg.lstsq(A.T, r, rcond=None)[0]; r = r / (np.linalg.norm(r) + 1e-300); q = -m.N / 2 * np.log1p(-np.minimum((V @ r) ** 2 / np.maximum(n2, 1e-300), .999999)) - LN2 * big.pr
-            P = [(a - LN2 * (bits([("mul", ("x", 0), ("x", 1))], m.p)), (o, ("x", i), ("x", j))) for a, o, i, j in pairs(big.X, r, m.p)[:4]]; T = sorted([(q[i], big.E[i]) for i in np.argsort(-q)[:3]] + P, key=lambda z: -z[0]); C = C + [big.col(T[0][1])]; out += T
+            P = [(a - LN2 * (bits([("mul", ("x", 0), ("x", 1))], m.p)), (o, ("x", i), ("x", j))) for a, o, i, j in pairs(big.X, r, m.p)]; pool.update((canon(e), 0) for _, e in P[:20]); P = P[:4]; T = sorted([(q[i], big.E[i]) for i in np.argsort(-q)[:3]] + P, key=lambda z: -z[0]); C = C + [big.col(T[0][1])]; out += T
         return out
     R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; T = path(big.y, big.sw, [big.one], 5) + (path(big.y, big.sw, [big.one] + [big.col(e) for e in R], 5) if R else [])
     for ctx, Z, h in [((), big.rest([]), None), ((), big.rest(R), None)] + [(((o,),), big.rest([]), h) for o in GROW[:4] if (h := big.back(((o,),), big.y))]:
         T += path(*h, [big.one], 2) if h else []; e = big.entry(ctx, h and ("data", *h), 0., *Z); T += [(1e6 - k, big.E[i - 1]) for k, (i, _) in enumerate(e["sol"]) if i] if e else []
-    return sorted(list(dict.fromkeys(j for _, e in sorted(T + [(1e5, e) for e in st.trees], key=lambda z: (-z[0], repr(z[1]))) for j in sorted(xv(e))))[:cap])
+    return sorted(list(dict.fromkeys(j for _, e in sorted(T + [(1e5, e) for e in st.trees], key=lambda z: (-z[0], repr(z[1]))) for j in sorted(xv(e))))[:cap]), list(pool)
 def xv(e): return {e[1]} if e[0] == "x" else set().union(*map(xv, kids(e)))
 def peel(m, st, rounds=5, few=6):
     """-> the best state reached from st, and every state scored on the way. The inputs: all (p <= 12) or those picked; then the few of the best states, with the longer list"""
@@ -445,9 +446,9 @@ def peel(m, st, rounds=5, few=6):
     for r in range(rounds):
         new = st
         for k in (0, 1):
-            use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs = tuple(sorted(list(use)[:few]) if k else pick(m, st, big) if big else range(m.p))
+            use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs, extra = (sorted(list(use)[:few]), ()) if k else pick(m, st, big) if big else (range(m.p), ()); vs = tuple(vs)
             if time.time() > m.t_end or not vs: continue
-            P = Peel(m, vs); P.tab = tab
+            P = Peel(m, vs, extra=extra); P.tab = tab
             if vs not in done: done.add(vs); new = P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in vs]), new)))
             new = P.climb(new)
         if new.lp <= st.lp + 1e-6: break
