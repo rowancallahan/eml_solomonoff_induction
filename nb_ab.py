@@ -31,7 +31,7 @@ def one(arm, case, B):
         out |= {"mse_" + n: 1. if bad else min(1., float((a ** 2).mean() / (b ** 2).mean())), "mae_" + n: 1. if bad else min(1., float(a.mean() / b.mean()))}
     good, _ = U.check(d, *Z[0], 1e-6)
     print(json.dumps(dict(family=fam, right=bool(good and (lim is None or len(st.trees) <= lim(st.top))), key=U.key(st), constants=st.v.tolist(), lp=float(st.lp), K=len(st.trees), secs=round(raw, 1), status="ok",
-                          alpha=float(getattr(d["m"], "a0", 0)), rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, **out), default=lambda o: o.item()))
+                          alpha=float(getattr(d["m"], "a0", 0)), rule=d["noise"], rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, **out), default=lambda o: o.item()))
 
 def cases():
     sys.path.append(ARMS["base"]); import bench_rand as BR
