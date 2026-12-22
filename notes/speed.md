@@ -379,6 +379,8 @@ Totals over the 26: found now 12, an equivalent form 1 (found*), nearly 1, searc
 - Prior misses (the answer scores higher by 6 to 35 nats): in 5 of 6 the truth has the better evidence (+.6 to +15) and loses on price (-9 to -46): bacres1 and bacres2 (y / (c + x) is 8.9 nats cheaper than x y / (c + x^2)), test_18 clean, barmag1, III.14.14 at 1 %. In I.39.22 the lognormal model is chosen and an answer with two extra roots has 49 nats more evidence than T kb n / V.
 - Observation for the model's owner, not a conclusion: equivalent forms differ in price by 9 to 46 nats (III.14.14 clean: the found form is 8.9 nats cheaper than the plain product form; test_18 clean: an answer with a seven-term second root is 45.9 nats cheaper than the two short true roots).
 
+Check of that observation (coordinator: c65240f stores a state with prior 0 in adopt() after the deadline): the answer's stored price, recovered as the truth's lprior minus the stored difference, is exactly 0 in 4 of the 26 runs, all at the full budget: test_18 clean, bacres2 clean (counted found), III.14.14 at 1 %, barmag1 at 1 %. So three of the six "prior" verdicts are this bug, not the prior; I.39.22 is not (stored price -50.6). The 16 runs that reached the budget are to be rerun once the fix is pushed; the search misses do not depend on it (their answers carry a price).
+
 One cause for most: of the 13 still missed, 6 are the search not reaching a single product / ratio that contains a trigonometric factor (gaps of 100-1300 nats, so it is not a close call and not the prior); the second cause, 5 of 13, is the price of the true form against a cheaper near-equivalent.
 
 ## 7. Future work (measured, not done)
