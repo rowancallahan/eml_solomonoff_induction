@@ -39,6 +39,9 @@ def cell(c, i):
         name, k, lvl, seed = IGRID[i]; h, c0 = INNER[k]; box = BC.T[name][2]; assert np.allclose(h(np.array(box, float)[:, 1:], c0), BC.T[name][1](*np.array(box, float)[:, 1:]))
         cs = np.array(c0) * np.exp(np.random.default_rng([seed, i // 6, 78]).uniform(-.7, .7, len(c0))); return *box_data(lambda X: h(X.T, cs), box, RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=len(box), N=300, terms=[name], constants=cs.round(3).tolist()), seed
     name = list(BC.T)[i]; _, f0, box = BC.T[name]; d = len(box); f = lambda X: f0(*X[:, :d].T); kw, sd, terms = {}, RMS(.05), [name]
+    if c in ("one_lognormal", "one_poisson"):  # y = f exp(.05 e) | Poisson, f scaled so that its rms noise is about 5% (mean 400); laws with f <= 0 somewhere are not run
+        X, _, Xt, ft = BC.data(name, .05, 0); g = np.random.default_rng([0, i, 91]); fx = f(X); k = 400 / fx.mean() if c == "one_poisson" else 1; assert min(fx.min(), ft.min()) > 0, name
+        return X, g.poisson(k * fx).astype(float) if k != 1 else fx * np.exp(.05 * g.standard_normal(300)), Xt, k * ft, c[4:], dict(law=name, N=300, p=d, terms=terms), 0
     if c == "one_N50": kw = dict(n=50)
     if c == "one_pad7": box = box + [(BR.LO, BR.HI)] * 7
     if c == "one_term": f = lambda X: f0(*X.T) + 1.5 * X[:, 0]; terms.append("x1")  # one more linear term, coefficient 1.5

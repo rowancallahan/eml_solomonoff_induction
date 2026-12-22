@@ -43,14 +43,17 @@ One condition changed at a time (original constants, 40 laws, 5% noise, N = 300,
 (a) Not a random sample of the suite: the run was cut short, and the rest of the queue kept only laws whose constants the jitter really changes. (b) 13 laws x 2 noise levels x 3 seeds, constants x exp(U(-.7, .7)). Losses: logistic 2, allometric 2 (both with exponent .99, almost a straight line), Haldane 1, competitive 1, Hill n = 3 1. Monod, Hill n = 2, Michaelis-Menten 18/18.
 
 **Reading.**
-- Overfitting to the constants is small: 61 -> 55 of 78 with every inner constant redrawn (7 lost, 1 gained; two-sided sign test p = .07). A small loss is not excluded.
+- Overfitting to the constants is small but probably real: with every inner constant redrawn, -7.7 points, 90% interval [-14, -3] resampling the 13 laws (61 -> 55 of 78; sign test over runs p = .07). With the rand_classic jitter: -2.6 [-8, 2] under classic conditions, -1.2 [-6, 3] under random conditions.
 - The 62% vs 88% gap comes from the conditions, mainly the added linear term. Without it the near-classic draws recover 18/23 = 78%, and the 5 misses are Planck, Haldane, Bateman (which also fail on the fixed suite) and 2 timeouts. This split was chosen after seeing the data; the +1.5 x1 cell (34 -> 11) confirms it on other data.
 - **Correction: the +1.5 x1 cell overstates the loss.** The noise there is 5% of the total, so it often buries the law. Where the part of the law that a linear fit cannot explain is below the noise sd (20 laws), recovery goes 15 -> 1; where it is above (20 laws), 19 -> 10. Section 1c is the fair version.
 - 88% describes isolated laws at N = 300 and low noise, nothing wider.
 - Only constants and conditions were varied. The 40 laws themselves, and any tuning of the grammar and prior on them, are the same in every cell.
 
+90% intervals of the one-at-a-time differences in points, resampling laws: + 1.5 x1 -58 [-70, -45], SNR 2 -38 [-50, -25], N = 50 -25 [-38, -15], distractors -5 [-13, 3], SNR 10 +3 [0, 8].
+
 ## 1b. New function forms, classic conditions
-The direct overfitting test. `new_forms.py`: 35 forms not in the classic list, committed (e9f604a) before any run. 40 were written; 5 overlapped with the holdout manifest (checked by the parent session, not by this one) and are removed here with all their rows. They remain in the git history. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors). Inputs 12 / 11 / 10 / 2 forms with 1 / 2 / 3 / 4 (classic 15 / 13 / 10 / 2). Truth bits: mean 23.9, median 22.4 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types.
+The direct overfitting test. `new_forms.py`: 35 forms not in the classic list, committed (e9f604a) before any run. 40 were written; the parent session compared them with the holdout formulas and dropped 5 (one matches in form, four share a name). Their rows are removed; they remain in the git history. That check was not exhaustive, so for the 35: no known overlap. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors). Inputs 12 / 11 / 10 / 2 forms with 1 / 2 / 3 / 4 (classic 15 / 13 / 10 / 2). Truth bits: mean 23.9, median 22.4 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types, and all are written in those node types: this tests new combinations of known operators, not functions outside the grammar.
+Cheapest encoding, classic vs new: exp top 9/40 vs 6/35; two roots 6/40 vs 11/35. The new list has fewer exp tops and more sums, so equal mean bits hide a somewhat different mix.
 
 | | classic list | new forms |
 |---|---|---|
@@ -77,12 +80,12 @@ permutation test over forms: p = 0.235
 | classic | 240 | 209 | 0 | 7 | 16 | 8 |
 | new forms | 210 | 163 | 1 | 35 | 10 | 1 |
 
-- New forms: 78% vs 87%. The gap of 9 points is not significant over 35 + 40 forms (p = .24). The test cannot tell a gap of 0 from one of about 25 points.
+- New forms: 78% vs 87%. Difference -9.5 points, 90% interval [-22, 3], resampling forms; permutation p = .24. Not significant, and a drop of 20 points is not excluded.
 - **The kind of miss changes: search misses go from 7/240 to 35/210** (3 vs 9 forms affected, permutation test over forms p = 0.018; this comparison was made after seeing the table). On the new forms the truth has the higher posterior in three quarters of the misses and v2 does not find it. That fits a search (moves, starts, pool, stopping rule) tuned on the classic list; prior and likelihood misses do not grow.
 - Lost completely (0/6): Breit-Wigner, 3D norm, Lennard-Jones (nearly all search) and hyperbola (a cheaper curve fits). Mostly lost: chirp 1/6, travelling wave 2/6, both search by 13-70 nats.
 
 ## 1c. Fair added term
-law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws x 3 seeds. "Without" = the suite's own 5% rows (same x and noise draws). `results/rand_like.jsonl` (cell fair_term), `results/fair_term_diag.jsonl`, 7f6ec0d, no run over budget.
+law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws x 3 seeds. "Without" = the suite's own 5% rows (same x and noise draws). `results/rand_like.jsonl` (cell fair_term), `results/fair_term_diag.jsonl`, 7f6ec0d, no run over budget. This cell is now development data for the search runner (seed 0 tuned, 1-2 checked), so later results on it are not unseen.
 
 | | n | without the term | with it | search | prior | likelihood |
 |---|---|---|---|---|---|---|
@@ -97,7 +100,7 @@ law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws 
 | linear top | 58 | 37 | 7 | 5 | 9 |
 
 - **The exp top is what breaks.** v2 finds products and exponentials cheaply as `exp(sum of roots)`; once a linear term is added that top no longer applies and the law must be one nested root. Those laws fall 44 -> 10, the others 58 -> 37. (Split chosen after the run.)
-- 55 runs lost, 0 gained. The unfair cell exaggerated the loss (34 -> 11 of 40), but the fair one still loses more than half, and still loses 26 of 61 where the law stands well clear of the noise.
+- 55 runs lost, 0 gained: -46 points, 90% interval [-57, -35] resampling laws. The unfair cell exaggerated the loss (34 -> 11 of 40), but the fair one still loses more than half, and still loses 26 of 61 where the law stands well clear of the noise.
 - 32 of the 73 misses are search misses: the truth scores higher and is not found (Kepler, half-life, the normal density and projectile fail this way on 3/3 seeds).
 - The prior and likelihood misses are mostly smooth one-input curves (Monod, Michaelis-Menten, Hill n = 2, Gompertz, Arrhenius, Q10, allometric, all 3/3 -> 0/3): next to a free linear term, a cheaper curve fits as well.
 
