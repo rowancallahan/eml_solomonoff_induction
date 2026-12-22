@@ -1,8 +1,8 @@
 """BMS cells of the benchmark grid. usage: BMS_DIR=... python grid_bms.py nguyen|new_forms [N]   (4 processes, resumable, N = only the first N missing)
-Fit and settings: rand_base.bms, 120 s.  nguyen: data and check of run_paper.py (origin/paper-benchmarks): 1% noise, max |model - f| < 1e-2 max|f| on 1000 points of the box.
+Fit and settings: rand_base.bms, 120 s x host factor (results/grid_host_grid-bms-b.jsonl); *_raw120 = unscaled 120 s.  nguyen: data and check of run_paper.py (origin/paper-benchmarks): 1% noise, max |model - f| < 1e-2 max|f| on 1000 points of the box.
 new_forms: rand_like cell, rand_base.score (strict), BMS seed = cell index, as rand_base.py does for a cell.  Sympy symbols are real instead of positive if an input is negative."""
 import os, sys, json, time, itertools, subprocess
-os.environ["BUDGET"] = "120"
+BUDGET = round(120 * json.loads(open("results/grid_host_grid-bms-b.jsonl").read())["factor"]); os.environ["BUDGET"] = str(BUDGET)  # 120 s scaled by the host factor
 import numpy as np, sympy as sp
 import rand_base as RB
 SKIP = ("N05", "N06", "N11", "N18", "N26")
@@ -34,10 +34,10 @@ def run(suite, n=None):
     assert os.path.isdir(os.environ["BMS_DIR"]); out = f"results/grid_bms_{suite}.jsonl"
     done = {(r["case"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
     def job(k):
-        t = time.time(); r = subprocess.run(["timeout", "240", sys.executable, __file__, "one", suite, k[0], str(k[1])], capture_output=True, text=True)
+        t = time.time(); r = subprocess.run(["timeout", str(BUDGET + 120), sys.executable, __file__, "one", suite, k[0], str(k[1])], capture_output=True, text=True)
         if r.returncode == 0: res = json.loads(r.stdout.strip().splitlines()[-1])
         else: res = dict(secs=round(time.time() - t, 1), exact=False, maxerr=None, expr="", status="timeout" if r.returncode == 124 else "crash: " + r.stderr.strip()[-200:])
-        return dict(suite=suite, case=k[0], seed=k[1], method="bms", budget=120) | res
+        return dict(suite=suite, case=k[0], seed=k[1], method="bms", budget=BUDGET) | res
     with ThreadPool(4) as pool, open(out, "a") as f:
         for r in pool.imap_unordered(job, [k for k in keys(suite) if k not in done][:n]): f.write(json.dumps(r) + "\n"); f.flush()
 if __name__ == "__main__":
