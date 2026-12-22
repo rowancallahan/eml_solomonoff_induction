@@ -105,7 +105,7 @@ def m_bms(X, y, budget=120):
     p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; npar = {1: 10, 2: 10, 3: 3, 4: 8, 5: 10}[p]
     b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), npar=npar, seed=0, quiet=True)
     b.sample(max_time=budget, quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
-    loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
+    loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1))
     e = sp.sympify(t.pr(show_pow=True), locals=loc)
     return e, lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
 
@@ -275,7 +275,7 @@ def lin_bms(X, y, seed):  # no Prior file exists for nv > 39: nv39/np39 prior us
     p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; pf = [q[3] for q in available_priors(BMS_DIR + "/Prior") if q[:2] == (39, 39)][0]
     b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), variables=cols, npar=10, prior_par=pf, seed=seed, quiet=True)
     b.sample(max_time=LIN_BUDGET, quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
-    loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
+    loc = {c: s for c, s in zip(cols, SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1))
     return sp.sympify(t.pr(show_pow=True), locals=loc)
 
 def lin_coef(e, p):  # (beta_hat, gamma_hat, n_other): linear single-x_j terms; one product x_a*x_b (largest |coef|) as the interaction; rest = false positives

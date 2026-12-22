@@ -49,7 +49,7 @@ def m_bms(X, y):  # F.m_bms for p <= 5; p = 10 (odd): no nv10 prior file, the nv
     sys.path[:0] = [F.BMS_DIR, F.BMS_DIR + "/Prior"]; from bms import BMS, available_priors; import pandas as pd
     p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; pf = [q[3] for q in available_priors(F.BMS_DIR + "/Prior") if q[:2] == (12, 12)][0]
     b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), variables=cols, npar=12, prior_par=pf, seed=0, quiet=True); b.sample(max_time=120, quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
-    e = sp.sympify(t.pr(show_pow=True), locals={c: s for c, s in zip(cols, F.SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma))
+    e = sp.sympify(t.pr(show_pow=True), locals={c: s for c, s in zip(cols, F.SYM(p))} | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1)))
     return e, lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
 
 def m_gplearn(X, y):  # bench_classic.run_gplearn settings (as the classic gplearn column)

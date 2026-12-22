@@ -19,7 +19,7 @@ def keys(suite):  # classic: all 240; linreg: the cells without existing BMS row
 def one(suite, case, seed):  # child: one fit + exact check -> one JSON line
     got = {}; budget = limits(suite)[0]; sys.path[:0] = [F.BMS_DIR, F.BMS_DIR + "/Prior"]; import bms; sample = bms.BMS.sample
     def sample2(self, *a, **k):  # the adapters hard-code max_time=120
-        assert k["max_time"] == 120; t = time.monotonic(); r = sample(self, *a, **k | dict(max_time=budget)); assert time.monotonic() - t >= budget; return r
+        assert k["max_time"] == 120; t = time.monotonic(); r = sample(self, *a, **k | dict(max_time=budget)); got["raw"] = self.mdl_model.pr(show_pow=True); assert time.monotonic() - t >= budget; return r
     bms.BMS.sample = sample2
     def keep(f):  # remember the adapter's (expr, predict)
         def g(*a, **k): got["e"], h = f(*a, **k); return got["e"], h
@@ -39,12 +39,12 @@ def one(suite, case, seed):  # child: one fit + exact check -> one JSON line
         def ls2(f, z, **k): s = ls(f, z, **k); got["res"] = s.fun; return s
         G.least_squares, G.m_bms = ls2, keep(G.m_bms); r = G.job(suite, case, seed, "bms"); out = dict(exact=bool(r["exact"]), secs=r["secs"], **{k: r[k] for k in ("r2", "r2_ext") if k in r})
         if "res" in got: got["maxerr"] = float(np.abs(got["res"]).max() / np.abs(G.data(suite, case, seed)[3]).max())
-    e = got["e"]; print(json.dumps(out | dict(maxerr=got.get("maxerr"), expr=str(e), status="ok" if e.free_symbols else "empty")))
+    e = got["e"]; print(json.dumps(out | dict(maxerr=got.get("maxerr"), expr=str(e), raw=got["raw"], status="ok" if e.free_symbols else "empty")))
 
 def job(suite, case, seed):
     budget, HARD = limits(suite); t = time.time(); c = subprocess.run(["timeout", "-s", "KILL", str(HARD), sys.executable, __file__, "one", suite, case, str(seed)], capture_output=True, text=True); secs = time.time() - t
     if c.returncode == 0: r = json.loads(c.stdout.strip().splitlines()[-1])
-    else: r = dict(exact=False, secs=secs, maxerr=None, expr="", status="timeout" if secs >= HARD else "crash", err=f"rc={c.returncode} " + c.stderr[-500:])
+    else: r = dict(exact=False, secs=secs, maxerr=None, expr="", status="timeout" if secs >= HARD else "oom" if c.returncode == -9 else "crash", err=f"rc={c.returncode} " + c.stderr[-500:])
     return dict(suite=suite, case=case, seed=seed, method="bms", budget=budget) | r
 
 def run(suite, n=None):  # linreg: 1 process, a p = 1000 fit needs more than 13 of the 15 GB
