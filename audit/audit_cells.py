@@ -30,7 +30,8 @@ OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for 
 N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
-    f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b); raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
+    f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b) and any(r.get("status") != "timeout" for r in show(b, f));  # a file of time-outs only (SISSO++ linreg, rung 2) waits for its rerun
+    raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
     return f"{b}:{f}" if n >= N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
 show = lambda b, f: [r if r.get("suite") != "classic" or "case" in r else dict(r, case=f"{r['target']}|{r['noise']}") for r in map(json.loads, subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines())]
 
@@ -158,10 +159,14 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
             for r in Q: yield_ += [("pysr", s, r["case"], r | dict(model=r["expr"], solved=r["exact"]), f"{b}:grid_pysr_{s}")] + [("pysr_pick", s, r["case"], r | dict(solved=r["exact_pick"]), f"{b}:grid_pysr_{s}")] * bool(r["front"])  # "model": the default pick is in the data's column names, the front in x1, x2, ...
     for m, s, c, q, w in yield_: yield m, s, c, 0, q, w
     for (m, s, c), (r, w) in L.items():
+        if m == "operon": continue  # old default pick without a front, replaced below
         yield m, s, c, 0, r, w
         if m == "pysr_600" and s == "srbench1": f = (r.get("info") or {}).get("front") or []; yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=f, expr=r["expr"] if f else ""), w  # a failed run has no front: no answer
     for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/srb54_combined_d0c08b9_ref600.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()):  # combined, clean, 600 s; secs were raw on a 1.37x slower host
         yield "combined_600", "srbench0", r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"], secs=r["secs"] / 1.37, status="ok"), "speed:srb54_combined_d0c08b9_ref600"
+    L_ = {(r["suite"], r["problem"]): r for r in map(json.loads, open(f"{ROOT}/results/audit_operon_srb.jsonl"))}  # Operon at 120 s with fronts: official check of our pick and truth on the front, from operon_srb.py
+    for r in show("grid-trig-operon", "grid_operon_srbench"):
+        s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; q = L_[s, r["problem"]]; yield "operon", s, r["problem"], 0, {k: v for k, v in r.items() if k != "model"} | dict(solved=q["solved"], exact=q["solved"], front_exact=q["front_exact"]), "grid-trig-operon:grid_operon_srbench"
     for s in SR:  # combined at 120 reference seconds (secs are already scaled); solved = None: the official check gave no answer, counted as no
         Q = show("additive-regress", f"grid_combined_{s}"); assert len(Q) == 54 and {(r["code"], r["budget"]) for r in Q} == {("d0c08b9", 120)}
         for r in Q: yield "combined", s, r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"]), f"additive-regress:grid_combined_{s}"
