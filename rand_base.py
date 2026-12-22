@@ -1,5 +1,5 @@
 """Baselines on the draws v2 has rows for. usage: SHARD=k/n python rand_base.py METHOD (pysr | operon | bms) [CELL N: indices 0, 3, .. < N of a rand_like cell = its noise seed 0] > OUT.jsonl     (python rand_base.py subset: print the draws)
-Subset: well-specified draws of results/rand_{rand,classic}.jsonl, the first 17 of each function family in seed order (v2 overruns included).  BUDGET s wall per draw, 1 thread.
+Subset: well-specified draws of results/rand_{rand,classic}.jsonl, the first 17 of each function family in seed order (v2 overruns included).  BUDGET (env, default 60) s wall per draw, 1 thread; method name + budget if it is not 60.
 Same criterion as v2 (bench_unified.check + the root count): the selected formula, with every float, one coefficient per additive term and an intercept refit to the noiseless f on Xt, matches to 1e-6;
 no refit term ~ 0; sim_rand: no more additive terms than the truth (the fewer of the raw and the expanded formula).  front_strict: any member of the PySR Pareto front passes.
 v2 is told the noise family; PySR / Operon minimise squared error, BMS assumes Gaussian noise."""
@@ -7,7 +7,7 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, collections, numpy as np, sympy as sp
 from scipy.optimize import least_squares
-BUDGET = 60; FAMS = ("law", "sparse_lin", "lin_odd", "mult_log", "rational", "periodic"); WELL = ("normal", "hetero1", "hetero|f|", "lognormal", "poisson")
+BUDGET = int(os.environ.get("BUDGET", 60)); TAG = "" if BUDGET == 60 else str(BUDGET); FAMS = ("law", "sparse_lin", "lin_odd", "mult_log", "rational", "periodic"); WELL = ("normal", "hetero1", "hetero|f|", "lognormal", "poisson")
 SYM = lambda p: sp.symbols([f"x{j + 1}" for j in range(p)], positive=True)
 def subset(n=17):
     R = [json.loads(l) for s in ("classic", "rand") for l in open(f"results/rand_{s}.jsonl")]; R = sorted((r for r in R if r["noise_family"] in WELL and (r["fam"] != "law" or r["suite"] == "rand_classic")), key=lambda r: r["seed"])
@@ -45,6 +45,6 @@ if __name__ == "__main__":
     from bench_unified import shard, emit
     if len(sys.argv) > 2: S = [dict(suite=sys.argv[2], seed=i) for i in range(0, int(sys.argv[3]), 3)]  # a cell of rand_like.py (noise seed 0 of each form) instead of the subset
     done = {(r["method"], r["suite"], r["seed"]) for r in map(json.loads, open("results/rand_base.jsonl"))}  # rows already there are not rerun
-    for r in shard([r for r in S if (sys.argv[1], r["suite"], r["seed"]) not in done]):
+    for r in shard([r for r in S if (sys.argv[1] + TAG, r["suite"], r["seed"]) not in done]):
         D = like(r["suite"], r["seed"]) if len(sys.argv) > 2 else (BR.sim_rand if r["suite"] == "rand_rand" else BR.rand_classic)(r["seed"]); assert D["truth"] == r.get("truth", D["truth"]); t = time.time(); E = globals()[sys.argv[1]](D["X"], D["y"], r["seed"]); secs = time.time() - t; Q = [score(e, D) for e in E]
-        ok = [q[0] and q[2] <= nroots(D) for q in Q]; emit(dict(D["meta"], suite=r["suite"], method=sys.argv[1], budget=BUDGET, secs=round(secs, 1), strict=ok[0], front_strict=any(ok), numeric=bool(Q[0][1] is not None and Q[0][1] < .01), maxerr=Q[0][1], n_terms=Q[0][2], expr=str(E[0])[:400], truth=D["truth"]))
+        ok = [q[0] and q[2] <= nroots(D) for q in Q]; emit(dict(D["meta"], suite=r["suite"], method=sys.argv[1] + TAG, budget=BUDGET, secs=round(secs, 1), strict=ok[0], front_strict=any(ok), numeric=bool(Q[0][1] is not None and Q[0][1] < .01), maxerr=Q[0][1], n_terms=Q[0][2], expr=str(E[0])[:400], truth=D["truth"]))

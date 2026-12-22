@@ -81,6 +81,26 @@ permutation test over forms: p = 0.168
 - **The kind of miss changes: search misses go from 7 to 38** (3 vs 10 forms affected, permutation test over forms p = .02; this comparison was made after seeing the table). On the new forms the truth has the higher posterior in two thirds of the misses and v2 does not find it. On the classic list the search nearly always gets there. That fits a search (moves, starts, pool, stopping rule) tuned on the classic list; the prior and likelihood misses do not grow.
 - Lost completely (0/6): Breit-Wigner, 3D norm, Lennard-Jones (5 of 6 search), and Antoine, hyperbola (evidence: a cheaper curve fits). Mostly lost: chirp 1/6, travelling wave 2/6, both search by 13-70 nats.
 
+## 1c. Fair added term
+law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws x 3 seeds. "Without" = the suite's own 5% rows (same x and noise draws). `results/rand_like.jsonl` (cell fair_term), `results/fair_term_diag.jsonl`, 7f6ec0d, no run over budget.
+
+| | n | without the term | with it | search | prior | likelihood |
+|---|---|---|---|---|---|---|
+| all | 120 | 102 | 47 | 32 | 9 | 32 |
+| nonlinear part of the law / noise sd < 1 | 12 | 12 | 1 | 2 | 2 | 7 |
+| 1-3 | 36 | 29 | 11 | 8 | 5 | 12 |
+| >= 3 | 72 | 61 | 35 | 22 | 2 | 13 |
+
+| MAP without the term (102 recovered runs) | n | still recovered with it | search | prior | likelihood |
+|---|---|---|---|---|---|
+| exp top (one product / exponential of everything) | 44 | 10 | 20 | 1 | 13 |
+| linear top | 58 | 37 | 7 | 5 | 9 |
+
+- **The exp top is what breaks.** v2 finds products and exponentials cheaply as `exp(sum of roots)`; once a linear term is added that top no longer applies and the law must be one nested root. Those laws fall 44 -> 10, the others 58 -> 37. (Split chosen after the run.)
+- 55 runs lost, 0 gained. The unfair cell exaggerated the loss (34 -> 11 of 40), but the fair one still loses more than half, and still loses 26 of 61 where the law stands well clear of the noise.
+- 32 of the 73 misses are search misses: the truth scores higher and is not found (Kepler, half-life, the normal density and projectile fail this way on 3/3 seeds).
+- The prior and likelihood misses are mostly smooth one-input curves (Monod, Michaelis-Menten, Hill n = 2, Gompertz, Arrhenius, Q10, allometric, all 3/3 -> 0/3): next to a free linear term, a cheaper curve fits as well.
+
 ## 2. Why draws are missed
 `rand_diag.py` -> `results/rand_diag.jsonl`: the 220 finished well-specified draws of part 1. The MAP is rebuilt from its key (every stored lp reproduced to .02) and the truth is scored under the same model, best of several encodings, all of which match the noiseless f to 1e-6. 36 of the 256 well-specified draws went over budget and are not classified.
 criterion = right structure, rejected by the scorer | search = truth lp > MAP lp | prior = truth has the higher evidence, bits decide | likelihood = MAP evidence >= truth evidence.
