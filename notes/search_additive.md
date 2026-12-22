@@ -227,3 +227,26 @@ Peel's root regression was never empty, so that contexts could grow also when no
 - wide `I.6.2 normal(th; sig)`, rel, seed 1, LinAlgError in `Peel.entry`: the least squares over [other roots, new root] x weights. The new root, x2 / exp(..), reached 9e307: finite, but infinite after the weight (up to 140). d0c08b9 has no peel; f258d6a and 7c38c2b have the same line but finish this job. The weakness is as old as peel.
 
 **`notes/peel_overflow.patch`, on 6aac3e1, not merged** (2 lines): stop at |column| >= 1e12, the bound with which `Model.fit` refuses a column anyway, and assert that the matrix is finite. The job then finishes with the equation 7c38c2b finds. sanity 80/80 same formulas and lp; the 20 draws the same lp and equation (773018 writes the free scale on another term); 16 deadline runs at most 2.4 s over, no wrong prior.
+
+## Frozen version for the 360 new laws ("final2"), 22 December
+**Code = commit a331ec8.** No later commit on this branch touches model.py, infer.py, graph_eml.py, bench_unified.py or bench_suites.py.
+
+What is new since final1 (6aac3e1):
+- **Overflow fix (42db355):** `Peel.entry` overflowed on wide I.6.2 rel, seed 1 (crash in final1).
+- **linear_only (8060abb):** option, off by default; with it off, 10 data sets are bit-identical.
+- **Finiteness proof with a clock check (f4e696f):** final1 overran on N28 Breit-Wigner (124 and 136 s) because the proof ran over all scored states after the search, up to 2,000 cells each. It now takes the best states first; after the deadline each tree gets 100 cells and the check stops at the first proven state. Runs in time are unchanged. Cost in late runs: N28 seed 2 at 90 s gives lp 639.5 where the full proof gives 648.2.
+- **Intercept test in the model (a331ec8, approved by the owner):** `Model.icept`, on the reported equation only, inside the budget; out of time = the intercept stays. Normal noise and lognormal noise (on log y); not Poisson, exp output or linear_only. Decisions as icept.py on 108 of 108 stored SRBench answers.
+
+Checks on a331ec8: sanity 80/80 and 20 draws as before; 16 deadline runs at most 3.0 s over and the N28 runs at most 3.2 s over (whole fit, raw seconds), no wrong prior; check_linear_only, check_split, check_finite, kernelcheck, peelcheck pass; search bit-identical on 10 data sets.
+
+Identity check (`check_final2.py`, every 22nd final1 job without breadth, 56 jobs, host factor 1.34): **54 of 56 identical**, search answer and reported equation (against eq_ic of final1). The two others stop at the deadline and differ by host speed, not by code:
+
+| job | final1 | here | final1's code here, same budget | new code, final1 host's raw budget |
+|---|---|---|---|---|
+| core 720155, lp | -306.10 | -312.19 | -312.19 | -306.10 |
+| srbench feynman_test_15@0.01, lp | 1013.52 | 963.33 | 1007.07 | 1013.52 |
+
+test_15 also varies between runs on one host (963 in the check; 1007 in three later runs, two at budgets .03 and .14 s shorter): its score still climbs when time ends (normal fit alone: 905 at 60 s, 914 at 68 s, 954 at 72 s). The shortened proof lost nothing in those runs (all 99 states proven either way).
+So the reference-second budget does not make hosts equal for runs that hit the deadline.
+
+Driver bug in final1: `secs` of the core rows included the intercept test (720193: 191.8 stored, 111.7 for the fits; 720189: 115.1 and 113.1). Right time = sum of fits[*].secs_raw / host_factor. Fixed in a331ec8.
