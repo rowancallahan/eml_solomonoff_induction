@@ -302,6 +302,15 @@ More search on the 11 search misses (`tools_speed/p1000_more.py`: existing param
 | nostop16 | 10 | 2 | 5 | 552 | 552 | 0.056 |
 In all 11 base runs the expanded stage never ran (no deeper state beat the shallow MAP by T_BF = 3 nats in the 30-root check). expand = T_BF = -inf, early stop as usual: 8 of 11 reach a score >= the truth's within 54 s (3 exact; 5 end on a form that scores above the truth, e.g. ln(x12) for sqrt and exp(-x12), so those are "prior" cases once searched). Other chain seeds and 16 chains: 1 of 11. Early stop off on top of the forced expansion is worse than expand alone (5 of 11) and 2-10 times slower. One nostop16 run was killed by the container (the driver did not pass max_gb; 16 chains reached 5.5 GB).
 
+Regression move, frozen commit f258d6a (branch synthesis), the same 20 sets, 600 reference s, measurement only (`results/speed/bigp/p1000_synthesis_f258d6a*.jsonl`):
+| N | exact | search | prior | true inputs | false inputs | mean MSE | mean MAE | longest ref s | peak MB |
+|---|---|---|---|---|---|---|---|---|---|
+| 100, combined d0c08b9 | 0 | 5 | 5 | 23 of 37 | 0 | .148 | .346 | 34 | 506 |
+| 100, f258d6a | 1 | 2 | 7 | 27 of 37 | 0 | .065 | .235 | 61 | 413 |
+| 200, combined d0c08b9 | 2 | 6 | 2 | 29 of 37 | 0 | .056 | .212 | 62 | 529 |
+| 200, f258d6a | 5 | 0 | 5 | 35 of 37 | 0 | .010 | .096 | 169 | 442 |
+Left as search with f258d6a: 6 x12 / (1 + x20) and x12 sin(2 x20) at N = 100.
+
 ## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
 
 Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.
