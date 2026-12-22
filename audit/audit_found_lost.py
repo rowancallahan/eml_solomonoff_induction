@@ -2,7 +2,7 @@
 (BMS: by description length, every temperature; gplearn: by fitness, and by N log mse + length log N, over the last generation and all its ancestors: gplearn drops the rest). usage: cd grid-linear checkout; BMS_DIR=.. BUDGET=45 python audit_found_lost.py bms|gplearn K/N"""
 import os, sys, json, random; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
 import audit_cells as A, numpy as np, sympy as sp, pandas as pd, bench_rand as BR, bench_classic as BC, new_forms as NF; from rand_like import box_data, RMS
-pkg, (k, n) = sys.argv[1], map(int, sys.argv[2].split("/")); T0 = float(os.environ.get("BUDGET", 45)); C = [("rand", s) for s in (3003, 3005, 3008, 3009, 3012, 3015, 3020, 3021)] + [("new_forms", c) for c in random.Random("found").sample(list(NF.NEW), 8)]
+pkg, (k, n) = sys.argv[1], map(int, sys.argv[2].split("/")); T0 = float(os.environ.get("BUDGET", 45)); C = [("rand", s) for s in (3003, 3005, 3008, 3009, 3012, 3015, 3020, 3021)] + [("new_forms", c) for c in ("N07 Weber-Fechner", "N14 Lennard-Jones 12-6", "N17 Beer-Lambert", "N28 Breit-Wigner", "N30 discharge", "N33 standing wave", "N36 norm in 3D", "N39 two products")]
 def bms(X, y, SYM):
     d = os.environ["BMS_DIR"]; sys.path[:0] = [d, d + "/Prior"]; import bms as B; p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; V = {}
     P = B.available_priors(d + "/Prior"); nv = min((a[0] for a in P if a[0] >= p), default=39); pr = max((a for a in P if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1])  # as rand_base.bms
