@@ -148,8 +148,8 @@
 {"suite": "srbench0", "measure": "mse_ex", "method": "final1", "rival": "operon", "diff": 0.072809, "lo": 0.017358, "hi": 0.145831, "verdict": "behind", "laws": 54}
 {"suite": "srbench0", "measure": "mse_in", "method": "final1", "rival": "operon_default", "diff": -0.094565, "lo": -0.160996, "hi": -0.039584, "verdict": "ahead", "laws": 54}
 {"suite": "srbench0", "measure": "mse_ex", "method": "final1", "rival": "operon_default", "diff": -0.108439, "lo": -0.215199, "hi": -0.008372, "verdict": "ahead", "laws": 54}
-{"suite": "srbench0", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.041234, "lo": -0.071008, "hi": -0.01705, "verdict": "ahead", "laws": 54}
-{"suite": "srbench0", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.092795, "lo": -0.188473, "hi": -0.005008, "verdict": "ahead", "laws": 54}
+{"suite": "srbench0", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.022479, "lo": -0.047186, "hi": -0.004807, "verdict": "ahead", "laws": 54}
+{"suite": "srbench0", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.034159, "lo": -0.079707, "hi": 0.001414, "verdict": "level", "laws": 54}
 {"suite": "srbench0", "measure": "mse_in", "method": "final1", "rival": "sissopp", "diff": -0.040081, "lo": -0.073213, "hi": -0.014781, "verdict": "ahead", "laws": 54}
 {"suite": "srbench0", "measure": "mse_ex", "method": "final1", "rival": "sissopp", "diff": -0.071444, "lo": -0.151435, "hi": 0.002136, "verdict": "level", "laws": 54}
 {"suite": "srbench1", "measure": "mse_in", "method": "final1", "rival": "combined", "diff": 0.024368, "lo": -0.001245, "hi": 0.067685, "verdict": "level", "laws": 54}
@@ -162,7 +162,7 @@
 {"suite": "srbench1", "measure": "mse_ex", "method": "final1", "rival": "operon", "diff": 0.00348, "lo": -0.037721, "hi": 0.052768, "verdict": "level", "laws": 54}
 {"suite": "srbench1", "measure": "mse_in", "method": "final1", "rival": "operon_default", "diff": -0.080807, "lo": -0.156738, "hi": -0.009221, "verdict": "ahead", "laws": 54}
 {"suite": "srbench1", "measure": "mse_ex", "method": "final1", "rival": "operon_default", "diff": -0.168399, "lo": -0.276262, "hi": -0.068653, "verdict": "ahead", "laws": 54}
-{"suite": "srbench1", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.012316, "lo": -0.037445, "hi": 0.016399, "verdict": "level", "laws": 54}
-{"suite": "srbench1", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.180966, "lo": -0.284031, "hi": -0.089231, "verdict": "ahead", "laws": 54}
+{"suite": "srbench1", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.008694, "lo": -0.034586, "hi": 0.018805, "verdict": "level", "laws": 54}
+{"suite": "srbench1", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.132313, "lo": -0.22121, "hi": -0.055647, "verdict": "ahead", "laws": 54}
 {"suite": "srbench1", "measure": "mse_in", "method": "final1", "rival": "sissopp", "diff": -0.016843, "lo": -0.057333, "hi": 0.022845, "verdict": "level", "laws": 54}
 {"suite": "srbench1", "measure": "mse_ex", "method": "final1", "rival": "sissopp", "diff": -0.115172, "lo": -0.194081, "hi": -0.048766, "verdict": "ahead", "laws": 54}
