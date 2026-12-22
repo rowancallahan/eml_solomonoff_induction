@@ -2,7 +2,7 @@
 
 Goal: fit faster and reach depth sooner at equal or better parsimony, recovery and calibration. Headline budget: graph_eml.py + bench_unified.py <= 500 lines.
 Sub-branches: git cannot hold `speed/<idea>` next to `speed`, and only `speed` may be pushed, so each idea is a local branch `speed-<idea>` whose diff is
-`notes/speed_patches/<idea>.patch` (against `speed-budget`; `budget.patch` against fbadc8b). Harness: `speed_bench.py`; helpers (fit replay, lasso-free rand runner, VAL driver): `tools_speed/`. Rows: `results/speed/`.
+`notes/speed_patches/<idea>.patch` (against `speed-budget`; `budget.patch` against fbadc8b). Harness: `speed_bench.py`; helpers (fit replay, lasso-free rand runner): `tools_speed/`. Rows: `results/speed/`.
 
 ## 1. Profile (cProfile + LM counters; fbadc8b vs 473bdb0; SRBench II_27_16, I_39_22, I_12_11, II_34_29b, shearflow2, noise 0)
 - `deep` is not the cost: 3-18 s of 200 s (1.5-9 %). Every move of the expanded stage is dominated by `state -> fit -> least_squares`.
