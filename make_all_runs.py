@@ -15,7 +15,7 @@ for b in BR:
     for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
 SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
-         (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
+         (r"grid_operon_(wide|linreg)", "grid-v2-wide"), (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
          (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress")]
 here = os.getcwd(); TOOLS = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {TOOLS} && git show origin/grid-audit:operon_pick.py > {TOOLS}/operon_pick.py", shell=True, check=True)
 sys.path.insert(0, TOOLS); os.chdir(TOOLS); import grid_mae as G, data_papers, operon_pick as OP; os.chdir(here)
