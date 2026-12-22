@@ -80,7 +80,7 @@ From this commit on, `search-additive` holds the combined version: factor screen
 - No deadline: the same formula and lp as f438a70 on 4 of 4 fair_term runs (33, 45, 48, 105).
 - `budget=60`, one noise model: an answer on 5 of 5 draws that had none before (sim_rand 1000, 1006, 1032, 1102, rand_classic 61008), in 60-67 s and at most 1.5 GB. None of the five is the true formula.
 - `kernelcheck`, `mixcheck`, `deepcheck` pass without a deadline. `deepcheck` needed one stale cache call removed.
-- Not done yet: the suites at 120 s and 600 s, the merged-mass line, the linear part, the split into model.py / infer.py, the ablation, the fresh draws.
+- Merged-mass line added in d0c08b9 (reporting only). Not done yet: 600 s, new_forms / classic / wide / poisson / sanity on the combined version, the linear part, the shorter screen, the ablation, the fresh draws.
 
 ## Split into model.py and infer.py
 - `model.py` (116 lines): grammar, prior, likelihood. `Model(X, y, noise).score(top, trees)` is the log posterior of one graph, up to p(y). Plain NumPy / SciPy: no JAX, no NumPyro.
