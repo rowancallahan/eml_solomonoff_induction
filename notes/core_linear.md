@@ -17,9 +17,9 @@ Not run: BoomSpikeSlab (CRAN blocked here, the PyPI source build failed), horses
 2. **Scale of b on a grid** instead of g = N (linear graphs only). This matters for large k: at n = 200, p = 500, s = 40 it moved the truth from 85 to about 23-42 nats below the best model.
 3. **Dense term** Z u, u ~ N(0, lam s2 I), integrated out, one switch and one variance, as in BSLMM (Zhou, Carbonetto and Stephens 2013). This is what matches ridge in the dense and weak-signal cells.
 4. **Inference: sequential Monte Carlo over k.** Chains did not cross the barrier between "dense" and "k terms", and agreed on the wrong side. Particles grow one input at a time at 10 fixed scales; Z_{k+1} / Z_k is a two-sided (Bennett 1976) estimate; samples are reweighted to the full target. If two runs disagree, 16 informed chains (Zanella 2020) continue from the samples.
-5. **Early stop.** The non-linear search starts only if one non-linear root (or the exp top) beats the MAP linear graph by 3 nats in the same evidence.
+5. **Early stop.** The non-linear search starts only if one non-linear root, or the exp output, beats the MAP linear graph by 3 nats in the same evidence, summed over the slab scale. A first version used the single MAP scale; with S empty that scale is arbitrary (.01), and three real sets (grid_stability, house_16H, california_housing) were wrongly called linear. The check tests one root at a time, so a law that needs two at once can still be missed.
 
-The answer is one linear equation, the posterior mean, plus a support: inputs with inclusion probability > 3/4. No baseline is called anywhere.
+No baseline is called anywhere.
 
 ## Checks
 - Collapsed score = brute-force multivariate t density (1e-7); every add / delete / swap score = direct score; `gain` = brute-force evidence ratio.
@@ -35,40 +35,88 @@ RESULTS_HERE
 - n = 200, p = 500, s = 40: still behind lasso; the sampler has not fully equilibrated there.
 - The deep move's table cache is unchanged, so a non-linear truth at p >= 500 can still run out of memory.
 
-## Reporting rule, chosen on development seeds before any row of the frozen fresh-seed run was opened
-**The one equation: inputs with P > 3/4.** The posterior mean is a second column, "averaged": it has a (mostly tiny) coefficient on all p inputs, so it predicts well but is not a short equation.
-- Against P > 1/2 the reason is parsimony, not error: for s <= 5, .01 extra terms against .14, for 4% more error and .12 more missed terms.
-- Decoupled (`linear.decouple`, after Hahn and Carvalho 2015: smallest projection of the averaged fit within the posterior variance of the fit) was tried and dropped. The criterion, fixed beforehand, was: better than P > 3/4 for s >= 10 and for dense truths, not worse for s <= 5. It is better for s >= 10 (1.148 against 1.216) but worse on dense truths (1.564 against 1.319). For s <= 5 it has the lowest error of all rules (.924), with more extra terms (.30) and fewer exact supports (64% against 71%).
+## Reporting rule
+**The ONE equation = the MAP state of the whole model** (`linear.best`): the most probable (S, dense term on / off), summed over the scales, with the posterior mean coefficients given that state. Dense off: a sparse equation with |S| terms. Dense on: "dense linear", S plus small weights on all inputs. Side column "averaged": the posterior mean over all states.
 
-130 of the 134 development runs (the other 4, all slow cells with s >= 10, were still running; every dense run is included). Error = MAE / best baseline of the cell, geometric mean over cells.
+The rule changed five times, always on development seeds; no row of the frozen fresh run was opened before the last change was committed.
+1. P > 1/2, the first version: borderline extra terms in easy cells.
+2. P > 3/4: .01 extra terms per run instead of .14 for s <= 5, for 4% more error.
+3. Decoupling (`linear.decouple`, after Hahn and Carvalho 2015), tried and dropped: worse than P > 3/4 on dense truths (1.564 against 1.319), which failed the criterion set beforehand. Lowest error of all rules for s <= 5.
+4. Back to P > 1/2 (error first) was asked for, but never adopted: every cut on inclusion probabilities fails with near-copies, which share the probability, so that no copy passes (error 2.6 times the best baseline).
+5. MAP subset alone: repairs near-copies, but is empty whenever only the dense term explains y (s >= 10: 1.255; AR .9: 1.313).
+6. MAP of the whole model: adopted. Criterion set beforehand: within 5% of P > 1/2 in every group. It is better in all of them.
 
-| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | terms | extra terms | missed terms | exact |
+The price: with 10 or more true terms it is usually a dense equation (83% of runs), and in 14% of the runs with s <= 5. "Extra terms" count all p inputs then.
+
+Development runs, seeds 0-1 of each cell without n1000 p5000. Error = MAE / best baseline of the cell, geometric mean over cells. "MAP model" is the adopted rule.
+
+| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | terms | extra terms | missed terms | exact | empty | dense, terms when sparse |
 |---|---|---|---|---|---|---|---|---|---|
-| few (s <= 5) | 73 | averaged | 0.966 | 25/37 | 37/37 | 696.4 | 692.51 | 0.00 | 0% |
-| few (s <= 5) | 73 | decoupled | 0.924 | 29/37 | 37/37 | 3.4 | 0.30 | 0.79 | 64% |
-| few (s <= 5) | 73 | P > 1/2 | 0.991 | 28/37 | 32/37 | 3.3 | 0.14 | 0.78 | 68% |
-| few (s <= 5) | 73 | P > 3/4 | 1.035 | 26/37 | 30/37 | 3.0 | 0.01 | 0.90 | 71% |
-| few (s <= 5) | 73 | v2 | 0.969 | 27/37 | 31/37 | 3.1 | 0.14 | 1.00 | 70% |
-| few (s <= 5) | 73 | susieR | 1.034 | 33/37 | 35/37 | 3.0 | 0.12 | 1.05 | 66% |
-| few (s <= 5) | 73 | lasso | 1.760 | 12/37 | 28/37 | 22.0 | 18.51 | 0.47 | 0% |
-| many (s >= 10) | 39 | averaged | 0.917 | 19/21 | 20/21 | 528.2 | 506.15 | 0.00 | 0% |
-| many (s >= 10) | 39 | decoupled | 1.148 | 7/21 | 12/21 | 7.6 | 2.87 | 17.28 | 0% |
-| many (s >= 10) | 39 | P > 1/2 | 1.164 | 9/21 | 11/21 | 4.4 | 0.82 | 18.49 | 5% |
-| many (s >= 10) | 39 | P > 3/4 | 1.216 | 8/21 | 9/21 | 3.2 | 0.33 | 19.21 | 13% |
-| many (s >= 10) | 39 | v2 | 1.346 | 6/21 | 9/21 | 2.4 | 0.36 | 20.03 | 5% |
-| many (s >= 10) | 39 | susieR | 1.342 | 6/21 | 11/21 | 0.8 | 0.18 | 21.38 | 0% |
-| many (s >= 10) | 39 | lasso | 1.031 | 20/21 | 20/21 | 41.6 | 30.21 | 10.62 | 0% |
-| dense | 16 | averaged | 1.006 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% |
-| dense | 16 | decoupled | 1.564 | 1/8 | 2/8 | 16.6 | 0.00 | 39.00 | 12% |
-| dense | 16 | P > 1/2 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% |
-| dense | 16 | P > 3/4 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% |
-| dense | 16 | v2 | 1.693 | 1/8 | 1/8 | 1.1 | 0.00 | 54.56 | 12% |
-| dense | 16 | susieR | 1.414 | 1/8 | 4/8 | 0.8 | 0.00 | 54.81 | 12% |
-| dense | 16 | lasso | 1.211 | 2/8 | 6/8 | 36.8 | 0.00 | 18.88 | 31% |
-| null | 2 | averaged | 1.015 | 1/1 | 1/1 | 500.0 | 500.00 | 0.00 | 0% |
-| null | 2 | decoupled | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
-| null | 2 | P > 1/2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
-| null | 2 | P > 3/4 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
-| null | 2 | v2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
-| null | 2 | susieR | 1.013 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% |
-| null | 2 | lasso | 1.055 | 1/1 | 1/1 | 1.5 | 1.50 | 0.00 | 50% |
+| few (s <= 5) | 74 | averaged | 0.959 | 25/37 | 37/37 | 754.6 | 750.68 | 0.00 | 0% | 0 |  |
+| few (s <= 5) | 74 | MAP model | 0.939 | 26/37 | 36/37 | 62.4 | 59.01 | 0.51 | 68% | 6 | 14%, 3.4 |
+| few (s <= 5) | 74 | MAP S | 0.956 | 27/37 | 33/37 | 3.3 | 0.18 | 0.82 | 70% | 11 |  |
+| few (s <= 5) | 74 | decoupled | 0.915 | 29/37 | 37/37 | 3.4 | 0.30 | 0.78 | 65% | 6 |  |
+| few (s <= 5) | 74 | P > 1/2 | 0.978 | 29/37 | 33/37 | 3.3 | 0.14 | 0.77 | 69% | 9 |  |
+| few (s <= 5) | 74 | P > 3/4 | 1.022 | 27/37 | 31/37 | 3.0 | 0.01 | 0.89 | 72% | 12 |  |
+| few (s <= 5) | 74 | v2 | 0.957 | 27/37 | 31/37 | 3.1 | 0.14 | 0.99 | 70% | 11 |  |
+| few (s <= 5) | 74 | susieR | 1.041 | 32/37 | 34/37 | 3.0 | 0.12 | 1.08 | 65% | 10 |  |
+| few (s <= 5) | 74 | lasso | 1.757 | 12/37 | 28/37 | 22.3 | 18.85 | 0.46 | 0% | 3 |  |
+| many (s >= 10) | 42 | averaged | 0.918 | 19/21 | 20/21 | 561.9 | 539.52 | 0.00 | 0% | 0 |  |
+| many (s >= 10) | 42 | MAP model | 0.953 | 16/21 | 19/21 | 473.1 | 452.14 | 1.43 | 10% | 3 | 83%, 10.0 |
+| many (s >= 10) | 42 | MAP S | 1.255 | 8/21 | 9/21 | 2.7 | 0.24 | 19.88 | 12% | 33 |  |
+| many (s >= 10) | 42 | decoupled | 1.143 | 7/21 | 12/21 | 8.4 | 3.17 | 17.12 | 0% | 10 |  |
+| many (s >= 10) | 42 | P > 1/2 | 1.186 | 8/21 | 11/21 | 5.3 | 1.10 | 18.21 | 5% | 28 |  |
+| many (s >= 10) | 42 | P > 3/4 | 1.230 | 8/21 | 9/21 | 3.6 | 0.36 | 19.14 | 14% | 28 |  |
+| many (s >= 10) | 42 | v2 | 1.338 | 6/21 | 9/21 | 2.7 | 0.62 | 20.29 | 5% | 28 |  |
+| many (s >= 10) | 42 | susieR | 1.332 | 6/21 | 11/21 | 1.1 | 0.33 | 21.57 | 0% | 24 |  |
+| many (s >= 10) | 42 | lasso | 1.031 | 20/21 | 20/21 | 44.8 | 32.93 | 10.52 | 0% | 3 |  |
+| dense | 16 | averaged | 1.006 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% | 0 |  |
+| dense | 16 | MAP model | 0.999 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% | 0 | 100% |
+| dense | 16 | MAP S | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% | 10 |  |
+| dense | 16 | decoupled | 1.564 | 1/8 | 2/8 | 16.6 | 0.00 | 39.00 | 12% | 1 |  |
+| dense | 16 | P > 1/2 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% | 10 |  |
+| dense | 16 | P > 3/4 | 1.319 | 3/8 | 3/8 | 15.6 | 0.00 | 40.00 | 38% | 10 |  |
+| dense | 16 | v2 | 1.693 | 1/8 | 1/8 | 1.1 | 0.00 | 54.56 | 12% | 12 |  |
+| dense | 16 | susieR | 1.414 | 1/8 | 4/8 | 0.8 | 0.00 | 54.81 | 12% | 11 |  |
+| dense | 16 | lasso | 1.211 | 2/8 | 6/8 | 36.8 | 0.00 | 18.88 | 31% | 0 |  |
+| null | 2 | averaged | 1.015 | 1/1 | 1/1 | 500.0 | 500.00 | 0.00 | 0% | 0 |  |
+| null | 2 | MAP model | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 | 0%, 0.0 |
+| null | 2 | MAP S | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | decoupled | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | P > 1/2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | P > 3/4 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | v2 | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | susieR | 1.013 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 2 |  |
+| null | 2 | lasso | 1.055 | 1/1 | 1/1 | 1.5 | 1.50 | 0.00 | 50% | 1 |  |
+| near-copies | 4 | averaged | 1.012 | 1/2 | 2/2 | 750.0 | 727.50 | 0.00 | 0% | 0 |  |
+| near-copies | 4 | MAP model | 1.202 | 0/2 | 2/2 | 750.0 | 727.50 | 0.00 | 0% | 0 | 100% |
+| near-copies | 4 | MAP S | 1.453 | 1/2 | 1/2 | 5.5 | 3.75 | 20.75 | 0% | 0 |  |
+| near-copies | 4 | decoupled | 1.053 | 2/2 | 2/2 | 13.5 | 9.75 | 18.75 | 0% | 0 |  |
+| near-copies | 4 | P > 1/2 | 2.566 | 0/2 | 1/2 | 12.0 | 8.25 | 18.75 | 0% | 0 |  |
+| near-copies | 4 | P > 3/4 | 3.677 | 0/2 | 0/2 | 5.5 | 4.00 | 21.00 | 0% | 1 |  |
+| near-copies | 4 | v2 | 1.102 | 1/2 | 2/2 | 11.2 | 6.75 | 18.00 | 0% | 0 |  |
+| near-copies | 4 | susieR | 1.114 | 1/2 | 2/2 | 6.8 | 4.25 | 20.00 | 0% | 0 |  |
+| near-copies | 4 | lasso | 1.321 | 1/2 | 1/2 | 67.5 | 59.00 | 14.00 | 0% | 0 |  |
+| AR .9 | 36 | averaged | 0.937 | 15/18 | 18/18 | 794.4 | 783.78 | 0.00 | 0% | 0 |  |
+| AR .9 | 36 | MAP model | 0.971 | 14/18 | 17/18 | 281.8 | 271.83 | 0.69 | 36% | 2 | 56%, 2.8 |
+| AR .9 | 36 | MAP S | 1.313 | 7/18 | 8/18 | 1.4 | 0.06 | 9.36 | 36% | 20 |  |
+| AR .9 | 36 | decoupled | 1.027 | 7/18 | 13/18 | 4.3 | 1.72 | 8.08 | 31% | 4 |  |
+| AR .9 | 36 | P > 1/2 | 1.202 | 8/18 | 9/18 | 2.3 | 0.22 | 8.61 | 36% | 17 |  |
+| AR .9 | 36 | P > 3/4 | 1.423 | 6/18 | 7/18 | 1.6 | 0.00 | 9.11 | 33% | 18 |  |
+| AR .9 | 36 | v2 | 1.164 | 7/18 | 9/18 | 2.2 | 0.25 | 8.72 | 36% | 11 |  |
+| AR .9 | 36 | susieR | 1.154 | 10/18 | 14/18 | 1.8 | 0.17 | 9.08 | 31% | 11 |  |
+| AR .9 | 36 | lasso | 1.233 | 12/18 | 17/18 | 28.3 | 22.58 | 4.94 | 0% | 1 |  |
+
+Near-copies, all 5 development seeds:
+
+| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | terms | extra terms | missed terms | exact | empty | dense, terms when sparse |
+|---|---|---|---|---|---|---|---|---|---|
+| near-copies | 10 | averaged | 0.996 | 1/2 | 2/2 | 750.0 | 727.50 | 0.00 | 0% | 0 |  |
+| near-copies | 10 | MAP model | 1.131 | 1/2 | 2/2 | 650.9 | 629.10 | 0.70 | 0% | 0 | 80%, 4.5 |
+| near-copies | 10 | MAP S | 1.335 | 1/2 | 1/2 | 6.9 | 4.00 | 19.60 | 0% | 0 |  |
+| near-copies | 10 | decoupled | 1.099 | 1/2 | 2/2 | 11.7 | 8.90 | 19.70 | 0% | 0 |  |
+| near-copies | 10 | P > 1/2 | 2.616 | 0/2 | 1/2 | 10.6 | 7.30 | 19.20 | 0% | 0 |  |
+| near-copies | 10 | P > 3/4 | 3.721 | 0/2 | 0/2 | 4.7 | 3.30 | 21.10 | 0% | 4 |  |
+| near-copies | 10 | v2 | 1.183 | 1/2 | 2/2 | 9.2 | 5.30 | 18.60 | 0% | 0 |  |
+| near-copies | 10 | susieR | 1.131 | 1/2 | 2/2 | 6.2 | 3.30 | 19.60 | 0% | 0 |  |
+| near-copies | 10 | lasso | 1.293 | 1/2 | 2/2 | 64.3 | 55.40 | 13.60 | 0% | 0 |  |

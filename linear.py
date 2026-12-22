@@ -4,7 +4,7 @@
   b ~ N(0, tau s2 I) on the standardised inputs Z, tau on the grid TAU (tau = 1: unit information; a fixed tau or g = N expects a signal / noise ratio that grows with k, which buries the truth at large k).
   u: optional dense background of many small effects, u ~ N(0, lam s2 I), integrated out: one switch (1 bit) and one variance on a grid of signal / noise ratios RHO.
   a, b, u, s2 are collapsed: with V = I + lam Z Z', everything is the lam = 0 formula on V^-1/2 (X, y), minus 1/2 log|V|.
-Inference: sequential Monte Carlo over k. Answer: one linear equation a + X beta (posterior mean) and its support {inclusion probability > 3/4}; also the MAP S.
+Inference: sequential Monte Carlo over k. Answer: the ONE equation = the MAP state of the whole model (best); second column, "averaged": the posterior mean.
 Sources: BSLMM (Zhou, Carbonetto, Stephens 2013), SMC on binary spaces (Schaefer, Chopin 2011), informed proposals (Zanella 2020)."""
 import numpy as np
 np.seterr(divide="ignore")  # log 0 = -inf: an impossible move
@@ -91,7 +91,7 @@ def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add 
 def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
     """Two independent SMC runs, pooled with weights Z. If their predictions differ by more than tol x noise sd: M chains started from the pooled weighted samples, T steps at a time, until the means of
     the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip: P(j in S | y), where the dense term counts as S = all inputs if that is a reachable state (p <= K:
-    the same function); dense: P(dense term on | y); support: pip > 3/4 (one false term costs three missed ones); S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
+    the same function); dense: P(dense term on | y); one: the ONE equation, see best(); S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
     m = Linear(X, y); Z = (X - m.mu) / m.sd; rng = np.random.default_rng((seed, 2)); runs = [grow(m, np.random.default_rng((seed, r)), P, R) for r in range(2)]; w = np.array([logsumexp(r[0]) for r in runs]); logZ, steps = logsumexp(w) - np.log(2), 0
     q = [np.exp(r[0] - logsumexp(r[0])) for r in runs]; E = [(a @ r[1], a @ r[2], np.pad(a, (0, m.p + 1 - len(a)))) for a, r in zip(q, runs)]; w = np.exp(w - logsumexp(w))
     def summary(E, w, F): res = y - m.ym - Z @ sum(a * e[0] for a, e in zip(w, E)); d = Z @ F / 2; return np.sqrt(d @ d / max(res @ res, 1e-12))
@@ -103,7 +103,7 @@ def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
             steps += T; E, w = [c[2] for c in C], np.ones(M) / M; gap = summary(E, w, np.mean([e[0] for e in E[::2]], 0) - np.mean([e[0] for e in E[1::2]], 0))
     if steps: draws = [(1 / len(ds), h, S) for h, S in ds]
     beta, pip, pk = (sum(a * e[c] for a, e in zip(w, E)) for c in range(3)); (S, q), b = max(m.seen.items(), key=lambda t: t[1].max()), beta / m.sd
-    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip[:-1], dense=pip[-1], support=np.flatnonzero(pip[:-1] > .75), S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, draws=draws, m=m)
+    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip[:-1], dense=pip[-1], one=best(m), S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, draws=draws, m=m)
 def fit_var(f, n=200):
     """Posterior variance of the centred fit, averaged over the rows: the mean over draws of |fit_draw - fit_mean|^2 / N = the spread of the draws' conditional means + the conditional variances s2 tr(I - V^-1) / N."""
     m = f["m"]; w = np.array([d[0] for d in f["draws"]]); at = np.searchsorted(np.cumsum(w) / w.sum(), (np.arange(n) + .5) / n); mean = f["beta"] * m.sd; A = m.L[0][0]; v, memo = 0., {}  # A = Q'Z: |Z b| = |A b|
@@ -122,3 +122,8 @@ def decouple(f):
         d = g - ((Q.T @ A) ** 2).sum(0); c = np.where(d > 1e-8 * g.max(), (A.T @ r) ** 2 / np.maximum(d, 1e-300), -1.); c[S] = -1.; j = int(np.argmax(c)); assert c[j] > 0, (len(S), r @ r / m.N, v)
         q = A[:, j] - Q @ (Q.T @ A[:, j]); q = q - Q @ (Q.T @ q); q /= np.linalg.norm(q); Q = np.c_[Q, q]; r = r - q * (q @ r); S.append(j)
     b = np.zeros(m.p); b[S] = np.linalg.lstsq(A[:, S], mu, rcond=None)[0] if S else 0.; b /= m.sd; return m.ym - m.mu @ b, b, np.sort(S).astype(int), v
+def best(m):
+    """The ONE equation: the MAP state (S, dense term on / off), summed over the scales; coefficients = posterior mean given that state, averaged over its scales. Dense off: |S| terms. Dense on: "dense linear", S plus
+    small weights on all inputs. -> dict(a, beta, S, dense, terms = the inputs with a coefficient)"""
+    mass = {(S, on): logsumexp(q[1:] if on else q[:1]) for S, q in m.seen.items() for on in (0, 1)}; S, on = max(mass, key=mass.get); S = list(S); w = m.post(S).copy(); w[slice(1) if on else slice(1, None)] = -np.inf; w = np.exp(w - logsumexp(w))
+    b = sum(w[h] * m.coef(h, S) for h in np.ndindex(w.shape) if w[h] > 1e-6) / m.sd; return dict(a=m.ym - m.mu @ b, beta=b, S=np.array(S, int), dense=bool(on), terms=np.arange(m.p) if on else np.array(S, int))

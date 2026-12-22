@@ -406,12 +406,14 @@ def search(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
     return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, t_end=t_end, max_gb=max_gb, **kw)  # same model: its cache (every scored state) and library are kept
 def beyond(m, f):
     """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both; returns the first one found above T_BF. Roots: the 100 pairwise
-    products over ALL inputs that correlate best with the residual, the exp top, then the shallow library over the inputs (p > 12: over S), level by level, with refined constants."""
-    X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 else S; r = m.y - f["a"] - X @ f["beta"]; n = 2 ** 22 // N + 1; lv = lambda s: s.lp
-    g = lambda E: np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th, _, _ in E[i:i + n]])), nan=-INF, posinf=-INF) for i in range(0, len(E), n)])[1:] + float(m.pk(1, len(S)) - m.pk(0, len(S))) - np.array([LN2 * b + len(th) / 2 * log(N) for _, th, _, b in E])
+    products over ALL inputs that correlate best with the residual, the exp top, then the shallow library over the inputs (p > 12: over S, or all inputs if the dense term is on and p <= 40), level by level, with refined constants."""
+    X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 or p <= 40 and f["h"][0] else S; r = m.y - f["a"] - X @ f["beta"]; n = 2 ** 22 // N + 1; lv = lambda s: s.lp; l = f["h"][0]; q = L.grid(S)[l]; q = q - logsumexp(q); T = [t for t in range(len(q)) if q[t] > -20]
+    gn = lambda C: logsumexp([q[t] + np.nan_to_num(L.gain((l, t), S, C), nan=-INF, posinf=-INF) for t in T], 0)  # summed over the slab scale in both graphs (with S empty the scale is free: a single one could be tiny)
+    g = lambda E: np.concatenate([[-INF]] + [gn(np.array([ev(e, X, iter(th)) for e, th, _, _ in E[i:i + n]])) for i in range(0, len(E), n)])[1:] + float(m.pk(1, len(S)) - m.pk(0, len(S))) - np.array([LN2 * b + len(th) / 2 * log(N) for _, th, _, b in E])
     Z = (X[:200] - X[:200].mean(0)).astype(np.float32); C = (Z.T @ (Z * r[:200, None].astype(np.float32))) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-30); C[np.tril_indices(p)] = 0; top = min(100, p * (p - 1) // 2)
     P = [canon(("mul", ("x", int(i // p)), ("x", int(i % p)))) for i in (np.argpartition(-C.ravel(), top - 1)[:top] if top else [])]; best = max([-INF, *g([(e, (), None, bits([e], p)) for e in P])])
-    if best <= T_BF and S and (m.y > 0).mean() > .5: best = max(best, lv(m.state(1, [(("x", j), ()) for j in S])) - lv(m.state(0, [(("x", j), ()) for j in S])))
+    A = [(("x", j), ()) for j in (range(p) if f["h"][0] and p <= 40 and p < N // 3 else S)]  # the inputs of the MAP equation
+    if best <= T_BF and A and (m.y > 0).mean() > .5: best = max(best, lv(m.state(1, A)) - lv(m.state(0, A)))
     for level in range(1 + (len(vs) <= 12) + (len(vs) <= 4) if vs else 0):
         if best > T_BF: break
         E = [l for l in library(X, vs, level, 48 if p <= 2 else 16)[0] if l[0][0] != "x"]; G, tree = g(E), {}
@@ -421,14 +423,15 @@ def beyond(m, f):
     return best
 def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, **kw):
     """normal noise: the linear object first (linear.py). If no non-linear root beats it by T_BF nats, stop: the answer is linear. Else the graph search, and the class with more evidence answers.
-    -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None.
+    -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None
+    (the MAP state of the linear model; the averaged equation is m.linear["a"], m.linear["beta"]).
     budget: wall-clock seconds; it cuts the non-linear search only (the linear fit has its own work limit)"""
     if noise != "normal": m, tr = search(X, y, noise, chains, seed, budget, **kw); m.linear = m.beta = None; return m, tr
-    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in f["support"]]
+    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in (f["one"]["terms"] if len(f["one"]["terms"]) < m.N // 3 else f["one"]["S"])]
     if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, budget - (time.time() - t0), **kw)
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
     nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
-    m.beta = (f["a"], f["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
+    m.beta = (f["one"]["a"], f["one"]["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
 def predict(m, X):  # the answer at new inputs
     if m.beta: return m.beta[0] + X @ m.beta[1]
     b = max(m.cache.values(), key=lambda s: s.lp); K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:], X) @ b.v[:1 + K]; return np.exp(eta) if b.top else eta
