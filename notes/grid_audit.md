@@ -361,6 +361,9 @@ The linreg count is support only, for every method: exactly the true inputs and 
 - By separate coefficients Operon passes pysr_pick; first place is the same in every reading.
 - SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
 
+## Grades kept from earlier runs
+Grades are stored and reused; three rows (Operon, random, 600 s) had kept a grade from a faulty first run, one of them wrong. After the fix all 21,236 graded rows were graded again from their sources with the present code (`audit/regrade.py`): no row differs in right, nearly or right form.
+
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
 - **The main count has no guard.** The grade was declared final before this was seen, every flip hits a rival, and no conclusion depends on it.
