@@ -12,15 +12,15 @@
 | law plus linear terms | 8 | 2 | 0 | 0 | 4.68e-05 / 0.00287 | 0.00637 / 0.0606 | 16 (12.5) |
 | two laws added | 8 | 3 | 0 | 1 | 3.7e-05 / 0.124 | 0.00525 / 0.342 | 17.5 (13) |
 | 50 irrelevant inputs | 8 | 8 | 0 | 0 | 7.13e-06 / 0.000156 | 0.00268 / 0.015 | 10.5 (9.5) |
-| counts (Poisson) | 8 | 4 | 0 | 0 | 0.00192 / 0.41 | 0.0441 / 0.62 | 8.5 (5.5) |
+| counts (Poisson) | 8 | 3 | 0 | 1 | 0.00192 / 0.41 | 0.0441 / 0.62 | 8.5 (5.5) |
 | multiplicative noise (lognormal) | 8 | 1 | 0 | 4 | 0.00118 / 0.0081 | 0.0234 / 0.0888 | 35 (12.5) |
 
-classes with at least half right (>= 4 of 8): **7 of 12**; right 54, nearly 1, right_form 7 of 96
+classes with at least half right (>= 4 of 8): **6 of 12**; right 53, nearly 1, right_form 8 of 96
 
 ### operon_default at 120 s (96 of 96 rows)
 | class | n | right | nearly | right_form | rel. sq. err in / ex (median) | rel. abs. err in / ex | nodes (truth) |
 |---|---|---|---|---|---|---|---|
-| products and ratios | 8 | 6 | 0 | 2 | 8.32e-06 / 0.000159 | 0.00354 / 0.0152 | 12 (8.5) |
+| products and ratios | 8 | 5 | 0 | 3 | 8.32e-06 / 0.000159 | 0.00354 / 0.0152 | 12 (8.5) |
 | low polynomials | 8 | 6 | 0 | 0 | 1.15e-05 / 3.38e-05 | 0.00346 / 0.0068 | 14.5 (12) |
 | real exponents | 8 | 2 | 0 | 0 | 3.41e-05 / 0.00359 | 0.00561 / 0.0737 | 13.5 (10) |
 | exponentials and logs | 8 | 5 | 0 | 0 | 1.14e-05 / 0.000831 | 0.00343 / 0.0339 | 13 (10) |
@@ -30,10 +30,10 @@ classes with at least half right (>= 4 of 8): **7 of 12**; right 54, nearly 1, r
 | law plus linear terms | 8 | 0 | 0 | 0 | 4.68e-05 / 0.00287 | 0.00637 / 0.0606 | 9.5 (12.5) |
 | two laws added | 8 | 2 | 0 | 0 | 3.7e-05 / 0.124 | 0.00525 / 0.342 | 11 (13) |
 | 50 irrelevant inputs | 8 | 8 | 0 | 0 | 7.13e-06 / 0.000156 | 0.00268 / 0.015 | 10.5 (9.5) |
-| counts (Poisson) | 8 | 1 | 0 | 4 | 0.00192 / 0.41 | 0.0441 / 0.62 | 56 (5.5) |
+| counts (Poisson) | 8 | 0 | 0 | 5 | 0.00192 / 0.41 | 0.0441 / 0.62 | 56 (5.5) |
 | multiplicative noise (lognormal) | 8 | 5 | 0 | 0 | 0.00118 / 0.0081 | 0.0234 / 0.0888 | 12 (12.5) |
 
-classes with at least half right (>= 4 of 8): **6 of 12**; right 41, nearly 0, right_form 6 of 96
+classes with at least half right (>= 4 of 8): **6 of 12**; right 39, nearly 0, right_form 8 of 96
 
 ### operon_length at 120 s (96 of 96 rows)
 | class | n | right | nearly | right_form | rel. sq. err in / ex (median) | rel. abs. err in / ex | nodes (truth) |

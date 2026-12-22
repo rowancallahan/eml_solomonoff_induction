@@ -68,7 +68,7 @@ def judge(e, xs, X, y, f, Xc, fc):  # f: noiseless truth at the training inputs
     err, th = best; A, b, _ = proj(th, Xc, fc); size = np.abs(b[1:]) * A[:, 1:].std(0) / sd; match = bool(err < TOL and (np.abs(b[1:]) * np.abs(A[:, 1:]).max(0)).max() < BIG * s); out = dict(match=match, err=float(err), close=close, junk=None, near=None)
     if not match: return out
     dead = [i for i in range(n) if abs(th[i]) < 1e-8 or np.abs(A_(np.where(np.arange(n) == i, th * 1.001, th), Xc) @ b - fc).max() / s < 1e-8]; move = np.abs(np.r_[b[1:] / b0[1:], th / z0] - 1).max(); r = A_(z0, X) @ b0
-    ratio = float(len(y) * np.mean((r - f) ** 2) / ((1 + m + n) * np.mean((y - f) ** 2) + 1e-300)); return out | dict(junk=bool(size.min() < 1e-6 or dead), near=bool((move <= .05 and abs(b[0] - a0) <= .05 * max(sd, abs(b[0]))) or ratio <= 10), move=float(move), ratio=ratio)
+    ratio = float(len(y) * np.mean((r - f) ** 2) / ((1 + m + n) * np.mean((y - f) ** 2) + 1e-300)); return out | dict(junk=bool(size.min() < 1e-6 or dead), near=bool((move <= .05 and abs(b[0] - a0) <= .05 * max(sd, abs(b[0]))) or ratio <= 10), move=float(move), ratio=ratio, lo=float(np.r_[b[1:] / b0[1:], th / z0, 1].min()), hi=float(np.r_[b[1:] / b0[1:], th / z0, 1].max()))  # lo, hi: added for breadth_grade.py's limit guard
 
 def tree(s):  # inverse of graph_eml.show
     from fractions import Fraction as Fr

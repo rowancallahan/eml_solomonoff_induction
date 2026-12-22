@@ -83,3 +83,15 @@ Branch `breadth` (from speed 0de6748). This file and `breadth_eqs.py` were commi
 5. Runner: `python breadth_run.py <method> <seconds>`, resumable, rows results/breadth_<method>_<seconds>.jsonl.
 6. Sources are cited from memory, not page-checked: any write-up must say "textbook forms" until someone checks them.
 These results are a measurement, not a development set: the method is not changed on their basis.
+
+## Grade change after seeing results (disclosed): the limit guard, 2026-12-22
+Seen first: Operon on C2_inverse_sq s0, `a - 3.9e6 log(cos(c / x1))`. The constant refit drives c -> 0, where the formula matches 1/x1^2 to 1e-6, so the rule graded it right.
+Guard, every method alike, fixed from now on: "right" also requires that the refit moves no coefficient or inner constant by more than a factor of 10 or through 0 (intercept exempt);
+a match that only arises that way is right_form. Both counts are stored (right_before_guard, right).
+| method | right before | right after | classes at least half, before | after | verdicts flipped |
+|---|---|---|---|---|---|
+| ours (v2) | 72 | 72 | 10 | 10 | 0 |
+| operon (MDL pick) | 54 | 53 | 7 | 6 | 1 (C2_inverse_sq s0) |
+| operon, length rule | 51 | 51 | 6 | 6 | 0 |
+| operon, default model | 41 | 39 | 6 | 6 | 2 (P1_coulomb s0, C4_holling2 s1) |
+C2_inverse_sq s1 (same log(cos) form) stays right: its stored constants are already in the limit (argument about .003 / x1), so the string equals c / x1^2 to the tolerance without moving any constant.
