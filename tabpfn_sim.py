@@ -19,5 +19,6 @@ def run(*S):
     import real_grid as RG, grid_v2 as V; done = {(r["suite"], r["case"], r["seed"]) for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set(); J = [(s, *j) for s in S or SUITES for j in jobs(s)]
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(OUT, "a") as f:
         F = float(os.environ.get("FACTOR") or np.median(P.map(RG.cal, V.REF, chunksize=1))); print("host factor", F, flush=True)
-        for r in P.imap_unordered(go, [(*j, F) for j in J if j not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["suite"], r["case"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
+        import grid_mae as M; J = sorted((j for j in J if j not in done), key=lambda j: M.data(*j)[0].size)  # smallest training sets first: the largest hit the time cap
+        for r in P.imap_unordered(go, [(*j, F) for j in J]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["suite"], r["case"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

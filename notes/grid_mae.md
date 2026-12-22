@@ -52,7 +52,7 @@ Definitions, written and committed before any error was computed. Later changes 
 - Printed constants are precise enough. Exact rows with a visible error miss a constant (`1.953*log(x1 + x2)` for a true 1.9), mostly gplearn and PySR. The exact criterion frees constants, MAE does not.
 - Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
-## Results on the ten suites (state 2026-12-22, about 11:25 UTC)
+## Results on the ten suites (state 2026-12-22, about 11:50 UTC)
 All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% intervals, MAE and MSE: `notes/grid_mae_pairs.md`. Our method is `combined` at 120 s.
 
 | suite (runs) | exact: combined | PySR default | Operon (MDL) | BMS |
@@ -60,13 +60,13 @@ All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% int
 | random (102) | 54 | 32 | 31 | 32 |
 | fair_term (120) | 66 | 58 | 58 | 25 of 44 |
 | new_forms (210) | 169 | 148 | 165 | 146 |
-| classic (240) | 213 | 177 | 164 of 205 | 170 |
-| wide (108) | 101 | 88 | 66 | 84 |
+| classic (240) | 213 | 177 | 180 of 227 | 170 |
+| wide (108) | 101 | 88 | 66 | 85 |
 | autofe (21) | 18 | 15 | 18 | 9 |
 | odd (16) | 15 | 9 | 16 | 11 |
 | poisson (48) | 19 | 2 | 17 | 5 |
 | nguyen (36) | 20 | 31 | 36 | 31 |
-| linreg (60) | 51 | 15 | 18 of 29 | 0 of 21 |
+| linreg (60) | 51 | 15 | 18 | 0 |
 
 The error results, combined against each package:
 
@@ -78,7 +78,7 @@ The error results, combined against each package:
 - **random**: ahead of PySR (either pick), Operon and BMS in-range. In extrapolation ahead of PySR and BMS; against Operon -.040 [-.081, .001].
 - **poisson**: ahead of BMS, Operon in-range and the PySR default; against `pysr_pick` -.031 [-.064, .003]. Our method is told that the data are counts, the packages are not.
 - **wide**: ahead of Operon. In-range BMS is closer on 41 runs against 18, but the averages are level.
-- **linreg**: far ahead of PySR and BMS.
+- **linreg**: far ahead of PySR and BMS (33 of 60 BMS runs fail on memory or time), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
 
 **What limits these comparisons**
 - Averages are capped at 1 and are moved by few bad runs; the counts of closer runs often point the other way. Both are in the pairs table.
