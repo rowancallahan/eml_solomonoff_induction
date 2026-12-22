@@ -302,6 +302,33 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - 600 s, 1%: strays from strogatz_bacres1 and feynman_test_20, the last two rows. About the last 4 rows before them (II_35_21, II_6_15b, I_10_7, I_12_11) may have shared the CPU.
 - 120 s: at 1% the runner dropped its 6 affected rows itself; the clean level has no timed-out check so far.
 
+## SRBench: wall seconds against reference seconds
+Host speed of the srbench runner: factor 1.49 (warm) to 2.08 (cold cache), measured once, after all runs, on the host of the later rows; the earlier rows ran on another host that was never measured (`srb_host.jsonl`). 600 wall seconds there are about 288-403 reference seconds.
+
+| rows | budget | effective reference seconds |
+|---|---|---|
+| ours, v2_600 (v2b) | 600 wall | same host and rule as the early rivals; not measured |
+| ours, combined_600 clean (d0c08b9) | reference (.92 x 600 x 1.37 raw) | up to 552 |
+| ours, 0de6748, 1% | reference (factor 2.68-3.05) | up to 600 |
+| ours, f258d6a, 1% | reference (factor 1.6) | up to 554 |
+| PySR clean, BMS / PySR / Operon 1%, Operon clean with fronts | 600 wall | about 288-403 (first PySR waves: other host, not measured) |
+| BMS clean | 600 wall | not measured |
+| **BMS at 120 s, both levels** | **120 wall** | not measured; about 58-81 if that host was as slow |
+| Operon, PySR, `combined` at 120 s | reference | 120 |
+
+**Ours had more effective time (about 1.4-1.9 times) in every 600 s comparison of combined_600, 0de6748 and f258d6a with a rival.** Bound: count one of our runs only if it had ended within 288 or 403 reference seconds, all others as not solved (too strict, since the search would have answered at the shorter limit).
+
+| ours | rival | grade | as run | within 403 s | within 288 s |
+|---|---|---|---|---|---|
+| combined, clean | PySR | strict | 33 v 40, p .14, level | 32 v 40, p .10, level | 29 v 40, p .027, BEHIND |
+| combined, clean | PySR | official | 31 v 39, p .057, level | 29 v 39, p .021, BEHIND | 27 v 39, p .008, BEHIND |
+| combined, clean | BMS | strict | 33 v 29, level | 32 v 29, level | 29 v 29, level |
+| combined, clean | BMS | official | 31 v 20, p .013, ahead | 29 v 20, p .049, ahead | 27 v 20, p .14, level |
+| 0de6748 and f258d6a, 1% | all | both | | no verdict changes | no verdict changes |
+
+At 120 s the two "ahead of BMS" by strict grade (12:2 and 8:1) are not safe: against BMS with 600 wall seconds `combined` at 120 reference seconds is level (33 v 29, 28 v 28), and at 1% officially behind (11 v 22, p .007). Both BMS cells are open until a rerun at 120 reference seconds.
+Random at 600 s: all five files (PySR 2, Operon 2, BMS 1) used 600 reference seconds, budget_raw / host_factor = 599-600 on every row.
+
 ## SRBench: overlap with the 40 tuning laws
 5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
 

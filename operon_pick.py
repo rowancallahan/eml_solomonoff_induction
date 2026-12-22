@@ -18,9 +18,9 @@ def parse(s, names):  # two printed forms come back with extra nodes, which woul
         st.append(([q for a, _ in A for q in a] + [n], False))
     assert len(st) == 1; return op.Tree(st[0][0]).UpdateNodes()
 
-def pick(X, y, front):
+def pick(X, y, front, sd=None):  # sd given: that noise sd instead of the estimate (sd = 1 is Operon's own default pick)
     X, y = np.asarray(X, float), np.asarray(y, float); n = len(y); ds, P, names = problem(X, y); dt = op.DispatchTable(); rng = op.RandomGenerator(np.uint64(0)); assert front and len(X) == n
-    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []; lost = 0
+    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = sd or float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []; lost = 0
     for m, e2 in zip(front, mse):
         T = m["tree"] if "tree" in m else parse(m["expr"], names); f = np.asarray(op.Evaluate(dt, T, ds, P.TrainingRange), float); I = op.Individual(); I.Genotype = T
         if "expr" in m and "tree" not in m and re.search(r"\b0\.0000000\d*", m["expr"]) and not abs(np.mean((f - y) ** 2) - e2) < 1e-3 * e2 + 1e-9 * y.var(): mdls.append(np.inf); lost += 1; continue  # constant cut by the fixed-decimal print: cannot be scored
