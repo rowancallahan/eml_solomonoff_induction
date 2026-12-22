@@ -1,6 +1,7 @@
 """Operon (rand_base.operon, full operator set) on the grid suites, 120 reference-host seconds per fit. usage: python grid_operon.py [check]  (resumable) -> results/grid_operon_SUITE.jsonl
 Data and case names: grid_v2.jobs / data. exact = rand_base.score (constants refit to the noise-free test points) with the suite's tolerance; nguyen: max |fit - f| < 1% of max |f|, no refit, as our nguyen row
-(exact_refit keeps the refit version). Host factor = wall time of `rand_like.py fair_term 109` under 4-way load / 20.3 s, at start / restart (median of 4) and hourly; budget = round(120 * factor) raw s."""
+(exact_refit keeps the refit version).
+Final formula: smallest BIC on the Pareto front (pyoperon's default MDL assumes noise sd 1; those rows are *_mdl1.jsonl). front = the whole front; front_exact = some member passes the same test (an upper bound). Host factor = wall time of `rand_like.py fair_term 109` under 4-way load / 20.3 s, at start / restart (median of 4) and hourly; budget = round(120 * factor) raw s."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, threading, numpy as np, sympy as sp
@@ -51,19 +52,30 @@ def check():
     e = parse("((5.000000000000 * exp(((-0.200000000000) * X1))) + ((-5.000000000000) * exp(((-1.500000000000) * X1))))", 1); assert {sp.Float(5), sp.Float(-5)} <= e.atoms(sp.Float), e; assert judge("classic", e, X, Xt, ft)[0]
     X = np.random.default_rng(0).uniform(.5, 3, (100, 2)); f = .7 * X[:, 0] ** 2 - .7 * X[:, 1] + .7
     e = parse("((0.700000000000) + ((0.700000000000 * ((X1) ^ 2)) + ((-0.700000000000) * X2)))", 2); assert judge("classic", e, X, X, f)[0]; print("accepts +c / -c", flush=True)
+BIC = "bayesian_information_criterion"; BAD = (sp.I, sp.zoo, sp.nan, sp.oo, -sp.oo)
+def member(s, e, pred, X, Xt, ft):  # -> exact, max rel. error, exact_refit, max rel. error after the refit
+    ok, err = (False, None) if e.has(*BAD) else judge(s, e, X, Xt, ft); raw = float(np.abs(pred - ft).max() / np.abs(ft).max())
+    return (raw < TOL[s], raw, ok, err) if s == "nguyen" else (ok, err, ok, err)
+num = lambda v: None if v is None or not np.isfinite(v) else float(v)
 def one(s, c, k, B):
     import pyoperon.sklearn as ps
     class Keep(ps.SymbolicRegressor):  # keeps the fitted object of the unchanged adapter
-        def fit(self, X, y): global O; O = self; return super().fit(X, y)
+        def fit(self, X, y): global O; O = self; self.model_selection_criterion = BIC; return super().fit(X, y)
     ps.SymbolicRegressor = Keep; rb.BUDGET = B; X, y, _, Xt, ft, _ = GV.data(s, c, k); np.seterr(all="ignore")
     t = time.time(); e = rb.operon(X, y, k)[0]; secs = time.time() - t; st = O.stats_; pred = O.predict(Xt); top = np.abs(ft).max()
     evals = st["residual_evaluations"] + st["jacobian_evaluations"]; stop = "time" if secs >= B else "generations" if st["generations"] >= 10 ** 6 else "evaluations" if evals >= 10 ** 9 else "other"
-    ok, err = judge(s, e, X, Xt, ft); raw = float(np.abs(pred - ft).max() / top); extra = {}
-    if s == "nguyen": extra, ok, err = dict(exact_refit=ok, maxerr_refit=err), raw < TOL[s], raw
-    print(json.dumps(dict(secs_raw=round(secs, 1), exact=bool(ok), maxerr=None if err is None or not np.isfinite(err) else float(err), expr=str(e), model=O.get_model_string(O.model_, 17), truth=str(truth(s, c, X.shape[1])),
-                          stop=stop, generations=st["generations"], evaluations=evals, parse_err=float(np.nan_to_num(np.abs(ev(e, Xt) - pred).max() / top, nan=1e300))) | extra))
+    assert O.model_selection_criterion == BIC and O.model_ is min(O.pareto_front_, key=lambda m: m[BIC])["tree"]
+    ok, err, rok, rerr = member(s, e, pred, X, Xt, ft); front = []
+    for m in O.pareto_front_:
+        txt = O.get_model_string(m["tree"], 17); em = parse(O.get_model_string(m["tree"], 12), X.shape[1]); q = member(s, em, O.evaluate_model(m["tree"], Xt), X, Xt, ft)
+        front.append(dict(expr=txt, length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[BIC]), mdl=float(m["minimum_description_length"]), exact=bool(q[0]), maxerr=num(q[1]), exact_refit=bool(q[2])))
+    extra = dict(exact_refit=bool(rok), maxerr_refit=num(rerr), front_exact_refit=any(m["exact_refit"] for m in front)) if s == "nguyen" else {}
+    print(json.dumps(dict(secs_raw=round(secs, 1), exact=bool(ok), maxerr=num(err), expr=str(e), model=O.get_model_string(O.model_, 17), truth=str(truth(s, c, X.shape[1])), criterion=BIC,
+                          stop=stop, generations=st["generations"], evaluations=evals, parse_err=float(np.nan_to_num(np.abs(ev(e, Xt) - pred).max() / top, nan=1e300)), front_exact=any(m["exact"] for m in front), front=front) | extra))
 def run(*a):
-    p = subprocess.run([sys.executable, *a], capture_output=True, text=True); assert p.returncode == 0, (a, p.stderr[-3000:]); return p.stdout
+    p = subprocess.run([sys.executable, *a], capture_output=True, text=True); 
+    if p.returncode: print(a, p.stderr[-3000:], flush=True); os._exit(1)  # stop the whole run at once
+    return p.stdout
 def cal(_=0): t = time.time(); run("rand_like.py", "fair_term", "109"); return time.time() - t
 def log_cal(ts, why):
     F = float(np.median(ts)) / 20.3; print(why, "host factor", round(F, 3), ts, flush=True)
