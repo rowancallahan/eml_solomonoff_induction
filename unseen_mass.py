@@ -46,4 +46,11 @@ def report():
                 print(f"| {n} | {p.mean():.3f} | {np.mean((p - y) ** 2):.3f} | {d.mean():+.3f} [{np.quantile(B, .05):+.3f}, {np.quantile(B, .95):+.3f}] | {ece(p, y):.3f} | {p[t].mean():.3f} -> {y[t].mean():.3f} ({t.sum()}) | {p[top].mean():.3f} |")
             for n, u in U.items(): print(f"{n}: mean U {u.mean():.3f}; top runs: recovered {u[top & (y == 1)].mean():.3f}, NOT recovered {u[top & (y == 0)].mean():.3f} (n = {int((top & (y == 0)).sum())}); U = 0 in {int((u[top & (y == 0)] == 0).sum())} of those")
 
-if __name__ == "__main__": dict(one=lambda e, s, i: one(e, s, int(i)), run=run, report=report)[sys.argv[1]](*sys.argv[2:])
+def flag():  # EXPLORATORY (added after the report): does U separate wrong from right answers, against plain visit share of the reported structure? AUC of "right"
+    auc = lambda s, y: np.mean([(a > b) + .5 * (a == b) for a in s[y == 1] for b in s[y == 0]])
+    for ev in ("gN", "zs"):
+        R = [json.loads(l) for l in open(f"results/unseen_{ev}_classic.jsonl")]; y = np.array([r["recovered"] for r in R]).astype(int); M = np.array([r["merged"] for r in R]); T = M >= .95; vs = np.array([np.mean([x == 0 for v in r["visits"] for x in v]) for r in R])
+        Q = {"merged mass": M, "-U sweep": -np.array([gt_sweep(r["visits"]) for r in R]), "-U chain": -np.array([gt_chain(r["visits"]) for r in R]), "visit share": vs, "chains that visit it": np.array([np.mean([0 in v for v in r["visits"]]) for r in R])}
+        print(ev, "all runs:", {k: round(float(auc(q, y)), 3) for k, q in Q.items()}, "| merged >= .95:", {k: round(float(auc(q[T], y[T])), 3) for k, q in Q.items()}, "wrong ones:", Counter(r["case"][0][:14] for r, t in zip(R, T) if t and not r["recovered"]))
+
+if __name__ == "__main__": dict(flag=flag, one=lambda e, s, i: one(e, s, int(i)), run=run, report=report)[sys.argv[1]](*sys.argv[2:])
