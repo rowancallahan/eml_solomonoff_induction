@@ -88,3 +88,32 @@ From this commit on, `search-additive` holds the combined version: factor screen
 - `graph_eml.py` is an alias of `infer.py`, so the benchmarks run unchanged. The older NumPyro prototypes with these names are now `svi_model.py` and `svi_infer.py`.
 - `check_split.py`: 306 graphs returned by real runs (three noises, both tops) score the same as before the split, difference 0. Two full fair_term runs (48, 105) give the same formula and lp.
 - One rule that affects which graphs count is still in `infer.py` (`state`): a constant-free root equal, up to a + b *, to a cheaper library tree is not a state. It needs the library, so `model.score` alone does not apply it.
+
+## Suites at 120 reference seconds: combined (d0c08b9) vs speed 0de6748
+Same runs, same budget and runner (`grid_combined.py`, `grid_combined_report.py`). Errors relative to the training median, capped at 1.
+
+| suite | n | recovered v2 / new | gained | lost | MSE in v2 / new | MAE in v2 / new | MSE ex v2 / new | MAE ex v2 / new | no answer | s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| autofe | 21 | 18 / 18 | 0 | 0 | 0.0000 / 0.0000 | 0.0044 / 0.0045 | 0.0003 / 0.0003 | 0.0100 / 0.0097 | 0 / 0 | 22 / 19 |
+| fair_term | 120 | 47 / 66 | 19 | 0 | 0.0006 / 0.0003 | 0.0163 / 0.0130 | 0.0433 / 0.0074 | 0.0797 / 0.0341 | 0 / 0 | 23 / 25 |
+| linreg | 60 | 51 / 51 | 0 | 0 | 0.1001 / 0.1001 | 0.1223 / 0.1223 | 0.0959 / 0.0959 | 0.1360 / 0.1360 | 0 / 0 | 2 / 3 |
+| odd | 16 | 15 / 15 | 0 | 0 | 0.0001 / 0.0001 | 0.0075 / 0.0076 | 0.0001 / 0.0001 | 0.0084 / 0.0073 | 0 / 0 | 38 / 28 |
+| random | 102 | 49 / 54 | 5 | 0 | 0.0176 / 0.0102 | 0.0648 / 0.0568 | 0.0619 / 0.0704 | 0.1204 / 0.1257 | 0 / 0 | 19 / 21 |
+
+nguyen (36 runs) is done here; no baseline rows yet.
+- Recovered on these suites: 180 -> 204 of 319, 24 gained, 0 lost.
+- random, extrapolation: MSE is slightly *worse* (.062 -> .070). Two draws (sim_rand 110, rand_classic 50016) move to a wrong formula with a higher score that blows up outside the range; one (sim_rand 98) improves.
+
+| real, 28 sets | MSE in | MAE in | share > 1.1 x ridge MSE in | MSE ex | MAE ex | share > 1.1 x ridge MSE ex |
+|---|---|---|---|---|---|---|
+| combined | 0.376 | 0.552 | 0.04 | 0.442 | 0.571 | 0.21 |
+| v2new | 0.390 | 0.565 | 0.04 | 0.515 | 0.628 | 0.29 |
+| ridge | 0.508 | 0.692 | 0.00 | 0.540 | 0.664 | 0.00 |
+| lasso | 0.513 | 0.703 | 0.04 | 0.539 | 0.663 | 0.00 |
+| operon_bic | 0.411 | 0.564 | 0.18 | 0.548 | 0.636 | 0.32 |
+| pysr | 0.508 | 0.677 | 0.50 | 0.490 | 0.619 | 0.36 |
+| bms | 0.488 | 0.660 | 0.25 | 0.528 | 0.657 | 0.43 |
+
+- Real sets: speed is the `v2new` rows of grid-mae, run on another host. Against speed, 9 sets are better and 2 worse in range, 8 and 4 in extrapolation. Most of the extrapolation gain is california, yacht and concrete.
+- **The ridge floor is not met**: MSE more than 10% above ridge on 1 set in range and 6 in extrapolation (speed: 1 and 8). Worst: kin8nm .885 vs .309, no2 1.0 vs .583.
+- Nothing was run at 600 s: that waits for the version with the shorter screen and the linear part.
