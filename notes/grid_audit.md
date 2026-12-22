@@ -201,7 +201,7 @@ Strict 13, lenient 18. All 5 differences carry junk; no closeness limit makes th
 | new_forms | bms | 194 | 118 | 146 | - |
 
 ## PySR, second pick (`pysr_pick`), first rows
-Only rows with a stored front. **These are not a random sample** (many are reruns of rows that failed), so compare the columns with each other, not with full cells.
+Only rows with a stored front. **These are not a random sample** (whatever ran after fronts were added, so another mix of problems), so compare the columns with each other, not with full cells.
 
 | suite | method | rows | default pick | length rule | front | v2 at 120 s |
 |---|---|---|---|---|---|---|
