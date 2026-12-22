@@ -99,8 +99,10 @@ def m_v2b(X, y, s):
 def m_pysr(X, y, s):  # same settings as rand_base.py (origin/rand-bench-2): serial, deterministic, maxsize 30, same operators as operon
     from pysr import PySRRegressor
     m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=BUDGET,
-                      parallelism="serial", deterministic=True, random_state=0, progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull")
-    m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); loc = {f"x{j + 1}": v for j, v in enumerate(s)} | dict(square=lambda a: a ** 2)
+                      parallelism="serial", deterministic=True, random_state=0, print_precision=17, progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull")
+    m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])])
+    INFO["front"] = [dict(expr=str(r.equation), loss=float(r.loss), complexity=int(r.complexity)) for r in m.equations_.itertuples()]  # the whole Pareto front, full precision
+    loc = {f"x{j + 1}": v for j, v in enumerate(s)} | dict(square=lambda a: a ** 2)
     return sp.sympify(m.get_best()["equation"], locals=loc), m.predict
 
 def m_operon_full(X, y, s):  # as m_operon but generations = 1e6, so the whole budget is used (m_operon stops itself at ~200 s)
