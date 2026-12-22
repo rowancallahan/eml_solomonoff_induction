@@ -95,22 +95,22 @@ At up to 300 s v2 is ahead (15 draws v2 only, 6 PySR only, sign test p = .078, n
 Stress is final at `f8052cc`; its tables are in the noise sweep and mismatched-generator sections below.
 
 ## Graded by the auditor (column `right`, leading count)
-Right by the auditor (grid-audit, strict) / rows graded, standard budget; empty = not graded at this budget. Rows with a non-empty `use` are left out, so some denominators are below the suite size (v2 on SRBench: crashed standard runs were rerun at 600 s and are not counted here). The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.
+Right by the auditor (grid-audit, strict), standard budget. A crash, timeout or out-of-memory counts as wrong. `n of N run`: the other jobs never ran. `not graded`: ran, no grade for this run (left out of the fraction). The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.
 
 | method | classic | wide | autofe | linreg | odd | poisson | nguyen | new_forms | fair_term | random | srbench_clean | srbench_noise1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| v2 | 209/240 | 96/108 | 18/21 | 51/60 | 15/16 | 19/48 | 10/36 | 162/210 | 47/120 | 42/102 | 19/25 | 21/32 |
-| final1 | 212/240 | 101/107 | 18/21 | 51/60 | 16/16 | 24/48 | 13/36 | 171/210 | 68/120 | 60/102 | 36/54 | 36/54 |
+| v2 | 209/240 | 96/108 | 18/21 | 51/60 | 15/16 | 19/48 | 10/36 | 162/210 | 47/120 | 42/102 | 19/54 | 21/54 |
+| final1 | 212/240 | 101/108 | 18/21 | 51/60 | 16/16 | 24/48 | 13/36 | 171/210 | 68/120 | 60/102 | 36/54 | 36/54 |
 | pysr | 175/240 | 75/108 | 13/21 | 15/60 | 9/16 | 0/48 | 22/36 | 140/210 | 58/120 | 25/102 | 37/54 | 30/54 |
 | operon | 186/240 | 56/108 | 13/21 | 18/60 | 16/16 | 17/48 | 11/36 | 165/210 | 54/120 | 25/102 | 40/54 | 40/54 |
 | bms | 167/240 | 85/108 | 10/21 | 0/60 | 11/16 | 10/48 | 12/36 | 140/210 | 45/120 | 32/102 | 23/54 | 21/54 |
 | sissopp | 81/240 | 53/108 | 13/21 | 14/60 | 6/16 | 2/48 | 6/36 | 88/210 | 12/120 | 18/102 |  |  |
-| gplearn | 24/240 | 50/108 | 0/21 | 0/47 | 4/16 | 0/48 | 7/29 | 23/209 | 0/120 | 2/102 | 7/54 | 6/52 |
-| sindy | 14/238 | 14/108 | 0/21 | 4/60 | 0/16 | 0/42 | 0/36 | 13/209 | 3/120 | 0/102 |  |  |
-| autofeat | 22/199 | 21/108 | 0/21 | 2/60 | 0/16 | 3/48 | 0/36 | 5/210 | 5/119 | 0/60 |  |  |
-| boom | 0/240 | 0/108 | 3/21 | 29/60 | 0/16 | 0/48 | 0/36 | 0/210 | 0/120 |  | 0/54 | 0/54 |
-| susier_Lp | 0/240 | 0/108 | 3/21 | 24/58 | 0/16 | 5/48 | 0/36 | 0/210 | 0/120 |  | 1/54 | 1/54 |
-| lasso | 5/240 | 6/108 | 0/21 | 0/60 | 0/16 | 1/48 | 0/36 | 8/210 | 3/120 |  | 3/54 | 3/54 |
+| gplearn | 24/240 | 50/108 | 0/21 | 0/47 (13 not graded) | 4/16 | 0/48 | 7/29 (7 not graded) | 23/209 (1 not graded) | 0/120 | 2/102 | 7/54 | 6/54 |
+| sindy | 14/238 (2 not graded) | 14/108 | 0/21 | 4/60 | 0/16 | 0/48 | 0/36 | 13/209 (1 not graded) | 3/120 | 0/102 |  |  |
+| autofeat | 22/199 (41 not graded) | 21/108 | 0/21 | 2/60 | 0/16 | 3/48 | 0/36 | 5/210 | 5/119 (1 not graded) | 2/102 |  |  |
+| boom | 0/240 | 0/108 | 3/21 | 29/60 | 0/16 | 0/48 | 0/36 | 0/210 | 0/120 | - (102 not graded) | 0/54 | 0/54 |
+| susier_Lp | 0/240 | 0/108 | 3/21 | 24/60 | 0/16 | 5/48 | 0/36 | 0/210 | 0/120 | - (102 not graded) | 1/54 | 1/54 |
+| lasso | 5/240 | 6/108 | 0/21 | 0/60 | 0/16 | 1/48 | 0/36 | 8/210 | 3/120 | 0/6 (96 not graded) | 3/54 | 3/54 |
 
 The tables below use each runner's own verdict (`exact_runner`), which is not comparable between packages.
 
@@ -127,8 +127,8 @@ The tables below use each runner's own verdict (`exact_runner`), which is not co
 | ode | 8/8 | graph-v2 results/v2_ode.jsonl @ 19b5e75 | current |
 | odd | 15/16 | graph-v2 results/v2_odd.jsonl @ 19b5e75 | current |
 | poisson | 18/48 | graph-v2 results/v2_poisson.jsonl @ 19b5e75 | current |
-| srbench, `v2` rows | 28/107 | srbench results/srb_run.jsonl; code 473bdb0 (fast-path), older than fbadc8b | older code |
-| srbench, `v2b` rows | 55/170 | srbench results/srb_run.jsonl; code graph-v2 fbadc8b (rows carry a `code` field; budget as recorded in the rows) | current code |
+| srbench, `v2` rows | 28/111 | srbench results/srb_run.jsonl; code 473bdb0 (fast-path), older than fbadc8b | older code |
+| srbench, `v2b` rows | 55/175 | srbench results/srb_run.jsonl; code graph-v2 fbadc8b (rows carry a `code` field; budget as recorded in the rows) | current code |
 | 9 search misses (gap) | 4/9 | fast-path results/final_gap.jsonl | (fast-path) |
 
 Earlier measurement of the deep moves (fast-path `bc7cca9`, `notes/deep_lines.md`): classic 211/240 with them against 207/240 without, at +55% wall time; 7 runs gained and 4 lost, so part of the difference is search noise. 
@@ -147,7 +147,7 @@ graph-v2 status: results for N3finemap, autofe, classic, linreg, nguyen, odd, od
 | linreg | 51/60 |  |  |  |  | 18/60 | 0/40 |  |  |  | 3/60 | 0/60 | 0/60 | 39/60 | 30/40 | 19/34 |  |  | 17/60 | 46/60 | 10/40 | 49/60 |  |  |  |  |  |  |  |  |  |  |
 | single | 9/19 |  | 7/19 | 7/19 |  | 5/19 | 7/19 |  |  |  | 0/19 |  |  |  |  |  | 8/19 | 0/19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ode | 8/8 |  | 8/8 | 8/8 |  | 5/8 | 8/8 |  |  |  | 4/8 |  |  |  |  |  | 5/8 | 3/8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench | 28/107 | 55/170 |  | 21/115 |  | 39/184 | 62/176 |  |  |  | 11/75 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench | 28/111 | 55/175 |  | 21/122 |  | 39/184 | 62/184 |  |  |  | 11/120 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 15/16 |  |  | OOM |  | 14/16 | 11/16 |  |  |  | 4/16 | 0/16 |  |  | 0/16 |  | 11/16 | 2/16 |  | 0/16 | 0/16 | 0/16 |  |  |  |  |  |  |  |  |  |  |
 | poisson | 18/48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0/48 | 0/48 | 0/48 |  |  |  |  |  |  |  |
 | nguyen | 19/36 |  |  |  |  | 7/36 |  |  |  |  | 7/36 |  |  |  |  |  | 31/36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -161,7 +161,7 @@ Per suite:
 - **linreg**: old graph n/a; graph-v2 51/60; best baseline boom 49.0/60
 - **single**: old graph 7/19; graph-v2 9/19; best baseline pysr 8.0/19
 - **ode**: old graph 8/8; graph-v2 8/8; best baseline macro 8.0/8
-- **srbench**: old graph n/a; graph-v2 28/107; best baseline bms 62.0/176 **(baseline ahead of graph-v2)**
+- **srbench**: old graph n/a; graph-v2 28/111; best baseline bms 62.0/184 **(baseline ahead of graph-v2)**
 - **odd**: old graph n/a; graph-v2 15/16; best baseline operon 14.0/16
 - **poisson**: old graph n/a; graph-v2 18/48; best baseline pysr_pois 0.0/48
 - **nguyen**: old graph n/a; graph-v2 19/36; best baseline pysr 31.0/36 **(baseline ahead of graph-v2)**
@@ -219,7 +219,7 @@ Classic suite median s/run: old graph 38; sindy 0, macro 31, operon 7, sisso 1, 
 | linreg | 2.9 |  |  |  |  | 120.1 | 148.5 |  |  |  | 120.2 | 0.1 | 0.3 | 0.4 | 11.4 | 27.3 |  |  | 2.9 | 5.3 | 44.2 | 7.9 |  |  |  |  |  |  |  |  |  |  |
 | single | 10.6 |  | 16.1 | 18.8 |  | 3.8 | 120.2 |  |  |  | 5.7 |  |  |  |  |  | 120.4 | 1.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ode | 5.9 |  | 11.8 | 18.1 |  | 2.9 | 120.1 |  |  |  | 5.4 |  |  |  |  |  | 120.3 | 1.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| srbench | 45.1 | 104.8 |  | 64.6 |  | 120.7 | 120.9 |  |  |  | 120.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| srbench | 45.5 | 107.6 |  | 66.0 |  | 120.7 | 120.9 |  |  |  | 120.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | odd | 38.5 |  |  |  |  | 11.9 | 120.2 |  |  |  | 5.1 | 0.0 |  |  | 4.0 |  | 120.4 | 31.6 |  | 1.4 | 2.2 | 0.2 |  |  |  |  |  |  |  |  |  |  |
 | poisson | 21.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 120.8 | 0.1 | 0.0 |  |  |  |  |  |  |  |
 | nguyen | 9.1 |  |  |  |  | 30.0 |  |  |  |  | 30.2 |  |  |  |  |  | 30.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

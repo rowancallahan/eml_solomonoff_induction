@@ -45,7 +45,7 @@ for r in ([] if "v2_linreg.jsonl" in FILES else rows("linreg_ours.jsonl", "graph
     add("linreg", r["regime"], "v2", r["recovered"], r["wall"])
 for f in sorted(FILES):
     if f.startswith("srb_run"):
-        for r in [r for r in rows(f) if r["solved"] is not None]: add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
+        for r in rows(f): add("srbench", r["problem"], r["method"], bool(r["solved"]), r["secs"])  # no verdict (crash / timeout) = not solved
 for f in ["bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"]:
     for r in {(r["target"], r["noise"], r["seed"]): r for r in rows(f, "bl-ref")}.values(): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
 for f in ["bl_ref_linreg_a.jsonl", "bl_ref_linreg_b.jsonl", "bl_ref_linreg_c.jsonl"]:

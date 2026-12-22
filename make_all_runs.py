@@ -1,5 +1,5 @@
 """One row per benchmark run -> results/all_runs.csv, results/missing_runs.csv, results/all_runs_real.csv.  usage: python make_all_runs.py  (git fetch first)
-Key: (suite, case, seed, method, budget_class). `use` empty = good row; a timeout / oom / nonpositive is a good row (a real result of the method), a crash is not.
+Key: (suite, case, seed, method, budget_class). `use` empty = good row; a timeout / oom / nonpositive / crash is a good row (the job ran and the method failed: it counts as wrong).
 `budget` is what the runner recorded (v2 ran with 300 s in the `standard` class, packages with 120 s).
 Errors (mae, rel_mae = mae / mae of the median(y_train) constant) are joined from origin/grid-mae results/grid_mae.jsonl; blank where that file has not scored this very run."""
 import os, re, sys, hashlib, statistics, csv, json, glob, tempfile, functools, subprocess, collections
@@ -37,10 +37,11 @@ ANY = {k[:5]: r for k, r in MAE.items() if r["status"] == "ok" and r["md5"] != m
 DROP = ("N05", "N06", "N11", "N18", "N26")
 SIZE = dict(classic=240, wide=108, autofe=21, linreg=60, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench_clean=54, srbench_noise1=54)
 
+def failed(s): return str(s).startswith("crash") or s == "error"
 def use(r):
     "why a row is not good ('' = good)"
     m, e, s = r["method"], r["equation"], r["status"]
-    if s.startswith("crash") or s == "error": return "crashed"
+    if failed(s): return ""
     if m == "v2_473bdb0": return "old code"
     if m == "operon" and not r.get("picked"): return "final pick pending" if r["front"] else "noise sd assumed 1"
     if m == "pysr" and r["suite"] in ("classic", "wide", "autofe", "odd", "poisson", "nguyen") and not r["source"].startswith("grid-trig-pysr-"): return "no sin/cos"
@@ -136,7 +137,7 @@ for x in G.rows():
     if len(RUNS) == n: continue
     r = RUNS[-1][1]; r["md5"] = h
     if cut and not str(x["status"]).startswith(("timeout", "oom", "nonpositive")): r["use"] = "equation cut"
-    if x["method"] == "operon": r["use"] = "" if r["equation"] else "equation not saved"  # already the fair pick
+    if x["method"] == "operon": r["use"] = "" if r["equation"] or failed(r["status"]) else "equation not saved"  # already the fair pick
     if x["method"] == "pysr" and r["use"] == "no sin/cos": r["use"] = ""  # grid-mae files old runs as pysr_old: these are not
     if x["method"] == "bms" and not x.get("shift", True): r["equation"] = e
 # final1 (our final version): only from search-additive, only once every shard 0..6 is complete (a shard may be split into _Nb, _Nc .. files). `eq` is the equation, `eq_ic` a second pick (column equation_ic)
@@ -162,7 +163,7 @@ for _, r in RUNS:  # join the errors (rows made on this branch already carry the
 for _, r in RUNS:
     if r["method"] != "final1" or r["rel_mae_in"] != "" or r["use"] or r["suite"].startswith("srbench") or r["suite"] not in G.SIZE: continue
     X, y, pts = data(r["suite"], r["case"], r["seed"]); med = statistics.median(y)
-    if r["status"].startswith(("timeout", "oom", "nonpositive")): r.update(rel_mae_in=1, rel_mae_ex=1, rel_mse_in=1, rel_mse_ex=1); continue
+    if failed(r["status"]) or r["status"].startswith(("timeout", "oom", "nonpositive")): r.update(rel_mae_in=1, rel_mae_ex=1, rel_mse_in=1, rel_mse_ex=1); continue
     fn = G.formula(r["equation"], "x1")
     for k, p in zip(("in", "ex"), pts):
         if p is None: continue
@@ -214,8 +215,11 @@ for f, cls in (("audit_operon_srb.jsonl", "standard"), ("audit_operon_srb600.jso
     for _, r in RUNS:
         a = O.get((r["suite"], r["case"])) if r["method"] == "operon" and r["budget_class"] == cls and not r["use"] else None
         if a and r.get("right", "") == "" and a["pick_right"] is not None: r["right"] = int(a["pick_right"])
+for _, r in RUNS:  # a job that ran and failed is wrong, not left out
+    if failed(r["status"]): assert r.get("right", "") in ("", 0), r; r.update(right=0, exact=0, official=0 if r["suite"].startswith("srbench") else r.get("official", ""))
+    elif r["status"] != "ok" and not r["equation"] and r.get("right", "") == "": r["right"] = 0
 best = {}
-for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[1].get("right", "") == "", t[0])):  # a good row, then the run the auditor graded
+for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), failed(t[1]["status"]), t[1].get("right", "") == "", t[0])):  # a good row, then the run the auditor graded
     best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
 COLS = "suite case seed method budget_class right nearly right_form official exact_runner right_ic close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation equation_ic".split()
@@ -236,7 +240,7 @@ real = sh("git", "ls-tree", "--name-only", "origin/grid-mae", "results/grid_mae_
 R = J("grid-mae", "grid_mae_real.jsonl") if real else []
 def real_row(x):
     side = dict(**{"in": "in"}, ex="ex")[x["split"]]; e = x.get("equation") or ""; st = x["status"]; m = x["method"]
-    why = "noise sd assumed 1" if m == "operon" and "bic" not in str(x).lower() else "final pick pending" if m == "operon" else "crashed" if st.startswith("crash") else "equation cut" if len(e) in (300, 400) else ""
+    why = "noise sd assumed 1" if m == "operon" and "bic" not in str(x).lower() else "final pick pending" if m == "operon" else "" if st.startswith("crash") else "equation cut" if len(e) in (300, 400) else ""
     return {"suite": "real", "case": x["dataset"], "seed": x.get("seed", 0), "method": m, "budget_class": "standard" if float(x["budget"]) < 600 else "600 s", "split": side, f"rel_mae_{side}": x.get("score"), f"mae_{side}": x.get("mae"),
             "secs": x.get("secs"), "budget": x["budget"], "host_factor": x.get("host_factor"), "status": st[:80], "use": why, "source": "grid-mae:results/grid_mae_real.jsonl", "equation": e}
 RR = [real_row(x) for x in R]; key = lambda r: (r["case"], r["seed"], r["method"], r["budget_class"], r["split"]); assert len({key(r) for r in RR}) == len(RR)
@@ -251,10 +255,14 @@ print("\n".join(table))
 print(len(ROWS), "rows;", sum(not r["use"] for r in ROWS), "good;", sum(not r["use"] and r["mae_in"] is not None for r in ROWS), "good with MAE;", len(MISS), "missing; real rows", len(R))
 print(collections.Counter(r["use"] for r in ROWS))
 
-# the auditor's strict grade, the leading count: right / graded over good standard-budget rows
-G_ = collections.defaultdict(list)
-for r in ROWS:
-    if not r["use"] and r["budget_class"] == "standard" and r.get("right", "") != "": G_[r["method"], r["suite"]].append(r["right"])
-ms = [m for m in METHODS if any(k[0] == m for k in G_)]; ss = [s for s in SIZE if any(k[1] == s for k in G_)]
-open("results/right.md", "w").write("Right by the auditor (grid-audit, strict) / rows graded, standard budget; empty = not graded at this budget. Rows with a non-empty `use` are left out, so some denominators are below the suite size (v2 on SRBench: crashed standard runs were rerun at 600 s and are not counted here). The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.\n\n"
-    + "| method | " + " | ".join(ss) + " |\n|" + "---|" * (len(ss) + 1) + "\n" + "".join("| " + m + " | " + " | ".join(f"{sum(G_[m, s])}/{len(G_[m, s])}" if G_[m, s] else "" for s in ss) + " |\n" for m in ms))
+# the auditor's strict grade, the leading count: right / suite size at the standard budget; crash / timeout / oom are wrong; only rows that never ran are left out
+def cell(m, s):
+    q = [r for r in ROWS if (r["method"], r["suite"], r["budget_class"]) == (m, s, "standard") and (r["case"], r["seed"]) in GRID[s]]; g = [r["right"] for r in q if not r["use"] and r.get("right", "") != ""]; n = len(q); N = SIZE[s]; u = n - len(g)
+    assert n <= N, (m, s, n)
+    if not n: return ""
+    return (f"{sum(g)}/{len(g)}" if g else "-") + (f" ({n} of {N} run)" if n < N else "") + (f" ({u} not graded)" if u else "")
+C = {(m, s): cell(m, s) for m in METHODS for s in SIZE}
+ms = [m for m in METHODS if any(C[m, s] for s in SIZE)]
+open("results/right.md", "w").write("Right by the auditor (grid-audit, strict), standard budget. A crash, timeout or out-of-memory counts as wrong. `n of N run`: the other jobs never ran. `not graded`: ran, no grade for this run (left out of the fraction). "
+    "The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.\n\n"
+    + "| method | " + " | ".join(SIZE) + " |\n|" + "---|" * (len(SIZE) + 1) + "\n" + "".join("| " + m + " | " + " | ".join(C[m, s] for s in SIZE) + " |\n" for m in ms))
