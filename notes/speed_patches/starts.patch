@@ -1,0 +1,12 @@
+diff --git a/graph_eml.py b/graph_eml.py
+index c9a35f2..fe13ff5 100644
+--- a/graph_eml.py
++++ b/graph_eml.py
+@@ -145,6 +145,7 @@ class Model:
+             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
+                 th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if None not in th0 else (-INF, None, None)
++                if abs(l2 - lev) < 1e-6: break  # two starts reach the same optimum: the remaining starts are skipped
+                 if l2 > lev or v is None: lev, v = l2, v2
+             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
+         return s.cache[k]

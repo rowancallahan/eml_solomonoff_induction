@@ -1,0 +1,85 @@
+{"code": "w_base", "problem": "strogatz_predprey1", "seed": 2, "secs": 51.6, "lp": 78.98, "bits": 54.4, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sin(x1) + sq(x1) + x1"}
+{"code": "w_base", "problem": "strogatz_predprey1", "seed": 0, "secs": 56.1, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_base", "problem": "strogatz_predprey1", "seed": 1, "secs": 62.6, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_base", "problem": "strogatz_predprey1", "seed": 3, "secs": 68.9, "lp": 75.43, "bits": 59.5, "solved": true, "acc": true, "key": "cos(sqrt(x1)) + mul(inv((1 + inv(x1))), x2) + sq(x1) + x1"}
+{"code": "w_final", "problem": "strogatz_predprey1", "seed": 1, "secs": 40.2, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_final", "problem": "strogatz_predprey1", "seed": 0, "secs": 48.5, "lp": 66.33, "bits": 65.0, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(inv((1 + inv(x1))), x2) + sqrt((c + x1)) + x1"}
+{"code": "w_final", "problem": "strogatz_predprey1", "seed": 2, "secs": 42.2, "lp": 63.51, "bits": 58.9, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(sqrt(x1), x2) + mul(x1, x2) + sq(x1) + sqrt(x1) + x2"}
+{"code": "w_base", "problem": "strogatz_predprey1", "seed": 4, "secs": 62.1, "lp": 86.41, "bits": 43.6, "solved": true, "acc": true, "key": "mul(inv((1 + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_predprey1", "seed": 3, "secs": 53.2, "lp": 75.14, "bits": 50.3, "solved": false, "acc": true, "key": "mul(ln((c + x1)), x2) + mul(x1, x2) + sq(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_predprey1", "seed": 4, "secs": 74.8, "lp": 86.41, "bits": 43.6, "solved": true, "acc": true, "key": "mul(inv((1 + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_jaconly", "problem": "strogatz_predprey1", "seed": 2, "secs": 49.0, "lp": 78.98, "bits": 54.4, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sin(x1) + sq(x1) + x1"}
+{"code": "w_jaconly", "problem": "strogatz_predprey1", "seed": 1, "secs": 55.6, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_jaconly", "problem": "strogatz_predprey1", "seed": 3, "secs": 58.8, "lp": 76.39, "bits": 38.0, "solved": false, "acc": true, "key": "mul(ln((c + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_jaconly", "problem": "strogatz_predprey1", "seed": 0, "secs": 67.8, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_noabort", "problem": "strogatz_predprey1", "seed": 1, "secs": 52.3, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_jaconly", "problem": "strogatz_predprey1", "seed": 4, "secs": 65.5, "lp": 86.41, "bits": 43.6, "solved": true, "acc": true, "key": "mul(inv((1 + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_noabort", "problem": "strogatz_predprey1", "seed": 0, "secs": 62.8, "lp": 66.33, "bits": 65.0, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(inv((1 + inv(x1))), x2) + sqrt((c + x1)) + x1"}
+{"code": "w_noabort", "problem": "strogatz_predprey1", "seed": 2, "secs": 51.6, "lp": 63.51, "bits": 58.9, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(sqrt(x1), x2) + mul(x1, x2) + sq(x1) + sqrt(x1) + x2"}
+{"code": "w_noabort", "problem": "strogatz_predprey1", "seed": 3, "secs": 63.0, "lp": 75.14, "bits": 50.3, "solved": false, "acc": true, "key": "mul(ln((c + x1)), x2) + mul(x1, x2) + sq(x1) + x1 + x2"}
+{"code": "w_noabort", "problem": "strogatz_predprey1", "seed": 4, "secs": 87.8, "lp": 86.41, "bits": 43.6, "solved": true, "acc": true, "key": "mul(inv((1 + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_factor", "problem": "strogatz_predprey1", "seed": 0, "secs": 40.8, "lp": 63.51, "bits": 58.9, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(sqrt(x1), x2) + mul(x1, x2) + sq(x1) + sqrt(x1) + x2"}
+{"code": "w_factor", "problem": "strogatz_predprey1", "seed": 1, "secs": 50.1, "lp": 63.51, "bits": 58.9, "solved": false, "acc": true, "key": "cube(sqrt(x1)) + mul(sqrt(x1), x2) + mul(x1, x2) + sq(x1) + sqrt(x1) + x2"}
+{"code": "w_factor", "problem": "strogatz_predprey1", "seed": 2, "secs": 48.2, "lp": 56.76, "bits": 57.0, "solved": false, "acc": false, "key": "mul(sqrt(x1), x2) + mul(x1, x2) + sin(c*x1) + sqrt(x1) + x1 + x2"}
+{"code": "w_factor", "problem": "strogatz_predprey1", "seed": 3, "secs": 55.5, "lp": 86.8, "bits": 39.0, "solved": true, "acc": true, "key": "mul(inv((c + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_factor", "problem": "strogatz_predprey1", "seed": 4, "secs": 49.0, "lp": 85.66, "bits": 44.7, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + inv(x1) + sq(x1) + x1"}
+{"code": "w_base", "problem": "strogatz_bacres2", "seed": 3, "secs": 40.2, "lp": 165.78, "bits": 26.2, "solved": false, "acc": true, "key": "div(x2, (1 + x1)) + x2"}
+{"code": "w_base", "problem": "strogatz_bacres2", "seed": 1, "secs": 39.9, "lp": 169.76, "bits": 17.4, "solved": false, "acc": true, "key": "div(x2, (c + x1))"}
+{"code": "w_base", "problem": "strogatz_bacres2", "seed": 0, "secs": 49.1, "lp": 169.76, "bits": 17.4, "solved": false, "acc": true, "key": "div(x2, (c + x1))"}
+{"code": "w_base", "problem": "strogatz_bacres2", "seed": 2, "secs": 51.3, "lp": 164.1, "bits": 28.2, "solved": false, "acc": true, "key": "cube(inv(x1)) + div(x2, x1)"}
+{"code": "w_final", "problem": "strogatz_bacres2", "seed": 1, "secs": 25.7, "lp": 169.76, "bits": 17.4, "solved": false, "acc": true, "key": "div(x2, (c + x1))"}
+{"code": "w_final", "problem": "strogatz_bacres2", "seed": 0, "secs": 41.3, "lp": 164.1, "bits": 28.2, "solved": false, "acc": true, "key": "cube(inv(x1)) + div(x2, x1)"}
+{"code": "w_final", "problem": "strogatz_bacres2", "seed": 2, "secs": 38.5, "lp": 164.1, "bits": 28.2, "solved": false, "acc": true, "key": "cube(inv(x1)) + div(x2, x1)"}
+{"code": "w_base", "problem": "strogatz_bacres2", "seed": 4, "secs": 55.3, "lp": 164.1, "bits": 28.2, "solved": false, "acc": true, "key": "cube(inv(x1)) + div(x2, x1)"}
+{"code": "w_final", "problem": "strogatz_bacres2", "seed": 3, "secs": 32.0, "lp": 165.78, "bits": 26.2, "solved": false, "acc": true, "key": "div(x2, (1 + x1)) + x2"}
+{"code": "w_final", "problem": "strogatz_bacres2", "seed": 4, "secs": 38.9, "lp": 164.1, "bits": 28.2, "solved": false, "acc": true, "key": "cube(inv(x1)) + div(x2, x1)"}
+{"code": "w_base", "problem": "strogatz_predprey2", "seed": 0, "secs": 45.9, "lp": 250.76, "bits": 34.9, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + sq(x2) + x2"}
+{"code": "w_base", "problem": "strogatz_predprey2", "seed": 2, "secs": 35.9, "lp": 249.32, "bits": 40.5, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sq(x2)"}
+{"code": "w_base", "problem": "strogatz_predprey2", "seed": 1, "secs": 53.8, "lp": 238.11, "bits": 47.2, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + exp(x1) + sq(x2) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_predprey2", "seed": 3, "secs": 41.9, "lp": 250.76, "bits": 34.9, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + sq(x2) + x2"}
+{"code": "w_final", "problem": "strogatz_predprey2", "seed": 0, "secs": 34.2, "lp": 252.52, "bits": 35.9, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x2)"}
+{"code": "w_base", "problem": "strogatz_predprey2", "seed": 4, "secs": 54.6, "lp": 226.76, "bits": 61.1, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + exp(cos(x1)) + ln(x1) + sq(x2) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_predprey2", "seed": 1, "secs": 43.0, "lp": 238.11, "bits": 47.2, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + exp(x1) + sq(x2) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_predprey2", "seed": 2, "secs": 32.8, "lp": 249.32, "bits": 40.5, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sq(x2)"}
+{"code": "w_final", "problem": "strogatz_predprey2", "seed": 3, "secs": 38.8, "lp": 229.32, "bits": 51.3, "solved": false, "acc": true, "key": "mul(exp(c*x1), x2) + mul(sqrt(x1), x2) + sq(x2) + x2"}
+{"code": "w_base", "problem": "strogatz_barmag1", "seed": 1, "secs": 40.2, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_base", "problem": "strogatz_barmag1", "seed": 0, "secs": 45.5, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_predprey2", "seed": 4, "secs": 48.4, "lp": 223.27, "bits": 61.5, "solved": false, "acc": true, "key": "cos(sq(c*x2)) + div(x2, (1 + x1)) + exp(x1) + ln(x2) + x1"}
+{"code": "w_base", "problem": "strogatz_barmag1", "seed": 2, "secs": 48.0, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_barmag1", "seed": 0, "secs": 32.0, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_base", "problem": "strogatz_barmag1", "seed": 4, "secs": 40.8, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_base", "problem": "strogatz_barmag1", "seed": 3, "secs": 49.3, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_barmag1", "seed": 1, "secs": 31.0, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_barmag1", "seed": 2, "secs": 29.2, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_barmag1", "seed": 3, "secs": 32.1, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_final", "problem": "strogatz_barmag1", "seed": 4, "secs": 28.7, "lp": 1096.07, "bits": 28.2, "solved": true, "acc": true, "key": "sin(sub(x1, x2)) + sin(x1)"}
+{"code": "w_base", "problem": "strogatz_vdp1", "seed": 1, "secs": 29.1, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_vdp1", "seed": 0, "secs": 36.2, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_vdp1", "seed": 0, "secs": 12.8, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_vdp1", "seed": 2, "secs": 51.4, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_vdp1", "seed": 3, "secs": 46.9, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_vdp1", "seed": 1, "secs": 21.5, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_vdp1", "seed": 4, "secs": 38.6, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_vdp1", "seed": 2, "secs": 21.0, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_vdp1", "seed": 3, "secs": 21.1, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_final", "problem": "strogatz_vdp1", "seed": 4, "secs": 16.1, "lp": 216.05, "bits": 18.5, "solved": true, "acc": true, "key": "cube(x1) + x1 + x2"}
+{"code": "w_base", "problem": "strogatz_glider2", "seed": 0, "secs": 28.4, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_base", "problem": "strogatz_glider2", "seed": 1, "secs": 22.6, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_base", "problem": "strogatz_glider2", "seed": 2, "secs": 24.7, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_base", "problem": "strogatz_glider2", "seed": 3, "secs": 29.0, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_base", "problem": "strogatz_glider2", "seed": 4, "secs": 23.2, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_final", "problem": "strogatz_glider2", "seed": 0, "secs": 18.7, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_final", "problem": "strogatz_glider2", "seed": 1, "secs": 17.7, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_final", "problem": "strogatz_glider2", "seed": 2, "secs": 17.3, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_final", "problem": "strogatz_glider2", "seed": 4, "secs": 17.4, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_final", "problem": "strogatz_glider2", "seed": 3, "secs": 27.4, "lp": 434.43, "bits": 22.6, "solved": true, "acc": true, "key": "div(cos(x2), x1) + x1"}
+{"code": "w_base", "problem": "feynman_I_12_5", "seed": 0, "secs": 47.0, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_base", "problem": "feynman_I_12_5", "seed": 1, "secs": 52.9, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_base", "problem": "feynman_I_12_5", "seed": 2, "secs": 46.8, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_base", "problem": "feynman_I_12_5", "seed": 3, "secs": 48.9, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_final", "problem": "feynman_I_12_5", "seed": 0, "secs": 19.8, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_final", "problem": "feynman_I_12_5", "seed": 1, "secs": 18.7, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_base", "problem": "feynman_I_12_5", "seed": 4, "secs": 40.6, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_final", "problem": "feynman_I_12_5", "seed": 2, "secs": 19.6, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_final", "problem": "feynman_I_12_5", "seed": 3, "secs": 20.2, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}
+{"code": "w_final", "problem": "feynman_I_12_5", "seed": 4, "secs": 19.4, "lp": 258.19, "bits": 12.3, "solved": true, "acc": true, "key": "mul(x1, x2)"}

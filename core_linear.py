@@ -47,7 +47,7 @@ def baselines(X, y, Xt, S):
     def su(): b, cs = susie(X, y); h = np.zeros(p); h[cs] = b[1:][cs]; return b[0] + Xt @ b[1:], h
     go("susie", su); return res
 def graph(X, y, Xt):
-    import graph_eml as G; t = time.process_time(); m, tr = G.fast(X, y); st = max(m.cache.values(), key=lambda s: s.lp); b = np.zeros(X.shape[1]); f = getattr(m, "linear", None); lin = f and m.beta
+    import graph_eml as G; t = time.process_time(); m, tr = G.fast(X, y, budget=300 * FAC); st = max(m.cache.values(), key=lambda s: s.lp); b = np.zeros(X.shape[1]); f = getattr(m, "linear", None); lin = f and m.beta
     if lin: b[f["support"]] = f["beta"][f["support"]]
     else: b[[e[1] for e in st.trees if e[0] == "x"]] = [c for e, c in zip(st.trees, st.v[1:]) if e[0] == "x"]
     K = len(st.trees); eta = G.Model.design(None, st.trees, st.v[1 + K:], Xt) @ st.v[:1 + K]; pred = m.beta[0] + Xt @ m.beta[1] if lin else np.exp(eta) if st.top else eta; ex = dict(nonlinear=0 if lin else st.top + sum(e[0] != "x" for e in st.trees), expanded=bool(m.expanded), key="linear" if lin else ("exp: " if st.top else "") + " + ".join(map(G.show, st.trees)), v=[] if lin else [float(f"{c:.4g}") for c in st.v], lp=round(st.lp, 2))
