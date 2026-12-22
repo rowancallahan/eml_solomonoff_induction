@@ -43,6 +43,7 @@ RUNS = []  # (priority, row)
 def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equation, exact, status, front=False):
     if suite == "new_forms" and case.startswith(DROP): return
     seed = int(seed); assert seed < 900_000
+    if suite == "random": case = case.split("|")[0]  # some runners append the noise family
     budget = raw.get("budget"); b = float(budget or 0)
     cls = "no-memory-limit" if budget_file == "nomem" else "1800 s" if b >= 1800 else "600 s" if b >= 600 else "standard"
     q = MAE.get((suite, case, seed, method, mae_src)); q = q if q and q["secs"] == raw.get("secs") else {}
@@ -85,7 +86,7 @@ real = sh("git", "ls-tree", "--name-only", "origin/grid-mae", "results/grid_mae_
 R = J("grid-mae", "grid_mae_real.jsonl") if real else []
 write("results/all_runs_real.csv", COLS[:5] + ["split"] + COLS[5:], R)
 
-have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard")
+have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard" and (r["case"], r["seed"]) in GRID.get(r["suite"], ()))
 table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \
         ["| " + m + " | " + " | ".join(str(have[m, s]) for s in SIZE) + " |" for m in METHODS]
 open("results/coverage.md", "w").write("Good standard-budget rows per method and suite (suite size in brackets).\n\n" + "\n".join(table) + "\n")
