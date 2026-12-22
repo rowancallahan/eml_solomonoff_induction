@@ -25,14 +25,14 @@ SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once i
  "pysr": dict(classic="grid-trig-pysr-a", new_forms="grid-pysr-a", fair_term="grid-pysr-b", random="grid-pysr-b") | {s: "grid-trig-pysr-b" for s in ("wide", "autofe", "odd", "poisson", "nguyen")},
  "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="grid-operon-gplearn") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
  "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c"),
- "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")}} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
+ "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")} | {s: "bl-grid" for s in ("classic", "wide", "odd", "autofe")} | dict(nguyen="report")} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
 OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
 N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
     f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b); raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
     return f"{b}:{f}" if n == N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
-show = lambda b, f: [json.loads(l) for l in subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()]
+show = lambda b, f: [r if r.get("suite") != "classic" or "case" in r else dict(r, case=f"{r['target']}|{r['noise']}") for r in map(json.loads, subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines())]
 
 @functools.lru_cache(maxsize=4)
 def points(s, c, k):  # training data, [(in-range X, f), (extrapolation X, f) or None]
@@ -94,6 +94,9 @@ def v2_expr(key, X, y, noise):  # best training fit of the stored structure
 
 def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
+    if len(show("bl-grid", "grid_bms_random120")) == N["random"]: have["bms", "random"] = "bl-grid:grid_bms_random120"  # rerun at the scaled budget, once complete
+    for m in ("sindy", "gplearn", "autofeat", "sissopp"):  # an unfinished rerun never replaces a complete old column
+        if (m, "classic") in have and len({(r["case"], r["seed"]) for r in show(*have[m, "classic"].split(":"))}) < N["classic"]: del have[m, "classic"]
     for (m, s), w in have.items():
         for r in {(r["method"], r["case"], r["seed"]): r for r in sorted(show(*w.split(":")), key=lambda r: bool(r.get("front")))}.values():  # a repeated key: the row with the front
             yield r["method"], s, r["case"], r["seed"], r, w
@@ -102,7 +105,7 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
     for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic was not repeated (120 s, not scaled)
         if r["noise"] == .05 and r["seed"] == 0: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
     for m, b, f, x0 in (("sindy", "main", "classic_sindy", 0), ("gplearn", "main", "classic_gplearn", 0), ("autofeat", "baselines", "fm_classic", 1), ("sissopp", "bl-ref", "bl_ref_classic_sissopp", 1)):  # classic columns that were run before the grid, until the grid file is complete
-        if (m, "classic") not in have or have[m, "classic"].endswith(("_bic", "_3dec")):
+        if (m, "classic") not in have:
             Q = {(r["target"], r["noise"], r["seed"]): r for r in show(b, f) if r["method"] == m}; assert len(Q) == 240, (m, len(Q))
             for (c, l, k), r in Q.items(): yield m, "classic", f"{c}|{l}", k, dict(r, exact=r["recovered"], status="ok" if r.get("expr") else r.get("status", "empty"), x0=x0), f"{b}:{f}"
     V = {}; done = set()  # v2_new: grid runs of the new version first; the 31 reruns and the copies only fill suites that are not complete
@@ -118,7 +121,7 @@ def linrows():  # one row per method, case, seed: earlier sources win, failed re
     L = {}; bad = ("oom", "timeout")
     def P(b, f, ok=lambda r: True): [L.setdefault((r["method"], linreg(r["method"], r)[1], r["seed"]), (r, f"{b}:{f}")) for r in show(b, f) if ok(r)]
     P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg"); P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
-    [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
+    [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; P("report", "grid_gplearn_linreg"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
     for (m, c, k), (r, w) in L.items(): yield m, "linreg", c, k, r, w
 def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus the runs already solved at 120 s (they were not repeated)
     import srbench as S; L = {}; done = set(); ok = lambda r: r["problem"] in S.SUBSET and r["seed"] == 0 and r["method"] in ("v2b", "operon", "bms", "gplearn", "pysr"); assert len(S.SUBSET) == 54
@@ -181,7 +184,7 @@ def setup(s, m, src):  # "final", or why the column still needs a rerun
     if m == "gplearn" and (has_("_3dec", "classic_gplearn", "blgrid", "srb_run", "fm_linreg")): return "old: constants stored with 3 decimals"
     if has_("_raw120"): return "old: 120 s of a slower host"
     if m == "bms" and has_("blgrid"): return "old: 120 s, host speed unknown"
-    if m == "bms" and has_("grid_bms_fair_term", "grid_bms_random"): return "old: 120 s of a 1.69x slower host"
+    if m == "bms" and (has_("grid_bms_fair_term", "grid_bms_random") and not has_("random120")): return "old: 120 s of a 1.69x slower host"
     if m.startswith("operon") and has_("srbench:", "fm_linreg"): return "old: default pick, no front"
     if m.startswith("v2") and has_("srbench:"): return "old: earlier code version, equations printed with 6 digits"
     return "final"

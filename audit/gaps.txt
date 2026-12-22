@@ -1,4 +1,4 @@
-68 of 156 columns open
+62 of 156 columns open
 v2_new: new_forms: 39 copied
 v2_new: wide: 104 copied
 v2_new: classic: 224 copied
@@ -14,8 +14,7 @@ bms: new_forms: 194/210
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: nguyen: old: 120 s of a slower host
 bms: odd, autofe, wide: old: 120 s, host speed unknown
-sissopp: new_forms, nguyen, odd, autofe, poisson, wide, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
-sissopp: classic: 12/240
+sissopp: new_forms, nguyen, odd, autofe, poisson, wide, classic, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut
 sindy: random: 68 equations cut
@@ -38,5 +37,4 @@ autofeat: classic: 40 equations cut
 autofeat: linreg: none
 autofeat: srbench0: 37 equations cut
 autofeat: srbench1: 33 equations cut
-gplearn: nguyen: none
-gplearn: odd, autofe, wide, classic, linreg, srbench0, srbench1: old: constants stored with 3 decimals
+gplearn: srbench0, srbench1: old: constants stored with 3 decimals
