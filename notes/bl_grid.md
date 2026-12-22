@@ -76,3 +76,11 @@ defaults, no time cap; random_state = seed on classic, 0 on the bl_grid suites, 
 Same programs as before (same seeds); counts are unchanged because the exactness checks refit every float. `differs` = the unprotected formula does not reproduce
 gplearn's protected prediction on the check set (protected div / log / inv). classic: 1 run printed 1/0 (status invalid). nguyen (36) and linreg (60) already had
 full-precision rows: origin/report results/grid_gplearn_nguyen.jsonl, results/grid_gplearn_linreg.jsonl (gap_gplearn.py).
+
+## BMS at 120 reference s x host factor 1.491 = 179 s (random, real data, linreg)
+Host factor: 4 parallel `rand_like.py fair_term 109` (median 30.3 s / 20.3 s), `results/grid_host_bl-grid.jsonl`.
+- random (102): grid_bms_rf.py of grid-bms-b 14ea20d (rand_base with fac = gamma(z+1), as grid-bms-c), plus bms_raw (BMS string, parameters). `results/grid_bms_random120.jsonl`: 32 exact, 1 empty.
+- real data (28): `bms_real.py` = grid-mae real_mae.py (loader, split, prior choice, scoring) with max_time 179 s, repr parameters. `results/grid_bms_real120.jsonl`: all ok, median MAE ratio in-range 0.687, extrapolation 0.590.
+- linreg (60): `bms_linreg.py` = baselines_fm.lin_bms / job_lin at 179 s. `results/grid_bms_linreg120.jsonl`: 40 ok (p 100-500), 0 exact support, median test R^2 0.25.
+  p = 1000 (20 rows, status oom): one fit used > 13.8 GB of the 15 GB machine and was killed, also alone; not run. The p = 500 rows were rerun 2 at a time after 4 parallel fits ran out of memory,
+  so those fits had more CPU per wall second than the 4-way-load calibration assumes (secs median 208 incl. scoring).
