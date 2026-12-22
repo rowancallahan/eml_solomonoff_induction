@@ -88,7 +88,8 @@ def job(m, block, s, F):
             time.sleep(.5); peak = max(peak, tree_rss(p.pid)); why = "oom" if peak > GB else "timeout" if time.time() - t > (KILL + 300 * (m == "pysr")) * F else None  # pysr: start-up compiles
             if why: os.killpg(p.pid, signal.SIGKILL); p.wait()
         o.seek(0); e.seek(0); R = [l for l in o if l.startswith("ROW ")]; err = e.read()
-    st = why or ("ok" if p.returncode == 0 and R else "oom_host" if p.returncode == -9 else "adapter fault" if m == "sissopp" and "did not select enough" in err else "crash")  # adapter fault: our SISSO++ worker cannot fall back to rung 1 with 3 or more inputs; r = json.loads(R[-1][4:]) if st == "ok" else dict(expr=None, secs_raw=time.time() - t, secs_start=None, error=err[-600:])
+    # adapter fault: our SISSO++ worker cannot fall back to rung 1 with 3 or more inputs
+    st = why or ("ok" if p.returncode == 0 and R else "oom_host" if p.returncode == -9 else "adapter fault" if m == "sissopp" and "did not select enough" in err else "crash"); r = json.loads(R[-1][4:]) if st == "ok" else dict(expr=None, secs_raw=time.time() - t, secs_start=None, error=err[-600:])
     return dict(seed=int(s), method=m, status=st, secs=round(r["secs_raw"] / F, 2), rc=p.returncode, peak_gb=round(peak, 2)) | r
 def cal(P):
     def run(_): t = time.time(); sh(sys.executable, "rand_like.py", "fair_term", "109", cwd=f"{WT}/host"); return (time.time() - t) / REF
