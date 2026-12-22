@@ -203,3 +203,10 @@ Past the deadline `Model.state` returned a placeholder for an unscored graph wit
 - The 20 draws used to check the merges had been chosen among runs that finished before the deadline, so they could not show this.
 - Building the second-stage pool now looks at the clock (before: 9-20 s over with 10-20 s budgets on a loaded machine). Past the deadline the first pool stays in use. An unfinished pool is dropped, not kept: pools are shared between the noise models of a data set. All 16 runs of `check_deadline.py`: at most 1.0 s over, no state without its prior. infer.py 480 lines.
 - On the fixed code, and again with the clock check: sanity 80/80 and the 20 draws 20/20, same formulas and lp as before; check_split 306 graphs, difference 0.
+
+## Peel fix (e4542bd, branch synthesis) merged: cce899e, plus two clock checks
+From synthesis: all three starting answers of a round are improved, not only the best; peel scores on up to 1,000 rows (before: 300); lognormal data get their own working response. Model unchanged.
+- It made peel run up to 4.3 s past the deadline: `best` and `out` went on ranking candidates that could no longer be scored. Both now stop at the deadline; runs that finish in time are not affected. All 16 deadline runs: at most 2.7 s over, no state without its prior.
+- sanity 80/80 same formulas and lp. kernelcheck, mixcheck, deepcheck, pathcheck, peelcheck, check_split, check_finite pass. (These and sanity ran without the clock checks, which only act past a deadline, and they have none.)
+- The 20 draws: 18 the same formula; 773014 the same equation in another order, same lp; 773018 a better one, lp -374.2 -> -363.0.
+- The removal of the 3-nat gate failed its test; the gate stays.

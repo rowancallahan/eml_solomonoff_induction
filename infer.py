@@ -382,7 +382,7 @@ class Peel:
                 if ctx in seen or len(front) == wide or time.time() > s.m.t_end: continue
                 seen.add(ctx); h = e is None and not all(len(c) > 1 for c in ctx) and s.back(ctx, s.y); e = e or ((h or h is False) and s.entry(ctx, ("data", *(h or ())), base, Z, Q0)); front += [e] if e else []
         return s.out(out, rest)
-    def out(s, E, rest): E = sorted(E, key=lambda e: e["c"]); return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in E] + [(e["c"] + max(v, 0), z, e["ctx"], list(rest)) for e in E[:12] for v, z in s.solve(*e["T"], near=e["sol"])]  # + the runners-up of the best: near ties are left to the exact score
+    def out(s, E, rest): E = sorted(E, key=lambda e: e["c"]); return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in E] + [(e["c"] + max(v, 0), z, e["ctx"], list(rest)) for e in E[:12 * (time.time() < s.m.t_end)] for v, z in s.solve(*e["T"], near=e["sol"])]  # + the runners-up of the best: near ties are left to the exact score
     def local(s, st):  # every node of the equation, given everything else: pilots = its current value, and the data
         R, out = [frz(e, iter(th)) for e, th in st.items()], []
         for k, e in enumerate(R if st.top == 0 else ()):
@@ -422,6 +422,7 @@ class Peel:
             if b.lp <= st.lp + 1e-9: return st
             st = b
     def best(s, sols, st0=None, nex=60, n=20, ncl=4):  # the nex best regressions -> candidate states -> exact scores of the n best guesses -> the ncl best cleaned
+        if time.time() > s.m.t_end: return st0 or s.exact(0, [])  # nothing can be scored any more
         C = {(q[0], tuple(q[1])) for _, *z in sorted(sols, key=lambda q: q[0])[:nex] for q in s.states(*z) if q[1]}
         st = {(x.top, x.trees): x for c in sorted(C, key=lambda c: (-s.guess(*c), repr(c)))[:n] for x in [s.exact(*c)] if np.isfinite(x.lp)}
         return max([st0 or s.exact(0, [])] + [s.clean(x) for x in sorted(st.values(), key=lambda x: -x.lp)[:ncl]], key=lambda x: x.lp)
