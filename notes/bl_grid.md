@@ -63,3 +63,16 @@ exact = MDL pick (operon_pick, noise sd from the best front member), exact_bic =
 | all | 210 | 165 | 58 | 159 | 183 |
 Median secs 119.9 (host-normalised; raw 202). One run (N10 Gaussian peak, 0.01, seed 1) had 2 front members whose 17-decimal string does not reproduce the stored mse
 (0.00000000000000000 * exp(41.9 * ...)); they are dropped before the pick (`dropped` field).
+
+## gplearn at full precision (classic, wide, odd, autofe)
+`gplearn_full.py SUITE` rebuilds the formula from gplearn's node list with repr constants (str(program) rounds to 3 decimals). Settings unchanged (bench_classic.run_gplearn:
+defaults, no time cap; random_state = seed on classic, 0 on the bl_grid suites, as the stored columns). Rows `results/grid_gplearn_{classic,wide,odd,autofe}.jsonl`.
+| suite | runs | exact (bl_grid.exact) | recovered (refit_sympy) | old 3-decimal column | differs |
+|---|---|---|---|---|---|
+| classic | 240 | 25 | 31 | 31 recovered | 29 |
+| wide | 108 | 50 | – | 50 | 7 |
+| odd | 16 | 4 | – | 4 | 4 |
+| autofe | 21 | 0 | – | 0 | 0 |
+Same programs as before (same seeds); counts are unchanged because the exactness checks refit every float. `differs` = the unprotected formula does not reproduce
+gplearn's protected prediction on the check set (protected div / log / inv). classic: 1 run printed 1/0 (status invalid). nguyen (36) and linreg (60) already had
+full-precision rows: origin/report results/grid_gplearn_nguyen.jsonl, results/grid_gplearn_linreg.jsonl (gap_gplearn.py).
