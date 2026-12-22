@@ -2,7 +2,7 @@
 
 Goal: fit faster and reach depth sooner at equal or better parsimony, recovery and calibration. Headline budget: graph_eml.py + bench_unified.py <= 500 lines.
 Sub-branches: git cannot hold `speed/<idea>` next to `speed`, and only `speed` may be pushed, so each idea is a local branch `speed-<idea>` whose diff is
-`notes/speed_patches/<idea>.patch` (against `speed-budget`; `budget.patch` against fbadc8b). Harness: `speed_bench.py`. Rows: `results/speed/`.
+`notes/speed_patches/<idea>.patch` (against `speed-budget`; `budget.patch` against fbadc8b). Harness: `speed_bench.py`; helpers (fit replay, lasso-free rand runner, VAL driver): `tools_speed/`. Rows: `results/speed/`.
 
 ## 1. Profile (cProfile + LM counters; fbadc8b vs 473bdb0; SRBench II_27_16, I_39_22, I_12_11, II_34_29b, shearflow2, noise 0)
 - `deep` is not the cost: 3-18 s of 200 s (1.5-9 %). Every move of the expanded stage is dominated by `state -> fit -> least_squares`.
@@ -21,7 +21,7 @@ Sub-branches: git cannot hold `speed/<idea>` next to `speed`, and only `speed` m
 | fitfast | 3 | 54.9 | 5 | 3 | jac: one tree evaluation per constant; f / jac share the design; LM in 4 chunks of 10 (len(v)+1), a chunk ending rank-deficient ends the fit |
 | libmemo | 2 | 54.1 | 6 | 6 | library memoised on X: the lognormal model reuses the normal model's pool |
 | rows | 0 | 53.6 | 8 | 7 | pool screen and library grids read <= 300 evenly spaced rows (exact scores: all rows); residual screen as one matrix product |
-| combo = fitfast + libmemo + rows | 0 | 52.5 | 9 | 7 | |
+| combo = fitfast + libmemo + rows (= `speed`) | 0 | 52.5 | 9 | 7 | |
 | starts (on combo) | 0 | 52.5 | 9 | 7 | stop the 4 starts once two agree to 1e-6: +13 % states scored, same counts; in the fit statistics a later start then still wins in 0-5 % of states. Neutral and it touches the target: not adopted |
 
 Fit-level replay (500 recorded fits x 4 problems, same starts; time of the base fit -> variant; lev change among fits finite in both):
@@ -48,3 +48,52 @@ ftol 1e-6 (xtol, gtol 1e-9) on top: 0.9 / 3.1 / 2.4 / 2.0 s but worse > .01 nats
   only with fbadc8b (alone it takes 84 s there and 152 s with combo: the chains take a different path and 1.7x the states, not slower fits). Time on the 27 common draws: 1221 -> 1067 s.
 - The 12 timeouts are p >= 50 or Poisson fits. p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path (K up to 80) is 56 of 94 s of LM time; Poisson: every fit is LM
   (~130 Jacobians per fit). Neither is fixed here (see future work).
+
+## 4. Final code = combo + deepmem (`speed`, 499 lines: graph_eml.py 401 + bench_unified.py 98)
+1. `fit`: the Jacobian evaluates one tree per free constant (was: every free-constant tree per constant); f and jac share the design at a point;
+   LM runs in 4 chunks of 10 (len(v) + 1) evaluations and a chunk that ends rank-deficient ends the fit. Same optimum definition, same Laplace charge, same 4 starts.
+2. `library` memoised on X (lru_cache, 4 entries): the lognormal model of a data set reuses the normal model's pool.
+3. Pool screen and library grids read <= ROWS = 300 evenly spaced rows; the selected <= 900 columns, their Grams and every exact score use all rows.
+   For N <= 300 nothing changes (sanity: 80 / 80 identical MAPs; classic N = 300: 235 / 240 identical MAPs, the 5 others from LM round-off).
+4. `budget=` seconds in `graph_eml.fast` and `bench_unified.fit` (default: none). Checked once per sweep; a pool build is not interrupted
+   (overrun seen: up to 15 s at budget 105). With a budget the result depends on the machine; without it nothing changes.
+5. deepmem: the deep move's `grow()` memo is bounded by size (min(300, 3e4 / len(T0)) entries). At p = 100 one entry is 14.1 MB, so 300 entries were 4.1 GB:
+   the 40 MemoryError rows of rand-bench at fbadc8b (notes/rand_bench_handover.md). A pure cache: no result changes, p <= 10 keeps 300 entries.
+
+## 5. Results against fbadc8b and 473bdb0 (same machine, 4 processes, 1 thread each)
+SRBench, the 54 problems of notes/srbench.md, noise 0, seed 0, hard cap 120 s (+5), rows `results/speed/srb54_*.jsonl`:
+| | 473bdb0 | fbadc8b | speed | speed, budget = 105 |
+|---|---|---|---|---|
+| capped (no result) | 11 | 29 | 14 | 0 |
+| median secs (capped = 120) | 63.3 | 120.0 | 65.8 | 64.5 |
+| mean secs (capped = 120) | 68.7 | 90.0 | 69.8 | 64.2 |
+| R2 > .999 | 33 (.61) | 25 (.46) | 36 (.67) | 46 (.85) |
+| exact solution (strict SRBench check) | 19 (.35) | 18 (.33) | 25 (.46) | 30 (.56) |
+| R2 > .999 by p <= 2 / 3 / >= 4 (n = 18 / 13 / 23) | 18 / 9 / 6 | 16 / 8 / 1 | 18 / 12 / 6 | 18 / 13 / 15 |
+| exact by p <= 2 / 3 / >= 4 | 10 / 6 / 3 | 13 / 5 / 0 | 12 / 9 / 4 | 12 / 10 / 8 |
+| headline lines | 499 | 500 | 499 | 499 |
+The fbadc8b rerun reproduces the srbench runner's numbers (29 capped, .46). One budget run took 120.5 s: use budget = 100 for a 120 s cap.
+On the 25 problems both fbadc8b and speed finish: 21 identical MAPs, time 1380 -> 860 s (median ratio 1.55), exact 18 vs 17, R2 > .999 25 vs 25, median bits 24.7 vs 25.2.
+The 4 different MAPs are search differences, not score differences: speed scores fbadc8b's MAP structures identically (predprey1 120.013, bacres2 183.417, every start),
+both run the same 40 sweeps, and the chains diverge after LM round-off. speed's MAP is lower in 3 (bacres2 -5.7, predprey1 -24.8, I_30_3 -2.7 nats) and higher in 1 (predprey2 +1.8);
+predprey1 loses its exact solution. Mixing of the expanded stage is unchanged (and is the weak part).
+
+Other suites (recovery from the committed rows of each code version; times are same-machine reruns of fbadc8b and speed, sum of both noise fits):
+| suite | 473bdb0 | fbadc8b | speed | secs fbadc8b -> speed (median per run) |
+|---|---|---|---|---|
+| sanity (80) | 80 passed | 80 | 80, 80 / 80 same MAP | 17.3 -> 16.0 (sum 1571 -> 1458) |
+| classic (240) | 207 | 212 (rule 209) | 212 (rule 209), 235 / 240 same MAP, none gained or lost | 43.5 -> 37.8 on every 4th run (60; sum 2985 -> 2575) |
+| odd (16) | 14 | 15 | 15, 12 / 16 same MAP: gains exp(.5x1)+x2x3 seed 1, loses ln(x1)*x2 seed 0 | 77.0 -> 94.6 (sum 2502 -> 1748) |
+Parsimony: classic mean bits 21.19 -> 21.17, K 1.39 -> 1.39; sanity identical. Calibration: 90 % Laplace intervals cover the noiseless-refit constants in
+.958 (547) -> .958 (547) on classic, .887 (380) -> .887 (380) on sanity, 1.000 (58) -> 1.000 (59) on odd. MAP mass .786 -> .790, chains agree .646 -> .631 (classic).
+The odd loss (N = 1000, so the screen reads 300 rows) is a search miss: speed's MAP is `inv(mul(ln(x1), x2)) + mul(ln(x1), x2)`, 9.7 nats below the true single root.
+
+Where the speed-up is and is not: it is large where fits carry many free constants and N > 300 with two noise models (SRBench: 1.55x on finished problems, cap count 29 -> 14);
+it is small on classic (1.16x), sanity (1.08x) and rand-bench DEV (1.14x on the 27 common draws), where closed-form scores and N <= 300 dominate.
+
+## 6. Future work (measured, not done)
+- p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
+  but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
+- Poisson / NB data: every fit is LM with ~130 Jacobians; 9 of the 12 DEV timeouts.
+- The pool build is still 15-25 s per noise model at p = 4, N = 750 (library 10 s once, screen 9 s, refit of singles 7 s) and is not interruptible by the budget.
+- Mixing: 4 of 25 SRBench MAPs differ between two codes with identical scores; the stop rule rarely fires on noise-free data (40 sweeps used).

@@ -1,0 +1,1 @@
+{"run": "speed VAL (the one run)", "started_utc": "2026-12-22T01:41:46Z", "code": "speed 92b6215", "sim_rand": [900062, 900199], "rand_classic": [900062, 900099], "skipped": "900000-900061: listed as dataset seeds in the holdout manifest f88a9b1d (bench_rand asserts seed not in HSEED)", "budget": "300 s wall, 4.5 GB address space, 1 thread, 4 processes, no lasso baselines"}
