@@ -305,12 +305,14 @@ class Peel:
         H = s.fv * F * sw; k = Q.shape[1]; H1 = H - (H @ Q) @ Q.T; R = r @ r; a = s.V @ (H * r).T; P = (s.V @ (H[:, :, None] * Q[None]).transpose(1, 0, 2).reshape(s.n, -1)).reshape(len(s.E), len(H), k); q = s.V2 @ (H * H).T; d = q - (P ** 2).sum(2)
         x = s.V @ (H * H1).T; ff = (H1 * H1).sum(1); fr = H1 @ r; det = d * ff - x * x; g0 = np.where(d > 1e-7 * q, a * a / d, 0); g1 = np.where(det > 1e-7 * q * ff, (a * a * ff - 2 * a * x * fr + d * fr * fr) / det, 0)
         return np.nan_to_num(np.minimum(s.cost(R - g0) + s.L, s.cost(R - g1) + 2 * s.L + 6 * LN2) + LN2 * s.pr[:, None], nan=INF).min(0) + s.fc
-    def solve(s, t, sw, F, Q, kmax=6):  # best subset of {F, F phi_j} given the rest: adds, then swaps -> [(index, b)], residual of the rest
+    def solve(s, t, sw, F, Q, kmax=6, near=None):  # best subset of {F, F phi_j} given the rest: adds, then swaps -> [(index, b)]; near = such a subset: -> [(extra cost, the subset with one term swapped)], the 2 best swaps per term
         A = np.r_[F[None], s.V * F] * sw; r = t * sw; n0 = (A * A).sum(1); A = A - (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r); n2, c, R = (A * A).sum(1), A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R
         def add(S):  # cost of S + the best i
             d, u, R0 = n2, c, R
             if S: [G.setdefault(i, A @ A[i]) for i in S if i not in G]; C = np.array([G[i] for i in S]).T; J = np.linalg.pinv(C[S]); W = C @ J; d, u, R0 = n2 - (W * C).sum(1), c - W @ c[S], R - c[S] @ J @ c[S]
-            v = np.where(ok & (d > 1e-7 * n2), s.cost(R0 - u * u / np.maximum(d, 1e-300), low) + pen, INF); v[S] = INF; i = int(np.argmin(v)); return v[i] + pen[S].sum(), S + [i]
+            v = np.where(ok & (d > 1e-7 * n2), s.cost(R0 - u * u / np.maximum(d, 1e-300), low) + pen, INF); v[S] = INF; i = int(np.argmin(v)); return (v[i] + pen[S].sum(), S + [i]) if near is None else [(v[j] + pen[S].sum(), S + [int(j)]) for j in np.argsort(v)[:3]]
+        fit = lambda S: list(zip(S, np.linalg.lstsq(A[S].T, r, rcond=None)[0])) if S else []
+        if near: S = [i for i, _ in near]; c0 = add(S[:-1])[0][0]; return [(v - c0, fit(S2)) for k in range(len(S)) for v, S2 in add(S[:k] + S[k + 1:]) if np.isfinite(v) and set(S2) != set(S)]
         while len(S) < kmax:
             v, S2 = add(S); i = 0
             while len(S2) > 1 and i < len(S2):
@@ -320,7 +322,7 @@ class Peel:
             S = S2
             if v < best: top, best = S, v
         S = top
-        return list(zip(S, np.linalg.lstsq(A[S].T, r, rcond=None)[0])) if S else []
+        return fit(S)
     def fwd(s, ctx, g):  # the context at g, and its derivative
         h = 1e-6 * (np.abs(g) + 1e-3 * np.abs(g).mean() + 1e-12); v = np.array([g, g + h, g - h])
         for o, *f in reversed(ctx): v = U[o](v) if not f else float(f[0]) * v if o == "sc" else float(f[0]) + v if o == "sh" else B[o](*((v, s.col(f[0])) if f[1] == 0 else (s.col(f[0]), v)))
@@ -345,7 +347,7 @@ class Peel:
             g = np.array([s.one if i == 0 else s.V[i - 1] for i, _ in sol]).T @ [b for _, b in sol]; v, d = s.fwd(ctx, g)
             if not (np.isfinite(v).all() and np.isfinite(d).all()): break
             H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; be = np.linalg.lstsq((H * sw).T, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
-            if best is None or c < best["c"]: best = dict(c=c, base=base, ctx=ctx, sol=sol, u=s.y - be[:-1] @ Z, F=be[-1] * d, r=s.y - mu + be[-1] * d * g, sw=s.at(mu))
+            if best is None or c < best["c"]: best = dict(T=T, c=c, base=base, ctx=ctx, sol=sol, u=s.y - be[:-1] @ Z, F=be[-1] * d, r=s.y - mu + be[-1] * d * g, sw=s.at(mu))
             T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu))
         return best
     def pilots(s, o, u, icpt, first, rest):  # rough data for the hole below o: the rest's fit taken off, as they are, and with an unknown offset (just outside the range); ln: unknown scale. The next regression, at the fit, corrects them
@@ -367,7 +369,8 @@ class Peel:
             for c, ctx, base, e in sorted(cand, key=lambda e: e[0]):
                 if ctx in seen or len(front) == wide or time.time() > s.m.t_end: continue
                 seen.add(ctx); h = e is None and not all(len(c) > 1 for c in ctx) and s.back(ctx, s.y); e = e or ((h or h is False) and s.entry(ctx, ("data", *(h or ())), base, Z, Q0)); front += [e] if e else []
-        return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in out]
+        return s.out(out, rest)
+    def out(s, E, rest): E = sorted(E, key=lambda e: e["c"]); return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in E] + [(e["c"] + max(v, 0), z, e["ctx"], list(rest)) for e in E[:12] for v, z in s.solve(*e["T"], near=e["sol"])]  # + the runners-up of the best: near ties are left to the exact score
     def local(s, st):  # every node of the equation, given everything else: pilots = its current value, and the data
         R, out = [frz(e, iter(th)) for e, th in st.items()], []
         for k, e in enumerate(R if st.top == 0 else ()):
@@ -405,7 +408,7 @@ class Peel:
             b = max([s.exact(*c) for c in sorted(C, key=lambda c: (-s.guess(*c), repr(c)))[:n]], key=lambda s: s.lp, default=st)
             if b.lp <= st.lp + 1e-9: return st
             st = b
-    def best(s, sols, st0=None, nex=60, n=12, ncl=3):  # the nex best regressions -> candidate states -> exact scores of the n best guesses -> the ncl best cleaned
+    def best(s, sols, st0=None, nex=60, n=20, ncl=4):  # the nex best regressions -> candidate states -> exact scores of the n best guesses -> the ncl best cleaned
         C = {(q[0], tuple(q[1])) for _, *z in sorted(sols, key=lambda q: q[0])[:nex] for q in s.states(*z) if q[1]}
         st = {(x.top, x.trees): x for c in sorted(C, key=lambda c: (-s.guess(*c), repr(c)))[:n] for x in [s.exact(*c)] if np.isfinite(x.lp)}
         return max([st0 or s.exact(0, [])] + [s.clean(x) for x in sorted(st.values(), key=lambda x: -x.lp)[:ncl]], key=lambda x: x.lp)
@@ -436,13 +439,20 @@ def pick(m, st, big, cap=14):
         T += path(*h, [big.one], 2) if h else []; e = big.entry(ctx, h and ("data", *h), 0., *Z); T += [(1e6 - k, big.E[i - 1]) for k, (i, _) in enumerate(e["sol"]) if i] if e else []
     return sorted(list(dict.fromkeys(j for _, e in sorted(T + [(1e5, e) for e in st.trees], key=lambda z: (-z[0], repr(z[1]))) for j in sorted(xv(e))))[:cap])
 def xv(e): return {e[1]} if e[0] == "x" else set().union(*map(xv, kids(e)))
-def peel(m, st, rounds=5):  # -> the best state reached from st, and every state scored on the way
-    big, tab = m.p > 12 and Peel(m, range(m.p), single=True), {}
+def peel(m, st, rounds=5, few=6):
+    """-> the best state reached from st, and every state scored on the way. The inputs: all (p <= 12) or those picked; then the few of the best states, with the longer list"""
+    big, tab, done = m.p > 12 and Peel(m, range(m.p), single=True), {}, set()
     for r in range(rounds):
-        P = Peel(m, pick(m, st, big) if big else range(m.p)); P.tab = tab; new = P.climb(st if r else P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in P.vs]), st))))
-        if new.lp <= st.lp + 1e-6 or not big or time.time() > m.t_end: return max(st, new, key=lambda x: x.lp), tab
+        new = st
+        for k in (0, 1):
+            use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs = tuple(sorted(list(use)[:few]) if k else pick(m, st, big) if big else range(m.p))
+            if time.time() > m.t_end or not vs: continue
+            P = Peel(m, vs); P.tab = tab
+            if vs not in done: done.add(vs); new = P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in vs]), new)))
+            new = P.climb(new)
+        if new.lp <= st.lp + 1e-6: break
         st = new
-    return st, tab
+    return max(st, new, key=lambda x: x.lp), tab
 
 LIN, M_STOP, T_BF, NTOP = -.5, 10, 3., 30  # shallow grammar level; stop after M sweeps of agreement; run the full chains when a deeper state beats the shallow MAP by T nats (BF ~ 20); best peel states kept
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
