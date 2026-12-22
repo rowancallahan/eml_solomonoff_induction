@@ -55,7 +55,7 @@ def operon():
         front = [dict(expr=s(m), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m["bayesian_information_criterion"]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_]
         return dict(expr=o.get_model_string(o.model_, 17), mse_train=err(o.predict(X), y), front=front, generations=st["generations"])
     return fit
-BMS_SET = {1: (10, None), 2: (10, None), 3: (3, None), 4: (8, None)}  # inputs -> (constants, prior file in BMS's Prior/; None = the package's own choice for that pair).  As in the grid; 3 inputs: under review by the auditor
+BMS_SET = {1: (10, None), 2: (10, None), 3: (3, None), 4: (8, None)}  # inputs -> (constants, prior file in BMS's Prior/; None = the package's own choice for that pair).  As in the grid; with 3 inputs the auditor's test on 30 old cases gave 14 right with 3 constants, 12 with 8
 def bms():
     import baselines_fm as F; sys.path[:0] = [F.BMS_DIR, F.BMS_DIR + "/Prior"]; import bms as B0; BMS, used = B0.BMS, []
     def make(x, y, npar, seed, quiet): n, f = BMS_SET[x.shape[1]]; b = BMS(x, y, npar=n, prior_par=f and f"{F.BMS_DIR}/Prior/{f}", seed=seed, quiet=quiet); used.append((n, os.path.basename(b.config["prior_file"]))); return b
@@ -88,7 +88,7 @@ def job(m, block, s, F):
             time.sleep(.5); peak = max(peak, tree_rss(p.pid)); why = "oom" if peak > GB else "timeout" if time.time() - t > (KILL + 300 * (m == "pysr")) * F else None  # pysr: start-up compiles
             if why: os.killpg(p.pid, signal.SIGKILL); p.wait()
         o.seek(0); e.seek(0); R = [l for l in o if l.startswith("ROW ")]; err = e.read()
-    st = why or ("ok" if p.returncode == 0 and R else "oom_host" if p.returncode == -9 else "crash"); r = json.loads(R[-1][4:]) if st == "ok" else dict(expr=None, secs_raw=time.time() - t, secs_start=None, error=err[-600:])
+    st = why or ("ok" if p.returncode == 0 and R else "oom_host" if p.returncode == -9 else "adapter fault" if m == "sissopp" and "did not select enough" in err else "crash")  # adapter fault: our SISSO++ worker cannot fall back to rung 1 with 3 or more inputs; r = json.loads(R[-1][4:]) if st == "ok" else dict(expr=None, secs_raw=time.time() - t, secs_start=None, error=err[-600:])
     return dict(seed=int(s), method=m, status=st, secs=round(r["secs_raw"] / F, 2), rc=p.returncode, peak_gb=round(peak, 2)) | r
 def cal(P):
     def run(_): t = time.time(); sh(sys.executable, "rand_like.py", "fair_term", "109", cwd=f"{WT}/host"); return (time.time() - t) / REF
