@@ -51,6 +51,19 @@ class Model(model.Model):
             if (over := time.time() > t) and ok: break
             if all(finite(e, lo, hi, th, 100 if over else 2000) for e, th in st.items()): ok.add(id(st))
         return [st for st in C if id(st) in ok]
+    def icept(s, st):
+        """The reported equation with or without its intercept (additive output; normal noise, lognormal on log y; not Poisson, not the exp output: there the constant is the scale). Not part of the score or the search.
+        Bayes factor of the constant as one more column of the g-prior, g = N, y not centred, equal odds: it is dropped if N/2 (ln(1 + N rss0 / z'z) - ln(1 + N rss / z'z)) <= ln(1 + N) / 2, rss0 from a full refit. No time left: it stays."""
+        K, z, t, best = len(st.trees), s.z @ s.z, s.late(), None
+        if st.top or not K or s.noise == "poisson": return st
+        rss = lambda v: (r := s.res(0, s.design(st.trees, v[1 + K:]) @ v[:1 + K])) @ r
+        for d in range(-1, model.NST if any(map(nth, st.trees)) else 0):  # starts: the constants found, then those of Model.score
+            if time.time() > t: return st
+            th = [tuple(c for _, q in st.items() for c in q)] if d < 0 else [s.init(e, d + 4 * st.trees[:i].count(e)) for i, e in enumerate(st.trees)]
+            l, v, _ = s.fit(0, st.trees, np.array([c for q in th for c in q], float), a=0) if None not in th else (-INF, None, None)
+            if l > -INF and (best is None or l > best[0]): best = l, np.r_[0., v]
+        if best is None or s.N / 2 * (np.log1p(s.N * rss(best[1]) / z) - np.log1p(s.N * rss(st.v) / z)) > np.log1p(s.N) / 2: return st
+        q = State(0, st.trees, st.lev, st.lpr, best[1]); return q if s.finite([q]) else st
     def late(s): return max(s.t_end, time.time() + .02 * s.budget)  # end of a step after the search: the time that is left, at least 2% of the budget
     def adopt(s, st):  # a state found by peel: its class representatives, scored from the fixed starts and from the constants found, the better optimum counts
         x = s.state(st.top, [(e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e), th) for e, th in st.items()])
@@ -484,6 +497,7 @@ class Linear(Model):
     With few inputs and very clean data it may keep every input; use the default model there."""
     exp = False
     def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); assert noise == "normal"; k = 0, tuple(sorted((("x", j) for j in range(s.p)), key=repr)); s.cache[k] = s.score(*k)
+    def icept(s, st): return st  # not defined for this prior
     def size(s, k): return np.where((k >= 0) & (k <= s.p), log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1.) + gammaln(k + 1.) + gammaln(np.maximum(s.p - k, 0) + 1.), -INF)
     def lprior(s, top, trees): assert not top and all(e[0] == "x" for e in trees); return float(s.size(np.int64(len(trees))))
     def fit(s, top, trees, th0, tol=1e-9):

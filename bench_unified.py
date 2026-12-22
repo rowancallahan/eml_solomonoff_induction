@@ -14,9 +14,10 @@ def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in 
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
 def fit1(X, y, noise, **kw):
-    t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st = st if m.finite([st]) else b; assert m.finite([st]) and abs(st.lpr - m.lprior(st.top, st.trees)) < 1e-9; lp = np.array([s.lp for s in ok])
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st0 = st if m.finite([st]) else b; st = m.icept(st0); assert m.finite([st]) and abs(st.lpr - m.lprior(st.top, st.trees)) < 1e-9; lp = np.array([s.lp for s in ok])
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
-    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(logsumexp([s.lp for s in ok if fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+    return dict(m=m, st=st, st0=st0, noise=noise,  # st: the reported equation, after the intercept test; st0: before it
+                 logZ=float(logsumexp(lp)), mass=float(np.exp(logsumexp([s.lp for s in ok if fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
@@ -27,11 +28,11 @@ def fit(X, y, noise, **kw):
     return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
 
 def check(r, Xg, fg, tol):
-    """Refit the MAP structure to the noiseless target; exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
+    """Refit the MAP structure to the noiseless target (with an intercept: one that was dropped must come out ~ 0); exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
     st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15)
     if v is None: return False, None
     mu = pred(st, Xg, v); F = M2.design(st.trees, v[1 + K:])[:, 1:]; sc = np.abs(v[1:1 + K]) * F.std(0) / np.std(np.log(fg) if st.top else fg)
-    ok = bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
+    ok = bool((st.v[0] != 0 or st.top or abs(v[0]) < tol * np.abs(fg).max()) and np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
     _, _, J = m.fit(st.top, st.trees, st.v[1 + K:]); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
     return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), covered90=(np.abs(st.v - v) <= 1.645 * se).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
                     test_rmse=float(np.sqrt(np.mean((pred(st, Xg) - fg) ** 2) / np.mean(fg ** 2))))

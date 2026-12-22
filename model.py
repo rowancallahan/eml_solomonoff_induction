@@ -99,18 +99,18 @@ class Model:
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
-    def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
-        K, n = len(trees), len(th0); nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0); own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+    def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
+        K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0)[:, 1 - a:]; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
             if not np.array_equal(th, at[0]):
-                for k in set(own): D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
+                for k in set(own): D[:, a + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
                 at[0] = th.copy()
             return D
-        f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
+        f = lambda v: s.res(top, des(v[L:]) @ v[:L])
         def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one evaluation of its own tree per free constant
-            c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
-            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, 1 + k].copy(); D[:, 1 + k] = ev(trees[k], s.X, iter(t2)); J[:, 1 + K + i] = g * (D @ c - eta) / hi; D[:, 1 + k] = d
+            c, th = v[:L], v[L:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :L] = g[:, None] * D
+            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, a + k].copy(); D[:, a + k] = ev(trees[k], s.X, iter(t2)); J[:, L + i] = g * (D @ c - eta) / hi; D[:, a + k] = d
             return J
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x

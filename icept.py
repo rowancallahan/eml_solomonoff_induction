@@ -23,7 +23,7 @@ def icept(m, st):
     if best is None or m.N / 2 * (np.log1p(m.N * 2 * best.cost / z) - np.log1p(m.N * rss1 / z)) > np.log1p(m.N) / 2: return st
     q = M.State(0, st.trees, st.lev, st.lpr, np.r_[0., best.x]); q.cut = st.cut; return q if m.finite([q]) else st  # lev, lpr: those of the answer (the test is no part of the score)
 
-def answers(m, st): return dict(eq=st, eq_ic=icept(m, st))
+def answers(d): return dict(eq=d["st0"], eq_ic=d["st"]) if "st0" in d else dict(eq=d["st"], eq_ic=icept(d["m"], d["st"]))  # from the freeze on the test is part of the model (Model.icept)
 def fields(A, p):  # equation (6 digits, as in every older grid), structure and all digits of (a, b, constants)
     import bench_unified as U, bench_suites as BS
     return {k: v for n, q in A.items() for k, v in {n: BS.equation(q, p), n + ".key": U.key(q), n + ".top": int(q.top), n + ".trees": repr(q.trees), n + ".v": q.v.tolist(), n + ".icept": q is A["eq"]}.items()} | ({"eq_ic.cut": getattr(A["eq_ic"], "cut", False)} if "eq_ic" in A else {})

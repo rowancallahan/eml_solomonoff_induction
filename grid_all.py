@@ -49,11 +49,11 @@ def one(s, c, k, B):  # cwd = the suite's worktree; prints ROW lines, later ones
     def rec(X, y, nz, **kw):  # the same record for every suite
         U.fit1 = keep; t = time.time(); g, d = fit(X, y, nz, **kw | dict(max_gb=8)); raw = time.time() - t; assert len(fits) == 1 + (y.min() > 0 and nz != "poisson")
         F = {r["noise"]: dict(logZ=r["logZ"], lp=r["st"].lp, mass=r["mass"], size=sum(len(G.nodes(e)) for e in r["st"].trees) + len(r["st"].trees) + r["st"].top, secs_raw=r["secs"], expanded=r["expanded"], sweeps=r["sweeps"], n_scored=r["n_scored"], key=U.key(r["st"]), v=r["st"].v.tolist()) for r in fits}
-        A["eq"] = d["st"]; last.update(IC.fields(A, X.shape[1]), secs=raw, key=U.key(d["st"]), constants=d["st"].v.tolist(), lp=d["st"].lp, rule_noise=d["noise"], fits=F); row(last)  # the fit is safe before the intercept test runs
-        A.update(IC.answers(d["m"], d["st"])); last.update(IC.fields(A, X.shape[1])); row(last); return g, d
+        A["eq"] = d.get("st0", d["st"]); last.update(IC.fields(A, X.shape[1]), secs=raw, key=U.key(d["st"]), constants=A["eq"].v.tolist(), lp=d["st"].lp, rule_noise=d["noise"], fits=F); row(last)  # the fit is safe before the intercept test runs
+        A.update(IC.answers(d)); last.update(IC.fields(A, X.shape[1])); row(last); return g, d
     if s == "core": import core_poly as C
     if s == "core":  # eq.exact = the verdict of core_poly.one; a dropped intercept is wrong when the truth has one
-        import sympy as sp; U.fit = rec; D = C.data(k); xs, T = C.symbols(D["X"]), {frozenset(m.items()) for m in D["M"]}; pts = [(D["Xt"], D["ft"]), (D["Xe"], D["fe"])]; C.one("v2", k, B)
+        import sympy as sp; U.fit = rec; D = C.data(k); xs, T = C.symbols(D["X"]), {frozenset(m.items()) for m in D["M"]}; pts = [(D["Xt"], D["ft"]), (D["Xe"], D["fe"])]; C.one("v2", k, B); row(dict(secs=last["secs"]))  # the fit alone: core_poly.one also counts the intercept test
         def judge(q, dropped):
             it = iter(q.v[1 + len(q.trees):]); e = sp.Float(q.v[0]) + sum(sp.Float(b) * BS.sym(t, xs, it) for b, t in zip(q.v[1:], q.trees)); e = sp.exp(e) if q.top else e; mono = C.expand(e, xs, D["Xt"], D["ft"])
             return dict(exact=bool((mono is not None and set(mono) == T or C.refit(e, xs, D["Xt"], D["ft"], len(T))[0]) and not (dropped and abs(D["a"]) > 1e-6 * np.abs(D["ft"]).max()))) | IC.errors(q, pts, np.median(D["y"]))
