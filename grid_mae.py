@@ -50,6 +50,7 @@ def rows():
     for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in sorted(F.items(), key=lambda t: "_nofront" not in t[0])):  # copies on several branches: the latest commit. _nofront = first pass, read first so that reruns replace it
         for r in Q:
             if "target" in r and "case" not in r: r |= dict(case=f"{r['target']}|{r['noise']}", exact=r["recovered"])  # classic gplearn on bl-grid
+            if "regime" in r: r |= dict(suite="linreg", case=r["regime"], exact=r["tp"] == r["k"] and r["fp"] == 0 and r["n_other_terms"] == 0 and r["interaction"] is not False, status=r.get("status", "ok"), fac_fixed=True)  # BMS linreg on bl-grid; exact = exactly the true roots
             v2 = r["method"] in ("v2", *OWN); s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
             if r["method"] in OWN and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r["maxerr"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex")))
             elif v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
@@ -85,7 +86,7 @@ def rows():
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r in R: C[r["suite"], r["method"]][r["src"]][r["case"], r["seed"]] = r  # reruns are appended to the same file: the last row wins
     out = []
-    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "random120" in f, "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
+    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "120.jsonl" in f and "raw" not in f, "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
     return out
 
 # ---------------------------------------------------------------- score
