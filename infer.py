@@ -64,7 +64,7 @@ class Model(model.Model):
     def build(s, vs=None, level=None, keep=None, T=600):  # s.extra: trees found by peel, always in the pool
         if time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
-        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], bits([("x", j)], p)) for j in range(p) if j not in vs]
         new = {canon(e): th for e, th in s.extra}; ents = [l for l in ents if l[0] not in new] + [(e, th, None, bits([e], p)) for e, th in new.items()]
         s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
@@ -118,24 +118,26 @@ class Model(model.Model):
         else: Fc = s.cen(t, s.design(st.trees, st.v[1 + K:])[:, 1:].T); PF, A, fz = W.Pc @ Fc.T, Fc @ Fc.T, Fc @ W.tc
         Ai = np.linalg.inv(A); b = Ai @ fz; U = PF @ Ai; c = W.xy - PF @ b; d = W.gd - (U * PF).sum(1)
         return fz @ b, b, np.diag(Ai), U, c, np.where(d > 1e-8 * W.gd, d, np.nan), PF
+    def dlin(s, k):  # linear class against the graph code: difference of the log priors of k inputs
+        return np.where(k <= s.p, s.llin(np.minimum(k, s.p)) - (gammaln(k + 1.) - LN2 * (k + 1 + np.log2(1.25) + k * bits([("x", 0)], s.p))), 0.) if k >= 0 else 0.
     def nbr(s, st, beta):
         """Fast log scores of every neighbour: add a pool tree (nT), delete a pool root (Kp), swap a pool root for a pool tree (Kp x nT); best grid variant per tree."""
         t, K = st.top, len(st.trees); n0 = len(st.v) - 1 - K; R, b, ai, U, c, d, _ = s.proj(t, st); g = c * c / d
         kp = [k for k, e in enumerate(st.trees) if e in s.tix and st.trees.count(e) == 1]; bk, nk = s.bE[s.starts[[s.tix[st.trees[k]] for k in kp]]] if kp else np.zeros(0), np.array([nth(st.trees[k]) for k in kp])
-        pr = lambda dK, db: gammaln(K + dK + 1) - LN2 * (K + dK + db)
-        add = beta * s.pre(t, R + g, K + 1 + n0 + s.nE) + pr(1, s.bE)
-        dele = beta * s.pre(t, R - b[kp] ** 2 / ai[kp], K - 1 + n0 - nk) + pr(-1, -bk)
-        sw = beta * s.pre(t, R + g[:, None] - (b[kp] - U[:, kp] * (c / d)[:, None]) ** 2 / (ai[kp] + U[:, kp] ** 2 / d[:, None]), K + n0 + s.nE[:, None] - nk) + pr(0, s.bE[:, None] - bk)
+        pr = lambda dK, db: gammaln(K + dK + 1) - LN2 * (K + dK + db); lf = np.array([e[0] == "x" for e in s.pt])[s.tid]; nl = [k for k, e in enumerate(st.trees) if e[0] != "x"] if not t else [-1, -1]; L = lambda dK, out=None: s.dlin(K + dK) if set(nl) <= {out} else 0.  # linear neighbours: their own prior
+        add = beta * s.pre(t, R + g, K + 1 + n0 + s.nE) + pr(1, s.bE) + L(1) * lf
+        dele = beta * s.pre(t, R - b[kp] ** 2 / ai[kp], K - 1 + n0 - nk) + pr(-1, -bk) + np.array([L(-1, k) for k in kp])
+        sw = beta * s.pre(t, R + g[:, None] - (b[kp] - U[:, kp] * (c / d)[:, None]) ** 2 / (ai[kp] + U[:, kp] ** 2 / d[:, None]), K + n0 + s.nE[:, None] - nk) + pr(0, s.bE[:, None] - bk) + np.array([L(0, k) for k in kp]) * lf[:, None]
         E = np.nan_to_num(np.c_[add, sw], nan=-INF); E[np.isin(s.tid, [s.tix[e] for e in st.trees if e in s.tix])] = -INF; Tm = np.maximum.reduceat(E, s.starts, 0)
-        return np.r_[Tm[:, 0], np.nan_to_num(dele, nan=-INF), Tm[:, 1:].T.ravel()], beta * s.pre(t, R, K + n0) + pr(0, 0), E, kp
+        return np.r_[Tm[:, 0], np.nan_to_num(dele, nan=-INF), Tm[:, 1:].T.ravel()], beta * s.pre(t, R, K + n0) + pr(0, 0) + L(0), E, kp
     def tables(s, t, rest, beta):
         """Fast scores of every single tree (s1) and pair (s2) among the T best pool trees to join the roots `rest`. -> tree ids, entry ids, s1, s2"""
         K = len(rest.trees); n0 = len(rest.v) - 1 - K; R, b, ai, U, c, d, PF = s.proj(t, rest)
-        e1 = np.nan_to_num(beta * s.pre(t, R + c * c / d, K + 1 + n0 + s.nE) - LN2 * s.bE, nan=-INF); e1[np.isin(s.tid, [s.tix[e] for e in rest.trees if e in s.tix])] = -INF
+        lin = not t and all(e[0] == "x" for e in rest.trees); lf = np.array([e[0] == "x" for e in s.pt])[s.tid] * lin; e1 = np.nan_to_num(beta * s.pre(t, R + c * c / d, K + 1 + n0 + s.nE) - LN2 * s.bE + lf * s.dlin(K + 1), nan=-INF); e1[np.isin(s.tid, [s.tix[e] for e in rest.trees if e in s.tix])] = -INF
         m1 = np.maximum.reduceat(e1, s.starts); Tt = np.sort(np.argsort(-m1)[:s.T]); Tt = Tt[np.isfinite(m1[Tt])]; en = np.array([s.starts[j] + np.argmax(e1[s.starts[j]:s.ends[j]]) for j in Tt], int)
         C = s.W[t].G[np.ix_(en, en)] - U[en] @ PF[en].T; dg, cc = d[en], c[en]; den = np.outer(dg, dg) - C * C
         Ex = (np.outer(cc * cc, dg) + np.outer(dg, cc * cc) - 2 * np.outer(cc, cc) * C) / den; nb = s.nE[en][:, None] + s.nE[en], s.bE[en][:, None] + s.bE[en]
-        s2 = beta * s.pre(t, R + Ex, K + 2 + n0 + nb[0]) - LN2 * nb[1] + lgamma(K + 3) - LN2 * (K + 3); s2[~(den > 1e-6 * np.outer(dg, dg)) | np.tri(len(en), dtype=bool)] = -INF
+        s2 = beta * s.pre(t, R + Ex, K + 2 + n0 + nb[0]) - LN2 * nb[1] + lgamma(K + 3) - LN2 * (K + 3) + np.outer(lf[en], lf[en]) * s.dlin(K + 2); s2[~(den > 1e-6 * np.outer(dg, dg)) | np.tri(len(en), dtype=bool)] = -INF
         return Tt, en, m1[Tt] + lgamma(K + 2) - LN2 * (K + 2), np.nan_to_num(s2, nan=-INF)
     def informed(s, ch):  # locally informed add / delete / swap over the pool (Barker weights of the fast scores)
         st, be = ch.st, ch.beta; nb, cur, E, kp = s.nbr(st, be); lw = -np.logaddexp(0, cur - nb); nT, Kp = len(s.pt), len(kp)

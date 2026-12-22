@@ -110,4 +110,18 @@ def densecheck():  # Model.dense: evidence = the marginal density of the centred
         f = np.array([-.5 * np.linalg.slogdet(V)[1] - (N - 1) / 2 * np.log(t @ np.linalg.solve(V, t)) for l in lam for V in [C @ (np.eye(N) + l * Z @ Z.T) @ C.T]]); w = np.exp(f - M.logsumexp(f)); b = sum(u * np.linalg.solve(Z.T @ Z + np.eye(p) / l, Z.T @ (y - y.mean())) for u, l in zip(w, lam)) / X.std(0)
         assert abs(D.lev - (M.lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 + M.logsumexp(f) - np.log(len(f)))) < 1e-8 and np.abs(b - D.v[1:]).max() < 1e-8
     print("densecheck passed")
+def lincheck():  # the linear class sums to .4 (sizes x subsets + all inputs), and the graph code gives linear equations at least .4, so the whole prior still sums to <= 1
+    import model as M
+    for p in (1, 2, 5, 40, 1000): m = M.Model(np.random.default_rng(0).standard_normal((9, p)), np.arange(9.)); k = np.arange(p + 1.); C = M.gammaln(p + 1) - M.gammaln(k + 1) - M.gammaln(p - k + 1); a = np.exp(m.llin(k) + C).sum() + .4 / (p + 1) ** 2; assert abs(a - .4) < 1e-9, a; assert np.exp(m.lgraph(0, ())) > .4 - 1e-12
+    rng = np.random.default_rng(1); X = rng.standard_normal((60, 14)); y = X[:, :4].sum(1) + .5 * rng.standard_normal(60); m = G.Model(X, y); m.build(level=-1, vs=()); n = 0  # fast scores of every add, delete, swap and pair = the exact ones, up to one constant
+    for S in ((), (0,), (0, 1, 7), (0, 1, 2, 3, 9)):
+        st = m.state(0, [(("x", j), ()) for j in S]); nb, cur, _, kp = m.nbr(st, 1.); nT, T = len(m.pt), [(e, ()) for e in m.pt]
+        for i in np.flatnonzero(np.isfinite(nb)):
+            out = None if i < nT else kp[i - nT] if i < nT + len(kp) else kp[(i - nT - len(kp)) // nT]; j = i if i < nT else None if i < nT + len(kp) else (i - nT - len(kp)) % nT; e = m.state(0, [x for k, x in enumerate(st.items()) if k != out] + ([T[j]] if j is not None else [])); assert abs(nb[i] - cur - e.lp + st.lp) < 1e-6, (S, i); n += 1
+        Tt, en, s1, s2 = m.tables(0, st, 1.); ex = lambda *a: m.state(0, st.items() + [(m.pt[Tt[b]], ()) for b in a]).lp
+        P = [(ex(a), s1[a]) for a in np.flatnonzero(s1 > -1e300)] + [(ex(a, b), s2[a, b]) for a, b in np.argwhere(s2 > -1e300)]; d = np.array([u - v for u, v in P]); assert np.ptp(d) < 1e-6, (S, np.ptp(d)); n += len(d)
+    import itertools
+    for p in (3, 9): m = M.Model(np.random.default_rng(0).standard_normal((20, p)), np.arange(20.)); assert abs(sum(np.exp(m.lprior(0, tuple(("x", j) for j in S))) for k in range(p + 1) for S in itertools.combinations(range(p), k)) + np.exp(m.dense().lpr) - .4) < 1e-9  # enumeration
+    print("lincheck passed", n, "fast scores")
+
 if __name__ == "__main__": globals()[sys.argv[1]]()

@@ -106,7 +106,12 @@ class Model:
         mu, sd = s.X.mean(0), s.X.std(0); sd = np.where(sd > 0, sd, 1.); Z, t = (s.X - mu) / sd, s.y - s.y.mean(); d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); lam = np.minimum(np.array(RHO) * (s.N - 1) / d.sum(), 1.); w = 1 / (1 + lam[:, None] * d); q = Q.T @ t
         l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz); u = np.exp(l - logsumexp(l)) * lam; b = Z.T @ (Q @ (u @ w * q)) / sd
         return State(0, tuple(("x", j) for j in range(s.p)), s.c0 + logsumexp(l) - log(len(lam)), -LN2 * (1 + np.log2(1.25)) - 2 * log(s.p + 1), np.r_[s.y.mean() - mu @ b, b])
-    def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+    def llin(s, k):  # log prior of ONE linear equation with k of the p inputs
+        return log(.4) + np.log1p(-(s.p + 1.) ** -2) + log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1) + gammaln(k + 1.) + gammaln(s.p - k + 1.)
+    def lprior(s, top, trees):  # P(linear class) = .4 (what the graph code gives the constant): every input (1 / (p + 1)^2; dense), else a size k with P ~ 1 / ((k + 1)(k + 2)), then which k inputs, uniformly. A linear equation belongs to this class only.
+        if not top and all(e[0] == "x" for e in trees): return float(s.llin(len(trees)))
+        return s.lgraph(top, trees)
+    def lgraph(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
