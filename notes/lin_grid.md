@@ -3,7 +3,9 @@ Code: `lin_grid.py` (`run SUITE`, `check`, `table`); fits go through `bl_grid.m_
 Rows: `results/grid_{boom,susier,lasso}_SUITE.jsonl`. 120 s wall per fit, 1 thread, 4 processes, 3.5 GB address space per fit.
 
 - Methods: boom, susier_Lp (x); susier_pairs, lasso ([x, x_i x_j]); `_log` = log x -> log y, status `nonpositive` (counted as not recovered) if any x or y <= 0.
-- linreg: only susier_pairs (20 regimes-seeds) and lasso on pairs (60) were missing. All p >= 500, N = 2000 pair runs hit the 3.5 GB limit (my choice; they are `oom`).
+- linreg: all four methods, 60 each, no `_log` (Gaussian x). susier_pairs: 0 fits finish (50 oom, 10 timeout); older susier_pairs (L=10) and x-only lasso columns are other settings.
+- odd (16) and autofe (21): same data and check as bl-grid; `exact` equals bl-grid's on all 148 shared rows.
+- `expr` is never cut. New and rerun rows have round-trip floats, the others 15 significant digits. Rows that were cut at 400 characters were rerun: 0 differ in exact / status / maxerr.
 - Checks: each suite's own. random / fair_term / classic / new_forms: `rand_base.score`; `_log` rows also fail if dropping any feature still passes.
   wide / poisson: `bl_grid.exact`; nguyen: max error < 1% (`exact_strict`: < 1e-6); srbench: `srbench.solved`.
 
@@ -77,7 +79,7 @@ srbench0 lasso: 1/54 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.6 s
 srbench0 boom_log: 14/54 timeout 0 oom 0 crash 0 empty 0 nonpos 19 med 0.3 s
 srbench0 susier_Lp_log: 14/54 timeout 0 oom 0 crash 0 empty 0 nonpos 19 med 2.0 s
 srbench0 susier_pairs_log: 12/54 timeout 0 oom 0 crash 0 empty 0 nonpos 19 med 2.3 s
-srbench0 lasso_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 19 med 0.6 s
+srbench0 lasso_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 19 med 0.7 s
 srbench1 boom: 1/54 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.3 s
 srbench1 susier_Lp: 1/54 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 2.2 s
 srbench1 susier_pairs: 1/54 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 2.3 s
@@ -86,6 +88,24 @@ srbench1 boom_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 0.3 s
 srbench1 susier_Lp_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 2.0 s
 srbench1 susier_pairs_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 2.4 s
 srbench1 lasso_log: 2/54 timeout 0 oom 0 crash 0 empty 0 nonpos 24 med 0.7 s
-linreg susier_pairs: 0/20 timeout 0 oom 20 crash 0 empty 0 nonpos 0 med 0.0 s
-linreg lasso: 0/60 timeout 0 oom 20 crash 0 empty 9 nonpos 0 med 38.3 s
+linreg boom: 29/60 timeout 0 oom 0 crash 0 empty 1 nonpos 0 med 7.4 s
+linreg susier_Lp: 24/60 timeout 2 oom 0 crash 0 empty 2 nonpos 0 med 6.0 s
+linreg susier_pairs: 0/60 timeout 10 oom 50 crash 0 empty 0 nonpos 0 med 120.0 s
+linreg lasso: 0/60 timeout 0 oom 20 crash 0 empty 9 nonpos 0 med 40.0 s
+odd boom: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.3 s
+odd susier_Lp: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 1.9 s
+odd susier_pairs: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 2.9 s
+odd lasso: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.6 s
+odd boom_log: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 8 med 0.3 s
+odd susier_Lp_log: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 8 med 1.9 s
+odd susier_pairs_log: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 8 med 3.0 s
+odd lasso_log: 0/16 timeout 0 oom 0 crash 0 empty 0 nonpos 8 med 0.6 s
+autofe boom: 3/21 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.3 s
+autofe susier_Lp: 3/21 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 1.8 s
+autofe susier_pairs: 2/21 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 2.4 s
+autofe lasso: 0/21 timeout 0 oom 0 crash 0 empty 0 nonpos 0 med 0.6 s
+autofe boom_log: 3/21 timeout 0 oom 0 crash 0 empty 0 nonpos 12 med 0.3 s
+autofe susier_Lp_log: 3/21 timeout 0 oom 0 crash 0 empty 0 nonpos 12 med 2.0 s
+autofe susier_pairs_log: 2/21 timeout 0 oom 0 crash 0 empty 0 nonpos 12 med 2.0 s
+autofe lasso_log: 0/21 timeout 0 oom 0 crash 0 empty 0 nonpos 12 med 0.6 s
 ```
