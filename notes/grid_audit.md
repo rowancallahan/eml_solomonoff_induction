@@ -176,5 +176,5 @@ PySR and Operon have no cube or inverse node, but reach both with * and /.
 ## Final pick of the other packages
 - **PySR:** the default "best" is right here. On 16 dev cases (45 s) best 5, accuracy 0, score 0, and 5 on the front. Small sample.
 - **BMS:** the model with the minimum description length, as its authors propose.
-- **SISSO++:** the package does not choose the dimension; we use BIC. Its authors use cross-validation. Lenient counts far above strict ones (76 vs 37 on new_forms) show our choice keeps extra terms, so this is worth testing.
+- **SISSO++:** the package does not choose the dimension; we use BIC. Its authors, as far as I recall, use cross-validation (not checked against a source). Lenient counts far above strict ones (76 vs 37 on new_forms) show our choice keeps extra terms, so this is worth testing.
 - **gplearn:** the fittest program of the last generation with its default parsimony; that is the package default.
