@@ -172,4 +172,13 @@ Both false alarms are nested sums, 2 of the 20 draws of that group: an input tha
 | 773018 | -374.2, .00018 / .00001 | -461.0, .00020 / .00003, a much longer equation |
 | 773003 | -308.4, .00088 / .0079 | -321.8, .0020 / .018 |
 
-**Proposal, not merged:** where `box` fails, halve the box along one used input and test both halves, up to 2,000 cells (about 8 lines). It accepts only what `box` proves finite on every cell, so it cannot let a pole through. On the 24 rejected answers above and the two competitive-inhibition formulas: 4 of 4 false alarms accepted, 22 of 22 real ones still rejected, at most .07 s each.
+**Merged (`model.finite`, 8 lines):** where `box` fails, halve the box along one used input and test both halves. Accepted only if `box` proves every cell; at most 2,000 cells or 12 halvings per input, then rejected. The rule is unchanged (finite on the box of the training inputs); only its proof is sharper. model.py 133 lines, infer.py 474.
+`check_finite.py`, extended (`results/check_finite.jsonl`):
+- Poles exactly on a cell edge: 6,312 trees rejected, all; 37 trees with the pole outside the box accepted.
+- Stored answers of the frozen test: 4 of 4 false alarms accepted, 22 of 22 real ones rejected. 366 were accepted before and still are.
+- Second look at every accepted answer (dense random points plus poles found analytically): no violation, also on the 989 answers of the 120 s grid. Of those, 3 are rejected instead of 5; no exact one (before: 2).
+- Time: at most 2.2 s for all scored graphs of a run (8 draws). In 773003 it accepts 545 of 553 graphs, before 246.
+- The 20 frozen draws: 20 of 20 with the formula, lp and noise model of f258d6a (`results/check_merge20.jsonl`), 773018 included. sanity: 80/80, same formulas and lp.
+
+## Grid driver (`grid_all.py`, not started)
+Suites of `grid_combined.py` + SRBench at both noise levels + core_poly 720,108-720,215, split over hosts by `k/n`, resumable. Usage is in the file. `breadth` stops at an assert: its seeds are 960,000-960,095, and seeds >= 900,000 are off limits.
