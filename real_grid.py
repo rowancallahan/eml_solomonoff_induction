@@ -88,9 +88,13 @@ def run(*M):
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(RUNS, "a") as f:
         fs = [float(os.environ["FACTOR"])] if "FACTOR" in os.environ else P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
         for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
+def second(r, X, y, tr, te, ex):  # pysr_pick.py (grid-audit) on the stored front of a PySR fit
+    import pysr_pick as PP, run_real as RR; np.seterr(all="ignore"); F = [dict(expr=m["expr"], loss=m["mse"], complexity=m["length"]) for m in r["front"]]; m = F[PP.pick(X[tr], y[tr], F)]; o = dict(size=m["complexity"], equation=m["expr"])
+    for c, i in (("in", te), ("ex", ex)): q = value(m["expr"], X[i]); ok = bool(np.isfinite(q).all()); mae = np.abs(q - y[i]).mean(); base = r[c]["mae_median"]; o[c] = dict(ok=ok, mae=float(mae) if ok else None, mae_median=base, score=float(mae / base) if ok else 1., r2=RR.r2(y[i], q) if ok else None, eq_err=0.)
+    return o
 def rows():  # mse / mse of the median from the stored R2 and the split's own y
-    import run_real as R, data_papers as DP; out, V = {}, {}
-    for n in names(): X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); V[n] = {c: (np.var(y[i]), np.mean((y[i] - np.median(y[tr])) ** 2)) for c, i in (("in", te), ("ex", ex))}
+    import run_real as R, data_papers as DP; out, V, DAT = {}, {}, {}
+    for n in names(): X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); DAT[n] = X, y, tr, te, ex; V[n] = {c: (np.var(y[i]), np.mean((y[i] - np.median(y[tr])) ** 2)) for c, i in (("in", te), ("ex", ex))}
     def put(r, m, b, s, status, src):
         for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], mse=None if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0], score_mse=1. if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0] / V[r["dataset"]][c][1], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
     for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
@@ -100,6 +104,7 @@ def rows():  # mse / mse of the median from the stored R2 and the split's own y
     for r in [r for f in FILES() for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
+            if r["method"] == "pysr" and r["status"] == "ok": put(r, "pysr_pick", b, second(r, *DAT[r["dataset"]]), "ok", "real_runs")
             if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
     for k in [k for k in out if k[1].endswith("_unscaled") and (k[0], k[1][:-9], *k[2:]) in out]: del out[k]  # a rerun at 120 reference seconds replaces the old row
     open(OUT, "w").write("".join(json.dumps(r) + "\n" for r in out.values())); print(len(out), "rows", sorted(collections.Counter((k[1], k[2]) for k in out).items()))
