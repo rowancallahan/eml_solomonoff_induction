@@ -132,17 +132,17 @@ def short(cap=20):  # per set: lowest in-range test score of ANY stored formula 
     for n in names():
         X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); base = np.abs(y[te] - np.median(y[tr])).mean(); Q = [(np.abs(value(e, X[te]) - y[te]).mean() / base, nnodes(e), m) for m, e in set(F[n]) if nnodes(e) <= cap]; out[n] = min((q for q in Q if np.isfinite(q[0])), default=(np.inf, 0, "none"))
     return out
-def causes():
+def causes(a="v2"):
     """Why v2 trails the best method, one line per set, in-range score at 600 s (PySR, BMS, Operon: 600 s if there, else 120 s). d = .02 is a tie. Rules, first match:
     timeout: the fit failed | level: within d of the best | linear part collapsed: a linear method is better by > d and v2 uses fewer inputs than boom selects | missed structure: another equation is better by > d
     | no short equation: no equation is better by > d, only TabPFN or gradient boosting"""
     D = {}; [D.setdefault((r["dataset"], r["method"]), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "bms", "operon", "operon_bic"), ("tabpfn", "gbm"); C = collections.Counter()
-    used = lambda r: len(set(re.findall(r"x\d+", r["equation"]))); print("\n### Why v2 trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)\n\n| dataset | v2 | best | best equation | inputs: v2 / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |\n|---|---|---|---|---|---|---|---|---|---|")
+    used = lambda r: len(set(re.findall(r"x\d+", r["equation"]))); print(f"\n### Why {a} trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)\n\n| dataset | {a} | best | best equation | inputs: {a} / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |\n|---|---|---|---|---|---|---|---|---|---|")
     B, B2 = short(), short(40); near = lambda q, n: 'yes' if q[n][0] <= 1.05 * D[n, 'tabpfn']['score'] else 'no'
     for n in names():
-        S = {m: min(1., D[n, m]["score"]) for m in ("v2", *LIN, *EQ, *BB) if (n, m) in D}; v = S.pop("v2", None)
+        S = {m: min(1., D[n, m]["score"]) for m in (a, *LIN, *EQ, *BB) if (n, m) in D}; v = S.pop(a, None)
         if v is None: continue
-        b = min(S, key=S.get); e = min((m for m in S if m not in BB), key=S.get); l = min(LIN, key=S.get); r = D[n, "v2"]; u, k = used(r), used(D[n, "boom"])
+        b = min(S, key=S.get); e = min((m for m in S if m not in BB), key=S.get); l = min(LIN, key=S.get); r = D[n, a]; u, k = used(r), used(D[n, "boom"])
         c = "timeout" if r["status"] not in ("ok", "nonfinite") else "level" if v <= S[b] + d else "linear part collapsed" if S[l] < v - d and u < k else f"missed structure ({e})" if S[e] < v - d else "no short equation"
         C[c.split(" (")[0]] += 1; print(f"| {n} | {v:.3f} | {b} {S[b]:.3f} | {e} {S[e]:.3f} | {u} / {k} / {D[n, 'boom']['p']} | {c} | {B[n][0]:.3f} ({B[n][2]}, {B[n][1]}) | {near(B, n)} | {B2[n][0]:.3f} ({B2[n][2]}, {B2[n][1]}) | {near(B2, n)} |")
     print("\nCounts:", ", ".join(f"{k} {v}" for k, v in C.most_common()))
