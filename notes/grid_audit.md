@@ -183,6 +183,7 @@ Operon's default pick was replaced by a better one; PySR's was not. `front` = tr
 | autofe (21) | 13 | 19 | 16 |
 | poisson (48) | 0 | 16 | 19 |
 
+- **Rule, fixed before any grid front was seen** (`pysr_pick.py`): N log(mse) + complexity log(N), PySR's own complexity, nothing tuned. It becomes the method `pysr_pick`, beside the default pick `pysr`. "v2 is ahead of PySR" is claimed only where v2 beats both. The column stays empty until rows with fronts exist.
 - v2 leads on new_forms and poisson even against a perfect pick.
 - **random, odd and autofe are open** until PySR's fronts are stored and picked by a data-only rule. The stored PySR rows have no fronts, so they need reruns.
 
@@ -225,6 +226,6 @@ PySR and Operon have no cube or inverse node, but reach both with * and /.
 
 ## Final pick of the other packages
 - **PySR: the default "best" fails at high noise.** It takes the best score among all formulas with loss up to 1.5x the lowest, so an underfit formula can win. (An earlier version of this note called the default right, from 16 cases with little noise. That was wrong as a general statement.) Fresh draws, 45 s: random, 24 draws: default 1, length rule (N log mse + complexity log N) 6, truth on the front 9. Poisson suite, 12 fits at N = 1000: 0, 5, 6. See the next section.
-- **BMS:** the model with the minimum description length, as its authors propose.
+- **BMS: the pick is fine.** It returns the visited model with the minimum description length, as its authors propose. 16 fresh cases, 45 s: truth returned 8, truth among the 60 best models visited 8, none lost.
 - **SISSO++: BIC is the wrong rule.** 23 laws, fresh draws (seed 50), each without and with sin/cos (46 fits); most laws were chosen because the BIC version had recovered them in the grid, which favours BIC. In 29 fits some dimension is the exact truth. Picked by BIC 8, 5-fold CV minimum 22, CV with the one-standard-error rule 29; where the truth is not one term (10): 3, 7, 10. BIC charges for coefficients but not for the search over thousands of features. The package has no selection rule (its wrapper predicts with the largest dimension, default 1) and its default operators include sin and cos. The SISSO++ paper (arXiv 2305.01242) states CV for the number of residuals, not for the dimension; the package docs could not be reached. Every stored SISSO++ row needs a rerun. Data: `results/audit_sisso_dim.jsonl`.
-- **gplearn:** the fittest program of the last generation with its default parsimony; that is the package default.
+- **gplearn: no found truth is lost.** Same 16 cases: returned 0, and 0 among the best of its last generation and their ancestors, by fitness or by the length rule (gplearn drops other programs, so those could not be checked). The search fails, not the pick.

@@ -77,7 +77,9 @@ def v2_expr(key, X, y, noise):  # best training fit of the stored structure
 def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
     for (m, s), w in have.items():
-        for r in show(*w.split(":")): yield r["method"], s, r["case"], r["seed"], r, w
+        for r in show(*w.split(":")):
+            yield r["method"], s, r["case"], r["seed"], r, w
+            if m == "pysr" and r.get("front"): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
             if r["method"] in OLD and r["suite"] in N and (r["method"], r["suite"]) not in have: yield r["method"], r["suite"], r["case"], r["seed"], r | dict(status="ok"), "bl-grid:blgrid"
@@ -86,11 +88,12 @@ def one(m, s, c, k, r, w):
     out = dict(method=m, suite=s, case=c, seed=k, stored=bool(r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False); x = r.get("expr") or ""
     if out["status"] != "ok" or not x: return out | no
     X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
+    if m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; x = f"exp({x})" if "poisson" in m else x; out["stored"] = None
     if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]))
     elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
-    elif len(x) >= cut: return out | dict(strict=False, lenient=None, close=None)
+    elif len(x) >= cut and not m.endswith("_pick"): return out | dict(strict=False, lenient=None, close=None)
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
-    p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True})); e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)})
+    p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True})); e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2))
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | no
     q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); return out | q | dict(strict=q["match"] and not q["junk"] and q["near"], lenient=q["match"] if not q.get("skipped") else None, expr=str(e)[:200])
 def truth(s, c, k, X):  # noiseless f at the training inputs: the truth is a function of x, so a dense refit is not needed: rebuild it from the generators
