@@ -1,6 +1,6 @@
 6 of 156 columns open
-sissopp: random: old: rung 2, rerun with the size-based rung
-sindy: random: 89/102
+sissopp: poisson: old: rung 2, rerun with the size-based rung
+sindy: random: 94/102
 sindy: classic: 2 equations cut
 autofeat: classic: 40 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals
