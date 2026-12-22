@@ -187,3 +187,7 @@ Two readings, side by side. v2 rows are part 1 (fbadc8b, other container, cap 30
 |   mult_log | 17 | 7 | 8 | 9 | 11 | 5 |
 |   rational | 17 | 1 | 1 | 1 | 13 | 4 |
 |   periodic | 17 | 9 | 9 | 9 | 15 | 2 |
+
+**Times.** random, new_forms and fair_term ran on the first host, like the PySR and Operon rows of section 3. After a container restart the host was about 3x slower: four fair_term runs repeated, same posterior values, 20-35 s -> 61-112 s; numpy and scipy unchanged. For the other suites `grid_v2.py` repeats those four runs before each suite, scales the 300 s cap by the median ratio and reports first-host seconds (`secs`), with `secs_raw` and `host_factor` in each row. The four ratios spread by about +-10%, so a count at exactly 60 or 120 s carries that uncertainty. For random, new_forms and fair_term `secs` includes about 2 s of start-up.
+
+**nguyen: 19/36, but only 10 are the true formula** (nguyen8, 9, 11 on 3/3 seeds, nguyen10 on 1/3). The paper criterion is a max error below 1% on the training range without a structure check; nguyen1, 5 and 12 pass with a wrong formula such as `exp(x) + sin(x) + x` for x^3 + x^2 + x.
