@@ -116,4 +116,5 @@ nguyen (36 runs) is done here; no baseline rows yet.
 
 - Real sets: speed is the `v2new` rows of grid-mae, run on another host. Against speed, 9 sets are better and 2 worse in range, 8 and 4 in extrapolation. Most of the extrapolation gain is california, yacht and concrete.
 - **The ridge floor is not met**: MSE more than 10% above ridge on 1 set in range and 6 in extrapolation (speed: 1 and 8). Worst: kin8nm .885 vs .309, no2 1.0 vs .583.
+- **The package rows above were run on unscaled inputs** and are being rerun with scaled ones (grid-mae). Operon rerun, 27 sets, MSE in / extrapolation: Operon .363 / .479, combined .356 / .423, so nearly level in range. PySR and BMS at 120 s: not rerun yet, so the comparison with them is provisional.
 - Nothing was run at 600 s: that waits for the version with the shorter screen and the linear part.
