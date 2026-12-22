@@ -72,3 +72,31 @@ Repeated-shape suites, 40 data sets each, seeds 780,000-780,039; linear answers 
 - What moves the mean are a few random draws near the cap, both ways (781,026 for Bg; 781,043, 781,050 for A). 781,043: Bg returns an equation with a pole inside the input range (uncapped mse 3.6e5).
 - Gains in right equations: sums of ln / Hill terms (+6 / -0), polynomials (+2 / -0). No gain on sums of products (+0 / -1): 6 of the 22 answers there are linear; in 3 of them speed is clearly better (781,162, 781,165, 781,169), in 2 it is clearly worse. Not traced; the one-extra-term check is the first suspect.
 - Bg uses more terms (extra roots 2.82 against 2.40).
+
+## The linear part read as a mixture (checked on core-linear ee94280, the "q" code; mixture_check.py)
+**Model.** P(component) x P(G | component) x p(b | G, component). Linear component: b ~ N(0, tau sigma^2 I) on standardised inputs, averaged over the 8 values of tau (plus the dense states). Graph component: Zellner's prior, g = N. Each part sums to at most 1, so this is a proper prior (flat intercept and 1 / sigma^2 are common to both). An equation in both components then has joint mass = the SUM of its two masses. My earlier wording "not a proper single Bayesian model" was too strong: two number priors are allowed, but which one an equation gets then depends on its class, and that has a price, see (b).
+
+**(a) Max or sum? Neither, for the reported equation.**
+- Linear or not: fast() compares the total evidence of the linear component (logZ: a sum over subsets, scales and dense states) with the sum over the cached graphs that are NOT linear. The g = N copies of linear equations are left out of both sides. The code's prior is therefore a mixture of two DISJOINT classes: linear equations carry only the tau prior (total mass 1/2 for "no other root" x 4/5 for "no exp output" = .4), all others only g = N. That is proper, but it is not the overlapping mixture above. If no single extra root gains 3 nats, "linear" is returned without this comparison.
+- Which linear equation: best() SUMS over the scales, then takes the MAX over (subset, dense on / off).
+- One place does add both copies: bench_unified.fit1's logZ, used to choose between normal and lognormal noise. When the answer is linear it adds the cached g = N linear graphs to the linear component without renormalising (total mass up to 1.4).
+- What the missing copy is worth: log2(1 + 2^-D), with D the preference in (b): at most 1 bit when D >= 0, at most 3.0 bits in the worst case (D = -2.9).
+- The head of core-linear (5f24e85, 1-bit switch) reports the same way; there the few-term states cost 1 bit more.
+
+**(b) Preference D for a linear equation, linear component minus the same equation as a g = N graph, in bits.** Same subset prior on both sides; the factor 1 - q, q = 1 / (p + 1)^2, is left out (below .5 bit; 0 for large p).
+D = log2 mean over tau of exp(f(N tau) - f(N)), f(g) = (N - 1 - k) / 2 ln(1 + g) - (N - 1) / 2 ln(1 + g (1 - R^2)). Exact for uncorrelated inputs: equal to the code's own difference to 1e-6 bits on 7 simulated sets. Table: R^2 at its typical value, 1 - R^2 = (1 - k / (N - 1)) / (1 + s), s = var(signal) / var(noise):
+| N | k | s = .25 | 1 | 4 | 25 | 100 | 400 | 2500 |
+|---|---|---|---|---|---|---|---|---|
+| 100 | 1 | -0.7 | -1.3 | -0.4 | +10.8 | +41.8 | +100.5 | +183.6 |
+| 100 | 3 | +1.3 | -1.1 | -2.0 | +7.3 | +37.8 | +96.6 | +179.5 |
+| 100 | 10 | +14.6 | +6.6 | -0.8 | +0.4 | +26.2 | +83.2 | +165.0 |
+| 100 | 20 | +36.6 | +22.4 | +6.8 | -2.9 | +14.7 | +64.9 | +144.6 |
+| 1000 | 1 | -0.8 | -1.3 | -0.3 | +12.6 | +60.9 | +227.5 | +839.6 |
+| 1000 | 3 | +1.3 | -1.2 | -2.0 | +8.9 | +56.3 | +223.0 | +835.6 |
+| 1000 | 10 | +16.4 | +7.2 | -0.7 | +1.1 | +42.6 | +207.2 | +821.7 |
+| 1000 | 20 | +44.6 | +24.8 | +7.7 | -2.9 | +27.8 | +184.8 | +801.8 |
+| 10000 | 3 | +1.3 | -1.2 | -2.0 | +9.1 | +59.3 | +263.0 | +1539.5 |
+- It depends mainly on s / k. Near s = k the two agree up to the cost of averaging (never below -3 bits: tau = 1 is one of the 8 values). It grows when s / k is far above 1 (g = N shrinks strong signals too much) and, for many terms, when it is far below 1 (g = N charges weak terms too much).
+- Large N does not remove it: for N >> s / k it tends to a limit, log2 mean exp((1 - 1 / tau) s / 2 - (k / 2) ln tau), about .7 s bits at high SNR. For s >> N it is capped at (N - 1 - k) / 2 x log2 30 - 3 bits.
+- **Consequence.** This is the handicap of every nonlinear graph against the linear class, on top of its code length: with 3 terms and s = 100 about 38-59 bits, against code differences of the order of 10-40 bits. It moves linear against nonlinear, not nonlinear graphs against each other. Below s of about 10 with few terms it is negligible.
+- Correlated inputs change the numbers (the tau prior is not Zellner's); not tabulated. The dense states and the other subsets add to the linear class's total on top of D.
