@@ -59,9 +59,9 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
              rel_mae_in=q.get("in_", ""), rel_mae_ex=q.get("ex", ""), mae_in=q.get("mae_in") if ok else None, mae_ex=q.get("mae_ex") if ok else None,
              secs=raw.get("secs"), budget=budget, host_factor=raw.get("host_factor"), status=str(status or "ok")[:80], source=src, equation=equation or "", front=front, budget_class=cls)
     r["front_exact"] = "" if raw.get("front_exact") is None else int(str(raw["front_exact"]) == "True")
-    for i, k in enumerate(("in", "ex")):  # MSE / MSE of the training median on the same points; 1 for a failed run, as for MAE
-        if ok and q.get(f"mse_{k}") is not None: _, y, pts = data(suite, case, seed); r[f"rel_mse_{k}"] = q[f"mse_{k}"] / float(((pts[i][1] - statistics.median(y)) ** 2).mean())
-        elif q and not ok and f"mse_{k}" in q: r[f"rel_mse_{k}"] = 1
+    for k in ("in", "ex"):  # grid_mae's mse_* is already MSE / MSE of the training median (1 for a failed run)
+        r[f"rel_mse_{k}"] = q.get(f"mse_{k}")
+    r["suite"] = dict(srbench0="srbench_clean", srbench1="srbench_noise1").get(suite, suite)
     r["use"] = use(r); RUNS.append((prio, r))
 
 def pick_front(x):  # the last row added: replace the file's formula by operon_pick's (MDL at the estimated noise sd)

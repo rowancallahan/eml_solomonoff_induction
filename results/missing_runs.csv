@@ -269,37 +269,31 @@ classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,autofeat
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,pysr
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,operon
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,gplearn
@@ -467,37 +461,31 @@ classic,Lorentz q (E + v B)|0.05,2,bms
 classic,Lorentz q (E + v B)|0.05,2,gplearn
 classic,Lorentz q (E + v B)|0.05,2,sindy
 classic,Lorentz q (E + v B)|0.05,2,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,autofeat
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,pysr
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,operon
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,gplearn
@@ -575,37 +563,31 @@ classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,autofeat
-classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,pysr
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,operon
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,gplearn
@@ -829,49 +811,41 @@ classic,damped exp(-0.3 t) cos(2 t)|0.05,0,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.05,0,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,0,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,0,autofeat
-classic,damped exp(-0.3 t) cos(2 t)|0.05,1,pysr
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,operon
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,autofeat
-classic,damped exp(-0.3 t) cos(2 t)|0.05,2,pysr
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,operon
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,autofeat
-classic,distance sqrt(x^2 + y^2)|0.01,0,pysr
 classic,distance sqrt(x^2 + y^2)|0.01,0,operon
 classic,distance sqrt(x^2 + y^2)|0.01,0,bms
 classic,distance sqrt(x^2 + y^2)|0.01,0,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,0,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,0,autofeat
-classic,distance sqrt(x^2 + y^2)|0.01,1,pysr
 classic,distance sqrt(x^2 + y^2)|0.01,1,operon
 classic,distance sqrt(x^2 + y^2)|0.01,1,bms
 classic,distance sqrt(x^2 + y^2)|0.01,1,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,1,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,1,autofeat
-classic,distance sqrt(x^2 + y^2)|0.01,2,pysr
 classic,distance sqrt(x^2 + y^2)|0.01,2,operon
 classic,distance sqrt(x^2 + y^2)|0.01,2,bms
 classic,distance sqrt(x^2 + y^2)|0.01,2,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,2,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,2,autofeat
-classic,distance sqrt(x^2 + y^2)|0.05,0,pysr
 classic,distance sqrt(x^2 + y^2)|0.05,0,operon
 classic,distance sqrt(x^2 + y^2)|0.05,0,bms
 classic,distance sqrt(x^2 + y^2)|0.05,0,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,0,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,0,autofeat
-classic,distance sqrt(x^2 + y^2)|0.05,1,pysr
 classic,distance sqrt(x^2 + y^2)|0.05,1,operon
 classic,distance sqrt(x^2 + y^2)|0.05,1,bms
 classic,distance sqrt(x^2 + y^2)|0.05,1,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,1,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,1,autofeat
-classic,distance sqrt(x^2 + y^2)|0.05,2,pysr
 classic,distance sqrt(x^2 + y^2)|0.05,2,operon
 classic,distance sqrt(x^2 + y^2)|0.05,2,bms
 classic,distance sqrt(x^2 + y^2)|0.05,2,gplearn
@@ -1279,37 +1253,31 @@ classic,spring k x^2/2|0.05,2,bms
 classic,spring k x^2/2|0.05,2,gplearn
 classic,spring k x^2/2|0.05,2,sindy
 classic,spring k x^2/2|0.05,2,autofeat
-classic,x^2 + y^2|0.01,0,pysr
 classic,x^2 + y^2|0.01,0,operon
 classic,x^2 + y^2|0.01,0,bms
 classic,x^2 + y^2|0.01,0,gplearn
 classic,x^2 + y^2|0.01,0,sindy
 classic,x^2 + y^2|0.01,0,autofeat
-classic,x^2 + y^2|0.01,1,pysr
 classic,x^2 + y^2|0.01,1,operon
 classic,x^2 + y^2|0.01,1,bms
 classic,x^2 + y^2|0.01,1,gplearn
 classic,x^2 + y^2|0.01,1,sindy
 classic,x^2 + y^2|0.01,1,autofeat
-classic,x^2 + y^2|0.01,2,pysr
 classic,x^2 + y^2|0.01,2,operon
 classic,x^2 + y^2|0.01,2,bms
 classic,x^2 + y^2|0.01,2,gplearn
 classic,x^2 + y^2|0.01,2,sindy
 classic,x^2 + y^2|0.01,2,autofeat
-classic,x^2 + y^2|0.05,0,pysr
 classic,x^2 + y^2|0.05,0,operon
 classic,x^2 + y^2|0.05,0,bms
 classic,x^2 + y^2|0.05,0,gplearn
 classic,x^2 + y^2|0.05,0,sindy
 classic,x^2 + y^2|0.05,0,autofeat
-classic,x^2 + y^2|0.05,1,pysr
 classic,x^2 + y^2|0.05,1,operon
 classic,x^2 + y^2|0.05,1,bms
 classic,x^2 + y^2|0.05,1,gplearn
 classic,x^2 + y^2|0.05,1,sindy
 classic,x^2 + y^2|0.05,1,autofeat
-classic,x^2 + y^2|0.05,2,pysr
 classic,x^2 + y^2|0.05,2,operon
 classic,x^2 + y^2|0.05,2,bms
 classic,x^2 + y^2|0.05,2,gplearn
@@ -1375,7 +1343,6 @@ wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,0,autofeat
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,1,autofeat
-wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,pysr
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs,2,autofeat
@@ -1388,51 +1355,39 @@ wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,1,autofeat
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,operon
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,sindy
 wide,I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel,2,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,0,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,1,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|abs,2,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,0,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,1,autofeat
-wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,pysr
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,operon
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,sindy
 wide,I.13.12 G m1 m2 (1/r2 - 1/r1)|rel,2,autofeat
-wide,I.34.8 q v B/p|abs,0,pysr
 wide,I.34.8 q v B/p|abs,0,operon
 wide,I.34.8 q v B/p|abs,0,sindy
 wide,I.34.8 q v B/p|abs,0,autofeat
-wide,I.34.8 q v B/p|abs,1,pysr
 wide,I.34.8 q v B/p|abs,1,operon
 wide,I.34.8 q v B/p|abs,1,sindy
 wide,I.34.8 q v B/p|abs,1,autofeat
-wide,I.34.8 q v B/p|abs,2,pysr
 wide,I.34.8 q v B/p|abs,2,operon
 wide,I.34.8 q v B/p|abs,2,sindy
 wide,I.34.8 q v B/p|abs,2,autofeat
-wide,I.34.8 q v B/p|rel,0,pysr
 wide,I.34.8 q v B/p|rel,0,operon
 wide,I.34.8 q v B/p|rel,0,sindy
 wide,I.34.8 q v B/p|rel,0,autofeat
-wide,I.34.8 q v B/p|rel,1,pysr
 wide,I.34.8 q v B/p|rel,1,operon
 wide,I.34.8 q v B/p|rel,1,sindy
 wide,I.34.8 q v B/p|rel,1,autofeat
-wide,I.34.8 q v B/p|rel,2,pysr
 wide,I.34.8 q v B/p|rel,2,operon
 wide,I.34.8 q v B/p|rel,2,sindy
 wide,I.34.8 q v B/p|rel,2,autofeat
@@ -1771,7 +1726,6 @@ linreg,p250,1,operon
 linreg,p250,1,bms
 linreg,p250,2,operon
 linreg,p250,2,bms
-linreg,p250,2,susier_Lp
 linreg,p250,3,operon
 linreg,p250,3,bms
 linreg,p250,4,operon
@@ -1876,59 +1830,42 @@ poisson,exp1|1000,1,bms
 poisson,exp1|1000,1,sindy
 poisson,exp1|1000,2,bms
 poisson,exp1|1000,2,sindy
-poisson,exp2|100,0,operon
 poisson,exp2|100,0,bms
 poisson,exp2|100,0,sindy
-poisson,exp2|100,1,operon
 poisson,exp2|100,1,bms
 poisson,exp2|100,1,sindy
-poisson,exp2|100,2,operon
 poisson,exp2|100,2,bms
 poisson,exp2|100,2,sindy
-poisson,exp2|1000,0,operon
 poisson,exp2|1000,0,bms
 poisson,exp2|1000,0,sindy
-poisson,exp2|1000,1,operon
 poisson,exp2|1000,1,bms
 poisson,exp2|1000,1,sindy
-poisson,exp2|1000,2,operon
 poisson,exp2|1000,2,bms
 poisson,exp2|1000,2,sindy
-poisson,hill2|100,0,operon
 poisson,hill2|100,0,bms
 poisson,hill2|100,0,sindy
-poisson,hill2|100,1,operon
 poisson,hill2|100,1,bms
 poisson,hill2|100,1,sindy
-poisson,hill2|100,2,operon
 poisson,hill2|100,2,bms
 poisson,hill2|100,2,sindy
-poisson,hill2|1000,0,operon
 poisson,hill2|1000,0,bms
 poisson,hill2|1000,0,sindy
-poisson,hill2|1000,1,operon
 poisson,hill2|1000,1,bms
 poisson,hill2|1000,1,sindy
 poisson,hill2|1000,2,operon
 poisson,hill2|1000,2,bms
 poisson,hill2|1000,2,sindy
 poisson,hill2|1000,2,autofeat
-poisson,inter|100,0,operon
 poisson,inter|100,0,bms
 poisson,inter|100,0,sindy
-poisson,inter|100,1,operon
 poisson,inter|100,1,bms
 poisson,inter|100,1,sindy
-poisson,inter|100,2,operon
 poisson,inter|100,2,bms
 poisson,inter|100,2,sindy
-poisson,inter|1000,0,operon
 poisson,inter|1000,0,bms
 poisson,inter|1000,0,sindy
-poisson,inter|1000,1,operon
 poisson,inter|1000,1,bms
 poisson,inter|1000,1,sindy
-poisson,inter|1000,2,operon
 poisson,inter|1000,2,bms
 poisson,inter|1000,2,sindy
 poisson,linoff|100,0,operon
@@ -1949,22 +1886,16 @@ poisson,linoff|1000,1,sindy
 poisson,linoff|1000,2,operon
 poisson,linoff|1000,2,bms
 poisson,linoff|1000,2,sindy
-poisson,mm|100,0,operon
 poisson,mm|100,0,bms
 poisson,mm|100,0,sindy
-poisson,mm|100,1,operon
 poisson,mm|100,1,bms
 poisson,mm|100,1,sindy
-poisson,mm|100,2,operon
 poisson,mm|100,2,bms
 poisson,mm|100,2,sindy
-poisson,mm|1000,0,operon
 poisson,mm|1000,0,bms
 poisson,mm|1000,0,sindy
-poisson,mm|1000,1,operon
 poisson,mm|1000,1,bms
 poisson,mm|1000,1,sindy
-poisson,mm|1000,2,operon
 poisson,mm|1000,2,bms
 poisson,mm|1000,2,sindy
 poisson,sp50a|100,0,operon
@@ -1994,23 +1925,16 @@ poisson,sp50b|1000,1,operon
 poisson,sp50b|1000,1,bms
 poisson,sp50b|1000,2,operon
 poisson,sp50b|1000,2,bms
-nguyen,nguyen1,0,pysr
 nguyen,nguyen1,0,bms
 nguyen,nguyen1,0,sissopp
 nguyen,nguyen1,0,gplearn
-nguyen,nguyen1,1,pysr
 nguyen,nguyen1,1,bms
 nguyen,nguyen1,1,sissopp
-nguyen,nguyen1,2,pysr
 nguyen,nguyen1,2,bms
 nguyen,nguyen1,2,sissopp
-nguyen,nguyen10,0,pysr
 nguyen,nguyen10,0,bms
-nguyen,nguyen10,1,pysr
 nguyen,nguyen10,1,bms
-nguyen,nguyen10,2,pysr
 nguyen,nguyen10,2,bms
-nguyen,nguyen11,0,pysr
 nguyen,nguyen11,0,bms
 nguyen,nguyen11,1,pysr
 nguyen,nguyen11,1,bms
@@ -2024,124 +1948,77 @@ nguyen,nguyen12,1,bms
 nguyen,nguyen12,2,pysr
 nguyen,nguyen12,2,bms
 nguyen,nguyen12,2,autofeat
-nguyen,nguyen2,0,pysr
 nguyen,nguyen2,0,bms
 nguyen,nguyen2,0,sissopp
 nguyen,nguyen2,0,gplearn
-nguyen,nguyen2,1,pysr
 nguyen,nguyen2,1,bms
 nguyen,nguyen2,1,sissopp
-nguyen,nguyen2,2,pysr
 nguyen,nguyen2,2,bms
 nguyen,nguyen2,2,sissopp
-nguyen,nguyen3,0,pysr
 nguyen,nguyen3,0,bms
 nguyen,nguyen3,0,sissopp
-nguyen,nguyen3,1,pysr
 nguyen,nguyen3,1,bms
 nguyen,nguyen3,1,sissopp
 nguyen,nguyen3,1,gplearn
-nguyen,nguyen3,2,pysr
 nguyen,nguyen3,2,bms
 nguyen,nguyen3,2,sissopp
-nguyen,nguyen4,0,pysr
 nguyen,nguyen4,0,bms
 nguyen,nguyen4,0,sissopp
 nguyen,nguyen4,0,gplearn
-nguyen,nguyen4,1,pysr
 nguyen,nguyen4,1,bms
 nguyen,nguyen4,1,sissopp
-nguyen,nguyen4,2,pysr
 nguyen,nguyen4,2,bms
 nguyen,nguyen4,2,sissopp
 nguyen,nguyen4,2,gplearn
-nguyen,nguyen5,0,pysr
 nguyen,nguyen5,0,bms
 nguyen,nguyen5,0,sissopp
 nguyen,nguyen5,0,gplearn
-nguyen,nguyen5,1,pysr
 nguyen,nguyen5,1,bms
 nguyen,nguyen5,1,sissopp
-nguyen,nguyen5,2,pysr
 nguyen,nguyen5,2,bms
 nguyen,nguyen5,2,sissopp
 nguyen,nguyen5,2,gplearn
-nguyen,nguyen6,0,pysr
 nguyen,nguyen6,0,bms
 nguyen,nguyen6,0,sissopp
-nguyen,nguyen6,1,pysr
 nguyen,nguyen6,1,bms
 nguyen,nguyen6,1,sissopp
-nguyen,nguyen6,2,pysr
 nguyen,nguyen6,2,bms
 nguyen,nguyen6,2,sissopp
-nguyen,nguyen7,0,pysr
 nguyen,nguyen7,0,bms
-nguyen,nguyen7,1,pysr
 nguyen,nguyen7,1,bms
-nguyen,nguyen7,2,pysr
 nguyen,nguyen7,2,bms
-nguyen,nguyen8,0,pysr
 nguyen,nguyen8,0,bms
-nguyen,nguyen8,1,pysr
 nguyen,nguyen8,1,bms
-nguyen,nguyen8,2,pysr
 nguyen,nguyen8,2,bms
-nguyen,nguyen9,0,pysr
 nguyen,nguyen9,0,bms
 nguyen,nguyen9,0,autofeat
-nguyen,nguyen9,1,pysr
 nguyen,nguyen9,1,bms
-nguyen,nguyen9,2,pysr
 nguyen,nguyen9,2,bms
 nguyen,nguyen9,2,autofeat
-new_forms,N01 log wind profile|0.01,0,pysr
 new_forms,N01 log wind profile|0.01,0,operon
-new_forms,N01 log wind profile|0.01,1,pysr
 new_forms,N01 log wind profile|0.01,1,operon
-new_forms,N01 log wind profile|0.01,2,pysr
 new_forms,N01 log wind profile|0.01,2,operon
-new_forms,N01 log wind profile|0.05,0,pysr
 new_forms,N01 log wind profile|0.05,0,operon
-new_forms,N01 log wind profile|0.05,1,pysr
 new_forms,N01 log wind profile|0.05,1,operon
-new_forms,N01 log wind profile|0.05,2,pysr
 new_forms,N01 log wind profile|0.05,2,operon
-new_forms,N02 braking distance|0.01,0,pysr
 new_forms,N02 braking distance|0.01,0,operon
-new_forms,N02 braking distance|0.01,1,pysr
 new_forms,N02 braking distance|0.01,1,operon
-new_forms,N02 braking distance|0.01,2,pysr
 new_forms,N02 braking distance|0.01,2,operon
-new_forms,N02 braking distance|0.05,0,pysr
 new_forms,N02 braking distance|0.05,0,operon
-new_forms,N02 braking distance|0.05,1,pysr
 new_forms,N02 braking distance|0.05,1,operon
-new_forms,N02 braking distance|0.05,2,pysr
 new_forms,N02 braking distance|0.05,2,operon
-new_forms,N03 cos x + offset|0.01,0,pysr
 new_forms,N03 cos x + offset|0.01,0,operon
-new_forms,N03 cos x + offset|0.01,1,pysr
 new_forms,N03 cos x + offset|0.01,1,operon
-new_forms,N03 cos x + offset|0.01,2,pysr
 new_forms,N03 cos x + offset|0.01,2,operon
-new_forms,N03 cos x + offset|0.05,0,pysr
 new_forms,N03 cos x + offset|0.05,0,operon
-new_forms,N03 cos x + offset|0.05,1,pysr
 new_forms,N03 cos x + offset|0.05,1,operon
-new_forms,N03 cos x + offset|0.05,2,pysr
 new_forms,N03 cos x + offset|0.05,2,operon
-new_forms,N04 stretched exponential|0.01,0,pysr
 new_forms,N04 stretched exponential|0.01,0,operon
-new_forms,N04 stretched exponential|0.01,1,pysr
 new_forms,N04 stretched exponential|0.01,1,operon
 new_forms,N04 stretched exponential|0.01,2,pysr
 new_forms,N04 stretched exponential|0.01,2,operon
-new_forms,N04 stretched exponential|0.05,0,pysr
 new_forms,N04 stretched exponential|0.05,0,operon
-new_forms,N04 stretched exponential|0.05,1,pysr
 new_forms,N04 stretched exponential|0.05,1,operon
-new_forms,N04 stretched exponential|0.05,2,pysr
 new_forms,N04 stretched exponential|0.05,2,operon
 new_forms,N07 Weber-Fechner|0.01,0,pysr
 new_forms,N07 Weber-Fechner|0.01,0,operon
@@ -2815,266 +2692,114 @@ new_forms,N40 heat conduction|0.05,2,operon
 new_forms,N40 heat conduction|0.05,2,bms
 new_forms,N40 heat conduction|0.05,2,sindy
 new_forms,N40 heat conduction|0.05,2,autofeat
-fair_term,Arrhenius 5 exp(-4/T),0,pysr
-fair_term,Arrhenius 5 exp(-4/T),0,operon
-fair_term,Arrhenius 5 exp(-4/T),1,pysr
-fair_term,Arrhenius 5 exp(-4/T),1,operon
-fair_term,Arrhenius 5 exp(-4/T),2,pysr
-fair_term,Arrhenius 5 exp(-4/T),2,operon
 fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),0,pysr
-fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),0,operon
 fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),1,pysr
-fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),1,operon
 fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),2,pysr
-fair_term,Bateman 5(exp(-0.2 t) - exp(-1.5 t)),2,operon
-fair_term,Coulomb q1 q2/(4 pi eps r^2),0,operon
 fair_term,Coulomb q1 q2/(4 pi eps r^2),0,sindy
 fair_term,Coulomb q1 q2/(4 pi eps r^2),0,autofeat
-fair_term,Coulomb q1 q2/(4 pi eps r^2),1,operon
 fair_term,Coulomb q1 q2/(4 pi eps r^2),1,sindy
 fair_term,Coulomb q1 q2/(4 pi eps r^2),1,autofeat
-fair_term,Coulomb q1 q2/(4 pi eps r^2),2,operon
 fair_term,Coulomb q1 q2/(4 pi eps r^2),2,sindy
 fair_term,Coulomb q1 q2/(4 pi eps r^2),2,autofeat
-fair_term,Doppler f0 c/(c - v),0,operon
 fair_term,Doppler f0 c/(c - v),0,sindy
-fair_term,Doppler f0 c/(c - v),1,operon
 fair_term,Doppler f0 c/(c - v),1,sindy
 fair_term,Doppler f0 c/(c - v),1,autofeat
-fair_term,Doppler f0 c/(c - v),2,operon
 fair_term,Doppler f0 c/(c - v),2,sindy
-fair_term,Gaussian exp(-x^2/2),0,operon
-fair_term,Gaussian exp(-x^2/2),1,operon
-fair_term,Gaussian exp(-x^2/2),2,operon
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),0,pysr
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),0,operon
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),1,pysr
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),1,operon
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),2,pysr
-fair_term,Gompertz 5 exp(-3 exp(-0.5 t)),2,operon
 fair_term,Haldane 2 S/(0.5 + S + S^2/3),0,pysr
-fair_term,Haldane 2 S/(0.5 + S + S^2/3),0,operon
 fair_term,Haldane 2 S/(0.5 + S + S^2/3),1,pysr
-fair_term,Haldane 2 S/(0.5 + S + S^2/3),1,operon
 fair_term,Haldane 2 S/(0.5 + S + S^2/3),2,pysr
-fair_term,Haldane 2 S/(0.5 + S + S^2/3),2,operon
 fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),0,pysr
-fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),0,operon
 fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),1,pysr
-fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),1,operon
 fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),1,sindy
 fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),2,pysr
-fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),2,operon
 fair_term,Henderson-Hasselbalch 4.76 + log10(A/HA),2,sindy
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),0,pysr
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),0,operon
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),1,pysr
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),1,operon
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),2,pysr
-fair_term,Hill n=2 1.5 S^2/(1 + S^2),2,operon
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),0,pysr
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),0,operon
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),1,pysr
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),1,operon
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),2,pysr
-fair_term,Hill n=3 S^3/(1.2^3 + S^3),2,operon
-fair_term,I.6.2 normal(th; sig),0,operon
 fair_term,I.6.2 normal(th; sig),0,autofeat
-fair_term,I.6.2 normal(th; sig),1,operon
-fair_term,I.6.2 normal(th; sig),2,operon
 fair_term,I.6.2 normal(th; sig),2,sindy
 fair_term,I.6.2 normal(th; sig),2,autofeat
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),0,operon
 fair_term,Kepler T = 2pi sqrt(a^3/(G M)),0,sindy
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),1,operon
 fair_term,Kepler T = 2pi sqrt(a^3/(G M)),1,sindy
-fair_term,Kepler T = 2pi sqrt(a^3/(G M)),2,operon
 fair_term,Kepler T = 2pi sqrt(a^3/(G M)),2,sindy
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,0,pysr
-fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,0,operon
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,1,pysr
-fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,1,operon
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,2,pysr
-fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,2,operon
-fair_term,Lorentz q (E + v B),0,operon
 fair_term,Lorentz q (E + v B),0,sindy
 fair_term,Lorentz q (E + v B),0,autofeat
-fair_term,Lorentz q (E + v B),1,operon
 fair_term,Lorentz q (E + v B),1,sindy
-fair_term,Lorentz q (E + v B),2,operon
 fair_term,Lorentz q (E + v B),2,sindy
-fair_term,Michaelis-Menten 2 S/(0.5 + S),0,pysr
-fair_term,Michaelis-Menten 2 S/(0.5 + S),0,operon
-fair_term,Michaelis-Menten 2 S/(0.5 + S),1,pysr
-fair_term,Michaelis-Menten 2 S/(0.5 + S),1,operon
-fair_term,Michaelis-Menten 2 S/(0.5 + S),2,pysr
-fair_term,Michaelis-Menten 2 S/(0.5 + S),2,operon
-fair_term,Monod 0.8 S/(2 + S),0,pysr
-fair_term,Monod 0.8 S/(2 + S),0,operon
-fair_term,Monod 0.8 S/(2 + S),1,pysr
-fair_term,Monod 0.8 S/(2 + S),1,operon
-fair_term,Monod 0.8 S/(2 + S),2,pysr
-fair_term,Monod 0.8 S/(2 + S),2,operon
 fair_term,Nernst 0.0862 T ln(Co/Ci),0,pysr
-fair_term,Nernst 0.0862 T ln(Co/Ci),0,operon
 fair_term,Nernst 0.0862 T ln(Co/Ci),0,sindy
 fair_term,Nernst 0.0862 T ln(Co/Ci),1,pysr
-fair_term,Nernst 0.0862 T ln(Co/Ci),1,operon
 fair_term,Nernst 0.0862 T ln(Co/Ci),1,sindy
 fair_term,Nernst 0.0862 T ln(Co/Ci),2,pysr
-fair_term,Nernst 0.0862 T ln(Co/Ci),2,operon
 fair_term,Nernst 0.0862 T ln(Co/Ci),2,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),0,pysr
-fair_term,Planck nu^3/(exp(nu/T) - 1),0,operon
 fair_term,Planck nu^3/(exp(nu/T) - 1),0,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),1,pysr
-fair_term,Planck nu^3/(exp(nu/T) - 1),1,operon
 fair_term,Planck nu^3/(exp(nu/T) - 1),1,sindy
-fair_term,Planck nu^3/(exp(nu/T) - 1),2,pysr
-fair_term,Planck nu^3/(exp(nu/T) - 1),2,operon
 fair_term,Planck nu^3/(exp(nu/T) - 1),2,sindy
 fair_term,Q10 2 * 2.3^((T-20)/10),0,pysr
-fair_term,Q10 2 * 2.3^((T-20)/10),0,operon
 fair_term,Q10 2 * 2.3^((T-20)/10),1,pysr
-fair_term,Q10 2 * 2.3^((T-20)/10),1,operon
 fair_term,Q10 2 * 2.3^((T-20)/10),2,pysr
-fair_term,Q10 2 * 2.3^((T-20)/10),2,operon
-fair_term,Snell n2 = n1 sin t1/sin t2,0,operon
 fair_term,Snell n2 = n1 sin t1/sin t2,0,sindy
-fair_term,Snell n2 = n1 sin t1/sin t2,1,operon
 fair_term,Snell n2 = n1 sin t1/sin t2,1,sindy
-fair_term,Snell n2 = n1 sin t1/sin t2,2,operon
 fair_term,Snell n2 = n1 sin t1/sin t2,2,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,0,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,0,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,1,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,1,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,2,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,2,sindy
-fair_term,allometric 3.4 M^0.75,0,pysr
-fair_term,allometric 3.4 M^0.75,0,operon
-fair_term,allometric 3.4 M^0.75,1,pysr
-fair_term,allometric 3.4 M^0.75,1,operon
-fair_term,allometric 3.4 M^0.75,2,pysr
-fair_term,allometric 3.4 M^0.75,2,operon
-fair_term,centripetal m v^2/r,0,operon
 fair_term,centripetal m v^2/r,0,sindy
-fair_term,centripetal m v^2/r,1,operon
 fair_term,centripetal m v^2/r,1,sindy
-fair_term,centripetal m v^2/r,2,operon
 fair_term,centripetal m v^2/r,2,sindy
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),0,pysr
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),0,operon
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),0,autofeat
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),1,pysr
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),1,operon
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,pysr
-fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,operon
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,sindy
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,autofeat
-fair_term,damped exp(-0.3 t) cos(2 t),0,operon
-fair_term,damped exp(-0.3 t) cos(2 t),1,operon
-fair_term,damped exp(-0.3 t) cos(2 t),2,operon
-fair_term,distance sqrt(x^2 + y^2),0,pysr
-fair_term,distance sqrt(x^2 + y^2),0,operon
 fair_term,distance sqrt(x^2 + y^2),0,sindy
-fair_term,distance sqrt(x^2 + y^2),1,pysr
-fair_term,distance sqrt(x^2 + y^2),1,operon
 fair_term,distance sqrt(x^2 + y^2),1,sindy
-fair_term,distance sqrt(x^2 + y^2),2,pysr
-fair_term,distance sqrt(x^2 + y^2),2,operon
 fair_term,distance sqrt(x^2 + y^2),2,sindy
-fair_term,grav. potential G M m/r,0,operon
 fair_term,grav. potential G M m/r,0,sindy
-fair_term,grav. potential G M m/r,1,operon
 fair_term,grav. potential G M m/r,1,sindy
-fair_term,grav. potential G M m/r,2,operon
 fair_term,grav. potential G M m/r,2,sindy
 fair_term,grav. potential G M m/r,2,autofeat
-fair_term,gravity G m1 m2/r^2,0,operon
 fair_term,gravity G m1 m2/r^2,0,sindy
 fair_term,gravity G m1 m2/r^2,0,autofeat
-fair_term,gravity G m1 m2/r^2,1,operon
 fair_term,gravity G m1 m2/r^2,1,sindy
-fair_term,gravity G m1 m2/r^2,2,operon
 fair_term,gravity G m1 m2/r^2,2,sindy
 fair_term,gravity G m1 m2/r^2,2,autofeat
 fair_term,half-life N0 2^(-t/tau),0,pysr
-fair_term,half-life N0 2^(-t/tau),0,operon
 fair_term,half-life N0 2^(-t/tau),0,sindy
 fair_term,half-life N0 2^(-t/tau),0,autofeat
 fair_term,half-life N0 2^(-t/tau),1,pysr
-fair_term,half-life N0 2^(-t/tau),1,operon
 fair_term,half-life N0 2^(-t/tau),1,autofeat
 fair_term,half-life N0 2^(-t/tau),2,pysr
-fair_term,half-life N0 2^(-t/tau),2,operon
 fair_term,half-life N0 2^(-t/tau),2,sindy
 fair_term,half-life N0 2^(-t/tau),2,autofeat
-fair_term,ideal gas n R T/V,0,operon
 fair_term,ideal gas n R T/V,0,sindy
-fair_term,ideal gas n R T/V,1,operon
 fair_term,ideal gas n R T/V,1,sindy
-fair_term,ideal gas n R T/V,2,operon
 fair_term,ideal gas n R T/V,2,sindy
-fair_term,kinetic m v^2/2,0,operon
 fair_term,kinetic m v^2/2,0,sindy
-fair_term,kinetic m v^2/2,1,operon
 fair_term,kinetic m v^2/2,1,sindy
-fair_term,kinetic m v^2/2,2,operon
 fair_term,kinetic m v^2/2,2,sindy
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),0,pysr
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),0,operon
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),1,pysr
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),1,operon
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),2,pysr
-fair_term,logistic 10/(1 + 9 exp(-0.8 t)),2,operon
-fair_term,oscillator A cos(1.5 t),0,operon
 fair_term,oscillator A cos(1.5 t),0,sindy
-fair_term,oscillator A cos(1.5 t),1,operon
 fair_term,oscillator A cos(1.5 t),1,sindy
-fair_term,oscillator A cos(1.5 t),2,operon
 fair_term,oscillator A cos(1.5 t),2,sindy
-fair_term,pendulum 2pi sqrt(L/g),0,operon
-fair_term,pendulum 2pi sqrt(L/g),1,operon
-fair_term,pendulum 2pi sqrt(L/g),2,operon
 fair_term,pendulum 2pi sqrt(L/g),2,sindy
-fair_term,potential m g h,0,operon
 fair_term,potential m g h,0,sindy
-fair_term,potential m g h,1,operon
 fair_term,potential m g h,1,sindy
-fair_term,potential m g h,2,operon
 fair_term,potential m g h,2,sindy
-fair_term,projectile v^2 sin(2 th)/g,0,operon
 fair_term,projectile v^2 sin(2 th)/g,0,sindy
 fair_term,projectile v^2 sin(2 th)/g,0,autofeat
-fair_term,projectile v^2 sin(2 th)/g,1,operon
 fair_term,projectile v^2 sin(2 th)/g,1,sindy
 fair_term,projectile v^2 sin(2 th)/g,1,autofeat
-fair_term,projectile v^2 sin(2 th)/g,2,operon
 fair_term,projectile v^2 sin(2 th)/g,2,sindy
 fair_term,projectile v^2 sin(2 th)/g,2,autofeat
-fair_term,relativistic m0/sqrt(1-v^2/c^2),0,operon
 fair_term,relativistic m0/sqrt(1-v^2/c^2),0,sindy
-fair_term,relativistic m0/sqrt(1-v^2/c^2),1,operon
 fair_term,relativistic m0/sqrt(1-v^2/c^2),1,sindy
-fair_term,relativistic m0/sqrt(1-v^2/c^2),2,operon
 fair_term,relativistic m0/sqrt(1-v^2/c^2),2,sindy
-fair_term,sin x,0,operon
-fair_term,sin x,1,operon
-fair_term,sin x,2,operon
-fair_term,spring k x^2/2,0,operon
 fair_term,spring k x^2/2,0,sindy
-fair_term,spring k x^2/2,1,operon
 fair_term,spring k x^2/2,1,sindy
-fair_term,spring k x^2/2,2,operon
 fair_term,spring k x^2/2,2,sindy
-fair_term,x^2 + y^2,0,operon
 fair_term,x^2 + y^2,0,sindy
-fair_term,x^2 + y^2,1,pysr
-fair_term,x^2 + y^2,1,operon
 fair_term,x^2 + y^2,1,sindy
-fair_term,x^2 + y^2,2,pysr
-fair_term,x^2 + y^2,2,operon
 fair_term,x^2 + y^2,2,sindy
 random,rand_classic,50000,operon
 random,rand_classic,50000,sindy
@@ -3156,8 +2881,6 @@ random,rand_rand,20,autofeat
 random,rand_rand,23,pysr
 random,rand_rand,23,operon
 random,rand_rand,23,sindy
-random,rand_rand,24,pysr
-random,rand_rand,24,operon
 random,rand_rand,25,pysr
 random,rand_rand,25,operon
 random,rand_rand,26,pysr
@@ -3330,8 +3053,6 @@ random,rand_rand,176,sindy
 random,rand_rand,180,sindy
 random,rand_rand,189,pysr
 random,rand_rand,189,operon
-random,rand_rand,201,pysr
-random,rand_rand,201,operon
 random,rand_rand,203,pysr
 random,rand_rand,203,operon
 random,rand_rand,260,pysr
@@ -3341,664 +3062,322 @@ random,rand_rand,263,pysr
 random,rand_rand,263,operon
 random,rand_rand,263,sindy
 srbench_clean,feynman_III_10_19,0,operon
-srbench_clean,feynman_III_10_19,0,sissopp
 srbench_clean,feynman_III_10_19,0,sindy
 srbench_clean,feynman_III_10_19,0,autofeat
-srbench_clean,feynman_III_10_19,0,boom
-srbench_clean,feynman_III_10_19,0,susier_Lp
-srbench_clean,feynman_III_10_19,0,lasso
 srbench_clean,feynman_III_14_14,0,operon
-srbench_clean,feynman_III_14_14,0,sissopp
 srbench_clean,feynman_III_14_14,0,sindy
 srbench_clean,feynman_III_14_14,0,autofeat
-srbench_clean,feynman_III_14_14,0,boom
-srbench_clean,feynman_III_14_14,0,susier_Lp
-srbench_clean,feynman_III_14_14,0,lasso
 srbench_clean,feynman_III_15_27,0,operon
-srbench_clean,feynman_III_15_27,0,sissopp
 srbench_clean,feynman_III_15_27,0,sindy
 srbench_clean,feynman_III_15_27,0,autofeat
-srbench_clean,feynman_III_15_27,0,boom
-srbench_clean,feynman_III_15_27,0,susier_Lp
-srbench_clean,feynman_III_15_27,0,lasso
 srbench_clean,feynman_III_21_20,0,operon
-srbench_clean,feynman_III_21_20,0,sissopp
 srbench_clean,feynman_III_21_20,0,sindy
 srbench_clean,feynman_III_21_20,0,autofeat
-srbench_clean,feynman_III_21_20,0,boom
-srbench_clean,feynman_III_21_20,0,susier_Lp
-srbench_clean,feynman_III_21_20,0,lasso
 srbench_clean,feynman_III_7_38,0,operon
-srbench_clean,feynman_III_7_38,0,sissopp
 srbench_clean,feynman_III_7_38,0,gplearn
 srbench_clean,feynman_III_7_38,0,sindy
 srbench_clean,feynman_III_7_38,0,autofeat
-srbench_clean,feynman_III_7_38,0,boom
-srbench_clean,feynman_III_7_38,0,susier_Lp
-srbench_clean,feynman_III_7_38,0,lasso
 srbench_clean,feynman_II_10_9,0,operon
-srbench_clean,feynman_II_10_9,0,sissopp
 srbench_clean,feynman_II_10_9,0,sindy
 srbench_clean,feynman_II_10_9,0,autofeat
-srbench_clean,feynman_II_10_9,0,boom
-srbench_clean,feynman_II_10_9,0,susier_Lp
-srbench_clean,feynman_II_10_9,0,lasso
 srbench_clean,feynman_II_11_28,0,operon
-srbench_clean,feynman_II_11_28,0,sissopp
-srbench_clean,feynman_II_11_28,0,sindy
 srbench_clean,feynman_II_11_28,0,autofeat
-srbench_clean,feynman_II_11_28,0,boom
-srbench_clean,feynman_II_11_28,0,susier_Lp
-srbench_clean,feynman_II_11_28,0,lasso
 srbench_clean,feynman_II_13_23,0,operon
-srbench_clean,feynman_II_13_23,0,sissopp
 srbench_clean,feynman_II_13_23,0,sindy
 srbench_clean,feynman_II_13_23,0,autofeat
-srbench_clean,feynman_II_13_23,0,boom
-srbench_clean,feynman_II_13_23,0,susier_Lp
-srbench_clean,feynman_II_13_23,0,lasso
 srbench_clean,feynman_II_15_5,0,operon
-srbench_clean,feynman_II_15_5,0,sissopp
 srbench_clean,feynman_II_15_5,0,sindy
 srbench_clean,feynman_II_15_5,0,autofeat
-srbench_clean,feynman_II_15_5,0,boom
-srbench_clean,feynman_II_15_5,0,susier_Lp
-srbench_clean,feynman_II_15_5,0,lasso
 srbench_clean,feynman_II_27_16,0,operon
-srbench_clean,feynman_II_27_16,0,sissopp
 srbench_clean,feynman_II_27_16,0,sindy
-srbench_clean,feynman_II_27_16,0,autofeat
-srbench_clean,feynman_II_27_16,0,boom
-srbench_clean,feynman_II_27_16,0,susier_Lp
-srbench_clean,feynman_II_27_16,0,lasso
 srbench_clean,feynman_II_34_11,0,operon
-srbench_clean,feynman_II_34_11,0,sissopp
 srbench_clean,feynman_II_34_11,0,sindy
 srbench_clean,feynman_II_34_11,0,autofeat
-srbench_clean,feynman_II_34_11,0,boom
-srbench_clean,feynman_II_34_11,0,susier_Lp
-srbench_clean,feynman_II_34_11,0,lasso
 srbench_clean,feynman_II_34_29b,0,operon
-srbench_clean,feynman_II_34_29b,0,sissopp
 srbench_clean,feynman_II_34_29b,0,sindy
 srbench_clean,feynman_II_34_29b,0,autofeat
-srbench_clean,feynman_II_34_29b,0,boom
-srbench_clean,feynman_II_34_29b,0,susier_Lp
-srbench_clean,feynman_II_34_29b,0,lasso
 srbench_clean,feynman_II_35_21,0,operon
-srbench_clean,feynman_II_35_21,0,sissopp
 srbench_clean,feynman_II_35_21,0,sindy
 srbench_clean,feynman_II_35_21,0,autofeat
-srbench_clean,feynman_II_35_21,0,boom
-srbench_clean,feynman_II_35_21,0,susier_Lp
-srbench_clean,feynman_II_35_21,0,lasso
 srbench_clean,feynman_II_38_14,0,operon
-srbench_clean,feynman_II_38_14,0,sissopp
-srbench_clean,feynman_II_38_14,0,sindy
-srbench_clean,feynman_II_38_14,0,autofeat
-srbench_clean,feynman_II_38_14,0,boom
-srbench_clean,feynman_II_38_14,0,susier_Lp
-srbench_clean,feynman_II_38_14,0,lasso
 srbench_clean,feynman_II_4_23,0,operon
-srbench_clean,feynman_II_4_23,0,sissopp
 srbench_clean,feynman_II_4_23,0,sindy
 srbench_clean,feynman_II_4_23,0,autofeat
-srbench_clean,feynman_II_4_23,0,boom
-srbench_clean,feynman_II_4_23,0,susier_Lp
-srbench_clean,feynman_II_4_23,0,lasso
 srbench_clean,feynman_II_6_15b,0,operon
-srbench_clean,feynman_II_6_15b,0,sissopp
 srbench_clean,feynman_II_6_15b,0,sindy
 srbench_clean,feynman_II_6_15b,0,autofeat
-srbench_clean,feynman_II_6_15b,0,boom
-srbench_clean,feynman_II_6_15b,0,susier_Lp
-srbench_clean,feynman_II_6_15b,0,lasso
 srbench_clean,feynman_I_10_7,0,operon
-srbench_clean,feynman_I_10_7,0,sissopp
 srbench_clean,feynman_I_10_7,0,sindy
 srbench_clean,feynman_I_10_7,0,autofeat
-srbench_clean,feynman_I_10_7,0,boom
-srbench_clean,feynman_I_10_7,0,susier_Lp
-srbench_clean,feynman_I_10_7,0,lasso
 srbench_clean,feynman_I_12_11,0,operon
-srbench_clean,feynman_I_12_11,0,sissopp
 srbench_clean,feynman_I_12_11,0,sindy
 srbench_clean,feynman_I_12_11,0,autofeat
-srbench_clean,feynman_I_12_11,0,boom
-srbench_clean,feynman_I_12_11,0,susier_Lp
-srbench_clean,feynman_I_12_11,0,lasso
 srbench_clean,feynman_I_12_5,0,operon
-srbench_clean,feynman_I_12_5,0,sissopp
-srbench_clean,feynman_I_12_5,0,sindy
-srbench_clean,feynman_I_12_5,0,autofeat
-srbench_clean,feynman_I_12_5,0,boom
-srbench_clean,feynman_I_12_5,0,susier_Lp
-srbench_clean,feynman_I_12_5,0,lasso
 srbench_clean,feynman_I_14_3,0,operon
-srbench_clean,feynman_I_14_3,0,sissopp
-srbench_clean,feynman_I_14_3,0,sindy
 srbench_clean,feynman_I_14_3,0,autofeat
-srbench_clean,feynman_I_14_3,0,boom
-srbench_clean,feynman_I_14_3,0,susier_Lp
-srbench_clean,feynman_I_14_3,0,lasso
 srbench_clean,feynman_I_15_3t,0,operon
-srbench_clean,feynman_I_15_3t,0,sissopp
 srbench_clean,feynman_I_15_3t,0,sindy
 srbench_clean,feynman_I_15_3t,0,autofeat
-srbench_clean,feynman_I_15_3t,0,boom
-srbench_clean,feynman_I_15_3t,0,susier_Lp
-srbench_clean,feynman_I_15_3t,0,lasso
 srbench_clean,feynman_I_18_12,0,operon
-srbench_clean,feynman_I_18_12,0,sissopp
 srbench_clean,feynman_I_18_12,0,sindy
 srbench_clean,feynman_I_18_12,0,autofeat
-srbench_clean,feynman_I_18_12,0,boom
-srbench_clean,feynman_I_18_12,0,susier_Lp
-srbench_clean,feynman_I_18_12,0,lasso
 srbench_clean,feynman_I_24_6,0,operon
-srbench_clean,feynman_I_24_6,0,sissopp
 srbench_clean,feynman_I_24_6,0,gplearn
 srbench_clean,feynman_I_24_6,0,sindy
 srbench_clean,feynman_I_24_6,0,autofeat
-srbench_clean,feynman_I_24_6,0,boom
-srbench_clean,feynman_I_24_6,0,susier_Lp
-srbench_clean,feynman_I_24_6,0,lasso
 srbench_clean,feynman_I_27_6,0,operon
-srbench_clean,feynman_I_27_6,0,sissopp
 srbench_clean,feynman_I_27_6,0,sindy
 srbench_clean,feynman_I_27_6,0,autofeat
-srbench_clean,feynman_I_27_6,0,boom
-srbench_clean,feynman_I_27_6,0,susier_Lp
-srbench_clean,feynman_I_27_6,0,lasso
 srbench_clean,feynman_I_30_3,0,operon
-srbench_clean,feynman_I_30_3,0,sissopp
 srbench_clean,feynman_I_30_3,0,sindy
 srbench_clean,feynman_I_30_3,0,autofeat
-srbench_clean,feynman_I_30_3,0,boom
-srbench_clean,feynman_I_30_3,0,susier_Lp
-srbench_clean,feynman_I_30_3,0,lasso
 srbench_clean,feynman_I_32_5,0,operon
-srbench_clean,feynman_I_32_5,0,sissopp
 srbench_clean,feynman_I_32_5,0,sindy
 srbench_clean,feynman_I_32_5,0,autofeat
-srbench_clean,feynman_I_32_5,0,boom
-srbench_clean,feynman_I_32_5,0,susier_Lp
-srbench_clean,feynman_I_32_5,0,lasso
 srbench_clean,feynman_I_34_27,0,operon
-srbench_clean,feynman_I_34_27,0,sissopp
-srbench_clean,feynman_I_34_27,0,sindy
-srbench_clean,feynman_I_34_27,0,autofeat
-srbench_clean,feynman_I_34_27,0,boom
-srbench_clean,feynman_I_34_27,0,susier_Lp
-srbench_clean,feynman_I_34_27,0,lasso
 srbench_clean,feynman_I_38_12,0,operon
-srbench_clean,feynman_I_38_12,0,sissopp
 srbench_clean,feynman_I_38_12,0,sindy
 srbench_clean,feynman_I_38_12,0,autofeat
-srbench_clean,feynman_I_38_12,0,boom
-srbench_clean,feynman_I_38_12,0,susier_Lp
-srbench_clean,feynman_I_38_12,0,lasso
 srbench_clean,feynman_I_39_22,0,operon
-srbench_clean,feynman_I_39_22,0,sissopp
 srbench_clean,feynman_I_39_22,0,sindy
 srbench_clean,feynman_I_39_22,0,autofeat
-srbench_clean,feynman_I_39_22,0,boom
-srbench_clean,feynman_I_39_22,0,susier_Lp
-srbench_clean,feynman_I_39_22,0,lasso
 srbench_clean,feynman_I_43_16,0,operon
-srbench_clean,feynman_I_43_16,0,sissopp
 srbench_clean,feynman_I_43_16,0,sindy
 srbench_clean,feynman_I_43_16,0,autofeat
-srbench_clean,feynman_I_43_16,0,boom
-srbench_clean,feynman_I_43_16,0,susier_Lp
-srbench_clean,feynman_I_43_16,0,lasso
 srbench_clean,feynman_I_44_4,0,operon
-srbench_clean,feynman_I_44_4,0,sissopp
 srbench_clean,feynman_I_44_4,0,sindy
 srbench_clean,feynman_I_44_4,0,autofeat
-srbench_clean,feynman_I_44_4,0,boom
-srbench_clean,feynman_I_44_4,0,susier_Lp
-srbench_clean,feynman_I_44_4,0,lasso
 srbench_clean,feynman_I_50_26,0,operon
-srbench_clean,feynman_I_50_26,0,sissopp
 srbench_clean,feynman_I_50_26,0,sindy
 srbench_clean,feynman_I_50_26,0,autofeat
-srbench_clean,feynman_I_50_26,0,boom
-srbench_clean,feynman_I_50_26,0,susier_Lp
-srbench_clean,feynman_I_50_26,0,lasso
 srbench_clean,feynman_I_6_2b,0,pysr
 srbench_clean,feynman_I_6_2b,0,operon
-srbench_clean,feynman_I_6_2b,0,sissopp
 srbench_clean,feynman_I_6_2b,0,sindy
 srbench_clean,feynman_I_6_2b,0,autofeat
-srbench_clean,feynman_I_6_2b,0,boom
-srbench_clean,feynman_I_6_2b,0,susier_Lp
-srbench_clean,feynman_I_6_2b,0,lasso
 srbench_clean,feynman_test_1,0,operon
-srbench_clean,feynman_test_1,0,sissopp
 srbench_clean,feynman_test_1,0,sindy
 srbench_clean,feynman_test_1,0,autofeat
-srbench_clean,feynman_test_1,0,boom
-srbench_clean,feynman_test_1,0,susier_Lp
-srbench_clean,feynman_test_1,0,lasso
 srbench_clean,feynman_test_12,0,operon
-srbench_clean,feynman_test_12,0,sissopp
 srbench_clean,feynman_test_12,0,sindy
 srbench_clean,feynman_test_12,0,autofeat
-srbench_clean,feynman_test_12,0,boom
-srbench_clean,feynman_test_12,0,susier_Lp
-srbench_clean,feynman_test_12,0,lasso
 srbench_clean,feynman_test_15,0,operon
-srbench_clean,feynman_test_15,0,sissopp
 srbench_clean,feynman_test_15,0,sindy
 srbench_clean,feynman_test_15,0,autofeat
-srbench_clean,feynman_test_15,0,boom
-srbench_clean,feynman_test_15,0,susier_Lp
-srbench_clean,feynman_test_15,0,lasso
 srbench_clean,feynman_test_18,0,operon
-srbench_clean,feynman_test_18,0,sissopp
 srbench_clean,feynman_test_18,0,sindy
 srbench_clean,feynman_test_18,0,autofeat
-srbench_clean,feynman_test_18,0,boom
-srbench_clean,feynman_test_18,0,susier_Lp
-srbench_clean,feynman_test_18,0,lasso
 srbench_clean,feynman_test_20,0,operon
-srbench_clean,feynman_test_20,0,sissopp
 srbench_clean,feynman_test_20,0,sindy
 srbench_clean,feynman_test_20,0,autofeat
-srbench_clean,feynman_test_20,0,boom
-srbench_clean,feynman_test_20,0,susier_Lp
-srbench_clean,feynman_test_20,0,lasso
 srbench_clean,feynman_test_5,0,operon
-srbench_clean,feynman_test_5,0,sissopp
 srbench_clean,feynman_test_5,0,sindy
 srbench_clean,feynman_test_5,0,autofeat
-srbench_clean,feynman_test_5,0,boom
-srbench_clean,feynman_test_5,0,susier_Lp
-srbench_clean,feynman_test_5,0,lasso
 srbench_clean,feynman_test_8,0,operon
-srbench_clean,feynman_test_8,0,sissopp
 srbench_clean,feynman_test_8,0,sindy
 srbench_clean,feynman_test_8,0,autofeat
-srbench_clean,feynman_test_8,0,boom
-srbench_clean,feynman_test_8,0,susier_Lp
-srbench_clean,feynman_test_8,0,lasso
 srbench_clean,strogatz_bacres1,0,operon
-srbench_clean,strogatz_bacres1,0,sissopp
 srbench_clean,strogatz_bacres1,0,sindy
-srbench_clean,strogatz_bacres1,0,autofeat
-srbench_clean,strogatz_bacres1,0,boom
-srbench_clean,strogatz_bacres1,0,susier_Lp
-srbench_clean,strogatz_bacres1,0,lasso
 srbench_clean,strogatz_bacres2,0,operon
-srbench_clean,strogatz_bacres2,0,sissopp
 srbench_clean,strogatz_bacres2,0,sindy
-srbench_clean,strogatz_bacres2,0,autofeat
-srbench_clean,strogatz_bacres2,0,boom
-srbench_clean,strogatz_bacres2,0,susier_Lp
-srbench_clean,strogatz_bacres2,0,lasso
 srbench_clean,strogatz_barmag1,0,operon
-srbench_clean,strogatz_barmag1,0,sissopp
 srbench_clean,strogatz_barmag1,0,sindy
-srbench_clean,strogatz_barmag1,0,autofeat
-srbench_clean,strogatz_barmag1,0,boom
-srbench_clean,strogatz_barmag1,0,susier_Lp
-srbench_clean,strogatz_barmag1,0,lasso
 srbench_clean,strogatz_barmag2,0,operon
-srbench_clean,strogatz_barmag2,0,sissopp
 srbench_clean,strogatz_barmag2,0,sindy
-srbench_clean,strogatz_barmag2,0,autofeat
-srbench_clean,strogatz_barmag2,0,boom
-srbench_clean,strogatz_barmag2,0,susier_Lp
-srbench_clean,strogatz_barmag2,0,lasso
 srbench_clean,strogatz_glider1,0,operon
-srbench_clean,strogatz_glider1,0,sissopp
-srbench_clean,strogatz_glider1,0,sindy
-srbench_clean,strogatz_glider1,0,autofeat
-srbench_clean,strogatz_glider1,0,boom
-srbench_clean,strogatz_glider1,0,susier_Lp
-srbench_clean,strogatz_glider1,0,lasso
 srbench_clean,strogatz_glider2,0,operon
-srbench_clean,strogatz_glider2,0,sissopp
 srbench_clean,strogatz_glider2,0,sindy
-srbench_clean,strogatz_glider2,0,autofeat
-srbench_clean,strogatz_glider2,0,boom
-srbench_clean,strogatz_glider2,0,susier_Lp
-srbench_clean,strogatz_glider2,0,lasso
 srbench_clean,strogatz_lv1,0,operon
-srbench_clean,strogatz_lv1,0,sissopp
 srbench_clean,strogatz_lv1,0,sindy
-srbench_clean,strogatz_lv1,0,autofeat
-srbench_clean,strogatz_lv1,0,boom
-srbench_clean,strogatz_lv1,0,susier_Lp
-srbench_clean,strogatz_lv1,0,lasso
 srbench_clean,strogatz_lv2,0,operon
-srbench_clean,strogatz_lv2,0,sissopp
-srbench_clean,strogatz_lv2,0,sindy
-srbench_clean,strogatz_lv2,0,autofeat
-srbench_clean,strogatz_lv2,0,boom
-srbench_clean,strogatz_lv2,0,susier_Lp
-srbench_clean,strogatz_lv2,0,lasso
 srbench_clean,strogatz_predprey1,0,operon
-srbench_clean,strogatz_predprey1,0,sissopp
-srbench_clean,strogatz_predprey1,0,sindy
-srbench_clean,strogatz_predprey1,0,autofeat
-srbench_clean,strogatz_predprey1,0,boom
-srbench_clean,strogatz_predprey1,0,susier_Lp
-srbench_clean,strogatz_predprey1,0,lasso
 srbench_clean,strogatz_predprey2,0,operon
 srbench_clean,strogatz_predprey2,0,sissopp
-srbench_clean,strogatz_predprey2,0,sindy
-srbench_clean,strogatz_predprey2,0,autofeat
-srbench_clean,strogatz_predprey2,0,boom
-srbench_clean,strogatz_predprey2,0,susier_Lp
-srbench_clean,strogatz_predprey2,0,lasso
 srbench_clean,strogatz_shearflow1,0,operon
-srbench_clean,strogatz_shearflow1,0,sissopp
 srbench_clean,strogatz_shearflow1,0,sindy
 srbench_clean,strogatz_shearflow1,0,autofeat
-srbench_clean,strogatz_shearflow1,0,boom
-srbench_clean,strogatz_shearflow1,0,susier_Lp
-srbench_clean,strogatz_shearflow1,0,lasso
 srbench_clean,strogatz_shearflow2,0,operon
-srbench_clean,strogatz_shearflow2,0,sissopp
 srbench_clean,strogatz_shearflow2,0,sindy
-srbench_clean,strogatz_shearflow2,0,autofeat
-srbench_clean,strogatz_shearflow2,0,boom
-srbench_clean,strogatz_shearflow2,0,susier_Lp
-srbench_clean,strogatz_shearflow2,0,lasso
 srbench_clean,strogatz_vdp1,0,operon
-srbench_clean,strogatz_vdp1,0,sissopp
-srbench_clean,strogatz_vdp1,0,sindy
-srbench_clean,strogatz_vdp1,0,autofeat
-srbench_clean,strogatz_vdp1,0,boom
-srbench_clean,strogatz_vdp1,0,susier_Lp
-srbench_clean,strogatz_vdp1,0,lasso
 srbench_clean,strogatz_vdp2,0,operon
-srbench_clean,strogatz_vdp2,0,sissopp
-srbench_clean,strogatz_vdp2,0,sindy
-srbench_clean,strogatz_vdp2,0,autofeat
-srbench_clean,strogatz_vdp2,0,boom
-srbench_clean,strogatz_vdp2,0,susier_Lp
-srbench_clean,strogatz_vdp2,0,lasso
 srbench_noise1,feynman_III_10_19,0,v2
 srbench_noise1,feynman_III_10_19,0,pysr
 srbench_noise1,feynman_III_10_19,0,operon
 srbench_noise1,feynman_III_10_19,0,sissopp
 srbench_noise1,feynman_III_10_19,0,sindy
 srbench_noise1,feynman_III_10_19,0,autofeat
-srbench_noise1,feynman_III_10_19,0,boom
-srbench_noise1,feynman_III_10_19,0,susier_Lp
-srbench_noise1,feynman_III_10_19,0,lasso
 srbench_noise1,feynman_III_14_14,0,v2
 srbench_noise1,feynman_III_14_14,0,pysr
 srbench_noise1,feynman_III_14_14,0,operon
 srbench_noise1,feynman_III_14_14,0,sissopp
 srbench_noise1,feynman_III_14_14,0,sindy
 srbench_noise1,feynman_III_14_14,0,autofeat
-srbench_noise1,feynman_III_14_14,0,boom
-srbench_noise1,feynman_III_14_14,0,susier_Lp
-srbench_noise1,feynman_III_14_14,0,lasso
 srbench_noise1,feynman_III_15_27,0,pysr
 srbench_noise1,feynman_III_15_27,0,operon
 srbench_noise1,feynman_III_15_27,0,sissopp
 srbench_noise1,feynman_III_15_27,0,sindy
 srbench_noise1,feynman_III_15_27,0,autofeat
-srbench_noise1,feynman_III_15_27,0,boom
-srbench_noise1,feynman_III_15_27,0,susier_Lp
-srbench_noise1,feynman_III_15_27,0,lasso
 srbench_noise1,feynman_III_21_20,0,pysr
 srbench_noise1,feynman_III_21_20,0,operon
 srbench_noise1,feynman_III_21_20,0,sissopp
 srbench_noise1,feynman_III_21_20,0,sindy
 srbench_noise1,feynman_III_21_20,0,autofeat
-srbench_noise1,feynman_III_21_20,0,boom
-srbench_noise1,feynman_III_21_20,0,susier_Lp
-srbench_noise1,feynman_III_21_20,0,lasso
 srbench_noise1,feynman_III_7_38,0,pysr
 srbench_noise1,feynman_III_7_38,0,operon
 srbench_noise1,feynman_III_7_38,0,sissopp
 srbench_noise1,feynman_III_7_38,0,sindy
 srbench_noise1,feynman_III_7_38,0,autofeat
-srbench_noise1,feynman_III_7_38,0,boom
-srbench_noise1,feynman_III_7_38,0,susier_Lp
-srbench_noise1,feynman_III_7_38,0,lasso
 srbench_noise1,feynman_II_10_9,0,pysr
 srbench_noise1,feynman_II_10_9,0,operon
 srbench_noise1,feynman_II_10_9,0,sissopp
 srbench_noise1,feynman_II_10_9,0,sindy
 srbench_noise1,feynman_II_10_9,0,autofeat
-srbench_noise1,feynman_II_10_9,0,boom
-srbench_noise1,feynman_II_10_9,0,susier_Lp
-srbench_noise1,feynman_II_10_9,0,lasso
 srbench_noise1,feynman_II_11_28,0,pysr
 srbench_noise1,feynman_II_11_28,0,operon
 srbench_noise1,feynman_II_11_28,0,sissopp
 srbench_noise1,feynman_II_11_28,0,sindy
 srbench_noise1,feynman_II_11_28,0,autofeat
-srbench_noise1,feynman_II_11_28,0,boom
-srbench_noise1,feynman_II_11_28,0,susier_Lp
-srbench_noise1,feynman_II_11_28,0,lasso
 srbench_noise1,feynman_II_13_23,0,pysr
 srbench_noise1,feynman_II_13_23,0,operon
 srbench_noise1,feynman_II_13_23,0,sissopp
 srbench_noise1,feynman_II_13_23,0,sindy
 srbench_noise1,feynman_II_13_23,0,autofeat
-srbench_noise1,feynman_II_13_23,0,boom
-srbench_noise1,feynman_II_13_23,0,susier_Lp
-srbench_noise1,feynman_II_13_23,0,lasso
 srbench_noise1,feynman_II_15_5,0,pysr
 srbench_noise1,feynman_II_15_5,0,operon
 srbench_noise1,feynman_II_15_5,0,sissopp
 srbench_noise1,feynman_II_15_5,0,sindy
 srbench_noise1,feynman_II_15_5,0,autofeat
-srbench_noise1,feynman_II_15_5,0,boom
-srbench_noise1,feynman_II_15_5,0,susier_Lp
-srbench_noise1,feynman_II_15_5,0,lasso
 srbench_noise1,feynman_II_27_16,0,v2
 srbench_noise1,feynman_II_27_16,0,pysr
 srbench_noise1,feynman_II_27_16,0,operon
 srbench_noise1,feynman_II_27_16,0,sissopp
 srbench_noise1,feynman_II_27_16,0,sindy
 srbench_noise1,feynman_II_27_16,0,autofeat
-srbench_noise1,feynman_II_27_16,0,boom
-srbench_noise1,feynman_II_27_16,0,susier_Lp
-srbench_noise1,feynman_II_27_16,0,lasso
 srbench_noise1,feynman_II_34_11,0,pysr
 srbench_noise1,feynman_II_34_11,0,operon
 srbench_noise1,feynman_II_34_11,0,sissopp
 srbench_noise1,feynman_II_34_11,0,sindy
 srbench_noise1,feynman_II_34_11,0,autofeat
-srbench_noise1,feynman_II_34_11,0,boom
-srbench_noise1,feynman_II_34_11,0,susier_Lp
-srbench_noise1,feynman_II_34_11,0,lasso
 srbench_noise1,feynman_II_34_29b,0,v2
 srbench_noise1,feynman_II_34_29b,0,pysr
 srbench_noise1,feynman_II_34_29b,0,operon
 srbench_noise1,feynman_II_34_29b,0,sissopp
 srbench_noise1,feynman_II_34_29b,0,sindy
 srbench_noise1,feynman_II_34_29b,0,autofeat
-srbench_noise1,feynman_II_34_29b,0,boom
-srbench_noise1,feynman_II_34_29b,0,susier_Lp
-srbench_noise1,feynman_II_34_29b,0,lasso
 srbench_noise1,feynman_II_35_21,0,v2
 srbench_noise1,feynman_II_35_21,0,pysr
 srbench_noise1,feynman_II_35_21,0,operon
 srbench_noise1,feynman_II_35_21,0,sissopp
 srbench_noise1,feynman_II_35_21,0,sindy
 srbench_noise1,feynman_II_35_21,0,autofeat
-srbench_noise1,feynman_II_35_21,0,boom
-srbench_noise1,feynman_II_35_21,0,susier_Lp
-srbench_noise1,feynman_II_35_21,0,lasso
 srbench_noise1,feynman_II_38_14,0,pysr
 srbench_noise1,feynman_II_38_14,0,operon
 srbench_noise1,feynman_II_38_14,0,sissopp
 srbench_noise1,feynman_II_38_14,0,sindy
 srbench_noise1,feynman_II_38_14,0,autofeat
-srbench_noise1,feynman_II_38_14,0,boom
-srbench_noise1,feynman_II_38_14,0,susier_Lp
-srbench_noise1,feynman_II_38_14,0,lasso
 srbench_noise1,feynman_II_4_23,0,v2
 srbench_noise1,feynman_II_4_23,0,pysr
 srbench_noise1,feynman_II_4_23,0,operon
 srbench_noise1,feynman_II_4_23,0,sissopp
 srbench_noise1,feynman_II_4_23,0,sindy
 srbench_noise1,feynman_II_4_23,0,autofeat
-srbench_noise1,feynman_II_4_23,0,boom
-srbench_noise1,feynman_II_4_23,0,susier_Lp
-srbench_noise1,feynman_II_4_23,0,lasso
 srbench_noise1,feynman_II_6_15b,0,v2
 srbench_noise1,feynman_II_6_15b,0,pysr
 srbench_noise1,feynman_II_6_15b,0,operon
 srbench_noise1,feynman_II_6_15b,0,sissopp
 srbench_noise1,feynman_II_6_15b,0,sindy
 srbench_noise1,feynman_II_6_15b,0,autofeat
-srbench_noise1,feynman_II_6_15b,0,boom
-srbench_noise1,feynman_II_6_15b,0,susier_Lp
-srbench_noise1,feynman_II_6_15b,0,lasso
 srbench_noise1,feynman_I_10_7,0,pysr
 srbench_noise1,feynman_I_10_7,0,operon
 srbench_noise1,feynman_I_10_7,0,sissopp
 srbench_noise1,feynman_I_10_7,0,sindy
 srbench_noise1,feynman_I_10_7,0,autofeat
-srbench_noise1,feynman_I_10_7,0,boom
-srbench_noise1,feynman_I_10_7,0,susier_Lp
-srbench_noise1,feynman_I_10_7,0,lasso
 srbench_noise1,feynman_I_12_11,0,v2
 srbench_noise1,feynman_I_12_11,0,pysr
 srbench_noise1,feynman_I_12_11,0,operon
 srbench_noise1,feynman_I_12_11,0,sissopp
 srbench_noise1,feynman_I_12_11,0,sindy
 srbench_noise1,feynman_I_12_11,0,autofeat
-srbench_noise1,feynman_I_12_11,0,boom
-srbench_noise1,feynman_I_12_11,0,susier_Lp
-srbench_noise1,feynman_I_12_11,0,lasso
 srbench_noise1,feynman_I_12_5,0,pysr
 srbench_noise1,feynman_I_12_5,0,operon
 srbench_noise1,feynman_I_12_5,0,sissopp
 srbench_noise1,feynman_I_12_5,0,sindy
 srbench_noise1,feynman_I_12_5,0,autofeat
-srbench_noise1,feynman_I_12_5,0,boom
-srbench_noise1,feynman_I_12_5,0,susier_Lp
-srbench_noise1,feynman_I_12_5,0,lasso
 srbench_noise1,feynman_I_14_3,0,pysr
 srbench_noise1,feynman_I_14_3,0,operon
 srbench_noise1,feynman_I_14_3,0,sissopp
 srbench_noise1,feynman_I_14_3,0,sindy
 srbench_noise1,feynman_I_14_3,0,autofeat
-srbench_noise1,feynman_I_14_3,0,boom
-srbench_noise1,feynman_I_14_3,0,susier_Lp
-srbench_noise1,feynman_I_14_3,0,lasso
 srbench_noise1,feynman_I_15_3t,0,pysr
 srbench_noise1,feynman_I_15_3t,0,operon
 srbench_noise1,feynman_I_15_3t,0,sissopp
 srbench_noise1,feynman_I_15_3t,0,sindy
 srbench_noise1,feynman_I_15_3t,0,autofeat
-srbench_noise1,feynman_I_15_3t,0,boom
-srbench_noise1,feynman_I_15_3t,0,susier_Lp
-srbench_noise1,feynman_I_15_3t,0,lasso
 srbench_noise1,feynman_I_18_12,0,pysr
 srbench_noise1,feynman_I_18_12,0,operon
 srbench_noise1,feynman_I_18_12,0,sissopp
 srbench_noise1,feynman_I_18_12,0,sindy
 srbench_noise1,feynman_I_18_12,0,autofeat
-srbench_noise1,feynman_I_18_12,0,boom
-srbench_noise1,feynman_I_18_12,0,susier_Lp
-srbench_noise1,feynman_I_18_12,0,lasso
 srbench_noise1,feynman_I_24_6,0,v2
 srbench_noise1,feynman_I_24_6,0,pysr
 srbench_noise1,feynman_I_24_6,0,operon
 srbench_noise1,feynman_I_24_6,0,sissopp
 srbench_noise1,feynman_I_24_6,0,sindy
 srbench_noise1,feynman_I_24_6,0,autofeat
-srbench_noise1,feynman_I_24_6,0,boom
-srbench_noise1,feynman_I_24_6,0,susier_Lp
-srbench_noise1,feynman_I_24_6,0,lasso
 srbench_noise1,feynman_I_27_6,0,v2
 srbench_noise1,feynman_I_27_6,0,pysr
 srbench_noise1,feynman_I_27_6,0,operon
 srbench_noise1,feynman_I_27_6,0,sissopp
 srbench_noise1,feynman_I_27_6,0,sindy
 srbench_noise1,feynman_I_27_6,0,autofeat
-srbench_noise1,feynman_I_27_6,0,boom
-srbench_noise1,feynman_I_27_6,0,susier_Lp
-srbench_noise1,feynman_I_27_6,0,lasso
 srbench_noise1,feynman_I_30_3,0,pysr
 srbench_noise1,feynman_I_30_3,0,operon
 srbench_noise1,feynman_I_30_3,0,sissopp
 srbench_noise1,feynman_I_30_3,0,sindy
 srbench_noise1,feynman_I_30_3,0,autofeat
-srbench_noise1,feynman_I_30_3,0,boom
-srbench_noise1,feynman_I_30_3,0,susier_Lp
-srbench_noise1,feynman_I_30_3,0,lasso
 srbench_noise1,feynman_I_32_5,0,v2
 srbench_noise1,feynman_I_32_5,0,pysr
 srbench_noise1,feynman_I_32_5,0,operon
 srbench_noise1,feynman_I_32_5,0,sissopp
 srbench_noise1,feynman_I_32_5,0,sindy
 srbench_noise1,feynman_I_32_5,0,autofeat
-srbench_noise1,feynman_I_32_5,0,boom
-srbench_noise1,feynman_I_32_5,0,susier_Lp
-srbench_noise1,feynman_I_32_5,0,lasso
 srbench_noise1,feynman_I_34_27,0,pysr
 srbench_noise1,feynman_I_34_27,0,operon
 srbench_noise1,feynman_I_34_27,0,sissopp
 srbench_noise1,feynman_I_34_27,0,sindy
 srbench_noise1,feynman_I_34_27,0,autofeat
-srbench_noise1,feynman_I_34_27,0,boom
-srbench_noise1,feynman_I_34_27,0,susier_Lp
-srbench_noise1,feynman_I_34_27,0,lasso
 srbench_noise1,feynman_I_38_12,0,pysr
 srbench_noise1,feynman_I_38_12,0,operon
 srbench_noise1,feynman_I_38_12,0,sissopp
 srbench_noise1,feynman_I_38_12,0,sindy
 srbench_noise1,feynman_I_38_12,0,autofeat
-srbench_noise1,feynman_I_38_12,0,boom
-srbench_noise1,feynman_I_38_12,0,susier_Lp
-srbench_noise1,feynman_I_38_12,0,lasso
 srbench_noise1,feynman_I_39_22,0,v2
 srbench_noise1,feynman_I_39_22,0,pysr
 srbench_noise1,feynman_I_39_22,0,operon
 srbench_noise1,feynman_I_39_22,0,sissopp
 srbench_noise1,feynman_I_39_22,0,sindy
 srbench_noise1,feynman_I_39_22,0,autofeat
-srbench_noise1,feynman_I_39_22,0,boom
-srbench_noise1,feynman_I_39_22,0,susier_Lp
-srbench_noise1,feynman_I_39_22,0,lasso
 srbench_noise1,feynman_I_43_16,0,pysr
 srbench_noise1,feynman_I_43_16,0,operon
 srbench_noise1,feynman_I_43_16,0,sissopp
 srbench_noise1,feynman_I_43_16,0,sindy
 srbench_noise1,feynman_I_43_16,0,autofeat
-srbench_noise1,feynman_I_43_16,0,boom
-srbench_noise1,feynman_I_43_16,0,susier_Lp
-srbench_noise1,feynman_I_43_16,0,lasso
 srbench_noise1,feynman_I_44_4,0,pysr
 srbench_noise1,feynman_I_44_4,0,operon
 srbench_noise1,feynman_I_44_4,0,sissopp
 srbench_noise1,feynman_I_44_4,0,sindy
 srbench_noise1,feynman_I_44_4,0,autofeat
-srbench_noise1,feynman_I_44_4,0,boom
-srbench_noise1,feynman_I_44_4,0,susier_Lp
-srbench_noise1,feynman_I_44_4,0,lasso
 srbench_noise1,feynman_I_50_26,0,v2
 srbench_noise1,feynman_I_50_26,0,pysr
 srbench_noise1,feynman_I_50_26,0,operon
 srbench_noise1,feynman_I_50_26,0,sissopp
 srbench_noise1,feynman_I_50_26,0,sindy
 srbench_noise1,feynman_I_50_26,0,autofeat
-srbench_noise1,feynman_I_50_26,0,boom
-srbench_noise1,feynman_I_50_26,0,susier_Lp
-srbench_noise1,feynman_I_50_26,0,lasso
 srbench_noise1,feynman_I_6_2b,0,v2
 srbench_noise1,feynman_I_6_2b,0,pysr
 srbench_noise1,feynman_I_6_2b,0,operon
 srbench_noise1,feynman_I_6_2b,0,sissopp
 srbench_noise1,feynman_I_6_2b,0,sindy
 srbench_noise1,feynman_I_6_2b,0,autofeat
-srbench_noise1,feynman_I_6_2b,0,boom
-srbench_noise1,feynman_I_6_2b,0,susier_Lp
-srbench_noise1,feynman_I_6_2b,0,lasso
 srbench_noise1,feynman_test_1,0,v2
 srbench_noise1,feynman_test_1,0,pysr
 srbench_noise1,feynman_test_1,0,operon
@@ -4006,27 +3385,18 @@ srbench_noise1,feynman_test_1,0,sissopp
 srbench_noise1,feynman_test_1,0,gplearn
 srbench_noise1,feynman_test_1,0,sindy
 srbench_noise1,feynman_test_1,0,autofeat
-srbench_noise1,feynman_test_1,0,boom
-srbench_noise1,feynman_test_1,0,susier_Lp
-srbench_noise1,feynman_test_1,0,lasso
 srbench_noise1,feynman_test_12,0,v2
 srbench_noise1,feynman_test_12,0,pysr
 srbench_noise1,feynman_test_12,0,operon
 srbench_noise1,feynman_test_12,0,sissopp
 srbench_noise1,feynman_test_12,0,sindy
 srbench_noise1,feynman_test_12,0,autofeat
-srbench_noise1,feynman_test_12,0,boom
-srbench_noise1,feynman_test_12,0,susier_Lp
-srbench_noise1,feynman_test_12,0,lasso
 srbench_noise1,feynman_test_15,0,v2
 srbench_noise1,feynman_test_15,0,pysr
 srbench_noise1,feynman_test_15,0,operon
 srbench_noise1,feynman_test_15,0,sissopp
 srbench_noise1,feynman_test_15,0,sindy
 srbench_noise1,feynman_test_15,0,autofeat
-srbench_noise1,feynman_test_15,0,boom
-srbench_noise1,feynman_test_15,0,susier_Lp
-srbench_noise1,feynman_test_15,0,lasso
 srbench_noise1,feynman_test_18,0,v2
 srbench_noise1,feynman_test_18,0,pysr
 srbench_noise1,feynman_test_18,0,operon
@@ -4034,147 +3404,93 @@ srbench_noise1,feynman_test_18,0,sissopp
 srbench_noise1,feynman_test_18,0,gplearn
 srbench_noise1,feynman_test_18,0,sindy
 srbench_noise1,feynman_test_18,0,autofeat
-srbench_noise1,feynman_test_18,0,boom
-srbench_noise1,feynman_test_18,0,susier_Lp
-srbench_noise1,feynman_test_18,0,lasso
 srbench_noise1,feynman_test_20,0,v2
 srbench_noise1,feynman_test_20,0,pysr
 srbench_noise1,feynman_test_20,0,operon
 srbench_noise1,feynman_test_20,0,sissopp
 srbench_noise1,feynman_test_20,0,sindy
 srbench_noise1,feynman_test_20,0,autofeat
-srbench_noise1,feynman_test_20,0,boom
-srbench_noise1,feynman_test_20,0,susier_Lp
-srbench_noise1,feynman_test_20,0,lasso
 srbench_noise1,feynman_test_5,0,v2
 srbench_noise1,feynman_test_5,0,pysr
 srbench_noise1,feynman_test_5,0,operon
 srbench_noise1,feynman_test_5,0,sissopp
 srbench_noise1,feynman_test_5,0,sindy
 srbench_noise1,feynman_test_5,0,autofeat
-srbench_noise1,feynman_test_5,0,boom
-srbench_noise1,feynman_test_5,0,susier_Lp
-srbench_noise1,feynman_test_5,0,lasso
 srbench_noise1,feynman_test_8,0,v2
 srbench_noise1,feynman_test_8,0,pysr
 srbench_noise1,feynman_test_8,0,operon
 srbench_noise1,feynman_test_8,0,sissopp
 srbench_noise1,feynman_test_8,0,sindy
 srbench_noise1,feynman_test_8,0,autofeat
-srbench_noise1,feynman_test_8,0,boom
-srbench_noise1,feynman_test_8,0,susier_Lp
-srbench_noise1,feynman_test_8,0,lasso
 srbench_noise1,strogatz_bacres1,0,pysr
 srbench_noise1,strogatz_bacres1,0,operon
 srbench_noise1,strogatz_bacres1,0,sissopp
 srbench_noise1,strogatz_bacres1,0,sindy
 srbench_noise1,strogatz_bacres1,0,autofeat
-srbench_noise1,strogatz_bacres1,0,boom
-srbench_noise1,strogatz_bacres1,0,susier_Lp
-srbench_noise1,strogatz_bacres1,0,lasso
 srbench_noise1,strogatz_bacres2,0,pysr
 srbench_noise1,strogatz_bacres2,0,operon
 srbench_noise1,strogatz_bacres2,0,sissopp
 srbench_noise1,strogatz_bacres2,0,sindy
 srbench_noise1,strogatz_bacres2,0,autofeat
-srbench_noise1,strogatz_bacres2,0,boom
-srbench_noise1,strogatz_bacres2,0,susier_Lp
-srbench_noise1,strogatz_bacres2,0,lasso
 srbench_noise1,strogatz_barmag1,0,pysr
 srbench_noise1,strogatz_barmag1,0,operon
 srbench_noise1,strogatz_barmag1,0,sissopp
 srbench_noise1,strogatz_barmag1,0,sindy
 srbench_noise1,strogatz_barmag1,0,autofeat
-srbench_noise1,strogatz_barmag1,0,boom
-srbench_noise1,strogatz_barmag1,0,susier_Lp
-srbench_noise1,strogatz_barmag1,0,lasso
 srbench_noise1,strogatz_barmag2,0,pysr
 srbench_noise1,strogatz_barmag2,0,operon
 srbench_noise1,strogatz_barmag2,0,sissopp
 srbench_noise1,strogatz_barmag2,0,sindy
 srbench_noise1,strogatz_barmag2,0,autofeat
-srbench_noise1,strogatz_barmag2,0,boom
-srbench_noise1,strogatz_barmag2,0,susier_Lp
-srbench_noise1,strogatz_barmag2,0,lasso
 srbench_noise1,strogatz_glider1,0,pysr
 srbench_noise1,strogatz_glider1,0,operon
 srbench_noise1,strogatz_glider1,0,sissopp
 srbench_noise1,strogatz_glider1,0,sindy
 srbench_noise1,strogatz_glider1,0,autofeat
-srbench_noise1,strogatz_glider1,0,boom
-srbench_noise1,strogatz_glider1,0,susier_Lp
-srbench_noise1,strogatz_glider1,0,lasso
 srbench_noise1,strogatz_glider2,0,pysr
 srbench_noise1,strogatz_glider2,0,operon
 srbench_noise1,strogatz_glider2,0,sissopp
 srbench_noise1,strogatz_glider2,0,sindy
 srbench_noise1,strogatz_glider2,0,autofeat
-srbench_noise1,strogatz_glider2,0,boom
-srbench_noise1,strogatz_glider2,0,susier_Lp
-srbench_noise1,strogatz_glider2,0,lasso
 srbench_noise1,strogatz_lv1,0,pysr
 srbench_noise1,strogatz_lv1,0,operon
 srbench_noise1,strogatz_lv1,0,sissopp
 srbench_noise1,strogatz_lv1,0,sindy
 srbench_noise1,strogatz_lv1,0,autofeat
-srbench_noise1,strogatz_lv1,0,boom
-srbench_noise1,strogatz_lv1,0,susier_Lp
-srbench_noise1,strogatz_lv1,0,lasso
 srbench_noise1,strogatz_lv2,0,pysr
 srbench_noise1,strogatz_lv2,0,operon
 srbench_noise1,strogatz_lv2,0,sissopp
 srbench_noise1,strogatz_lv2,0,sindy
 srbench_noise1,strogatz_lv2,0,autofeat
-srbench_noise1,strogatz_lv2,0,boom
-srbench_noise1,strogatz_lv2,0,susier_Lp
-srbench_noise1,strogatz_lv2,0,lasso
 srbench_noise1,strogatz_predprey1,0,pysr
 srbench_noise1,strogatz_predprey1,0,operon
 srbench_noise1,strogatz_predprey1,0,sissopp
 srbench_noise1,strogatz_predprey1,0,gplearn
 srbench_noise1,strogatz_predprey1,0,sindy
 srbench_noise1,strogatz_predprey1,0,autofeat
-srbench_noise1,strogatz_predprey1,0,boom
-srbench_noise1,strogatz_predprey1,0,susier_Lp
-srbench_noise1,strogatz_predprey1,0,lasso
 srbench_noise1,strogatz_predprey2,0,pysr
 srbench_noise1,strogatz_predprey2,0,operon
 srbench_noise1,strogatz_predprey2,0,sissopp
 srbench_noise1,strogatz_predprey2,0,sindy
 srbench_noise1,strogatz_predprey2,0,autofeat
-srbench_noise1,strogatz_predprey2,0,boom
-srbench_noise1,strogatz_predprey2,0,susier_Lp
-srbench_noise1,strogatz_predprey2,0,lasso
 srbench_noise1,strogatz_shearflow1,0,pysr
 srbench_noise1,strogatz_shearflow1,0,operon
 srbench_noise1,strogatz_shearflow1,0,sissopp
 srbench_noise1,strogatz_shearflow1,0,sindy
 srbench_noise1,strogatz_shearflow1,0,autofeat
-srbench_noise1,strogatz_shearflow1,0,boom
-srbench_noise1,strogatz_shearflow1,0,susier_Lp
-srbench_noise1,strogatz_shearflow1,0,lasso
 srbench_noise1,strogatz_shearflow2,0,v2
 srbench_noise1,strogatz_shearflow2,0,pysr
 srbench_noise1,strogatz_shearflow2,0,operon
 srbench_noise1,strogatz_shearflow2,0,sissopp
 srbench_noise1,strogatz_shearflow2,0,sindy
 srbench_noise1,strogatz_shearflow2,0,autofeat
-srbench_noise1,strogatz_shearflow2,0,boom
-srbench_noise1,strogatz_shearflow2,0,susier_Lp
-srbench_noise1,strogatz_shearflow2,0,lasso
 srbench_noise1,strogatz_vdp1,0,pysr
 srbench_noise1,strogatz_vdp1,0,operon
 srbench_noise1,strogatz_vdp1,0,sissopp
 srbench_noise1,strogatz_vdp1,0,sindy
 srbench_noise1,strogatz_vdp1,0,autofeat
-srbench_noise1,strogatz_vdp1,0,boom
-srbench_noise1,strogatz_vdp1,0,susier_Lp
-srbench_noise1,strogatz_vdp1,0,lasso
 srbench_noise1,strogatz_vdp2,0,pysr
 srbench_noise1,strogatz_vdp2,0,operon
 srbench_noise1,strogatz_vdp2,0,sissopp
 srbench_noise1,strogatz_vdp2,0,sindy
 srbench_noise1,strogatz_vdp2,0,autofeat
-srbench_noise1,strogatz_vdp2,0,boom
-srbench_noise1,strogatz_vdp2,0,susier_Lp
-srbench_noise1,strogatz_vdp2,0,lasso
