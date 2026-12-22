@@ -8,6 +8,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import sys, json, time, collections, numpy as np, sympy as sp
 from scipy.optimize import least_squares
 BUDGET = int(os.environ.get("BUDGET", 60)); TAG = "" if BUDGET == 60 else str(BUDGET); FAMS = ("law", "sparse_lin", "lin_odd", "mult_log", "rational", "periodic"); WELL = ("normal", "hetero1", "hetero|f|", "lognormal", "poisson")
+RAW = {}; LIMITS = [10 ** 9, 10 ** 6]  # RAW: the last fit's unparsed expression; LIMITS: Operon evaluations, generations
 SYM = lambda p: sp.symbols([f"x{j + 1}" for j in range(p)], positive=True)
 def subset(n=17):
     R = [json.loads(l) for s in ("classic", "rand") for l in open(f"results/rand_{s}.jsonl")]; R = sorted((r for r in R if r["noise_family"] in WELL and (r["fam"] != "law" or r["suite"] == "rand_classic")), key=lambda r: r["seed"])
@@ -15,12 +16,12 @@ def subset(n=17):
 def pysr(X, y, seed):
     from pysr import PySRRegressor
     m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=BUDGET, parallelism="serial", deterministic=True, random_state=seed % 10 ** 6,
-                      progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull"); m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])])
+                      progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull", print_precision=17); m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); RAW.clear(); RAW.update(expr=m.get_best()["equation"])
     loc = {f"x{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))} | dict(square=lambda a: a ** 2); return [sp.sympify(e, locals=loc) for e in [m.get_best()["equation"], *m.equations_["equation"]]]
 def operon(X, y, seed):
     from pyoperon.sklearn import SymbolicRegressor
-    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=10 ** 9, generations=10 ** 6, max_time=BUDGET, n_threads=1, random_state=seed).fit(X, y)
-    return [sp.sympify(o.get_model_string(o.model_, 12), locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))})]
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=LIMITS[0], generations=LIMITS[1], max_time=BUDGET, n_threads=1, random_state=seed).fit(X, y)
+    RAW.clear(); RAW.update(expr=o.get_model_string(o.model_, 17), stats=o.stats_); return [sp.sympify(RAW["expr"], locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))})]
 def bms(X, y, seed):  # bitbucket.org/rguimera/machine-scientist in BMS_DIR; prior file: smallest nv >= p (39 beyond that), then the largest np <= 10
     import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
     p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min((a[0] for a in A if a[0] >= p), default=39); pr = max((a for a in A if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1]); n = min(pr[1], 10)
