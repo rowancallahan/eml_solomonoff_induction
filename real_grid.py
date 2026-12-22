@@ -30,7 +30,7 @@ def tabpfn(X, y, B):
 def v2(X, y, B, **k):
     import types, bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); g, r = U.fit(X, y, "normal", **k); st = r["st"]; K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
     e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), rule_noise=r["noise"], K=K, lp=float(st.lp))
-def v2_speed(X, y, B): sys.path.insert(0, os.environ["SPEED_DIR"]); import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=B)
+def v2_speed(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=B)
 def gplearn(X, y, B): import real_mae as M; f, n, s = M.gplearn(X, y); return f, n, "", dict(program=s)
 def pysr(X, y, B):
     from pysr import PySRRegressor; m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=B, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False, temp_equation_file=True, input_stream="devnull")
@@ -45,6 +45,7 @@ def operon(X, y, B):
     F = o.pareto_front_; S = lambda m: o.get_model_string(m["tree"], 17); eq = lambda m: S(m).replace("^", "**").replace("X", "x"); k = operon_pick.pick(X, y, F); b = [S(m) for m in F].index(S(dict(tree=o.model_))); f = lambda m: lambda Z: np.asarray(o.evaluate_model(m["tree"], Z), float)
     alt = {n: (f(F[i]), F[i]["length"], eq(F[i])) for n, i in (("operon_bic", b), ("operon_length", k["length"]))}; return f(F[k["mdl"]]), F[k["mdl"]]["length"], eq(F[k["mdl"]]), dict(sd=k["sd"], front=[dict(expr=S(m), length=m["length"], mse=float(m["mean_squared_error"]), mdl=v) for m, v in zip(F, k["mdls"])], alt=alt)
 def one(name, m, B):
+    if m == "v2_speed": sys.path.insert(0, os.environ["SPEED_DIR"])  # before any other import of graph_eml
     import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); t = time.time(); f, size, eq, extra = globals()[m](X[tr], y[tr], float(B)); secs = time.time() - t; alt = extra.pop("alt", {})
     def score(f, size, eq):
         out = dict(size=size, equation=eq)
@@ -63,13 +64,14 @@ def run(*M):
     with ThreadPool(4) as P, open(RUNS, "a") as f:
         fs = P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
         for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
-def rows():
-    out = {}
+def rows():  # mse / mse of the median from the stored R2 and the split's own y
+    import run_real as R, data_papers as DP; out, V = {}, {}
+    for n in names(): X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); V[n] = {c: (np.var(y[i]), np.mean((y[i] - np.median(y[tr])) ** 2)) for c, i in (("in", te), ("ex", ex))}
     def put(r, m, b, s, status, src):
-        for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
+        for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], mse=None if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0], score_mse=1. if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0] / V[r["dataset"]][c][1], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
     for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
         s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, "operon_bic" if r["method"] == "operon" else r["method"], 120, s, "timeout" if r["late"] else r["status"], "real_mae")
-    for r in map(json.loads, open(RUNS)):
+    for r in [r for f in [RUNS] + [f for f in ("results/real_operon600.jsonl", "results/real_pysr_bms600.jsonl") if os.path.exists(f)] for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
             if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
@@ -78,8 +80,8 @@ def table():
     D = collections.defaultdict(dict); N = names()
     for r in map(json.loads, open(OUT)): D[r["method"], r["budget"], r["split"]][r["dataset"]] = r
     for b in (600, 120):
-        ms = sorted({m for m, q, _ in D if q == b}, key=lambda m: np.mean([min(1, r["score"]) for r in D[m, b, "in"].values()])); print(f"\n### {b} s (development data)\n\n| method | sets | in-range: average | median | extrapolation: average | median | failed | v2 better / worse in-range | extrapolation |\n|---|---|---|---|---|---|---|---|---|")
+        ms = sorted({m for m, q, _ in D if q == b}, key=lambda m: np.mean([min(1, r["score"]) for r in D[m, b, "in"].values()])); print(f"\n### {b} s (development data)\n\n| method | sets | in-range: average | median | extrapolation: average | median | squared error: in-range average | extrapolation average | failed | v2 better / worse in-range | extrapolation |\n|---|---|---|---|---|---|---|---|---|---|---|")
         for m in ms:
-            A, E = D[m, b, "in"], D[m, b, "ex"]; s = lambda Q: np.array([r["score"] for r in Q.values()]); vs = lambda c: "" if m == "v2" or ("v2", b, c) not in D else "{} / {}".format(*[sum(g * (D["v2", b, c][n]["score"] - r["score"]) > .02 for n, r in D[m, b, c].items() if n in D["v2", b, c]) for g in (-1, 1)]); print(f"| {m} | {len(A)} | {np.minimum(s(A), 1).mean():.3f} | {np.median(s(A)):.3f} | {np.minimum(s(E), 1).mean():.3f} | {np.median(s(E)):.3f} | {sum(r['status'] not in ('ok', 'nonfinite') for r in A.values())} | {vs('in')} | {vs('ex')} |")
+            A, E = D[m, b, "in"], D[m, b, "ex"]; s = lambda Q: np.array([r["score"] for r in Q.values()]); vs = lambda c: "" if m == "v2" or ("v2", b, c) not in D else "{} / {}".format(*[sum(g * (D["v2", b, c][n]["score"] - r["score"]) > .02 for n, r in D[m, b, c].items() if n in D["v2", b, c]) for g in (-1, 1)]); print(f"| {m} | {len(A)} | {np.minimum(s(A), 1).mean():.3f} | {np.median(s(A)):.3f} | {np.minimum(s(E), 1).mean():.3f} | {np.median(s(E)):.3f} | {np.mean([min(1, r['score_mse']) for r in A.values()]):.3f} | {np.mean([min(1, r['score_mse']) for r in E.values()]):.3f} | {sum(r['status'] not in ('ok', 'nonfinite') for r in A.values())} | {vs('in')} | {vs('ex')} |")
         for c in ("in", "ex"): print(f"\n{'In-range' if c == 'in' else 'Extrapolation'}, score per dataset ({b} s)\n\n| dataset | " + " | ".join(ms) + " |\n|---|" + "---|" * len(ms)); [print(f"| {n} | " + " | ".join("" if n not in D[m, b, c] else f"{D[m, b, c][n]['score']:.3g}" + ("" if D[m, b, c][n]["status"] == "ok" else " " + D[m, b, c][n]["status"]) for m in ms) + " |") for n in N]
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

@@ -55,7 +55,7 @@ def rows():
             if m == "bms": k = dict(shift=not (r.get("fac_fixed") or (f, c, r["seed"]) in {("grid_bms_random.jsonl", "rand_rand", q) for q in (23, 31, 128)}))  # those rows already store gamma(z + 1)
             if m == "operon" and "front" in r: add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"]); m = "operon_bic"  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick
             elif m == "operon": m = "operon_old"  # no front: old selection rule
-            add(r, f, s, c, r["seed"], m, key if v2 else r["expr"], r["exact"], 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
+            add(r, f, s, c, r["seed"], m, key if v2 else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
     for i in range(4):
         for r in J("origin/bl-grid", f"blgrid_{i}.jsonl"):
             if r["method"] != "macro": add(r, "blgrid", r["suite"], r["case"], r["seed"], OLD.get(r["method"], r["method"]), r["expr"], r["exact"], 300, r2=r["r2"])
@@ -63,14 +63,16 @@ def rows():
     for b, f, x0 in (("bl-ref", "bl_ref_classic", "x1"), ("bl-ref", "bl_ref_classic_sissopp", "x1"), ("baselines", "fm_classic", "x1"), ("bl-bms", "fm_bms_classic", "x1"), ("main", "classic_gplearn", "X0"), ("main", "classic_sindy", "x0")):
         for r in J("origin/" + b, f + ".jsonl"):
             if r["method"] != "sisso": add(r, "fm_bms" if r["method"] == "bms" else f + ".jsonl", "classic", f"{r['target']}|{r['noise']}", r["seed"], OLD.get(r["method"], r["method"]), r["expr"], r["recovered"], 400 if f.startswith(("fm", "bl")) else 10 ** 9, x0, r2=r.get("r2"))
-    for f in ("srb_run", "srb_run600", "srb_pysr600", "srb_pysr600_n001"):
+    done = {r["problem"] for f in ("srb_run600", "srb_run601") for r in J("origin/srbench", f + ".jsonl") if r["method"] == "v2b"}  # clean v2 at 600 s: these, plus the runs solved at 120 s
+    for f in ("srb_run", "srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001"):
         for r in J("origin/srbench", f + ".jsonl"):
+            if r["method"] == "v2b" and r["noise"] == 0 and r["seed"] == 0 and r["problem"] in SUB and (f != "srb_run" or r["problem"] not in done and r["solved"]): add(r, "srb v2 600 s", "srbench0", r["problem"], 0, "v2_fbadc8b", r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
             m = {"v2b": "v2", "operon": "operon_old"}.get(r["method"], r["method"])
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r in R: C[r["suite"], r["method"]][r["src"]].setdefault((r["case"], r["seed"]), r)
     out = []
-    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
+    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
     return out
 
 # ---------------------------------------------------------------- score
@@ -99,12 +101,12 @@ def job(a):
     for r in Q:
         o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] != "v2")
         if cut and r["method"] == "v2" and s == "linreg" and r["exact"]: r["expr"], cut = linreg_key(r["expr"], c, k), False
-        if failed or cut: out.append(o | dict(status="fail" if failed else "cut", why=r["status"][:60], in_=1., ex=1. if len(pts) > 1 else None, mae_in=None, mae_ex=None)); continue
-        f, d = refit(r, X, y, pts) if r["method"] == "v2" else (formula(r["expr"], r["x0"], r["method"] == "bms" and r.get("shift", True), cols), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; two = len(M) > 1; M += [np.nan] * (2 - len(M)); base = (base * 2)[:2]; bad = [not np.isfinite(m) for m in M]
+        if failed or cut: out.append(o | dict(status="fail" if failed else "cut", why=r["status"][:60], in_=1., ex=1. if len(pts) > 1 else None, mae_in=None, mae_ex=None, mse_in=1., mse_ex=1. if len(pts) > 1 else None)); continue
+        f, d = refit(r, X, y, pts) if r["method"] == "v2" else (formula(r["expr"], r["x0"], r["method"] == "bms" and r.get("shift", True), cols), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; S = [((f(Z) - t) ** 2).mean() / ((med - t) ** 2).mean() for Z, t in pts]; S = [v if np.isfinite(v) else 1. for v in S] + [None] * (2 - len(S)); two = len(M) > 1; M += [np.nan] * (2 - len(M)); base = (base * 2)[:2]; bad = [not np.isfinite(m) for m in M]
         if r.get("r2") is not None and not bad[0]: q = 1 - np.mean((f(pts[0][0]) - pts[0][1]) ** 2) / np.var(pts[0][1]); d["d_r2"] = abs(q - r["r2"]); assert s.startswith("srbench") or d["d_r2"] < 1e-5 * max(1, abs(q)), (s, c, k, r["method"], q, r["r2"])  # the runner's own R2 of the fitted model
-        out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b and (n == "in" or two)], in_=1. if bad[0] else M[0] / base[0], ex=None if not two else 1. if bad[1] else M[1] / base[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
+        out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b and (n == "in" or two)], in_=1. if bad[0] else M[0] / base[0], ex=None if not two else 1. if bad[1] else M[1] / base[1], mse_in=S[0], mse_ex=S[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
     return out
-def late(R): return [r | dict(method="v2_120", exact=False, status="fail", in_=1., ex=None if r["ex"] is None else 1.) if r["secs"] > 120 else r | dict(method="v2_120") for r in R if r["method"] == "v2"]  # v2 at the 120 s of the others
+def late(R): return [r | dict(method="v2_120", exact=False, status="fail", in_=1., mse_in=1., ex=None if r["ex"] is None else 1., mse_ex=None if r["ex"] is None else 1.) if r["secs"] > 120 else r | dict(method="v2_120") for r in R if r["method"] == "v2"]  # v2 at the 120 s of the others
 def cells(R):
     C = collections.defaultdict(list); out = []
     for r in R + late(R):
@@ -112,8 +114,8 @@ def cells(R):
     for (s, m), Q0 in C.items():
         for col in ("in", "ex"):
             Q = [r for r in Q0 if r["in_" if col == "in" else "ex"] is not None]
-            v = np.array([r["in_" if col == "in" else "ex"] for r in Q]); cut = np.array([r["status"] == "cut" for r in Q]); g = lambda v: dict(median=float(np.median(v)), capped_mean=float(np.minimum(v, 1).mean()), share_lt_01=float((v < .01).mean()), share_gt_1=float((v > 1).mean()))
-            out.append(dict(suite=s, method=m, column=col, n=len(Q), n_suite=SIZE.get(s, 17), n_fail=sum(r["status"] == "fail" or col in r.get("nonfinite", []) for r in Q), n_cut=int(cut.sum()), exact=None if Q[0]["exact"] is None else sum(r["exact"] for r in Q), src=Q[0]["src"], budget=Q[0]["budget"]) | g(v) | ({k + "_best": x for k, x in g(np.where(cut, 0, v)).items()} if cut.any() else {}))
+            v = np.array([r["in_" if col == "in" else "ex"] for r in Q]); cut = np.array([r["status"] == "cut" for r in Q]); w = np.array([r["mse_" + col] for r in Q]); g = lambda v, p="": {p + "median": float(np.median(v)), p + "capped_mean": float(np.minimum(v, 1).mean()), p + "share_lt_01": float((v < .01).mean()), p + "share_gt_1": float((v > 1).mean())}
+            out.append(dict(suite=s, method=m, column=col, n=len(Q), n_suite=SIZE.get(s, 17), n_fail=sum(r["status"] == "fail" or col in r.get("nonfinite", []) for r in Q), n_cut=int(cut.sum()), exact=None if Q[0]["exact"] is None else sum(r["exact"] for r in Q), src=Q[0]["src"], budget=Q[0]["budget"]) | g(v) | g(w, "mse_") | ({k + "_best": x for k, x in (g(np.where(cut, 0, v)) | g(np.where(cut, 0, w), "mse_")).items()} if cut.any() else {}))
     return out
 def g(x): return "0" if x == 0 else f"{x:.0e}".replace("e-0", "e-") if x < .001 else f"{x:.3f}" if x < 10 else f"{x:.0f}" if x < 1e4 else f"{x:.0e}"
 def table():
@@ -130,6 +132,7 @@ def table():
     for name, suites in (("suites", [s for s in S if ":" not in s]), ("random, by family (17 each)", [s for s in S if ":" in s])):
         if not suites: continue
         print(f"\n### {name}"); show("Exact recovery", suites, lambda s, m: "?" if D[s, m, 'in']['exact'] is None else f"{D[s, m, 'in']['exact']}/{D[s, m, 'in']['n']}"); show("In-range: median (% of runs < .01 / % > 1)", suites, lambda s, m: cell(D[s, m, "in"])); show("Extrapolation: median (% < .01 / % > 1)", suites, lambda s, m: cell(D[s, m, "ex"]))
+        show("Mean squared error / that of the median, in-range median / extrapolation median (capped means)", suites, lambda s, m: f"{g(D[s, m, 'in']['mse_median'])} / {g(D[s, m, 'ex']['mse_median'])} ({D[s, m, 'in']['mse_capped_mean']:.2f} / {D[s, m, 'ex']['mse_capped_mean']:.2f})")
         show("Capped mean, in-range / extrapolation; failed runs", suites, lambda s, m: f"{D[s, m, 'in']['capped_mean']:.2f} / {D[s, m, 'ex']['capped_mean']:.2f}; {D[s, m, 'in']['n_fail']}/{D[s, m, 'ex']['n_fail']}"); show("Same runs, in-range: v2 better / worse", suites, versus("in_")); show("Same runs, extrapolation: v2 better / worse", suites, versus("ex"))
     print("\nSources:", "; ".join(f"{s} {m}: {D[s, m, 'in']['src']}" + (f" {D[s, m, 'in']['budget']} s" if D[s, m, 'in']['budget'] else "") for s, m, c in D if c == "in" and ":" not in s))
 if __name__ == "__main__":

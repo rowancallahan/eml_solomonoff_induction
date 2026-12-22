@@ -11,6 +11,8 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **Error.** MAE against the noise-free truth (real data: the measured y), divided by the MAE of the constant median(y_train) on the same points. 0 = perfect, 1 = no better than a constant.
 
+**Squared error** (`mse_in`, `mse_ex`; real data `score_mse`): mean squared error divided by that of the training median on the same points; failures score 1. Same summaries, prefix `mse_`.
+
 **Failures.** Crash, timeout, out of memory, method not applicable (log fits with y <= 0), or any non-finite prediction in a column: score exactly 1 in that column, for every method. Counted (`n_fail`), never dropped.
 
 **Cell** (suite, method, column): median over runs; capped mean = mean of min(score, 1); share < 0.01; share > 1 (strictly, so a failure is not in it: read it with `n_fail`); n.
@@ -28,7 +30,7 @@ Definitions, written and committed before any error was computed. Later changes 
 - `operon`: only rows that store their Pareto front, final pick by `operon_pick.py` (description length at the noise sd estimated from the best front member, no truth used). Side columns from the same front: `operon_bic`, `operon_length`. `operon_old`: rows without a front, picked at a fixed noise sd of 1; do not read them as Operon's result.
 - `pysr` on classic, wide, autofe, odd, poisson and nguyen: only the reruns with sin / cos (grid-trig-pysr-a, -b). `pysr_old`: the earlier rows.
 - BMS's `gamma(z)` is shifted to gamma(z + 1) once, on evaluation; rows that already store the corrected form are not shifted.
-- SRBench (54 problems, seed 0, clean and 1% noise): the suite's test split without noise; extrapolation by the same rule, on the range of the sampled inputs. v2 there is an older code version, printed at 6 digits, and is named `v2_fbadc8b`.
+- SRBench (54 problems, seed 0, clean and 1% noise): the suite's test split without noise; extrapolation by the same rule, on the range of the sampled inputs. v2 there is an older code version, printed at 6 digits, and is named `v2_fbadc8b`; on the clean set its rows are the 600 s runs plus the runs already solved at 120 s.
 
 **Real data, second run** (`real_grid.py`): main budget 600 s, second view 120 s, both in seconds of the reference host (this host is 2.21 times slower), 12 GB. v2 has no budget setting and runs once; a fit over the budget is a failure. The first run (120 s of raw time, `src` = real_mae) is shown until its rows are replaced.
 
