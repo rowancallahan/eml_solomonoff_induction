@@ -1,7 +1,7 @@
 # Noise: exact recovery and calibration under realistic noise
 
 Branch `noise` (cut from graph-v2 05194ce, code fbadc8b). Sub-branches are `noise-<idea>` (git cannot hold `noise/<idea>` beside a branch `noise`).
-Harness: `noise_bench.py` (`jobs`, `srb`, `af`, `gap`, `rob`, `table`, `pack`). Rows: `results/noise_*.jsonl`. Frozen holdout untouched; VAL run once (below).
+Harness: `noise_bench.py` (`jobs`, `srb`, `af`, `gap`, `rob`, `table`, `pack`). Rows: `results/noise_*.jsonl`. Frozen holdout untouched; VAL not run.
 
 ## Diagnosis (fbadc8b)
 - SRBench 0.01 (srbench rows): 19/54 solved at noise 0, 7 at 0.01. Of the 14 lost: 10 have the exact structure but unsnapped coefficients / a spurious intercept

@@ -1,5 +1,5 @@
 """Noise workstream harness (notes/noise.md). Runs in a code directory (a worktree of noise/<idea>); every job is one process with a wall cap.
-usage: python noise_bench.py jobs SET OUT | xargs -P 4 -I{} sh -c '{}'     SET in sur (surrogate), srb54, autofe200, val; rows -> OUT/*.jsonl
+usage: python noise_bench.py jobs SET OUT | xargs -P 4 -I{} sh -c '{}'     SET in sur (surrogate), srb54, autofe, sanity, classic, wide; rows -> OUT/*.jsonl
        python noise_bench.py srb NAME NOISE | af TRUTH P N SNR SEED          one row
        python noise_bench.py table DIR [DIR ...]                             variants side by side
 srb = SRBench protocol of branch srbench (PMLB, 1000 rows, 75/25, y += noise rms(y) z, 120 s, solved = sympy criterion at 3 decimals, domain-rule fit).
@@ -71,7 +71,6 @@ def jobs(SET, out):
     if SET == "sanity": B("bench_unified.py", "sanity", range(80), 80)
     if SET == "classic": B("bench_unified.py", "classic", range(240), 240)
     if SET == "wide": B("bench_suites.py", "wide", range(108), 108)
-    if SET == "val": R("rand", range(900000, 900200), 300); R("classic", range(900000, 900100), 300)
     print("\n".join(J))
 
 def rows(d): return [json.loads(l) for f in (sorted(glob.glob(f"{d}/*.jsonl")) if os.path.isdir(d) else [d]) for l in open(f) if l.strip()]  # a job directory or its concatenation
