@@ -1,3 +1,4 @@
 {"utc": "2026-12-22T05:20:20Z", "host_factor": 1.69, "seconds": 34.3, "reference": 20.3, "load": "3 BMS fits + calibration", "covers": "all rows of grid_bms_fair_term and grid_bms_random: same container (up since 03:14 UTC, no restart); measured once, after the main runs, during the 3 crash reruns"}
 {"utc": "2026-12-22T05:25:58Z", "host_factor": 1.564, "seconds": [32.9, 31.6, 30.7, 31.9], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 1 to the next entry"}
 {"utc": "2026-12-22T06:29:41Z", "host_factor": 1.86, "seconds": [36.3, 38.1, 37.4, 38.8], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 17 to the next entry"}
+{"utc": "2026-12-22T07:45:12Z", "host_factor": 1.499, "seconds": [32.3, 30.6, 28.4, 30.3], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 33 to the next entry"}
