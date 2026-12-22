@@ -70,7 +70,7 @@ def m_bms(X, y, s):
     sys.path[:0] = [BMS_DIR, BMS_DIR + "/Prior"]; from bms import BMS
     p = X.shape[1]; cols = [f"x{j + 1}" for j in range(p)]; npar = {1: 10, 2: 10, 3: 3, 4: 8, 5: 10, 6: 10, 7: 10, 8: 10, 9: 9}[p]
     b = BMS(pd.DataFrame(X, columns=cols), pd.Series(y), npar=npar, seed=0, quiet=True); b.sample(max_time=BUDGET, quiet=True)
-    t = b.mdl_model; loc = dict(zip(cols, s)) | {k: sp.Float(v) for k, v in list(t.par_values.values())[0].items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma)
+    t = b.mdl_model; loc = dict(zip(cols, s)) | {k: sp.Float(v) for k, v in list(t.par_values.values())[0].items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1))
     return sp.sympify(t.pr(show_pow=True), locals=loc), lambda Xt: np.asarray(t.predict(pd.DataFrame(Xt, columns=cols)), float)
 
 def m_gplearn(X, y, s):
