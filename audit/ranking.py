@@ -5,7 +5,7 @@ def rank(f):
     D = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in map(json.loads, open(f)):
         if r["method"] in ("v2", "v2_new"): continue  # history: our one column is "combined" on every suite (decided before classic, wide, new_forms, poisson)
-        if r["complete"] and not r["suite"].startswith("random_"): D[r["suite"] + (" 600 s" if r["method"].endswith("_600") else "")][r["right_120s"] if r["method"] in V else r["right"]].append(r["method"])
+        if r["complete"] and not r["suite"].startswith("random_"): D[r["suite"] + (" 600 s" if "_600" in r["method"] else "")][r["right_120s"] if r["method"] in V else r["right"]].append(r["method"])
     return {s: [(n, sorted(d[n])) for n in sorted(d, reverse=True)[:3]] for s, d in D.items()}
 A = rank(P); B = rank(sys.argv[1]) if len(sys.argv) > 1 else {}
 for s in A:

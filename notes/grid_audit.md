@@ -207,12 +207,14 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 |---|---|---|---|---|---|---|
 | autofe | pysr | 21 of 21 | 13 | 15 | 19 | 16 |
 | classic | pysr | 240 of 240 | 175 | 186 | 187 | 209 |
+| fair_term | pysr | 120 of 120 | 58 | 60 | 60 | 47 |
 | new_forms | pysr | 210 of 210 | 140 | 154 | 156 | 162 |
 | nguyen | pysr | 36 of 36 | 22 | 25 | 33 | 10 |
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
+| srbench1 | pysr_600 | 52 of 54 | 31 | 31 | 0 | 21 |
 | wide | pysr | 108 of 108 | 75 | 70 | 93 | 96 |
 
 - The length rule is not always better: on wide it loses 2 rows that the default gets right. So "already exact, no front" must not be counted as exact for `pysr_pick`.
@@ -237,7 +239,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | suite (n) | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|---|
 | new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 105 / 4 / 1 of 143 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
-| fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 66 / 0 / 0 | 57 / 0 / 0 | none yet | 54 / 1 / 5 | 43 / 0 / 2 | 12 / 0 / 4 | 0 / 0 / 0 |
+| fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 66 / 0 / 0 | 58 / 0 / 0 | 60 / 1 / 0 | 54 / 1 / 5 | 43 / 0 / 2 | 12 / 0 / 4 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 54 / 0 / 0 | 25 / 0 / 13 | 31 / 0 / 9 | 25 / 3 / 17 | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 5 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 12 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | 7 / 0 / 0 |
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
@@ -251,9 +253,11 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
-| pysr_600 | 41 / 4 / 1 | 39 | 29 / 3 / 0 of 49 | 25 |
+| v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
+| pysr_600 | 41 / 4 / 1 | 39 | 31 / 3 / 0 of 52 | 27 |
+| pysr_600_pick | none yet | - | 31 / 6 / 0 of 52 | 27 |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 | 20 | 14 / 3 / 1 of 24 | 14 |
+| bms_600 | 28 / 4 / 2 | 20 | 14 / 3 / 1 of 25 | 14 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -270,6 +274,12 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 **Incomplete columns that could change a row:** classic operon: 125 of 141, v2 on the same cases 130.
 
+
+## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
+`v2_new_600` in the tables. Same rows and noise draw as the packages (loader code is the same).
+- Our grade: 31 of 54 right, 3 nearly; the same 31 as the runner's "exact structure". On the 52 problems PySR has: 31 and 31 (7:7). On the 25 BMS has: 16 and 14 (3:1). Both level. Operon has no 600 s run at 1% noise.
+- **Official check: 10 for ours, 27 for PySR on the same 52.** The check wants constants right to 3 decimals. We fit a coefficient to every term, so noise moves it (`-0.999 x1 x2`); PySR's default pick often has no constant there at all. That is a real difference in the answer, so show the official count next to ours.
+- Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
@@ -313,12 +323,14 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | classic | v2_new | sissopp | ahead (165:3, p 0) | level (-0.017 [-0.044, 0.0043]) | ahead (-0.2 [-0.29, -0.11]) |
 | fair_term | combined | bms | ahead (28:5, p 0.0065) | ahead (-0.0093 [-0.021, -0.00095]) | ahead (-0.07 [-0.14, -0.016]) |
 | fair_term | combined | operon | level (18:6, p 0.11) | level (1e-06 [-0.00024, 0.00025]) | level (-0.0064 [-0.022, 0.0039]) |
-| fair_term | combined | pysr | level (14:5, p 0.15) | ahead (-0.014 [-0.034, -0.0015]) | ahead (-0.053 [-0.1, -0.016]) |
+| fair_term | combined | pysr | level (13:5, p 0.21) | ahead (-0.014 [-0.034, -0.0015]) | ahead (-0.053 [-0.1, -0.016]) |
+| fair_term | combined | pysr_pick | level (13:7, p 0.4) | - | - |
 | fair_term | combined | sissopp | ahead (55:1, p 0) | ahead (-0.0055 [-0.01, -0.0017]) | ahead (-0.12 [-0.22, -0.036]) |
 | fair_term | combined | v2_new | ahead (19:0, p 0.00049) | level (-0.00023 [-0.00078, 0.00013]) | ahead (-0.036 [-0.087, -0.00096]) |
 | fair_term | v2_new | bms | level (18:14, p 0.7) | ahead (-0.009 [-0.021, -0.00097]) | level (-0.034 [-0.089, 0.015]) |
 | fair_term | v2_new | operon | level (7:14, p 0.35) | level (0.00023 [-0.00012, 0.00074]) | level (0.03 [-0.011, 0.084]) |
-| fair_term | v2_new | pysr | level (9:19, p 0.23) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
+| fair_term | v2_new | pysr | level (8:19, p 0.18) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
+| fair_term | v2_new | pysr_pick | level (8:21, p 0.12) | - | - |
 | fair_term | v2_new | sissopp | ahead (37:2, p 2e-05) | ahead (-0.0053 [-0.0098, -0.0017]) | ahead (-0.084 [-0.18, -0.0034]) |
 | linreg | combined | bms | ahead (51:0, p 0) | - | - |
 | linreg | combined | operon | ahead (34:1, p 0) | - | - |

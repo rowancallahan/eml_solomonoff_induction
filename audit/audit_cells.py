@@ -141,7 +141,11 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
         if f"results/grid_pysr_{s}.jsonl" in has("grid-pysr-a") and len(Q := show("grid-pysr-a", f"grid_pysr_{s}")) == 54:
             for r in Q: yield_ += [("pysr", s, r["case"], r | dict(model=r["expr"]), f"grid-pysr-a:grid_pysr_{s}")] + [("pysr_pick", s, r["case"], r, f"grid-pysr-a:grid_pysr_{s}")] * bool(r["front"])  # "model": the default pick is in the data's column names, the front in x1, x2, ...
     for m, s, c, q, w in yield_: yield m, s, c, 0, q, w
-    for (m, s, c), (r, w) in L.items(): yield m, s, c, 0, r, w
+    for (m, s, c), (r, w) in L.items():
+        yield m, s, c, 0, r, w
+        if m == "pysr_600" and (r.get("info") or {}).get("front"): yield "pysr_600_pick", s, c, 0, {k: v for k, v in r.items() if k != "model"} | dict(front=r["info"]["front"]), w
+    if "results/srb54_noise1_0de6748.jsonl" in has("noise"):  # history: the version of v2_new at 600 s, 1% noise
+        for r in show("noise", "srb54_noise1_0de6748"): yield "v2_new_600", "srbench1", r["problem"], 0, r | dict(model=r["equation"], expr=r["equation"], exact=r["strict"], solved=r["strict"]), "noise:srb54_noise1_0de6748"
 def one(m, s, c, k, r, w):
     print(m, s, c, k, file=sys.stderr, flush=True) if os.environ.get("V") else None
     out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg("v2" if m in ("v2_new", "combined") else m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
