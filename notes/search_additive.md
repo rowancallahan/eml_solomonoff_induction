@@ -1,0 +1,76 @@
+# Search misses next to a linear term (branch `search-additive`)
+
+Base: v2 = 7f6ec0d. Only proposals change; prior and evidence are untouched. All numbers: domain rule, strict.
+A "search miss" = the truth scores higher than the returned MAP (`rand_diag.py`).
+
+## Cause
+On all 16 search misses of `fair_term` that I probed, the true root was **not in the proposal pool**. Two reasons:
+1. The screen ranks library trees by their *marginal* correlation with the residual after one column. `x1 x2^2` is itself correlated with x1, so next to `b x1` it ranks 160-457 among the trees; by *partial* correlation it ranks 1.
+2. Most other truths (`x1 x2/(x3 x4^2)`, `sqrt(x1^3/x2)`, `x1^2 sin(c x2)/x3`) are not in the shallow library at all. They are `x_j^a` times a tree that is.
+
+## The change (graph_eml.py +17 / -2 lines)
+- `factors`: score `x_j^a * T` and `T / x_j^a` (a = 1, 2, 3) for every library tree T, with an intercept and a linear term in **every** input projected out. The best 60 products join the pool. The slope of the linear term never has to be guessed. Cost: one matrix product per library chunk and factor.
+- `library`: adds `exp(c * T)` with the usual rate grid for constant-free depth-1 trees T and squares of pairs (decays, normal densities). They are not class representatives, so the target is the same.
+- The pool is fixed before the chains start, so every Hastings ratio is unchanged. `kernelcheck`, `mixcheck` (largest share difference .018) and `deepcheck` pass.
+
+## Variants (fair_term, noise seed 0, 40 runs, development)
+| variant | change | strict | gained | lost | time vs v2 | verdict |
+|---|---|---|---|---|---|---|
+| v2 | | 16 | | | 1 | |
+| A | monomials x_i^a x_j^b x_k^c (-2..3, at most 3 inputs) in the pool, old screen | 17 | 1 | 0 | 1.42 | dropped: the screen discards most of them |
+| A2 | A + a second screen by partial correlation (best pair with one of 50 columns) | 19 | 3 | 0 | 2.15 | dropped: slower, fewer gains than B |
+| B | factor screen | 21 | 5 | 0 | 1.37 | kept |
+| **B2** | B + `exp(c * T)` entries | **22** | **6** | **0** | 1.45 | **frozen** |
+| C | B2 + monomials (A) | 22 | 6 | 0 | 1.38 | dropped: same runs recovered as B2, more code |
+
+Idea B as briefed (fit the linear part, then exp-of-sum on the residual) was not built in that form: the slope fitted without the product is biased, and the log needs a positive residual. Projecting the linear terms out avoids both.
+Times are the generating-noise fit; v2's times come from another machine, so the ratios are rough. The paired table below has same-machine times.
+
+## Check: fair_term, all seeds (code frozen before seeds 1-2 were run)
+| | n | v2 | new | gained | lost |
+|---|---|---|---|---|---|
+| seed 0 (development) | 40 | 16 | 22 | 6 | 0 |
+| **seeds 1-2 (check)** | 80 | **31** | **44** | 13 | 0 |
+| laws v2 recovers alone through the exp top | 44 | 10 | 21 | | |
+| laws v2 recovers alone through the linear top | 58 | 37 | 44 | | |
+
+| misses, all 120 runs | search | prior | likelihood |
+|---|---|---|---|
+| v2 | 32 | 9 | 32 |
+| new | 11 | 16 | 27 |
+
+- All 19 gains come from the search misses. Three former search misses are now prior misses: a better formula than v2's was found, and it is not the truth.
+- **Seeds 1-2 are not fully held out.** Before the freeze I looked at why v2 misses them: pool membership and factor-screen ranks on runs 7, 17, 25, 44, 52, 67, and library membership on all of v2's search misses. The code was never run end to end on them first. 5 of the 13 gains are runs whose factor-screen rank I had seen; the other 8 (16, 26, 46, 47, 49, 53, 70, 100) are not.
+- MAP lp: higher in 41 runs, lower in 5 (by 1.1 to 6.4 nats), none of the five recovered by v2. Planck seed 1 is one gain with a MAP 2 nats *below* v2's: luck, not better search.
+- Search misses left: Gaussian 2 (the fixed starts miss the optimum), normal density 2, Planck 2, half-life 1, competitive inhibition 3, Bateman 1 (new).
+- The variant was selected on the 40 classic laws with noise seed 0. Seeds 1-2 are the same laws, so this checks the noise, not new formulas. `new_forms` was not run.
+
+## Common comparison draws (once; both arms on this machine, 4 in parallel, 300 s / 4.5 GB)
+| | n | v2 | new | gained | lost | over budget v2 / new | median s v2 / new |
+|---|---|---|---|---|---|---|---|
+| sim_rand 1,000-1,109 | 110 | 48 | 49 | 2 | 1 | 25 / 25 | 14.3 / 17.6 |
+| rand_classic 61,000-61,049 | 50 | 18 | 22 | 4 | 0 | 6 / 7 | 25.0 / 28.8 |
+| all | 160 | 66 | 71 | 6 | 1 | 31 / 32 | |
+
+- 6 vs 1 discordant: two-sided sign test p = .125. The gain on random draws is not established.
+- Little to win: of the 89 finished well-specified draws v2 has 5 search misses, the new code 3.
+- Seconds: the reported fit, draws both arms finished. v2 gives the same formula as the v2 rows of branch `search` on all 83 sim_rand draws finished in both.
+- Lost: 1007 (`sin(c x21)` found as `cos(c + x21)`, .4 nats higher).
+- Two Poisson-fit draws with negative-binomial noise at N = 50 end 17 and 32 nats lower (61035, 61027); both are misses in both arms.
+- **Freeze broken once**: `factors` crashed on 1023 (p > 12, no input in the shallow model). A guard that acts only in that case was added and that draw rerun; it is a miss in both arms.
+
+## No regression
+| suite | n | v2 | new |
+|---|---|---|---|
+| sanity | 80 | 80 | 80 |
+| odd | 16 | 15 | 15 |
+| classic | 240 | 209 | 213 |
+
+Classic: 6 gained (Planck 4, competitive inhibition 2), 2 lost (logistic 5% seed 0, where a wrong formula scores 3.7 nats higher; relativistic 1% seed 0, a search loss of .3 nats). **Two of the four Planck gains have a MAP 2-4 nats below v2's** (1% seed 1, 5% seed 1): v2 had found a better-scoring wrong formula that the new search misses. MAP lp higher in 43 runs, lower in 9. Median time 20.4 -> 25.2 s (v2 on another machine).
+
+## Known gaps
+- `x_j^a / T` is not among the products, so `(x1/(x2 x3))^2` is not built (seen on draw 1050 after the freeze; not tuned on).
+- Only one power is multiplied on. The MAP often uses a slightly dearer encoding (`sqrt(x1/x2) x1` for `sqrt(x1^3/x2)`, about 1.5 nats).
+- For p > 12 the screen only sees the inputs the shallow stage kept.
+
+Rows: `results/search_additive_{variants,fair_term,fair_term_diag,common,common_v2,checks,sanity,odd,classic}.jsonl`. In `fair_term`, 37 of the 40 seed-0 rows are from B2 before it was shortened; the 3 rerun with the final code gave the same formula and lp.
