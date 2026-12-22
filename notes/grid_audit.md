@@ -324,6 +324,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - Official passes that are not the law: clean feynman_test_1, feynman_test_20; 1% feynman_test_1, feynman_I_50_26. Without them combined has 29 and 9.
 - Without the five problems whose laws were used for tuning, all strict verdicts stay the same.
 - 600 s does not help combined on clean data: 33 at both times.
+- Errors (capped relative MSE, difference combined minus rival, 95% interval). Against PySR default: in range level on both levels; extrapolation clean BEHIND (+0.065 [0.006, 0.138]), 1% level (+0.022 [-0.035, 0.088]). Against pysr_pick: level on all four. Against BMS: ahead in range on both levels and in extrapolation at 1%; clean extrapolation level.
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
@@ -574,19 +575,19 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | v2_new | sissopp | ahead (6:0, p 0.031) | ahead (-0.98 [-1, -0.95]) | ahead (-0.87 [-1, -0.65]) |
 | random:p>=50,N=200 | v2_new | sissopp | ahead (12:0, p 0.00049) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
 | random:p>=50,N=1000 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
-| srbench0 | combined | bms | ahead (12:2, p 0.013) | - | - |
+| srbench0 | combined | bms | ahead (12:2, p 0.013) | ahead (-0.042 [-0.071, -0.018]) | level (-0.11 [-0.23, 0.0039]) |
 | srbench0 | combined | operon | level (13:5, p 0.096) | - | - |
-| srbench0 | combined | pysr | level (5:9, p 0.42) | - | - |
-| srbench0 | combined | pysr_pick | level (6:9, p 0.61) | - | - |
+| srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
+| srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
 | srbench0 | combined | sissopp | ahead (20:0, p 0) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | v2_600 | pysr_600 | level (4:11, p 0.12) | - | - |
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | combined_600 | pysr_600 | level (5:12, p 0.14) | - | - |
-| srbench1 | combined | bms | ahead (8:1, p 0.039) | - | - |
+| srbench1 | combined | bms | ahead (8:1, p 0.039) | ahead (-0.037 [-0.062, -0.017]) | ahead (-0.13 [-0.25, -0.025]) |
 | srbench1 | combined | operon | level (11:5, p 0.21) | - | - |
-| srbench1 | combined | pysr | level (5:7, p 0.77) | - | - |
-| srbench1 | combined | pysr_pick | level (5:8, p 0.58) | - | - |
+| srbench1 | combined | pysr | level (5:7, p 0.77) | level (0.00056 [-0.00064, 0.0021]) | level (0.022 [-0.035, 0.088]) |
+| srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |
 | srbench1 | combined | sissopp | ahead (20:1, p 2e-05) | - | - |
 | srbench1 | v2_new_600 | bms_600 | level (7:4, p 0.55) | - | - |
 | srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
