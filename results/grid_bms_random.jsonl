@@ -1,0 +1,2 @@
+{"suite": "random", "case": "rand_classic", "seed": 50000, "method": "bms", "budget": 120, "exact": false, "secs": 122.1, "maxerr": 0.05149418715175255, "expr": "(x1*x2/x3 + 6.35025290472151)**1.41465797704594/x3**(0.220306185553737*x1)", "status": "ok"}
+{"suite": "random", "case": "rand_classic", "seed": 50002, "method": "bms", "budget": 120, "exact": false, "secs": 122.1, "maxerr": 0.0007736465920656702, "expr": "(x1 + 2.71694636099963)*log(7.52660117191608/(x1 + 0.363977483168453))", "status": "ok"}

@@ -1,0 +1,2 @@
+{"suite": "fair_term", "case": "gravity G m1 m2/r^2", "seed": 0, "method": "bms", "budget": 120, "exact": true, "secs": 122.2, "maxerr": 1.3026985450364975e-16, "expr": "6.62955427810986*x1*x2/x3**2 + 16.2592857013669*x1", "status": "ok"}
+{"suite": "fair_term", "case": "gravity G m1 m2/r^2", "seed": 1, "method": "bms", "budget": 120, "exact": true, "secs": 122.3, "maxerr": 2.655554061958979e-16, "expr": "16.2430169227319*x1*(-0.402980428754622*x2/(0.0216486437233129 - x3) + x3)/x3", "status": "ok"}
