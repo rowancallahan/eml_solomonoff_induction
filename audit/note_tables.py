@@ -13,12 +13,15 @@ cut("| method | clean: right / nearly", "\n\n- The official", "| method | clean:
 cut("| suite | method | rows | default pick |", "\n\n- The length", "| suite | method | rows | default pick | length rule | front | v2 at 120 s |\n|---|---|---|---|---|---|---|\n" + "\n".join(f"| {s} | {m[:-5]} | {len(q)} of {C[s, m]['n_full']} | {right({k: D[s, m[:-5]][k] for k in q})} | {right(q)} | {front(q)} | {v2(s, q)} |" for (s, m), q in D.items() if m.endswith("_pick")))
 part = [(s, m) for s in S for m in ("operon", "pysr", "bms") if (s, m) in C and not C[s, m]["complete"]]
 cut("**Incomplete columns that could change a row:**", "\n", "**Incomplete columns that could change a row:** " + ("; ".join(f"{s} {m}: {right(D[s, m])} of {len(D[s, m])}, v2 on the same cases {v2(s, D[s, m])}" for s, m in part) or "none") + ".")
-from math import comb
-ok = lambda r: r["right"] and (r["method"] not in ("v2", "v2_new") or r["secs"] <= 121)
-def pair(s, m):  # cases that only v2_new / only m solves; two-sided sign test
-    a = sum(ok(D[s, "v2_new"][k]) and not ok(r) for k, r in D[s, m].items()); b = sum(ok(r) and not ok(D[s, "v2_new"][k]) for k, r in D[s, m].items()); n = a + b; return a, b, min(1, 2 * sum(comb(n, i) for i in range(min(a, b) + 1)) / 2 ** n)
-R = [(s, m, ok_n, right(D[s, m]), *pair(s, m)) for s in S for m in ("pysr", "pysr_pick", "operon", "bms") if (s, m) in C and C[s, m]["complete"] for ok_n in [sum(map(ok, D[s, "v2_new"].values()))]]
-T = "## Is a lead real? Same cases, v2_new at 120 s against each complete rival\nSign test on the cases that only one of the two solves. The seeds of one law are not independent, so the p-values are too small: read p > 0.01 as no clear difference. On an incomplete v2_new column some rows are copies of v2.\n\n| suite | rival | v2_new right | rival right | only v2_new | only rival | p | reading |\n|---|---|---|---|---|---|---|---|\n" + "\n".join(f"| {s} | {m} | {x} | {y} | {a} | {b} | {q:.2g} | {'no clear difference' if q > .01 else 'v2_new ahead' if a > b else 'rival ahead'} |" for s, m, x, y, a, b, q in R) + "\n"
-if "## Is a lead real?" in t: cut("## Is a lead real?", "\n## Host speed", T)
-else: t = t.replace("\n## Host speed\n", "\n" + T + "\n## Host speed\n", 1)
+L = [json.loads(l) for l in open(f"{H}/results/audit_leads.jsonl")]; K = ("pysr", "pysr_pick", "operon", "bms", "sissopp"); X = {(r["suite"], r["method"], r["rival"], r["measure"]): r for r in L}
+def lead(s, a, b, c): r = X.get((s, a, b, c)); return "-" if not r else f"{r['verdict']} ({r['wins']}:{r['losses']}, p {r['p']:.2g})" if c == "right" else f"{r['verdict']} ({r['diff']:.2g} [{r['lo']:.2g}, {r['hi']:.2g}])"
+P = [(s, a, b) for s, a, b in dict.fromkeys((r["suite"], r["method"], r["rival"]) for r in L) if a in ("v2_new", "v2_600") and b.split("_600")[0] in K]
+T = """## Is a lead real?
+`results/audit_leads.jsonl` (`audit/leads.py`), all rivals. Rule fixed before the first run, the same for every suite and not to be changed: the law is the independent unit, not the seed. Right answers: exact sign-flip test over laws, ahead / behind if p < 0.05. Squared error (capped at 1): 95% bootstrap interval over laws. Otherwise "level"; "unknown" if equations cut in storage could change the verdict.
+Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), odd and poisson (8) are marked `few_laws`: the bootstrap interval is too narrow there, and a sign-flip test on 5 laws or fewer that differ can never reach p < 0.05. Columns with an old setup are included and marked (`setup`).
+
+| suite | ours | rival | right (wins:losses) | squared error in range | squared error, extrapolation |
+|---|---|---|---|---|---|
+""" + "\n".join(f"| {s} | {a} | {b} | " + " | ".join(lead(s, a, b, c) for c in ("right", "mse_in", "mse_ex")) + " |" for s, a, b in P) + "\n"
+cut("## Is a lead real?", "\n## Host speed", T)
 open(p, "w").write(t); print("incomplete:", part)

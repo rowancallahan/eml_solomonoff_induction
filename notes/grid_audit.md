@@ -243,7 +243,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 36 / 1 / 9 of 50 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 104 / 0 / 0 of 150 | 76 / 3 / 3 of 88 | 167 / 5 / 3 | none yet | none yet |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 104 / 0 / 0 of 150 | 76 / 3 / 3 of 88 | 167 / 5 / 3 | 47 / 0 / 30 | 24 / 0 / 12 |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
@@ -270,38 +270,53 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 **Incomplete columns that could change a row:** new_forms bms: 118 of 194, v2 on the same cases 146; classic operon: 76 of 88, v2 on the same cases 80.
 
 
-## Is a lead real? Same cases, v2_new at 120 s against each complete rival
-Sign test on the cases that only one of the two solves. The seeds of one law are not independent, so the p-values are too small: read p > 0.01 as no clear difference. On an incomplete v2_new column some rows are copies of v2.
+## Is a lead real?
+`results/audit_leads.jsonl` (`audit/leads.py`), all rivals. Rule fixed before the first run, the same for every suite and not to be changed: the law is the independent unit, not the seed. Right answers: exact sign-flip test over laws, ahead / behind if p < 0.05. Squared error (capped at 1): 95% bootstrap interval over laws. Otherwise "level"; "unknown" if equations cut in storage could change the verdict.
+Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), odd and poisson (8) are marked `few_laws`: the bootstrap interval is too narrow there, and a sign-flip test on 5 laws or fewer that differ can never reach p < 0.05. Columns with an old setup are included and marked (`setup`).
 
-| suite | rival | v2_new right | rival right | only v2_new | only rival | p | reading |
-|---|---|---|---|---|---|---|---|
-| new_forms | pysr | 162 | 139 | 42 | 19 | 0.0044 | v2_new ahead |
-| new_forms | operon | 162 | 165 | 23 | 26 | 0.78 | no clear difference |
-| fair_term | pysr | 47 | 57 | 9 | 19 | 0.087 | no clear difference |
-| fair_term | operon | 47 | 54 | 7 | 14 | 0.19 | no clear difference |
-| fair_term | bms | 47 | 43 | 18 | 14 | 0.6 | no clear difference |
-| random | pysr | 50 | 24 | 30 | 4 | 6.2e-06 | v2_new ahead |
-| random | bms | 50 | 29 | 26 | 5 | 0.00019 | v2_new ahead |
-| nguyen | pysr | 10 | 22 | 3 | 15 | 0.0075 | rival ahead |
-| nguyen | pysr_pick | 10 | 25 | 1 | 16 | 0.00027 | rival ahead |
-| nguyen | operon | 10 | 11 | 1 | 2 | 1 | no clear difference |
-| nguyen | bms | 10 | 12 | 4 | 6 | 0.75 | no clear difference |
-| odd | pysr | 15 | 9 | 7 | 1 | 0.07 | no clear difference |
-| odd | pysr_pick | 15 | 15 | 1 | 1 | 1 | no clear difference |
-| odd | operon | 15 | 16 | 0 | 1 | 1 | no clear difference |
-| odd | bms | 15 | 11 | 5 | 1 | 0.22 | no clear difference |
-| autofe | pysr | 18 | 13 | 5 | 0 | 0.062 | no clear difference |
-| autofe | pysr_pick | 18 | 15 | 3 | 0 | 0.25 | no clear difference |
-| autofe | operon | 18 | 13 | 6 | 1 | 0.12 | no clear difference |
-| autofe | bms | 18 | 10 | 8 | 0 | 0.0078 | v2_new ahead |
-| poisson | pysr | 19 | 0 | 19 | 0 | 3.8e-06 | v2_new ahead |
-| poisson | pysr_pick | 19 | 7 | 12 | 0 | 0.00049 | v2_new ahead |
-| poisson | operon | 19 | 17 | 7 | 5 | 0.77 | no clear difference |
-| poisson | bms | 19 | 11 | 9 | 1 | 0.021 | no clear difference |
-| wide | pysr | 96 | 75 | 25 | 4 | 0.0001 | v2_new ahead |
-| wide | bms | 96 | 84 | 15 | 3 | 0.0075 | v2_new ahead |
-| classic | pysr | 209 | 176 | 39 | 6 | 5.4e-07 | v2_new ahead |
-| classic | bms | 209 | 167 | 51 | 9 | 3.1e-08 | v2_new ahead |
+| suite | ours | rival | right (wins:losses) | squared error in range | squared error, extrapolation |
+|---|---|---|---|---|---|
+| autofe | v2_new | bms | level (8:0, p 0.12) | ahead (-0.05 [-0.15, -0.00016]) | ahead (-0.076 [-0.17, -0.003]) |
+| autofe | v2_new | operon | level (6:1, p 0.5) | ahead (-0.0027 [-0.0081, -5e-06]) | level (-0.0022 [-0.0052, 0.00027]) |
+| autofe | v2_new | pysr | level (5:0, p 0.25) | ahead (-0.00067 [-0.0012, -0.00021]) | ahead (-0.0084 [-0.016, -0.0012]) |
+| autofe | v2_new | pysr_pick | level (3:0, p 1) | - | - |
+| autofe | v2_new | sissopp | ahead (16:0, p 0.031) | ahead (-0.004 [-0.011, -0.00012]) | level (-0.0055 [-0.017, 0.00051]) |
+| classic | v2_new | bms | ahead (51:9, p 0.0021) | - | - |
+| classic | v2_new | pysr | ahead (39:6, p 0.0027) | level (0.0032 [-0.0015, 0.012]) | ahead (-0.027 [-0.061, -0.0025]) |
+| classic | v2_new | sissopp | ahead (165:3, p 0) | level (-0.017 [-0.044, 0.0043]) | ahead (-0.2 [-0.29, -0.11]) |
+| fair_term | v2_new | bms | level (18:14, p 0.7) | ahead (-0.009 [-0.021, -0.00097]) | level (-0.034 [-0.089, 0.015]) |
+| fair_term | v2_new | operon | level (7:14, p 0.35) | level (0.00023 [-0.00012, 0.00074]) | level (0.03 [-0.011, 0.084]) |
+| fair_term | v2_new | pysr | level (9:19, p 0.23) | ahead (-0.014 [-0.035, -0.0016]) | level (-0.018 [-0.079, 0.041]) |
+| fair_term | v2_new | sissopp | ahead (34:3, p 3e-05) | - | - |
+| new_forms | v2_new | operon | level (23:26, p 0.88) | - | - |
+| new_forms | v2_new | pysr | level (42:19, p 0.14) | level (-0.00042 [-0.0011, 0.0002]) | level (-0.023 [-0.1, 0.045]) |
+| new_forms | v2_new | sissopp | ahead (129:4, p 0) | - | - |
+| nguyen | v2_new | bms | level (4:6, p 0.75) | level (-0.00016 [-0.0015, 0.00068]) | level (-0.082 [-0.3, 0.11]) |
+| nguyen | v2_new | operon | level (1:2, p 1) | behind (0.00045 [0.00016, 0.00077]) | behind (0.14 [0.024, 0.28]) |
+| nguyen | v2_new | pysr | level (3:15, p 0.1) | behind (0.00042 [9.8e-05, 0.00076]) | level (0.076 [-0.1, 0.29]) |
+| nguyen | v2_new | pysr_pick | behind (1:16, p 0.031) | - | - |
+| nguyen | v2_new | sissopp | level (7:0, p 0.25) | - | - |
+| odd | v2_new | bms | level (5:1, p 0.38) | ahead (-0.016 [-0.038, -0.0006]) | ahead (-0.069 [-0.2, -0.0012]) |
+| odd | v2_new | operon | level (0:1, p 1) | level (0 [-1e-06, 2e-06]) | level (3.7e-05 [-0, 8.4e-05]) |
+| odd | v2_new | pysr | level (7:1, p 0.25) | ahead (-0.0021 [-0.0049, -0.0003]) | level (-0.00075 [-0.0018, 8.9e-05]) |
+| odd | v2_new | pysr_pick | level (1:1, p 1) | - | - |
+| odd | v2_new | sissopp | ahead (14:0, p 0.0078) | ahead (-0.0019 [-0.0048, -0.00023]) | ahead (-0.027 [-0.066, -0.00034]) |
+| poisson | v2_new | bms | level (9:1, p 0.12) | ahead (-0.056 [-0.095, -0.017]) | level (-0.11 [-0.28, 0.07]) |
+| poisson | v2_new | operon | level (7:5, p 0.84) | ahead (-0.041 [-0.072, -0.001]) | level (-0.12 [-0.41, 0.13]) |
+| poisson | v2_new | pysr | ahead (19:0, p 0.031) | ahead (-0.29 [-0.32, -0.26]) | level (-0.24 [-0.5, 0.019]) |
+| poisson | v2_new | pysr_pick | ahead (12:0, p 0.031) | - | - |
+| poisson | v2_new | sissopp | ahead (18:0, p 0.031) | - | - |
+| random | v2_new | bms | ahead (26:5, p 0.00019) | ahead (-0.061 [-0.099, -0.025]) | ahead (-0.15 [-0.22, -0.084]) |
+| random | v2_new | pysr | ahead (30:4, p 1e-05) | level (-0.028 [-0.063, 0.004]) | ahead (-0.14 [-0.21, -0.071]) |
+| random | v2_new | sissopp | ahead (41:4, p 0) | ahead (-0.41 [-0.51, -0.31]) | ahead (-0.45 [-0.54, -0.35]) |
+| srbench0 | v2_600 | bms_600 | level (9:4, p 0.27) | - | - |
+| srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | v2_600 | pysr_600 | level (3:11, p 0.057) | - | - |
+| wide | v2_new | bms | level (15:3, p 0.14) | level (0.00085 [-0.00039, 0.003]) | level (-0.004 [-0.012, 0.00078]) |
+| wide | v2_new | pysr | ahead (25:4, p 0.0044) | ahead (-0.0017 [-0.0042, -6e-05]) | level (0.0054 [-0.0028, 0.017]) |
+| wide | v2_new | sissopp | ahead (71:0, p 3e-05) | ahead (-0.0021 [-0.005, -5.4e-05]) | ahead (-0.15 [-0.25, -0.073]) |
+| real_120s | v2_new | bms | - | ahead (-0.098 [-0.15, -0.054]) | level (-0.013 [-0.15, 0.13]) |
+| real_120s | v2_new | pysr | - | ahead (-0.12 [-0.19, -0.043]) | level (0.024 [-0.11, 0.16]) |
 
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.

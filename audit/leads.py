@@ -1,0 +1,68 @@
+"""Paired leads, our method against every complete rival -> results/audit_leads.jsonl.  Design fixed before the first run; NOT to be changed when columns arrive.
+unit      the law (srbench: problem; random, linreg: the draw, each has its own truth; real data: the dataset), never the seed
+right     wins / losses = cases that only our method / only the rival has right; exact two-sided sign-flip test on (wins - losses) per law; ahead / behind if p < 0.05
+mse_in, mse_ex   min(relative squared error, 1), ours - rival, per case; mean over cases, 95% percentile bootstrap over laws (10,000, seed 0); ahead / behind if the interval excludes 0
+otherwise level.  A row whose equation was cut or not stored is tried as the best and as the worst case; if the verdict depends on it: "unknown".
+v2 and v2_new count at 120 s only (later answers: wrong, error 1).  *_600 methods against *_600.  v2_new errors: its own runs, then the 31 reruns, then v2 rows (copied = how many).
+usage: python leads.py   (after git fetch)"""
+import json, os, subprocess, collections, numpy as np
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: [json.loads(l) for l in open(f"{H}/results/{f}.jsonl")]; G = lambda ref: [json.loads(l) for l in subprocess.run(["git", "-C", H, "show", ref], capture_output=True, text=True, check=True).stdout.splitlines()]
+ALPHA, B = .05, 10_000; OURS = ("v2_new", "v2", "v2_600"); law = lambda s, c, k: (c, k) if s in ("random", "linreg") else c.split("|")[0]
+def signflip(d):  # exact two-sided p of |sum of +-d_i|
+    P = {0: 1.}
+    for x in d:
+        if x:
+            Q = collections.defaultdict(float)
+            for t, p in P.items(): Q[t + x] += p / 2; Q[t - x] += p / 2
+            P = Q
+    return float(min(1, sum(p for t, p in P.items() if abs(t) >= abs(sum(d)))))
+def boot(D):  # D: law -> list of paired differences
+    S = np.array([(sum(v), len(v)) for v in D.values()], float); i = np.random.default_rng(0).integers(0, len(S), (B, len(S))); m = S[i, 0].sum(1) / S[i, 1].sum(1); return float(S[:, 0].sum() / S[:, 1].sum()), *map(float, np.percentile(m, [2.5, 97.5]))
+def merge(v): return v[0] if len(set(v)) == 1 else "unknown"
+def right(a, b, s):  # a, b: case -> True / False / None (unknown)
+    R = []
+    for fill in ((True, False), (False, True)) if any(v is None for v in (*a.values(), *b.values())) else ((0, 0),):
+        d = collections.Counter(); w = l = 0
+        for k in a: x, y = (fill[0] if a[k] is None else a[k]), (fill[1] if b[k] is None else b[k]); w += x and not y; l += y and not x; d[law(s, *k)] += int(x) - int(y)
+        p = signflip(list(d.values())); R.append((w, l, p, "level" if p >= ALPHA or w == l else "ahead" if w > l else "behind"))
+    return dict(wins=R[-1][0], losses=R[-1][1], p=round(R[-1][2], 5), verdict=merge([r[3] for r in R]), laws=len(d))
+def error(a, b, s):  # a, b: case -> capped error or None (unknown); less is better
+    R = []
+    for fill in ((0., 1.), (1., 0.)) if any(v is None for v in (*a.values(), *b.values())) else ((0, 0),):
+        D = collections.defaultdict(list); [D[law(s, *k)].append((fill[0] if a[k] is None else a[k]) - (fill[1] if b[k] is None else b[k])) for k in a]; m, lo, hi = boot(D); R.append((m, lo, hi, "ahead" if hi < 0 else "behind" if lo > 0 else "level"))
+    return dict(diff=round(R[-1][0], 6), lo=round(R[-1][1], 6), hi=round(R[-1][2], 6), verdict=merge([r[3] for r in R]), laws=len(D))
+def test():
+    assert signflip([1] * 6) == 2 / 64 and signflip([2, -2]) == 1 and signflip([]) == 1; k = [(str(i), 0) for i in range(8)]; T, F, N = (dict.fromkeys(k, v) for v in (True, False, None))
+    assert right(T, F, "odd")["verdict"] == "ahead" and right(F, T, "odd")["verdict"] == "behind" and right(T, T, "odd")["verdict"] == "level" and right(T, N, "odd")["verdict"] == "unknown"; one = {q: q[0] == "0" for q in k}; assert right(one, F, "odd")["verdict"] == "level"
+    assert error(dict.fromkeys(k, .1), dict.fromkeys(k, .2), "odd")["verdict"] == "ahead"
+def main():
+    test(); out = []; C = {(r["suite"], r["method"]): r for r in J("audit_cells")}; V = collections.defaultdict(dict)
+    for r in J("audit_rows"): V[r["suite"], r["method"]][r["case"].split("|")[0] if r["suite"] == "random" else r["case"], r["seed"]] = r
+    N = {s: len(V[s, "v2"]) for s, m in V if m == "v2"}; full = lambda s, m: len(V.get((s, m), ())) == N[s]
+    ok = lambda r: bool(r["right"]) and (r["method"] not in ("v2", "v2_new") or r["secs"] <= 121)
+    lost = lambda r: r["status"] == "ok" and r["nearly"] is None and not r["right"]  # equation cut: right is not known
+    info = lambda s, a, b: dict(setup=(C.get((s if s != "linreg" else "linreg_interaction", b)) or {}).get("setup"), setup_ours=(C.get((s if s != "linreg" else "linreg_interaction", a)) or {}).get("setup"))
+    pairs = [(s, a, b) for s in N for a in OURS for q, b in list(V) if q == s and b not in OURS and full(s, a) and full(s, b) and (a == "v2_600") == b.endswith("_600")]
+    for s, a, b in pairs: A, Q = V[s, a], V[s, b]; assert set(A) == set(Q); out.append(dict(suite=s, measure="right", method=a, rival=b, **right({k: ok(r) for k, r in A.items()}, {k: None if lost(r) and s != "linreg" else ok(r) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
+    M = collections.defaultdict(dict); E = lambda r, c: None if r["status"] == "cut" else min(1., r["mse_" + c])
+    for r in G("origin/grid-mae:results/grid_mae.jsonl"): M[r["suite"], r["method"]][r["case"], r["seed"]] = r
+    late = lambda r: dict(r, mse_in=1., mse_ex=1.) if (r["secs"] or 0) > 121 else r
+    for s in N:
+        if (s, "v2") in M and not s.startswith("srbench"):
+            v = {k: late(r) for k, r in M[s, "v2"].items()}; n = {k: late(r) for k, r in M.get((s, "v2new"), {}).items()}; x = {(r["case"], r["seed"]): dict(r, status="ok") for r in G("origin/speed:results/speed/anytime/noanswer31_ref120.jsonl") if r["suite"] == s}; M[s, "v2"] = v
+            M[s, "v2_new"] = {k: dict(n.get(k) or x.get(k) or v[k], copied=k not in n and k not in x) for k in v}
+    for (s, b), Q in list(M.items()):
+        if b in ("v2", "v2_new", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or s.startswith("srbench"): continue
+        for a in ("v2_new", "v2"):
+            A = M[s, a]
+            if len(A) == len(Q) == N[s] and set(A) == set(Q) and not (a == "v2_new" and s == "linreg"):
+                for c in ("in", "ex"): out.append(dict(suite=s, measure="mse_" + c, method=a, rival=b, **error({k: E(r, c) for k, r in A.items()}, {k: E(r, c) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
+    R = collections.defaultdict(dict)
+    for r in G("origin/grid-mae:results/grid_mae_real.jsonl"): assert (r["dataset"], 0) not in R[r["split"], r["budget"], r["method"]], r; R[r["split"], r["budget"], r["method"]][r["dataset"], 0] = min(1., r["score_mse"])
+    for (c, t, b), Q in R.items():
+        for a in ("v2new", "v2"):
+            A = R.get((c, t, a), {})
+            if b not in ("v2", "v2new") and len(A) == len(Q) == 28 and set(A) == set(Q): out.append(dict(suite=f"real_{t:.0f}s", measure="mse_" + c, method=a.replace("v2new", "v2_new"), rival=b, **error(A, Q, "real"), n=28, copied=0, setup=None, setup_ours=None))
+    for r in out: r["few_laws"] = r["laws"] < 10
+    open(f"{H}/results/audit_leads.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in out)); print(len(out), "pairs", collections.Counter((r["measure"], r["verdict"]) for r in out if r["method"] == "v2_new"))
+if __name__ == "__main__": main()

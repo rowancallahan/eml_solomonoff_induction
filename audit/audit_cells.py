@@ -101,6 +101,10 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
     yield from linrows(); yield from srbrows()
     for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic was not repeated (120 s, not scaled)
         if r["noise"] == .05 and r["seed"] == 0: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
+    for m, b, f, x0 in (("sindy", "main", "classic_sindy", 0), ("gplearn", "main", "classic_gplearn", 0), ("autofeat", "baselines", "fm_classic", 1), ("sissopp", "bl-ref", "bl_ref_classic_sissopp", 1)):  # classic columns that were run before the grid, until the grid file is complete
+        if (m, "classic") not in have or have[m, "classic"].endswith(("_bic", "_3dec")):
+            Q = {(r["target"], r["noise"], r["seed"]): r for r in show(b, f) if r["method"] == m}; assert len(Q) == 240, (m, len(Q))
+            for (c, l, k), r in Q.items(): yield m, "classic", f"{c}|{l}", k, dict(r, exact=r["recovered"], status="ok" if r.get("expr") else r.get("status", "empty"), x0=x0), f"{b}:{f}"
     V = {}; done = set()  # v2_new: grid runs of the new version first; the 31 reruns and the copies only fill suites that are not complete
     for s in GRID + ["linreg"]:
         if f"results/grid_v2new_{s}.jsonl" in has("additive-regress"):
@@ -141,6 +145,7 @@ def one(m, s, c, k, r, w):
     p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True}))
     cols = {}
     if s in SR and "model" in r: import srbench as S; cols = dict(zip(map(str, S.load(c, 0, 0)[6]), xs))
+    if r.get("x0") == 0: x = re.sub(r"\b[xX](\d+)\b", lambda g: f"x{int(g[1]) + 1}", x)  # inputs numbered from 0
     e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
     e = dust(e, xs, Xc)
@@ -170,6 +175,16 @@ def final(r):  # judged row -> the three columns
     if "right" in r: return r
     r = dict(r); s, l, n, v = bool(r.pop("strict")), r.pop("lenient"), r.pop("nearly"), r.get("values"); r.pop("by", None); near = False if s else True if v else None if n is None and v is None else False
     return r | dict(right=s, nearly=near, right_form=False if s or near else None if l is None else bool(l))
+def setup(s, m, src):  # "final", or why the column still needs a rerun
+    S = src.split(" + "); has_ = lambda *a: any(x in w for w in S for x in a)
+    if m == "sissopp" and has_("_bic", "blgrid", "bl_ref_classic"): return "old: BIC pick, no sin/cos"
+    if m == "gplearn" and (has_("_3dec", "classic_gplearn", "blgrid", "srb_run", "fm_linreg")): return "old: constants stored with 3 decimals"
+    if has_("_raw120"): return "old: 120 s of a slower host"
+    if m == "bms" and has_("blgrid"): return "old: 120 s, host speed unknown"
+    if m == "bms" and has_("grid_bms_fair_term", "grid_bms_random"): return "old: 120 s of a 1.69x slower host"
+    if m.startswith("operon") and has_("srbench:", "fm_linreg"): return "old: default pick, no front"
+    if m.startswith("v2") and has_("srbench:"): return "old: earlier code version, equations printed with 6 digits"
+    return "final"
 def cells(R):
     C = collections.defaultdict(list); out = []; HOST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "host_factor.json")))
     import rand_base as RB; FAM = {(r["suite"], r["seed"]): r["fam"] for r in RB.subset()}; assert collections.Counter(FAM.values()) == dict.fromkeys(RB.FAMS, 17)
@@ -181,7 +196,7 @@ def cells(R):
         un = lambda k: sum(r[k] is None for r in q); v2 = m in ("v2", "v2_new"); has_ = lambda k: any(k in r for r in q)
         out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, right=y("right"), nearly=y("nearly"), right_form=y("right_form"), nearly_unknown=un("nearly"), right_form_unknown=un("right_form"), right_120s=lim("right"), nearly_120s=lim("nearly"), right_form_120s=lim("right_form"),
                         official=y("official") if has_("official") else None, stored_exact=y("stored"), front_exact=y("front") if has_("front") else None, close_fit=y("close") if s == "nguyen" else None, close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=y("assumed") if m.endswith("_pick") else None, copied=y("copied") if m == "v2_new" else None,
-                        copied_55_to_120s=sum(bool(r.get("copied")) and 55 < (r["secs"] or 0) <= 121 for r in q) if m == "v2_new" else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w) | (dict(can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss")) if s.startswith("linreg") else {}))
+                        copied_55_to_120s=sum(bool(r.get("copied")) and 55 < (r["secs"] or 0) <= 121 for r in q) if m == "v2_new" else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, setup=setup(s, m, src), **w) | (dict(can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss")) if s.startswith("linreg") else {}))
     return out
 def group(rs): return [dict(id=i, **one(*r)) for i, r in rs]
 def refresh():
