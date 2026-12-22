@@ -1,0 +1,1 @@
+{"data": "p500_n50_int", "snr": 2, "fam": "poisson", "seed": 0, "method": "v2", "nsel": 0, "fp": 0, "tp": 0, "k": 5, "exact": false, "chosen": "poisson", "r2": -0.01415811022615232, "secs": 1.0842266082763672, "dev": 1.406857879390755, "v2dir": "v2new_7f6ec0d"}

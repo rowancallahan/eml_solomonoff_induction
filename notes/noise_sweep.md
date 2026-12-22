@@ -36,6 +36,24 @@ Baselines: `baselines_fm.py` (spike-and-slab NUTS+DiscreteHMCGibbs, SuSiE port; 
 - **Coverage:** 90% intervals in the cells where they exist: .67-1.0 over the cells with intervals (n = 10-25 intervals per cell, so se ~ .06-.1); no cell shows systematic collapse, but the heteroscedastic cells are too sparse in intervals to say more.
 - **Cost:** v2 is the slowest method everywhere except SuSiE/Lasso (~1 s): 2-8 s at linreg Normal-like cells, 30-640 s on odd truths with y > 0, up to 30+ min (and 6-10 GB) for `p100` LogNormal and Poisson.
 
+## The 9 crashed runs, rerun at graph-v2 7f6ec0d
+
+Fix (one line, `graph_eml.py:373`: `max([l[0].st, *path], key=...)`); files in `v2new_7f6ec0d/`, rows in `results/sweep_7f6ec0d/` (field `v2dir`). Same seeds and data as the crashed runs; they are NOT in the tables below (which are fbadc8b). All 9 now run (1-13 s) but none recovers the structure: v2 selects 0-2 of the true inputs, no false positives, test R2 -0.17 to 0.45.
+
+| data | SNR | family | seed | chosen | selected (tp) | exact | R2 | secs |
+|---|---|---|---|---|---|---|---|---|
+| p500_n50 | 2 | poisson | 0 | poisson | 0 | no | -0.017 | 1 |
+| p500_n50 | 2 | poisson | 1 | poisson | 0 | no | -0.003 | 1 |
+| p500_n50 | 5 | poisson | 1 | poisson | 1 | no | 0.322 | 2 |
+| p500_n50_int | 2 | poisson | 0 | poisson | 0 | no | -0.014 | 1 |
+| p500_n50_int | 2 | poisson | 1 | poisson | 0 | no | -0.035 | 1 |
+| p500_n50_int | 5 | poisson | 0 | poisson | 1 | no | 0.163 | 2 |
+| p500_n50_int | 10 | poisson | 1 | poisson | 2 | no | 0.450 | 13 |
+| p500_n50_int | 10 | lognormal | 0 | lognormal | 0 | no | -0.150 | 2 |
+| p500_n50_int | 50 | lognormal | 0 | lognormal | 0 | no | -0.169 | 2 |
+
+The 29 `p100` / `p100_int` LogNormal / Poisson graph-v2 runs stay marked OOM / timeout.
+
 ## Tables
 
 

@@ -7,7 +7,7 @@ test R2 vs the noiseless test mean (lognormal: median exp(f)); odd: test = extra
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
 import sys, json, time, itertools, numpy as np
-sys.path.insert(0, "v2new")
+V2 = os.environ.get("V2DIR", "v2new"); sys.path.insert(0, V2)  # V2DIR=v2new_7f6ec0d: graph-v2 7f6ec0d (the one-line crash fix); rows get v2dir
 import bench_linreg as BL, bench_odd as BO, bench_unified as BU, graph_eml as G, baselines_fm as FM
 DATA = ["p100", "p100_int", "p500_n50", "p500_n50_int"] + list(BO.TRUTHS); SNRS = (2, 5, 10, 50); FAMS = ("normal", "het1", "het2", "t3", "lognormal", "poisson"); M0 = {2: 1, 5: 4, 10: 12, 50: 40}
 
@@ -64,5 +64,5 @@ if __name__ == "__main__":
         for sd, d, s, f in itertools.product(range(int(sys.argv[2])), DATA, SNRS, FAMS):  # seed-major: a partial run covers every cell once
             for m in ("v2", "ss", "susie", "lasso") + (("pois",) if f == "poisson" else ()): print(d, s, f, sd, m)
     else:
-        d, s, f, sd, m = sys.argv[2:]; fn = "results/sweep/" + "".join(c if c.isalnum() else "_" for c in f"{d}_{s}_{f}_{sd}_{m}") + ".json"
-        if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m), open(fn, "w"), default=lambda o: o.item())
+        d, s, f, sd, m = sys.argv[2:]; fn = ("results/sweep/" if V2 == "v2new" else "results/sweep_7f6ec0d/") + "".join(c if c.isalnum() else "_" for c in f"{d}_{s}_{f}_{sd}_{m}") + ".json"
+        if not os.path.exists(fn): json.dump(run(d, int(s), f, int(sd), m) | dict(v2dir=V2), open(fn, "w"), default=lambda o: o.item())
