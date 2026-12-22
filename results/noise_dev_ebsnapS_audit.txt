@@ -1,0 +1,206 @@
+POLISH {"noise": "normal", "pre": "exp: x1", "post": "exp: x1"}
+POLISH {"noise": "poisson", "pre": "exp: x1", "post": "exp: x1"}
+POLISH {"noise": "normal", "pre": "ln((c + x1))", "post": "ln((c + x1))"}
+POLISH {"noise": "lognormal", "pre": "exp: inv((c + x1)) + x1", "post": "exp: inv((c + x1)) + x1"}
+POLISH {"noise": "lognormal", "pre": "inv((c + x1))", "post": "inv((2 + x1))"}
+POLISH {"noise": "normal", "pre": "inv((c + x1))", "post": "inv((2 + x1))"}
+POLISH {"noise": "normal", "pre": "div(mul(x1, x2), x3)", "post": "div(mul(x1, x2), x3)"}
+POLISH {"noise": "lognormal", "pre": "mul(div(x2, x3), x1)", "post": "mul(div(x2, x3), x1)"}
+POLISH {"noise": "normal", "pre": "exp: ln(x1)", "post": "exp: ln(x1)"}
+POLISH {"noise": "normal", "pre": "exp: mul(x1, x2) + x1 + x2", "post": "exp: mul(x1, x2) + x1 + x2"}
+POLISH {"noise": "lognormal", "pre": "sqrt(mul(x1, x2)) + x1 + x2", "post": "sqrt(mul(x1, x2)) + x1 + x2"}
+POLISH {"noise": "poisson", "pre": "exp: cos(inv(x1)) + exp(inv(x1)) + exp(sin(x1)) + exp(sqrt(x1)) + inv(cos(c*x1)) + inv(cube(cos(c*x1))) + inv(ln(x1)) + inv(sin(c*x1)) + sin(inv(x1)) + sin(x1) + sq(x1) + sqrt(x1)", "post": "exp: cos(inv(x1)) + exp(inv(x1)) + exp(sin(x1)) + exp(sqrt(x1)) + inv(cos(c*x1)) + inv(cube(cos(c*x1))) + inv(ln(x1)) + inv(sin(c*x1)) + sin(inv(x1)) + sin(x1) + sq(x1) + sqrt(x1)"}
+POLISH {"noise": "normal", "pre": "x3", "post": "x3"}
+POLISH {"noise": "lognormal", "pre": "x3", "post": "x3"}
+POLISH {"noise": "normal", "pre": "exp: inv((c + div(x2, sqrt(x3)))) + ln((c + div(x2, sqrt(x3)))) + ln(x1)", "post": "exp: inv((c + div(x2, sqrt(x3)))) + ln((c + div(x2, sqrt(x3)))) + ln(x1) | a = 0"}
+SNAP {"key": "exp: inv((c + div(x2, sqrt(x3)))) + ln((c + div(x2, sqrt(x3)))) + ln(x1) | a = 0", "exact": false, "snaps": [[0, "0", -0.4789588481856831]]}
+SNAP {"key": "exp: inv((c + div(x2, sqrt(x3)))) + ln((c + div(x2, sqrt(x3)))) + ln(x1) | a = 0", "exact": false, "snaps": [[0, "0", -0.4789588481856831]]}
+POLISH {"noise": "poisson", "pre": "exp: sq(x1)", "post": "exp: sq(x1)"}
+POLISH {"noise": "poisson", "pre": "exp: ln(x1) + x1", "post": "exp: ln(x1) + x1"}
+POLISH {"noise": "normal", "pre": "exp(cos(c*x1))", "post": "exp(cos(c*x1))"}
+POLISH {"noise": "lognormal", "pre": "exp: cos(c*x1) + x1", "post": "exp: cos(c*x1) + x1"}
+POLISH {"noise": "normal", "pre": "div(x1, div(sub(x3, x2), x3))", "post": "div(x1, div(sub(x3, x2), x3)) | a = 0"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x1) + sq(div(x2, x3))", "post": "exp: ln(x1) + sq(div(x2, x3))"}
+SNAP {"key": "div(x1, div(sub(x3, x2), x3)) | a = 0", "exact": true, "snaps": [[0, "0", -6.012901338734449e-15]]}
+SNAP {"key": "div(x1, div(sub(x3, x2), x3)) | a = 0", "exact": true, "snaps": [[0, "0", -6.012901338734449e-15]]}
+POLISH {"noise": "normal", "pre": "x1", "post": "x1"}
+POLISH {"noise": "lognormal", "pre": "x1", "post": "x1"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x1) + ln(x2)", "post": "exp: ln(x1) + ln(x2) | b1 = 1"}
+POLISH {"noise": "normal", "pre": "exp: ln(x1) + ln(x2)", "post": "exp: ln(x1) + ln(x2)"}
+SNAP {"key": "exp: ln(x1) + ln(x2) | b1 = 1", "exact": true, "snaps": [[1, "1", 1.0]]}
+SNAP {"key": "exp: ln(x1) + ln(x2) | b1 = 1", "exact": true, "snaps": [[1, "1", 1.0]]}
+POLISH {"noise": "normal", "pre": "x1", "post": "x1"}
+POLISH {"noise": "lognormal", "pre": "inv((c + x1))", "post": "inv((2 + x1))"}
+POLISH {"noise": "normal", "pre": "inv((c + x1))", "post": "inv((2 + x1))"}
+POLISH {"noise": "normal", "pre": "exp: ln(x1)", "post": "exp: ln(x1)"}
+POLISH {"noise": "lognormal", "pre": "inv(x1)", "post": "inv(x1)"}
+POLISH {"noise": "poisson", "pre": "exp: inv(x1) + x1", "post": "exp: inv(x1) + x1"}
+POLISH {"noise": "normal", "pre": "exp: ln(x1) + sq(ln(x1))", "post": "exp: ln(x1) + sq(ln(x1))"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x1) + sqrt(x1) + x1", "post": "exp: ln(x1) + sqrt(x1) + x1"}
+POLISH {"noise": "poisson", "pre": "mul(sq(x2), x1)", "post": "mul(sq(x2), x1)"}
+POLISH {"noise": "normal", "pre": "exp: ln(mul(x1, x2)) + ln(x3) + ln(x4)", "post": "exp: ln(mul(x1, x2)) + ln(x3) + ln(x4)"}
+POLISH {"noise": "poisson", "pre": "inv(cos(c*x1)) + inv(cos((c + x1))) + inv(ln(x1)) + inv(sin(x1)) + ln(sq(ln(x1))) + sq(exp(x1)) + sqrt(x1) + sub(x1, cos(c*x1)) + sub(x1, sin(c*x1))", "post": "inv(cos(c*x1)) + inv(cos((c + x1))) + inv(ln(x1)) + inv(sin(x1)) + ln(sq(ln(x1))) + sq(exp(x1)) + sqrt(x1) + sub(x1, cos(c*x1)) + sub(x1, sin(c*x1))"}
+POLISH {"noise": "normal", "pre": "", "post": ""}
+POLISH {"noise": "lognormal", "pre": "", "post": ""}
+POLISH {"noise": "lognormal", "pre": "sqrt(x1) + sqrt(x2) + x2", "post": "sqrt(x1) + sqrt(x2) + x2"}
+POLISH {"noise": "normal", "pre": "sqrt(x1) + sqrt(x2) + x2", "post": "sqrt(x1) + sqrt(x2) + x2"}
+POLISH {"noise": "normal", "pre": "exp: ln(div(sin(x2), sin(x3))) + ln(x1)", "post": "exp: ln(div(sin(x2), sin(x3))) + ln(x1)"}
+POLISH {"noise": "normal", "pre": "exp: ln(x2) + x1", "post": "exp: ln(x2) + x1"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x2) + x1", "post": "exp: ln(x2) + x1"}
+POLISH {"noise": "normal", "pre": "exp: ln(x1) + sqrt((c + div(x3, x2)))", "post": "exp: ln(x1) + sqrt((c + div(x3, x2)))"}
+POLISH {"noise": "normal", "pre": "sq(x1) + sq(x2)", "post": "sq(x1) + sq(x2)"}
+POLISH {"noise": "lognormal", "pre": "x1 + x2", "post": "x1 + x2"}
+POLISH {"noise": "poisson", "pre": "exp: exp(c*x1)", "post": "exp: exp(c*x1)"}
+POLISH {"noise": "poisson", "pre": "exp(x2) + mul(exp(x2), x1)", "post": "exp(x2) + mul(exp(x2), x1)"}
+POLISH {"noise": "normal", "pre": "exp: inv(x2) + x1", "post": "exp: inv(x2) + x1"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x2) + x1", "post": "exp: ln(x2) + x1"}
+POLISH {"noise": "normal", "pre": "exp: div(x2, x3) + ln(x1)", "post": "exp: div(x2, x3) + ln(x1)"}
+POLISH {"noise": "lognormal", "pre": "exp: div(x2, x3) + x1", "post": "exp: div(x2, x3) + x1"}
+POLISH {"noise": "normal", "pre": "exp: div(x2, x3) + ln(x1)", "post": "exp: div(x2, x3) + ln(x1)"}
+POLISH {"noise": "lognormal", "pre": "x1 + x2", "post": "x1 + x2"}
+POLISH {"noise": "normal", "pre": "inv((c + div(x1, (c + x2))))", "post": "inv((c + div(x1, (c + x2))))"}
+POLISH {"noise": "lognormal", "pre": "cos(x2) + div(x2, x1) + inv((c + div(sin(x2), x1))) + inv((c + div(x1, exp(x2)))) + inv(x2) + x2", "post": "cos(x2) + div(x2, x1) + inv((c + div(sin(x2), x1))) + inv((c + div(x1, exp(x2)))) + inv(x2) + x2"}
+POLISH {"noise": "poisson", "pre": "exp: x1 + x2 + x3", "post": "exp: x1 + x2 + x3"}
+POLISH {"noise": "normal", "pre": "ln(x1) + ln(x2) + x1", "post": "ln(x1) + ln(x2) + x1"}
+POLISH {"noise": "normal", "pre": "inv((c + cube(x1)))", "post": "inv((2 + cube(x1)))"}
+POLISH {"noise": "normal", "pre": "exp: ln(mul(x1, x2)) + ln(x3) + ln(x4)", "post": "exp: ln(mul(x1, x2)) + ln(x3) + ln(x4)"}
+POLISH {"noise": "poisson", "pre": "sq(x1) + sq(x2)", "post": "sq(x1) + sq(x2)"}
+POLISH {"noise": "normal", "pre": "x1", "post": "x1"}
+POLISH {"noise": "lognormal", "pre": "sqrt(x10) + x6", "post": "sqrt(x10) + x6"}
+POLISH {"noise": "normal", "pre": "sqrt(x10) + x6", "post": "sqrt(x10) + x6"}
+POLISH {"noise": "normal", "pre": "ln(x2) + x2", "post": "ln(x2) + x2"}
+POLISH {"noise": "lognormal", "pre": "sqrt(x2)", "post": "sqrt(x2) | a = 0"}
+SNAP {"key": "sqrt(x2) | a = 0", "exact": true, "snaps": [[0, "0", -1.9827012048163735e-15]]}
+POLISH {"noise": "normal", "pre": "x3", "post": "x3"}
+POLISH {"noise": "lognormal", "pre": "x3", "post": "x3"}
+POLISH {"noise": "normal", "pre": "sin(c*x85) + x31 + x43", "post": "sin(c*x85) + x31 + x43"}
+POLISH {"noise": "normal", "pre": "x23 + x78 + x83 + x93", "post": "x23 + x78 + x83 + x93"}
+POLISH {"noise": "normal", "pre": "sin(c*x21) + x41", "post": "sin(c*x21) + x41"}
+POLISH {"noise": "normal", "pre": "sqrt(x49) + x53", "post": "sqrt(x49) + x53"}
+POLISH {"noise": "lognormal", "pre": "x1 + x5", "post": "x1 + x5"}
+POLISH {"noise": "normal", "pre": "x1 + x5", "post": "x1 + x5"}
+POLISH {"noise": "normal", "pre": "x1 + x2 + x3", "post": "x1 + x2 + x3"}
+POLISH {"noise": "poisson", "pre": "exp: ln(x1)", "post": "exp: ln(x1)"}
+POLISH {"noise": "normal", "pre": "exp: mul(x1, x3) + sq(mul(x1, x3))", "post": "exp: mul(x1, x3) + sq(mul(x1, x3))"}
+POLISH {"noise": "lognormal", "pre": "mul(x1, x3) + x3", "post": "mul(x1, x3) + x3"}
+POLISH {"noise": "normal", "pre": "sin(c*x5)", "post": "sin(c*x5)"}
+POLISH {"noise": "poisson", "pre": "x23", "post": "x23"}
+POLISH {"noise": "poisson", "pre": "exp: ln(mul(x1, x2)) + ln(x3)", "post": "exp: ln(mul(x1, x2)) + ln(x3)"}
+POLISH {"noise": "normal", "pre": "x37 + x47", "post": "x37 + x47"}
+POLISH {"noise": "normal", "pre": "sq(ln(x3))", "post": "sq(ln(x3))"}
+POLISH {"noise": "lognormal", "pre": "x2 + x3", "post": "x2 + x3"}
+POLISH {"noise": "normal", "pre": "mul(div(x1, x3), x2)", "post": "mul(div(x1, x3), x2) | a = 0"}
+SNAP {"key": "mul(div(x1, x3), x2) | a = 0", "exact": true, "snaps": [[0, "0", 8.901976791399363e-14]]}
+SNAP {"key": "mul(div(x1, x3), x2) | a = 0", "exact": true, "snaps": [[0, "0", 8.901976791399363e-14]]}
+POLISH {"noise": "normal", "pre": "x56 + x8", "post": "x56 + x8"}
+POLISH {"noise": "lognormal", "pre": "x56 + x8", "post": "x56 + x8"}
+POLISH {"noise": "poisson", "pre": "sin(c*x2)", "post": "sin(c*x2)"}
+POLISH {"noise": "poisson", "pre": "cube(x6) + x1 + x10", "post": "cube(x6) + x1 + x10"}
+POLISH {"noise": "normal", "pre": "exp: x14 + x37", "post": "exp: x14 + x37"}
+POLISH {"noise": "normal", "pre": "x4 + x8", "post": "x4 + x8"}
+POLISH {"noise": "poisson", "pre": "x13", "post": "x13"}
+POLISH {"noise": "lognormal", "pre": "exp(x1) + x3", "post": "exp(x1) + x3"}
+POLISH {"noise": "normal", "pre": "cube(x1) + x3", "post": "cube(x1) + x3"}
+POLISH {"noise": "normal", "pre": "exp: ln(x2)", "post": "exp: ln(x2)"}
+POLISH {"noise": "normal", "pre": "x10", "post": "x10"}
+POLISH {"noise": "lognormal", "pre": "x10", "post": "x10"}
+POLISH {"noise": "lognormal", "pre": "inv(x9) + x6 + x7", "post": "inv(x9) + x6 + x7"}
+POLISH {"noise": "normal", "pre": "inv(x9) + x6 + x7", "post": "inv(x9) + x6 + x7"}
+POLISH {"noise": "normal", "pre": "div(x43, x40)", "post": "div(x43, x40)"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x40) + x40 + x43", "post": "exp: ln(x40) + x40 + x43"}
+POLISH {"noise": "normal", "pre": "x31", "post": "x31"}
+POLISH {"noise": "normal", "pre": "x39", "post": "x39"}
+POLISH {"noise": "lognormal", "pre": "x39", "post": "x39"}
+POLISH {"noise": "lognormal", "pre": "ln(x3) + sin(c*x6)", "post": "ln(x3) + sin(c*x6)"}
+POLISH {"noise": "normal", "pre": "ln(x3) + sin(c*x6)", "post": "ln(x3) + sin(c*x6)"}
+POLISH {"noise": "normal", "pre": "x2 + x10", "post": "x2 + x10"}
+POLISH {"noise": "poisson", "pre": "exp: ln(x1) + ln(x2) + ln(x3)", "post": "exp: ln(x1) + ln(x2) + ln(x3)"}
+POLISH {"noise": "normal", "pre": "x1 + x3 + x6 + x9", "post": "x1 + x3 + x6 + x9"}
+POLISH {"noise": "lognormal", "pre": "x1 + x3 + x6 + x9", "post": "x1 + x3 + x6 + x9"}
+POLISH {"noise": "normal", "pre": "inv(exp(x26)) + x7", "post": "inv(exp(x26)) + x7"}
+POLISH {"noise": "normal", "pre": "x35 + x94", "post": "x35 + x94"}
+POLISH {"noise": "lognormal", "pre": "x35 + x89 + x94", "post": "x35 + x89 + x94"}
+POLISH {"noise": "poisson", "pre": "exp: ln(x6)", "post": "exp: ln(x6)"}
+POLISH {"noise": "normal", "pre": "x3", "post": "x3"}
+POLISH {"noise": "normal", "pre": "exp(cos(x2))", "post": "exp(cos(x2))"}
+POLISH {"noise": "lognormal", "pre": "exp(cos(x2))", "post": "exp(cos(x2))"}
+POLISH {"noise": "normal", "pre": "exp: inv((c + div(x1, mul(x2, x3)))) + inv((c + mul(x2, x3))) + sin(exp(x1))", "post": "exp: inv((c + div(x1, mul(x2, x3)))) + inv((c + mul(x2, x3))) + sin(exp(x1))"}
+POLISH {"noise": "normal", "pre": "x2 + x3", "post": "x2 + x3"}
+POLISH {"noise": "normal", "pre": "x2 + x5 + x9", "post": "x2 + x5 + x9"}
+POLISH {"noise": "normal", "pre": "x25", "post": "x25"}
+POLISH {"noise": "normal", "pre": "exp: inv((c + div(x2, (c + x1)))) + inv((c + x1))", "post": "exp: inv((c + div(x2, (c + x1)))) + inv((c + x1))"}
+POLISH {"noise": "lognormal", "pre": "exp: ln((c + div((c + x2), x1)))", "post": "exp: ln((c + div((c + x2), x1)))"}
+POLISH {"noise": "normal", "pre": "x2", "post": "x2 | a = -1"}
+POLISH {"noise": "lognormal", "pre": "x2", "post": "x2 | a = -1"}
+SNAP {"key": "x2 | a = -1", "exact": true, "snaps": [[0, "-1", -0.9955065084303575]]}
+SNAP {"key": "x2 | a = -1", "exact": true, "snaps": [[0, "-1", -0.9955065084303575]]}
+POLISH {"noise": "normal", "pre": "x1 + x2 + x3", "post": "x1 + x2 + x3"}
+POLISH {"noise": "lognormal", "pre": "x1 + x2 + x3", "post": "x1 + x2 + x3"}
+POLISH {"noise": "normal", "pre": "exp: ln(x3) + sq(x2) + x1 + x2", "post": "exp: ln(x3) + sq(x2) + x1 + x2"}
+POLISH {"noise": "normal", "pre": "sqrt(x2)", "post": "sqrt(x2) | a = 0"}
+POLISH {"noise": "lognormal", "pre": "sqrt(x2)", "post": "sqrt(x2) | a = 0"}
+SNAP {"key": "sqrt(x2) | a = 0", "exact": true, "snaps": [[0, "0", 9.155070199331234e-16]]}
+SNAP {"key": "sqrt(x2) | a = 0", "exact": true, "snaps": [[0, "0", 9.155070199331234e-16]]}
+POLISH {"noise": "poisson", "pre": "exp(c*x10) + x7", "post": "exp(c*x10) + x7"}
+POLISH {"noise": "normal", "pre": "x8", "post": "x8"}
+POLISH {"noise": "lognormal", "pre": "x8", "post": "x8"}
+POLISH {"noise": "poisson", "pre": "ln(div(x1, x2))", "post": "ln(div(x1, x2))"}
+POLISH {"noise": "normal", "pre": "exp: ln(x4)", "post": "exp: ln(x4)"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x4)", "post": "exp: ln(x4)"}
+POLISH {"noise": "normal", "pre": "x18 + x35 + x38", "post": "x18 + x35 + x38"}
+POLISH {"noise": "lognormal", "pre": "x18 + x35 + x38", "post": "x18 + x35 + x38"}
+POLISH {"noise": "lognormal", "pre": "sin(x1)", "post": "sin(x1)"}
+POLISH {"noise": "normal", "pre": "sin(x1)", "post": "sin(x1)"}
+POLISH {"noise": "lognormal", "pre": "x12 + x62 + x71", "post": "x12 + x62 + x71"}
+POLISH {"noise": "normal", "pre": "x71", "post": "x71"}
+POLISH {"noise": "normal", "pre": "inv(x3)", "post": "inv(x3)"}
+POLISH {"noise": "lognormal", "pre": "exp: x3", "post": "exp: x3"}
+POLISH {"noise": "normal", "pre": "ln(x2) + mul(x1, x3) + x3", "post": "ln(x2) + mul(x1, x3) + x3"}
+POLISH {"noise": "lognormal", "pre": "ln(x2) + mul(x1, x3) + x3", "post": "ln(x2) + mul(x1, x3) + x3"}
+POLISH {"noise": "lognormal", "pre": "x40 + x69", "post": "x40 + x69"}
+POLISH {"noise": "normal", "pre": "x40 + x69", "post": "x40 + x69"}
+POLISH {"noise": "normal", "pre": "exp: x10", "post": "exp: x10"}
+POLISH {"noise": "normal", "pre": "", "post": ""}
+POLISH {"noise": "lognormal", "pre": "x6", "post": "x6"}
+POLISH {"noise": "poisson", "pre": "sin(cos(sqrt(x1)))", "post": "sin(cos(sqrt(x1)))"}
+POLISH {"noise": "poisson", "pre": "mul(x15, x77) + mul(x32, x68) + x2 + x12 + x13 + x14 + x15 + x17 + x18 + x3 + x25 + x39 + x42 + x49 + x50 + x6 + x54 + x7 + x61 + x68 + x74 + x79 + x83 + x86 + x98 + x99", "post": "mul(x15, x77) + mul(x32, x68) + x2 + x12 + x13 + x14 + x15 + x17 + x18 + x3 + x25 + x39 + x42 + x49 + x50 + x6 + x54 + x7 + x61 + x68 + x74 + x79 + x83 + x86 + x98 + x99"}
+POLISH {"noise": "normal", "pre": "mul(sqrt(x2), x3)", "post": "mul(sqrt(x2), x3) | a = 0"}
+POLISH {"noise": "lognormal", "pre": "mul(sqrt(x2), x3) + x1", "post": "mul(sqrt(x2), x3) + x1 | a = 0"}
+SNAP {"key": "mul(sqrt(x2), x3) | a = 0", "exact": true, "snaps": [[0, "0", 4.128990199660121e-16]]}
+SNAP {"key": "mul(sqrt(x2), x3) | a = 0", "exact": true, "snaps": [[0, "0", 4.128990199660121e-16]]}
+POLISH {"noise": "normal", "pre": "x15 + x40", "post": "x15 + x40"}
+POLISH {"noise": "lognormal", "pre": "x15 + x39 + x40", "post": "x15 + x39 + x40"}
+POLISH {"noise": "normal", "pre": "x2 + x10", "post": "x2 + x10"}
+POLISH {"noise": "lognormal", "pre": "exp: ln(x22)", "post": "exp: ln(x22)"}
+POLISH {"noise": "poisson", "pre": "mul(x48, x82) + x13 + x16 + x19 + x30 + x4 + x35 + x40 + x41 + x42 + x49 + x52 + x59 + x72 + x73 + x76", "post": "mul(x48, x82) + x13 + x16 + x19 + x30 + x4 + x35 + x40 + x41 + x42 + x49 + x52 + x59 + x72 + x73 + x76"}
+POLISH {"noise": "normal", "pre": "inv((c + x2))", "post": "inv((c + x2))"}
+POLISH {"noise": "normal", "pre": "x1 + x2", "post": "x1 + x2"}
+POLISH {"noise": "lognormal", "pre": "x1 + x2", "post": "x1 + x2"}
+POLISH {"noise": "normal", "pre": "sq(x3)", "post": "sq(x3) | a = 0"}
+POLISH {"noise": "lognormal", "pre": "sq(x3)", "post": "sq(x3) | a = 0"}
+SNAP {"key": "sq(x3) | a = 0", "exact": true, "snaps": [[0, "0", 2.5757020281448615e-15]]}
+SNAP {"key": "sq(x3) | a = 0", "exact": true, "snaps": [[0, "0", 2.5757020281448615e-15]]}
+POLISH {"noise": "normal", "pre": "sqrt(x1)", "post": "sqrt(x1) | a = 0"}
+POLISH {"noise": "lognormal", "pre": "sqrt(x1)", "post": "sqrt(x1) | a = 0"}
+SNAP {"key": "sqrt(x1) | a = 0", "exact": true, "snaps": [[0, "0", -1.548747219044871e-15]]}
+SNAP {"key": "sqrt(x1) | a = 0", "exact": true, "snaps": [[0, "0", -1.548747219044871e-15]]}
+POLISH {"noise": "poisson", "pre": "x1", "post": "x1"}
+POLISH {"noise": "normal", "pre": "exp: ln(x2) + x3", "post": "exp: ln(x2) + x3"}
+POLISH {"noise": "normal", "pre": "sin(c*x7)", "post": "sin(c*x7)"}
+POLISH {"noise": "normal", "pre": "x24", "post": "x24"}
+POLISH {"noise": "lognormal", "pre": "exp: x24", "post": "exp: x24"}
+POLISH {"noise": "normal", "pre": "mul(x1, x3) + x2", "post": "mul(x1, x3) + x2"}
+POLISH {"noise": "normal", "pre": "", "post": ""}
+POLISH {"noise": "normal", "pre": "", "post": ""}
+POLISH {"noise": "lognormal", "pre": "", "post": ""}
+POLISH {"noise": "normal", "pre": "div(x3, add(c*ln(x1), x2)) + x1 + x3", "post": "div(x3, add(c*ln(x1), x2)) + x1 + x3"}
+POLISH {"noise": "poisson", "pre": "x1 + x7 + x8 + x10", "post": "x1 + x7 + x8 + x10"}
+POLISH {"noise": "normal", "pre": "sin(c*x9)", "post": "sin(c*x9)"}
+POLISH {"noise": "normal", "pre": "exp: sq(x1)", "post": "exp: sq(x1)"}
+POLISH {"noise": "lognormal", "pre": "exp(x1) + x1", "post": "exp(x1) + x1"}
+POLISH {"noise": "poisson", "pre": "x28 + x37 + x70", "post": "x28 + x37 + x70"}
+POLISH {"noise": "normal", "pre": "exp(c*x45) + x73", "post": "exp(c*x45) + x73"}
+POLISH {"noise": "poisson", "pre": "sq(x1) + sq(x2) + x1", "post": "sq(x1) + sq(x2) + x1"}
+POLISH {"noise": "normal", "pre": "exp: ln(mul(x1, x45)) + mul(x1, x45) + x35", "post": "exp: ln(mul(x1, x45)) + mul(x1, x45) + x35"}
+POLISH {"noise": "lognormal", "pre": "mul(x1, x45) + x35", "post": "mul(x1, x45) + x35"}
+POLISH {"noise": "normal", "pre": "x2 + x3", "post": "x2 + x3"}
