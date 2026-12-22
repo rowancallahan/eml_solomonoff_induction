@@ -220,43 +220,50 @@ Only rows with a stored front. **These are not a random sample** (whatever ran a
 ## Files and refresh
 `results/audit_rows.jsonl`: every judged row (linreg and srbench not included). `audit_cells.py refresh` fetches, judges only new or changed rows and rewrites both files. It takes a rescaled file once complete, the `_raw120` one until then.
 
-## Grades: right and nearly right
-The owner's definition, fixed before any outcome was seen, the same code for every method (`audit/audit_cells.py`, `audit/truths.py`).
-- **right** = the strict rule. **nearly** = not right, and either the lenient rule holds ("form"), or the RMS error is below 1% of the truth's sd on both the in-range and the extrapolation points, with at most 2x the truth's nodes ("values").
+## Grades: right, nearly right, right form
+Three disjoint columns, the same code for every method (`audit/audit_cells.py`, `audit/truths.py`). In the older sections above, strict = right, lenient = right + right form + some of nearly.
+- **right:** the strict rule.
+- **nearly:** not right, but RMS error below 1% of the truth's sd on both the in-range and the extrapolation points, with at most 2x the truth's nodes.
+- **right_form:** right form, badly fitted or with junk. Never added to the other two.
+- **History, to be stated wherever the grades are used:** at first the lenient rule also counted as nearly. After seeing 12 random cases the coordinator removed it: 0.62 x^2 + 1.7 against 2.48 x^0.84 had passed, and 297 of 627 such rows were more than 10% off. The change was made after seeing outcomes. It lowers the rivals more than v2 (autofe: Operon 13 right and 5 right form).
 - The truth is each suite's own function called on symbols; all 372 distinct truths reproduce the held-out values to 1e-9. One node count for truth and model.
-- One addition: constants that are numerically zero (removing them changes the values by less than 1e-6) are dropped first. Without it, PySR's Float32 leftovers on noise-free SRBench (x1 x2 (-cos x3 - 1.3e-8)) would not be right.
+- Constants that are numerically zero (removing them changes the values by less than 1e-6) are dropped first, for every method.
 
-Right / right + nearly, v2 at 120 s:
+Right / nearly / right form; v2 and v2_new at 120 s:
 
-| suite (n) | v2 | pysr | pysr_pick | operon | bms | sissopp | gplearn |
-|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 170 | 139 / 147 | none yet | 97 / 104 of 128 | 118 / 121 of 194 | 37 / 76 | 23 / 37 |
-| fair_term (120) | 47 / 49 | 57 / 57 | 13 / 14 of 56 | 54 / 60 | 43 / 45 | 16 / 26 | 0 / 0 |
-| random (102) | 40 / 40 | 24 / 35 | none yet | none yet | 29 / 33 | 2 / 16 | 2 / 8 |
-| nguyen (36) | 10 / 10 | 22 / 25 | 25 / 25 | 11 / 15 | 12 / 12 | 3 / 3 | none yet |
-| odd (16) | 11 / 11 | 9 / 9 | none yet | 16 / 16 | 11 / 11 | 1 / 12 | 4 / 4 |
-| autofe (21) | 16 / 16 | 13 / 16 | none yet | 13 / 18 | 10 / 10 | 2 / 15 | 0 / 2 |
-| poisson (48) | 19 / 19 | 0 / 5 | 4 / 4 of 22 | 17 / 18 | 11 / 12 | 1 / 5 | 0 / 1 |
-| wide (108) | 96 / 97 | 75 / 91 | 6 / 12 of 13 | none yet | 84 / 88 | 25 / 50 | 50 / 50 |
-| classic (240) | 209 / 215 | 146 / 146 of 188 | 37 / 37 of 64 | 25 / 25 of 25 | 70 / 73 of 98 | none yet | none yet |
+| suite (n) | v2 | v2_new | pysr | pysr_pick | operon | bms | sissopp | gplearn |
+|---|---|---|---|---|---|---|---|---|
+| new_forms (210) | 162 / 4 / 4 | 162 / 4 / 4 | 139 / 0 / 8 | none yet | 103 / 1 / 6 of 140 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
+| fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 57 / 0 / 0 | 13 / 1 / 0 of 56 | 54 / 1 / 5 | 43 / 0 / 2 | 16 / 2 / 8 | 0 / 0 / 0 |
+| random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 24 / 0 / 11 | none yet | none yet | 29 / 0 / 4 | 2 / 0 / 14 | 2 / 0 / 6 |
+| nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | none yet |
+| odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | none yet | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
+| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | none yet | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
+| poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 4 / 0 / 0 of 22 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
+| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 6 / 1 / 5 of 13 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 146 / 0 / 0 of 188 | 37 / 0 / 0 of 64 | 25 / 0 / 0 of 25 | 70 / 2 / 1 of 98 | none yet | none yet |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
-| method | clean: right / right + nearly | official | 1% noise: right / right + nearly | official |
+| method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
-| v2_600 | 33 / 37 | 33 | none yet | - |
-| pysr_600 | 41 / 46 | 39 | 23 / 24 of 33 | 21 |
-| operon_600 | 27 / 28 | 14 | none yet | - |
-| bms_600 | 28 / 34 | 20 | 7 / 8 of 11 | 8 |
-| v2 | 18 / 20 | 19 | 21 / 22 | 7 |
-| operon | 25 / 26 | 14 | 22 / 23 | 7 |
-| bms | 23 / 27 | 19 | 21 / 24 | 17 |
-| sissopp | 13 / 16 | - | 9 / 14 | - |
-| gplearn | 7 / 7 | 6 | 6 / 6 | 5 |
+| v2_600 | 33 / 4 / 0 | 33 | none yet | - |
+| pysr_600 | 41 / 4 / 1 | 39 | 23 / 1 / 0 of 33 | 21 |
+| operon_600 | 27 / 1 / 0 | 14 | none yet | - |
+| bms_600 | 28 / 4 / 2 | 20 | 7 / 1 / 0 of 11 | 8 |
+| v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
+| operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
+| bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
+| sissopp | 13 / 3 / 0 | - | 9 / 2 / 3 | - |
+| gplearn | 7 / 0 / 0 | 6 | 6 / 0 / 0 | 5 |
 
-- **"nearly" by form is too generous.** Of 670 nearly rows 627 come from the form route, and 297 of those are more than 10% off in range or in extrapolation, 134 more than 100%. The lenient rule lets every constant move any distance, so 2.48 x^0.84 counts for 0.62 x^2 + 1.7. Only 43 rows come from the values route. Requiring the values condition alone would match the words "practically the same function".
-- **The official SRBench check misses correct answers**, because it rounds constants to 3 decimals: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. Operon loses 11 (clean) and 15 (1% noise) right answers this way, v2 0 and 14. It also accepts two wrong ones.
-- Order changes and 12 random nearly rows: `audit/nearly_report.txt`.
+- The official check rounds constants to 3 decimals and so rejects correct answers: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. It rejects 11 (clean) and 15 (1% noise) right answers of Operon, 0 and 14 of v2 at 120 s. It also accepts two wrong ones.
+- Best method per suite and 12 random nearly rows: `audit/nearly_report.txt`.
+
+**v2_new is a splice, not a run of one program.** 31 rows are reruns with the always-answering version, chosen because v2 had no answer at 120 s; all others are copied from v2. My refit agrees with the runner's verdict on all 31.
+- Its notes show the same answers as v2 on 80 + 10 runs *without* a time budget. *With* one, each of the two noise models gets half of 110 s, so v2 successes that took 55-120 s might be lost. 65 copied rows took that long; 37 of them are right. Until those are rerun with the budget, v2_new is an upper estimate.
+- On random 50019 the budgeted version already loses a truth that v2 found without a limit (228 s).
+- It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.
