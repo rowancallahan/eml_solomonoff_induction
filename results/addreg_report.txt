@@ -1,0 +1,69 @@
+
+## odd: 16 paired cases
+exact@120: v2 11, cand 14 | gained 3 [('lin+x1x2x3', 1), ('x1^2*x2-x3', 0), ('x1x2/x3^2', 0)] | lost 0
+exact@300: v2 15, cand 15 | gained 0 [] | lost 0
+v2: unfinished {} [] | peak MB max 1907, median 676
+cand: unfinished {} [] | peak MB max 1490, median 377
+time cand / v2 (both finished, n = 16): median 1.037; host factors [1.286]
+
+## autofe: 21 paired cases
+exact@120: v2 16, cand 18 | gained 2 [('gravity', 2), ('lin+x1x2', 0)] | lost 0
+exact@300: v2 18, cand 18 | gained 0 [] | lost 0
+v2: unfinished {} [] | peak MB max 1342, median 367
+cand: unfinished {} [] | peak MB max 671, median 325
+time cand / v2 (both finished, n = 21): median 0.916; host factors [1.446]
+
+## linreg: 60 paired cases
+exact@120: v2 51, cand 51 | gained 0 [] | lost 0
+exact@300: v2 51, cand 51 | gained 0 [] | lost 0
+v2: unfinished {} [] | peak MB max 558, median 325
+cand: unfinished {'crash 1: ValueError: need at least one array to stack': 2} [('p1000_n50_int', 1), ('p1000_n50_int', 4)] | peak MB max 558, median 325
+time cand / v2 (both finished, n = 58): median 1.160; host factors [1.175]
+
+## poisson: 48 paired cases
+exact@120: v2 18, cand 18 | gained 1 [('sp50b|1000', 2)] | lost 1
+  lost ('sp50a|1000', 1) slower (87.9 -> 212.0 s) | 1.69308*exp(0.777234*x1 - 0.627831*x2 + 0.534661*x3) | truth: 1.69308*exp(0.777234*x1 - 0.627831*x2 + 0.534661*x3)
+exact@300: v2 18, cand 19 | gained 1 [('sp50b|1000', 2)] | lost 0
+v2: unfinished {} [] | peak MB max 1629, median 416
+cand: unfinished {} [] | peak MB max 2102, median 417
+time cand / v2 (both finished, n = 48): median 1.248; host factors [1.515]
+
+## nguyen: 36 paired cases
+exact@120: v2 19, cand 20 | gained 1 [('nguyen10', 1)] | lost 0
+exact@300: v2 19, cand 20 | gained 1 [('nguyen10', 1)] | lost 0
+v2: unfinished {} [] | peak MB max 602, median 325
+cand: unfinished {} [] | peak MB max 685, median 325
+time cand / v2 (both finished, n = 36): median 1.214; host factors [1.287]
+
+## classic: 240 paired cases
+exact@120: v2 209, cand 213 | gained 6 [('Planck nu^3/(exp(nu/T) - 1)|0.01', 0), ('Planck nu^3/(exp(nu/T) - 1)|0.01', 1), ('Planck nu^3/(exp(nu/T) - 1)|0.05', 0), ('Planck nu^3/(exp(nu/T) - 1)|0.05', 1), ('competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05', 0), ('competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05', 2)] | lost 2
+  lost ('logistic 10/(1 + 9 exp(-0.8 t))|0.05', 0) truth - cand lp -3.71 (lower) | 9.9153 - 8.62587*exp(-0.0753332*x1**2) | truth: 9.95644 - 102.318/(exp(0.83931*x1) + 10.5255)
+  lost ('relativistic m0/sqrt(1-v^2/c^2)|0.01', 0) truth - cand lp +0.33 (HIGHER) | 0.393081*x1**1.00218*exp(0.343585*exp(1/cos(x2/x3))) | truth: 0.998977*x1**1.00157/(-x2**2/x3**2 + 1)**0.497008
+exact@300: v2 209, cand 213 | gained 6 [('Planck nu^3/(exp(nu/T) - 1)|0.01', 0), ('Planck nu^3/(exp(nu/T) - 1)|0.01', 1), ('Planck nu^3/(exp(nu/T) - 1)|0.05', 0), ('Planck nu^3/(exp(nu/T) - 1)|0.05', 1), ('competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05', 0), ('competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05', 2)] | lost 2
+  lost ('logistic 10/(1 + 9 exp(-0.8 t))|0.05', 0) truth - cand lp -3.71 (lower) | 9.9153 - 8.62587*exp(-0.0753332*x1**2) | truth: 9.95644 - 102.318/(exp(0.83931*x1) + 10.5255)
+  lost ('relativistic m0/sqrt(1-v^2/c^2)|0.01', 0) truth - cand lp +0.33 (HIGHER) | 0.393081*x1**1.00218*exp(0.343585*exp(1/cos(x2/x3))) | truth: 0.998977*x1**1.00157/(-x2**2/x3**2 + 1)**0.497008
+v2: unfinished {} [] | peak MB max 1368, median 382
+cand: unfinished {} [] | peak MB max 979, median 386
+time cand / v2 (both finished, n = 240): median 1.205; host factors [1.435, 1.495]
+
+## wide: 108 paired cases
+exact@120: v2 96, cand 101 | gained 7 [('Gaussian exp(-x^2/2)|abs', 1), ('Gaussian exp(-x^2/2)|abs', 2), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 0), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 1), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 2), ('I.6.2 normal(th; sig)|abs', 0), ('I.6.2 normal(th; sig)|abs', 2)] | lost 2
+  lost ('Gaussian exp(-x^2/2)|abs', 0) truth - cand lp +7.00 (HIGHER) | 0.429517*exp(cos(x1)) - 0.144952 | truth: 1.00188*exp(-0.499405*x1**2)
+  lost ('I.10.7 m0/sqrt(1-v^2/c^2)|rel', 0) truth - cand lp +0.57 (HIGHER) | 1.00231*x1 + 0.475163*x1/(-0.844885 + x3**2/x2**2) - 0.000999988 | truth: 0.999838*x1**1.00083/(-x2**2/x3**2 + 1)**0.4954
+exact@300: v2 96, cand 101 | gained 7 [('Gaussian exp(-x^2/2)|abs', 1), ('Gaussian exp(-x^2/2)|abs', 2), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 0), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 1), ('I.12.2 Coulomb q1 q2/(4 pi eps r^2)|abs', 2), ('I.6.2 normal(th; sig)|abs', 0), ('I.6.2 normal(th; sig)|abs', 2)] | lost 2
+  lost ('Gaussian exp(-x^2/2)|abs', 0) truth - cand lp +7.00 (HIGHER) | 0.429517*exp(cos(x1)) - 0.144952 | truth: 1.00188*exp(-0.499405*x1**2)
+  lost ('I.10.7 m0/sqrt(1-v^2/c^2)|rel', 0) truth - cand lp +0.57 (HIGHER) | 1.00231*x1 + 0.475163*x1/(-0.844885 + x3**2/x2**2) - 0.000999988 | truth: 0.999838*x1**1.00083/(-x2**2/x3**2 + 1)**0.4954
+v2: unfinished {} [] | peak MB max 1474, median 487
+cand: unfinished {} [] | peak MB max 1191, median 490
+time cand / v2 (both finished, n = 108): median 1.275; host factors [1.274]
+
+## new_forms: 92 paired cases
+exact@120: v2 72, cand 72 | gained 2 [('N15 two tones|0.01', 0), ('N25 parallel resistors|0.05', 0)] | lost 2
+  lost ('N12 chirp|0.01', 1) truth - cand lp +45.67 (HIGHER) | -1.06265*x1**2 + 23.0141*exp(cos(x1)) - 32.9466*cos(x1) + 8.60435*cos(1.75007*x1) + 0.0773962*cos(x1**2) - 60.2112*cos(s | truth: 1.80031*sin(0.55005*x1**2) + 0.000179505
+  lost ('N27 travelling wave|0.01', 0) truth - cand lp +25.52 (HIGHER) | 2.09529*x1 - 1.30047*x2 - 91.5258*log(sin(x1 - 0.639841*x2) + 12.5912) + 6.09559*sin(1.47514*x1 - x2) + 231.801 | truth: -2.2014*cos(1.80075*x1 - 1.29958*x2 + 1.56892) - 0.000790986
+exact@300: v2 72, cand 72 | gained 2 [('N15 two tones|0.01', 0), ('N25 parallel resistors|0.05', 0)] | lost 2
+  lost ('N12 chirp|0.01', 1) truth - cand lp +45.67 (HIGHER) | -1.06265*x1**2 + 23.0141*exp(cos(x1)) - 32.9466*cos(x1) + 8.60435*cos(1.75007*x1) + 0.0773962*cos(x1**2) - 60.2112*cos(s | truth: 1.80031*sin(0.55005*x1**2) + 0.000179505
+  lost ('N27 travelling wave|0.01', 0) truth - cand lp +25.52 (HIGHER) | 2.09529*x1 - 1.30047*x2 - 91.5258*log(sin(x1 - 0.639841*x2) + 12.5912) + 6.09559*sin(1.47514*x1 - x2) + 231.801 | truth: -2.2014*cos(1.80075*x1 - 1.29958*x2 + 1.56892) - 0.000790986
+v2: unfinished {} [] | peak MB max 1163, median 368
+cand: unfinished {} [] | peak MB max 1247, median 383
+time cand / v2 (both finished, n = 92): median 1.213; host factors [1.48]
