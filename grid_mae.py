@@ -45,6 +45,7 @@ def final1(ref="origin/search-additive"):  # one row per run and reported equati
         for l in sh("git", "show", f"{ref}:{f}").splitlines() if f.startswith("results/grid_final1_all_") else ():
             if '"suite": "breadth"' in l: continue
             r = json.loads(l); i = r["suite"], r["case"], r["seed"]; assert r["seed"] < 900_000 and i not in seen and r["code"] == "6aac3e1"; seen.add(i)
+            if "fits" in r: r["secs"] = round(sum(q["secs_raw"] for q in r["fits"].values()) / r["host_factor"], 1)  # the driver's secs can include the side test eq_ic
             for n, m in (("eq", "final1"), ("eq_ic", "final1_ic")): q = {k[len(n) + 1:]: v for k, v in r.items() if k.startswith(n + ".")}; yield {k: r.get(k) for k in ("suite", "case", "seed", "status", "secs", "secs_raw", "budget", "rule_noise", "code", "host_factor")} | dict(exact=False) | q | dict(method=m, expr=r.get(n) or "", constants=q.get("v"))
 def rows():
     B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/bl-grid", *sum(OWN.values(), []))]; assert not any("holdout" in b for b in B); R, F = [], {}
