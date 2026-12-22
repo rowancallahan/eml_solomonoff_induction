@@ -109,8 +109,35 @@ The comparison arm is the code of 2d6bb5e with only the screens swapped back (`u
 - Without the lateness penalty the in-range capped mean MSE is equal (.0394 / .0398); in extrapolation the one screen is still 28% higher (.0733 / .0941). It failed the count of exact answers either way.
 - The 4 lost sets: in 720134, 720154 and 720207 its pick has the higher score (by .3 to 1.4 nats) than the right equation, in 720158 the lower one by 8 nats (search). Why the one screen overruns the deadline in two sets and units + factors does not is not known.
 
+## Other packages on the same 108 sets (720,108-720,215)
+Run by other sessions with this benchmark's data and scoring, 120 s x their host factor: Operon (grid-v2-wide 550e954), BMS, lasso on degree-2 features and susieR on degree-2 features (grid-linear eb812c9). PySR is not complete yet and not shown.
+
+| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v2+speed | 0.00069, 0.0873 | 0.0027, 0.1808 | 0.027, 0.1473 | 0.057, 0.2397 | 51/108 | 51/92 | 8, 15 | 6 | 0 | 30, 126 |
+| units+factors | 0.00025, 0.0394 | 0.00054, 0.0733 | 0.016, 0.0817 | 0.022, 0.1347 | 75/108 | 75/92 | 0, 0 | 6 | 0 | 21, 130 |
+| operon | 0.00088, 0.0506 | 0.0039, 0.1311 | 0.031, 0.1077 | 0.048, 0.1944 | 37/108 | 37/92 | 0, 0 | 0 | 0 | 120, 120 |
+| bms | 0.077, 0.2133 | 0.077, 0.4040 | 0.27, 0.3405 | 0.26, 0.4581 | 24/108 | 24/92 | 0, 0 | 0 | 0 | 120, 122 |
+| lasso2 | 0.012, 0.0904 | 0.018, 0.2298 | 0.11, 0.1983 | 0.12, 0.3060 | 8/108 | 8/92 | 0, 0 | 0 | 0 | 0, 51 |
+| susier2 | 0.047, 0.1593 | 0.11, 0.3593 | 0.21, 0.2839 | 0.31, 0.4435 | 33/108 | 33/92 | 0, 0 | 0 | 3 | 2, 218 |
+
+| form | n | v2+speed: exact, MSE in, MAE in (capped means) | units+factors: exact, MSE in, MAE in (capped means) | operon: exact, MSE in, MAE in (capped means) | bms: exact, MSE in, MAE in (capped means) | lasso2: exact, MSE in, MAE in (capped means) | susier2: exact, MSE in, MAE in (capped means) |
+|---|---|---|---|---|---|---|---|
+| product | 12 | 7, 0.1899, 0.230 | 9, 0.0235, 0.068 | 6, 0.0698, 0.122 | 7, 0.1333, 0.216 | 0, 0.2137, 0.289 | 4, 0.3019, 0.385 |
+| ratio | 18 | 8, 0.1176, 0.205 | 14, 0.0285, 0.078 | 11, 0.0549, 0.120 | 8, 0.1070, 0.240 | 0, 0.1733, 0.361 | 0, 0.2364, 0.455 |
+| power | 12 | 6, 0.0707, 0.104 | 8, 0.0019, 0.023 | 3, 0.0103, 0.051 | 5, 0.0345, 0.125 | 2, 0.0430, 0.157 | 5, 0.1263, 0.246 |
+| poly | 18 | 7, 0.0006, 0.018 | 13, 0.0005, 0.016 | 5, 0.0085, 0.032 | 2, 0.0379, 0.138 | 3, 0.0889, 0.206 | 5, 0.0868, 0.205 |
+| quad | 24 | 4, 0.0931, 0.207 | 12, 0.0625, 0.130 | 2, 0.0889, 0.185 | 0, 0.3893, 0.560 | 3, 0.0453, 0.141 | 7, 0.1656, 0.305 |
+| sparsequad | 6 | 3, 0.3074, 0.357 | 3, 0.3030, 0.345 | 4, 0.1822, 0.219 | 0, 0.3467, 0.484 | 0, 0.1108, 0.171 | 0, 0.2697, 0.347 |
+| interaction | 18 | 16, 0.0050, 0.043 | 16, 0.0058, 0.048 | 6, 0.0073, 0.059 | 2, 0.3884, 0.529 | 0, 0.0117, 0.079 | 12, 0.0366, 0.100 |
+
+- "Extra terms" and "median nodes" are not recorded for the packages (shown as 0).
+- lasso2 and susier2 cannot represent ratios, cubes, products of 3 inputs or degree 3 and 4.
+- Hosts differ; each package's budget is scaled by its own host factor. The graph model may also use the lognormal noise model; the packages minimise squared error.
+- `units+factors` was the better of two variants on these same sets, a small selection effect in its favour.
+
 ## Not done
-PySR, BMS, SISSO++ and TabPFN on this benchmark; harm checks of the new code on classic, linreg and sim_rand 4,100-4,159; the deadline inside `climb` and `screen`.
+PySR (in progress elsewhere), SISSO++ and TabPFN on this benchmark; a harm check of the search changes themselves against v2 (the harm check here compares only the group code on and off); nguyen; 600 s budgets; the MSE each search change contributes on its own.
 
 ## Harm check of the group code (written before the run)
 Code: units + factor screen, deadline checked inside `climb`. Arms: `GROUP=1` against off, interleaved, 120 s x host factor. `core_harm.py`.
