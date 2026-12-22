@@ -39,6 +39,15 @@ def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's
     if o in ("sc", "sh"): c = float(e[2]) if len(e) > 2 else next(th); v = ev(e[1], X, th); return c * v if o == "sc" else c + v
     if o in U: return U[o](ev(e[1], X, th))
     a = ev(e[1], X, th); return B[o](a, ev(e[2], X, th))
+def box(e, lo, hi, th):  # interval of a tree over the box [lo, hi] of the inputs, None if it is not finite somewhere on it (ln / sqrt of <= 0, a zero in a denominator, exp overflow); conservative: x - x is not 0
+    if e[0] in ("x", "1"): return (lo[e[1]], hi[e[1]]) if e[0] == "x" else (1., 1.)
+    o = e[0]; k = (next(th) if free(e) else float(e[2])) if o in ("sc", "sh") else 0; A = [box(c, lo, hi, th) for c in kids(e)]; pr = lambda a, b, c, d: (min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d))
+    if None in A: return None
+    (a, b), (c, d) = A[0], A[-1]; sn = lambda a, b: (-1. if np.ceil((a + np.pi / 2) / (2 * np.pi)) <= np.floor((b + np.pi / 2) / (2 * np.pi)) else min(np.sin(a), np.sin(b)), 1. if np.ceil((a - np.pi / 2) / (2 * np.pi)) <= np.floor((b - np.pi / 2) / (2 * np.pi)) else max(np.sin(a), np.sin(b)))
+    if o in ("ln", "sqrt") and a <= 0 or o == "inv" and a <= 0 <= b or o in ("div", "eml") and (c <= 0 <= d if o == "div" else c <= 0) or o in ("exp", "eml") and b > 700 or not np.isfinite([a, b, c, d]).all(): return None
+    return dict(sq=lambda: (0. if a <= 0 <= b else min(a * a, b * b), max(a * a, b * b)), cube=lambda: (a ** 3, b ** 3), sqrt=lambda: (a ** .5, b ** .5), inv=lambda: (1 / b, 1 / a), neg=lambda: (-b, -a), exp=lambda: (np.exp(a), np.exp(b)), ln=lambda: (np.log(a), np.log(b)),
+                sin=lambda: sn(a, b), cos=lambda: sn(a + np.pi / 2, b + np.pi / 2), sc=lambda: (min(k * a, k * b), max(k * a, k * b)), sh=lambda: (k + a, k + b), add=lambda: (a + c, b + d), sub=lambda: (a - d, b - c), mul=lambda: pr(a, b, c, d), div=lambda: pr(a, b, 1 / d, 1 / c),
+                eml=lambda: (np.exp(a) - np.log(d), np.exp(b) - np.log(c)))[o]()
 def show(e, th=None):
     if e[0] in ("x", "1"): return f"x{e[1] + 1}" if e[0] == "x" else "1"
     if e[0] in ("sc", "sh"): c = str(e[2]) if len(e) > 2 else "c" if th is None else f"{next(th):.4g}"; return f"{c}{'*' if e[0] == 'sc' else ' + '}{show(e[1], th)}" if e[0] == "sc" else f"({c} + {show(e[1], th)})"
@@ -93,8 +102,8 @@ class State:
     def items(s):  # [(tree, its fitted constants)]
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
-    def __init__(s, X, y, noise="normal", old=None):  # old: {structure key: State} of an earlier pass on the same data and noise; its fits are reused, the visited set (cache) is this run's own
-        s.X, s.y, s.noise, s.cache, s.th0, s.rep, s.t_end, s.max_gb, s.old = X, np.asarray(y, float), noise, {}, {}, {}, INF, 8, old or {}; s.N, s.p = N, p = X.shape  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
+    def __init__(s, X, y, noise="normal"):
+        s.X, s.y, s.noise, s.cache, s.th0, s.rep, s.t_end, s.max_gb = X, np.asarray(y, float), noise, {}, {}, {}, INF, 8; s.N, s.p = N, p = X.shape  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -128,7 +137,7 @@ class Model:
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
-        if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
+        if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()) or None in [box(e, s.X.min(0), s.X.max(0), iter(v[1 + K + cut[k]:])) for k, e in enumerate(trees)]: return -INF, v, J  # support: finite on the box of the inputs
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
@@ -140,7 +149,6 @@ class Model:
     def state(s, top, items):
         """Cached exact log posterior of a structure (a function of the structure only: NST fixed starts, start d puts copy j at grid variant d + 4 j; passed constants unused)."""
         trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
-        if k not in s.cache and k in s.old: s.cache[k] = s.old[k]
         if k not in s.cache and (time.time() < s.t_end or not trees):  # past the deadline nothing new is fitted (the constant model excepted): an unscored structure is a -inf state, not cached
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
@@ -358,10 +366,10 @@ class Chain:
         if ok: s.st = st2
 def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
 
-def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, t_end=INF, max_gb=8, old=None, **kw):
+def run_(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, t_end=INF, max_gb=8, **kw):
     """-> model (cache: every scored state), cold traces. Even chains start at the screen's best state, odd ones empty. p > 12: stage 1 leaves only, stage 2 the shallow
     library over the chains' variables. stop = M: a stage ends once all chains' modal states of the last M sweeps agree and none improved (truncates the chain, not the prior)."""
-    keep, m = m is not None and X.shape[1] <= 12, m or Model(X, y, noise, old); m.t_end, m.max_gb = t_end, max_gb; steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
+    keep, m = m is not None and X.shape[1] <= 12, m or Model(X, y, noise); m.t_end, m.max_gb = t_end, max_gb; steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
     for stage in range(1 + big):
         cold = [l[0].st for l in L] if L else []; K = [len(c.trees) for c in cold]
         if not keep: m.build(**(kw if not big else dict(level=-1) if stage == 0 else dict(kw, vs=sorted(set().union(*[xvars(e) for c in cold for e in c.trees])), res=[m.res(c.top, m.design(c.trees, c.v[1 + k:]) @ c.v[:1 + k]) for c, k in zip(cold, K) if c.top == 0])))
@@ -379,16 +387,18 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
                 for i in range(len(l) - 1):
                     if np.log(l[0].rng.random()) < (l[i].beta - l[i + 1].beta) * (l[i + 1].st.lev - l[i].st.lev): l[i].st, l[i + 1].st = l[i + 1].st, l[i].st
                 tr[c].append(l[0].st)
-            hb.append(max([hb[-1]] + [t[-1].lp for t in tr]))
+            hb.append(max([hb[-1]] + [t[-1].lp for t in tr])); yield m  # a generator: the caller may pause here (after every sweep) and resume later
             if time.time() > t_end or stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break  # t_end: wall-clock stop (truncates the chain)
     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
 
+def step(g): r = yield from g; yield r  # a generator's yields, then its return value
+run = lambda *a, **k: [*step(run_(*a, **k))][-1]
 LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, old=None, **kw):
+def fast_(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). budget: wall-clock seconds, checked once per sweep. -> model, traces"""
-    t_end = time.time() + budget; m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN, t_end=t_end, max_gb=max_gb, old=old); b = max(m.cache.values(), key=lambda s: s.lp)
+    t_end = time.time() + budget; m, tr = yield from run_(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN, t_end=t_end, max_gb=max_gb); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:
@@ -399,4 +409,5 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, old=None,
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
     if not m.expanded: return m, tr
-    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, t_end=t_end, max_gb=max_gb, **kw)  # same model: its cache (every scored state) and library are kept
+    return (yield from run_(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, t_end=t_end, max_gb=max_gb, **kw))  # same model: its cache (every scored state) and library are kept
+fast = lambda *a, **k: [*step(fast_(*a, **k))][-1]

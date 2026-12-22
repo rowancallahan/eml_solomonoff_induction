@@ -13,17 +13,27 @@ def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); retur
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
-def fit1(X, y, noise, **kw):
-    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+def post(m, tr, noise, secs):  # the result row of one finished search
+    st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
     return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
-                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
+                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=secs,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
+def fit1(X, y, noise, **kw): t = time.time(); return post(*G.fast(X, y, noise, **kw), noise, time.time() - t)
 
 def fit(X, y, noise, **kw):
-    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
-    two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
-    if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
+    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood.
+    budget (seconds, one deadline for both): the searches take turns of budget / 16 (they pause after a sweep and resume, nothing is recomputed); once each has had budget / 8 and one's best
+    log posterior leads by more than 10 nats it runs first to its end; whatever a finished search leaves goes to the other. Without a budget: one after the other, as before."""
+    B = kw.pop("budget", G.INF); t0 = time.time(); N = [noise] + ["lognormal" if noise == "normal" else "normal"] * bool(y.min() > 0 and noise != "poisson"); g, r, ms, use = {}, {}, {}, dict.fromkeys(N, 0.)
+    while len(r) < len(N):
+        best = sorted((max(s.lp for s in ms[n].cache.values()), n) for n in ms); lead = len(best) == len(N) > 1 and min(use.values()) >= B / 8 and best[-1][0] > best[0][0] + 10 and best[-1][1]
+        n = lead if lead and lead not in r else min((n for n in N if n not in r), key=use.get); g[n] = g.get(n) or G.step(G.fast_(X, y, n, budget=B - (time.time() - t0), **kw)); t = time.time()
+        for out in g[n]:
+            if isinstance(out, tuple): r[n] = post(*out, n, use[n] + time.time() - t)
+            else: ms[n] = out
+            if n in r or time.time() - t > B / 16: break
+        use[n] += time.time() - t
     return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
 
 def check(r, Xg, fg, tol):
