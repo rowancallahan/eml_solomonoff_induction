@@ -228,3 +228,14 @@ The deadline bug is not the main reason of the loss: with only the prior in `ado
 - `E`: P + a root that is never empty (`notes/core_E_on_fbcde1e.patch`, 3 lines changed), no `monostart`. For 720253, x6*x8*x10 on a symmetric box, no single term or pair pays: the root regression was empty, so no context was grown and the search stopped after 0.4 s. Now it starts from any one term.
 
 Choice, fixed by the coordinating session at about 15:05 UTC before any result of E or F was read (P was known): E if it has at least as many right equations as `units` with an MSE not higher; F (or E + monostart) only if it has at least 3 more right equations than E. Then one fresh test of the chosen one on 720,324-720,431, marks as above.
+
+Results on the 108 seen sets (development), before E was read. `move` is f258d6a with the deadline fix.
+
+| arm | right | capped mean MSE in | ex | median s | extra terms |
+|---|---|---|---|---|---|
+| units | 69 | 0.0896 | 0.1239 | 18 | 16 |
+| move | 64 | 0.0718 | 0.1215 | 84 | 15 |
+| P | 67 | 0.0713 | 0.1145 | 96 | 0 |
+| F | 68 | 0.0711 | 0.1167 | 72 | 38 |
+
+F against P: +1 (5 / 4), although F was tuned on 14 of these sets. F wins the three quad5 and 720253, and loses 720225, 720267 (late), 720299 and 720302. Host factors 1.29 (first 60 sets) and 1.66 (last 48).
