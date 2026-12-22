@@ -29,10 +29,10 @@ Columns: shares of the whole fit (both noise models). "exact fits" = `Model.fit`
 
 1. Two regimes. N <= 1000 with large p: the regression move takes 42-80 %, fast scores 11-28 %, exact fits 7-36 %. Large N or hard constants (N = 10,000; airfoil; travelling wave): exact fits take 79-91 %.
 2. Deep moves are 0-4 % everywhere: nothing to gain there. Pool building is 0-17 % (large only at p = 1000 when a second pool is built).
-3. Three of 13 runs hit the limit (both N = 10,000 sets and airfoil); they score only 742-2625 structures in 600 s because one fit costs 58-157 ms. The other 10 stop on their own after 5-231 s.
-4. The best score is first reached at a median of 41 % of the run (2-100 %). The rest is confirmation: further sweeps until the chains agree, the expanded stage, and the second noise model.
+3. Four of 14 runs hit the limit: both N = 10,000 sets and airfoil score only 742-2625 structures in 600 s because one fit costs 58-157 ms; concrete (p 8, K = 10 roots in the answer) scores 6878 at 16 ms a fit, its best score still improving at the end (regression move 38 %, exact fits 52 %). The other 10 stop on their own after 5-231 s.
+4. The best score is first reached at a median of 44 % of the run (2-100 %). The rest is confirmation: further sweeps until the chains agree, the expanded stage, and the second noise model.
    Cutting confirmation is not MAP-neutral (it is how the search knows it can stop), so it is not in the list below.
-5. Peak memory 148-1001 MB.
+5. Peak memory 148-1812 MB (concrete).
 
 Function level (cProfile, one fit each, own runs; `results/speed/profile_f258d6a_cprofile_*.txt`):
 - p = 1000 (x12^2 set, N 200): `Peel.solve` 29 % cumulative (its inner `add` 20 %, `pinv` 8 %), `Model.tables` 15 %, `variants` 7 %, `ev` 4 %, `pre` 3 %, `pairs` 3 %.
