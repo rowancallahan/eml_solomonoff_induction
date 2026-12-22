@@ -16,6 +16,7 @@ Benchmark `core_poly.py`, tables `core_report.py`, checks `check_core.py`. Devel
 - My development runs shared the CPU with part of this run (at low priority), so v2's times are somewhat pessimistic.
 
 ## Changes in the search (the target is unchanged)
+**Item 1 was not adopted** (section "The one screen against units + factor screen"): the code of this branch uses `units`, `factors` and the pair loop again; the one screen is at commit 2d6bb5e.
 1. **One screen** (`screen`): products a * b scored by their gain next to given columns, minus bits. a, b: one-input functions, b also a library tree; for p <= 50 also three powers of inputs. Replaces the pair loop, `units` and the factor screen f438a70.
 2. The first, cheap phase covers all products of powers.
 3. Chains start at a local optimum (`climb`, best-neighbour steps).
@@ -82,7 +83,7 @@ None of these sets was used for a choice. Same 120 s x 1.43, interleaved, 4 fits
 
 ## The one screen against units + factor screen (same 108 sets)
 Rule set beforehand by the coordinating session: swap if the one screen has at most 2 fewer exact answers and at most 5% higher error. **Not met: 4 fewer, 48% higher in-range capped mean MSE. No swap.**
-The comparison arm (`git apply notes/core_units_factors.patch`) is this code with only the screens swapped back (`units` of abc599f, `factors` of f438a70, the old pair loop). It ran after the other three arms, not interleaved with them, with 4 fits in parallel as well.
+The comparison arm is the code of 2d6bb5e with only the screens swapped back (`units` of abc599f, `factors` of f438a70, the old pair loop). It ran after the other three arms, not interleaved with them, with 4 fits in parallel as well.
 
 108 data sets
 
@@ -110,3 +111,10 @@ The comparison arm (`git apply notes/core_units_factors.patch`) is this code wit
 
 ## Not done
 PySR, BMS, SISSO++ and TabPFN on this benchmark; harm checks of the new code on classic, linreg and sim_rand 4,100-4,159; the deadline inside `climb` and `screen`.
+
+## Harm check of the group code (written before the run)
+Code: units + factor screen, deadline checked inside `climb`. Arms: `GROUP=1` against off, interleaved, 120 s x host factor. `core_harm.py`.
+Suites: classic noise seed 0 (80 runs), linreg (60), sim_rand 4,100-4,159 (60), new_forms noise seed 0 (70); 270 runs per arm.
+Mark set by the coordinating session: right equations down by at most 2 in total, MSE at most 3% higher.
+MSE here = squared error on noise-free test points / that of median(y_train), capped at 1 per run, mean over all 270 runs; no answer or more than 138 s = 1 and not right.
+Right = the suite's own criterion (domain rule for the noise family; linreg: exactly the true inputs and product; sim_rand: also no more roots than true terms).
