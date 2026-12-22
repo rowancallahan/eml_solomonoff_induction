@@ -69,7 +69,9 @@ Both pass. The first mark has little power at 114 runs: over blocks 1 and 2 the 
 
 14 linear and 14 non-linear answers. In range against v2: 7 sets more than 5% better, 1 worse (auto_mpg). The extrapolation mean is ruined by two exp-output equations with non-linear roots: uci_yacht (212.6; v2 2.07) and house_16H (8.1; v2 .74). They come from the non-linear search, not from the linear part. Yacht: -70.3 / (.234 + x2 - x6) and -78.5 ln(x2 - x6) cancel in range and not outside it; both are finite on the training box, so a finiteness condition does not reject them. House_16H: the plain term 27.5 x10 under exp, at up to 15 times the training range. v2 is an earlier version here, so part of the difference is the speed merge.
 
-HARM_HERE
+## No harm on the earlier suites (93ed91d, 1 bit; the q version was not run on these)
+- Classic, seed 0: 72 of 80 strict and 71 of 80 with the domain rule, the same as v2; no linear answers.
+- Random draws 4,000-4,059 (243 s per draw): 42 answered, v2 39. The same verdict on all 39 that both answer (17 strict, 18 with the rule). No draw is lost; 18 have no answer in either.
 
 ## Limits
 - **Open: two scale rules.** The linear part averages over slab scales tau in TAU (g = N tau), non-linear graphs use g = N. At low noise the same equation scores very differently (nguyen7 "x1": 88.9 as a graph, 175.8 in the linear part, found on another branch), a head start of tens of nats for linear answers. Not to be merged into a non-linear search before one rule holds for both. Classic seed 0 is not affected (no linear answers). Real sets: 14 linear answers, v2 (stored, older version) is non-linear in 11 of them; in range v2 is more than 3% better in 3 of these (abalone, auto_mpg, BNG_breastTumor), worse in 3 (SWD, ERA, no2).
