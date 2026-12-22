@@ -1,0 +1,42 @@
+# Draft: fair test on new laws with a linear term
+
+**Question.** Does the final version recover `law + b x1` more often than PySR (length pick), Operon and BMS, on laws nobody has tuned on? The fair_term suite cannot answer this: the factor screen was designed and selected on its 40 laws.
+
+## Laws
+- **Not `rand_classic`**: it changes only the constants of the same 40 classic laws. **Not `sim_rand`**: its families are the grid's random suite and were used in development.
+- **New generator, to be written:** random unary-binary expression trees (uniform over tree shapes, as in Lample & Charton 2020), 2-5 operators from + - * / exp log sqrt square sin cos, 1-4 inputs, constants log-uniform in 0.3-3. Every method has these operators. It must not be built from our prior, nor as power times library tree: that is exactly what the factor screen proposes.
+- **Reject**, by the noiseless function only: not finite on the box or in the extrapolation range; an input without effect; R2 > 0.99 for a linear fit; same as an earlier draw, or as a law of classic, new_forms, nguyen or the SRBench subset, after refitting constants.
+- **Data as in fair_term:** N = 300, inputs uniform on a positive box, b set so that sd(b x1) = sd(law), noise sd = 5% of the law's rms.
+
+## Size and seeds
+- **360 laws, one draw each**, so the law is the unit and there are no repeats.
+- Power of an exact sign test at p < 0.05, if 20% of laws are solved by only one of two methods (as on fair_term):
+
+| laws | one side wins 3 of 4 | one side wins 2 of 3 |
+|---|---|---|
+| 120 | 0.63 | 0.30 |
+| 240 | 0.93 | 0.60 |
+| **360** | 0.99 | 0.79 |
+
+- **Seeds 850,000-850,359**, with a new salt in the random generator. No stored row uses 800,000-899,999.
+- Seeds 860,000-860,049 only to debug the generator (rejection rate, sizes). No method is run on them.
+- Sealed holdouts: no seed >= 900,000, no draw taken from them, no look at them. So overlap with them is not checked.
+
+## Order
+1. Freeze and commit: our version, package versions and settings, picks, the generator, the grader (`audit_cells.py`), this plan. Someone who does not work on the search writes the generator.
+2. Draw the 360 laws; store only data hashes. Nobody reads the laws before all methods are done.
+3. Run every method **once**: 120 reference seconds, 8 GB, same host type, speed measured first. PySR and Operon store fronts, all with full-precision constants.
+4. Rerun only machine faults, with the same seed, for any method alike. Timeout, out of memory and no answer count as wrong.
+5. Grade once. No change to method, pick or grade afterwards; a later version needs a new block.
+
+## Verdict
+- **Main:** right answers against each of the three rivals, exact two-sided sign test over laws, p < 0.05 is ahead or behind, otherwise level. "Best" only if ahead of all three.
+- **Second:** squared error in range and in extrapolation (capped at 1, 95% bootstrap over laws); truth anywhere on the front for PySR and Operon, to separate search from selection.
+- Reported whatever comes out, with the number of laws that no method solves.
+
+## Cost
+360 x 120 s with 4 runs in parallel: 3 hours per method on a reference host, more on slower ones.
+
+## To decide
+- The box and extrapolation range (proposal: 0.5-5 and 5-7.5).
+- Whether to add a second arm, the same laws without the linear term. It would show whether a gain is specific to that term, and it doubles the cost.
