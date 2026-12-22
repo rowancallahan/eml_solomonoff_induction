@@ -1,0 +1,2784 @@
+{
+"batch": "H2",
+"numpy": "2.5.3",
+"datasets": [
+{
+"form": "Pseudo-isothermal rotation curve",
+"truth": "323.97*(151.77*sqrt(1 - 1.7928/x0*arctan(x0/1.7928)))",
+"seed": 920000,
+"N": 50,
+"p": 1,
+"snr": 50,
+"noise": "poisson",
+"k": [
+151.77,
+1.7928
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Begeman 1989, A&A 223:47",
+"sha256": "6b3516d2f5a5baee131e0afc153db147e2ed452798d32e122615bf6db47e4dc3"
+},
+{
+"form": "Pseudo-isothermal rotation curve",
+"truth": "93.482*sqrt(1 - 1.1824/x0*arctan(x0/1.1824))",
+"seed": 920001,
+"N": 200,
+"p": 1,
+"snr": 5,
+"noise": "normal",
+"k": [
+93.482,
+1.1824
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Begeman 1989, A&A 223:47",
+"sha256": "cc52c5e7fb4251c1721bc29300db5e479b3aaa24b124a3fd0dc813fa6b743155"
+},
+{
+"form": "Pseudo-isothermal rotation curve",
+"truth": "255.2*sqrt(1 - 1.583/x0*arctan(x0/1.583))",
+"seed": 920002,
+"N": 50,
+"p": 1,
+"snr": 5,
+"noise": "normal",
+"k": [
+255.2,
+1.583
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Begeman 1989, A&A 223:47",
+"sha256": "a760067707b36578b6b99d12ae9f31fa03f5282639afa2f5d3faccbdad7e7656"
+},
+{
+"form": "Lot-size total cost",
+"truth": "1.3085*x0/x1 + 1.8009*x1 + 1.106*x0",
+"seed": 920010,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.3085,
+1.8009,
+1.106
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Harris 1913, Factory 10:135",
+"sha256": "af60de02c0281a5608552d7980625b848df99c51124768064597b641a345ebf8"
+},
+{
+"form": "Lot-size total cost",
+"truth": "5.076*(2.19*x0/x1 + 1.2321*x1 + 0.81603*x0)",
+"seed": 920011,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+2.19,
+1.2321,
+0.81603
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Harris 1913, Factory 10:135",
+"sha256": "cceac89281f7e0dbc88a1b7ed5e9403817c7f80f6fd998c2a887504614b1f758"
+},
+{
+"form": "Lot-size total cost",
+"truth": "1.0097*x0/x1 + 2.1331*x1 + 1.099*x0",
+"seed": 920012,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+1.0097,
+2.1331,
+1.099
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Harris 1913, Factory 10:135",
+"sha256": "12ca556b2f2391bd7810f081a7d6246c34c4ed6b82c87540ce3ee8e00d6c2a8c"
+},
+{
+"form": "Black-Scholes call",
+"truth": "158.09*(x8*ndtr((log(x8/x6) + 0.027881 + 0.23965**2/2)/0.23965) - x6*exp(-0.027881)*ndtr((log(x8/x6) + 0.027881 - 0.23965**2/2)/0.23965))",
+"seed": 920020,
+"N": 200,
+"p": 9,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.027881,
+0.23965
+],
+"relevant": [
+6,
+8
+],
+"irrelevant": 7,
+"cls": "outside",
+"feature": "spec",
+"kind": "irrelevant",
+"source": "Black & Scholes 1973, J. Polit. Econ. 81:637",
+"sha256": "c197d78afc474e478334adfb864eb3b8a8efa04a6980faf5bf429996fb5fa4b2"
+},
+{
+"form": "Black-Scholes call",
+"truth": "x7*ndtr((log(x7/x2) + 0.034217 + 0.1957**2/2)/0.1957) - x2*exp(-0.034217)*ndtr((log(x7/x2) + 0.034217 - 0.1957**2/2)/0.1957)",
+"seed": 920021,
+"N": 1000,
+"p": 9,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+0.034217,
+0.1957
+],
+"relevant": [
+2,
+7
+],
+"irrelevant": 7,
+"cls": "outside",
+"feature": "spec",
+"kind": "irrelevant",
+"source": "Black & Scholes 1973, J. Polit. Econ. 81:637",
+"sha256": "7542930fb2b21e37c2d464502ea307d10fd89f568937a81051f40182277b0007"
+},
+{
+"form": "Black-Scholes call",
+"truth": "x4*ndtr((log(x4/x7) + 0.051364 + 0.2874**2/2)/0.2874) - x7*exp(-0.051364)*ndtr((log(x4/x7) + 0.051364 - 0.2874**2/2)/0.2874)",
+"seed": 920022,
+"N": 1000,
+"p": 9,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+0.051364,
+0.2874
+],
+"relevant": [
+4,
+7
+],
+"irrelevant": 7,
+"cls": "outside",
+"feature": "spec",
+"kind": "irrelevant",
+"source": "Black & Scholes 1973, J. Polit. Econ. 81:637",
+"sha256": "6bedb80dc2d40af46df84af9cd8a79f6964d6422307982a05b5d3c90838a394a"
+},
+{
+"form": "Flat LCDM expansion rate",
+"truth": "0.10907*(71.415*sqrt(0.38663*(1 + x0)**3 + 1 - 0.38663))",
+"seed": 920030,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+71.415,
+0.38663
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Peebles, Principles of Physical Cosmology, ch. 5",
+"sha256": "e0058b03c744d280fc921fd352d686f473a20a680391c0c722828d9979bd4d3d"
+},
+{
+"form": "Flat LCDM expansion rate",
+"truth": "82.474*sqrt(0.30024*(1 + x0)**3 + 1 - 0.30024)",
+"seed": 920031,
+"N": 200,
+"p": 1,
+"snr": 10,
+"noise": "normal",
+"k": [
+82.474,
+0.30024
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Peebles, Principles of Physical Cosmology, ch. 5",
+"sha256": "1a3ea2e1171ed7d6ee718b0db9438582cf5099d71ac2f278f1bd36e665236890"
+},
+{
+"form": "Flat LCDM expansion rate",
+"truth": "59.889*sqrt(0.39705*(1 + x0)**3 + 1 - 0.39705)",
+"seed": 920032,
+"N": 1000,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+59.889,
+0.39705
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Peebles, Principles of Physical Cosmology, ch. 5",
+"sha256": "29e42e8c759c67c54a42553afe00efd610f43ebf76272f1cf32f3ca659673335"
+},
+{
+"form": "Fuel-cell polarisation",
+"truth": "259.74*(0.76479 - 0.026488*log(x0) - 0.19677*x0 - 0.00020177*exp(4.2158*x0))",
+"seed": 920040,
+"N": 50,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.76479,
+0.026488,
+0.19677,
+0.00020177,
+4.2158
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kim et al. 1995, J. Electrochem. Soc. 142:2670",
+"sha256": "0b269a10753e1e8727b75b3dfe2d9f476793689e19bb9924c111614c33c1161a"
+},
+{
+"form": "Fuel-cell polarisation",
+"truth": "0.94458 - 0.032514*log(x0) - 0.10332*x0 - 0.0003306*exp(3.7345*x0)",
+"seed": 920041,
+"N": 200,
+"p": 1,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.94458,
+0.032514,
+0.10332,
+0.0003306,
+3.7345
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kim et al. 1995, J. Electrochem. Soc. 142:2670",
+"sha256": "ba5e4e8f507981839b294fdf3481782dd694e3fc901f8eff73047c0aa8cf7738"
+},
+{
+"form": "Fuel-cell polarisation",
+"truth": "0.91617 - 0.030887*log(x0) - 0.12127*x0 - 0.0010678*exp(3.4254*x0)",
+"seed": 920042,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.91617,
+0.030887,
+0.12127,
+0.0010678,
+3.4254
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kim et al. 1995, J. Electrochem. Soc. 142:2670",
+"sha256": "455f08a20cf12b492a2ee36ee3165af8067d8dce97961849ee9b35efffc70093"
+},
+{
+"form": "Path loss with absorption",
+"truth": "8.3496*log(x0) + 8.3496*log(x1) + 0.41083*x0",
+"seed": 920050,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+8.3496,
+0.41083
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Friis 1946; ITU-R P.676",
+"sha256": "17f97547646c95eb2eaa8b76e756744ec3e84eac373780676733c33f33abceba"
+},
+{
+"form": "Path loss with absorption",
+"truth": "8.1658*log(x0) + 8.1658*log(x1) + 0.40189*x0",
+"seed": 920051,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+8.1658,
+0.40189
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Friis 1946; ITU-R P.676",
+"sha256": "40877430f5877d01ca4d183f3d6b08de67c222997ae461a6e4814ff052ba939f"
+},
+{
+"form": "Path loss with absorption",
+"truth": "814.25*(8.3514*log(x0) + 8.3514*log(x1) + 0.47867*x0)",
+"seed": 920052,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+8.3514,
+0.47867
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Friis 1946; ITU-R P.676",
+"sha256": "edab82c3f334243ec2c0df30783488ba67aa7fb9ff1017691e2b496055a491bb"
+},
+{
+"form": "Klein-Nishina",
+"truth": "1.1476*(1/(1 + x0*(1 - cos(x1))))**2*(1/(1 + x0*(1 - cos(x1))) + (1 + x0*(1 - cos(x1))) - sin(x1)**2) + 0.4306*x2 - 0.2397*x3",
+"seed": 920060,
+"N": 1000,
+"p": 4,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.1476,
+0.4306,
+0.2397
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Klein & Nishina 1929, Z. Phys. 52:853; the linear terms (drift, covariates) were added by us",
+"sha256": "96b55bbe8d740b6545d5c8d63b8e0add583c464ebce81d16eda86f0c2cb99d83"
+},
+{
+"form": "Klein-Nishina",
+"truth": "1.0154*(1/(1 + x0*(1 - cos(x1))))**2*(1/(1 + x0*(1 - cos(x1))) + (1 + x0*(1 - cos(x1))) - sin(x1)**2) + 0.19672*x2 - 0.21848*x3",
+"seed": 920061,
+"N": 1000,
+"p": 4,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.0154,
+0.19672,
+0.21848
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Klein & Nishina 1929, Z. Phys. 52:853; the linear terms (drift, covariates) were added by us",
+"sha256": "e1bd8dbd30726a3c098d2ffe18120733978ab0e807babc5b1a386b16accd6274"
+},
+{
+"form": "Klein-Nishina",
+"truth": "4.8019*(1/(1 + x0*(1 - cos(x1))))**2*(1/(1 + x0*(1 - cos(x1))) + (1 + x0*(1 - cos(x1))) - sin(x1)**2) + 0.15282*x2 - 0.4494*x3",
+"seed": 920062,
+"N": 200,
+"p": 4,
+"snr": 50,
+"noise": "normal",
+"k": [
+4.8019,
+0.15282,
+0.4494
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Klein & Nishina 1929, Z. Phys. 52:853; the linear terms (drift, covariates) were added by us",
+"sha256": "ef88a52f097610071b3e51089c1fe6cb0806736c86ad69a272ef9dd12de5abe3"
+},
+{
+"form": "Kerr effect probe",
+"truth": "2.298*sin(0.84787*x0*x1**2)**2",
+"seed": 920070,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+2.298,
+0.84787
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kerr 1875; Hecht, Optics, ch. 8",
+"sha256": "510f49d1db2c21835adab50f700ee6f83dce4d8a8ec97371c32ecece14ead173"
+},
+{
+"form": "Kerr effect probe",
+"truth": "2183.9*(3.6826*sin(0.51524*x0*x1**2)**2)",
+"seed": 920071,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+3.6826,
+0.51524
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kerr 1875; Hecht, Optics, ch. 8",
+"sha256": "7d1d10f03ee1f8bf8fbb0737437555fa325cecb03c3e93657bd192170b8883ef"
+},
+{
+"form": "Kerr effect probe",
+"truth": "17.345*sin(0.78824*x0*x1**2)**2",
+"seed": 920072,
+"N": 200,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+17.345,
+0.78824
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kerr 1875; Hecht, Optics, ch. 8",
+"sha256": "91b2b271f331f9dbddcc427df86d1f0665b2f632dc0e6b95c68308328c91369f"
+},
+{
+"form": "Log-mean temperature difference",
+"truth": "3.7667*(x0 - x1)/log(x0/x1)",
+"seed": 920080,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+3.7667
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 11",
+"sha256": "0e6d149455be02a7aa9f2349a1f6ef54d29857f12be78cf77e5ec61b4695a4ea"
+},
+{
+"form": "Log-mean temperature difference",
+"truth": "3.6007*(x0 - x1)/log(x0/x1)",
+"seed": 920081,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+3.6007
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 11",
+"sha256": "2806e529d446c59b694207d0f40fb546faea049cf47a1e9e17546315d61c2c26"
+},
+{
+"form": "Log-mean temperature difference",
+"truth": "21.785*(0.58242*(x0 - x1)/log(x0/x1))",
+"seed": 920082,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+0.58242
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 11",
+"sha256": "42deed6b4de4217be14b36238e98052f0c9a2ad591219c68e0fcb2ad320d6303"
+},
+{
+"form": "Budyko curve",
+"truth": "sqrt(x4*x2*tanh(x2/x4)*(1 - exp(-x4/x2)))",
+"seed": 920090,
+"N": 50,
+"p": 9,
+"snr": 10,
+"noise": "normal",
+"k": [],
+"relevant": [
+2,
+4
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "hyp",
+"kind": "irrelevant",
+"source": "Budyko 1974, Climate and Life",
+"sha256": "ab857f0c126c909ef4d478913908b25eb6b9a5717682993aef712207161ee398"
+},
+{
+"form": "Budyko curve",
+"truth": "64.899*(sqrt(x4*x7*tanh(x7/x4)*(1 - exp(-x4/x7))))",
+"seed": 920091,
+"N": 50,
+"p": 9,
+"snr": 5,
+"noise": "poisson",
+"k": [],
+"relevant": [
+4,
+7
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "hyp",
+"kind": "irrelevant",
+"source": "Budyko 1974, Climate and Life",
+"sha256": "513002351a11ac5bde5f33a91195160c10f164864cfbeab5ce36bcd19b0d493c"
+},
+{
+"form": "Budyko curve",
+"truth": "sqrt(x1*x0*tanh(x0/x1)*(1 - exp(-x1/x0)))",
+"seed": 920092,
+"N": 50,
+"p": 9,
+"snr": 10,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "hyp",
+"kind": "irrelevant",
+"source": "Budyko 1974, Climate and Life",
+"sha256": "2099f26970a43bd519f73483ae23e8d234e325c0bd4c2701101bf2e48aa0be2b"
+},
+{
+"form": "Ordered bi-bi",
+"truth": "7570.7*(6.0926*x0*x1/(0.44871 + 0.48423*x0 + 1.1733*x1 + x0*x1))",
+"seed": 920100,
+"N": 50,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+6.0926,
+0.44871,
+0.48423,
+1.1733
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Cleland 1963; Segel, Enzyme Kinetics, ch. 9",
+"sha256": "d5096414566e229d482b48f551a7988f599ad80d4552b4dd1f0405a81455192d"
+},
+{
+"form": "Ordered bi-bi",
+"truth": "3.8577*x0*x1/(1.1094 + 1.73*x0 + 1.0954*x1 + x0*x1)",
+"seed": 920101,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+3.8577,
+1.1094,
+1.73,
+1.0954
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Cleland 1963; Segel, Enzyme Kinetics, ch. 9",
+"sha256": "d6f8de310709a27163d9e7509fa9d14fe88b02b309ee2c5cae49541c03627f42"
+},
+{
+"form": "Ordered bi-bi",
+"truth": "21916.0*(1.7975*x0*x1/(1.0098 + 0.85523*x0 + 0.46375*x1 + x0*x1))",
+"seed": 920102,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+1.7975,
+1.0098,
+0.85523,
+0.46375
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Cleland 1963; Segel, Enzyme Kinetics, ch. 9",
+"sha256": "38e2b8bb0078763756541cf2c0b86083fb4450b52f4c749f54d4b58190c7b7d2"
+},
+{
+"form": "Annuity payment",
+"truth": "0.27099*(x0*x1/(1 - (1 + x1)**(-x2)))",
+"seed": 920110,
+"N": 200,
+"p": 3,
+"snr": 2,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "1700498fd0c8f868dca6a876c3978408276e164a61b198055b1e012d5cea0bdf"
+},
+{
+"form": "Annuity payment",
+"truth": "6.0655*(x0*x1/(1 - (1 + x1)**(-x2)))",
+"seed": 920111,
+"N": 1000,
+"p": 3,
+"snr": 10,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "9f1e24ca7055caa3349d2d60a1d81e1741d040d491f9e771e4cde7fb518d75bd"
+},
+{
+"form": "Annuity payment",
+"truth": "x0*x1/(1 - (1 + x1)**(-x2))",
+"seed": 920112,
+"N": 200,
+"p": 3,
+"snr": 5,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "d19489ddf4e98fa19fc13eeb1356a93b504acca14a624b1ba1babaf7c7439057"
+},
+{
+"form": "Driven oscillator amplitude",
+"truth": "4.8941/sqrt((1.5928**2 - x0**2)**2 + (0.57568*x0)**2)",
+"seed": 920120,
+"N": 200,
+"p": 1,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+4.8941,
+1.5928,
+0.57568
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics, ch. 3",
+"sha256": "70c1377e0a707f99bb49671800cd4e9c30155e46166c3f72dc401a19195862d5"
+},
+{
+"form": "Driven oscillator amplitude",
+"truth": "2.5262/sqrt((1.8458**2 - x0**2)**2 + (0.65173*x0)**2)",
+"seed": 920121,
+"N": 50,
+"p": 1,
+"snr": 5,
+"noise": "normal",
+"k": [
+2.5262,
+1.8458,
+0.65173
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics, ch. 3",
+"sha256": "b54408eb2a425c949aa7d79831aa84f7ccffad8cf469d5934f5f862eb5cc53b7"
+},
+{
+"form": "Driven oscillator amplitude",
+"truth": "1.25/sqrt((1.3469**2 - x0**2)**2 + (0.65085*x0)**2)",
+"seed": 920122,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "normal",
+"k": [
+1.25,
+1.3469,
+0.65085
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics, ch. 3",
+"sha256": "7062d6f60909f849e6fdfb1db7a0c55822f1e1c28426a1143b4bfd4cdb7b525a"
+},
+{
+"form": "Simply supported beam deflection",
+"truth": "0.1791*x0*(x1**3 - 2*x1*x0**2 + x0**3)",
+"seed": 920130,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.1791
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "835e4f0b5814cd3b4caf1c02289c17370216205b491d4885f3349d703909198d"
+},
+{
+"form": "Simply supported beam deflection",
+"truth": "1.0455*x0*(x1**3 - 2*x1*x0**2 + x0**3)",
+"seed": 920131,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+1.0455
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "43f561dc82bba5d75f9d08a562bb0af9b9a1f162730b0eff46becd96bb280ee4"
+},
+{
+"form": "Simply supported beam deflection",
+"truth": "4.2644*(0.21902*x0*(x1**3 - 2*x1*x0**2 + x0**3))",
+"seed": 920132,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.21902
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "4d38677aa914f1e6565b9d18b7fcffd2307ec59eaead88f35424cc14cff2bea2"
+},
+{
+"form": "Contrast normalisation",
+"truth": "1226.1*(13.593*x0**1.8954/(0.056155 + x0**1.8954 + 0.62386*x1**1.8954))",
+"seed": 920140,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+13.593,
+1.8954,
+0.056155,
+0.62386
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Heeger 1992, Vis. Neurosci. 9:181",
+"sha256": "dc50fdfe8d1b08495220786746dcf83ef78043c0d882f32c7d54850dfb38de2a"
+},
+{
+"form": "Contrast normalisation",
+"truth": "83.746*x0**2.4008/(0.055561 + x0**2.4008 + 1.3722*x1**2.4008)",
+"seed": 920141,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+83.746,
+2.4008,
+0.055561,
+1.3722
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Heeger 1992, Vis. Neurosci. 9:181",
+"sha256": "a4208d2487d4cb086adb3847e3471416a0ff6c5e746603d76e3be17eb14ec8a3"
+},
+{
+"form": "Contrast normalisation",
+"truth": "40.346*(22.578*x0**1.9491/(0.028075 + x0**1.9491 + 0.50882*x1**1.9491))",
+"seed": 920142,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+22.578,
+1.9491,
+0.028075,
+0.50882
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Heeger 1992, Vis. Neurosci. 9:181",
+"sha256": "64c110763aab03d682cd57cecfab4937cd0e218f4ca83ea94cdc77cb6e755677"
+},
+{
+"form": "Langmuir-Hinshelwood",
+"truth": "73.457*(8.6479*x0*x1/(1 + 1.8569*x0 + 1.442*x1)**2)",
+"seed": 920150,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+8.6479,
+1.8569,
+1.442
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hinshelwood 1926; Fogler, Elements of Chemical Reaction Engineering, ch. 10",
+"sha256": "3f0039debed9b9ea4cb5827f4b01b95f9e37c787f245f0f9faf2d2d47620af17"
+},
+{
+"form": "Langmuir-Hinshelwood",
+"truth": "7117.4*(17.033*x0*x1/(1 + 0.64626*x0 + 1.5453*x1)**2)",
+"seed": 920151,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+17.033,
+0.64626,
+1.5453
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hinshelwood 1926; Fogler, Elements of Chemical Reaction Engineering, ch. 10",
+"sha256": "74ddfe6fcc25de4d02a0abf1c4deda53b4cb02cf3bc67373076ad0b61b462673"
+},
+{
+"form": "Langmuir-Hinshelwood",
+"truth": "1314.8*(4.4137*x0*x1/(1 + 1.076*x0 + 0.77571*x1)**2)",
+"seed": 920152,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+4.4137,
+1.076,
+0.77571
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hinshelwood 1926; Fogler, Elements of Chemical Reaction Engineering, ch. 10",
+"sha256": "0aa1d14d8fa77265aadb7313ed551e58c5a13cd8f8de25e16711e0ac6d330c27"
+},
+{
+"form": "Einstein heat capacity",
+"truth": "27.498*(2.5604/x0)**2*exp(2.5604/x0)/(exp(2.5604/x0) - 1)**2",
+"seed": 920160,
+"N": 50,
+"p": 1,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+27.498,
+2.5604
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Einstein 1907, Ann. Phys. 327:180",
+"sha256": "12e5a23c44b81e0cb164f87d634ec361a2841d656619d0430503534d425083bc"
+},
+{
+"form": "Einstein heat capacity",
+"truth": "3.3649*(11.403*(2.9959/x0)**2*exp(2.9959/x0)/(exp(2.9959/x0) - 1)**2)",
+"seed": 920161,
+"N": 200,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+11.403,
+2.9959
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Einstein 1907, Ann. Phys. 327:180",
+"sha256": "d58b35af38021c35bf167c7c6270f4985829d58a1f8e210da65061251477480c"
+},
+{
+"form": "Einstein heat capacity",
+"truth": "2.1735*(16.839*(3.1901/x0)**2*exp(3.1901/x0)/(exp(3.1901/x0) - 1)**2)",
+"seed": 920162,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+16.839,
+3.1901
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Einstein 1907, Ann. Phys. 327:180",
+"sha256": "e08049fb05d934220158a65dcf0dfc83fd6292ee3bae474ded5938e34d2369cd"
+},
+{
+"form": "Yukawa potential",
+"truth": "1.8816*(1.0941*x0*exp(-0.79208*x1)/x1)",
+"seed": 920170,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+1.0941,
+0.79208
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Yukawa 1935, Proc. Phys.-Math. Soc. Jpn. 17:48",
+"sha256": "c6e3f1910a6c3b124322dc1a85b220480d2ed06d1a6b545f6eebe385af96f82f"
+},
+{
+"form": "Yukawa potential",
+"truth": "2.9854*x0*exp(-0.55611*x1)/x1",
+"seed": 920171,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+2.9854,
+0.55611
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Yukawa 1935, Proc. Phys.-Math. Soc. Jpn. 17:48",
+"sha256": "95ee820c9a288dc4cc6170361e7790c9c360e4c6576aeb7bf56bbe839951cf38"
+},
+{
+"form": "Yukawa potential",
+"truth": "10.448*(1.5022*x0*exp(-0.98321*x1)/x1)",
+"seed": 920172,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.5022,
+0.98321
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Yukawa 1935, Proc. Phys.-Math. Soc. Jpn. 17:48",
+"sha256": "fee069d9e36b35b6d3403638d6bf7219fde7fa55bea717828a853c3ae36f30d1"
+},
+{
+"form": "Haploid selection",
+"truth": "x4*(1 + x2)/(1 + x4*x2)",
+"seed": 920180,
+"N": 1000,
+"p": 5,
+"snr": 10,
+"noise": "normal",
+"k": [],
+"relevant": [
+2,
+4
+],
+"irrelevant": 3,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Haldane 1924; Crow & Kimura, An Introduction to Population Genetics Theory, ch. 5",
+"sha256": "c0ab08abf0981f1e992c4122d681ece6d581982c3cce39298c94a28d193de592"
+},
+{
+"form": "Haploid selection",
+"truth": "186.68*(x1*(1 + x4)/(1 + x1*x4))",
+"seed": 920181,
+"N": 50,
+"p": 5,
+"snr": 5,
+"noise": "poisson",
+"k": [],
+"relevant": [
+1,
+4
+],
+"irrelevant": 3,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Haldane 1924; Crow & Kimura, An Introduction to Population Genetics Theory, ch. 5",
+"sha256": "c7189e80fc6c026f7b565df12a28c4a606e595e9b5d93537dbd9ca543ef8e075"
+},
+{
+"form": "Haploid selection",
+"truth": "x4*(1 + x2)/(1 + x4*x2)",
+"seed": 920182,
+"N": 1000,
+"p": 5,
+"snr": 5,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+2,
+4
+],
+"irrelevant": 3,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Haldane 1924; Crow & Kimura, An Introduction to Population Genetics Theory, ch. 5",
+"sha256": "326570b907037ccdc7c4f949a1db164d0d5213d40d804d4cc968b4b78385de85"
+},
+{
+"form": "Road load power",
+"truth": "x0*(0.13165*x1 + 0.00045702*x0**2)",
+"seed": 920190,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.13165,
+0.00045702
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Gillespie, Fundamentals of Vehicle Dynamics, ch. 4",
+"sha256": "b1f9da4d2d99f135d7606c40351a27d88a6e7a77ab8cf33d3e0153756adb9e52"
+},
+{
+"form": "Road load power",
+"truth": "x0*(0.19941*x1 + 0.00032485*x0**2)",
+"seed": 920191,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.19941,
+0.00032485
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Gillespie, Fundamentals of Vehicle Dynamics, ch. 4",
+"sha256": "3d5077ba0098abe8c6130969cfa9af13fff1e68baebd5edd8a2f520a9ac82d49"
+},
+{
+"form": "Road load power",
+"truth": "334.1*(x0*(0.17671*x1 + 0.00043805*x0**2))",
+"seed": 920192,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.17671,
+0.00043805
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Gillespie, Fundamentals of Vehicle Dynamics, ch. 4",
+"sha256": "14514c30c4bb82227d8acec4d4bd7b59386a103a01dcd3afff00e570c82d9ff8"
+},
+{
+"form": "Voltage-gated current",
+"truth": "0.050099*(x4 - x6)/(1 + exp(-(x4 + 15.786)/5.0584))",
+"seed": 920200,
+"N": 1000,
+"p": 7,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.050099,
+15.786,
+5.0584
+],
+"relevant": [
+4,
+6
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Hille, Ion Channels of Excitable Membranes, ch. 3",
+"sha256": "4b6ef04a25999a8b9ef860b20230e16731a54f8a3c08417c6c11c171a3c5e7aa"
+},
+{
+"form": "Voltage-gated current",
+"truth": "0.084609*(x5 - x3)/(1 + exp(-(x5 + 30.565)/9.7651))",
+"seed": 920201,
+"N": 1000,
+"p": 7,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.084609,
+30.565,
+9.7651
+],
+"relevant": [
+3,
+5
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Hille, Ion Channels of Excitable Membranes, ch. 3",
+"sha256": "e2270500370841bc7e0e093acab154301f43135409af625f715a7e688c6f0985"
+},
+{
+"form": "Voltage-gated current",
+"truth": "0.27266*(x0 - x1)/(1 + exp(-(x0 + 36.688)/7.5915))",
+"seed": 920202,
+"N": 200,
+"p": 7,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.27266,
+36.688,
+7.5915
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Hille, Ion Channels of Excitable Membranes, ch. 3",
+"sha256": "66d97a5f0c4e5f2f4aaa7e790c191b82f6e036d20b21b118ed2392874f096091"
+},
+{
+"form": "Davies activity coefficient",
+"truth": "-1.1215*(sqrt(x0)/(1 + sqrt(x0)) - 0.17231*x0)",
+"seed": 920210,
+"N": 200,
+"p": 1,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.1215,
+0.17231
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Davies 1938, J. Chem. Soc. 2093",
+"sha256": "4829877944b7e9699b501ea390c219dd215156483b0a4512111f7d3adc34a33c"
+},
+{
+"form": "Davies activity coefficient",
+"truth": "-1.3141*(sqrt(x0)/(1 + sqrt(x0)) - 0.37268*x0)",
+"seed": 920211,
+"N": 50,
+"p": 1,
+"snr": 2,
+"noise": "normal",
+"k": [
+1.3141,
+0.37268
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Davies 1938, J. Chem. Soc. 2093",
+"sha256": "ba92f97030e325c3e793175cc17a7b17736a4ec0f1e2424792aabe124009d6b4"
+},
+{
+"form": "Davies activity coefficient",
+"truth": "-0.58916*(sqrt(x0)/(1 + sqrt(x0)) - 0.38926*x0)",
+"seed": 920212,
+"N": 1000,
+"p": 1,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.58916,
+0.38926
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Davies 1938, J. Chem. Soc. 2093",
+"sha256": "85b51ba294f81a2a8c693b970f8a4dd4a92c648c44f28f9512cc19e3dbafe621"
+},
+{
+"form": "Steinhart-Hart",
+"truth": "5717.8*(1/(3.5946 + 0.20828*log(x0) + 0.0025714*log(x0)**3))",
+"seed": 920220,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+3.5946,
+0.20828,
+0.0025714
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Steinhart & Hart 1968, Deep-Sea Res. 15:497",
+"sha256": "619610492be7de9b5499f9e086e3e17dcbe0e52b0c463990a3d6b8262471412d"
+},
+{
+"form": "Steinhart-Hart",
+"truth": "1/(3.4145 + 0.21193*log(x0) + 0.002009*log(x0)**3)",
+"seed": 920221,
+"N": 50,
+"p": 1,
+"snr": 50,
+"noise": "normal",
+"k": [
+3.4145,
+0.21193,
+0.002009
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Steinhart & Hart 1968, Deep-Sea Res. 15:497",
+"sha256": "15ed2aabd6c510516b55895b21f01a9b6254ef719b66f8ff194487f5685fae29"
+},
+{
+"form": "Steinhart-Hart",
+"truth": "1/(3.3314 + 0.27335*log(x0) + 0.0039495*log(x0)**3)",
+"seed": 920222,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "normal",
+"k": [
+3.3314,
+0.27335,
+0.0039495
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Steinhart & Hart 1968, Deep-Sea Res. 15:497",
+"sha256": "743fbb0989b23c7469d0ff0deb396818fe90edae2a9c9e16fd4e45420504cda4"
+},
+{
+"form": "SCS curve-number runoff",
+"truth": "where(x0 > .2*x1, (x0 - .2*x1)**2/(x0 + 0.89485*x1), 0)",
+"seed": 920230,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.89485
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "USDA SCS 1972, National Engineering Handbook, sec. 4",
+"sha256": "9ad209928c1a478ee68125cad2c49277453d8690338549416486d33cf162c8d0"
+},
+{
+"form": "SCS curve-number runoff",
+"truth": "where(x0 > .2*x1, (x0 - .2*x1)**2/(x0 + 0.97432*x1), 0)",
+"seed": 920231,
+"N": 200,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.97432
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "USDA SCS 1972, National Engineering Handbook, sec. 4",
+"sha256": "f883dea71644c6b33cab41a4b9baf010198fff09e8623dd7c6785b6e7ee813f7"
+},
+{
+"form": "SCS curve-number runoff",
+"truth": "where(x0 > .2*x1, (x0 - .2*x1)**2/(x0 + 0.8673*x1), 0)",
+"seed": 920232,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.8673
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "USDA SCS 1972, National Engineering Handbook, sec. 4",
+"sha256": "98663387f807ab44072291ed5a71ef0fc8adb43507ae87ecb425b1ce07316228"
+},
+{
+"form": "Kasten-Young air mass",
+"truth": "1/(cos(x0) + 0.00091187*(1.6782 - x0)**(-1.4053))",
+"seed": 920240,
+"N": 1000,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.00091187,
+1.6782,
+1.4053
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Kasten & Young 1989, Appl. Opt. 28:4735",
+"sha256": "459784092298fc973ec7cc55fdd9bb49a4a5e3f5a57be5770bb4711f92fb347a"
+},
+{
+"form": "Kasten-Young air mass",
+"truth": "1/(cos(x0) + 0.0014497*(1.6534 - x0)**(-1.4586))",
+"seed": 920241,
+"N": 50,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.0014497,
+1.6534,
+1.4586
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Kasten & Young 1989, Appl. Opt. 28:4735",
+"sha256": "6a9fdac0fec6800758a58a0db079067e78b1569b854d0c87918555bf7a63a84c"
+},
+{
+"form": "Kasten-Young air mass",
+"truth": "1/(cos(x0) + 0.00050376*(1.7197 - x0)**(-1.6273))",
+"seed": 920242,
+"N": 1000,
+"p": 1,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+0.00050376,
+1.7197,
+1.6273
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Kasten & Young 1989, Appl. Opt. 28:4735",
+"sha256": "ce34fc2479c781c066df5da3a61937135e003eabd5d45f300293b357ab2692fa"
+},
+{
+"form": "Aircraft power required",
+"truth": "0.10972*x0**3 + 2.3395*x1**2/x0",
+"seed": 920250,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+0.10972,
+2.3395
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Anderson, Introduction to Flight, ch. 6",
+"sha256": "18e097671f263fee10acc03c8b7b7fc65a6b5c5cfcda33cf4d16abbcc4f62701"
+},
+{
+"form": "Aircraft power required",
+"truth": "0.12307*x0**3 + 2.3119*x1**2/x0",
+"seed": 920251,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+0.12307,
+2.3119
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Anderson, Introduction to Flight, ch. 6",
+"sha256": "65730458a41f1508733474673c626a236796bfeccb6ab06bcfa4d2814fdc579a"
+},
+{
+"form": "Aircraft power required",
+"truth": "2.3098*(0.13755*x0**3 + 3.2487*x1**2/x0)",
+"seed": 920252,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+0.13755,
+3.2487
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Anderson, Introduction to Flight, ch. 6",
+"sha256": "fae3b9f3fbc16fd15fb4c3f87cf553316234c32114ad2fb71404ba729e035a6b"
+},
+{
+"form": "Richardson-Dushman",
+"truth": "39.445*(1.0637*x0**2*exp(-x1/(1.6731*x0)))",
+"seed": 920260,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.0637,
+1.6731
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Richardson 1921; Dushman 1923, Phys. Rev. 21:623",
+"sha256": "d12a2dfed2021d9143d5365fde69f6dc37fa4fcfcbaeac064dfc7c7ec0cf9006"
+},
+{
+"form": "Richardson-Dushman",
+"truth": "3.6541*x0**2*exp(-x1/(1.4786*x0))",
+"seed": 920261,
+"N": 200,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+3.6541,
+1.4786
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Richardson 1921; Dushman 1923, Phys. Rev. 21:623",
+"sha256": "44c6a5e546f89cc8c78b7f6aade5e20549713f5f83eec301fe774db002663a29"
+},
+{
+"form": "Richardson-Dushman",
+"truth": "2.4966*(2.9791*x0**2*exp(-x1/(1.0451*x0)))",
+"seed": 920262,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+2.9791,
+1.0451
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Richardson 1921; Dushman 1923, Phys. Rev. 21:623",
+"sha256": "90ef0903b6d517c73e5fefae74218e0133a1f6a96839c8fcf7bf95aa004148fb"
+},
+{
+"form": "Elastic collision",
+"truth": "((x0 - x1)*x2 + 2*x1*x3)/(x0 + x1)",
+"seed": 920270,
+"N": 1000,
+"p": 4,
+"snr": 50,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Halliday & Resnick, Fundamentals of Physics, ch. 9",
+"sha256": "a88decfd0a247313076ee0c43ff2300edb0a9d42445f01c3ccc9306c9bcd3d6e"
+},
+{
+"form": "Elastic collision",
+"truth": "((x0 - x1)*x2 + 2*x1*x3)/(x0 + x1)",
+"seed": 920271,
+"N": 50,
+"p": 4,
+"snr": 2,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Halliday & Resnick, Fundamentals of Physics, ch. 9",
+"sha256": "47f3ca6677d3862b8a1af7f2c92bd33c658547c07085312c107c7fc6adf64bb7"
+},
+{
+"form": "Elastic collision",
+"truth": "((x0 - x1)*x2 + 2*x1*x3)/(x0 + x1)",
+"seed": 920272,
+"N": 200,
+"p": 4,
+"snr": 10,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Halliday & Resnick, Fundamentals of Physics, ch. 9",
+"sha256": "b84b74c8382fedc5930af1954ac839f5369872f255b51e73e676af400252d606"
+},
+{
+"form": "Compound pendulum period",
+"truth": "2.1961*sqrt((x0**2 + x1**2)/x1)",
+"seed": 920280,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+2.1961
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics; Kater 1818",
+"sha256": "3b6e91ffe245f29736c6e08c56ce6b9f78d951ca93a09cfea855f456ac4f52af"
+},
+{
+"form": "Compound pendulum period",
+"truth": "50.875*(1.8696*sqrt((x0**2 + x1**2)/x1))",
+"seed": 920281,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.8696
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics; Kater 1818",
+"sha256": "58947ddd733f1508827d74fef6c1f240a5615a768868efa8716d98c43a21ff3a"
+},
+{
+"form": "Compound pendulum period",
+"truth": "1.8154*sqrt((x0**2 + x1**2)/x1)",
+"seed": 920282,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+1.8154
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marion & Thornton, Classical Dynamics; Kater 1818",
+"sha256": "59892fbb50d85dea3076700f111b0b29a2af5ae30e72f66df3fe163c889e15a9"
+},
+{
+"form": "MOSFET saturation with channel-length modulation",
+"truth": "0.21619*(x0 - 1.1311)**2*(1 + 0.078144*x1)",
+"seed": 920290,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.21619,
+1.1311,
+0.078144
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "182cbd44653a22bac29c40df38eef249489436e789457a9a6bcf938cb80bd778"
+},
+{
+"form": "MOSFET saturation with channel-length modulation",
+"truth": "1.4551*(x0 - 0.54503)**2*(1 + 0.057194*x1)",
+"seed": 920291,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+1.4551,
+0.54503,
+0.057194
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "1687a4d1ebda802645971105d2841793c03877a9196a2949998707a780a0b334"
+},
+{
+"form": "MOSFET saturation with channel-length modulation",
+"truth": "1.0093*(x0 - 0.77187)**2*(1 + 0.1043*x1)",
+"seed": 920292,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.0093,
+0.77187,
+0.1043
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "71b2c81f21dac959c4224d7fbbfb9a8f4d88fddc776ef1033bbf0bf068e9182c"
+},
+{
+"form": "Metabolic theory of ecology",
+"truth": "6.9*(7.2951*x0**0.69582*exp(-2.5891/x1))",
+"seed": 920300,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+7.2951,
+0.69582,
+2.5891
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brown et al. 2004, Ecology 85:1771",
+"sha256": "399f14b31f1c9eef6fd9207f73bf26d6689ca62081005d110590dce44a79eb15"
+},
+{
+"form": "Metabolic theory of ecology",
+"truth": "21.494*x0**0.69931*exp(-2.4317/x1)",
+"seed": 920301,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+21.494,
+0.69931,
+2.4317
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brown et al. 2004, Ecology 85:1771",
+"sha256": "0aba94c844649e76aadb6955d998baef3690e43a2a14102a0f354c83b6c561eb"
+},
+{
+"form": "Metabolic theory of ecology",
+"truth": "14.181*x0**0.69162*exp(-2.6598/x1)",
+"seed": 920302,
+"N": 50,
+"p": 2,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+14.181,
+0.69162,
+2.6598
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brown et al. 2004, Ecology 85:1771",
+"sha256": "86e7fa864eb7142927df9b47831b4cc4e27f6dd73453a0f8829c33c08b7d56d9"
+},
+{
+"form": "James lean body mass",
+"truth": "58.948*(1.0689*x0 - 0.042134*(x0/x1)**2)",
+"seed": 920310,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.0689,
+0.042134
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "James 1976, Research on Obesity, HMSO (weight in 10 kg)",
+"sha256": "a0f4b315c61c02a8d5be581aa09e88e403c779818ec906d4f656777489e69c94"
+},
+{
+"form": "James lean body mass",
+"truth": "1.0074*x0 - 0.056794*(x0/x1)**2",
+"seed": 920311,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+1.0074,
+0.056794
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "James 1976, Research on Obesity, HMSO (weight in 10 kg)",
+"sha256": "a28f911124c6aa24eb5fafcbc299446b87aa6d44ef4009c7cf833d5250ae2641"
+},
+{
+"form": "James lean body mass",
+"truth": "1.1253*x0 - 0.033693*(x0/x1)**2",
+"seed": 920312,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.1253,
+0.033693
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "James 1976, Research on Obesity, HMSO (weight in 10 kg)",
+"sha256": "d88741bbebb5728a2243c30bb17ba614b02e3b3dfa402f01a242fc5ba2f73c3a"
+},
+{
+"form": "CKD-EPI filtration rate",
+"truth": "130.43*minimum(x0/0.69818, 1)**(-0.32175)*maximum(x0/0.69818, 1)**(-1.2122)*0.99375**x1",
+"seed": 920320,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+130.43,
+0.69818,
+0.32175,
+1.2122,
+0.99375
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Levey et al. 2009, Ann. Intern. Med. 150:604",
+"sha256": "467149d04b78e1587564ecb35e52689233aef666c53ad656d84905afce6a2671"
+},
+{
+"form": "CKD-EPI filtration rate",
+"truth": "110.63*(130.71*minimum(x0/0.72439, 1)**(-0.27882)*maximum(x0/0.72439, 1)**(-1.2329)*0.99183**x1)",
+"seed": 920321,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+130.71,
+0.72439,
+0.27882,
+1.2329,
+0.99183
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Levey et al. 2009, Ann. Intern. Med. 150:604",
+"sha256": "19da60e1cef89a25f5fad6e0f9ca15cf273df20e0c1e19e46252c4096a4351c0"
+},
+{
+"form": "CKD-EPI filtration rate",
+"truth": "139.03*minimum(x0/0.65999, 1)**(-0.21473)*maximum(x0/0.65999, 1)**(-1.1112)*0.99154**x1",
+"seed": 920322,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+139.03,
+0.65999,
+0.21473,
+1.1112,
+0.99154
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Levey et al. 2009, Ann. Intern. Med. 150:604",
+"sha256": "934e6ffab99bd4f6527f20f21dfdc4a9e233eaa77577b2d44769de06850ce5b3"
+},
+{
+"form": "Dipole field strength",
+"truth": "1369.8*(6.1541*sqrt(1 + 3*sin(x0)**2)/x1**3)",
+"seed": 920330,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+6.1541
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Walt, Introduction to Geomagnetically Trapped Radiation, ch. 3",
+"sha256": "4ba61a4fa1ce0f71d57a5a0773d019074717813d35eac5bca28e32a65b6960ae"
+},
+{
+"form": "Dipole field strength",
+"truth": "285.1*(30.677*sqrt(1 + 3*sin(x0)**2)/x1**3)",
+"seed": 920331,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+30.677
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Walt, Introduction to Geomagnetically Trapped Radiation, ch. 3",
+"sha256": "2ab542c4d85f8437ec3a384e90ae13748f67835dcaa8090166f7319244aa2e6b"
+},
+{
+"form": "Dipole field strength",
+"truth": "17.414*sqrt(1 + 3*sin(x0)**2)/x1**3",
+"seed": 920332,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+17.414
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Walt, Introduction to Geomagnetically Trapped Radiation, ch. 3",
+"sha256": "4e5d9655f0f44ce3539ef3e929be2c9bb656851ab69147444cddcf52c3fba6d2"
+},
+{
+"form": "Compound interest",
+"truth": "0.82401*(x0*(1 + x1)**x2)",
+"seed": 920340,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "83e6a3572ad1972283a94397a3dc4a408113bcec8fcc36faa1b1190d542e64d1"
+},
+{
+"form": "Compound interest",
+"truth": "x0*(1 + x1)**x2",
+"seed": 920341,
+"N": 50,
+"p": 3,
+"snr": 5,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "e0a79f813e8bc82c1ca47e2a7bb7d9c0ff78b2e7ba5b5dedf2f8a9fcddcda1a2"
+},
+{
+"form": "Compound interest",
+"truth": "x0*(1 + x1)**x2",
+"seed": 920342,
+"N": 1000,
+"p": 3,
+"snr": 50,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Brealey & Myers, Principles of Corporate Finance, ch. 2",
+"sha256": "861086dfdc5008bfb2b2f4a23e548bf75100ff32a1f0cd68188f293fcf3e966e"
+},
+{
+"form": "Shepherd battery voltage",
+"truth": "3890.7*(13.886 - 0.55338*7.2446/(7.2446 - x0) - 0.17449*x1 + 0.64881*exp(-1.5334*x0))",
+"seed": 920350,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+13.886,
+0.55338,
+7.2446,
+0.17449,
+0.64881,
+1.5334
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Shepherd 1965, J. Electrochem. Soc. 112:657",
+"sha256": "ee26710bc3743ab7a86c6b10af096cccdf99753991bca821d2b1c6644f6fec98"
+},
+{
+"form": "Shepherd battery voltage",
+"truth": "125860.0*(12.503 - 0.2621*7.3747/(7.3747 - x0) - 0.2656*x1 + 0.83703*exp(-1.2699*x0))",
+"seed": 920351,
+"N": 50,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+12.503,
+0.2621,
+7.3747,
+0.2656,
+0.83703,
+1.2699
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Shepherd 1965, J. Electrochem. Soc. 112:657",
+"sha256": "1609d96ad7b293781dee2b7ecab7acf2665afbbec586185ad36fafb1a994f3d3"
+},
+{
+"form": "Shepherd battery voltage",
+"truth": "12.13 - 0.27785*7.8617/(7.8617 - x0) - 0.14419*x1 + 1.326*exp(-2.4413*x0)",
+"seed": 920352,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+12.13,
+0.27785,
+7.8617,
+0.14419,
+1.326,
+2.4413
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Shepherd 1965, J. Electrochem. Soc. 112:657",
+"sha256": "2527776ab3cd72a9fb078b95a7fe8e5662988bc3bf2d23a653dbd61e5e0a3e88"
+},
+{
+"form": "Parallel-flow effectiveness",
+"truth": "2.2806*(1 - exp(-x0*(1 + x1)))/(1 + x1) - 0.12673*x2",
+"seed": 920360,
+"N": 200,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [
+2.2806,
+0.12673
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2; the linear terms (drift, covariates) were added by us",
+"sha256": "bf5ef016b267e478e2fd3250e347dd9f94c5bc008515976f03a10f913e764f85"
+},
+{
+"form": "Parallel-flow effectiveness",
+"truth": "2.7539*(1 - exp(-x0*(1 + x1)))/(1 + x1) - 0.25139*x2",
+"seed": 920361,
+"N": 1000,
+"p": 3,
+"snr": 2,
+"noise": "normal",
+"k": [
+2.7539,
+0.25139
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2; the linear terms (drift, covariates) were added by us",
+"sha256": "5b013210e775c14aff75c933874b00496ef7370f784a4ff1bd571b70e33c2b2a"
+},
+{
+"form": "Parallel-flow effectiveness",
+"truth": "4.3808*(1 - exp(-x0*(1 + x1)))/(1 + x1) - 0.26627*x2",
+"seed": 920362,
+"N": 200,
+"p": 3,
+"snr": 2,
+"noise": "normal",
+"k": [
+4.3808,
+0.26627
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2; the linear terms (drift, covariates) were added by us",
+"sha256": "b1bb2c40fc4ba04af71282af9168240c5873be68de0cfa2e11af04408a7b24c0"
+},
+{
+"form": "Hassell competition",
+"truth": "1.5498*x0/(1 + 0.55194*x0)**1.6702",
+"seed": 920370,
+"N": 200,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+1.5498,
+0.55194,
+1.6702
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hassell 1975, J. Anim. Ecol. 44:283",
+"sha256": "6c18a53b395b2524ee0ffd0155052f00b2445c1cfe7ddac241d883a170a98c4e"
+},
+{
+"form": "Hassell competition",
+"truth": "19409.0*(2.2894*x0/(1 + 0.27838*x0)**1.6059)",
+"seed": 920371,
+"N": 200,
+"p": 1,
+"snr": 50,
+"noise": "poisson",
+"k": [
+2.2894,
+0.27838,
+1.6059
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hassell 1975, J. Anim. Ecol. 44:283",
+"sha256": "0a7f8d6bf4020610fc437482c5739c7217a23347ff182328c74659e079d907ec"
+},
+{
+"form": "Hassell competition",
+"truth": "1.7791*x0/(1 + 0.40502*x0)**2.8328",
+"seed": 920372,
+"N": 200,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+1.7791,
+0.40502,
+2.8328
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hassell 1975, J. Anim. Ecol. 44:283",
+"sha256": "b9191ab5e05ecd299ea0c10e31344916b9a82b4ea235743d20f3c5abeaaad23d"
+},
+{
+"form": "Paschen curve",
+"truth": "6.9733*x0*x1/(log(x0*x1) + 1.2788) + 2.9642*x2 - 2.1263*x3",
+"seed": 920380,
+"N": 50,
+"p": 4,
+"snr": 2,
+"noise": "normal",
+"k": [
+6.9733,
+1.2788,
+2.9642,
+2.1263
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Paschen 1889; Lieberman & Lichtenberg, Plasma Discharges, ch. 14; the linear terms (drift, covariates) were added by us",
+"sha256": "51d6f3c5d3f364fdc9e5f81008a14cc803b7b7401131bf8852dd4da9a11f84ec"
+},
+{
+"form": "Paschen curve",
+"truth": "6.0806*x0*x1/(log(x0*x1) + 2.3881) + 2.8074*x2 - 0.80172*x3",
+"seed": 920381,
+"N": 50,
+"p": 4,
+"snr": 5,
+"noise": "normal",
+"k": [
+6.0806,
+2.3881,
+2.8074,
+0.80172
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Paschen 1889; Lieberman & Lichtenberg, Plasma Discharges, ch. 14; the linear terms (drift, covariates) were added by us",
+"sha256": "48eeb342a33e7ee889791b568f72f91d89b088b7fb3ce425792645156372dd14"
+},
+{
+"form": "Paschen curve",
+"truth": "2.533*x0*x1/(log(x0*x1) + 1.4125) + 1.8506*x2 - 1.2284*x3",
+"seed": 920382,
+"N": 200,
+"p": 4,
+"snr": 10,
+"noise": "normal",
+"k": [
+2.533,
+1.4125,
+1.8506,
+1.2284
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Paschen 1889; Lieberman & Lichtenberg, Plasma Discharges, ch. 14; the linear terms (drift, covariates) were added by us",
+"sha256": "b38a61fbbf37477faf23bfe8d9acf68f46c5c55dbbdebd5a887b10902f795600"
+},
+{
+"form": "Non-rectangular hyperbola",
+"truth": "(1.0813*x0 + x5 - sqrt((1.0813*x0 + x5)**2 - 4*0.72614*1.0813*x0*x5))/(2*0.72614)",
+"seed": 920390,
+"N": 1000,
+"p": 8,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.0813,
+0.72614
+],
+"relevant": [
+0,
+5
+],
+"irrelevant": 6,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Marshall & Biscoe 1980, J. Exp. Bot. 31:29",
+"sha256": "647f3516ef3ddfe0314d51872b65ded4c22cbd0f572632e8e7e9e9bec9a57700"
+},
+{
+"form": "Non-rectangular hyperbola",
+"truth": "(0.64418*x5 + x6 - sqrt((0.64418*x5 + x6)**2 - 4*0.91453*0.64418*x5*x6))/(2*0.91453)",
+"seed": 920391,
+"N": 200,
+"p": 8,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.64418,
+0.91453
+],
+"relevant": [
+5,
+6
+],
+"irrelevant": 6,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Marshall & Biscoe 1980, J. Exp. Bot. 31:29",
+"sha256": "2740026e621277093867d55b98cfab14baf971c98a4957082943a1a1128c60ae"
+},
+{
+"form": "Non-rectangular hyperbola",
+"truth": "(1.4957*x7 + x0 - sqrt((1.4957*x7 + x0)**2 - 4*0.80495*1.4957*x7*x0))/(2*0.80495)",
+"seed": 920392,
+"N": 50,
+"p": 8,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+1.4957,
+0.80495
+],
+"relevant": [
+0,
+7
+],
+"irrelevant": 6,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Marshall & Biscoe 1980, J. Exp. Bot. 31:29",
+"sha256": "3c4e80c254c6e9e50a76ab62038f2c86e218dab9deb9d2c8e672c3b33e49e9b7"
+}
+]
+}

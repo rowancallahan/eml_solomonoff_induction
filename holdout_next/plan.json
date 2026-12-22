@@ -1,0 +1,488 @@
+{
+"H1": [
+[
+"Prospect-theory value",
+0
+],
+[
+"Richards growth",
+0
+],
+[
+"Morrison tight binding",
+0
+],
+[
+"Pollaczek-Khinchine queue length",
+0
+],
+[
+"Seasonal von Bertalanffy",
+0
+],
+[
+"Relativistic kinetic energy",
+4
+],
+[
+"Kirsch hoop stress",
+0
+],
+[
+"Bond comminution work",
+0
+],
+[
+"Morse potential",
+0
+],
+[
+"Selection against a recessive",
+0
+],
+[
+"Gibbs-Helmholtz stability",
+0
+],
+[
+"Radiometric isochron",
+0
+],
+[
+"On-axis field of a loop",
+0
+],
+[
+"Diesel cycle efficiency",
+0
+],
+[
+"Radiative forcing budget",
+0
+],
+[
+"Intermediate in consecutive reactions",
+2
+],
+[
+"Swamee-Jain friction factor",
+0
+],
+[
+"Ramberg-Osgood strain",
+0
+],
+[
+"Ergun pressure drop",
+0
+],
+[
+"Allee growth",
+0
+],
+[
+"CES production",
+4
+],
+[
+"Johnson-Euler column strength",
+0
+],
+[
+"Ground-motion attenuation",
+0
+],
+[
+"Series RLC impedance",
+0
+],
+[
+"Net radiative exchange",
+0
+],
+[
+"Phillips curve with expectations",
+0
+],
+[
+"Knox plate height",
+0
+],
+[
+"Catenary",
+0
+],
+[
+"Inglis stress concentration",
+0
+],
+[
+"Modified Arrhenius",
+0
+],
+[
+"Prelec weighting",
+0
+],
+[
+"Drake flow-density",
+3
+],
+[
+"Day length",
+0
+],
+[
+"Airy disk",
+0
+],
+[
+"Planck law in wavelength",
+0
+],
+[
+"Hargreaves evapotranspiration",
+5
+],
+[
+"Dubinin-Radushkevich",
+0
+],
+[
+"NFW density",
+0
+],
+[
+"Skin-depth attenuation",
+0
+],
+[
+"Medlyn stomatal conductance",
+0
+]
+],
+"H2": [
+[
+"Pseudo-isothermal rotation curve",
+0
+],
+[
+"Lot-size total cost",
+0
+],
+[
+"Black-Scholes call",
+7
+],
+[
+"Flat LCDM expansion rate",
+0
+],
+[
+"Fuel-cell polarisation",
+0
+],
+[
+"Path loss with absorption",
+0
+],
+[
+"Klein-Nishina",
+0
+],
+[
+"Kerr effect probe",
+0
+],
+[
+"Log-mean temperature difference",
+0
+],
+[
+"Budyko curve",
+7
+],
+[
+"Ordered bi-bi",
+0
+],
+[
+"Annuity payment",
+0
+],
+[
+"Driven oscillator amplitude",
+0
+],
+[
+"Simply supported beam deflection",
+0
+],
+[
+"Contrast normalisation",
+0
+],
+[
+"Langmuir-Hinshelwood",
+0
+],
+[
+"Einstein heat capacity",
+0
+],
+[
+"Yukawa potential",
+0
+],
+[
+"Haploid selection",
+3
+],
+[
+"Road load power",
+0
+],
+[
+"Voltage-gated current",
+5
+],
+[
+"Davies activity coefficient",
+0
+],
+[
+"Steinhart-Hart",
+0
+],
+[
+"SCS curve-number runoff",
+0
+],
+[
+"Kasten-Young air mass",
+0
+],
+[
+"Aircraft power required",
+0
+],
+[
+"Richardson-Dushman",
+0
+],
+[
+"Elastic collision",
+0
+],
+[
+"Compound pendulum period",
+0
+],
+[
+"MOSFET saturation with channel-length modulation",
+0
+],
+[
+"Metabolic theory of ecology",
+0
+],
+[
+"James lean body mass",
+0
+],
+[
+"CKD-EPI filtration rate",
+0
+],
+[
+"Dipole field strength",
+0
+],
+[
+"Compound interest",
+0
+],
+[
+"Shepherd battery voltage",
+0
+],
+[
+"Parallel-flow effectiveness",
+0
+],
+[
+"Hassell competition",
+0
+],
+[
+"Paschen curve",
+0
+],
+[
+"Non-rectangular hyperbola",
+6
+]
+],
+"H3": [
+[
+"Convective plus radiative loss",
+0
+],
+[
+"Lensmaker",
+0
+],
+[
+"Diffusion into a half-space",
+0
+],
+[
+"Mohr-Coulomb strength",
+0
+],
+[
+"Counterflow effectiveness",
+2
+],
+[
+"Briere development rate",
+0
+],
+[
+"Cantilever deflection",
+0
+],
+[
+"Flory-Huggins chemical potential",
+0
+],
+[
+"Semi-empirical binding energy",
+0
+],
+[
+"Bass adoption rate",
+0
+],
+[
+"Theis drawdown",
+0
+],
+[
+"Liebig minimum of two nutrients",
+0
+],
+[
+"Hodgkin-Huxley opening rate",
+0
+],
+[
+"Wheatstone bridge",
+0
+],
+[
+"Kingman formula",
+0
+],
+[
+"Randles-Sevcik",
+0
+],
+[
+"MOSFET drain current",
+0
+],
+[
+"Infinite slope safety factor",
+0
+],
+[
+"Stable surface-layer wind",
+0
+],
+[
+"Virial equation (second order)",
+0
+],
+[
+"Rocket equation with gravity loss",
+0
+],
+[
+"Gordon growth value",
+0
+],
+[
+"Ratkowsky growth",
+0
+],
+[
+"Pendulum with finite amplitude",
+0
+],
+[
+"Gaussian plume at ground level",
+0
+],
+[
+"Debye dielectric loss",
+0
+],
+[
+"Tversky-Kahneman weighting",
+6
+],
+[
+"Hertz contact pressure",
+0
+],
+[
+"Water wave speed",
+0
+],
+[
+"Fractionated linear-quadratic survival",
+0
+],
+[
+"Haaland friction factor",
+0
+],
+[
+"Ballistic height with launch height",
+0
+],
+[
+"Marcus rate",
+0
+],
+[
+"Radial velocity amplitude",
+7
+],
+[
+"Rankine active thrust",
+0
+],
+[
+"Johnson-Cook flow stress",
+0
+],
+[
+"M/M/1 time in system",
+2
+],
+[
+"Multi-target survival",
+0
+],
+[
+"Critical insulation radius",
+5
+],
+[
+"Cooper-Jacob drawdown with well loss",
+0
+]
+]
+}

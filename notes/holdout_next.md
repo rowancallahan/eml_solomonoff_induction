@@ -1,0 +1,34 @@
+# Next holdouts: H1, H2, H3 (equations) and R1 (real data)
+**Rule.** A batch is run ONCE, for the frozen model and all packages together, and only when session_01MfKuVZrKHUvzDFYdC6zBj7 says so. Afterwards it is development data and the next batch takes over.
+Until then nobody who works on the method reads `holdout_next/forms.py`, `plan.json`, `manifest_*.json`, `srbench_eqs.json`, `real.py` or the arrays. Reading a batch's forms or data opens it. No method or package has been run on any of it.
+Sealed means: any change of a manifest changes its sha256 (table below) and voids the batch.
+`forms.py` holds the forms of all three batches: open a batch through `gen.py data H1`, not by reading that file.
+
+| batch | datasets | seeds | manifest sha256 |
+|---|---|---|---|
+| H1 | 120 (40 forms x 3) | 910,000+ | `7321922a3485463d733d927d7f8be8559d4e4790108e7fd645c83702c70d63b3` |
+| H2 | 120 (40 forms x 3) | 920,000+ | `ecbfd638424b740c76336dfd7df9f859992997b4fe04c0b88c08879fb40716f9` |
+| H3 | 120 (40 forms x 3) | 930,000+ | `fd3c9a1dd960d8dad6d86e7a998f7e182cb0c9ee543b7032feceb2e4fd606ec7` |
+| R1 | 28 (18 regression, 10 laws) | 940,000+ | `4c6b4f96989366abfaa3450fdca83d95941f3d21df41cb86892ff84d47acb854` |
+
+Check: `cd holdout_next; python gen.py check H1 H2 H3; python real.py check` (numpy 2.5.3; `real.py fetch` first to rebuild R1 from the raw files, otherwise only the sealed arrays are verified).
+Open: `python gen.py data H1` writes `data/holdout_next/H1/<seed>.npz` with X, y (train), Xt, ft (2000 points in the box, noiseless), Xe, fe (1000 points, each input in the 25% of its range above the box, less if a physical limit is nearer).
+
+## H1-H3
+- 40 forms per batch, 3 seeds each (seed = base + 10 * form + s). Allocation to batches is random within strata (`plan.py`), so the batches have the same make-up.
+- Forms come from published laws with a source per form (`forms.py`), not from our operator list. The citations are from memory: 15 of the 16 biomedical ones looked up in PubMed matched, 1 had no match, the others were not looked up. A wrong volume or page is possible.
+- `kind`: plain, linear (law plus ordinary linear terms; for 7 of the 30 forms the linear terms are ours, not the source's, marked in `source`), irrelevant (2-7 extra inputs, columns shuffled).
+- `cls`: `in` = + - * / integer powers sqrt exp log sin cos; `hard` = non-integer or variable exponent (pow), tanh / cosh / coth (hyp): expressible, but only through longer trees; `outside` = erf, arcs, Bessel, exponential integral (spec) and piecewise (pw). `in` says which operators occur, not that the form is easy.
+- Drawn per dataset from its seed: N in {50, 200, 1000}, SNR = sd(f) / sd(noise) in {2, 5, 10, 50}, noise normal / lognormal / Poisson (the last two only where f > 0; Poisson is scaled so that var(f) / mean(f) = SNR^2), constants log-uniform in published ranges, 5 digits.
+- Metrics, fixed now: strict recovery (structure refit to ft, max error < 1e-6), numeric recovery (max error on Xt < 1% of max |ft|), R^2 on Xt, R^2 on Xe, equation size; medians and rates per cls and kind; intervals by form (the 3 seeds of a form are not independent). A failed or missing fit counts as not recovered and R^2 = 0.
+### Overlap check (`overlap.py`)
+A form counts as overlapping if a + b g equals it to 1e-5 of its range for some choice of ALL constants, input scales and input order of a reference g. References: bench_classic.T, new_forms.py, bench_wide, the 41 equations of the frozen holdout, the 133 SRBench problems, Nguyen 1-12, the odd terms of bench_rand, the ODE sets of paper_benchmarks, and all other candidate forms.
+References with more inputs than the form were also tried with the extra inputs frozen to constants. `pairs.py` is the final pass: all pairs of equal input number and forms against forms with frozen inputs (5 starts, both directions, on the pool of `pool.json` plus the seven forms dropped after it), then references with frozen inputs for the 120 chosen forms (13,497 pairs, 2 starts, after a first pass with other starts). No overlap is left; about 80 of the 235 candidates were dropped.
+Limits: the search is a multi-start fit, so a missed overlap is possible; at most 130 input assignments per pair; "law + linear terms" was compared as a whole; near-equal curves (error 1e-5 to 1e-2) are common for one-input forms and are allowed.
+
+## R1
+- Selection rule `R1_RULE.md`, committed (3c5e0ca) before any data was opened. 18 regression sets (14 candidates rejected, reasons in the manifest) and 10 sets of measurements with an accepted law.
+- Sealed arrays in `data/holdout_next/R1`: X, y, split (3 x n; 0 train, 1 in-range test, 2 extrapolation = top 20% of the main input). Metrics and splits as in `R1_RULE.md`.
+- Known weaknesses: (1) for the exoplanet set many semi-major axes were derived with the law itself; (2) the law sets are small (12-176 rows, exoplanets 2267) and famous, so a package or language model may know them; (3) in three regression sets a part of the inputs nearly determines the target (a computed body measure, a sum of costs, a second plant output): kept, because the rule was fixed;
+  (4) some sets are in the CTR23 / PMLB lists that `data_papers.py` can load; none of the 28 sets in real_paper.jsonl is included, and no set name was found in results/ of any branch; (5) three law forms (power law, saturation, bi-exponential) are of a type also used in development: the data are new, not the forms.
+- Not available, hosts blocked by the network policy: exoplanetarchive.ipac.caltech.edu, ssd.jpl.nasa.gov, www.nist.gov / www.itl.nist.gov / webbook.nist.gov / physics.nist.gov, www.nndc.bnl.gov (decay data), gml.noaa.gov, zenodo.org, datadryad.org, figshare.com, cran.r-project.org, vincentarelbundock.github.io, lib.stat.cmu.edu, data.nasa.gov, esapubs.org, en.wikipedia.org, openml.org (www.openml.org works). So there is no radioactive-decay, cooling or measured-gas set.

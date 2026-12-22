@@ -1,0 +1,1157 @@
+{
+"feynman_III_10_19": [
+"mom*sqrt(Bx**2+By**2+Bz**2)",
+[
+"mom",
+"Bx",
+"By",
+"Bz"
+]
+],
+"feynman_III_12_43": [
+"n*(h/(2*pi))",
+[
+"n",
+"h"
+]
+],
+"feynman_III_13_18": [
+"2*E_n*d**2*k/(h/(2*pi))",
+[
+"E_n",
+"d",
+"k",
+"h"
+]
+],
+"feynman_III_14_14": [
+"I_0*(exp(q*Volt/(kb*T))-1)",
+[
+"I_0",
+"q",
+"Volt",
+"kb",
+"T"
+]
+],
+"feynman_III_15_12": [
+"2*U*(1-cos(k*d))",
+[
+"U",
+"k",
+"d"
+]
+],
+"feynman_III_15_14": [
+"(h/(2*pi))**2/(2*E_n*d**2)",
+[
+"h",
+"E_n",
+"d"
+]
+],
+"feynman_III_15_27": [
+"2*pi*alpha/(n*d)",
+[
+"alpha",
+"n",
+"d"
+]
+],
+"feynman_III_17_37": [
+"beta*(1+alpha*cos(theta))",
+[
+"beta",
+"alpha",
+"theta"
+]
+],
+"feynman_III_19_51": [
+"-m*q**4/(2*(4*pi*epsilon)**2*(h/(2*pi))**2)*(1/n**2)",
+[
+"m",
+"q",
+"h",
+"n",
+"epsilon"
+]
+],
+"feynman_III_21_20": [
+"-rho_c_0*q*A_vec/m",
+[
+"rho_c_0",
+"q",
+"A_vec",
+"m"
+]
+],
+"feynman_III_4_32": [
+"1/(exp((h/(2*pi))*omega/(kb*T))-1)",
+[
+"h",
+"omega",
+"kb",
+"T"
+]
+],
+"feynman_III_4_33": [
+"(h/(2*pi))*omega/(exp((h/(2*pi))*omega/(kb*T))-1)",
+[
+"h",
+"omega",
+"kb",
+"T"
+]
+],
+"feynman_III_7_38": [
+"2*mom*B/(h/(2*pi))",
+[
+"mom",
+"B",
+"h"
+]
+],
+"feynman_III_8_54": [
+"sin(E_n*t/(h/(2*pi)))**2",
+[
+"E_n",
+"t",
+"h"
+]
+],
+"feynman_III_9_52": [
+"(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
+[
+"p_d",
+"Ef",
+"t",
+"h",
+"omega",
+"omega_0"
+]
+],
+"feynman_II_10_9": [
+"sigma_den/epsilon*1/(1+chi)",
+[
+"sigma_den",
+"epsilon",
+"chi"
+]
+],
+"feynman_II_11_20": [
+"n_rho*p_d**2*Ef/(3*kb*T)",
+[
+"n_rho",
+"p_d",
+"Ef",
+"kb",
+"T"
+]
+],
+"feynman_II_11_27": [
+"n*alpha/(1-(n*alpha/3))*epsilon*Ef",
+[
+"n",
+"alpha",
+"epsilon",
+"Ef"
+]
+],
+"feynman_II_11_28": [
+"1+n*alpha/(1-(n*alpha/3))",
+[
+"n",
+"alpha"
+]
+],
+"feynman_II_11_3": [
+"q*Ef/(m*(omega_0**2-omega**2))",
+[
+"q",
+"Ef",
+"m",
+"omega_0",
+"omega"
+]
+],
+"feynman_II_13_17": [
+"1/(4*pi*epsilon*c**2)*2*I/r",
+[
+"epsilon",
+"c",
+"I",
+"r"
+]
+],
+"feynman_II_13_23": [
+"rho_c_0/sqrt(1-v**2/c**2)",
+[
+"rho_c_0",
+"v",
+"c"
+]
+],
+"feynman_II_13_34": [
+"rho_c_0*v/sqrt(1-v**2/c**2)",
+[
+"rho_c_0",
+"v",
+"c"
+]
+],
+"feynman_II_15_4": [
+"-mom*B*cos(theta)",
+[
+"mom",
+"B",
+"theta"
+]
+],
+"feynman_II_15_5": [
+"-p_d*Ef*cos(theta)",
+[
+"p_d",
+"Ef",
+"theta"
+]
+],
+"feynman_II_21_32": [
+"q/(4*pi*epsilon*r*(1-v/c))",
+[
+"q",
+"epsilon",
+"r",
+"v",
+"c"
+]
+],
+"feynman_II_24_17": [
+"sqrt(omega**2/c**2-pi**2/d**2)",
+[
+"omega",
+"c",
+"d"
+]
+],
+"feynman_II_27_16": [
+"epsilon*c*Ef**2",
+[
+"epsilon",
+"c",
+"Ef"
+]
+],
+"feynman_II_27_18": [
+"epsilon*Ef**2",
+[
+"epsilon",
+"Ef"
+]
+],
+"feynman_II_2_42": [
+"kappa*(T2-T1)*A/d",
+[
+"kappa",
+"T1",
+"T2",
+"A",
+"d"
+]
+],
+"feynman_II_34_11": [
+"g_*q*B/(2*m)",
+[
+"g_",
+"q",
+"B",
+"m"
+]
+],
+"feynman_II_34_2": [
+"q*v*r/2",
+[
+"q",
+"v",
+"r"
+]
+],
+"feynman_II_34_29a": [
+"q*h/(4*pi*m)",
+[
+"q",
+"h",
+"m"
+]
+],
+"feynman_II_34_29b": [
+"g_*mom*B*Jz/(h/(2*pi))",
+[
+"g_",
+"h",
+"Jz",
+"mom",
+"B"
+]
+],
+"feynman_II_34_2a": [
+"q*v/(2*pi*r)",
+[
+"q",
+"v",
+"r"
+]
+],
+"feynman_II_35_18": [
+"n_0/(exp(mom*B/(kb*T))+exp(-mom*B/(kb*T)))",
+[
+"n_0",
+"kb",
+"T",
+"mom",
+"B"
+]
+],
+"feynman_II_35_21": [
+"n_rho*mom*tanh(mom*B/(kb*T))",
+[
+"n_rho",
+"mom",
+"B",
+"kb",
+"T"
+]
+],
+"feynman_II_36_38": [
+"mom*H/(kb*T)+(mom*alpha)/(epsilon*c**2*kb*T)*M",
+[
+"mom",
+"H",
+"kb",
+"T",
+"alpha",
+"epsilon",
+"c",
+"M"
+]
+],
+"feynman_II_37_1": [
+"mom*(1+chi)*B",
+[
+"mom",
+"B",
+"chi"
+]
+],
+"feynman_II_38_14": [
+"Y/(2*(1+sigma))",
+[
+"Y",
+"sigma"
+]
+],
+"feynman_II_38_3": [
+"Y*A*x/d",
+[
+"Y",
+"A",
+"d",
+"x"
+]
+],
+"feynman_II_3_24": [
+"Pwr/(4*pi*r**2)",
+[
+"Pwr",
+"r"
+]
+],
+"feynman_II_4_23": [
+"q/(4*pi*epsilon*r)",
+[
+"q",
+"epsilon",
+"r"
+]
+],
+"feynman_II_6_11": [
+"1/(4*pi*epsilon)*p_d*cos(theta)/r**2",
+[
+"epsilon",
+"p_d",
+"theta",
+"r"
+]
+],
+"feynman_II_6_15a": [
+"p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)",
+[
+"epsilon",
+"p_d",
+"r",
+"x",
+"y",
+"z"
+]
+],
+"feynman_II_6_15b": [
+"p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3",
+[
+"epsilon",
+"p_d",
+"theta",
+"r"
+]
+],
+"feynman_II_8_31": [
+"epsilon*Ef**2/2",
+[
+"epsilon",
+"Ef"
+]
+],
+"feynman_II_8_7": [
+"3/5*q**2/(4*pi*epsilon*d)",
+[
+"q",
+"epsilon",
+"d"
+]
+],
+"feynman_I_10_7": [
+"m_0/sqrt(1-v**2/c**2)",
+[
+"m_0",
+"v",
+"c"
+]
+],
+"feynman_I_11_19": [
+"x1*y1+x2*y2+x3*y3",
+[
+"x1",
+"x2",
+"x3",
+"y1",
+"y2",
+"y3"
+]
+],
+"feynman_I_12_1": [
+"mu*Nn",
+[
+"mu",
+"Nn"
+]
+],
+"feynman_I_12_11": [
+"q*(Ef+B*v*sin(theta))",
+[
+"q",
+"Ef",
+"B",
+"v",
+"theta"
+]
+],
+"feynman_I_12_2": [
+"q1*q2*r/(4*pi*epsilon*r**3)",
+[
+"q1",
+"q2",
+"epsilon",
+"r"
+]
+],
+"feynman_I_12_4": [
+"q1*r/(4*pi*epsilon*r**3)",
+[
+"q1",
+"epsilon",
+"r"
+]
+],
+"feynman_I_12_5": [
+"q2*Ef",
+[
+"q2",
+"Ef"
+]
+],
+"feynman_I_13_12": [
+"G*m1*m2*(1/r2-1/r1)",
+[
+"m1",
+"m2",
+"r1",
+"r2",
+"G"
+]
+],
+"feynman_I_13_4": [
+"1/2*m*(v**2+u**2+w**2)",
+[
+"m",
+"v",
+"u",
+"w"
+]
+],
+"feynman_I_14_3": [
+"m*g*z",
+[
+"m",
+"g",
+"z"
+]
+],
+"feynman_I_14_4": [
+"1/2*k_spring*x**2",
+[
+"k_spring",
+"x"
+]
+],
+"feynman_I_15_10": [
+"m_0*v/sqrt(1-v**2/c**2)",
+[
+"m_0",
+"v",
+"c"
+]
+],
+"feynman_I_15_3t": [
+"(t-u*x/c**2)/sqrt(1-u**2/c**2)",
+[
+"x",
+"c",
+"u",
+"t"
+]
+],
+"feynman_I_15_3x": [
+"(x-u*t)/sqrt(1-u**2/c**2)",
+[
+"x",
+"u",
+"c",
+"t"
+]
+],
+"feynman_I_16_6": [
+"(u+v)/(1+u*v/c**2)",
+[
+"c",
+"v",
+"u"
+]
+],
+"feynman_I_18_12": [
+"r*F*sin(theta)",
+[
+"r",
+"F",
+"theta"
+]
+],
+"feynman_I_18_14": [
+"m*r*v*sin(theta)",
+[
+"m",
+"r",
+"v",
+"theta"
+]
+],
+"feynman_I_18_4": [
+"(m1*r1+m2*r2)/(m1+m2)",
+[
+"m1",
+"m2",
+"r1",
+"r2"
+]
+],
+"feynman_I_24_6": [
+"1/2*m*(omega**2+omega_0**2)*1/2*x**2",
+[
+"m",
+"omega",
+"omega_0",
+"x"
+]
+],
+"feynman_I_25_13": [
+"q/C",
+[
+"q",
+"C"
+]
+],
+"feynman_I_26_2": [
+"arcsin(n*sin(theta2))",
+[
+"n",
+"theta2"
+]
+],
+"feynman_I_27_6": [
+"1/(1/d1+n/d2)",
+[
+"d1",
+"d2",
+"n"
+]
+],
+"feynman_I_29_16": [
+"sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))",
+[
+"x1",
+"x2",
+"theta1",
+"theta2"
+]
+],
+"feynman_I_29_4": [
+"omega/c",
+[
+"omega",
+"c"
+]
+],
+"feynman_I_30_3": [
+"Int_0*sin(n*theta/2)**2/sin(theta/2)**2",
+[
+"Int_0",
+"theta",
+"n"
+]
+],
+"feynman_I_30_5": [
+"arcsin(lambd/(n*d))",
+[
+"lambd",
+"d",
+"n"
+]
+],
+"feynman_I_32_17": [
+"(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
+[
+"epsilon",
+"c",
+"Ef",
+"r",
+"omega",
+"omega_0"
+]
+],
+"feynman_I_32_5": [
+"q**2*a**2/(6*pi*epsilon*c**3)",
+[
+"q",
+"a",
+"epsilon",
+"c"
+]
+],
+"feynman_I_34_1": [
+"omega_0/(1-v/c)",
+[
+"c",
+"v",
+"omega_0"
+]
+],
+"feynman_I_34_14": [
+"(1+v/c)/sqrt(1-v**2/c**2)*omega_0",
+[
+"c",
+"v",
+"omega_0"
+]
+],
+"feynman_I_34_27": [
+"(h/(2*pi))*omega",
+[
+"omega",
+"h"
+]
+],
+"feynman_I_34_8": [
+"q*v*B/p",
+[
+"q",
+"v",
+"B",
+"p"
+]
+],
+"feynman_I_37_4": [
+"I1+I2+2*sqrt(I1*I2)*cos(delta)",
+[
+"I1",
+"I2",
+"delta"
+]
+],
+"feynman_I_38_12": [
+"4*pi*epsilon*(h/(2*pi))**2/(m*q**2)",
+[
+"m",
+"q",
+"h",
+"epsilon"
+]
+],
+"feynman_I_39_1": [
+"3/2*pr*V",
+[
+"pr",
+"V"
+]
+],
+"feynman_I_39_11": [
+"1/(gamma-1)*pr*V",
+[
+"gamma",
+"pr",
+"V"
+]
+],
+"feynman_I_39_22": [
+"n*kb*T/V",
+[
+"n",
+"T",
+"V",
+"kb"
+]
+],
+"feynman_I_40_1": [
+"n_0*exp(-m*g*x/(kb*T))",
+[
+"n_0",
+"m",
+"x",
+"T",
+"g",
+"kb"
+]
+],
+"feynman_I_41_16": [
+"h/(2*pi)*omega**3/(pi**2*c**2*(exp((h/(2*pi))*omega/(kb*T))-1))",
+[
+"omega",
+"T",
+"h",
+"kb",
+"c"
+]
+],
+"feynman_I_43_16": [
+"mu_drift*q*Volt/d",
+[
+"mu_drift",
+"q",
+"Volt",
+"d"
+]
+],
+"feynman_I_43_31": [
+"mob*kb*T",
+[
+"mob",
+"T",
+"kb"
+]
+],
+"feynman_I_43_43": [
+"1/(gamma-1)*kb*v/A",
+[
+"gamma",
+"kb",
+"A",
+"v"
+]
+],
+"feynman_I_44_4": [
+"n*kb*T*ln(V2/V1)",
+[
+"n",
+"kb",
+"T",
+"V1",
+"V2"
+]
+],
+"feynman_I_47_23": [
+"sqrt(gamma*pr/rho)",
+[
+"gamma",
+"pr",
+"rho"
+]
+],
+"feynman_I_48_2": [
+"m*c**2/sqrt(1-v**2/c**2)",
+[
+"m",
+"v",
+"c"
+]
+],
+"feynman_I_50_26": [
+"x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
+[
+"x1",
+"omega",
+"t",
+"alpha"
+]
+],
+"feynman_I_6_2": [
+"exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+[
+"sigma",
+"theta"
+]
+],
+"feynman_I_6_2a": [
+"exp(-theta**2/2)/sqrt(2*pi)",
+[
+"theta"
+]
+],
+"feynman_I_6_2b": [
+"exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+[
+"sigma",
+"theta",
+"theta1"
+]
+],
+"feynman_I_8_14": [
+"sqrt((x2-x1)**2+(y2-y1)**2)",
+[
+"x1",
+"x2",
+"y1",
+"y2"
+]
+],
+"feynman_I_9_18": [
+"G*m1*m2/((x2-x1)**2+(y2-y1)**2+(z2-z1)**2)",
+[
+"m1",
+"m2",
+"G",
+"x1",
+"x2",
+"y1",
+"y2",
+"z1",
+"z2"
+]
+],
+"feynman_test_1": [
+"(Z_1*Z_2*alpha*hbar*c/(4*E_n*sin(theta/2)**2))**2",
+[
+"Z_1",
+"Z_2",
+"alpha",
+"hbar",
+"c",
+"E_n",
+"theta"
+]
+],
+"feynman_test_10": [
+"arccos((cos(theta2)-v/c)/(1-v/c*cos(theta2)))",
+[
+"c",
+"v",
+"theta2"
+]
+],
+"feynman_test_11": [
+"I_0*(sin(alpha/2)*sin(n*delta/2)/(alpha/2*sin(delta/2)))**2",
+[
+"I_0",
+"alpha",
+"delta",
+"n"
+]
+],
+"feynman_test_12": [
+"q/(4*pi*epsilon*y**2)*(4*pi*epsilon*Volt*d-q*d*y**3/(y**2-d**2)**2)",
+[
+"q",
+"y",
+"Volt",
+"d",
+"epsilon"
+]
+],
+"feynman_test_13": [
+"1/(4*pi*epsilon)*q/sqrt(r**2+d**2-2*r*d*cos(alpha))",
+[
+"q",
+"r",
+"d",
+"alpha",
+"epsilon"
+]
+],
+"feynman_test_14": [
+"Ef*cos(theta)*(-r+d**3/r**2*(alpha-1)/(alpha+2))",
+[
+"Ef",
+"theta",
+"r",
+"d",
+"alpha"
+]
+],
+"feynman_test_15": [
+"sqrt(1-v**2/c**2)*omega/(1+v/c*cos(theta))",
+[
+"c",
+"v",
+"omega",
+"theta"
+]
+],
+"feynman_test_16": [
+"sqrt((p-q*A_vec)**2*c**2+m**2*c**4)+q*Volt",
+[
+"m",
+"c",
+"p",
+"q",
+"A_vec",
+"Volt"
+]
+],
+"feynman_test_17": [
+"1/(2*m)*(p**2+m**2*omega**2*x**2*(1+alpha*x/y))",
+[
+"m",
+"omega",
+"p",
+"y",
+"x",
+"alpha"
+]
+],
+"feynman_test_18": [
+"3/(8*pi*G)*(c**2*k_f/r**2+H_G**2)",
+[
+"G",
+"k_f",
+"r",
+"H_G",
+"c"
+]
+],
+"feynman_test_19": [
+"-1/(8*pi*G)*(c**4*k_f/r**2+H_G**2*c**2*(1-2*alpha))",
+[
+"G",
+"k_f",
+"r",
+"H_G",
+"alpha",
+"c"
+]
+],
+"feynman_test_2": [
+"m*k_G/L**2*(1+sqrt(1+2*E_n*L**2/(m*k_G**2))*cos(theta1-theta2))",
+[
+"m",
+"k_G",
+"L",
+"E_n",
+"theta1",
+"theta2"
+]
+],
+"feynman_test_20": [
+"1/(4*pi)*alpha**2*h**2/(m**2*c**2)*(omega_0/omega)**2*(omega_0/omega+omega/omega_0-sin(beta)**2)",
+[
+"omega",
+"omega_0",
+"alpha",
+"h",
+"m",
+"c",
+"beta"
+]
+],
+"feynman_test_3": [
+"d*(1-alpha**2)/(1+alpha*cos(theta1-theta2))",
+[
+"d",
+"alpha",
+"theta1",
+"theta2"
+]
+],
+"feynman_test_4": [
+"sqrt(2/m*(E_n-U-L**2/(2*m*r**2)))",
+[
+"m",
+"E_n",
+"U",
+"L",
+"r"
+]
+],
+"feynman_test_5": [
+"2*pi*d**(3/2)/sqrt(G*(m1+m2))",
+[
+"d",
+"G",
+"m1",
+"m2"
+]
+],
+"feynman_test_6": [
+"sqrt(1+2*epsilon**2*E_n*L**2/(m*(Z_1*Z_2*q**2)**2))",
+[
+"epsilon",
+"L",
+"m",
+"Z_1",
+"Z_2",
+"q",
+"E_n"
+]
+],
+"feynman_test_7": [
+"sqrt(8*pi*G*rho/3-alpha*c**2/d**2)",
+[
+"G",
+"rho",
+"alpha",
+"c",
+"d"
+]
+],
+"feynman_test_8": [
+"E_n/(1+E_n/(m*c**2)*(1-cos(theta)))",
+[
+"E_n",
+"m",
+"c",
+"theta"
+]
+],
+"feynman_test_9": [
+"-32/5*G**4/c**5*(m1*m2)**2*(m1+m2)/r**5",
+[
+"G",
+"c",
+"m1",
+"m2",
+"r"
+]
+],
+"strogatz_bacres1": [
+"20 - x - (x * y)/(1+0.5 * x**2)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_bacres2": [
+"10 - (x * y)/(1+0.5 * x**2)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_barmag1": [
+"0.5 * sin(x - y) - sin(x)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_barmag2": [
+"0.5 * sin(y - x) - sin(y)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_glider1": [
+"-0.05 * x**2 - sin(y)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_glider2": [
+"x - cos(y)/x",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_lv1": [
+"3  * x - 2  * x * y - x**2",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_lv2": [
+"2 * y - x * y - y**2",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_predprey1": [
+"x  * ( 4 - x - (y)/(1+x) )",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_predprey2": [
+"y * ( (x)/(1+x) - 0.075 * y )",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_shearflow1": [
+"cot(y) * cos(x)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_shearflow2": [
+"(cos(y)**2 + 0.1 *  sin(y)**2) * sin(x)",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_vdp1": [
+"10 *  (y - (1)/(3) * (x**3-x))",
+[
+"x",
+"\"y\""
+]
+],
+"strogatz_vdp2": [
+"-(1)/(10) * x",
+[
+"x",
+"\"y\""
+]
+]
+}

@@ -1,0 +1,2805 @@
+{
+"batch": "H3",
+"numpy": "2.5.3",
+"datasets": [
+{
+"form": "Convective plus radiative loss",
+"truth": "75.427*(x0 - x1) + 1.1926*(x0**4 - x1**4)",
+"seed": 930000,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+75.427,
+1.1926
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Incropera & DeWitt, ch. 1 (T in 100 K)",
+"sha256": "ae7a62e4b444bd21e6055e576758242251b6422bbd83fb1dc100e92227dd622c"
+},
+{
+"form": "Convective plus radiative loss",
+"truth": "39.701*(x0 - x1) + 0.68414*(x0**4 - x1**4)",
+"seed": 930001,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+39.701,
+0.68414
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Incropera & DeWitt, ch. 1 (T in 100 K)",
+"sha256": "b690ed840878869301810596c190d64d20f1777ad3ae68c72e372d913eed7aff"
+},
+{
+"form": "Convective plus radiative loss",
+"truth": "0.082386*(69.922*(x0 - x1) + 1.0162*(x0**4 - x1**4))",
+"seed": 930002,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+69.922,
+1.0162
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Incropera & DeWitt, ch. 1 (T in 100 K)",
+"sha256": "8b6324387eb5d25efca524a8478ce66f511dbbdc29b8b6dff5d9749a33e33898"
+},
+{
+"form": "Lensmaker",
+"truth": "32.317*((x0 - 1.1871)*(1/x1 - 1/x2))",
+"seed": 930010,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.1871
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hecht, Optics, ch. 5",
+"sha256": "b89e11c80a093e73e179e72b34ba3d5c470885c5c5d276b81443ad70bf4add11"
+},
+{
+"form": "Lensmaker",
+"truth": "133.62*((x0 - 1.0604)*(1/x1 - 1/x2))",
+"seed": 930011,
+"N": 200,
+"p": 3,
+"snr": 10,
+"noise": "poisson",
+"k": [
+1.0604
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hecht, Optics, ch. 5",
+"sha256": "ccd18af555d569b21b4e854255ed52e1c68b77c7d5bc0b9574abd3c911855ee6"
+},
+{
+"form": "Lensmaker",
+"truth": "(x0 - 1.2925)*(1/x1 - 1/x2)",
+"seed": 930012,
+"N": 200,
+"p": 3,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.2925
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hecht, Optics, ch. 5",
+"sha256": "fb26704c6f46706c27d3d8834beb4ff7e3ad1b53622095eb049723b703fe32bf"
+},
+{
+"form": "Diffusion into a half-space",
+"truth": "6.5118*(2.2113*erfc(x0/(1.2276*sqrt(x1))))",
+"seed": 930020,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+2.2113,
+1.2276
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Crank, The Mathematics of Diffusion, ch. 2",
+"sha256": "57d1c0ead544d4a215bd7ec2e19d25ff66417f59d003df6a2c5a5847b8434aae"
+},
+{
+"form": "Diffusion into a half-space",
+"truth": "13.949*erfc(x0/(2.0367*sqrt(x1)))",
+"seed": 930021,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+13.949,
+2.0367
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Crank, The Mathematics of Diffusion, ch. 2",
+"sha256": "308d6694e875fb986517412c91945f60fb6e4de5500396388d47898bbc1c5a54"
+},
+{
+"form": "Diffusion into a half-space",
+"truth": "2.2671*erfc(x0/(2.355*sqrt(x1)))",
+"seed": 930022,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+2.2671,
+2.355
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Crank, The Mathematics of Diffusion, ch. 2",
+"sha256": "ed719302473f2875f2ae0a04bbbed7868b6c2d269c4d233f6ddf3ac7abf63933"
+},
+{
+"form": "Mohr-Coulomb strength",
+"truth": "x0 + (x1 - x2)*sin(x3)/cos(x3)",
+"seed": 930030,
+"N": 50,
+"p": 4,
+"snr": 5,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Coulomb 1776; Terzaghi 1943, Theoretical Soil Mechanics",
+"sha256": "d68c1a2a9811177f62324fd7c35f6ced42f4cbf5bcd9fbeee6980ecf9c18e62f"
+},
+{
+"form": "Mohr-Coulomb strength",
+"truth": "x0 + (x1 - x2)*sin(x3)/cos(x3)",
+"seed": 930031,
+"N": 1000,
+"p": 4,
+"snr": 2,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Coulomb 1776; Terzaghi 1943, Theoretical Soil Mechanics",
+"sha256": "791c8495cdccc75cbeeeb6c752ef5b7ce2d7e9c2ac8fb259ce415746bffb09bb"
+},
+{
+"form": "Mohr-Coulomb strength",
+"truth": "15.362*(x0 + (x1 - x2)*sin(x3)/cos(x3))",
+"seed": 930032,
+"N": 1000,
+"p": 4,
+"snr": 5,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Coulomb 1776; Terzaghi 1943, Theoretical Soil Mechanics",
+"sha256": "a54c7971153d69f3226c96338e75ab76a430ede481d0a94d469a4de3f60e61a8"
+},
+{
+"form": "Counterflow effectiveness",
+"truth": "19203.0*(2.4377*(1 - exp(-x1*(1 - x0)))/(1 - x0*exp(-x1*(1 - x0))))",
+"seed": 930040,
+"N": 200,
+"p": 4,
+"snr": 50,
+"noise": "poisson",
+"k": [
+2.4377
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2",
+"sha256": "ffa2f5a292c4d5eecd903f26d244f303d76014450289dce430b1816c9f7f5750"
+},
+{
+"form": "Counterflow effectiveness",
+"truth": "3.1686*(1 - exp(-x1*(1 - x2)))/(1 - x2*exp(-x1*(1 - x2)))",
+"seed": 930041,
+"N": 50,
+"p": 4,
+"snr": 5,
+"noise": "normal",
+"k": [
+3.1686
+],
+"relevant": [
+1,
+2
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2",
+"sha256": "7e3c2bf4e1439d1ea00326aac4dbfaf59a6f2291a4c33058f5b13d19e0650593"
+},
+{
+"form": "Counterflow effectiveness",
+"truth": "54582.0*(0.90951*(1 - exp(-x0*(1 - x1)))/(1 - x1*exp(-x0*(1 - x1))))",
+"seed": 930042,
+"N": 1000,
+"p": 4,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.90951
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kays & London, Compact Heat Exchangers, ch. 2",
+"sha256": "0768fc4169ca78df96e212e8e9829c236a093c26280412c86f814c1e76d3460b"
+},
+{
+"form": "Briere development rate",
+"truth": "13.586*(0.0019638*x0*(x0 - 6.0223)*sqrt(35.549 - x0))",
+"seed": 930050,
+"N": 200,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.0019638,
+6.0223,
+35.549
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Briere et al. 1999, Environ. Entomol. 28:22",
+"sha256": "ce9c5e7ac919e45725f13f281bb35ea18d5eb39e8ddee5851f8910a41ba78bfe"
+},
+{
+"form": "Briere development rate",
+"truth": "0.00011456*x0*(x0 - 6.5788)*sqrt(37.063 - x0)",
+"seed": 930051,
+"N": 1000,
+"p": 1,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+0.00011456,
+6.5788,
+37.063
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Briere et al. 1999, Environ. Entomol. 28:22",
+"sha256": "143a5bd4871357e5752ba04a73ebdf265ea92fea28a66d56d04abb8af8ca6382"
+},
+{
+"form": "Briere development rate",
+"truth": "8042.0*(0.0016374*x0*(x0 - 6.873)*sqrt(36.143 - x0))",
+"seed": 930052,
+"N": 50,
+"p": 1,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.0016374,
+6.873,
+36.143
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Briere et al. 1999, Environ. Entomol. 28:22",
+"sha256": "6858a7a88ea02316ae91c5c98570df79999126db373d4740abbd2d8ab508f7a9"
+},
+{
+"form": "Cantilever deflection",
+"truth": "0.11108*x0*x1**2*(3*x2 - x1)",
+"seed": 930060,
+"N": 200,
+"p": 3,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.11108
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "eed4f6930e859c7c5e32f81647cc6dd3d0582219f59c1ed7f56adc68a6759a3b"
+},
+{
+"form": "Cantilever deflection",
+"truth": "0.42099*x0*x1**2*(3*x2 - x1)",
+"seed": 930061,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [
+0.42099
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "e3888904adaa0751ff7421dbf4740987d6a40551f976428f3c131f4fb1047c14"
+},
+{
+"form": "Cantilever deflection",
+"truth": "0.088351*x0*x1**2*(3*x2 - x1)",
+"seed": 930062,
+"N": 200,
+"p": 3,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.088351
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gere & Timoshenko, Mechanics of Materials, app. G",
+"sha256": "88ce94b555b5a421e11c5defcda895e30d56ce8b7c19b1d8020a9c2b6b84d21c"
+},
+{
+"form": "Flory-Huggins chemical potential",
+"truth": "log(1 - x0) + 0.77015*x0 + x1*x0**2",
+"seed": 930070,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.77015
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Flory 1942, J. Chem. Phys. 10:51; Huggins 1942",
+"sha256": "a88a81167e38247715985700940b25fbf4b6a132a957282df0721130b4372c4a"
+},
+{
+"form": "Flory-Huggins chemical potential",
+"truth": "log(1 - x0) + 0.78246*x0 + x1*x0**2",
+"seed": 930071,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.78246
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Flory 1942, J. Chem. Phys. 10:51; Huggins 1942",
+"sha256": "dd259d1c078f8e291e29f7e2358836f8ad45ac06818ec187aaab7715bdf34fda"
+},
+{
+"form": "Flory-Huggins chemical potential",
+"truth": "log(1 - x0) + 0.89847*x0 + x1*x0**2",
+"seed": 930072,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.89847
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Flory 1942, J. Chem. Phys. 10:51; Huggins 1942",
+"sha256": "4b679fcde65c762c4dbbc059131f71664f25a0e2a6de8443dfe85bd69e7ac576"
+},
+{
+"form": "Semi-empirical binding energy",
+"truth": "15.557*x0 - 18.124*x0**(2/3) - 0.70114*x1**2/x0**(1/3) - 23.378*(x0 - 2*x1)**2/x0",
+"seed": 930080,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+15.557,
+18.124,
+0.70114,
+23.378
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "linear",
+"source": "von Weizsaecker 1935, Z. Phys. 96:431",
+"sha256": "24029f02f6e4c2e5382b34cd5b19f316324ec455201437e190c338b44feba023"
+},
+{
+"form": "Semi-empirical binding energy",
+"truth": "15.295*x0 - 18.521*x0**(2/3) - 0.74786*x1**2/x0**(1/3) - 21.401*(x0 - 2*x1)**2/x0",
+"seed": 930081,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+15.295,
+18.521,
+0.74786,
+21.401
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "linear",
+"source": "von Weizsaecker 1935, Z. Phys. 96:431",
+"sha256": "095974ae3747d1054e3759184bd5ed711b2c0982a2424473680f536de17a4055"
+},
+{
+"form": "Semi-empirical binding energy",
+"truth": "16.277*x0 - 16.3*x0**(2/3) - 0.7392*x1**2/x0**(1/3) - 21.839*(x0 - 2*x1)**2/x0",
+"seed": 930082,
+"N": 50,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+16.277,
+16.3,
+0.7392,
+21.839
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "linear",
+"source": "von Weizsaecker 1935, Z. Phys. 96:431",
+"sha256": "ed694c6a99594d89aa10f639eb701ad6edac091c08b6a5f4cfd79eadd6f6a32e"
+},
+{
+"form": "Bass adoption rate",
+"truth": "66.133*exp(-0.64806*x0)/(1 + 22.617*exp(-0.64806*x0))**2",
+"seed": 930090,
+"N": 50,
+"p": 1,
+"snr": 50,
+"noise": "normal",
+"k": [
+66.133,
+0.64806,
+22.617
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bass 1969, Manag. Sci. 15:215",
+"sha256": "23b6f227fad7a3bcbf21ec87b3c2594f23a739ca0d7c6ce9726d4c4d86ddfa80"
+},
+{
+"form": "Bass adoption rate",
+"truth": "116.66*exp(-0.67084*x0)/(1 + 22.455*exp(-0.67084*x0))**2",
+"seed": 930091,
+"N": 1000,
+"p": 1,
+"snr": 50,
+"noise": "normal",
+"k": [
+116.66,
+0.67084,
+22.455
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bass 1969, Manag. Sci. 15:215",
+"sha256": "43f5874a6fb00ccea75f03e4463d0c46b2555fa98e61bc7d6cfaef4cc6b16b76"
+},
+{
+"form": "Bass adoption rate",
+"truth": "26.773*(62.962*exp(-0.77037*x0)/(1 + 25.591*exp(-0.77037*x0))**2)",
+"seed": 930092,
+"N": 50,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+62.962,
+0.77037,
+25.591
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bass 1969, Manag. Sci. 15:215",
+"sha256": "4ed095944ca137b59d31f21052f9158aac95efdecd4f42a607e65eb25029abe3"
+},
+{
+"form": "Theis drawdown",
+"truth": "0.49293*(2.9119*x0*exp1(0.166*x1**2/x2))",
+"seed": 930100,
+"N": 1000,
+"p": 3,
+"snr": 2,
+"noise": "poisson",
+"k": [
+2.9119,
+0.166
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Theis 1935, Trans. AGU 16:519",
+"sha256": "cb0367a5624b70a3bc9d7f771e2c02b8c45ed9ec535fdff082612d8c4f1f2355"
+},
+{
+"form": "Theis drawdown",
+"truth": "2.9465*(2.981*x0*exp1(0.30036*x1**2/x2))",
+"seed": 930101,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "poisson",
+"k": [
+2.981,
+0.30036
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Theis 1935, Trans. AGU 16:519",
+"sha256": "ef9bc0bc34e44af07ea6e0de95ca1205b3740f8300c1aaf8276a4adb2d6fe49c"
+},
+{
+"form": "Theis drawdown",
+"truth": "2.2237*x0*exp1(0.36557*x1**2/x2)",
+"seed": 930102,
+"N": 200,
+"p": 3,
+"snr": 10,
+"noise": "normal",
+"k": [
+2.2237,
+0.36557
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "spec",
+"kind": "plain",
+"source": "Theis 1935, Trans. AGU 16:519",
+"sha256": "fc4b4ef0afecea378cb28d9368de0ff4c0be68c95f59b8ca7d590fc18d5cc022"
+},
+{
+"form": "Liebig minimum of two nutrients",
+"truth": "40162.0*(1.2261*minimum(x0/(0.47518 + x0), x1/(0.57017 + x1)))",
+"seed": 930110,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+1.2261,
+0.47518,
+0.57017
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Liebig 1840; Tilman 1982, Resource Competition",
+"sha256": "7b3a265c7aa04f99a2f52d288fad1f827adaf56ad9964ea897d287bdeef2bd58"
+},
+{
+"form": "Liebig minimum of two nutrients",
+"truth": "1.0775*minimum(x0/(1.0136 + x0), x1/(0.53735 + x1))",
+"seed": 930111,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+1.0775,
+1.0136,
+0.53735
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Liebig 1840; Tilman 1982, Resource Competition",
+"sha256": "803f3e9441e535e1750fda053d6b20be78a56fa9059e81c73e54f20e54d9bea2"
+},
+{
+"form": "Liebig minimum of two nutrients",
+"truth": "41838.0*(1.2244*minimum(x0/(0.65594 + x0), x1/(1.0662 + x1)))",
+"seed": 930112,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+1.2244,
+0.65594,
+1.0662
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Liebig 1840; Tilman 1982, Resource Competition",
+"sha256": "503234c9d3bffd2f6699ebb60dbdeca7ddd6f19890929ab6ec1ffc1900474254"
+},
+{
+"form": "Hodgkin-Huxley opening rate",
+"truth": "17.465*(0.011469*(9.3907 - x0)/(exp((9.3907 - x0)/8.5322) - 1))",
+"seed": 930120,
+"N": 200,
+"p": 1,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.011469,
+9.3907,
+8.5322
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hodgkin & Huxley 1952, J. Physiol. 117:500",
+"sha256": "b5d8cd7467050422b618ecaadaec8e0b2a10558535d11bd834502ef42a663f3c"
+},
+{
+"form": "Hodgkin-Huxley opening rate",
+"truth": "4626.8*(0.025945*(10.608 - x0)/(exp((10.608 - x0)/10.562) - 1))",
+"seed": 930121,
+"N": 1000,
+"p": 1,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.025945,
+10.608,
+10.562
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hodgkin & Huxley 1952, J. Physiol. 117:500",
+"sha256": "b998fcd5db7d1c4669257823105abfe85d729ad4a5c7c380e4474248239faa5b"
+},
+{
+"form": "Hodgkin-Huxley opening rate",
+"truth": "0.014676*(15.173 - x0)/(exp((15.173 - x0)/15.704) - 1)",
+"seed": 930122,
+"N": 1000,
+"p": 1,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+0.014676,
+15.173,
+15.704
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Hodgkin & Huxley 1952, J. Physiol. 117:500",
+"sha256": "77990d7a2a7594b60751e83576c1bbae6f31a8cb93ea3947eedb6735f8970046"
+},
+{
+"form": "Wheatstone bridge",
+"truth": "x0*(x1/(x1 + x2) - 0.51177)",
+"seed": 930130,
+"N": 200,
+"p": 3,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.51177
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Wheatstone 1843; Horowitz & Hill, ch. 5",
+"sha256": "62a9026deba0720f797d3433891343d8427211f59da715db8a81ad251682f28e"
+},
+{
+"form": "Wheatstone bridge",
+"truth": "x0*(x1/(x1 + x2) - 0.5014)",
+"seed": 930131,
+"N": 1000,
+"p": 3,
+"snr": 10,
+"noise": "normal",
+"k": [
+0.5014
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Wheatstone 1843; Horowitz & Hill, ch. 5",
+"sha256": "e76807afbbc29a0c24c316d4aed818f47aa5b26a6b7602c8cfdfd5c1099b6b8c"
+},
+{
+"form": "Wheatstone bridge",
+"truth": "x0*(x1/(x1 + x2) - 0.52587)",
+"seed": 930132,
+"N": 1000,
+"p": 3,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.52587
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Wheatstone 1843; Horowitz & Hill, ch. 5",
+"sha256": "c6df09399fd971aa7ede35520b27fe01c95eefefad20399ed4ea1fcaaa36cc37"
+},
+{
+"form": "Kingman formula",
+"truth": "x0/(1 - x0)*(x1**2 + x2**2)/2*x3",
+"seed": 930140,
+"N": 200,
+"p": 4,
+"snr": 10,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kingman 1961, Math. Proc. Camb. Phil. Soc. 57:902",
+"sha256": "ac5e107aac9b9dfb8ffed8302cdfb725bf34e17bde8ddb3c0a23eea07b157575"
+},
+{
+"form": "Kingman formula",
+"truth": "x0/(1 - x0)*(x1**2 + x2**2)/2*x3",
+"seed": 930141,
+"N": 50,
+"p": 4,
+"snr": 10,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kingman 1961, Math. Proc. Camb. Phil. Soc. 57:902",
+"sha256": "1cb9611cfe7b4634e7754504e342b79d47423805b46a4683f8e1ed89aecaa9e7"
+},
+{
+"form": "Kingman formula",
+"truth": "153.06*(x0/(1 - x0)*(x1**2 + x2**2)/2*x3)",
+"seed": 930142,
+"N": 50,
+"p": 4,
+"snr": 50,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Kingman 1961, Math. Proc. Camb. Phil. Soc. 57:902",
+"sha256": "43b32f3477d784f8f5d0e9c82b702e9e70e05f322b9fa8807ab8ec1724b56dc1"
+},
+{
+"form": "Randles-Sevcik",
+"truth": "2.0608*x0*sqrt(x0)*x1*x2*sqrt(x3*x4)",
+"seed": 930150,
+"N": 200,
+"p": 5,
+"snr": 10,
+"noise": "normal",
+"k": [
+2.0608
+],
+"relevant": [
+0,
+1,
+2,
+3,
+4
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bard & Faulkner, Electrochemical Methods, ch. 6",
+"sha256": "8611da1539bae49c3e6055bb540c24f602ac79ab6ec4171894dc447005cbc8a2"
+},
+{
+"form": "Randles-Sevcik",
+"truth": "0.22672*x0*sqrt(x0)*x1*x2*sqrt(x3*x4)",
+"seed": 930151,
+"N": 1000,
+"p": 5,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.22672
+],
+"relevant": [
+0,
+1,
+2,
+3,
+4
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bard & Faulkner, Electrochemical Methods, ch. 6",
+"sha256": "6889204f812f38683f1ebc4b561096a601928a21d740d6fb7e43c63731db049a"
+},
+{
+"form": "Randles-Sevcik",
+"truth": "1.4875*(0.72545*x0*sqrt(x0)*x1*x2*sqrt(x3*x4))",
+"seed": 930152,
+"N": 1000,
+"p": 5,
+"snr": 5,
+"noise": "poisson",
+"k": [
+0.72545
+],
+"relevant": [
+0,
+1,
+2,
+3,
+4
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Bard & Faulkner, Electrochemical Methods, ch. 6",
+"sha256": "d5484032e75875aab4fd9703bd8dbcd83907c7fb475c0e6d9e1976725f8bad1f"
+},
+{
+"form": "MOSFET drain current",
+"truth": "where(x1 < x0 - 0.73958, 0.42192*((x0 - 0.73958)*x1 - x1**2/2), 0.42192*(x0 - 0.73958)**2/2)",
+"seed": 930160,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+0.42192,
+0.73958
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Shockley 1952; Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "7e7552df6c2802ac8e70ef736b5c7dbc591d868a3be92859af60bdcf2cb97fd2"
+},
+{
+"form": "MOSFET drain current",
+"truth": "where(x1 < x0 - 0.5722, 1.8361*((x0 - 0.5722)*x1 - x1**2/2), 1.8361*(x0 - 0.5722)**2/2)",
+"seed": 930161,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+1.8361,
+0.5722
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Shockley 1952; Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "e97b02c44575a72acd6922728a1b3d24ca4cebf04b65b9ede726b91b28a5760b"
+},
+{
+"form": "MOSFET drain current",
+"truth": "1.5168*(where(x1 < x0 - 0.99019, 1.4254*((x0 - 0.99019)*x1 - x1**2/2), 1.4254*(x0 - 0.99019)**2/2))",
+"seed": 930162,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+1.4254,
+0.99019
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "outside",
+"feature": "pw",
+"kind": "plain",
+"source": "Shockley 1952; Sedra & Smith, Microelectronic Circuits, ch. 5",
+"sha256": "0d77c5b1e6b07a96443331809f32d248be5145ac2c7fa7d9aa61bd97958f99c8"
+},
+{
+"form": "Infinite slope safety factor",
+"truth": "10.925*(0.94991/(x0*sin(x1)*cos(x1)) + 0.63146*cos(x1)/sin(x1))",
+"seed": 930170,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.94991,
+0.63146
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Taylor 1948, Fundamentals of Soil Mechanics; Craig's Soil Mechanics, ch. 12",
+"sha256": "0edc85d15f82692aaaf3c34caac2aeb1da4c6fe872cf6051998982bfd847081f"
+},
+{
+"form": "Infinite slope safety factor",
+"truth": "1.1424/(x0*sin(x1)*cos(x1)) + 0.63112*cos(x1)/sin(x1)",
+"seed": 930171,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+1.1424,
+0.63112
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Taylor 1948, Fundamentals of Soil Mechanics; Craig's Soil Mechanics, ch. 12",
+"sha256": "c10e83c7d1bc8e6cb820082a20da8cc598c6f5a1481f35b5a1f249973b0eb643"
+},
+{
+"form": "Infinite slope safety factor",
+"truth": "6134.5*(1.443/(x0*sin(x1)*cos(x1)) + 0.56178*cos(x1)/sin(x1))",
+"seed": 930172,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+1.443,
+0.56178
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Taylor 1948, Fundamentals of Soil Mechanics; Craig's Soil Mechanics, ch. 12",
+"sha256": "0579712026692b2d0815b277ea5aacfc051853f341b68b03fbe8af29b3474574"
+},
+{
+"form": "Stable surface-layer wind",
+"truth": "1.1446*(log(x0) + 2.4088) + 4.869*x0/x1",
+"seed": 930180,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.1446,
+2.4088,
+4.869
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Monin & Obukhov 1954; Stull, Boundary Layer Meteorology, ch. 9",
+"sha256": "7e8283a308a1e03e3bdf104ceab98a3f569969e63f0719a649b63ea6f0e0739c"
+},
+{
+"form": "Stable surface-layer wind",
+"truth": "38.567*(0.49865*(log(x0) + 1.7577) + 6.5006*x0/x1)",
+"seed": 930181,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+0.49865,
+1.7577,
+6.5006
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Monin & Obukhov 1954; Stull, Boundary Layer Meteorology, ch. 9",
+"sha256": "62c1ad3e9facc5b522941cf33b9ce08f9c0a54ea58e6a44c02e9e802b63b328a"
+},
+{
+"form": "Stable surface-layer wind",
+"truth": "1.0793*(log(x0) + 3.7024) + 3.6392*x0/x1",
+"seed": 930182,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.0793,
+3.7024,
+3.6392
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Monin & Obukhov 1954; Stull, Boundary Layer Meteorology, ch. 9",
+"sha256": "2ad7d60102529ffd4f939b6b146d0977dbecfc9cc47fa24500e4eba7c538f2be"
+},
+{
+"form": "Virial equation (second order)",
+"truth": "1.4963*x0/x1*(1 + 0.59174/x1) + 0.52107*x2",
+"seed": 930190,
+"N": 50,
+"p": 3,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+1.4963,
+0.59174,
+0.52107
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kamerlingh Onnes 1901; Atkins, Physical Chemistry, ch. 1; the linear term (drift) was added by us",
+"sha256": "01ff9e1874375ecae7a23847d1e0e31e0d2fc8dfb908272bd046209c1c3d40dd"
+},
+{
+"form": "Virial equation (second order)",
+"truth": "1.555*x0/x1*(1 + 0.43808/x1) + 0.84679*x2",
+"seed": 930191,
+"N": 1000,
+"p": 3,
+"snr": 10,
+"noise": "normal",
+"k": [
+1.555,
+0.43808,
+0.84679
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kamerlingh Onnes 1901; Atkins, Physical Chemistry, ch. 1; the linear term (drift) was added by us",
+"sha256": "49736638b0548a92d608f54d60661c97a36982dd865c23cba74c1a512b8dd156"
+},
+{
+"form": "Virial equation (second order)",
+"truth": "34.576*(1.0468*x0/x1*(1 + 0.50807/x1) + 0.69342*x2)",
+"seed": 930192,
+"N": 50,
+"p": 3,
+"snr": 10,
+"noise": "poisson",
+"k": [
+1.0468,
+0.50807,
+0.69342
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Kamerlingh Onnes 1901; Atkins, Physical Chemistry, ch. 1; the linear term (drift) was added by us",
+"sha256": "817fc0905fefcacb46fc659bb7a473301d02b4b06b654a646486839f619bc7cf"
+},
+{
+"form": "Rocket equation with gravity loss",
+"truth": "x0*log(x1/x2) - 9.6225*x3",
+"seed": 930200,
+"N": 50,
+"p": 4,
+"snr": 5,
+"noise": "normal",
+"k": [
+9.6225
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Tsiolkovsky 1903; Sutton & Biblarz, Rocket Propulsion Elements, ch. 4",
+"sha256": "8248dbcf246821b05cde0bd5c9dc6dca3e09d61c547047e66824ad12ad62f614"
+},
+{
+"form": "Rocket equation with gravity loss",
+"truth": "x0*log(x1/x2) - 10.949*x3",
+"seed": 930201,
+"N": 1000,
+"p": 4,
+"snr": 50,
+"noise": "normal",
+"k": [
+10.949
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Tsiolkovsky 1903; Sutton & Biblarz, Rocket Propulsion Elements, ch. 4",
+"sha256": "586a4067e611ecdf61519ec2e11ffc2c44394e9c01b0144cebd9c4d1b53926ac"
+},
+{
+"form": "Rocket equation with gravity loss",
+"truth": "x0*log(x1/x2) - 8.312*x3",
+"seed": 930202,
+"N": 1000,
+"p": 4,
+"snr": 2,
+"noise": "normal",
+"k": [
+8.312
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Tsiolkovsky 1903; Sutton & Biblarz, Rocket Propulsion Elements, ch. 4",
+"sha256": "a9f6181a90be130ab5757b974d769181a069e2bcd865e62924859f71a6091187"
+},
+{
+"form": "Gordon growth value",
+"truth": "0.13267*(x0*(1 + x1)/(x2 - x1))",
+"seed": 930210,
+"N": 50,
+"p": 3,
+"snr": 2,
+"noise": "poisson",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gordon 1959, Rev. Econ. Stat. 41:99",
+"sha256": "a9849fa2300e70ac0eb6b6499124878a6252535503190a37b52ddfd5b1e6ad79"
+},
+{
+"form": "Gordon growth value",
+"truth": "x0*(1 + x1)/(x2 - x1)",
+"seed": 930211,
+"N": 50,
+"p": 3,
+"snr": 50,
+"noise": "lognormal",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gordon 1959, Rev. Econ. Stat. 41:99",
+"sha256": "1087727c2082482a6e7c7a1375cc860f0201195273da7fdb0679483e63c00b97"
+},
+{
+"form": "Gordon growth value",
+"truth": "x0*(1 + x1)/(x2 - x1)",
+"seed": 930212,
+"N": 50,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Gordon 1959, Rev. Econ. Stat. 41:99",
+"sha256": "fce7b3d844c049d623a7c49f6fe7a21aa56a4afce9d57a41664929c1a67959d7"
+},
+{
+"form": "Ratkowsky growth",
+"truth": "(0.023235*(x0 - 5.0852)*(1 - exp(0.27681*(x0 - 42.709))))**2",
+"seed": 930220,
+"N": 1000,
+"p": 1,
+"snr": 5,
+"noise": "normal",
+"k": [
+0.023235,
+5.0852,
+0.27681,
+42.709
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Ratkowsky et al. 1983, J. Bacteriol. 154:1222",
+"sha256": "d740b1cbb430e23bc66db1c59e8c9bbaa7edec7e48bc4f7ea33cffab2764bcc2"
+},
+{
+"form": "Ratkowsky growth",
+"truth": "28919.0*((0.026299*(x0 - 6.9825)*(1 - exp(0.17257*(x0 - 43.599))))**2)",
+"seed": 930221,
+"N": 50,
+"p": 1,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.026299,
+6.9825,
+0.17257,
+43.599
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Ratkowsky et al. 1983, J. Bacteriol. 154:1222",
+"sha256": "2cf2cbd335883c8c3f78b39af295f9aa37772c34800b9230d15cdac7eee2a879"
+},
+{
+"form": "Ratkowsky growth",
+"truth": "(0.02074*(x0 - 2.514)*(1 - exp(0.19695*(x0 - 43.325))))**2",
+"seed": 930222,
+"N": 200,
+"p": 1,
+"snr": 10,
+"noise": "lognormal",
+"k": [
+0.02074,
+2.514,
+0.19695,
+43.325
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Ratkowsky et al. 1983, J. Bacteriol. 154:1222",
+"sha256": "ea18c12978ab8a0dbad062b94a0006ace62382a0c69ae1aa84bb6fb4038d7bf1"
+},
+{
+"form": "Pendulum with finite amplitude",
+"truth": "2.0883*sqrt(x0)*(1 + 0.071548*x1**2) + 0.22963*x2",
+"seed": 930230,
+"N": 200,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [
+2.0883,
+0.071548,
+0.22963
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Marion & Thornton, Classical Dynamics, ch. 4; the linear terms (drift, covariates) were added by us",
+"sha256": "d8628ed0a71ddfe11c8e916cd85b33295cb7b7b189f375ae4ebd7cb0dd9beaf8"
+},
+{
+"form": "Pendulum with finite amplitude",
+"truth": "19.539*(2.1346*sqrt(x0)*(1 + 0.070349*x1**2) + 0.16523*x2)",
+"seed": 930231,
+"N": 50,
+"p": 3,
+"snr": 2,
+"noise": "poisson",
+"k": [
+2.1346,
+0.070349,
+0.16523
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Marion & Thornton, Classical Dynamics, ch. 4; the linear terms (drift, covariates) were added by us",
+"sha256": "75c99d14513879e6a58a469c117ef636145c1994b1ac27e55762c63ca2bfcbb9"
+},
+{
+"form": "Pendulum with finite amplitude",
+"truth": "1.9102*sqrt(x0)*(1 + 0.05118*x1**2) + 0.35315*x2",
+"seed": 930232,
+"N": 200,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.9102,
+0.05118,
+0.35315
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Marion & Thornton, Classical Dynamics, ch. 4; the linear terms (drift, covariates) were added by us",
+"sha256": "945194ad89eecd4e5146224722759bf927d8e5df752b64b7481ec3ceff79b29c"
+},
+{
+"form": "Gaussian plume at ground level",
+"truth": "29.31*(2.5822*x0/(x1*x2**2)*exp(-x3**2/(2*x2**2)))",
+"seed": 930240,
+"N": 1000,
+"p": 4,
+"snr": 10,
+"noise": "poisson",
+"k": [
+2.5822
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Pasquill 1961; Seinfeld & Pandis, Atmospheric Chemistry and Physics, ch. 18",
+"sha256": "c0a96f1ad68dfba86e3ceb2812d36ba26cce8f401f01a1d9f04856e12010e328"
+},
+{
+"form": "Gaussian plume at ground level",
+"truth": "1033.2*(3.4293*x0/(x1*x2**2)*exp(-x3**2/(2*x2**2)))",
+"seed": 930241,
+"N": 50,
+"p": 4,
+"snr": 50,
+"noise": "poisson",
+"k": [
+3.4293
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Pasquill 1961; Seinfeld & Pandis, Atmospheric Chemistry and Physics, ch. 18",
+"sha256": "e863bd645157be13483f05bbe8a6c80e0b9294d4197b8fa449b799db584b035d"
+},
+{
+"form": "Gaussian plume at ground level",
+"truth": "35.376*(4.9712*x0/(x1*x2**2)*exp(-x3**2/(2*x2**2)))",
+"seed": 930242,
+"N": 200,
+"p": 4,
+"snr": 10,
+"noise": "poisson",
+"k": [
+4.9712
+],
+"relevant": [
+0,
+1,
+2,
+3
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Pasquill 1961; Seinfeld & Pandis, Atmospheric Chemistry and Physics, ch. 18",
+"sha256": "d42b579c5570e7fdac2dc5da171d05a9225b9acab64522c26cd96873a3d698ee"
+},
+{
+"form": "Debye dielectric loss",
+"truth": "16.909*x0*x1/(1 + (x0*x1)**2)",
+"seed": 930250,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+16.909
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Debye 1929, Polar Molecules",
+"sha256": "08e37496a0d0f35f9a7b87420bb09953187c1fa15459f1f8928cb15c0225c373"
+},
+{
+"form": "Debye dielectric loss",
+"truth": "7698.8*(7.0219*x0*x1/(1 + (x0*x1)**2))",
+"seed": 930251,
+"N": 50,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+7.0219
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Debye 1929, Polar Molecules",
+"sha256": "01b8a071f09edba076d7b1d89afc54d4ea06382e6570aa061dff5ca3650b59be"
+},
+{
+"form": "Debye dielectric loss",
+"truth": "32.592*(18.376*x0*x1/(1 + (x0*x1)**2))",
+"seed": 930252,
+"N": 1000,
+"p": 2,
+"snr": 5,
+"noise": "poisson",
+"k": [
+18.376
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Debye 1929, Polar Molecules",
+"sha256": "b219e1138fa8819cc9a62a77806c2ec75f34c6415827a7ef3c68aeb8bf13a42a"
+},
+{
+"form": "Tversky-Kahneman weighting",
+"truth": "x3**0.52613/(x3**0.52613 + (1 - x3)**0.52613)**(1/0.52613)",
+"seed": 930260,
+"N": 1000,
+"p": 7,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+0.52613
+],
+"relevant": [
+3
+],
+"irrelevant": 6,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Tversky & Kahneman 1992, J. Risk Uncertain. 5:297",
+"sha256": "207d1c98528c28bd6fc00f9d2c7f21326a5f00821da0af410372ef00af3c7101"
+},
+{
+"form": "Tversky-Kahneman weighting",
+"truth": "x2**0.57237/(x2**0.57237 + (1 - x2)**0.57237)**(1/0.57237)",
+"seed": 930261,
+"N": 50,
+"p": 7,
+"snr": 5,
+"noise": "normal",
+"k": [
+0.57237
+],
+"relevant": [
+2
+],
+"irrelevant": 6,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Tversky & Kahneman 1992, J. Risk Uncertain. 5:297",
+"sha256": "6034ec6b8a1020aa642e9fa884721a265fb6ab7505a47f2a0d8209eff453c94a"
+},
+{
+"form": "Tversky-Kahneman weighting",
+"truth": "37.198*(x3**0.70119/(x3**0.70119 + (1 - x3)**0.70119)**(1/0.70119))",
+"seed": 930262,
+"N": 50,
+"p": 7,
+"snr": 2,
+"noise": "poisson",
+"k": [
+0.70119
+],
+"relevant": [
+3
+],
+"irrelevant": 6,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Tversky & Kahneman 1992, J. Risk Uncertain. 5:297",
+"sha256": "1599901420b3093f6f2da7382c0a4fe64eab35a56f50c151f056165948a9d1ef"
+},
+{
+"form": "Hertz contact pressure",
+"truth": "1.263*(x0*x1**2/(x2**2 + 0.50133))**(1/3)",
+"seed": 930270,
+"N": 200,
+"p": 3,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.263,
+0.50133
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hertz 1882; Johnson, Contact Mechanics, ch. 4",
+"sha256": "f2fd8b7766503c519bd06befa7c1b84b97dd5578271c936eb0ba11f1ecb269ad"
+},
+{
+"form": "Hertz contact pressure",
+"truth": "4.7828*(x0*x1**2/(x2**2 + 0.91166))**(1/3)",
+"seed": 930271,
+"N": 200,
+"p": 3,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+4.7828,
+0.91166
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hertz 1882; Johnson, Contact Mechanics, ch. 4",
+"sha256": "5fa2724600580451000fb60e69cea002221ec7409b1f519ca06a5c108707ed23"
+},
+{
+"form": "Hertz contact pressure",
+"truth": "2.1138*(x0*x1**2/(x2**2 + 0.6699))**(1/3)",
+"seed": 930272,
+"N": 200,
+"p": 3,
+"snr": 50,
+"noise": "normal",
+"k": [
+2.1138,
+0.6699
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Hertz 1882; Johnson, Contact Mechanics, ch. 4",
+"sha256": "1eaeafa4cd25374dcbb1507fe26802d9cace9fcc94b1cc3beab9d11229bc9bfe"
+},
+{
+"form": "Water wave speed",
+"truth": "sqrt(1.7115*x0*tanh(5.128*x1/x0))",
+"seed": 930280,
+"N": 1000,
+"p": 2,
+"snr": 2,
+"noise": "normal",
+"k": [
+1.7115,
+5.128
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "hyp",
+"kind": "plain",
+"source": "Airy 1845; Lamb, Hydrodynamics, art. 229",
+"sha256": "919fe193111e8b9eca25c514b266b227b8a94c725056467d43e9d66d2b8964ea"
+},
+{
+"form": "Water wave speed",
+"truth": "29.045*(sqrt(1.3435*x0*tanh(4.9235*x1/x0)))",
+"seed": 930281,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+1.3435,
+4.9235
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "hyp",
+"kind": "plain",
+"source": "Airy 1845; Lamb, Hydrodynamics, art. 229",
+"sha256": "5fe2317e5d4aed60d92f239db1ee96a42fc9c10846d0ea0462ef4e7f9c09dc46"
+},
+{
+"form": "Water wave speed",
+"truth": "651.22*(sqrt(1.5401*x0*tanh(6.0252*x1/x0)))",
+"seed": 930282,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+1.5401,
+6.0252
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "hyp",
+"kind": "plain",
+"source": "Airy 1845; Lamb, Hydrodynamics, art. 229",
+"sha256": "68d0017e3f375a8ff5245d7f589cc20003220c4b2d7f1376a31fe45cf3c03c7d"
+},
+{
+"form": "Fractionated linear-quadratic survival",
+"truth": "418.17*(exp(-x0*(0.34149*x1 + 0.046806*x1**2)))",
+"seed": 930290,
+"N": 200,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+0.34149,
+0.046806
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Fowler 1989, Br. J. Radiol. 62:679",
+"sha256": "d7f98287c2a9a3f7eb7837d1283640216e2817c73b34ddf4766e4e5795ad7a1f"
+},
+{
+"form": "Fractionated linear-quadratic survival",
+"truth": "395.39*(exp(-x0*(0.21388*x1 + 0.059852*x1**2)))",
+"seed": 930291,
+"N": 200,
+"p": 2,
+"snr": 10,
+"noise": "poisson",
+"k": [
+0.21388,
+0.059852
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Fowler 1989, Br. J. Radiol. 62:679",
+"sha256": "84d9b3b000019c0359e2cd060e09fb5027b94895706915da90e0c9fcc41be5ce"
+},
+{
+"form": "Fractionated linear-quadratic survival",
+"truth": "exp(-x0*(0.19732*x1 + 0.036222*x1**2))",
+"seed": 930292,
+"N": 50,
+"p": 2,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+0.19732,
+0.036222
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Fowler 1989, Br. J. Radiol. 62:679",
+"sha256": "dca640ccad06fc36043b0e2f9cd384c720fcbd9ed8d8e11039193fd2ffad489a"
+},
+{
+"form": "Haaland friction factor",
+"truth": "1/(1.4783*log((x0/3.42)**1.0885 + 0.0092741/x1))**2",
+"seed": 930300,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+1.4783,
+3.42,
+1.0885,
+0.0092741
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Haaland 1983, J. Fluids Eng. 105:89",
+"sha256": "25eeffe6c0d19bbf4d70ad978ce693e10b21554721e569f4d2c01e78b310e2ca"
+},
+{
+"form": "Haaland friction factor",
+"truth": "1/(2.1907*log((x0/3.7335)**1.0727 + 0.0078488/x1))**2",
+"seed": 930301,
+"N": 50,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+2.1907,
+3.7335,
+1.0727,
+0.0078488
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Haaland 1983, J. Fluids Eng. 105:89",
+"sha256": "ac75bf920b7eca9732ac8a0dc3b23da6b4e7220142d716467726794c28441060"
+},
+{
+"form": "Haaland friction factor",
+"truth": "10532.0*(1/(2.0377*log((x0/4.16)**1.1063 + 0.0080912/x1))**2)",
+"seed": 930302,
+"N": 200,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+2.0377,
+4.16,
+1.1063,
+0.0080912
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Haaland 1983, J. Fluids Eng. 105:89",
+"sha256": "283f5c820ae082dc5545d89bf0bbbd114b8e3bb5cb1c31edc88e83ece9cdd5c6"
+},
+{
+"form": "Ballistic height with launch height",
+"truth": "x0 + x1*x2 - 5.1469*x2**2",
+"seed": 930310,
+"N": 1000,
+"p": 3,
+"snr": 2,
+"noise": "normal",
+"k": [
+5.1469
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Galilei 1638; Halliday & Resnick, Fundamentals of Physics, ch. 4",
+"sha256": "30b3b429d2e23156ab5f3ab4fa5d17e73ee9b11842b4d59fe64dd6697a7ab71a"
+},
+{
+"form": "Ballistic height with launch height",
+"truth": "x0 + x1*x2 - 5.0697*x2**2",
+"seed": 930311,
+"N": 200,
+"p": 3,
+"snr": 2,
+"noise": "normal",
+"k": [
+5.0697
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Galilei 1638; Halliday & Resnick, Fundamentals of Physics, ch. 4",
+"sha256": "4dca5a6588c2045aa9c5884c80b2fc9d308919d489a0a05a6aac9d955d3bca29"
+},
+{
+"form": "Ballistic height with launch height",
+"truth": "x0 + x1*x2 - 4.2487*x2**2",
+"seed": 930312,
+"N": 50,
+"p": 3,
+"snr": 5,
+"noise": "normal",
+"k": [
+4.2487
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Galilei 1638; Halliday & Resnick, Fundamentals of Physics, ch. 4",
+"sha256": "9e1b052674f8ae8a13a3e90f3a9bbf60f70e3408e3874aa64ac873a1aabe0f12"
+},
+{
+"form": "Marcus rate",
+"truth": "4.6433/sqrt(x0)*exp(-(x0 + x1)**2/(1.3137*x0))",
+"seed": 930320,
+"N": 1000,
+"p": 2,
+"snr": 10,
+"noise": "normal",
+"k": [
+4.6433,
+1.3137
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marcus 1956, J. Chem. Phys. 24:966",
+"sha256": "8638ad95812c15ee62a56f5eea5b7de3436d5ffe3be2419dcf9c4a5d400cdfc9"
+},
+{
+"form": "Marcus rate",
+"truth": "4.1251*(7.921/sqrt(x0)*exp(-(x0 + x1)**2/(1.3307*x0)))",
+"seed": 930321,
+"N": 50,
+"p": 2,
+"snr": 2,
+"noise": "poisson",
+"k": [
+7.921,
+1.3307
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marcus 1956, J. Chem. Phys. 24:966",
+"sha256": "e1c7a25805ab2babafb684afa2bfa4dc2437b8cd64955d6c36763c1f8adf1800"
+},
+{
+"form": "Marcus rate",
+"truth": "6.2538/sqrt(x0)*exp(-(x0 + x1)**2/(0.90476*x0))",
+"seed": 930322,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+6.2538,
+0.90476
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Marcus 1956, J. Chem. Phys. 24:966",
+"sha256": "6098e08f47e4bef5db148cdb1ccff1213fa6a886fbef15bf719f636951b5b6ef"
+},
+{
+"form": "Radial velocity amplitude",
+"truth": "0.13374*(22.89*x6/(x5**(2/3)*x3**(1/3)*sqrt(1 - x0**2)))",
+"seed": 930330,
+"N": 200,
+"p": 11,
+"snr": 2,
+"noise": "poisson",
+"k": [
+22.89
+],
+"relevant": [
+0,
+3,
+5,
+6
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Perryman, The Exoplanet Handbook, ch. 2",
+"sha256": "849d4dfd46b761eac20fc2c34ca1e453395e45ed1d9f3401957112411c53e15f"
+},
+{
+"form": "Radial velocity amplitude",
+"truth": "32.084*x1/(x7**(2/3)*x9**(1/3)*sqrt(1 - x4**2))",
+"seed": 930331,
+"N": 50,
+"p": 11,
+"snr": 50,
+"noise": "normal",
+"k": [
+32.084
+],
+"relevant": [
+1,
+4,
+7,
+9
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Perryman, The Exoplanet Handbook, ch. 2",
+"sha256": "18db9df2c7f9c68f6bdca3f2f3885d404cfadcb8d8b1598e3bcf918a74abdf9d"
+},
+{
+"form": "Radial velocity amplitude",
+"truth": "32.951*x5/(x10**(2/3)*x1**(1/3)*sqrt(1 - x6**2))",
+"seed": 930332,
+"N": 1000,
+"p": 11,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+32.951
+],
+"relevant": [
+1,
+5,
+6,
+10
+],
+"irrelevant": 7,
+"cls": "hard",
+"feature": "pow",
+"kind": "irrelevant",
+"source": "Perryman, The Exoplanet Handbook, ch. 2",
+"sha256": "f9ea07f0598b91d1f9381bbc4a480a814e132195f70b19d29452788958603ec9"
+},
+{
+"form": "Rankine active thrust",
+"truth": "0.8114*(0.59362*x0*x1**2*(1 - sin(x2))/(1 + sin(x2)))",
+"seed": 930340,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "poisson",
+"k": [
+0.59362
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Rankine 1857; Craig's Soil Mechanics, ch. 11",
+"sha256": "f7fe0ba8922b0259f7d06212f53692df305251282750222a8fac84a548020be2"
+},
+{
+"form": "Rankine active thrust",
+"truth": "0.48086*x0*x1**2*(1 - sin(x2))/(1 + sin(x2))",
+"seed": 930341,
+"N": 200,
+"p": 3,
+"snr": 2,
+"noise": "normal",
+"k": [
+0.48086
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Rankine 1857; Craig's Soil Mechanics, ch. 11",
+"sha256": "40afa905412d41d552271ff2b46d8ab3c60f9f5aa87a4b68bc2b63ff2605ed2f"
+},
+{
+"form": "Rankine active thrust",
+"truth": "0.40504*x0*x1**2*(1 - sin(x2))/(1 + sin(x2))",
+"seed": 930342,
+"N": 200,
+"p": 3,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.40504
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "plain",
+"source": "Rankine 1857; Craig's Soil Mechanics, ch. 11",
+"sha256": "0317ef6d9951b4c31e78d97a059d075e1b996a9e76fed83842696fbacc3583bd"
+},
+{
+"form": "Johnson-Cook flow stress",
+"truth": "0.38689*((438.89 + 221.82*x0**0.41747)*(1 + 0.022872*log(x1))*(1 - x2**0.94425))",
+"seed": 930350,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "poisson",
+"k": [
+438.89,
+221.82,
+0.41747,
+0.022872,
+0.94425
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Johnson & Cook 1983, Proc. 7th Int. Symp. Ballistics, 541",
+"sha256": "519f37a5054714e6ed5f4339227d1c84e36082b48a38060592ee3f12efeef672"
+},
+{
+"form": "Johnson-Cook flow stress",
+"truth": "1.0436*((483.29 + 485.63*x0**0.32774)*(1 + 0.013437*log(x1))*(1 - x2**1.2772))",
+"seed": 930351,
+"N": 50,
+"p": 3,
+"snr": 10,
+"noise": "poisson",
+"k": [
+483.29,
+485.63,
+0.32774,
+0.013437,
+1.2772
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Johnson & Cook 1983, Proc. 7th Int. Symp. Ballistics, 541",
+"sha256": "dfb135ae1bf4566fba0c136ad3fac682594893f0e107e4efa856720334ba7e8e"
+},
+{
+"form": "Johnson-Cook flow stress",
+"truth": "(364.8 + 245.84*x0**0.47614)*(1 + 0.02688*log(x1))*(1 - x2**1.2073)",
+"seed": 930352,
+"N": 1000,
+"p": 3,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+364.8,
+245.84,
+0.47614,
+0.02688,
+1.2073
+],
+"relevant": [
+0,
+1,
+2
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Johnson & Cook 1983, Proc. 7th Int. Symp. Ballistics, 541",
+"sha256": "15323b2e29fbbf1ecc88524964129cab8b28efdd9e4c2f99eeb0d0950688bae1"
+},
+{
+"form": "M/M/1 time in system",
+"truth": "2.0904*x2/(x1*(x1 - x2))",
+"seed": 930360,
+"N": 200,
+"p": 4,
+"snr": 50,
+"noise": "lognormal",
+"k": [
+2.0904
+],
+"relevant": [
+1,
+2
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kleinrock, Queueing Systems I, ch. 3",
+"sha256": "78da20e0287f41915a69b398dfc3e35dde35b30a7cff455cfc4b9e5cd527a923"
+},
+{
+"form": "M/M/1 time in system",
+"truth": "3.3241*x1/(x3*(x3 - x1))",
+"seed": 930361,
+"N": 200,
+"p": 4,
+"snr": 10,
+"noise": "normal",
+"k": [
+3.3241
+],
+"relevant": [
+1,
+3
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kleinrock, Queueing Systems I, ch. 3",
+"sha256": "bbcc678d5048aef0ba9d1c668ea54f23fee968114b8dfc6b690f898ae25502da"
+},
+{
+"form": "M/M/1 time in system",
+"truth": "3.9628*x3/(x2*(x2 - x3))",
+"seed": 930362,
+"N": 1000,
+"p": 4,
+"snr": 10,
+"noise": "normal",
+"k": [
+3.9628
+],
+"relevant": [
+2,
+3
+],
+"irrelevant": 2,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Kleinrock, Queueing Systems I, ch. 3",
+"sha256": "25e99eda3b028fe05e5bb768628749d0ee58be6f32eed9026c9f815eaa176b48"
+},
+{
+"form": "Multi-target survival",
+"truth": "1 - (1 - exp(-x0/1.5104))**4.6488",
+"seed": 930370,
+"N": 200,
+"p": 1,
+"snr": 5,
+"noise": "normal",
+"k": [
+1.5104,
+4.6488
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Puck & Marcus 1956; Hall, Radiobiology for the Radiologist, ch. 3",
+"sha256": "72136ddc0cd91f928d823e35216d910b078c4ed36c76870727a623e323702183"
+},
+{
+"form": "Multi-target survival",
+"truth": "60.564*(1 - (1 - exp(-x0/1.0461))**2.619)",
+"seed": 930371,
+"N": 200,
+"p": 1,
+"snr": 5,
+"noise": "poisson",
+"k": [
+1.0461,
+2.619
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Puck & Marcus 1956; Hall, Radiobiology for the Radiologist, ch. 3",
+"sha256": "aa1880e556afbdf6f716bcd448feae4434cde237e7096f2e66ab8df244d822e2"
+},
+{
+"form": "Multi-target survival",
+"truth": "1 - (1 - exp(-x0/1.2305))**4.5718",
+"seed": 930372,
+"N": 50,
+"p": 1,
+"snr": 2,
+"noise": "normal",
+"k": [
+1.2305,
+4.5718
+],
+"relevant": [
+0
+],
+"irrelevant": 0,
+"cls": "hard",
+"feature": "pow",
+"kind": "plain",
+"source": "Puck & Marcus 1956; Hall, Radiobiology for the Radiologist, ch. 3",
+"sha256": "0ce942630572ad118d1d0c8e2af796f12dcb3dc696eb3e49f80117ca56a47dc0"
+},
+{
+"form": "Critical insulation radius",
+"truth": "28.708/(log(x3/0.66509)/1.5578 + 1/(0.4807*x3))",
+"seed": 930380,
+"N": 200,
+"p": 6,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+28.708,
+0.66509,
+1.5578,
+0.4807
+],
+"relevant": [
+3
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 3",
+"sha256": "184811d1efbd9fd81c48a9cc1c3f5452a7777d1860bb860a677d30bad0e67ca4"
+},
+{
+"form": "Critical insulation radius",
+"truth": "85.389/(log(x1/0.46165)/0.87662 + 1/(0.27851*x1))",
+"seed": 930381,
+"N": 200,
+"p": 6,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+85.389,
+0.46165,
+0.87662,
+0.27851
+],
+"relevant": [
+1
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 3",
+"sha256": "987fe99e9db1ac8b60d3063204e530b220d877b2b07eae7492e9c74971da93fc"
+},
+{
+"form": "Critical insulation radius",
+"truth": "59.37/(log(x5/0.56435)/1.3221 + 1/(0.34299*x5))",
+"seed": 930382,
+"N": 50,
+"p": 6,
+"snr": 2,
+"noise": "lognormal",
+"k": [
+59.37,
+0.56435,
+1.3221,
+0.34299
+],
+"relevant": [
+5
+],
+"irrelevant": 5,
+"cls": "in",
+"feature": "",
+"kind": "irrelevant",
+"source": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 3",
+"sha256": "bffda822b94b22943347201d437b0c3742d0270beef8ba96f40a7602c2bd9d5e"
+},
+{
+"form": "Cooper-Jacob drawdown with well loss",
+"truth": "385.38*(x0*(0.9791*log(x1) + 1.6127) + 0.24805*x0**2)",
+"seed": 930390,
+"N": 1000,
+"p": 2,
+"snr": 50,
+"noise": "poisson",
+"k": [
+0.9791,
+1.6127,
+0.24805
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Cooper & Jacob 1946, Trans. AGU 27:526; Jacob 1947",
+"sha256": "db6b3d25456aa63ae41f1efe4c572b715cecef31fcf49b47d0d2f7477f7414eb"
+},
+{
+"form": "Cooper-Jacob drawdown with well loss",
+"truth": "x0*(0.93917*log(x1) + 1.2453) + 0.18058*x0**2",
+"seed": 930391,
+"N": 200,
+"p": 2,
+"snr": 50,
+"noise": "normal",
+"k": [
+0.93917,
+1.2453,
+0.18058
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Cooper & Jacob 1946, Trans. AGU 27:526; Jacob 1947",
+"sha256": "9189c851ee1e30d832a8c19d93547b2fa031a5fa80cea360741db058c2b9dbc1"
+},
+{
+"form": "Cooper-Jacob drawdown with well loss",
+"truth": "x0*(0.35471*log(x1) + 1.1707) + 0.072771*x0**2",
+"seed": 930392,
+"N": 200,
+"p": 2,
+"snr": 5,
+"noise": "lognormal",
+"k": [
+0.35471,
+1.1707,
+0.072771
+],
+"relevant": [
+0,
+1
+],
+"irrelevant": 0,
+"cls": "in",
+"feature": "",
+"kind": "linear",
+"source": "Cooper & Jacob 1946, Trans. AGU 27:526; Jacob 1947",
+"sha256": "1ecac1454cd338d89fda90881bcc60f7afb695bb54f8acfca5577dfa910f9986"
+}
+]
+}
