@@ -248,7 +248,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 2 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 101 / 0 / 0 | 75 / 3 / 13 | 70 / 4 / 20 | 56 / 1 / 30 | 85 / 0 / 7 | 53 / 4 / 3 | 50 / 0 / 1 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 213 / 3 / 4 | 175 / 0 / 2 | 186 / 0 / 0 | 160 / 3 / 4 of 205 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 213 / 3 / 4 | 175 / 0 / 2 | 186 / 0 / 0 | 176 / 3 / 5 of 227 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
@@ -261,6 +261,8 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | pysr_600_pick | none yet | - | 29 / 6 / 0 of 48 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
 | bms_600 | 28 / 4 / 2 of 53 | 20 | 19 / 3 / 1 of 33 | 19 |
+| pysr | none yet | - | 30 / 3 / 0 | 26 |
+| pysr_pick | none yet | - | 31 / 5 / 0 | 26 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -275,7 +277,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
-**Incomplete columns that could change a row:** classic operon: 160 of 205, v2 on the same cases 187.
+**Incomplete columns that could change a row:** classic operon: 176 of 227, v2 on the same cases 202.
 
 
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
@@ -310,7 +312,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 
 | suite | method | right | right with the guard |
 |---|---|---|---|
-| classic (205 of 240) | operon | 160 | 158 |
+| classic (227 of 240) | operon | 176 | 174 |
 | fair_term | operon | 54 | 53 |
 | new_forms | operon | 165 | 160 |
 | nguyen | bms | 12 | 11 |
