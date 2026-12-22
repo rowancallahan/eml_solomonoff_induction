@@ -147,3 +147,28 @@ All 54 problems, solved strict (clean) / acc:
 The v2b "mixed" row is not a clean equal-budget run: v2b was re-run at 600 s only where it failed at 120 s (v2b at 600 s on all 54 was not run; the 19 it solved at 120 s are assumed to stay solved).
 Even so, the baselines got 600 s on all 54, so the comparison is not unfair to them. Reading: with 5x more time v2b solves ~34/54 strictly vs BMS 20 and Operon 14, and gets 48/54 R2 > .999 vs 40 and 31.
 Caveats: one seed, one noise level, 54 problems; the SRBench check is strict on constants (clean column is more lenient); v2b mean time 215 s on the hard set vs the full 600 s for BMS.
+
+---
+# Baselines at 600 s on all 54 problems (PySR, BMS, Operon), noise 0 and 0.01 (seed 0, 1 thread)
+Rows: `results/srb_pysr600*.jsonl`, `srb_run600.jsonl` (BMS / Operon clean, default generations), `srb_bms600_n001*.jsonl`, `srb_operon600_n0*.jsonl` (operon_full). Same strict check, 3-decimal rounding (as SRBench).
+PySR 2.7.3, Julia 1.13.5: same settings as `rand_base.py` (origin/rand-bench-2): serial, deterministic, maxsize 30, unary exp/log/sqrt/square/sin/cos, random_state 0, default best pick;
+the whole Pareto front is stored in `info.front` (rows after the 1% run started; the early 1% rows were rerun). `secs` includes ~10 s Julia start-up.
+Operon `operon_full` = generations 1e6 (uses the whole budget), whole front stored at 17 digits, headline model = pyoperon MDL pick (`operon_pick.py`, origin/grid-audit).
+The earlier "operon" rows (default generations) stop themselves at ~190 s.
+
+| noise | method | strict | clean | R2 > .999 | median secs | notes |
+|--:|:--|--:|--:|--:|--:|:--|
+| 0 | PySR | 39 | 39 | 52 | 615 | 1 sympy-check timeout (unsolved) |
+| 0 | BMS | 20 | 23 | 40 | 601 | |
+| 0 | Operon (default generations) | 14 | 21 | 31 | 186 | stops by itself |
+| 0 | v2b fbadc8b, mixed budget (120 s on 19, 600 s on 35) | 33 | 33 | 48 | -- | 3 still capped at 600 s; see above |
+| 0.01 | PySR | 27 | 27 | 46 | 623 | 2 check timeouts |
+| 0.01 | BMS | 22 | 22 | 37 | 601 | 3 check timeouts |
+| 0.01 | Operon full (MDL pick) | 9 | 9 | 49 | 601 | 3 check timeouts |
+(v2b at 0.01 was only run at 120 s: strict 7 / acc 26 of 54, not comparable.)
+
+Fixes during these runs (all in `srbench.py`): `solved()` blocked forever when the sympy child crashed (the finished model was lost as "hard timeout"): now a crashed child counts as unsolved and the model is kept;
+a timed-out check is now killed with `p.kill()` (a process that loaded Julia blocks SIGTERM). Old rows are kept in `results/srbold_*.jsonl`. 19 PySR 600 s fits that ran beside a possible stray check
+were rerun: no strict verdict changed.
+Honest reading: at 600 s PySR is clearly the strongest on exact recovery (39/54 at noise 0, 27/54 at 1%); BMS keeps its count under noise (20 -> 22); Operon's MDL pick has high R2 but rarely the exact formula.
+v2b at 600 s on the problems it failed at 120 s (33 of 54 within 600 s) is below PySR and above BMS / Operon at noise 0; there is no like-for-like v2b number at 1% noise at 600 s.
