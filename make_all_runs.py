@@ -103,11 +103,6 @@ for f, prio in (("srb_run601", 0), ("srb_run600", 1), ("srb_run", 0), ("srb_run1
 # audit method `x_600` = x at 600 s (the source file tells the runs apart); audit suites srbench0 / 1 carry the CSV's names. v2_new (reruns + copies of v2) is not a CSV method.
 SRB = dict(srbench0="srbench_clean", srbench1="srbench_noise1")
 AUD = {(a["method"].removesuffix("_600"), SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl")}
-for _, r in RUNS:
-    branch, f = r["source"].split(":", 1); src = "bl-grid:blgrid" if branch == "bl-grid" else f"{branch}:{f[8:-6]}"
-    a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
-    if not a or a["secs"] != r["secs"]: continue
-    for k in ("right", "nearly", "right_form", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])  # right / nearly / right_form are disjoint; '' = not judged
 # every other cell: grid-mae's own loader (grid_mae.rows(), the source map behind its errors: bl-grid, baselines, main, *_linreg120, srbench ...), only where no good row exists yet
 J0 = G.J; G.J = lambda ref, f: J0("origin/grid-mae" if ref == "HEAD" else ref, f)
 WHERE = {}
@@ -127,7 +122,8 @@ for r in GM:
     if r["method"] == "operon": ERR[r["suite"], r["case"], r["seed"], r["src"]].append(r["md5"])
 for x in G.rows():
     k = (x["suite"], x["case"], x["seed"], x["method"])
-    if x["method"] not in METHODS or k in good: continue
+    stem = where(x["src"]).replace(":results/", ":").removesuffix(".jsonl")
+    if x["method"] not in METHODS or k in good and (x["method"], SRB.get(x["suite"], x["suite"]), x["case"], x["seed"], stem) not in AUD: continue
     e, h = x["expr"], x["md5"]
     if e == "front":  # Operon: the pick grid-mae scored, found in the front by its md5 (no training data needed)
         hit = [m for m in x["front"] if md5(m["expr"]) in ERR[x["suite"], x["case"], x["seed"], x["src"]]]
@@ -196,13 +192,37 @@ if len(P) == 60:
         Q = J("speed", f"speed/bigp/{f}"); assert len(Q) == 20
         for x in Q: p1000(f"speed:results/speed/bigp/{f}", x, m, x["key"], x["exact"], x["mae"], x["mse"], x["ref"])
 else: print("p1000 not complete:", len(P), "of 60")
+STEM = {(*k[:4], k[4].split(":", 1)[1]): a for k, a in AUD.items()}  # one file copied between branches: same stem, same secs
+for _, r in RUNS:
+    branch, f = r["source"].split(":", 1); stem = f.removeprefix("results/").removesuffix(".jsonl")
+    src = "bl-grid:blgrid" if branch == "bl-grid" and "blgrid" in stem else f"{branch}:{stem}"
+    k = (r["method"], r["suite"], r["case"], r["seed"]); a = AUD.get((*k, src)) or STEM.get((*k, stem))
+    if not a or a["secs"] != r["secs"]: continue
+    for k in ("right", "nearly", "right_form", "official", "close"): r[k] = "" if a.get(k) is None else int(a[k])  # the auditor's grades; right / nearly / right_form are disjoint; '' = not graded
+# final1 is graded in audit_newgrid.jsonl (arm `ours` = eq, `side_ic` = eq_ic; its method field says `combined`, our method family)
+NG = {(a["arm"], SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"])): a for a in J("grid-audit", "audit_newgrid.jsonl")}
+for _, r in RUNS:
+    if r["method"] != "final1": continue
+    a = NG.get(("ours", r["suite"], r["case"], r["seed"]))
+    if a:
+        assert a["secs"] == r["secs"], (r["suite"], r["case"], r["seed"], a["secs"], r["secs"])
+        for k in ("right", "nearly", "right_form", "official", "close"): r[k] = "" if a.get(k) is None else int(a[k])
+        q = NG[("side_ic", r["suite"], r["case"], r["seed"])]; r["right_ic"] = "" if q["right"] is None else int(q["right"])
+# Operon on SRBench: the declared pick's grade is in audit_operon_srb(600).jsonl
+for f, cls in (("audit_operon_srb.jsonl", "standard"), ("audit_operon_srb600.jsonl", "600 s")):
+    O = {(SRB[a["suite"]], a["problem"]): a for a in J("grid-audit", f)}
+    for _, r in RUNS:
+        a = O.get((r["suite"], r["case"])) if r["method"] == "operon" and r["budget_class"] == cls and not r["use"] else None
+        if a and r.get("right", "") == "" and a["pick_right"] is not None: r["right"] = int(a["pick_right"])
 best = {}
-for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
+for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[1].get("right", "") == "", t[0])):  # a good row, then the run the auditor graded
+    best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
-COLS = "suite case seed method budget_class exact audit_right audit_nearly audit_right_form audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation equation_ic".split()
+COLS = "suite case seed method budget_class right nearly right_form official exact_runner right_ic close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation equation_ic".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)
+for r in ROWS: r["exact_runner"] = r["exact"]
 write("results/all_runs.csv", COLS, ROWS)
 
 # the full grid = the (case, seed) pairs v2 was asked to run
@@ -220,7 +240,8 @@ def real_row(x):
     return {"suite": "real", "case": x["dataset"], "seed": x.get("seed", 0), "method": m, "budget_class": "standard" if float(x["budget"]) < 600 else "600 s", "split": side, f"rel_mae_{side}": x.get("score"), f"mae_{side}": x.get("mae"),
             "secs": x.get("secs"), "budget": x["budget"], "host_factor": x.get("host_factor"), "status": st[:80], "use": why, "source": "grid-mae:results/grid_mae_real.jsonl", "equation": e}
 RR = [real_row(x) for x in R]; key = lambda r: (r["case"], r["seed"], r["method"], r["budget_class"], r["split"]); assert len({key(r) for r in RR}) == len(RR)
-write("results/all_runs_real.csv", [c for c in COLS if not c.startswith(("audit_", "front_"))][:5] + ["split"] + [c for c in COLS if not c.startswith(("audit_", "front_"))][5:], sorted(RR, key=key))
+RC = [c for c in COLS if c not in "right nearly right_form official right_ic close front_exact exact_runner".split()]
+write("results/all_runs_real.csv", RC[:5] + ["split"] + RC[5:], sorted(RR, key=key))
 
 have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard" and (r["case"], r["seed"]) in GRID.get(r["suite"], ()))
 table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \
@@ -229,3 +250,11 @@ open("results/coverage.md", "w").write("Good standard-budget rows per method and
 print("\n".join(table))
 print(len(ROWS), "rows;", sum(not r["use"] for r in ROWS), "good;", sum(not r["use"] and r["mae_in"] is not None for r in ROWS), "good with MAE;", len(MISS), "missing; real rows", len(R))
 print(collections.Counter(r["use"] for r in ROWS))
+
+# the auditor's strict grade, the leading count: right / graded over good standard-budget rows
+G_ = collections.defaultdict(list)
+for r in ROWS:
+    if not r["use"] and r["budget_class"] == "standard" and r.get("right", "") != "": G_[r["method"], r["suite"]].append(r["right"])
+ms = [m for m in METHODS if any(k[0] == m for k in G_)]; ss = [s for s in SIZE if any(k[1] == s for k in G_)]
+open("results/right.md", "w").write("Right by the auditor (grid-audit, strict) / rows graded, standard budget; empty = not graded at this budget. Rows with a non-empty `use` are left out, so some denominators are below the suite size (v2 on SRBench: crashed standard runs were rerun at 600 s and are not counted here). The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.\n\n"
+    + "| method | " + " | ".join(ss) + " |\n|" + "---|" * (len(ss) + 1) + "\n" + "".join("| " + m + " | " + " | ".join(f"{sum(G_[m, s])}/{len(G_[m, s])}" if G_[m, s] else "" for s in ss) + " |\n" for m in ms))
