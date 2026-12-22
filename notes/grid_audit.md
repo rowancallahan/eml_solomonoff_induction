@@ -280,12 +280,12 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
 `v2_new_600` in the tables. Same rows and noise draw as the packages (loader code is the same).
 - Our grade: 31 of 54 right, 3 nearly; the same 31 as the runner's "exact structure". PySR, complete: also 31 (7:7). On the 28 problems BMS has: 19 and 17 (3:1). Both level. Operon has no 600 s run at 1% noise.
-- **Official check: 10 for ours, 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS on its 28 problems 0:12, p < 0.001. That is a real difference in the answer, so show the official count next to ours.
+- **Official check: 10 for ours (9 without the false pass on feynman_test_1, see above), 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS on its 28 problems 0:12, p < 0.001. That is a real difference in the answer, so show the official count next to ours.
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
 ## SRBench, clean, 600 s: `combined`
 - Our grade: 33 of 54 right, 4 nearly; PySR 41 (4:12, p 0.077, level), BMS 28 (9:4) and Operon 27 (12:6), both level. PySR has the most right answers. The old v2 had 33 as well (2:2).
-- Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. Three rows go the other way: the same function as the truth, written differently.
+- Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. The same false pass on this problem is in v2_600 (33, so 32) and in v2_new_600 at 1% noise (10, so 9); BMS at 1% has one too (feynman_III_10_19). The tables keep the stored official counts. Three rows go the other way: the same function as the truth, written differently.
 - Time: ours used at most 92% of 600 reference seconds; the speed of the packages' host was not measured.
 
 ## Right only in a limit: side count
