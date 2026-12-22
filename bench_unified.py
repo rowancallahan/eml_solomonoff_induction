@@ -15,7 +15,7 @@ def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = 
 
 def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); b = max(m.cache.values(), key=lambda s: s.lp); C = list(m.cache.values()); lp = np.array([s.lp for s in C]); lp = lp[np.isfinite(lp)]
-    m.rescore(); st = m.polish(m.cache[b.top, b.trees])  # structure, masses and logZ from the g = N search; the empirical-Bayes g only decides which constants and coefficients of that MAP are rationals
+    m.rescore(); st = m.polish(m.cache[b.top, b.trees]); print("POLISH " + json.dumps(dict(noise=noise, pre=key(b), post=key(st))), file=sys.stderr, flush=True)  # structure, masses and logZ from the g = N search; the empirical-Bayes g only decides which constants and coefficients of that MAP are rationals
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
     return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(b.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in C if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(C), acc=m.acc, secs=time.time() - t,
@@ -31,6 +31,9 @@ def check(r, Xg, fg, tol):
     """Refit the MAP structure to the noiseless target; exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
     st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15, fix=st.fix); ix = [i for i in range(len(st.v)) if i not in dict(st.fix)]
     if v is None: return False, None
+    if st.fix:  # snap audit (stderr): each snapped coefficient against its value in the free refit to the noiseless target; exact = that free refit matches (the structure is right, so the true value is defined)
+        _, vf, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15); e = vf is not None and bool(np.abs(pred(st, Xg, vf) - fg).max() < tol * np.abs(fg).max())
+        print("SNAP " + json.dumps(dict(key=key(st), exact=e, snaps=[[i, str(r), None if vf is None else float(vf[i])] for i, r in st.fix])), file=sys.stderr, flush=True)
     mu = pred(st, Xg, v); F = M2.design(st.trees, v[1 + K:])[:, 1:]; sc = np.abs(v[1:1 + K]) * F.std(0) / np.std(np.log(fg) if st.top else fg)
     ok = bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
     _, _, J = m.fit(st.top, st.trees, st.v[1 + K:], fix=st.fix); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
