@@ -398,3 +398,26 @@ One cause for most: of the 13 still missed, 6 are the search not reaching a sing
 - Poisson / NB data: every fit is LM with ~130 Jacobians; 9 of the 12 DEV timeouts.
 - The pool build is still 15-25 s per noise model at p = 4, N = 750 (library 10 s once, screen 9 s, refit of singles 7 s) and is not interruptible by the budget.
 - Mixing: 4 of 25 SRBench MAPs differ between two codes with identical scores; the stop rule rarely fires on noise-free data (40 sweeps used).
+
+## 10. Speed on the frozen version (base a331ec8, branch search-additive)
+
+Rule: one change = one commit; same equation and lp within 1e-6 on the 45 sets of `tools_speed/identity_sets.tsv` + the 20 frozen draws (`identity_sets_65.tsv`), at a fixed amount of search.
+Check (`tools_speed/identity.py`, `identity_run.sh`, `identity_cmp.py`): the search's clock is a count of exact fits, the deadline a number of fits per noise model (`identity_steps.txt`, from a 60 s pilot; 58 of 65 sets were stopped by the clock, 7 run unlimited); wall time is measured outside. 104 runs (set x noise model). The base run twice: identical equations, lp and fit counts, times within 2-3 %.
+The identity sets hold no N = 10,000 case; two are to be added for timing before step 2.
+
+Profile of the base at fixed steps (cProfile, 4 sets): `Peel.solve` 59-86 % (classic Coulomb 77, products 86, p = 1000 73, frozen p = 500 59), of it the Gram columns and passes over the candidate matrix; the exact fits (`Model.fit`) 1-12 %.
+
+### Step 1: `Peel.solve` (4be1f69) - accepted
+Same numbers, less work: `add()` kept per ordered set (the swap loop asks again for the set it came from); the pseudo-inverse's own operations without its wrapper (bit-identical to `np.linalg.pinv` on 21,000 matrices; 1 x 1 inside 1e-100..1e100: the reciprocal); row sums over few columns column by column; no concatenation; the two projection passes skipped when nothing is projected out.
+Identity: 104 of 104 runs the same equation, lp difference exactly 0, same number of fits.
+
+| group | runs | median s before -> after | p90 before -> after | sum before -> after | median ratio |
+|---|---|---|---|---|---|
+| p > 200 | 10 | 76.8 -> 56.6 | 118.7 -> 84.2 | 828 -> 573 | 0.69 |
+| N = 10,000 | 0 | - | - | - | - |
+| products (autofe, odd) | 13 | 93.6 -> 66.9 | 242.8 -> 163.2 | 1609 -> 1169 | 0.74 |
+| rest | 81 | 52.2 -> 41.8 | 126.8 -> 86.9 | 5152 -> 3928 | 0.74 |
+| all | 104 | 59.2 -> 47.6 | 129.7 -> 100.6 | 7589 -> 5670 | 0.73 |
+
+Loser: an LU inverse of the small Gram matrix in place of the pseudo-inverse (e7197a5): faster by about one more point, but 3 of 104 runs gave another equation and 10 another number of fits (round-off moves near ties). Rows in `results/speed/identity/rejected/`. A plain inverse also fails outright on singular sets.
+Not done: a literal updated Cholesky / QR. After this step what is left in `solve` is one pass over the candidate matrix per chosen term (the Gram column) and the set-up passes; a factor update removes neither and changes round-off. Repeated calls with the same (factor, weights, projected space) are only 8-20 % of the calls, so keeping the matrix between calls does not pay.
