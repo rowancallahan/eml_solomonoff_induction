@@ -9,7 +9,7 @@
   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
 Inference (MH on this exact target; fast scores only build proposals and starts): informed add / delete / swap over a screened pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() = adaptive depth with early stop. notes/graph_v2.md, notes/fast_path.md."""
-import numpy as np, functools
+import numpy as np, functools, time
 from collections import Counter
 from math import log, lgamma, comb
 from types import SimpleNamespace as NS
@@ -301,7 +301,7 @@ def grow(s, v, T0):
     bi = [(e, B[o](*((v, w) if e[1] is s else (w, v))), 0, 1 + n) for t, w, n in T0 if t[0] == "x" and t != s for o in B for e in [(o, s, t)] + [(o, t, s)] * (o not in COMM)]
     lin = [(("add", s, ("sc", t, float(c))), v + c * w, 1, 2 + n) for t, w, n in T0 if t != s for c in md / (np.median(np.abs(w)) + 1e-12) * np.array([-3, -1, -.3, -.1, .1, .3, 1, 3.])]
     C = A1 + fx[:3] + un(A1 + fx[3:]) + sh + un(sh, [u for u in UN if u not in ("exp", "neg")]) + un(sc(rate), [u for u in UN if u == "exp"]) + un(sc(freq), [u for u in UN if u in ("sin", "cos")]) + bi + lin
-    return C, np.array([c[1] for c in C], float).reshape(len(C), len(v)), np.array([c[2] for c in C], int), np.array([c[3] for c in C], int)
+    return [(c[0],) for c in C], np.array([c[1] for c in C], float).reshape(len(C), len(v)), np.array([c[2] for c in C], int), np.array([c[3] for c in C], int)
 def prep(m, t, F):  # projection onto [1, rows of F] in the working space of top t, on the <= SUB data rows used by the fast scores
     ix, sw, wm, tc, zz = m.fs[t]; Fc = (F - (F @ wm)[..., None]) * sw; Q = np.linalg.qr(Fc.T)[0] if len(F) else np.zeros((len(ix), 0)); r = tc - Q @ (Q.T @ tc); return Q, r, zz - r @ r
 def dfast(m, t, pr, C, d):  # fast log evidence (top t's working response, SUB rows) of a + b . F + b' * (each row of C); C = None: a + b . F alone; pr = prep(m, t, F)
@@ -310,7 +310,7 @@ def dfast(m, t, pr, C, d):  # fast log evidence (top t's working response, SUB r
     Cc = (C - (C @ wm)[..., None]) * sw; Cp = Cc - (Cc @ Q) @ Q.T; n2 = (Cp ** 2).sum(1)
     return np.nan_to_num(m.pre(t, sc * (R0 + np.where(n2 > 1e-8 * (Cc ** 2).sum(1), (Cp @ r) ** 2 / n2, np.nan)), d), nan=-INF)
 OPI = {o: i for i, o in enumerate([*BITS, "x", "1"])}
-@functools.lru_cache(maxsize=256)
+@functools.lru_cache(maxsize=16)  # tables are large at p >= 500
 def table(m, st):
     """Labels (root k / -1 new, path, subtree / None = delete), fast `gain`, size `pen`: top <= DREP levels of a subtree -> context around a sub-subtree; add leaf / context / clone."""
     if "fs" not in m.__dict__:  # the data rows used by the fast scores; memo of grow()
@@ -327,7 +327,7 @@ def table(m, st):
         lev.append(np.where((n <= NMAX) & (k >= 0 or K < KMAX), dfast(m, t, pr[k], V[ix], K + (k < 0) + n0 - (nt[k] if k >= 0 else 0) + c), -INF))
     def gr(s):
         if s not in m.gm:
-            if len(m.gm) > 300: m.gm.clear()
+            if len(m.gm) > 300 or sum(g[1].nbytes for g in m.gm.values()) > 3e8: m.gm.clear()
             m.gm[s] = grow(s, ev(s, X, None), T0)
         return m.gm[s]
     for k, e in enumerate(fz):
@@ -362,9 +362,10 @@ class Chain:
         if ok: s.st = st2
 def xvars(e): return {e[1]} if e[0] == "x" else set().union(*[xvars(c) for c in kids(e)]) if kids(e) else set()
 
-def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, **kw):
+def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, seed=0, mv=MOVES, init=None, stop=None, warm=None, m=None, until=INF, **kw):
     """-> model (cache: every scored state), cold traces. Even chains start at the screen's best state, odd ones empty. p > 12: stage 1 leaves only, stage 2 the shallow
-    library over the chains' variables. stop = M: a stage ends once all chains' modal states of the last M sweeps agree and none improved (truncates the chain, not the prior)."""
+    library over the chains' variables. stop = M: a stage ends once all chains' modal states of the last M sweeps agree and none improved (truncates the chain, not the prior).
+    until: clock time after which no further move is made; every chain keeps its state and the best scored state answers."""
     keep, m = m is not None and X.shape[1] <= 12, m or Model(X, y, noise); steps = steps or (5 if X.shape[1] <= 4 else 10); tr, L, big = [[] for _ in range(chains)], None, X.shape[1] > 12; hb = [-INF]
     for stage in range(1 + big):
         cold = [l[0].st for l in L] if L else []; K = [len(c.trees) for c in cold]
@@ -379,20 +380,23 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
         for it in range(sweeps):
             for c, l in enumerate(L):
                 for ch in l:
-                    for _ in range(steps): ch.mv = names[ch.rng.choice(len(names), p=pm)]; getattr(m, ch.mv)(ch)
+                    for _ in range(steps):
+                        if time.time() > until: break
+                        ch.mv = names[ch.rng.choice(len(names), p=pm)]; getattr(m, ch.mv)(ch)
                 for i in range(len(l) - 1):
                     if np.log(l[0].rng.random()) < (l[i].beta - l[i + 1].beta) * (l[i + 1].st.lev - l[i].st.lev): l[i].st, l[i + 1].st = l[i + 1].st, l[i].st
                 tr[c].append(l[0].st)
             hb.append(max([hb[-1]] + [t[-1].lp for t in tr]))
+            if time.time() > until: break
             if stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break
     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
 
 LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
-def search(X, y, noise="normal", chains=4, seed=0, **kw):
+def search(X, y, noise="normal", chains=4, seed=0, budget=200., **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
-    m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+    until = time.time() + budget; m, tr = run(X, y, noise, chains, betas=(1.,), until=until, seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
     if b.top in m.W:
@@ -403,7 +407,7 @@ def search(X, y, noise="normal", chains=4, seed=0, **kw):
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
     if not m.expanded: return m, tr
-    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
+    return run(X, y, noise, chains, until=until, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
 
 def beyond(m, f):
     """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both; returns the first one found above T_BF. Roots: the 100 pairwise
