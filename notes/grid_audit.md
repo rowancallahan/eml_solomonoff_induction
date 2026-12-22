@@ -245,8 +245,8 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
-| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | none yet | 75 / 3 / 13 | 70 / 4 / 20 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 1 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | none yet | 175 / 0 / 2 | 186 / 0 / 0 | 125 / 3 / 4 of 141 | 167 / 5 / 3 | 47 / 0 / 30 | 24 / 0 / 12 |
+| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | none yet | 75 / 3 / 13 | 70 / 4 / 20 | none yet | 84 / 0 / 4 | 24 / 0 / 0 of 48 | 50 / 0 / 1 |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | none yet | 175 / 0 / 2 | 186 / 0 / 0 | 125 / 3 / 4 of 141 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
@@ -255,7 +255,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
 | pysr_600 | 41 / 4 / 1 | 39 | 31 / 3 / 0 of 52 | 27 |
-| pysr_600_pick | none yet | - | 31 / 6 / 0 of 52 | 27 |
+| pysr_600_pick | none yet | - | 31 / 6 / 0 of 52 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
 | bms_600 | 28 / 4 / 2 | 20 | 14 / 3 / 1 of 25 | 14 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
@@ -278,7 +278,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
 `v2_new_600` in the tables. Same rows and noise draw as the packages (loader code is the same).
 - Our grade: 31 of 54 right, 3 nearly; the same 31 as the runner's "exact structure". On the 52 problems PySR has: 31 and 31 (7:7). On the 25 BMS has: 16 and 14 (3:1). Both level. Operon has no 600 s run at 1% noise.
-- **Official check: 10 for ours, 27 for PySR on the same 52.** The check wants constants right to 3 decimals. We fit a coefficient to every term, so noise moves it (`-0.999 x1 x2`); PySR's default pick often has no constant there at all. That is a real difference in the answer, so show the official count next to ours.
+- **Official check: 10 for ours, 27 for PySR on the same 52.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. We always fit an intercept AND a coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS 0:9, p = 0.004. That is a real difference in the answer, so show the official count next to ours.
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
 ## Right only in a limit: side count
@@ -320,7 +320,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | classic | v2_new | bms | ahead (51:9, p 0.0021) | - | - |
 | classic | v2_new | pysr | ahead (40:6, p 0.0022) | level (0.0032 [-0.0015, 0.012]) | ahead (-0.027 [-0.061, -0.0025]) |
 | classic | v2_new | pysr_pick | ahead (29:6, p 0.02) | level (-4.1e-05 [-0.013, 0.012]) | level (-0.017 [-0.045, 0.0029]) |
-| classic | v2_new | sissopp | ahead (165:3, p 0) | level (-0.017 [-0.044, 0.0043]) | ahead (-0.2 [-0.29, -0.11]) |
+| classic | v2_new | sissopp | ahead (131:3, p 0) | level (-0.017 [-0.044, 0.0043]) | ahead (-0.2 [-0.29, -0.11]) |
 | fair_term | combined | bms | ahead (28:5, p 0.0065) | ahead (-0.0093 [-0.021, -0.00095]) | ahead (-0.07 [-0.14, -0.016]) |
 | fair_term | combined | operon | level (18:6, p 0.11) | level (1e-06 [-0.00024, 0.00025]) | level (-0.0064 [-0.022, 0.0039]) |
 | fair_term | combined | pysr | level (13:5, p 0.21) | ahead (-0.014 [-0.034, -0.0015]) | ahead (-0.053 [-0.1, -0.016]) |
@@ -517,7 +517,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | wide | v2_new | bms | level (15:3, p 0.14) | level (0.00085 [-0.00039, 0.003]) | level (-0.004 [-0.012, 0.00078]) |
 | wide | v2_new | pysr | ahead (25:4, p 0.0044) | ahead (-0.0018 [-0.0044, -6e-05]) | level (0.0054 [-0.0028, 0.017]) |
 | wide | v2_new | pysr_pick | ahead (31:5, p 0.0013) | level (0.00037 [-0.00032, 0.0014]) | level (-0.0066 [-0.029, 0.0094]) |
-| wide | v2_new | sissopp | ahead (71:0, p 3e-05) | ahead (-0.0021 [-0.005, -5.4e-05]) | ahead (-0.15 [-0.25, -0.073]) |
+| wide | v2_new | sissopp | - | ahead (-0.0021 [-0.005, -5.4e-05]) | ahead (-0.15 [-0.25, -0.073]) |
 | real_120s | combined | bms | - | ahead (-0.11 [-0.17, -0.062]) | level (-0.086 [-0.18, 0.015]) |
 | real_120s | v2_new | bms | - | ahead (-0.098 [-0.15, -0.054]) | level (-0.013 [-0.15, 0.13]) |
 | real_120s | combined | pysr | - | ahead (-0.13 [-0.21, -0.055]) | level (-0.049 [-0.14, 0.047]) |

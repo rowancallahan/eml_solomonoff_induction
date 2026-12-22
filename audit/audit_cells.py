@@ -192,6 +192,7 @@ def linreg(m, r):  # exact = exactly the true inputs, and exactly the true produ
     if "tp" in r and "regime" in r: return bool(r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0 and (r["interaction"] in (None, True) or r["interaction"] == 1.) and not (r["interaction"] is None and "int" in r["regime"])), r["regime"]
     return bool(r["exact"]), r["case"]
 def final(r):  # judged row -> the three columns
+    if r["method"].endswith("_pick"): r.pop("official", None)  # the stored check is the default pick's
     if "right" in r: return r
     r = dict(r); s, l, n, v = bool(r.pop("strict")), r.pop("lenient"), r.pop("nearly"), r.get("values"); r.pop("by", None); near = False if s else True if v else None if n is None and v is None else False
     return r | dict(right=s, nearly=near, right_form=False if s or near else None if l is None else bool(l))
