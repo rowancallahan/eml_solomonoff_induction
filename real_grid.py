@@ -97,8 +97,9 @@ def second(r, X, y, tr, te, ex):  # pysr_pick.py (grid-audit) on the stored fron
     for c, i in (("in", te), ("ex", ex)): q = value(m["expr"], X[i]); ok = bool(np.isfinite(q).all()); mae = np.abs(q - y[i]).mean(); base = r[c]["mae_median"]; o[c] = dict(ok=ok, mae=float(mae) if ok else None, mae_median=base, score=float(mae / base) if ok else 1., r2=RR.r2(y[i], q) if ok else None, eq_err=0.)
     return o
 def default(r, X, y, tr, te, ex):  # Operon's own pick on the stored front: MDL at noise sd 1, recomputed (the stored mdl is the one at the estimated sd)
-    import operon_pick as OP; np.seterr(all="ignore"); F = [m for m in r["front"] if not abs(np.mean((value(m["expr"].replace("^", "**").replace("X", "x"), X[tr]) - y[tr]) ** 2) / m["mse"] - 1) > .01]; assert len(F) >= len(r["front"]) - 1  # one member (forest_fires, 8,000 nats behind) is not its printed equation
-    m = F[OP.pick(X[tr], y[tr], F, 1.)["mdl"]]; return second(r | dict(front=[m | dict(expr=m["expr"].replace("^", "**").replace("X", "x"))]), X, y, tr, te, ex)
+    import operon_pick as OP, pyoperon as op; np.seterr(all="ignore"); ds, P, names_ = OP.problem(X[tr], y[tr]); mse = lambda f: np.mean((f - y[tr]) ** 2)
+    F = [m for m in r["front"] if abs(mse(np.asarray(op.Evaluate(op.DispatchTable(), OP.parse(m["expr"], names_), ds, P.TrainingRange), float)) - m["mse"]) < 1e-3 * m["mse"] + 1e-9 * y[tr].var()]; assert len(F) >= len(r["front"]) - 1  # one member (forest_fires, 8,000 nats behind) is not its printed equation
+    m = F[OP.pick(X[tr], y[tr], F, 1.)["mdl"]]; assert abs(mse(value(m["expr"].replace("^", "**").replace("X", "x"), X[tr])) / m["mse"] - 1) < .01; return second(r | dict(front=[m | dict(expr=m["expr"].replace("^", "**").replace("X", "x"))]), X, y, tr, te, ex)
 def rows():  # mse / mse of the median from the stored R2 and the split's own y
     import run_real as R, data_papers as DP; out, V, DAT = {}, {}, {}
     for n in names(): X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); DAT[n] = X, y, tr, te, ex; V[n] = {c: (np.var(y[i]), np.mean((y[i] - np.median(y[tr])) ** 2)) for c, i in (("in", te), ("ex", ex))}
