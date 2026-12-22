@@ -8,7 +8,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import sys, json, time, itertools, numpy as np
 from scipy.special import logsumexp
 import graph_eml as G
-SNAP = bool(os.environ.get("SNAP"))  # optional rational snapping of constants and coefficients (notes/noise.md); off by default
+SNAP = bool(os.environ.get("SNAP")); ICEPT = bool(os.environ.get("ICEPT"))  # ICEPT=1: Model.icept on the reported state (trial, branch noise-intercept)  # optional rational snapping of constants and coefficients (notes/noise.md); off by default
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees) + "".join(f" | {'a' if i == 0 else 'b%d' % i} = {r}" for i, r in st.fix)
@@ -20,6 +20,7 @@ def fit1(X, y, noise, **kw):
     C = list(m.cache.values()); lp = np.array([s.lp for s in C]); lp = lp[np.isfinite(lp)]; st = b
     if SNAP:  # OPTIONAL (SNAP=1): structure, masses and logZ stay those of the g = N search; the empirical-Bayes g only decides which constants and coefficients of that MAP are reported as rationals
         m.rescore(); st = m.polish(m.cache[b.top, b.trees]); print("POLISH " + json.dumps(dict(noise=noise, pre=key(b), post=key(st))), file=sys.stderr, flush=True)
+    if ICEPT: st = m.icept(st)
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
     return dict(m=m, st=st, st0=m.cache[b.top, b.trees] if SNAP else b, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(b.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in C if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(C), acc=m.acc, secs=time.time() - t,
