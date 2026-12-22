@@ -377,6 +377,8 @@ Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `
 | graph_eml.py | 9deecc6118885a7ab1400403c8d54197f5f6da04a48e0fa5b8a4098da3cbd738 | not listed for root/; the same in new/ |
 | bench_unified.py | b00276befb92819887538661b0c2f894ddc910b30e077adb1d764ae1a824150d | not listed for root/; the same in new/ |
 
+**Changed at 16:48 UTC, before any complete file existed: CODE = 6aac3e1**, not b4f682a. The runner of the grid withdrew b4f682a because its one change, the root fix of the search (6 lines of infer.py), failed its mark in core-poly's fresh test, a test apart from this grid (search-additive 04790b7, 16:47). Rows of b4f682a are set aside and not graded; `newgrid.py` refuses them. 6aac3e1: infer.py 12d7ec68f1c3a4013584d7e7bf63aec501ea46b2666d2af89a8affdca46b3577; model.py, graph_eml.py, bench_unified.py as in the table above. The rule for our column does not change.
+
 ## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
 `audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:
 - B fails mark 3 only: near, error in range +4.07% (limit +2%); beyond -2.71%. One draw of 48 causes it (764040, 0.0018 -> 0.0024). Mark 2 passes exactly at its limit (right -1).
