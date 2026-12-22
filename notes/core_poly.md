@@ -185,3 +185,37 @@ Development sets used to test the port: 720,011, 720,019, 720,032.
 The arms `move+group` and `Bg` are dropped: the group code failed its harm check, and Bg failed its own fresh test on another branch, so neither can go in whatever this test shows (decision of the coordinating session). No further fits of them are started. Their finished rows stay in the files and are not reported. The question about the shape price is therefore not answered here.
 What remains: `move` (f258d6a) against `units` on all 108 sets; 720,216-720,275 on this host, 720,276-720,323 on another, both arms of a set on the same host. Mark: `move` has at most 2 fewer right equations and at most 5% higher capped mean MSE in range.
 Until this change the sets ran with four arms next to each other, afterwards with two; always 4 fits in parallel.
+
+### Result of step 2: the move (f258d6a) FAILS
+Right equations 69 to 62 (-7; mark: at most -2). Capped mean MSE in range 0.80 times that of `units` (mark: at most 1.05), met. By host: -4 of 60 (host factor 1.30), -3 of 48 (1.54).
+All 216 rows ok. Rows of the two halves: `results/core_s2_host{1,2}_*.jsonl`, joined: `results/core_s2_{unit,syn}.jsonl`.
+
+108 data sets
+
+| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| units | 0.00037, 0.0896 | 0.0013, 0.1239 | 0.019, 0.1296 | 0.037, 0.1798 | 69/108 | 69/85 | 2, 16 | 5 | 2 | 18, 140 |
+| move | 0.00052, 0.0718 | 0.0014, 0.1144 | 0.022, 0.1155 | 0.038, 0.1773 | 62/108 | 62/85 | 2, 16 | 6 | 0 | 84, 135 |
+
+| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | exact only b / only a (McNemar p) | MSE in lower / higher by > 5% (sign test p) |
+|---|---|---|---|---|---|
+| move against units | 0.80 [0.52, 1.16] | 0.92 [0.71, 1.20] | -7 [-12, -2] | 2 / 9 (p = 0.065) | 9 / 18 (p = 0.12) |
+
+| form | n | units: exact, MSE in, MAE in (capped means) | move: exact, MSE in, MAE in (capped means) |
+|---|---|---|---|
+| product | 12 | 12, 0.0010, 0.023 | 11, 0.0841, 0.101 |
+| ratio | 18 | 17, 0.0225, 0.054 | 15, 0.0228, 0.055 |
+| power | 12 | 9, 0.0034, 0.028 | 8, 0.0035, 0.028 |
+| poly | 18 | 6, 0.0619, 0.108 | 6, 0.0063, 0.052 |
+| quad | 24 | 10, 0.1425, 0.207 | 7, 0.1458, 0.226 |
+| sparsequad | 6 | 5, 0.0037, 0.037 | 5, 0.0024, 0.032 |
+| interaction | 18 | 10, 0.2588, 0.293 | 10, 0.1482, 0.187 |
+
+**A bug in f258d6a, found in these rows.** After the deadline `state()` returns a placeholder with prior 0, and `adopt()` stored the refitted state with that prior: such an equation competes on its evidence alone. The reported answer of 24 of the 108 move runs has prior 0 (25 with the answer under the generating noise); no `units` run has. Fixed on `synthesis` in 1f2ca96. The verdict above is for the program as run and stands.
+
+## Fresh test of the fixed move (written before the run)
+108 new sets, seeds 720,324-720,431, none looked at before. Two arms next to each other, 4 fits in parallel, 120 s x host factor, max_gb 3.5, runner `core_poly.py` of e2aff9e in both.
+- `units`: e2aff9e, group code off (the arm of step 2, unchanged)
+- `move`: the merged commit with the deadline fix; its hash is added here before the first fit
+Mark, as in step 2: at most 2 fewer right equations and at most 5% higher capped mean MSE in range. One comparison, after all 216 rows are there. Reported in the same tables as step 2.
+Split over two hosts, both arms of a set on the same host: 720,324-720,377 and 720,378-720,431.
