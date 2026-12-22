@@ -1,14 +1,15 @@
 """BMS cells of the baseline grid, through the existing adapters (baselines_fm.job_classic / job_lin, bl_grid.job).
 usage: BMS_DIR=... python grid_bms.py {truth | run SUITE [N] | one SUITE CASE SEED}
-Fit budget 120 s (adapter, checked between MCMC sweeps); the child process is killed after HARD s (status timeout).
+Fit budget (checked between MCMC sweeps) and hard kill (status timeout): limits(suite), scaled by the host factor.
 Poisson: BMS has only a Gaussian likelihood (no Poisson). Rows: results/grid_bms_SUITE.jsonl, resumable."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, numpy as np, sympy as sp, scipy.optimize
 from concurrent.futures import ThreadPoolExecutor
 import baselines_fm as F, bench_classic as BC, bench_linreg as L
-BUDGET, HARD = 120, 180
-assert os.path.isfile(F.BMS_DIR + "/bms.py") and F.LIN_BUDGET == BUDGET
+FACTOR = 1.75  # this host: results/grid_host_grid-bms-a.jsonl; classic and poisson budgets are 120 s x FACTOR (linreg rows: 120 s, all out of memory)
+limits = lambda suite: (120, 180) if suite == "linreg" else (round(120 * FACTOR), round(180 * FACTOR))  # fit budget, hard kill
+assert os.path.isfile(F.BMS_DIR + "/bms.py") and F.LIN_BUDGET == 120
 
 def keys(suite):  # cells without existing BMS rows
     if suite == "classic": return [(f"{n}|{l}", s) for s in range(3) for l in BC.LVL for n in BC.T if (l, s) != (.05, 0)]
@@ -16,7 +17,10 @@ def keys(suite):  # cells without existing BMS rows
     import bl_grid; return bl_grid.keys("poisson")
 
 def one(suite, case, seed):  # child: one fit + exact check -> one JSON line
-    got = {}
+    got = {}; budget = limits(suite)[0]; sys.path[:0] = [F.BMS_DIR, F.BMS_DIR + "/Prior"]; import bms; sample = bms.BMS.sample
+    def sample2(self, *a, **k):  # the adapters hard-code max_time=120
+        assert k["max_time"] == 120; t = time.monotonic(); r = sample(self, *a, **k | dict(max_time=budget)); assert time.monotonic() - t >= budget; return r
+    bms.BMS.sample = sample2
     def keep(f):  # remember the adapter's (expr, predict)
         def g(*a, **k): got["e"], h = f(*a, **k); return got["e"], h
         return g
@@ -38,14 +42,16 @@ def one(suite, case, seed):  # child: one fit + exact check -> one JSON line
     e = got["e"]; print(json.dumps(out | dict(maxerr=got.get("maxerr"), expr=str(e)[:400], status="ok" if e.free_symbols else "empty")))
 
 def job(suite, case, seed):
-    t = time.time(); c = subprocess.run(["timeout", "-s", "KILL", str(HARD), sys.executable, __file__, "one", suite, case, str(seed)], capture_output=True, text=True); secs = time.time() - t
+    budget, HARD = limits(suite); t = time.time(); c = subprocess.run(["timeout", "-s", "KILL", str(HARD), sys.executable, __file__, "one", suite, case, str(seed)], capture_output=True, text=True); secs = time.time() - t
     if c.returncode == 0: r = json.loads(c.stdout.strip().splitlines()[-1])
     else: r = dict(exact=False, secs=secs, maxerr=None, expr="", status="timeout" if secs >= HARD else "crash", err=f"rc={c.returncode} " + c.stderr[-500:])
-    return dict(suite=suite, case=case, seed=seed, method="bms", budget=BUDGET) | r
+    return dict(suite=suite, case=case, seed=seed, method="bms", budget=budget) | r
 
 def run(suite, n=None):  # linreg: 1 process, a p = 1000 fit needs more than 13 of the 15 GB
     out = f"results/grid_bms_{suite}.jsonl"; done = {(r["case"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
     jobs = [j for j in keys(suite) if j not in done][:n and int(n)]
+    raw = f"results/grid_bms_{suite}_raw120.jsonl"; old = {(r["case"], r["seed"]) for r in map(json.loads, open(raw))} if os.path.exists(raw) else set()
+    jobs.sort(key=lambda j: j in old)  # never-run cells first, then the redo of the 120 s rows
     with ThreadPoolExecutor(1 if suite == "linreg" else 4) as ex, open(out, "a") as f:
         for r in ex.map(lambda j: job(suite, *j), jobs): f.write(json.dumps(r) + "\n"); f.flush(); print(r["case"], r["seed"], r["status"], r["exact"], round(r["secs"]), flush=True)
 

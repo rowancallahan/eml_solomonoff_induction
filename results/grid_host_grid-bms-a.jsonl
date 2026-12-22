@@ -1,0 +1,1 @@
+{"host": "grid-bms-a", "script": "rand_like.py fair_term 109", "ref_secs": 20.3, "secs": 35.5, "factor": 1.75, "load": "3 BMS fits + timing on 4 cores", "runs": [35.5, 35.4, 36.6], "runs_5_on_4": [36.7, 34.0]}
