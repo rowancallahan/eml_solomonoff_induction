@@ -37,20 +37,15 @@ def rows():
     B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b == "origin/rand-bench-2"]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}.jsonl" for s in SIZE)): r = J(b, f[8:]); F[f[8:]] = max(F.get(f[8:], []), r, key=len)
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")): r = J(b, f[8:]); F.setdefault(f[8:], []).append((len(r), int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
-    for f, Q in F.items():
+    for f, Q in ((f, max(v, key=lambda t: t[:2])[3]) for f, v in F.items()):  # copies on several branches: most rows, then the latest commit
         for r in Q:
-            v2 = r["method"] == "v2"; s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key") or r["expr"]
+            v2 = r["method"] == "v2"; s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
             if v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
             add(r, f, s, c, r["seed"], r["method"], key if v2 else r["expr"], r["exact"], 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
-    S7 = "7f6ec0d"  # the suites of the merged v2 code, used until the grid rows are complete
-    for f, s, case in (("classic", "classic", lambda r: f"{r['target']}|{r['lvl']}"), ("wide", "wide", lambda r: f"{r['target']}|{r['nz']}"), ("autofe", "autofe", lambda r: r["target"]), ("odd", "odd", lambda r: r["target"])):
-        for r in J(S7, f"v2_{f}.jsonl"): add(r, f"v2_{f}.jsonl", s, case(r), r["seed"], "v2", r["rule_key"], r["rule_recovered"], noise=r["rule_noise"], lp=r["rule_lp"])
-    for r in J(S7, "v2_linreg.jsonl"): add(r, "v2_linreg.jsonl", "linreg", r["regime"], r["seed"], "v2", r["key"], r["recovered"], 300, noise="normal", lp=r["lp"])
-    for r in J(S7, "v2_poisson.jsonl"): add(r, "v2_poisson.jsonl", "poisson", f"{r['truth']}|{r['N']}", r["seed"], "v2", r["eml_key"], r["eml_ok"], 200, noise="poisson", dev=r["eml_dev"])
     for i in range(4):
         for r in J("origin/bl-grid", f"blgrid_{i}.jsonl"):
             if r["method"] != "macro": add(r, "blgrid", r["suite"], r["case"], r["seed"], r["method"], r["expr"], r["exact"], 300, r2=r["r2"])
@@ -76,7 +71,6 @@ def refit(r, X, y, pts):  # v2: structure -> constants; must reproduce the store
         if r["suite"] == "odd": import bench_odd as BO; D = BO.sim(r["case"], r["seed"]); Xi, fi = D["Xg"], D["fg"]
         e = np.abs(U.pred(st, Xi) - fi).max() / np.abs(fi).max() if r["suite"] in ("nguyen", "linreg") else U.check(dict(st=st, m=m), Xi, fi, 1e-6)[1]["maxerr"]
         d["d_maxerr"] = abs(e - r["maxerr"]); assert d["d_maxerr"] < 1e-9 + .01 * r["maxerr"], (r["suite"], r["case"], r["seed"], r["expr"], e, r["maxerr"])
-    if "dev" in r: import bench_poisson as BP; n, N = r["case"].split("|"); Xt, yt = BP.sim(n, int(N), r["seed"])[2:4]; d["d_dev"] = abs(BP.dev(yt, U.pred(st, Xt)) - r["dev"]); assert d["d_dev"] < 1e-3 * r["dev"], (r["case"], r["seed"], r["expr"], d, r["dev"])
     return lambda Z: U.pred(st, Z), d
 def linreg_key(e, case, seed):  # a cut key of an exact linreg run: exact = exactly the true roots, so the key is known; the stored lp is asserted in refit
     import bench_linreg as BL; b, g = BL.sim(seed=seed, **BL.REGIMES[case])[4:]; T = [("x", int(j)) for j in np.flatnonzero(b)] + ([G.canon(("mul", ("x", g[0]), ("x", g[1])))] if g else [])
@@ -86,16 +80,17 @@ def job(a):
     np.seterr(all="ignore"); (s, c, k), Q = a; X, y, pts = data(s, c, k); med = np.median(y); base = [np.abs(f - med).mean() for _, f in pts]; assert all(np.isfinite(f).all() for _, f in pts) and min(base) > 0; out = []
     fam = BR.sim_rand(k)["meta"]["fam"] if c == "rand_rand" else "law" if s == "random" else None
     for r in Q:
-        o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"])
+        o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] != "v2")
         if cut and r["method"] == "v2" and s == "linreg" and r["exact"]: r["expr"], cut = linreg_key(r["expr"], c, k), False
         if failed or cut: out.append(o | dict(status="fail" if failed else "cut", why=r["status"][:60], in_=1., ex=1., mae_in=None, mae_ex=None)); continue
         f, d = refit(r, X, y, pts) if r["method"] == "v2" else (formula(r["expr"], r["x0"], r["method"] == "bms"), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; bad = [not np.isfinite(m) for m in M]
         if r.get("r2") is not None and not bad[0]: q = 1 - np.mean((f(pts[0][0]) - pts[0][1]) ** 2) / np.var(pts[0][1]); d["d_r2"] = abs(q - r["r2"]); assert d["d_r2"] < 1e-5 * max(1, abs(q)), (s, c, k, r["method"], q, r["r2"])  # the runner's own R2 of the fitted model
         out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b], in_=1. if bad[0] else M[0] / base[0], ex=1. if bad[1] else M[1] / base[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
     return out
+def late(R): return [r | dict(method="v2_120", exact=False, status="fail", in_=1., ex=1.) if r["secs"] > 120 else r | dict(method="v2_120") for r in R if r["method"] == "v2"]  # v2 at the 120 s of the others
 def cells(R):
     C = collections.defaultdict(list); out = []
-    for r in R:
+    for r in R + late(R):
         for s in [r["suite"]] + ([f"random:{r['fam']}"] if r["fam"] else []): C[s, r["method"]].append(r)
     for (s, m), Q in C.items():
         for col in ("in", "ex"):
@@ -104,11 +99,11 @@ def cells(R):
     return out
 def g(x): return "0" if x == 0 else f"{x:.0e}".replace("e-0", "e-") if x < .001 else f"{x:.3f}" if x < 10 else f"{x:.0f}" if x < 1e4 else f"{x:.0e}"
 def table():
-    C = [json.loads(l) for l in open("results/grid_mae_cells.jsonl")]; R = [json.loads(l) for l in open("results/grid_mae.jsonl")]; ms = sorted({c["method"] for c in C}, key=lambda m: (m != "v2", m)); S = list(dict.fromkeys(c["suite"] for c in C)); D = {(c["suite"], c["method"], c["column"]): c for c in C}
+    C = [json.loads(l) for l in open("results/grid_mae_cells.jsonl")]; R = [json.loads(l) for l in open("results/grid_mae.jsonl")]; ms = sorted({c["method"] for c in C}, key=lambda m: (not m.startswith("v2"), m)); S = list(dict.fromkeys(c["suite"] for c in C)); D = {(c["suite"], c["method"], c["column"]): c for c in C}
     def cell(c): return f"{g(c['median_best']) + ' to ' if c['median'] > 1.2 * c.get('median_best', c['median']) + 1e-9 else ''}{g(c['median'])} ({100 * c['share_lt_01']:.0f}/{100 * c['share_gt_1']:.0f})" + (f" n={c['n']}" if c["n"] < c["n_suite"] else "") + (f" cut {c['n_cut']}" if c["n_cut"] else "")
     def show(title, suites, f): print(f"\n**{title}**\n\n| method | " + " | ".join(s.replace("random:", "") for s in suites) + " |\n|---|" + "---|" * len(suites)); [print(f"| {m + (' (provisional)' if m == 'operon' else '')} | " + " | ".join("" if (s, m, "in") not in D else f(s, m) for s in suites) + " |") for m in ms if any((s, m, "in") in D for s in suites)]
     P = collections.defaultdict(dict)
-    for r in R:
+    for r in R + late(R):
         for s in [r["suite"]] + ([f"random:{r['fam']}"] if r["fam"] else []): P[s, r["method"]][r["case"], r["seed"]] = r
     def versus(col):  # the same runs, cut equations left out: v2 better / worse (a difference below 1e-3 or 10% is a tie)
         def f(s, m):

@@ -29,59 +29,78 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **Status of the suites.** All of them are development data. The sealed holdout is not read; seeds >= 900,000 are refused by an assert.
 
+**`v2_120`.** v2 may use 300 s, the others 120 s. The line `v2_120` counts v2 runs over 120 s as failed (added after part 1, when the budget turned out to matter).
+
 ## Checks
-- v2 refit: all 414 fair_term, new_forms and random structures reproduce the stored log posterior (largest gap .005; assert at .02).
-- Printed constants are not a source of error: exact rows have median error .001 to .006 on fair_term and new_forms. The exact rows that stand out (29 of 484, half of them gplearn) print at least 4 and mostly 7 to 16 digits. They miss a constant: `1.953*log(x1 + x2)` for a true coefficient of 1.9, or PySR's `log(243.9*x1**2)`. The exact criterion frees the constants, MAE does not.
-- "Exact" is about structure. An exact row can still have a large MAE when data are few and noisy (random: up to .26), and more so in extrapolation.
+- v2 refits: 414 rows reproduce the stored log posterior (largest gap .005), 528 the stored maxerr (gap 0). One finished classic row has neither. All 1,849 package rows that store the fitted model's R2 are reproduced by their stored equation to 3e-7.
+- That check found a conversion bug: BMS's `fac(z)` = z! was stored as `gamma(z)`. It is read as gamma(z + 1) here (one row, autofe). `rand_base.bms` and `baselines_fm` still have it.
+- Printed constants are precise enough. Exact rows with a visible error miss a constant (`1.953*log(x1 + x2)` for a true 1.9), mostly gplearn and PySR. The exact criterion frees constants, MAE does not.
+- Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
-## Results, part 1: fair_term, new_forms, random
-All tables: `notes/grid_mae_tables.md` (`python grid_mae.py table`). Differences are v2 minus package in capped mean error on the same runs, 90% interval resampling laws (random: draws); negative = v2 better.
+## Results on the ten suites (state of the grid branches 2026-12-22, about 06:10 UTC)
+All tables: `notes/grid_mae_tables.md`. Below: v2 minus package in capped mean error on the same runs, 90% interval resampling the suite's truths (random: draws). Negative = v2 better, **bold** = v2 worse with the interval above 0.
 
-| | in-range | extrapolation |
-|---|---|---|
-| fair_term, PySR (120) | -.025 [-.042, -.011] | -.033 [-.082, .015] |
-| fair_term, BMS (120) | -.028 [-.051, -.010] | -.043 [-.083, -.007] |
-| fair_term, Operon (120) | -.18 [-.26, -.11] | -.16 [-.21, -.10] |
-| new_forms, PySR (70) | -.023 [-.053, -.005] | -.022 [-.091, .047] |
-| new_forms, BMS (106, partial) | -.066 [-.12, -.02] | -.11 [-.24, .00] |
-| random, PySR (102) | **+.096 [.037, .156]** | +.033 [-.034, .106] |
-| random, Operon (102) | **+.085 [.027, .151]** | +.006 [-.066, .078] |
-| random, BMS (40, partial) | -.093 [-.14, -.05] | -.11 [-.19, -.03] |
+| suite, package (runs) | in-range, v2 300 s | extrapolation, v2 300 s | in-range, v2 120 s | extrapolation, v2 120 s |
+|---|---|---|---|---|
+| fair_term, PySR (120) | -.025 [-.042, -.011] | -.033 [-.082, .015] | -.003 [-.024, .029] | -.024 [-.077, .035] |
+| fair_term, BMS (120) | -.028 [-.050, -.010] | -.043 [-.085, -.006] | -.005 [-.034, .027] | -.034 [-.081, .010] |
+| new_forms, PySR (210) | -.005 [-.010, -.001] | -.021 [-.081, .034] | -.001 [-.010, .011] | -.016 [-.082, .040] |
+| new_forms, BMS (194) | -.060 [-.091, -.030] | -.107 [-.177, -.041] | -.055 [-.087, -.025] | -.102 [-.177, -.036] |
+| random, PySR (102) | **+.101 [.045, .167]** | +.007 [-.068, .077] | **+.131 [.067, .197]** | +.036 [-.043, .111] |
+| random, BMS (102) | +.020 [-.035, .080] | -.039 [-.104, .026] | +.049 [-.013, .113] | -.009 [-.080, .060] |
+| nguyen, BMS (36) | +.008 [-.005, .019] | -.048 [-.22, .11] | same | same |
+| poisson, BMS (48) | -.076 [-.113, -.039] | -.122 [-.24, .00] | same | same |
+| classic, PySR (240) | -.011 [-.022, .001] | -.082 [-.141, -.036] | same | same |
+| classic, BMS (98) | -.011 [-.037, .015] | -.047 [-.087, -.014] | same | same |
+| wide, PySR (108) | +.002 [-.006, .012] | +.008 [-.016, .033] | same | same |
+| wide, BMS (108) | +.003 [-.002, .011] | -.002 [-.011, .006] | same | same |
+| autofe, PySR (21) | -.014 [-.022, -.006] | -.045 [-.074, -.018] | +.081 [-.014, .178] | +.050 [-.050, .161] |
+| autofe, SISSO++ (21) | -.007 [-.014, -.001] | -.018 [-.052, .004] | +.088 [-.005, .183] | +.076 [-.019, .186] |
+| odd, PySR (16) | -.018 [-.033, -.005] | -.006 [-.019, .005] | **+.231 [.042, .432]** | **+.242 [.049, .440]** |
+| odd, BMS (16) | -.061 [-.128, -.002] | -.088 [-.223, -.003] | +.187 [-.007, .394] | +.160 [-.082, .410] |
 
-- **random: v2 is worse than PySR and Operon in capped mean error**, because 18 of its 102 runs do not finish (memory or time) and score 1. Median: v2 .055, PySR .067, Operon .089 in-range. On the 84 draws v2 finishes, capped mean .058 against .119 and .141 (a selected set, so not a fair overall score).
-- Worst v2 families: lin_odd (median .238, Operon .103; extrapolation .393 against .108, and plain spike-and-slab .226), where 7 of 17 runs fail and none is exact; mult_log (.039, PySR .017; 5 of 17 fail).
-- **fair_term: exact recovery and MAE disagree.** PySR recovers more (57 against 47 of 120), v2 has the lower in-range error (median .008 against .011). v2 often returns a wrong formula that is close on the box. In extrapolation the two medians are .010 and .011.
-- new_forms: v2 and PySR are tied on the 70 shared runs (23 better, 24 worse in-range). v2's advantage there is in rare bad runs, not in the typical one.
-- Budgets differ: v2 up to 300 s; grid rows 120 s; PySR on new_forms and PySR, Operon, BMS on random 60 s. With v2 cut at 120 s (7 more runs fail in all) the capped means rise from .016 / .009 / .224 to .039 / .014 / .253 in-range. The PySR difference on fair_term is then about zero.
-- v2 is told the noise family (or picks it by the domain rule). The packages minimise squared error.
-- SINDy, and lasso on random, cannot be judged: about half of their equations were cut in storage.
+**Where v2 is worse**
+- **random**: 18 of 102 runs do not finish (memory or time) and score 1. Median .055 against PySR .071 and BMS .088, but capped mean .22 against .12 and .20.
+- By family (17 draws each, in-range median): mult_log v2 .039, PySR .015, BMS .009; lin_odd v2 .238, PySR .170, BMS .432, with 7 of 17 v2 runs failed and none exact. v2 has the lowest median of the three on law, sparse_lin and periodic.
+- **odd and autofe at 120 s**: 4 of 16 and 2 of 21 runs are too slow. Its lead there exists only with 300 s.
+- **nguyen, in-range**: BMS is better on 27 of 36 runs (v2 on 6), SINDy on 25 (v2 on 9). In extrapolation v2 is worse than a constant on nguyen6 (4.7).
+- **wide**: median .002 against 3e-4 (PySR) and 2e-4 (BMS). Many truths have coefficient 1 and no offset; packages can print `x1**2` with zero error, v2 always estimates a scale and an offset. Averages are equal. The same holds for PySR's median of 0 on odd.
+- **linreg p1000_n50_int**: 5 of 5 runs score about 1 (no term found).
+- **poisson** is poor for everyone: v2 .14 in-range, .28 in extrapolation, 23% of runs worse than a constant there.
 
-## Results, part 2: nguyen, poisson, linreg, classic, wide, autofe, odd
-Extra checks: all v2 structures with a stored log posterior reproduce it (731 rows, to .005), all nguyen, wide and odd grid rows the stored maxerr (160 rows), all 48 poisson rows the stored test deviance. For the 1,835 package rows that store the test R2 of the fitted model, the stored equation reproduces it to 3e-7. This check found one conversion bug: BMS's `fac(z)` = z! had been stored as `gamma(z)`; it is read as gamma(z + 1) here (one row, autofe).
+**Where v2 is level or better**
+- **Exact recovery and MAE disagree on fair_term**: PySR recovers 57, v2 47 of 120, yet v2's median error is .008 against .011. At 120 s the averages are level.
+- **new_forms**: level with PySR (65 runs better, 64 worse; exact 163 against 147). Clearly ahead of BMS.
+- **classic**: level with PySR in the typical run (.004, .003; 86 better, 73 worse) although it recovers 209 against 143 of 240. It is ahead in extrapolation, through fewer bad runs.
+- **poisson**: ahead of every package. It is told the noise family, they are not (except the PySR runs with Poisson loss, which v2 also beats).
+- **linreg**: ahead of PySR (20 runs) and of the packages that fail there. No fair comparison yet: see below.
 
-v2 minus package, capped mean error, same runs, 90% interval resampling the suite's truths; negative = v2 better.
+**What limits these comparisons** (partly from `notes/grid_audit.md` on grid-audit)
+- Files marked `_raw120` got 120 s of wall time on hosts 1.5 to 2.2 times slower than the reference; v2's times are corrected for that. Reruns are in progress and can only help the packages.
+- PySR, SISSO++ and Operon on classic and wide have no sin / cos.
+- v2 is told the noise family on random, poisson, wide and autofe.
+- Cut equations: SINDy on fair_term, new_forms, random; lasso on random, linreg, odd. These cells are bounds, not results.
+- SISSO++, SINDy and autofeat fail on all 60 linreg runs; BMS has only p = 1000 there, out of memory. The sparse linear packages that do well on linreg (susieR, Boom on x) stored no equations.
+- Partial: BMS new_forms 194 of 210, classic 98 of 240, linreg 20 of 60; PySR and susieR + pairs linreg 20 of 60; Operon nguyen and new_forms.
 
-| | in-range | extrapolation |
-|---|---|---|
-| classic, PySR (240) | -.011 [-.023, .000] | -.082 [-.136, -.035] |
-| classic, Operon, a few s, no sin / cos (240) | -.19 [-.26, -.12] | -.29 [-.39, -.20] |
-| classic, SISSO++ (240) | -.041 [-.077, -.013] | -.23 [-.31, -.16] |
-| wide, PySR (108) | +.002 [-.006, .013] | +.008 [-.015, .033] |
-| wide, BMS (108) | +.003 [-.002, .010] | -.002 [-.011, .007] |
-| autofe, SISSO++ (21) | -.007 [-.014, -.001] | -.018 [-.053, .004] |
-| autofe, PySR (21) | -.018 [-.027, -.008] | -.058 [-.104, -.018] |
-| odd, Operon (16) | -.007 [-.018, .000] | -.010 [-.028, .003] |
-| odd, PySR (16) | -.019 [-.039, .001] | -.006 [-.020, .006] |
-| nguyen, BMS (36) | +.008 [-.005, .020] | -.05 [-.22, .11] |
-| poisson, BMS (48) | -.076 [-.112, -.039] | -.12 [-.24, .00] |
+**Missing cells** (no stored equations): PySR on nguyen; gplearn on nguyen and linreg; Operon on poisson and linreg; autofeat and SINDy on wide, autofe, odd and poisson; SISSO++ on poisson; susieR (x only) and Boom on linreg. Not scored: "macro", "wide", "sisso" (our own older ports).
 
-- **nguyen: BMS is better in-range on 27 of 36 runs, v2 on 6** (medians .004, .012), and recovers 29 against 19. In extrapolation both fail often: v2 is worse than a constant on nguyen6 (4.7) and poor on nguyen5, 10 and 3.
-- **classic: v2 and PySR are level in the typical run** (medians .004 and .003; 86 better, 73 worse) although v2 recovers 209 and PySR 143 of 240. The gain shows in extrapolation, through fewer bad runs.
-- **wide: PySR and BMS have the lower median** (3e-4 and 2e-4, v2 .002; v2 worse on 36 and 40 of 108, better on 21 and 18). Many truths there have coefficient 1 and no offset. These packages can print `x1**2` with zero error; v2 always estimates a scale and an offset. Capped means are equal.
-- odd: the same effect (PySR median 0). v2 has no bad run in either column.
-- poisson: v2 leads, but the level is poor for all: v2 median .14 in-range and .28 in extrapolation, 23% of runs worse than a constant there. p = 50, N = 100 is the weak spot (.65, .51). BMS and gplearn minimise squared error on counts.
-- linreg: v2 .015. All 5 p1000_n50_int runs score about 1 (v2 returns no term). **No comparison is possible**: no baseline equations are stored, and the 20 BMS runs so far are all p = 1000 and ran out of memory.
-- "Exact" old rows can still explode outside the box: SISSO++ and SINDy on classic were scored without a dead-term test, and a tiny leftover term reaches errors of 1e2 to 1e6 there.
-- v2 rows: classic, autofe, linreg and poisson come from the older run of the merged code (`v2_*.jsonl`, same scores under 7f6ec0d as asserted). They are replaced when the grid files are complete.
+## Results on real data (28 DEVELOPMENT datasets)
+`real_mae.py`, rows `results/real_mae.jsonl`, per dataset `notes/real_mae_tables.md`. Error against measured y / error of the training median.
 
-**Missing cells** (no stored equations): nguyen for PySR, Operon, gplearn and all others but BMS; linreg for everything but v2; SISSO++, SINDy, autofeat on random; autofeat and SINDy on wide, autofe, odd; Operon on new_forms and poisson; PySR with squared error on poisson; the linear packages on new_forms, wide, nguyen, poisson. "macro", "wide" and "sisso" are our own older ports and are not scored.
+| method | in-range median | capped mean | extrapolation median | capped mean | failed |
+|---|---|---|---|---|---|
+| gradient boosting | .581 | .544 | .608 | .625 | 0 |
+| Operon (BIC) | .585 | .566 | .591 | .639 | 0 |
+| **v2, up to 900 s** | .695 | .638 | .740 | .694 | 3 |
+| BMS | .714 | .660 | .604 | .657 | 0 |
+| lasso | .719 | .703 | .668 | .663 | 0 |
+| PySR | .748 | .677 | .663 | .619 | 0 |
+| gplearn (about 14 s) | .881 | .777 | .952 | .825 | 0 |
+| **v2, 120 s like the others** | .965 | .799 | 1.000 | .804 | 11 |
+
+- **At equal time v2 is the worst or second worst method**, behind lasso: 11 of 28 fits take more than 120 s. Difference to lasso +.096 [.020, .180] in-range, +.141 [.059, .228] in extrapolation; to PySR +.122 [.011, .243] and +.185 [.069, .301].
+- With 900 s v2 is mid-field. In-range it is worse than gradient boosting (+.094 [.021, .179]) and Operon (+.072 [.004, .151]). Against PySR (-.039 [-.121, .048]), BMS and lasso the average is not clearly different, although v2 is better on more datasets (20 against 5 for PySR, 19 against 6 for BMS).
+- In extrapolation at 900 s v2 has the second-worst average; only gradient boosting is better beyond the interval (+.069 [.002, .143]). v2 fails badly on naval propulsion (14.7) and yacht (2.1).
+- On the 17 datasets where v2 finishes within 120 s its averages are .669 and .677 (gradient boosting .645, .693; Operon .683, .734; PySR .782, .731). That set is chosen by v2's own speed, so it only shows that time is the main problem, not that v2 would win.
+- Settings: Operon picks by BIC. The audit found BIC too complex on the suites; its fronts were not stored here, so another pick needs a rerun. BMS has prior files for up to 10 parameters only at some input counts; for 32 and 21 inputs the 39-parameter file is used with 10 parameters.
