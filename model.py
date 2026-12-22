@@ -105,14 +105,14 @@ class Model:
         -> a State with every input as a root and the posterior mean coefficients"""
         mu, sd = s.X.mean(0), s.X.std(0); sd = np.where(sd > 0, sd, 1.); Z, t = (s.X - mu) / sd, s.y - s.y.mean(); d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); lam = np.minimum(np.array(RHO) * (s.N - 1) / d.sum(), 1.); w = 1 / (1 + lam[:, None] * d); q = Q.T @ t
         l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz); u = np.exp(l - logsumexp(l)) * lam; b = Z.T @ (Q @ (u @ w * q)) / sd
-        return State(0, tuple(("x", j) for j in range(s.p)), s.c0 + logsumexp(l) - log(len(lam)), -LN2 * (1 + np.log2(1.25)) - 2 * log(s.p + 1), np.r_[s.y.mean() - mu @ b, b])
-    def llin(s, k):  # log prior of ONE linear equation with k of the p inputs
-        return log(.4) + np.log1p(-(s.p + 1.) ** -2) + log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1) + gammaln(k + 1.) + gammaln(s.p - k + 1.)
-    def lprior(s, top, trees):  # P(linear class) = .4 (what the graph code gives the constant): every input (1 / (p + 1)^2; dense), else a size k with P ~ 1 / ((k + 1)(k + 2)), then which k inputs, uniformly. A linear equation belongs to this class only.
-        if not top and all(e[0] == "x" for e in trees): return float(s.llin(len(trees)))
-        return s.lgraph(top, trees)
-    def lgraph(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
-        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
+        return State(0, tuple(("x", j) for j in range(s.p)), s.c0 + logsumexp(l) - log(len(lam)), -LN2 * (1 + np.log2(1.25)) - 2 * log(s.p + 1) - np.log1p(2 ** -(1 + LZ)), np.r_[s.y.mean() - mu @ b, b])
+    def pk(s, top, n, l):  # log prior of an equation = a linear part with l plain inputs + n non-linear roots, up to the roots' code. n = 0: every input (1 / (p + 1)^2, top 0 only; dense) or a size l ~ 1 / ((l + 1)(l + 2)).
+        # n > 0: a linear part is one more root, l ~ 2 / (l (l + 1)), so that one plain term costs what a leaf root costs in the code. Then which l inputs, uniformly.
+        n, l = np.asarray(n), np.asarray(l); L = np.clip(l, 0, s.p); C = gammaln(s.p + 1) - gammaln(L + 1.) - gammaln(s.p - L + 1.); one = (n > 0) & (L > 0); K = n + one
+        a = np.where(n == 0, log((s.p + 2) / (s.p + 1)) - np.log((L + 1.) * (L + 2.)) - C + (0 if top else np.log1p(-(s.p + 1.) ** -2)), np.where(one, -LN2 * (1 + LZ) + np.log(2 / np.maximum(L * (L + 1.), 1)) - C, 0.))
+        return np.where((l <= s.p) & (n >= 0) & (l >= 0), a + gammaln(K + 1.) - LN2 * (K + 1 + 2 * top + np.log2(1.25)) - np.log1p(2 ** -(1 + LZ)), -INF)  # last term: the sum over all equations is at most 1 + 2^-(1 + LZ)
+    def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat); top: 4/5 and 1/5
+        O = [e for e in trees if e[0] != "x"]; return float(s.pk(top, len(O), len(trees) - len(O))) - sum(lgamma(O.count(e) + 1) for e in set(O)) - LN2 * bits(O, s.p)
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
