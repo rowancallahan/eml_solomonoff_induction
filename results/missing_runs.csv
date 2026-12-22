@@ -42,6 +42,7 @@ classic,projectile v^2 sin(2 th)/g|0.05,0,autofeat
 classic,projectile v^2 sin(2 th)/g|0.05,2,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,autofeat
+wide,I.6.2 normal(th; sig)|rel,1,final1
 linreg,p1000,2,gplearn
 linreg,p1000_n50,0,gplearn
 linreg,p1000_n50,2,gplearn

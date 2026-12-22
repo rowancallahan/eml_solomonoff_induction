@@ -3,6 +3,7 @@ Good standard-budget rows per method and suite (suite size in brackets).
 | method | classic (240) | wide (108) | autofe (21) | linreg (60) | odd (16) | poisson (48) | nguyen (36) | new_forms (210) | fair_term (120) | random (102) | srbench_clean (54) | srbench_noise1 (54) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | v2 | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 32 |
+| final1 | 240 | 107 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 54 |
 | pysr | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 54 |
 | operon | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 54 |
 | bms | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 54 |

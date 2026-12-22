@@ -48,7 +48,7 @@ def use(r):
     if len(e) in (300, 400): return "equation cut"
     return "" if e else "equation not saved"
 
-METHODS = "v2 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
+METHODS = "v2 final1 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
 RUNS = []  # (priority, row)
 def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equation, exact, status, front=False):
     if suite == "new_forms" and case.startswith(DROP): return
@@ -143,20 +143,35 @@ for x in G.rows():
     if x["method"] == "operon": r["use"] = "" if r["equation"] else "equation not saved"  # already the fair pick
     if x["method"] == "pysr" and r["use"] == "no sin/cos": r["use"] = ""  # grid-mae files old runs as pysr_old: these are not
     if x["method"] == "bms" and not x.get("shift", True): r["equation"] = e
-# final1 (our final version): only from search-additive, only once all seven shards are there. `eq` is the equation, `eq_ic` a second pick (method final1_ic)
-F1 = sh("git", "ls-tree", "--name-only", "origin/search-additive", "results/").split(); F1 = sorted(f.split("/")[-1] for f in F1 if "grid_final1_all_" in f)
-if len(F1) == 7:
-    for f in F1:
-        for x in J("search-additive", f):
-            for m, e in (("final1", x["eq"]), ("final1_ic", x["eq_ic"])):
-                add(1, f"search-additive:results/{f}", f, "", x["suite"], x["case"], x["seed"], m, x, e, x.get("exact") if m == "final1" else None, x.get("status", "ok"))
-else: print("final1 not complete:", len(F1), "of 7 files")
+# final1 (our final version): only from search-additive, only once every shard 0..6 is complete (a shard may be split into _Nb, _Nc .. files). `eq` is the equation, `eq_ic` a second pick (column equation_ic)
+F1 = collections.defaultdict(list)
+for f in sh("git", "ls-tree", "--name-only", "origin/search-additive", "results/").split():
+    m = re.search(r"grid_final1_all_(\d)[a-z]?\.jsonl$", f)
+    if m: F1[int(m[1])] += [(f.split("/")[-1], x) for x in J("search-additive", f.split("/")[-1])]
+size = [len(F1[i]) for i in range(7)]
+if max(size) - min(size) <= 1:
+    for f, x in (p for i in range(7) for p in F1[i]):
+        if int(x["seed"]) >= 900_000: continue  # reserved seeds (the 96 `breadth` rows): not used here
+        suite, case = x["suite"], x["case"]
+        if suite == "srbench": case, noise = case.split("@"); suite = {0.0: "srbench0", 0.01: "srbench1"}[float(noise)]
+        n = len(RUNS); add(1, f"search-additive:results/{f}", f, "", suite, case, x["seed"], "final1", x | dict(expr=x.get("eq"), budget=x["budget"]), x.get("eq"), x.get("exact"), x.get("status", "ok"))
+        if len(RUNS) > n: RUNS[-1][1]["equation_ic"] = x.get("eq_ic") or ""
+else: print("final1 not complete: shard sizes", size)
 for _, r in RUNS:  # join the errors (rows made on this branch already carry their own)
     if r["source"].startswith("report:"): continue
     k = (*r["key"], r["md5"]); q = MAE.get((*k, r["mae_src"])) or ANY.get(k)
     if not q: continue
     ok = q["status"] == "ok"  # mse_* is already MSE / MSE of the training median (1 for a failed run)
     r.update(rel_mae_in=q["in_"], rel_mae_ex=q["ex"], rel_mse_in=q.get("mse_in"), rel_mse_ex=q.get("mse_ex"), mae_in=q["mae_in"] if ok else None, mae_ex=q["mae_ex"] if ok else None)
+for _, r in RUNS:
+    if r["method"] != "final1" or r["rel_mae_in"] != "" or r["use"] or r["suite"].startswith("srbench") or r["suite"] not in G.SIZE: continue
+    X, y, pts = data(r["suite"], r["case"], r["seed"]); med = statistics.median(y)
+    if r["status"].startswith(("timeout", "oom", "nonpositive")): r.update(rel_mae_in=1, rel_mae_ex=1, rel_mse_in=1, rel_mse_ex=1); continue
+    fn = G.formula(r["equation"], "x1")
+    for k, p in zip(("in", "ex"), pts):
+        if p is None: continue
+        Z, t = p; q = fn(Z); ok = bool(abs(q).max() < float("inf")); mae = float(abs(q - t).mean()) if ok else None
+        r.update({f"mae_{k}": mae, f"rel_mae_{k}": mae / float(abs(t - med).mean()) if ok else 1, f"rel_mse_{k}": float(((q - t) ** 2).mean() / ((med - t) ** 2).mean()) if ok else 1})
 # check of the join: keep errors only if this row's own formula gives that MAE (v2 rows: structure only; srbench: data not here)
 STALE = []
 for _, r in RUNS:
@@ -184,7 +199,7 @@ else: print("p1000 not complete:", len(P), "of 60")
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
-COLS = "suite case seed method budget_class exact audit_right audit_nearly audit_right_form audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation".split()
+COLS = "suite case seed method budget_class exact audit_right audit_nearly audit_right_form audit_close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation equation_ic".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 assert len({(r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]) for r in ROWS}) == len(ROWS)
