@@ -217,3 +217,6 @@ From synthesis: all three starting answers of a round are improved, not only the
 - Against the 108 stored decisions of that branch on d0c08b9's SRBench answers: 105 equal. feynman_test_18: ours also starts at the constants found and gets a better refit. strogatz_shearflow1 (twice): the refit has a pole in the box and is refused by the finiteness rule; so would be the stored answer itself.
 - SRBench: `exact` is now SRBench's own check, `solved_clean` the one after float hygiene.
 - Tested on one job of 12 suites with 6aac3e1; the auditor's `newgrid.py` reads and grades the 8 rows it covers (breadth, core, bigp and real are left out there). `newgrid_breadth.py` needs all 96 rows, so it is not tested.
+
+## Root fix of peel (arm E, b4f682a): tried and reverted
+Peel's root regression was never empty, so that contexts could grow also when no single term pays. All correctness checks passed, but on the 20 frozen draws it was worse on two nested ones and better on none: 773014 (true structure lost, lp -2001.2 -> -2005.0) and 773018 (lp -363.0 -> -409.6). core-poly's fresh test then failed its mark (right 69 -> 65, allowed -2), so E is out by the rule. The paired test `ab_E.py` was stopped; its rows were not read. infer.py is that of 6aac3e1 again.
