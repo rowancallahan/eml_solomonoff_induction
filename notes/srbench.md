@@ -142,7 +142,8 @@ All 54 problems, solved strict (clean) / acc:
 | operon | 120 s | 14 | 21 | 29 |
 | operon | 600 s | 14 | 21 | 31 |
 | v2b | 120 s | 19 | 19 | 25 |
-| v2b | mixed: 120 s on the 19 solved at 120 s, 600 s on the other 35 (1800 s for 3) | 34 | 33 | 48 |
+| v2b | within 600 s: 120 s on the 19 solved at 120 s (a run that ended before 120 s gives the same answer at 600 s, so those rows are reused), 600 s on the other 35 | 33 | 33 | 48 |
+| v2b | + 1800 s for the 3 still capped at 600 s (test_20 solved at 1254 s) | 34 | 33 | 48 |
 The v2b "mixed" row is not a clean equal-budget run: v2b was re-run at 600 s only where it failed at 120 s (v2b at 600 s on all 54 was not run; the 19 it solved at 120 s are assumed to stay solved).
 Even so, the baselines got 600 s on all 54, so the comparison is not unfair to them. Reading: with 5x more time v2b solves ~34/54 strictly vs BMS 20 and Operon 14, and gets 48/54 R2 > .999 vs 40 and 31.
 Caveats: one seed, one noise level, 54 problems; the SRBench check is strict on constants (clean column is more lenient); v2b mean time 215 s on the hard set vs the full 600 s for BMS.

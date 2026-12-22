@@ -96,13 +96,27 @@ def m_v2b(X, y, s):
     g, d = U.fit(X, y, "normal"); st = d["st"]; INFO.update({k: np.asarray(g[k]).tolist() for k in ("expanded", "deep_mass", "sweeps", "n_scored", "secs")})
     return sp.sympify(BS.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)}), lambda Xt: U.pred(st, Xt)
 
+def m_pysr(X, y, s):  # same settings as rand_base.py (origin/rand-bench-2): serial, deterministic, maxsize 30, same operators as operon
+    from pysr import PySRRegressor
+    m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=BUDGET,
+                      parallelism="serial", deterministic=True, random_state=0, progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull")
+    m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); loc = {f"x{j + 1}": v for j, v in enumerate(s)} | dict(square=lambda a: a ** 2)
+    return sp.sympify(m.get_best()["equation"], locals=loc), m.predict
+
+def m_operon_full(X, y, s):  # as m_operon but generations = 1e6, so the whole budget is used (m_operon stops itself at ~200 s)
+    from pyoperon.sklearn import SymbolicRegressor
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10,
+                          max_evaluations=10 ** 9, generations=10 ** 6, max_time=int(BUDGET), n_threads=1, random_state=0).fit(X, y)
+    loc = {f"X{j + 1}": v for j, v in enumerate(s)} | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp, sin=sp.sin, cos=sp.cos, square=lambda a: a ** 2)
+    return sp.sympify(o.get_model_string(o.model_, 6).replace("^", "**"), locals=loc), o.predict
+
 CODE = dict(v2="graph-v2 origin/fast-path 473bdb0", v2b="graph-v2 fbadc8b")
-METH = dict(v2b=m_v2b, v2=m_v2, macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
+METH = dict(pysr=m_pysr, operon_full=m_operon_full, v2b=m_v2b, v2=m_v2, macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
 r2 = lambda y, mu: 1 - np.sum((y - mu) ** 2) / np.sum((y - y.mean()) ** 2)
 
 def one(method, name, seed, noise):
     X, y, Xt, yt, ft, truth, s = load(name, noise, seed); t = time.time()
-    signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget exceeded")); signal.alarm(int(BUDGET) + 5)  # same wall-clock cap for every method
+    signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget exceeded")); signal.alarm(int(BUDGET) + (150 if method == "pysr" else 5))  # same wall-clock cap for every method (PySR: +150 s for Julia start-up / compilation, which is inside its `secs`)
     model, pred = METH[method](X, y, s); secs = time.time() - t; signal.alarm(0)
     mu = np.nan_to_num(np.asarray(pred(Xt), float), nan=0, posinf=0, neginf=0)
     return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, code=CODE.get(method), info=INFO or None, model=str(model), truth=str(truth),
@@ -140,7 +154,7 @@ if __name__ == "__main__":
         jobs = [(m, n, sd, nz) for sd in seeds for nz in noises for n in names for m in ms if len(sys.argv) < 6 or sys.argv[5] == "subset" or sys.argv[5][0] == "@" or re.search(sys.argv[5], n)]
         done = {(r["method"], r["problem"], r["seed"], r["noise"], r.get("budget")) for f in os.listdir("results") if f.startswith("srb_") for r in map(json.loads, open(f"results/{f}"))}
         def go(j):  # `timeout` kills the run at the cap (rc 124); any failure is logged as an error row, never swallowed
-            out = subprocess.run(["timeout", str(int(BUDGET + 2 * SIMP + 90)), sys.executable, "srbench.py", "one", j[0], j[1], str(j[2]), str(j[3])], capture_output=True, text=True)
+            out = subprocess.run(["timeout", str(int(BUDGET + 2 * SIMP + 200)), sys.executable, "srbench.py", "one", j[0], j[1], str(j[2]), str(j[3])], capture_output=True, text=True)
             if out.returncode == 0: return out.stdout.strip().splitlines()[-1]
             return json.dumps(dict(method=j[0], problem=j[1], seed=j[2], noise=j[3], budget=BUDGET, error="hard timeout" if out.returncode == 124 else "budget exceeded" if "budget exceeded" in out.stderr else out.stderr[-300:], acc=False, solved=False, secs=None))
         with mp.pool.ThreadPool(int(os.environ.get("JOBS", 4))) as P:
