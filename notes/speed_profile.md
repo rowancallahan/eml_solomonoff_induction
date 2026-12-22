@@ -2,7 +2,7 @@
 
 Measurement only; nothing in the code under test was changed. `tools_speed/profile_run.py` wraps its functions from outside and counts exclusive wall time per class.
 Budget .92 x 600 x 1.37 s (600 reference seconds on this host), 4 runs side by side, one thread each, max_gb 3.5 (real sets 6). Rows: `results/speed/profile_f258d6a.jsonl`.
-Data: 4 sets with p > N (2 core_linear cells, 2 nonlinear truths), 2 of the p = 1000 series, 4 grid runs with p 2-10 and N 300-1000, 2 with N = 10,000 (seeds 770,000 / 770,001), 1 real set (airfoil; concrete is added below when its run is in).
+Data: 4 sets with p > N (2 core_linear cells, 2 nonlinear truths), 2 of the p = 1000 series, 4 grid runs with p 2-10 and N 300-1000, 2 with N = 10,000 (seeds 770,000 / 770,001), 2 real sets (airfoil, concrete).
 
 | data | N | p | ref s | pool | exact fits | fast scores | deep | regression move | noise model 2 | best first reached | peak MB | fits per state | ms per fit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@ Data: 4 sets with p > N (2 core_linear cells, 2 nonlinear truths), 2 of the p = 
 | odd:x1^2*x2-x3:1 | 1000 | 10 | 82 | 2% | 37% | 8% | 2% | 50% | 0% | 30% | 428 | 3.2 | 11.0 |
 | autofe:gravity:0 | 1000 | 5 | 109 | 1% | 36% | 12% | 3% | 47% | 50% | 22% | 589 | 2.9 | 8.2 |
 | n10k:A | 10000 | 5 | 552 | 1% | 88% | 1% | 0% | 10% | 50% | 50% | 559 | 5.9 | 150.0 |
+| real concrete_compressive_strength | 575 | 8 | 552 | 0% | 52% | 4% | 5% | 38% | 50% | 100% | 1812 | 3.7 | 15.7 |
 
 Columns: shares of the whole fit (both noise models). "exact fits" = `Model.fit` (LM and the closed-form fits); the bookkeeping around them (state, score, starts) is < 1.5 % everywhere and polish < .5 %.
 "noise model 2" = share of the whole time spent in the second noise model (run when y > 0). "best first reached" = time at which the reported model's best score before polish was first scored, as a share of the whole fit
