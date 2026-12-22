@@ -96,6 +96,7 @@ def rows():
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
     for r in J("origin/grid-trig-operon", "grid_operon_srbench.jsonl"):  # fair pick from the front; the runner's own pick (MDL at sd 1, `model`) only lends its exactness where both picks agree
         add(r, "grid_operon_srbench.jsonl", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], r["seed"], "operon", "front", None, front=[m | dict(exact=bool(r["solved"])) if m["expr"] == r["model"] else m for m in r["front"]], default=None, raw="")
+    for r in J("bb53a96", "srb_bms120ref.jsonl"): add(r, "grid_bms_srb120ref.jsonl", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], r["seed"], "bms", r["model"], bool(r["solved"]), x0="cols", shift=False, r2=r["r2_clean"])  # branch grid-bms-a, 120 reference s; gamma(z + 1) as stored
     for r in final1():
         if r["suite"] in ("real", "core", "bigp"): continue
         s, c = r["suite"], r["case"]; ok = r["status"] == "ok"
