@@ -358,7 +358,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
-| random (59 of 102) | operon_600 | 16 | 15 |
+| random (65 of 102) | operon_600 | 16 | 15 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
 

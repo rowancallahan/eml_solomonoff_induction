@@ -25,5 +25,5 @@
 | linear | bms_600 | 34 | 18 | 11 | - | 10 | 15 | 7:0 | 0.016 | ahead |
 | all so far | pysr_600 | 97 | 53 | 23 | 54 | 25 | 41 | 32:2 | 0 | ahead |
 | all so far | pysr_600_pick | 97 | 53 | 30 | 54 | 31 | 41 | 26:3 | 2e-05 | ahead |
-| all so far | operon_600 | 59 | 36 | 16 | 41 | 19 | 28 | 23:3 | 9e-05 | ahead |
+| all so far | operon_600 | 65 | 38 | 16 | 45 | 19 | 29 | 25:3 | 3e-05 | ahead |
 | all so far | bms_600 | 102 | 54 | 36 | - | 32 | 42 | 22:4 | 0.00053 | ahead |
