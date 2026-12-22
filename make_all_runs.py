@@ -124,7 +124,7 @@ for r in GM:
 for x in G.rows():
     k = (x["suite"], x["case"], x["seed"], x["method"])
     stem = where(x["src"]).replace(":results/", ":").removesuffix(".jsonl")
-    if x["method"] not in METHODS or k in good and (x["method"], SRB.get(x["suite"], x["suite"]), x["case"], x["seed"], stem) not in AUD: continue
+    if x["method"] == "final1" or x["method"] not in METHODS or k in good and (x["method"], SRB.get(x["suite"], x["suite"]), x["case"], x["seed"], stem) not in AUD: continue
     e, h = x["expr"], x["md5"]
     if e == "front":  # Operon: the pick grid-mae scored, found in the front by its md5 (no training data needed)
         hit = [m for m in x["front"] if md5(m["expr"]) in ERR[x["suite"], x["case"], x["seed"], x["src"]]]
@@ -151,7 +151,7 @@ if max(size) - min(size) <= 1:
         if int(x["seed"]) >= 900_000: continue  # reserved seeds (the 96 `breadth` rows): not used here
         suite, case = x["suite"], x["case"]
         if suite == "srbench": case, noise = case.split("@"); suite = {0.0: "srbench0", 0.01: "srbench1"}[float(noise)]
-        n = len(RUNS); add(1, f"search-additive:results/{f}", f, "", suite, case, x["seed"], "final1", x | dict(expr=x.get("eq"), budget=x["budget"]), x.get("eq"), x.get("exact"), x.get("status", "ok"))
+        n = len(RUNS); add(1, f"search-additive:results/{f}", "grid_final1_all", "", suite, case, x["seed"], "final1", x | dict(expr=x.get("eq"), budget=x["budget"]), x.get("eq"), x.get("exact"), x.get("status", "ok"))
         if len(RUNS) > n: RUNS[-1][1]["equation_ic"] = x.get("eq_ic") or ""
 else: print("final1 not complete: shard sizes", size)
 for _, r in RUNS:  # join the errors (rows made on this branch already carry their own)
@@ -169,10 +169,10 @@ for _, r in RUNS:
         if p is None: continue
         Z, t = p; q = fn(Z); ok = bool(abs(q).max() < float("inf")); mae = float(abs(q - t).mean()) if ok else None
         r.update({f"mae_{k}": mae, f"rel_mae_{k}": mae / float(abs(t - med).mean()) if ok else 1, f"rel_mse_{k}": float(((q - t) ** 2).mean() / ((med - t) ** 2).mean()) if ok else 1})
-# check of the join: keep errors only if this row's own formula gives that MAE (v2 rows: structure only; srbench: data not here)
+# check of the join: keep errors only if this row's own formula gives that MAE (v2 rows: structure only; final1: `eq` is printed to 6 digits, checked from key + constants in check_all_runs.py; srbench: data not here)
 STALE = []
 for _, r in RUNS:
-    if r["mae_in"] is None or r["method"].startswith("v2") or r["suite"].startswith("srbench") or r["source"].startswith("report:"): continue
+    if r["mae_in"] is None or r["method"].startswith("v2") or r["method"] == "final1" or r["suite"].startswith("srbench") or r["source"].startswith("report:"): continue
     _, _, pts = data(r["suite"], r["case"], r["seed"]); mae = abs(G.formula(r["equation"], "x1")(pts[0][0]) - pts[0][1]).mean()
     if not abs(mae - r["mae_in"]) <= 1e-6 * r["mae_in"] + 1e-12:
         STALE.append(r["method"]); r.update(rel_mae_in="", rel_mae_ex="", rel_mse_in="", rel_mse_ex="", mae_in=None, mae_ex=None)
