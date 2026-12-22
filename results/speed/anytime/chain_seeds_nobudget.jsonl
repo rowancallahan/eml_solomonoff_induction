@@ -1,0 +1,10 @@
+{"code": "w_sub", "problem": "strogatz_predprey1", "seed": 0, "secs": 55.4, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_sub", "problem": "strogatz_predprey1", "seed": 2, "secs": 55.4, "lp": 78.98, "bits": 54.4, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sin(x1) + sq(x1) + x1"}
+{"code": "w_sub", "problem": "strogatz_predprey1", "seed": 1, "secs": 65.5, "lp": 91.08, "bits": 40.0, "solved": true, "acc": true, "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1"}
+{"code": "w_sub", "problem": "strogatz_predprey1", "seed": 3, "secs": 71.5, "lp": 75.43, "bits": 59.5, "solved": true, "acc": true, "key": "cos(sqrt(x1)) + mul(inv((1 + inv(x1))), x2) + sq(x1) + x1"}
+{"code": "w_sub", "problem": "strogatz_predprey2", "seed": 0, "secs": 44.3, "lp": 250.76, "bits": 34.9, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + sq(x2) + x2"}
+{"code": "w_sub", "problem": "strogatz_predprey2", "seed": 2, "secs": 35.7, "lp": 249.32, "bits": 40.5, "solved": true, "acc": true, "key": "mul(inv((1 + inv(x1))), x2) + sq(x2)"}
+{"code": "w_sub", "problem": "strogatz_predprey1", "seed": 4, "secs": 58.0, "lp": 86.41, "bits": 43.6, "solved": true, "acc": true, "key": "mul(inv((1 + x1)), x2) + sq(x1) + x1 + x2"}
+{"code": "w_sub", "problem": "strogatz_predprey2", "seed": 1, "secs": 51.0, "lp": 238.11, "bits": 47.2, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + exp(x1) + sq(x2) + x1 + x2"}
+{"code": "w_sub", "problem": "strogatz_predprey2", "seed": 3, "secs": 47.7, "lp": 250.76, "bits": 34.9, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + sq(x2) + x2"}
+{"code": "w_sub", "problem": "strogatz_predprey2", "seed": 4, "secs": 57.8, "lp": 226.76, "bits": 61.1, "solved": true, "acc": true, "key": "div(x2, (1 + x1)) + exp(cos(x1)) + ln(x1) + sq(x2) + x1 + x2"}

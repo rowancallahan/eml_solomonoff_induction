@@ -176,6 +176,27 @@ Library cache and memory at p = 100 (rand DEV 1004, full run, peak RSS, `tools_s
 
 Verdict: identical results everywhere checked, ~1.1x faster. It does not change the SRBench cap count; only the budget argument (or LM chunks, at a recovery cost) does.
 
+## 9. Always an answer: deadline and memory limit (graph_eml.py 402 + bench_unified.py 98 = 500 lines)
+- Time: `fast(..., budget=)` sets one deadline on the model. After it `Model.state` fits nothing new (the constant model excepted; an unscored structure is a -inf state, not cached),
+  moves and later pool builds are skipped, so every loop drains and the best scored state is returned. `bench_unified.fit`: half the budget for the first noise model, the rest for the second.
+- Memory: `max_gb=8`. The deep table's bytes are planned before allocation (250 B per label): a table over max_gb / 16 is not built (no deep proposal at that state),
+  the table cache is bounded at max_gb / 2 (was 256 tables), the grow() memo at max_gb / 8 (and 300 entries), tables keep the context trees, not their columns.
+- Without a budget the results are those of 7f6ec0d: sanity 80 / 80 identical MAP and lp, predprey1 / predprey2 chain seeds 10 / 10 identical.
+- Loser on the way: `[state] * (numpy bool)` crashed every second noise fit under a budget (7 of 31 runs); fixed with int().
+
+Step 1, the 31 v2 runs without an answer at 120 s in results/grid_mae.jsonl (branch grid-mae), `tools_speed/anytime.py`, host factor 1.37, budget = 0.92 x 120 reference seconds, 4 in parallel, 9 GB address space.
+Rows `results/speed/anytime/noanswer31_ref120.jsonl`. Scores relative to the training median, capped at 1, as notes/grid_mae.md; exact = bench_unified.check at 1e-6 on the in-range points.
+
+| suite | n | answers | exact | mean MSE in | MSE ex | MAE in | MAE ex |
+|---|---|---|---|---|---|---|---|
+| random | 21 | 21 | 10 | .052 | .053 | .084 | .091 |
+| odd | 4 | 4 | 4 | .000 | .000 | .006 | .007 |
+| fair_term | 3 | 3 | 0 | .010 | .659 | .093 | .721 |
+| autofe | 2 | 2 | 2 | .000 | .000 | .003 | .006 |
+| new_forms | 1 | 1 | 0 | .010 | .007 | .068 | .083 |
+
+Longest run 116.6 reference seconds; peak RSS 6.0 GB (rand 104). One answer is not finite in range: rand 98, a ln of a negative argument inside the training box (scores 1; MSE ex 18).
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
