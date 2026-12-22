@@ -58,7 +58,7 @@ def tree(m):  # cheapest graph of a monomial
     pw = {1: lambda x: x, 2: lambda x: ("sq", x), 3: lambda x: ("cube", x), 4: lambda x: ("sq", ("sq", x))}; f = lambda s: [pw[abs(k)](("x", j)) for j, k in sorted(m.items()) if k * s > 0]
     pr = lambda L: L[0] if len(L) == 1 else ("mul", pr(L[:-1]), L[-1]); return ("div", pr(f(1)), pr(f(-1))) if f(-1) else pr(f(1))
 def truth(m, M):  # best scored state among: the true sum of monomials; for one monomial also exp(a + sum b_j ln x_j)
-    import graph_eml as G; rep = lambda e: m.rep.get(G.fkey(G.ev(e, m.Pf, None)), e); S = [m.state(0, [(rep(G.canon(tree(q))), ()) for q in M])]
+    import graph_eml as G; rep = lambda e: m.rep.get(G.fkey(G.ev(e, m.Pf, None)), e); S = [m.state(0, [(rep(getattr(G, "norm", G.canon)(tree(q))), ()) for q in M])]
     if len(M) == 1 and m.X.min() > 0 and m.y.min() > 0: S.append(m.state(1, [(rep(("ln", ("x", j))), ()) for j in M[0]]))
     return max(S, key=lambda s: s.lp)
 def package(f):

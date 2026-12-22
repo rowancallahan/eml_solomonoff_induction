@@ -12,3 +12,18 @@ M = [{0: 1, 1: 1, 2: -2}, {3: 1}]; f = a * b / c ** 2 + d
 assert exact("x1*x2/x3**2*1.02 + 0.99*x4", M, f) and exact("(x1*x2*1.01 + x4*x3**2)/x3**2", M, f) and not exact("x1*x2/(x3**2 + 0.01) + x4", M, f) and exact("exp(log(x1)+log(x2)-2.03*log(x3)) + x4", M, f)
 for s in (720000, 720040, 720107): A, B = C.data(s), C.data(s); assert (A["y"] == B["y"]).all() and np.allclose(A["ft"], A["a"] + sum(k * C.col(m, A["Xt"]) for k, m in zip(A["c"], A["M"])))
 print("ok")
+
+# ---------------- group code: Kraft sum by enumeration of every set of monomials; canonical trees; fast prior = exact prior
+import itertools, graph_eml as G
+from math import exp
+monos = lambda p, D: [tuple((j, c.count(j)) for j in sorted(set(c))) for g in range(1, D + 1) for c in itertools.combinations_with_replacement(range(p), g)]
+for p, D in ((1, 4), (2, 4), (3, 2)):
+    A = monos(p, D); assert len({G.mtree(m) for m in A}) == len(A) and all(G.mono(G.mtree(m)) == m and G.norm(G.mtree(m)) == G.mtree(m) for m in A)
+    t = sum(exp(G.glp(p, len(V), k)) for b in itertools.product((0, 1), repeat=len(A)) for V, k in [G.gstat([m for m, x in zip(A, b) if x])]); print(f"Kraft sum p={p} D={D}: {t:.4f}"); assert t <= 1
+D = C.data(720019); m = G.Model(D["X"], D["y"], D["noise"]); m.build(); base = m.lprior(0, ()) - m.pri(())[0]; n = 0; mon = np.flatnonzero(m.pdeg > 0)
+for i in range(60):
+    tr = tuple(sorted((m.pt[j] for j in rng.choice(mon if i % 2 else len(m.pt), rng.integers(0, 6), replace=False)), key=repr)); P0, P1 = m.pri(tr); assert abs(m.lprior(0, tr) - P0 - base) < 1e-8
+    for j in rng.choice(len(m.pt), 20):
+        new = (*tr, m.pt[j]); plain = abs(G.bits(new, m.p) - sum(G.bits([e], m.p) for e in new)) < 1e-9  # no shared subtree (pointers are only in the exact prior)
+        if m.pt[j] not in tr and plain: assert abs(m.lprior(0, tuple(sorted(new, key=repr))) - P1[j] - base) < 1e-8; n += 1
+assert n > 300; print("fast prior = exact prior,", n, "additions")
