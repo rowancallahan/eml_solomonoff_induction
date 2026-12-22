@@ -53,6 +53,8 @@ At up to 300 s v2 is ahead (15 draws v2 only, 6 PySR only, sign test p = .078, n
 
 ## All variants tried
 
+Older log. Where a status or number here differs from the candidates table above (search, noise, speed, zs-codes), the table above is newer.
+
 | variant | branch / commit | recovery vs base | calibration | time | lines added | decision | reason | source |
 |---|---|---|---|---|---|---|---|---|
 | Zellner-Siow evidence + exact constant codes | zs-codes 24801b7 | 505 vs 506 over 9 suites (9 gained, 10 lost); sanity 79/80 vs 80/80 | classic Brier .138 -> .115, ECE .173 -> .098; top bin worse (.99 reported, .93 recovered) | median s/run mixed: classic 20.4 -> 17.4, odd 38.5 -> 48.5 | +83 (583 vs 500 line budget) | not promoted | recovery a wash, loses a must-pass sanity run, over budget | `notes/zs_codes.md` |
