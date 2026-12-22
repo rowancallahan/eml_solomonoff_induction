@@ -159,7 +159,7 @@ def causes(a="v2"):
     """Why v2 trails the best method, one line per set, in-range score at 600 s (PySR, BMS, Operon: 600 s if there, else 120 s). d = .02 is a tie. Rules, first match:
     timeout: the fit failed | level: within d of the best | linear part collapsed: a linear method is better by > d and v2 uses fewer inputs than boom selects | missed structure: another equation is better by > d
     | no short equation: no equation is better by > d, only TabPFN or gradient boosting"""
-    D = {}; [D.setdefault((r["dataset"], r["method"].replace("_unscaled", "")), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "bms", "operon", "operon_bic"), ("tabpfn", "gbm"); C = collections.Counter()
+    D = {}; [D.setdefault((r["dataset"], r["method"].replace("_unscaled", "")), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "pysr_pick", "bms", "operon", "operon_bic", "sindy", "autofeat", "sissopp"), ("tabpfn", "gbm"); C = collections.Counter()
     used = lambda r: len(set(re.findall(r"x\d+", r["equation"]))); print(f"\n### Why {a} trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)\n\n| dataset | {a} | best | best equation | inputs: {a} / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |\n|---|---|---|---|---|---|---|---|---|---|")
     B, B2 = short(), short(40); near = lambda q, n: 'yes' if q[n][0] <= 1.05 * D[n, 'tabpfn']['score'] else 'no'
     for n in names():

@@ -102,45 +102,54 @@ All tables: `notes/grid_mae_tables.md`. Below: v2 minus package in capped mean e
 **Missing cells** (no stored equations): PySR on nguyen; gplearn on nguyen and linreg; Operon on poisson and linreg; autofeat and SINDy on wide, autofe, odd and poisson; SISSO++ on poisson; susieR (x only) and Boom on linreg. Not scored: "macro", "wide", "sisso" (our own older ports).
 
 ## Results on real data (28 DEVELOPMENT datasets)
-Rows `results/grid_mae_real.jsonl`, script `real_grid.py`, all tables `notes/real_mae_tables.md`. Error against measured y / error of the training median, capped at 1 in the averages, a failed fit counts 1. 600 s of the reference host. v2 = 7f6ec0d without a time limit setting (over 600 s = failed), **v2new** = speed 0de6748, which stops at .92 of its budget and always answers.
+Rows `results/grid_mae_real.jsonl`, script `real_grid.py`, all tables `notes/real_mae_tables.md`. Error against measured y / error of the training median, capped at 1 in the averages; a failed fit counts 1. Budgets are seconds of the reference host. Our method: `combined` (search-additive d0c08b9, 120 s); `v2new` = speed 0de6748; `v2` = 7f6ec0d, no time limit setting.
 
-| method, 600 s | in-range MAE: average | median | extrapolation MAE: average | median | MSE: in-range / extrapolation average | failed |
-|---|---|---|---|---|---|---|
-| TabPFN (no equation) | .466 | .423 | .541 | .533 | .290 / .380 | 0 |
-| gradient boosting (no equation) | .544 | .581 | .625 | .608 | .351 / .478 | 0 |
-| **v2new** | .559 | .585 | .634 | .663 | .387 / .535 | 0 |
-| Operon (MDL pick) | .561 | .608 | .610 | .574 | .399 / .482 | 0 |
-| **v2** | .605 | .660 | .661 | .702 | .447 / .568 | 2 |
-| PySR (default pick) | .625 | .683 | .604 | .647 | .441 / .465 | 0 |
-| ridge | .692 | .716 | .664 | .670 | .508 / .540 | 0 |
-| lasso | .703 | .719 | .663 | .668 | .513 / .539 | 0 |
-| boom | .708 | .723 | .658 | .669 | .523 / .532 | 0 |
-| susieR | .724 | .725 | .667 | .676 | .540 / .543 | 0 |
+Averages, in-range / extrapolation:
 
-BMS at 600 s has 12 of 28 sets so far and is left out here.
+| method | MAE, 120 s | MSE, 120 s | MAE, 600 s | MSE, 600 s |
+|---|---|---|---|---|
+| **combined** | .552 / .571 | .376 / .442 | not run | not run |
+| v2new | .565 / .628 | .390 / .515 | .559 / .634 | .387 / .535 |
+| v2 | .730 / .771 (8 timeouts) | .601 / .687 | .605 / .661 (2 timeouts) | .447 / .568 |
+| Operon (MDL pick) | .562 / .603 | .383 / .496 | .561 / .610 | .399 / .482 |
+| PySR (`pysr_pick`) | .602 / .580 | .427 / .443 | .609 / .582 | .431 / .447 |
+| PySR (default pick) | .645 / .613 | .469 / .477 | .625 / .604 | .441 / .465 |
+| BMS | .624 / .628 | .439 / .492 | .599 / .574 | .418 / .427 |
+| ridge | .692 / .664 | .508 / .540 | same | same |
+| lasso | .703 / .663 | .513 / .539 | same | same |
+| TabPFN (no equation) | .477 / .558 (1 timeout) | .310 / .406 | .466 / .541 | .290 / .380 |
+| gradient boosting (no equation) | .544 / .625 | .351 / .478 | same | same |
 
-v2new minus the other, MAE at 600 s [90% interval over datasets]:
+SINDy, autofeat, SISSO++, spike-and-slab, boom and susieR are in the tables file. All that are complete are worse than combined, with intervals clear of 0 in-range.
 
-| | in-range | extrapolation |
-|---|---|---|
-| TabPFN | **+.093 [.064, .127]** | **+.094 [.026, .167]** |
-| gradient boosting | +.015 [-.011, .041] | +.010 [-.053, .074] |
-| Operon (MDL) | -.002 [-.024, .022] | +.025 [-.059, .112] |
-| PySR | -.065 [-.107, -.023] | +.031 [-.050, .118] |
-| lasso | -.144 [-.206, -.086] | -.029 [-.109, .050] |
-| v2 | -.046 [-.103, .000] | -.027 [-.080, .000] |
+combined at 120 s minus the other at 120 s, MAE, [90% interval over datasets], and sets where combined is better / worse by more than .02:
 
-**Where our method is worse**
-- TabPFN is clearly better, in-range and in extrapolation. Gradient boosting is better in in-range MSE (+.036 [.009, .066]); in MAE no difference is shown.
-- In extrapolation v2new is not clearly better than any package or linear method. Its average is above PySR's and Operon's. Bad cases: naval propulsion 14.7, yacht 2.1, no2 1.27. On concrete the 600 s fit is not finite on some extrapolation rows (a logarithm of a shifted input below its training range) and scores 1; the 120 s fit scored .66.
-- Against Operon it is level, not ahead.
+| | in-range | sets | extrapolation | sets |
+|---|---|---|---|---|
+| TabPFN | **+.075 [.047, .105]** | 1 / 20 | +.012 [-.034, .061] | 12 / 12 |
+| gradient boosting | +.008 [-.018, .034] | 10 / 10 | -.054 [-.105, .001] | 15 / 6 |
+| Operon (MDL) | -.010 [-.029, .012] | 10 / 4 | -.032 [-.095, .026] | 11 / 5 |
+| PySR (`pysr_pick`) | -.050 [-.096, -.012] | 17 / 3 | -.009 [-.068, .049] | 11 / 10 |
+| BMS | -.071 [-.105, -.037] | 18 / 2 | -.057 [-.119, .006] | 14 / 5 |
+| ridge | -.140 [-.201, -.084] | 17 / 3 | -.093 [-.162, -.029] | 15 / 4 |
+| v2new | -.012 [-.022, -.005] | 7 / 0 | -.057 [-.115, -.009] | 7 / 3 |
 
-**Where it is better**: in-range against PySR and every linear method.
+**Where our method is worse or not shown to be better**
+- TabPFN is clearly better in-range, on 20 of 28 sets.
+- Level with Operon and gradient boosting. In extrapolation no lead over Operon, PySR or BMS is shown.
+- grid_stability: SINDy scores .24 / .23 and autofeat .27 / .22, v2new .43 / .38. The package libraries contain a structure that our search misses.
+- Bad extrapolation: naval propulsion 14.7 and no2 1.27, the same as v2new.
 
-**v2new against v2**: the gain is the two sets where v2 timed out (airfoil, concrete); on the other 26 the scores agree. At 120 s it matters much more: v2 fails on 8 sets there, v2new on none (.565 / .628 against .730 / .771). More time brings v2new little: .565 / .628 at 120 s, .559 / .634 at 600 s, and 26 of 28 fits stop on their own.
+**Where it is better**: in-range against PySR (either pick), BMS and every linear method; against ridge and lasso also in extrapolation. The gain over v2new in extrapolation is mostly yacht (2.07 to .36) and california (1.25 to .37).
 
-**Why v2new trails the best method** (in-range, rules in `real_grid.py causes`): no equation of any method is better, only TabPFN or boosting, 10 sets; another equation is better 9; level 6; a linear method with more inputs is better 3. The three groups with an equation-side cause cover 12 of 28 sets.
+**Time.** v2new gains almost nothing from 600 s. BMS gains most.
 
-**Do short formulas reach TabPFN?** Within 5% of its in-range error: 11 of 28 sets with at most 20 nodes, 13 with at most 40. This takes the best on the test rows out of all stored formulas and fronts, so it shows existence and favours the formulas. It can only rise as fronts arrive.
+**Why v2new trails the best method** (in-range, 600 s, rules in `real_grid.py causes`): see the counts at the end of `notes/real_mae_tables.md`. They change when a package column is added.
 
-**Limits.** The 120 s rows of PySR, BMS, gplearn and Operon (`operon_bic`) are from the first run: 120 s of wall time on a host of unknown speed, probably less than 120 reference seconds. PySR has only its default pick here. All 28 sets are development data for v2 and v2new.
+**Do short formulas reach TabPFN?** The same table counts the sets where any stored formula with at most 20 (40) nodes is within 5% of TabPFN in-range. It takes the best on the test rows, so it shows existence and favours the formulas.
+
+**Limits**
+- PySR's 120 s fits ran in warmed-up workers: Julia's compile time is not charged. At 600 s it is.
+- SINDy, autofeat, SISSO++ and spike-and-slab have no time setting: one fit, failed if over the budget. SINDy's library leaves out columns that are zero everywhere, autofeat gets no input that is constant in training; without this they crash on 3 sets each. autofeat still fails on cpu_activity (infinite features).
+- gplearn has only the old run of 120 s wall time (`gplearn_unscaled`).
+- All 28 sets were used to develop v2, v2new and combined. The packages were not tuned on them.
