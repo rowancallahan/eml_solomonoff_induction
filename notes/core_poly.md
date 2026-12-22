@@ -120,3 +120,14 @@ MSE here = squared error on noise-free test points / that of median(y_train), ca
 Right = the suite's own criterion (domain rule for the noise family; linreg: exactly the true inputs and product; sim_rand: also no more roots than true terms).
 
 Interruption during the run: `units` built triples for every p and ran out of memory on linreg with p >= 500, in both arms alike (no earlier test here had p > 50). Fixed: triples only for p <= 50, pairs above. The 160 classic rows (few inputs, code path unchanged) were kept; all linreg rows made so far were discarded (`results/core_harm_discarded.jsonl`) and rerun in both arms. Only the failure status of the rows was looked at before this decision, no comparison of the arms.
+
+## Does the shape price do the group code's work? (written before the run)
+108 new sets, seeds 720,216-720,323, none looked at before. Four arms next to each other, 4 fits in parallel, 120 s x host factor, max_gb 3.5, the same runner (`core_poly.py`) in all.
+- `units`: this branch, group code off
+- `move`: the regression move, f258d6a unchanged
+- `move+group`: f258d6a with the group code (`notes/core_group_on_f258d6a.patch`): the price and its fast versions only, one tree per monomial. The inner regressions of the move still propose with per-term prices, so the search is not adapted to the group code.
+- `Bg`: one-framework 76d2703 unchanged. It also changes the prior of the coefficients (scale rule) and has a dense linear part, so a difference to another arm is not the shape price alone. Linear answers: joint MAP of (subset, dense), its author's rule.
+
+Reported in this order: capped mean MSE, MAE, right equations, extra terms, length; per form; paired tests.
+The question is answered by `Bg` against `move+group`. Comparing `move+group` with `move` gives what the group code adds to the move. The shape price "does the work" if `Bg` has at most 2 fewer right equations and at most 5% higher capped mean MSE in range than `move+group` (the margins of the swap rule; the coordinating session gave no numbers for this question).
+Development sets used to test the port: 720,011, 720,019, 720,032.

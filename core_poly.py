@@ -50,9 +50,14 @@ def symbols(X): import sympy as sp; return sp.symbols(f"x1:{X.shape[1] + 1}", **
 def lam(e, xs): import sympy as sp; f = sp.lambdify([xs], e, ["numpy", "scipy"]); return lambda X: np.broadcast_to(np.asarray(f(list(X.T)), float), len(X))
 def v2(D, B):
     import bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp
-    t = time.time(); g, r = U.fit(D["X"], D["y"], D["noise"], seed=D["meta"]["seed"], budget=B); secs = time.time() - t; st = r["st"]; xs = symbols(D["X"]); K = len(st.trees); it = iter(st.v[1 + K:])
+    t = time.time(); g, r = U.fit(D["X"], D["y"], D["noise"], seed=D["meta"]["seed"], budget=B, max_gb=3.5); secs = time.time() - t; st = r["st"]; xs = symbols(D["X"]); K = len(st.trees); it = iter(st.v[1 + K:])
     eta = sp.Float(st.v[0]) + sum(sp.Float(b) * BS.sym(e, xs, it) for b, e in zip(st.v[1:], st.trees)); ex = dict(secs=secs, key=U.key(st), rule_noise=r["noise"], roots=[G.show(e) for e in st.trees], size=sum(len(G.nodes(e)) for e in st.trees))
-    for q, z in (("rule", r), ("gen", g)): z["m"].t_end = np.inf; s, u = z["st"], truth(z["m"], D["M"]); ex |= {f"lp_{q}": s.lp, f"lpr_{q}": s.lpr, f"lp_true_{q}": u.lp, f"lpr_true_{q}": u.lpr, f"empty_{q}": z["m"].state(0, []).lp}
+    for q, z in (("rule", r), ("gen", g)):  # score of the truth (not for an answer without a graph search)
+        if not hasattr(z["m"], "Pf"): continue
+        z["m"].t_end = np.inf; s, u = z["st"], truth(z["m"], D["M"]); ex |= {f"lp_{q}": s.lp, f"lpr_{q}": s.lpr, f"lp_true_{q}": u.lp, f"lpr_true_{q}": u.lpr, f"empty_{q}": z["m"].state(0, []).lp}
+    if getattr(r["m"], "beta", None):  # branch one-framework, linear answer: its author's main rule, the joint MAP of (subset, dense term), coefficients = posterior mean in that state (shape_map.py)
+        import linear as L; f = r["m"].linear; q, h = f["m"], f["h"]; lp, d, S, w = max(((L.logsumexp(w), d, S, w) for S, z in q.seen.items() for d, w in ((0, z[:1]), (1, z[1:]))), key=lambda t: t[0]); w = np.exp(w - lp)
+        b = sum(w[i, t] * q.coef((i + d, t), list(S)) for i in range(len(w)) for t in range(w.shape[1])) / q.sd; a = q.ym - q.mu @ b; J = np.flatnonzero(b); return lambda X: a + X @ b, sp.Float(a) + sum(sp.Float(b[j]) * xs[j] for j in J), ex | dict(linear=True, dense=int(d), key=" + ".join(f"x{j + 1}" for j in J), roots=[f"x{j + 1}" for j in J], size=len(J))
     return lambda X: U.pred(st, X), sp.exp(eta) if st.top else eta, ex
 def tree(m):  # cheapest graph of a monomial
     pw = {1: lambda x: x, 2: lambda x: ("sq", x), 3: lambda x: ("cube", x), 4: lambda x: ("sq", ("sq", x))}; f = lambda s: [pw[abs(k)](("x", j)) for j, k in sorted(m.items()) if k * s > 0]
