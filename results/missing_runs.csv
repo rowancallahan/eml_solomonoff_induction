@@ -1,6 +1,5 @@
 suite,case,seed,method
 classic,Arrhenius 5 exp(-4/T)|0.01,0,operon
-classic,Arrhenius 5 exp(-4/T)|0.01,0,bms
 classic,Arrhenius 5 exp(-4/T)|0.01,0,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.01,0,sindy
 classic,Arrhenius 5 exp(-4/T)|0.01,0,autofeat
@@ -9,33 +8,25 @@ classic,Arrhenius 5 exp(-4/T)|0.01,1,bms
 classic,Arrhenius 5 exp(-4/T)|0.01,1,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.01,1,sindy
 classic,Arrhenius 5 exp(-4/T)|0.01,1,autofeat
-classic,Arrhenius 5 exp(-4/T)|0.01,2,pysr
 classic,Arrhenius 5 exp(-4/T)|0.01,2,operon
-classic,Arrhenius 5 exp(-4/T)|0.01,2,bms
 classic,Arrhenius 5 exp(-4/T)|0.01,2,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.01,2,sindy
 classic,Arrhenius 5 exp(-4/T)|0.01,2,autofeat
-classic,Arrhenius 5 exp(-4/T)|0.05,0,pysr
 classic,Arrhenius 5 exp(-4/T)|0.05,0,operon
 classic,Arrhenius 5 exp(-4/T)|0.05,0,bms
 classic,Arrhenius 5 exp(-4/T)|0.05,0,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.05,0,sindy
 classic,Arrhenius 5 exp(-4/T)|0.05,0,autofeat
-classic,Arrhenius 5 exp(-4/T)|0.05,1,pysr
 classic,Arrhenius 5 exp(-4/T)|0.05,1,operon
-classic,Arrhenius 5 exp(-4/T)|0.05,1,bms
 classic,Arrhenius 5 exp(-4/T)|0.05,1,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.05,1,sindy
 classic,Arrhenius 5 exp(-4/T)|0.05,1,autofeat
-classic,Arrhenius 5 exp(-4/T)|0.05,2,pysr
 classic,Arrhenius 5 exp(-4/T)|0.05,2,operon
-classic,Arrhenius 5 exp(-4/T)|0.05,2,bms
 classic,Arrhenius 5 exp(-4/T)|0.05,2,gplearn
 classic,Arrhenius 5 exp(-4/T)|0.05,2,sindy
 classic,Arrhenius 5 exp(-4/T)|0.05,2,autofeat
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,pysr
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,operon
-classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,bms
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,0,autofeat
@@ -47,7 +38,6 @@ classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,1,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,1,autofeat
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,pysr
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,operon
-classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,bms
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.01,2,autofeat
@@ -59,25 +49,20 @@ classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,0,autofeat
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,pysr
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,operon
-classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,bms
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,1,autofeat
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,pysr
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,operon
-classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,bms
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,gplearn
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,sindy
 classic,Bateman 5(exp(-0.2 t) - exp(-1.5 t))|0.05,2,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,0,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,0,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,0,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,0,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.01,2,autofeat
@@ -89,22 +74,18 @@ classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,1,autofeat
-classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,bms
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,gplearn
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,sindy
 classic,Coulomb q1 q2/(4 pi eps r^2)|0.05,2,autofeat
 classic,Doppler f0 c/(c - v)|0.01,0,operon
-classic,Doppler f0 c/(c - v)|0.01,0,bms
 classic,Doppler f0 c/(c - v)|0.01,0,gplearn
 classic,Doppler f0 c/(c - v)|0.01,0,sindy
 classic,Doppler f0 c/(c - v)|0.01,0,autofeat
 classic,Doppler f0 c/(c - v)|0.01,1,operon
-classic,Doppler f0 c/(c - v)|0.01,1,bms
 classic,Doppler f0 c/(c - v)|0.01,1,gplearn
 classic,Doppler f0 c/(c - v)|0.01,1,sindy
 classic,Doppler f0 c/(c - v)|0.01,1,autofeat
 classic,Doppler f0 c/(c - v)|0.01,2,operon
-classic,Doppler f0 c/(c - v)|0.01,2,bms
 classic,Doppler f0 c/(c - v)|0.01,2,gplearn
 classic,Doppler f0 c/(c - v)|0.01,2,sindy
 classic,Doppler f0 c/(c - v)|0.01,2,autofeat
@@ -119,22 +100,18 @@ classic,Doppler f0 c/(c - v)|0.05,1,gplearn
 classic,Doppler f0 c/(c - v)|0.05,1,sindy
 classic,Doppler f0 c/(c - v)|0.05,1,autofeat
 classic,Doppler f0 c/(c - v)|0.05,2,operon
-classic,Doppler f0 c/(c - v)|0.05,2,bms
 classic,Doppler f0 c/(c - v)|0.05,2,gplearn
 classic,Doppler f0 c/(c - v)|0.05,2,sindy
 classic,Doppler f0 c/(c - v)|0.05,2,autofeat
 classic,Gaussian exp(-x^2/2)|0.01,0,operon
-classic,Gaussian exp(-x^2/2)|0.01,0,bms
 classic,Gaussian exp(-x^2/2)|0.01,0,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,0,sindy
 classic,Gaussian exp(-x^2/2)|0.01,0,autofeat
 classic,Gaussian exp(-x^2/2)|0.01,1,operon
-classic,Gaussian exp(-x^2/2)|0.01,1,bms
 classic,Gaussian exp(-x^2/2)|0.01,1,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,1,sindy
 classic,Gaussian exp(-x^2/2)|0.01,1,autofeat
 classic,Gaussian exp(-x^2/2)|0.01,2,operon
-classic,Gaussian exp(-x^2/2)|0.01,2,bms
 classic,Gaussian exp(-x^2/2)|0.01,2,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,2,sindy
 classic,Gaussian exp(-x^2/2)|0.01,2,autofeat
@@ -149,12 +126,10 @@ classic,Gaussian exp(-x^2/2)|0.05,1,gplearn
 classic,Gaussian exp(-x^2/2)|0.05,1,sindy
 classic,Gaussian exp(-x^2/2)|0.05,1,autofeat
 classic,Gaussian exp(-x^2/2)|0.05,2,operon
-classic,Gaussian exp(-x^2/2)|0.05,2,bms
 classic,Gaussian exp(-x^2/2)|0.05,2,gplearn
 classic,Gaussian exp(-x^2/2)|0.05,2,sindy
 classic,Gaussian exp(-x^2/2)|0.05,2,autofeat
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,0,operon
-classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,0,bms
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,0,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,0,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,0,autofeat
@@ -164,7 +139,6 @@ classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,1,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,1,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,1,autofeat
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,operon
-classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,bms
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.01,2,autofeat
@@ -174,18 +148,15 @@ classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,0,autofeat
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,1,operon
-classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,1,bms
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,1,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,1,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,1,autofeat
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,2,operon
-classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,2,bms
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,2,gplearn
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,2,sindy
 classic,Gompertz 5 exp(-3 exp(-0.5 t))|0.05,2,autofeat
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,pysr
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,operon
-classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,bms
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,0,autofeat
@@ -197,7 +168,6 @@ classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,1,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,1,autofeat
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,pysr
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,operon
-classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,bms
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.01,2,autofeat
@@ -209,19 +179,16 @@ classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,0,autofeat
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,pysr
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,operon
-classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,bms
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,1,autofeat
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,pysr
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,operon
-classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,bms
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,gplearn
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,sindy
 classic,Haldane 2 S/(0.5 + S + S^2/3)|0.05,2,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,pysr
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,operon
-classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,0,autofeat
@@ -233,7 +200,6 @@ classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,1,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,1,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,pysr
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,operon
-classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.01,2,autofeat
@@ -245,18 +211,15 @@ classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,0,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,pysr
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,operon
-classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,1,autofeat
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,pysr
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,operon
-classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,bms
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,gplearn
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,sindy
 classic,Henderson-Hasselbalch 4.76 + log10(A/HA)|0.05,2,autofeat
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,operon
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,0,autofeat
@@ -266,7 +229,6 @@ classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,1,autofeat
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,operon
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.01,2,autofeat
@@ -276,17 +238,14 @@ classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,0,autofeat
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,operon
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,1,autofeat
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,operon
-classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,bms
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,gplearn
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,sindy
 classic,Hill n=2 1.5 S^2/(1 + S^2)|0.05,2,autofeat
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,0,operon
-classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,0,bms
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,0,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,0,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,0,autofeat
@@ -296,7 +255,6 @@ classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,1,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,1,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,1,autofeat
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,2,operon
-classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,2,bms
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,2,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,2,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.01,2,autofeat
@@ -306,27 +264,22 @@ classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,0,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,0,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,0,autofeat
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,1,operon
-classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,1,bms
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,1,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,1,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,1,autofeat
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,operon
-classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,bms
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,autofeat
 classic,I.6.2 normal(th; sig)|0.01,0,operon
-classic,I.6.2 normal(th; sig)|0.01,0,bms
 classic,I.6.2 normal(th; sig)|0.01,0,gplearn
 classic,I.6.2 normal(th; sig)|0.01,0,sindy
 classic,I.6.2 normal(th; sig)|0.01,0,autofeat
 classic,I.6.2 normal(th; sig)|0.01,1,operon
-classic,I.6.2 normal(th; sig)|0.01,1,bms
 classic,I.6.2 normal(th; sig)|0.01,1,gplearn
 classic,I.6.2 normal(th; sig)|0.01,1,sindy
 classic,I.6.2 normal(th; sig)|0.01,1,autofeat
 classic,I.6.2 normal(th; sig)|0.01,2,operon
-classic,I.6.2 normal(th; sig)|0.01,2,bms
 classic,I.6.2 normal(th; sig)|0.01,2,gplearn
 classic,I.6.2 normal(th; sig)|0.01,2,sindy
 classic,I.6.2 normal(th; sig)|0.01,2,autofeat
@@ -341,88 +294,64 @@ classic,I.6.2 normal(th; sig)|0.05,1,gplearn
 classic,I.6.2 normal(th; sig)|0.05,1,sindy
 classic,I.6.2 normal(th; sig)|0.05,1,autofeat
 classic,I.6.2 normal(th; sig)|0.05,2,operon
-classic,I.6.2 normal(th; sig)|0.05,2,bms
 classic,I.6.2 normal(th; sig)|0.05,2,gplearn
 classic,I.6.2 normal(th; sig)|0.05,2,sindy
 classic,I.6.2 normal(th; sig)|0.05,2,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,0,operon
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,0,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,0,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,0,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,0,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,1,operon
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,1,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,1,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,1,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,1,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,operon
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.01,2,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,0,operon
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,0,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,0,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,0,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,0,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,1,operon
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,1,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,1,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,1,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,1,autofeat
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,2,operon
-classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,2,bms
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,2,gplearn
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,2,sindy
 classic,Kepler T = 2pi sqrt(a^3/(G M))|0.05,2,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,operon
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,0,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,operon
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,1,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,operon
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.01,2,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,operon
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,0,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,operon
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,1,autofeat
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,pysr
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,operon
-classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,autofeat
 classic,Lorentz q (E + v B)|0.01,0,operon
-classic,Lorentz q (E + v B)|0.01,0,bms
 classic,Lorentz q (E + v B)|0.01,0,gplearn
 classic,Lorentz q (E + v B)|0.01,0,sindy
 classic,Lorentz q (E + v B)|0.01,0,autofeat
 classic,Lorentz q (E + v B)|0.01,1,operon
-classic,Lorentz q (E + v B)|0.01,1,bms
 classic,Lorentz q (E + v B)|0.01,1,gplearn
 classic,Lorentz q (E + v B)|0.01,1,sindy
 classic,Lorentz q (E + v B)|0.01,1,autofeat
 classic,Lorentz q (E + v B)|0.01,2,operon
-classic,Lorentz q (E + v B)|0.01,2,bms
 classic,Lorentz q (E + v B)|0.01,2,gplearn
 classic,Lorentz q (E + v B)|0.01,2,sindy
 classic,Lorentz q (E + v B)|0.01,2,autofeat
@@ -437,12 +366,10 @@ classic,Lorentz q (E + v B)|0.05,1,gplearn
 classic,Lorentz q (E + v B)|0.05,1,sindy
 classic,Lorentz q (E + v B)|0.05,1,autofeat
 classic,Lorentz q (E + v B)|0.05,2,operon
-classic,Lorentz q (E + v B)|0.05,2,bms
 classic,Lorentz q (E + v B)|0.05,2,gplearn
 classic,Lorentz q (E + v B)|0.05,2,sindy
 classic,Lorentz q (E + v B)|0.05,2,autofeat
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,operon
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,0,autofeat
@@ -452,7 +379,6 @@ classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,1,autofeat
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,operon
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.01,2,autofeat
@@ -462,17 +388,14 @@ classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,0,autofeat
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,operon
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,1,autofeat
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,operon
-classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,bms
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,gplearn
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,sindy
 classic,Michaelis-Menten 2 S/(0.5 + S)|0.05,2,autofeat
 classic,Monod 0.8 S/(2 + S)|0.01,0,operon
-classic,Monod 0.8 S/(2 + S)|0.01,0,bms
 classic,Monod 0.8 S/(2 + S)|0.01,0,gplearn
 classic,Monod 0.8 S/(2 + S)|0.01,0,sindy
 classic,Monod 0.8 S/(2 + S)|0.01,0,autofeat
@@ -482,7 +405,6 @@ classic,Monod 0.8 S/(2 + S)|0.01,1,gplearn
 classic,Monod 0.8 S/(2 + S)|0.01,1,sindy
 classic,Monod 0.8 S/(2 + S)|0.01,1,autofeat
 classic,Monod 0.8 S/(2 + S)|0.01,2,operon
-classic,Monod 0.8 S/(2 + S)|0.01,2,bms
 classic,Monod 0.8 S/(2 + S)|0.01,2,gplearn
 classic,Monod 0.8 S/(2 + S)|0.01,2,sindy
 classic,Monod 0.8 S/(2 + S)|0.01,2,autofeat
@@ -492,18 +414,15 @@ classic,Monod 0.8 S/(2 + S)|0.05,0,gplearn
 classic,Monod 0.8 S/(2 + S)|0.05,0,sindy
 classic,Monod 0.8 S/(2 + S)|0.05,0,autofeat
 classic,Monod 0.8 S/(2 + S)|0.05,1,operon
-classic,Monod 0.8 S/(2 + S)|0.05,1,bms
 classic,Monod 0.8 S/(2 + S)|0.05,1,gplearn
 classic,Monod 0.8 S/(2 + S)|0.05,1,sindy
 classic,Monod 0.8 S/(2 + S)|0.05,1,autofeat
 classic,Monod 0.8 S/(2 + S)|0.05,2,operon
-classic,Monod 0.8 S/(2 + S)|0.05,2,bms
 classic,Monod 0.8 S/(2 + S)|0.05,2,gplearn
 classic,Monod 0.8 S/(2 + S)|0.05,2,sindy
 classic,Monod 0.8 S/(2 + S)|0.05,2,autofeat
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,pysr
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,operon
-classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,0,autofeat
@@ -515,7 +434,6 @@ classic,Nernst 0.0862 T ln(Co/Ci)|0.01,1,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,1,autofeat
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,pysr
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,operon
-classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.01,2,autofeat
@@ -527,18 +445,15 @@ classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,0,autofeat
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,pysr
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,operon
-classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,1,autofeat
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,pysr
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,operon
-classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,bms
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,gplearn
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,sindy
 classic,Nernst 0.0862 T ln(Co/Ci)|0.05,2,autofeat
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,operon
-classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,0,autofeat
@@ -548,7 +463,6 @@ classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,1,autofeat
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,operon
-classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.01,2,autofeat
@@ -558,63 +472,48 @@ classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,0,autofeat
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,operon
-classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,1,autofeat
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,operon
-classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,bms
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,gplearn
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,sindy
 classic,Planck nu^3/(exp(nu/T) - 1)|0.05,2,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,operon
-classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,0,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,operon
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,1,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,operon
-classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.01,2,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,operon
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,0,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,operon
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,1,autofeat
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,pysr
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,operon
-classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,autofeat
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,operon
-classic,Snell n2 = n1 sin t1/sin t2|0.01,0,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,autofeat
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,operon
-classic,Snell n2 = n1 sin t1/sin t2|0.01,1,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,autofeat
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,operon
-classic,Snell n2 = n1 sin t1/sin t2|0.01,2,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,autofeat
@@ -629,22 +528,18 @@ classic,Snell n2 = n1 sin t1/sin t2|0.05,1,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,autofeat
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,operon
-classic,Snell n2 = n1 sin t1/sin t2|0.05,2,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,autofeat
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,operon
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,autofeat
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,operon
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,autofeat
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,operon
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,autofeat
@@ -659,12 +554,10 @@ classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,autofeat
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,operon
-classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,autofeat
 classic,allometric 3.4 M^0.75|0.01,0,operon
-classic,allometric 3.4 M^0.75|0.01,0,bms
 classic,allometric 3.4 M^0.75|0.01,0,gplearn
 classic,allometric 3.4 M^0.75|0.01,0,sindy
 classic,allometric 3.4 M^0.75|0.01,0,autofeat
@@ -674,7 +567,6 @@ classic,allometric 3.4 M^0.75|0.01,1,gplearn
 classic,allometric 3.4 M^0.75|0.01,1,sindy
 classic,allometric 3.4 M^0.75|0.01,1,autofeat
 classic,allometric 3.4 M^0.75|0.01,2,operon
-classic,allometric 3.4 M^0.75|0.01,2,bms
 classic,allometric 3.4 M^0.75|0.01,2,gplearn
 classic,allometric 3.4 M^0.75|0.01,2,sindy
 classic,allometric 3.4 M^0.75|0.01,2,autofeat
@@ -684,27 +576,22 @@ classic,allometric 3.4 M^0.75|0.05,0,gplearn
 classic,allometric 3.4 M^0.75|0.05,0,sindy
 classic,allometric 3.4 M^0.75|0.05,0,autofeat
 classic,allometric 3.4 M^0.75|0.05,1,operon
-classic,allometric 3.4 M^0.75|0.05,1,bms
 classic,allometric 3.4 M^0.75|0.05,1,gplearn
 classic,allometric 3.4 M^0.75|0.05,1,sindy
 classic,allometric 3.4 M^0.75|0.05,1,autofeat
 classic,allometric 3.4 M^0.75|0.05,2,operon
-classic,allometric 3.4 M^0.75|0.05,2,bms
 classic,allometric 3.4 M^0.75|0.05,2,gplearn
 classic,allometric 3.4 M^0.75|0.05,2,sindy
 classic,allometric 3.4 M^0.75|0.05,2,autofeat
 classic,centripetal m v^2/r|0.01,0,operon
-classic,centripetal m v^2/r|0.01,0,bms
 classic,centripetal m v^2/r|0.01,0,gplearn
 classic,centripetal m v^2/r|0.01,0,sindy
 classic,centripetal m v^2/r|0.01,0,autofeat
 classic,centripetal m v^2/r|0.01,1,operon
-classic,centripetal m v^2/r|0.01,1,bms
 classic,centripetal m v^2/r|0.01,1,gplearn
 classic,centripetal m v^2/r|0.01,1,sindy
 classic,centripetal m v^2/r|0.01,1,autofeat
 classic,centripetal m v^2/r|0.01,2,operon
-classic,centripetal m v^2/r|0.01,2,bms
 classic,centripetal m v^2/r|0.01,2,gplearn
 classic,centripetal m v^2/r|0.01,2,sindy
 classic,centripetal m v^2/r|0.01,2,autofeat
@@ -719,58 +606,44 @@ classic,centripetal m v^2/r|0.05,1,gplearn
 classic,centripetal m v^2/r|0.05,1,sindy
 classic,centripetal m v^2/r|0.05,1,autofeat
 classic,centripetal m v^2/r|0.05,2,operon
-classic,centripetal m v^2/r|0.05,2,bms
 classic,centripetal m v^2/r|0.05,2,gplearn
 classic,centripetal m v^2/r|0.05,2,sindy
 classic,centripetal m v^2/r|0.05,2,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,operon
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,0,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,operon
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,1,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,operon
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01,2,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,operon
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,0,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,operon
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,1,autofeat
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,pysr
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,operon
-classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,autofeat
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,operon
-classic,damped exp(-0.3 t) cos(2 t)|0.01,0,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,autofeat
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,operon
-classic,damped exp(-0.3 t) cos(2 t)|0.01,1,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,autofeat
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,operon
-classic,damped exp(-0.3 t) cos(2 t)|0.01,2,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,autofeat
@@ -780,17 +653,14 @@ classic,damped exp(-0.3 t) cos(2 t)|0.05,0,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,0,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,0,autofeat
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,operon
-classic,damped exp(-0.3 t) cos(2 t)|0.05,1,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,1,autofeat
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,operon
-classic,damped exp(-0.3 t) cos(2 t)|0.05,2,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.05,2,autofeat
 classic,distance sqrt(x^2 + y^2)|0.01,0,operon
-classic,distance sqrt(x^2 + y^2)|0.01,0,bms
 classic,distance sqrt(x^2 + y^2)|0.01,0,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,0,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,0,autofeat
@@ -800,7 +670,6 @@ classic,distance sqrt(x^2 + y^2)|0.01,1,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,1,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,1,autofeat
 classic,distance sqrt(x^2 + y^2)|0.01,2,operon
-classic,distance sqrt(x^2 + y^2)|0.01,2,bms
 classic,distance sqrt(x^2 + y^2)|0.01,2,gplearn
 classic,distance sqrt(x^2 + y^2)|0.01,2,sindy
 classic,distance sqrt(x^2 + y^2)|0.01,2,autofeat
@@ -810,53 +679,39 @@ classic,distance sqrt(x^2 + y^2)|0.05,0,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,0,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,0,autofeat
 classic,distance sqrt(x^2 + y^2)|0.05,1,operon
-classic,distance sqrt(x^2 + y^2)|0.05,1,bms
 classic,distance sqrt(x^2 + y^2)|0.05,1,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,1,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,1,autofeat
 classic,distance sqrt(x^2 + y^2)|0.05,2,operon
-classic,distance sqrt(x^2 + y^2)|0.05,2,bms
 classic,distance sqrt(x^2 + y^2)|0.05,2,gplearn
 classic,distance sqrt(x^2 + y^2)|0.05,2,sindy
 classic,distance sqrt(x^2 + y^2)|0.05,2,autofeat
-classic,grav. potential G M m/r|0.01,0,bms
 classic,grav. potential G M m/r|0.01,0,gplearn
 classic,grav. potential G M m/r|0.01,0,sindy
 classic,grav. potential G M m/r|0.01,0,autofeat
-classic,grav. potential G M m/r|0.01,1,operon
-classic,grav. potential G M m/r|0.01,1,bms
 classic,grav. potential G M m/r|0.01,1,gplearn
 classic,grav. potential G M m/r|0.01,1,sindy
 classic,grav. potential G M m/r|0.01,1,autofeat
-classic,grav. potential G M m/r|0.01,2,operon
-classic,grav. potential G M m/r|0.01,2,bms
 classic,grav. potential G M m/r|0.01,2,gplearn
 classic,grav. potential G M m/r|0.01,2,sindy
 classic,grav. potential G M m/r|0.01,2,autofeat
-classic,grav. potential G M m/r|0.05,0,operon
 classic,grav. potential G M m/r|0.05,0,bms
 classic,grav. potential G M m/r|0.05,0,gplearn
 classic,grav. potential G M m/r|0.05,0,sindy
 classic,grav. potential G M m/r|0.05,0,autofeat
-classic,grav. potential G M m/r|0.05,1,operon
 classic,grav. potential G M m/r|0.05,1,bms
 classic,grav. potential G M m/r|0.05,1,gplearn
 classic,grav. potential G M m/r|0.05,1,sindy
 classic,grav. potential G M m/r|0.05,1,autofeat
-classic,grav. potential G M m/r|0.05,2,operon
-classic,grav. potential G M m/r|0.05,2,bms
 classic,grav. potential G M m/r|0.05,2,gplearn
 classic,grav. potential G M m/r|0.05,2,sindy
 classic,grav. potential G M m/r|0.05,2,autofeat
-classic,gravity G m1 m2/r^2|0.01,0,bms
 classic,gravity G m1 m2/r^2|0.01,0,gplearn
 classic,gravity G m1 m2/r^2|0.01,0,sindy
 classic,gravity G m1 m2/r^2|0.01,0,autofeat
-classic,gravity G m1 m2/r^2|0.01,1,bms
 classic,gravity G m1 m2/r^2|0.01,1,gplearn
 classic,gravity G m1 m2/r^2|0.01,1,sindy
 classic,gravity G m1 m2/r^2|0.01,1,autofeat
-classic,gravity G m1 m2/r^2|0.01,2,bms
 classic,gravity G m1 m2/r^2|0.01,2,gplearn
 classic,gravity G m1 m2/r^2|0.01,2,sindy
 classic,gravity G m1 m2/r^2|0.01,2,autofeat
@@ -868,58 +723,42 @@ classic,gravity G m1 m2/r^2|0.05,1,bms
 classic,gravity G m1 m2/r^2|0.05,1,gplearn
 classic,gravity G m1 m2/r^2|0.05,1,sindy
 classic,gravity G m1 m2/r^2|0.05,1,autofeat
-classic,gravity G m1 m2/r^2|0.05,2,bms
 classic,gravity G m1 m2/r^2|0.05,2,gplearn
 classic,gravity G m1 m2/r^2|0.05,2,sindy
 classic,gravity G m1 m2/r^2|0.05,2,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,0,pysr
 classic,half-life N0 2^(-t/tau)|0.01,0,operon
-classic,half-life N0 2^(-t/tau)|0.01,0,bms
 classic,half-life N0 2^(-t/tau)|0.01,0,gplearn
 classic,half-life N0 2^(-t/tau)|0.01,0,sindy
 classic,half-life N0 2^(-t/tau)|0.01,0,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,1,pysr
 classic,half-life N0 2^(-t/tau)|0.01,1,operon
 classic,half-life N0 2^(-t/tau)|0.01,1,bms
 classic,half-life N0 2^(-t/tau)|0.01,1,gplearn
 classic,half-life N0 2^(-t/tau)|0.01,1,sindy
 classic,half-life N0 2^(-t/tau)|0.01,1,autofeat
-classic,half-life N0 2^(-t/tau)|0.01,2,pysr
 classic,half-life N0 2^(-t/tau)|0.01,2,operon
-classic,half-life N0 2^(-t/tau)|0.01,2,bms
 classic,half-life N0 2^(-t/tau)|0.01,2,gplearn
 classic,half-life N0 2^(-t/tau)|0.01,2,sindy
 classic,half-life N0 2^(-t/tau)|0.01,2,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,0,pysr
 classic,half-life N0 2^(-t/tau)|0.05,0,operon
 classic,half-life N0 2^(-t/tau)|0.05,0,bms
 classic,half-life N0 2^(-t/tau)|0.05,0,gplearn
 classic,half-life N0 2^(-t/tau)|0.05,0,sindy
 classic,half-life N0 2^(-t/tau)|0.05,0,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,1,pysr
 classic,half-life N0 2^(-t/tau)|0.05,1,operon
-classic,half-life N0 2^(-t/tau)|0.05,1,bms
 classic,half-life N0 2^(-t/tau)|0.05,1,gplearn
 classic,half-life N0 2^(-t/tau)|0.05,1,sindy
 classic,half-life N0 2^(-t/tau)|0.05,1,autofeat
-classic,half-life N0 2^(-t/tau)|0.05,2,pysr
 classic,half-life N0 2^(-t/tau)|0.05,2,operon
-classic,half-life N0 2^(-t/tau)|0.05,2,bms
 classic,half-life N0 2^(-t/tau)|0.05,2,gplearn
 classic,half-life N0 2^(-t/tau)|0.05,2,sindy
 classic,half-life N0 2^(-t/tau)|0.05,2,autofeat
-classic,ideal gas n R T/V|0.01,0,operon
-classic,ideal gas n R T/V|0.01,0,bms
 classic,ideal gas n R T/V|0.01,0,gplearn
 classic,ideal gas n R T/V|0.01,0,sindy
 classic,ideal gas n R T/V|0.01,0,autofeat
-classic,ideal gas n R T/V|0.01,1,operon
-classic,ideal gas n R T/V|0.01,1,bms
 classic,ideal gas n R T/V|0.01,1,gplearn
 classic,ideal gas n R T/V|0.01,1,sindy
 classic,ideal gas n R T/V|0.01,1,autofeat
 classic,ideal gas n R T/V|0.01,2,operon
-classic,ideal gas n R T/V|0.01,2,bms
 classic,ideal gas n R T/V|0.01,2,gplearn
 classic,ideal gas n R T/V|0.01,2,sindy
 classic,ideal gas n R T/V|0.01,2,autofeat
@@ -934,19 +773,15 @@ classic,ideal gas n R T/V|0.05,1,gplearn
 classic,ideal gas n R T/V|0.05,1,sindy
 classic,ideal gas n R T/V|0.05,1,autofeat
 classic,ideal gas n R T/V|0.05,2,operon
-classic,ideal gas n R T/V|0.05,2,bms
 classic,ideal gas n R T/V|0.05,2,gplearn
 classic,ideal gas n R T/V|0.05,2,sindy
 classic,ideal gas n R T/V|0.05,2,autofeat
-classic,kinetic m v^2/2|0.01,0,bms
 classic,kinetic m v^2/2|0.01,0,gplearn
 classic,kinetic m v^2/2|0.01,0,sindy
 classic,kinetic m v^2/2|0.01,0,autofeat
-classic,kinetic m v^2/2|0.01,1,bms
 classic,kinetic m v^2/2|0.01,1,gplearn
 classic,kinetic m v^2/2|0.01,1,sindy
 classic,kinetic m v^2/2|0.01,1,autofeat
-classic,kinetic m v^2/2|0.01,2,bms
 classic,kinetic m v^2/2|0.01,2,gplearn
 classic,kinetic m v^2/2|0.01,2,sindy
 classic,kinetic m v^2/2|0.01,2,autofeat
@@ -958,12 +793,10 @@ classic,kinetic m v^2/2|0.05,1,bms
 classic,kinetic m v^2/2|0.05,1,gplearn
 classic,kinetic m v^2/2|0.05,1,sindy
 classic,kinetic m v^2/2|0.05,1,autofeat
-classic,kinetic m v^2/2|0.05,2,bms
 classic,kinetic m v^2/2|0.05,2,gplearn
 classic,kinetic m v^2/2|0.05,2,sindy
 classic,kinetic m v^2/2|0.05,2,autofeat
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,0,operon
-classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,0,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,0,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,0,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,0,autofeat
@@ -973,7 +806,6 @@ classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,1,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,1,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,1,autofeat
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,operon
-classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.01,2,autofeat
@@ -983,27 +815,22 @@ classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,0,autofeat
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,1,operon
-classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,1,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,1,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,1,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,1,autofeat
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,operon
-classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,autofeat
 classic,oscillator A cos(1.5 t)|0.01,0,operon
-classic,oscillator A cos(1.5 t)|0.01,0,bms
 classic,oscillator A cos(1.5 t)|0.01,0,gplearn
 classic,oscillator A cos(1.5 t)|0.01,0,sindy
 classic,oscillator A cos(1.5 t)|0.01,0,autofeat
 classic,oscillator A cos(1.5 t)|0.01,1,operon
-classic,oscillator A cos(1.5 t)|0.01,1,bms
 classic,oscillator A cos(1.5 t)|0.01,1,gplearn
 classic,oscillator A cos(1.5 t)|0.01,1,sindy
 classic,oscillator A cos(1.5 t)|0.01,1,autofeat
 classic,oscillator A cos(1.5 t)|0.01,2,operon
-classic,oscillator A cos(1.5 t)|0.01,2,bms
 classic,oscillator A cos(1.5 t)|0.01,2,gplearn
 classic,oscillator A cos(1.5 t)|0.01,2,sindy
 classic,oscillator A cos(1.5 t)|0.01,2,autofeat
@@ -1013,54 +840,39 @@ classic,oscillator A cos(1.5 t)|0.05,0,gplearn
 classic,oscillator A cos(1.5 t)|0.05,0,sindy
 classic,oscillator A cos(1.5 t)|0.05,0,autofeat
 classic,oscillator A cos(1.5 t)|0.05,1,operon
-classic,oscillator A cos(1.5 t)|0.05,1,bms
 classic,oscillator A cos(1.5 t)|0.05,1,gplearn
 classic,oscillator A cos(1.5 t)|0.05,1,sindy
 classic,oscillator A cos(1.5 t)|0.05,1,autofeat
 classic,oscillator A cos(1.5 t)|0.05,2,operon
-classic,oscillator A cos(1.5 t)|0.05,2,bms
 classic,oscillator A cos(1.5 t)|0.05,2,gplearn
 classic,oscillator A cos(1.5 t)|0.05,2,sindy
 classic,oscillator A cos(1.5 t)|0.05,2,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.01,0,operon
-classic,pendulum 2pi sqrt(L/g)|0.01,0,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,0,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,0,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,0,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.01,1,operon
-classic,pendulum 2pi sqrt(L/g)|0.01,1,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,1,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,1,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,1,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.01,2,operon
-classic,pendulum 2pi sqrt(L/g)|0.01,2,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,2,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,2,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,2,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,0,operon
 classic,pendulum 2pi sqrt(L/g)|0.05,0,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,0,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,0,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,0,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,1,operon
 classic,pendulum 2pi sqrt(L/g)|0.05,1,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,1,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,1,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,1,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,2,operon
-classic,pendulum 2pi sqrt(L/g)|0.05,2,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,2,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,2,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,2,autofeat
-classic,potential m g h|0.01,0,bms
 classic,potential m g h|0.01,0,gplearn
 classic,potential m g h|0.01,0,sindy
 classic,potential m g h|0.01,0,autofeat
-classic,potential m g h|0.01,1,bms
 classic,potential m g h|0.01,1,gplearn
 classic,potential m g h|0.01,1,sindy
 classic,potential m g h|0.01,1,autofeat
-classic,potential m g h|0.01,2,bms
 classic,potential m g h|0.01,2,gplearn
 classic,potential m g h|0.01,2,sindy
 classic,potential m g h|0.01,2,autofeat
@@ -1072,22 +884,18 @@ classic,potential m g h|0.05,1,bms
 classic,potential m g h|0.05,1,gplearn
 classic,potential m g h|0.05,1,sindy
 classic,potential m g h|0.05,1,autofeat
-classic,potential m g h|0.05,2,bms
 classic,potential m g h|0.05,2,gplearn
 classic,potential m g h|0.05,2,sindy
 classic,potential m g h|0.05,2,autofeat
 classic,projectile v^2 sin(2 th)/g|0.01,0,operon
-classic,projectile v^2 sin(2 th)/g|0.01,0,bms
 classic,projectile v^2 sin(2 th)/g|0.01,0,gplearn
 classic,projectile v^2 sin(2 th)/g|0.01,0,sindy
 classic,projectile v^2 sin(2 th)/g|0.01,0,autofeat
 classic,projectile v^2 sin(2 th)/g|0.01,1,operon
-classic,projectile v^2 sin(2 th)/g|0.01,1,bms
 classic,projectile v^2 sin(2 th)/g|0.01,1,gplearn
 classic,projectile v^2 sin(2 th)/g|0.01,1,sindy
 classic,projectile v^2 sin(2 th)/g|0.01,1,autofeat
 classic,projectile v^2 sin(2 th)/g|0.01,2,operon
-classic,projectile v^2 sin(2 th)/g|0.01,2,bms
 classic,projectile v^2 sin(2 th)/g|0.01,2,gplearn
 classic,projectile v^2 sin(2 th)/g|0.01,2,sindy
 classic,projectile v^2 sin(2 th)/g|0.01,2,autofeat
@@ -1102,22 +910,18 @@ classic,projectile v^2 sin(2 th)/g|0.05,1,gplearn
 classic,projectile v^2 sin(2 th)/g|0.05,1,sindy
 classic,projectile v^2 sin(2 th)/g|0.05,1,autofeat
 classic,projectile v^2 sin(2 th)/g|0.05,2,operon
-classic,projectile v^2 sin(2 th)/g|0.05,2,bms
 classic,projectile v^2 sin(2 th)/g|0.05,2,gplearn
 classic,projectile v^2 sin(2 th)/g|0.05,2,sindy
 classic,projectile v^2 sin(2 th)/g|0.05,2,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,operon
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,operon
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,operon
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,autofeat
@@ -1132,22 +936,18 @@ classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,autofeat
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,operon
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,autofeat
 classic,sin x|0.01,0,operon
-classic,sin x|0.01,0,bms
 classic,sin x|0.01,0,gplearn
 classic,sin x|0.01,0,sindy
 classic,sin x|0.01,0,autofeat
 classic,sin x|0.01,1,operon
-classic,sin x|0.01,1,bms
 classic,sin x|0.01,1,gplearn
 classic,sin x|0.01,1,sindy
 classic,sin x|0.01,1,autofeat
 classic,sin x|0.01,2,operon
-classic,sin x|0.01,2,bms
 classic,sin x|0.01,2,gplearn
 classic,sin x|0.01,2,sindy
 classic,sin x|0.01,2,autofeat
@@ -1157,27 +957,22 @@ classic,sin x|0.05,0,gplearn
 classic,sin x|0.05,0,sindy
 classic,sin x|0.05,0,autofeat
 classic,sin x|0.05,1,operon
-classic,sin x|0.05,1,bms
 classic,sin x|0.05,1,gplearn
 classic,sin x|0.05,1,sindy
 classic,sin x|0.05,1,autofeat
 classic,sin x|0.05,2,operon
-classic,sin x|0.05,2,bms
 classic,sin x|0.05,2,gplearn
 classic,sin x|0.05,2,sindy
 classic,sin x|0.05,2,autofeat
 classic,spring k x^2/2|0.01,0,operon
-classic,spring k x^2/2|0.01,0,bms
 classic,spring k x^2/2|0.01,0,gplearn
 classic,spring k x^2/2|0.01,0,sindy
 classic,spring k x^2/2|0.01,0,autofeat
 classic,spring k x^2/2|0.01,1,operon
-classic,spring k x^2/2|0.01,1,bms
 classic,spring k x^2/2|0.01,1,gplearn
 classic,spring k x^2/2|0.01,1,sindy
 classic,spring k x^2/2|0.01,1,autofeat
 classic,spring k x^2/2|0.01,2,operon
-classic,spring k x^2/2|0.01,2,bms
 classic,spring k x^2/2|0.01,2,gplearn
 classic,spring k x^2/2|0.01,2,sindy
 classic,spring k x^2/2|0.01,2,autofeat
@@ -1192,22 +987,18 @@ classic,spring k x^2/2|0.05,1,gplearn
 classic,spring k x^2/2|0.05,1,sindy
 classic,spring k x^2/2|0.05,1,autofeat
 classic,spring k x^2/2|0.05,2,operon
-classic,spring k x^2/2|0.05,2,bms
 classic,spring k x^2/2|0.05,2,gplearn
 classic,spring k x^2/2|0.05,2,sindy
 classic,spring k x^2/2|0.05,2,autofeat
 classic,x^2 + y^2|0.01,0,operon
-classic,x^2 + y^2|0.01,0,bms
 classic,x^2 + y^2|0.01,0,gplearn
 classic,x^2 + y^2|0.01,0,sindy
 classic,x^2 + y^2|0.01,0,autofeat
 classic,x^2 + y^2|0.01,1,operon
-classic,x^2 + y^2|0.01,1,bms
 classic,x^2 + y^2|0.01,1,gplearn
 classic,x^2 + y^2|0.01,1,sindy
 classic,x^2 + y^2|0.01,1,autofeat
 classic,x^2 + y^2|0.01,2,operon
-classic,x^2 + y^2|0.01,2,bms
 classic,x^2 + y^2|0.01,2,gplearn
 classic,x^2 + y^2|0.01,2,sindy
 classic,x^2 + y^2|0.01,2,autofeat
@@ -1217,12 +1008,10 @@ classic,x^2 + y^2|0.05,0,gplearn
 classic,x^2 + y^2|0.05,0,sindy
 classic,x^2 + y^2|0.05,0,autofeat
 classic,x^2 + y^2|0.05,1,operon
-classic,x^2 + y^2|0.05,1,bms
 classic,x^2 + y^2|0.05,1,gplearn
 classic,x^2 + y^2|0.05,1,sindy
 classic,x^2 + y^2|0.05,1,autofeat
 classic,x^2 + y^2|0.05,2,operon
-classic,x^2 + y^2|0.05,2,bms
 classic,x^2 + y^2|0.05,2,gplearn
 classic,x^2 + y^2|0.05,2,sindy
 classic,x^2 + y^2|0.05,2,autofeat
@@ -2477,55 +2266,38 @@ fair_term,x^2 + y^2,2,sindy
 random,rand_classic,50000,operon
 random,rand_classic,50000,sindy
 random,rand_classic,50002,operon
-random,rand_classic,50005,pysr
 random,rand_classic,50005,operon
-random,rand_classic,50007,pysr
 random,rand_classic,50007,operon
 random,rand_classic,50007,sindy
-random,rand_classic,50008,pysr
 random,rand_classic,50008,operon
 random,rand_classic,50008,sindy
 random,rand_classic,50008,autofeat
-random,rand_classic,50009,pysr
 random,rand_classic,50009,operon
 random,rand_classic,50009,sindy
-random,rand_classic,50011,pysr
 random,rand_classic,50011,operon
-random,rand_classic,50012,pysr
 random,rand_classic,50012,operon
 random,rand_classic,50012,sindy
-random,rand_classic,50013,pysr
 random,rand_classic,50013,operon
 random,rand_classic,50013,sindy
-random,rand_classic,50014,pysr
 random,rand_classic,50014,operon
 random,rand_classic,50014,sindy
-random,rand_classic,50015,pysr
 random,rand_classic,50015,operon
 random,rand_classic,50015,sindy
-random,rand_classic,50016,pysr
 random,rand_classic,50016,operon
 random,rand_classic,50016,sindy
-random,rand_classic,50017,pysr
 random,rand_classic,50017,operon
 random,rand_classic,50017,sindy
-random,rand_classic,50018,pysr
 random,rand_classic,50018,operon
 random,rand_classic,50018,sindy
-random,rand_classic,50019,pysr
 random,rand_classic,50019,operon
 random,rand_classic,50019,sindy
 random,rand_classic,50019,autofeat
-random,rand_classic,50020,pysr
 random,rand_classic,50020,operon
 random,rand_classic,50020,sindy
-random,rand_classic,50022,pysr
 random,rand_classic,50022,operon
 random,rand_classic,50022,sindy
-random,rand_rand,0,pysr
 random,rand_rand,0,operon
 random,rand_rand,0,sindy
-random,rand_rand,2,pysr
 random,rand_rand,2,operon
 random,rand_rand,8,pysr
 random,rand_rand,8,operon
@@ -2555,9 +2327,7 @@ random,rand_rand,23,sindy
 random,rand_rand,25,pysr
 random,rand_rand,25,operon
 random,rand_rand,26,sindy
-random,rand_rand,27,pysr
 random,rand_rand,27,operon
-random,rand_rand,28,pysr
 random,rand_rand,28,operon
 random,rand_rand,28,sindy
 random,rand_rand,29,pysr
@@ -2566,16 +2336,13 @@ random,rand_rand,29,sindy
 random,rand_rand,31,pysr
 random,rand_rand,31,operon
 random,rand_rand,31,sindy
-random,rand_rand,32,pysr
 random,rand_rand,32,operon
 random,rand_rand,32,sindy
 random,rand_rand,32,autofeat
-random,rand_rand,33,pysr
 random,rand_rand,33,operon
 random,rand_rand,34,pysr
 random,rand_rand,34,operon
 random,rand_rand,36,sindy
-random,rand_rand,41,pysr
 random,rand_rand,41,operon
 random,rand_rand,41,sindy
 random,rand_rand,45,pysr
@@ -2598,8 +2365,6 @@ random,rand_rand,62,sindy
 random,rand_rand,63,pysr
 random,rand_rand,63,operon
 random,rand_rand,63,sindy
-random,rand_rand,64,pysr
-random,rand_rand,64,operon
 random,rand_rand,64,sindy
 random,rand_rand,65,pysr
 random,rand_rand,65,operon
@@ -2607,7 +2372,6 @@ random,rand_rand,65,sindy
 random,rand_rand,66,pysr
 random,rand_rand,66,operon
 random,rand_rand,66,sindy
-random,rand_rand,67,pysr
 random,rand_rand,67,operon
 random,rand_rand,67,sindy
 random,rand_rand,68,pysr
@@ -2616,20 +2380,14 @@ random,rand_rand,68,sindy
 random,rand_rand,69,pysr
 random,rand_rand,69,operon
 random,rand_rand,69,sindy
-random,rand_rand,73,pysr
 random,rand_rand,73,operon
-random,rand_rand,74,pysr
-random,rand_rand,74,operon
 random,rand_rand,74,sindy
 random,rand_rand,74,autofeat
-random,rand_rand,76,pysr
 random,rand_rand,76,operon
 random,rand_rand,76,sindy
-random,rand_rand,77,pysr
 random,rand_rand,77,operon
 random,rand_rand,78,pysr
 random,rand_rand,78,operon
-random,rand_rand,79,pysr
 random,rand_rand,79,operon
 random,rand_rand,79,sindy
 random,rand_rand,83,pysr
@@ -2641,8 +2399,6 @@ random,rand_rand,86,operon
 random,rand_rand,86,sindy
 random,rand_rand,87,pysr
 random,rand_rand,87,operon
-random,rand_rand,89,pysr
-random,rand_rand,89,operon
 random,rand_rand,89,sindy
 random,rand_rand,90,pysr
 random,rand_rand,90,operon
@@ -2653,15 +2409,12 @@ random,rand_rand,93,pysr
 random,rand_rand,93,operon
 random,rand_rand,95,pysr
 random,rand_rand,95,operon
-random,rand_rand,98,pysr
-random,rand_rand,98,operon
 random,rand_rand,98,sindy
 random,rand_rand,98,autofeat
 random,rand_rand,100,operon
 random,rand_rand,104,pysr
 random,rand_rand,104,operon
 random,rand_rand,110,sindy
-random,rand_rand,112,pysr
 random,rand_rand,112,operon
 random,rand_rand,112,sindy
 random,rand_rand,115,sindy
@@ -2672,7 +2425,6 @@ random,rand_rand,117,pysr
 random,rand_rand,117,operon
 random,rand_rand,117,sindy
 random,rand_rand,118,sindy
-random,rand_rand,123,pysr
 random,rand_rand,123,operon
 random,rand_rand,123,sindy
 random,rand_rand,125,pysr
@@ -2689,14 +2441,12 @@ random,rand_rand,129,autofeat
 random,rand_rand,131,pysr
 random,rand_rand,131,operon
 random,rand_rand,131,sindy
-random,rand_rand,133,pysr
 random,rand_rand,133,operon
 random,rand_rand,133,sindy
 random,rand_rand,142,pysr
 random,rand_rand,142,operon
 random,rand_rand,143,pysr
 random,rand_rand,143,operon
-random,rand_rand,144,pysr
 random,rand_rand,144,operon
 random,rand_rand,144,sindy
 random,rand_rand,149,pysr
@@ -2710,7 +2460,6 @@ random,rand_rand,163,operon
 random,rand_rand,168,sindy
 random,rand_rand,170,pysr
 random,rand_rand,170,operon
-random,rand_rand,175,pysr
 random,rand_rand,175,operon
 random,rand_rand,176,pysr
 random,rand_rand,176,operon
