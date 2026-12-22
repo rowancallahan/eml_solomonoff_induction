@@ -106,7 +106,7 @@ def g(x): return "0" if x == 0 else f"{x:.0e}".replace("e-0", "e-") if x < .001 
 def table():
     C = [json.loads(l) for l in open("results/grid_mae_cells.jsonl")]; R = [json.loads(l) for l in open("results/grid_mae.jsonl")]; ms = sorted({c["method"] for c in C}, key=lambda m: (m != "v2", m)); S = list(dict.fromkeys(c["suite"] for c in C)); D = {(c["suite"], c["method"], c["column"]): c for c in C}
     def cell(c): return f"{g(c['median_best']) + ' to ' if c['median'] > 1.2 * c.get('median_best', c['median']) + 1e-9 else ''}{g(c['median'])} ({100 * c['share_lt_01']:.0f}/{100 * c['share_gt_1']:.0f})" + (f" n={c['n']}" if c["n"] < c["n_suite"] else "") + (f" cut {c['n_cut']}" if c["n_cut"] else "")
-    def show(title, suites, f): print(f"\n**{title}**\n\n| method | " + " | ".join(s.replace("random:", "") for s in suites) + " |\n|---|" + "---|" * len(suites)); [print(f"| {m} | " + " | ".join("" if (s, m, "in") not in D else f(s, m) for s in suites) + " |") for m in ms if any((s, m, "in") in D for s in suites)]
+    def show(title, suites, f): print(f"\n**{title}**\n\n| method | " + " | ".join(s.replace("random:", "") for s in suites) + " |\n|---|" + "---|" * len(suites)); [print(f"| {m + (' (provisional)' if m == 'operon' else '')} | " + " | ".join("" if (s, m, "in") not in D else f(s, m) for s in suites) + " |") for m in ms if any((s, m, "in") in D for s in suites)]
     P = collections.defaultdict(dict)
     for r in R:
         for s in [r["suite"]] + ([f"random:{r['fam']}"] if r["fam"] else []): P[s, r["method"]][r["case"], r["seed"]] = r

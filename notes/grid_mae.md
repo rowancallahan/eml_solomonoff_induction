@@ -23,6 +23,10 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **Real data** (fixed before the run): the 28 datasets, splits and settings of `run_real.py` on paper-benchmarks (columns: in-range test rows; the upper 30% of the main input). Error against the measured y, so 0 is not reachable. 120 s per method; v2 has no budget setting, so it runs up to 900 s and a second line counts every fit over 120 s as failed. These 28 are development data.
 
+**Change during the real-data run**, before any Operon row existed: Operon's final formula is picked by BIC, not by training MSE as in `run_real.py`.
+
+**Operon cells of the ten suites are provisional.** Those runs used pyoperon's default pick, a description length that assumes a noise sd of 1 (checked in its source: `uncertainty` defaults to [1]). For targets of order 1 that favours formulas that are too simple. The runs are being redone elsewhere; until then read "v2 better than Operon" as unproven.
+
 **Status of the suites.** All of them are development data. The sealed holdout is not read; seeds >= 900,000 are refused by an assert.
 
 ## Checks

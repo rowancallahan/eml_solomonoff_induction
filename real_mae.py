@@ -17,11 +17,16 @@ def fetch():
 def gplearn(X, y):  # settings of bench_classic.run_gplearn, its own predict
     from gplearn.genetic import SymbolicRegressor; from gplearn.functions import make_function
     m = SymbolicRegressor(function_set=("add", "sub", "mul", "div", "sqrt", "log", "sin", "cos", "inv", make_function(function=lambda a: np.exp(np.clip(a, -50, 50)), name="exp", arity=1)), random_state=0, n_jobs=1).fit(X, y); return m.predict, int(m._program.length_), str(m._program)
-def bms(X, y):
-    import sympy as sp, rand_base as RB, grid_mae as GM; RB.SYM = lambda p: sp.symbols([f"x{j + 1}" for j in range(p)], real=True)  # inputs may be negative
-    e = RB.bms(X, y, 0)[0]; return GM.formula(str(e), "x1", True), int(sp.count_ops(e)), str(e)
+def bms(X, y):  # as rand_base.bms (prior file: smallest nv >= p, largest np <= 10), but p = 14..39 has files with more parameters only: then the smallest np; its own predict
+    import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
+    p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min(a[0] for a in A if a[0] >= p); A = [a for a in A if a[0] == nv]; pr = max([a for a in A if a[1] <= 10] or [min(A, key=lambda a: a[1])], key=lambda a: a[1])
+    b = BMS(pd.DataFrame(X, columns=c), pd.Series(y), variables=c, npar=min(pr[1], 10), prior_par=pr[3], seed=0, quiet=True); b.sample(max_time=120, quiet=True); t = b.mdl_model; return (lambda Z: np.asarray(t.predict(pd.DataFrame(Z, columns=c)), float)), int(t.size), str(t) + " | " + str(t.par_values)
+def operon(X, y):  # as run_real.operon, but the final formula is picked by BIC (run_real: training MSE; pyoperon default: MDL with noise sd fixed at 1)
+    from pyoperon.sklearn import SymbolicRegressor
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=10 ** 9, generations=10 ** 6, max_time=120, n_threads=1, random_state=0, model_selection_criterion="bayesian_information_criterion").fit(X, y)
+    return o.predict, int(o.model_.Length), o.get_model_string(o.model_, 12)
 def one(name, m):
-    import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); f = dict(gplearn=gplearn, bms=bms)[m] if m in ("gplearn", "bms") else getattr(R, m)
+    import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); f = dict(gplearn=gplearn, bms=bms, operon=operon)[m] if m in ("gplearn", "bms", "operon") else getattr(R, m)
     t = time.time(); pr, size, eq = f(X[tr], y[tr]); secs = time.time() - t; out = dict(p=X.shape[1], main=int(j), n_train=len(tr), n_in=len(te), n_ex=len(ex), secs=round(secs, 1), size=size, status="ok", eq=eq)
     for c, i in (("in_", te), ("ex", ex)):
         q = np.broadcast_to(np.asarray(pr(X[i]), float), len(i)); ok = np.isfinite(q).all(); mae = np.abs(q - y[i]).mean(); base = np.abs(y[i] - np.median(y[tr])).mean(); assert base > 0; out |= {c: float(mae / base) if ok else 1., "mae_" + c.strip("_"): float(mae) if ok else None, "base_" + c.strip("_"): float(base), "r2_" + c.strip("_"): R.r2(y[i], q) if ok else None}
