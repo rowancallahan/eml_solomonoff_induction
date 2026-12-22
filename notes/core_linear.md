@@ -3,7 +3,7 @@
 Benchmark `core_linear.py`, tables `core_linear_report.py`, method `linear.py` + `graph_eml.fast`. Results: `results/core_linear_*.jsonl`.
 
 ## Benchmark
-69 cells (n 50-1000, p 5-5000, 0-40 nonzero coefficients or dense, SNR .5-20 as a variance ratio, independent / AR(1) / near-duplicate inputs, equal or decade-spread coefficients, normal / t3 / unequal-variance noise). Development seeds 700,000-700,684, 5 per cell; fresh seeds 710,000-710,682, 3 per cell.
+69 cells (n 50-1000, p 5-5000, 0-40 nonzero coefficients or dense, SNR .5-20 as a variance ratio, independent / AR(1) / near-duplicate inputs, equal or decade-spread coefficients, normal / t3 / unequal-variance noise). Development seeds 700,000-700,684, 5 per cell; fresh seeds 710,000-710,684, 5 per cell.
 Baselines: OLS (p < n), ridge, lasso, elastic net (all CV), lasso + OLS, susieR 0.12.35 (L = min(50, p)), oracle OLS. "Best baseline" = the lowest cell mean, so the comparison is against a method picked with hindsight for each cell.
 Not run: BoomSpikeSlab (CRAN blocked here, the PyPI source build failed), horseshoe (no quick reference package), TabPFN (earlier fits at p >= 100 took about 10 minutes each; no CPU torch here).
 
@@ -26,12 +26,43 @@ No baseline is called anywhere.
 - SMC against enumeration of all 2^9 subsets: log Z within .1, inclusion within .05.
 - Graph model: 236 random fast neighbour scores = exact scores after the prior change.
 
-RESULTS_HERE
+## Fresh seeds (69 cells x 5, code frozen at 93ed91d, rule fixed before the first row was read)
+Against v2 at 0de6748 (the faster version), same harness and time budget; memory limit 5 GB per fit for v2, 8 GB for the new code. Full table at the end.
+
+| | new | v2 |
+|---|---|---|
+| error, geometric mean over 69 cells (1 = best baseline of the cell) | .965 | 1.107 |
+| cells within 10% / 25% | 47 / 59 | 36 / 47 |
+| worst cell | 1.62 | 3.29 |
+| s <= 5, p > n (149 runs): error; exact | .925; 51% | .951; 62% |
+| s <= 5, p <= n (35-40 runs): error; exact | 1.074; 80% | .971; 89% |
+| s >= 10 (115): error | .959 | 1.232 |
+| dense truths (40): error | 1.002 | 1.704 |
+| runs without an answer | 1 of 345 | 0 of 345 |
+
+- **The gain is in many terms and dense truths:** error ratio new / v2 .78 [.68, .86] and .55 [.42, .70] (95% bootstrap over cells and runs).
+- **With few terms there is no gain over v2.** Error ratio 1.00 [.88, 1.12] (p > n: .97 [.83, 1.14]; p <= n: 1.09 [1.01, 1.20], worse). Exact recovery is lower: 109 against 128 of 189 runs, 8 gained and 27 lost (sign test p = .002). In 21 of the 27 the answer is dense, mostly with P(dense) between .5 and .67; in 6 it has extra terms.
+- Within few terms it trades: far better at n = 50, p >= 500 or SNR 2 (.34 to .5 of v2's error), worse at n = 100, p = 500, SNR 5 (1.2 to 1.4; unequal variance 2.56).
+- The missing run (710242, unequal variance) is a failure of the new code: a spurious ln root that is not finite at 3 of 2,000 test points. v2 answers it at 1.04 times the best baseline. That seed is left out of both columns.
+
+### Tried after reading the fresh seeds: dense = size p (not adopted)
+"A weight on every input" is size k = p, so the switch would cost its prior mass, 1 / (p + 1)^2, instead of 1 bit. Refit of all 140 development runs (`results/core_linear_dense_as_size_p_dev.jsonl`). Criterion set beforehand: s <= 5 exact at least v2's (53 against 54 of 76: failed by one run), error within 3% of v2 (.978), s >= 10 and dense truths at least 10% below v2 (.724).
+It removes the dense answers for few terms (16% to 0) and costs dense truths (error .998 to 1.136) and s >= 10 (.953 to 1.017). The runs v2 still wins are sparse with 1-2 extra terms: the size prior charges less per term than v2 did. Development is a weak test here: the 1-bit version is only 2 exact runs behind v2 there, 19 of 189 on the fresh seeds. A scan of 0-8 extra bits on stored development states had been looked at before (50 to 53 exact of 79, v2 54).
+
+## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
+| mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
+|---|---|---|---|---|---|---|---|
+| in range | .570 / .579 | .616 / .660 | .704 / .716 | .715 / .719 | .735 / .725 | .470 / .423 | .561 / .581 |
+| extrapolation | 8.69 / .597 | 1.21 / .702 | 1.38 / .670 | .79 / .668 | .73 / .676 | .54 / .533 | .64 / .608 |
+
+14 linear and 14 non-linear answers. In range against v2: 7 sets more than 5% better, 1 worse (auto_mpg). The extrapolation mean is ruined by two exp-output equations with non-linear roots: uci_yacht (212.6; v2 2.07) and house_16H (8.1; v2 .74). They come from the non-linear search, not from the linear part. Yacht: -70.3 / (.234 + x2 - x6) and -78.5 ln(x2 - x6) cancel in range and not outside it; both are finite on the training box, so a finiteness condition does not reject them. House_16H: the plain term 27.5 x10 under exp, at up to 15 times the training range. v2 is an earlier version here, so part of the difference is the speed merge.
+
+HARM_HERE
 
 ## Limits
 - Non-linear graphs still use g = N and have no dense term, so a law plus many small linear effects is not covered. Lognormal and Poisson noise skip the linear object.
 - The size prior was chosen among 7 by reweighting development runs. Geometric(1/2) was slightly better with few terms and much worse with many (n = 200, p = 1000, s = 20, AR .9: .57 against .33 for the one used; lasso .35).
-- With few strong terms the averaged equation is 10-25% above the best baseline on the noiseless mean, because it keeps a little weight on extra inputs; against noisy y this is about 1%.
+- With few terms and p <= n both reports are about 7% above the best baseline and about 9% above v2: the dense switch costs only 1 bit, and an extra term costs less than in v2.
 - n = 200, p = 500, s = 40: still behind lasso; the sampler has not fully equilibrated there.
 - The deep move's table cache is unchanged, so a non-linear truth at p >= 500 can still run out of memory.
 
@@ -45,6 +76,7 @@ The rule changed five times, always on development seeds; no row of the frozen f
 4. Back to P > 1/2 (error first) was asked for, but never adopted: every cut on inclusion probabilities fails with near-copies, which share the probability, so that no copy passes (error 2.6 times the best baseline).
 5. MAP subset alone: repairs near-copies, but is empty whenever only the dense term explains y (s >= 10: 1.255; AR .9: 1.313).
 6. MAP of the whole model: adopted. Criterion set beforehand: within 5% of P > 1/2 in every group. It is better in all of them.
+7. Two steps (first dense or not by P(dense) > 1/2, then the best state in that class), tried on 134 development runs after the fresh run had been read, and not adopted: no group gets more than 5% worse (s <= 5: .927 against .941), but exact recovery for s <= 5 stays at 52 of 76, and the criterion set beforehand asked for more.
 
 The price: with 10 or more true terms it is usually a dense equation (83% of runs), and in 14% of the runs with s <= 5. "Extra terms" count all p inputs then.
 
@@ -120,3 +152,64 @@ Near-copies, all 5 development seeds:
 | near-copies | 10 | v2 | 1.183 | 1/2 | 2/2 | 9.2 | 5.30 | 18.60 | 0% | 0 |  |
 | near-copies | 10 | susieR | 1.131 | 1/2 | 2/2 | 6.2 | 3.30 | 19.60 | 0% | 0 |  |
 | near-copies | 10 | lasso | 1.293 | 1/2 | 2/2 | 64.3 | 55.40 | 13.60 | 0% | 0 |  |
+
+Fresh seeds, all 5 per cell (344 runs):
+
+| truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | terms | extra terms | missed terms | exact | empty | dense, terms when sparse |
+|---|---|---|---|---|---|---|---|---|---|
+| few (s <= 5) | 184 | ONE equation (MAP model) | 0.952 | 21/37 | 36/37 | 249.5 | 246.01 | 0.38 | 57% | 9 | 24%, 3.7 |
+| few (s <= 5) | 184 | averaged | 0.950 | 23/37 | 37/37 | 756.0 | 752.07 | 0.00 | 0% | 0 |  |
+| few (s <= 5) | 184 | P > 1/2 | 0.976 | 26/37 | 34/37 | 3.3 | 0.17 | 0.74 | 64% | 24 |  |
+| few (s <= 5) | 184 | P > 3/4 | 1.082 | 25/37 | 30/37 | 3.1 | 0.05 | 0.91 | 64% | 30 |  |
+| few (s <= 5) | 184 | v2 | 0.954 | 28/37 | 33/37 | 3.1 | 0.14 | 0.94 | 67% | 29 |  |
+| few (s <= 5) | 184 | susieR | 1.022 | 32/37 | 36/37 | 3.0 | 0.14 | 1.05 | 64% | 30 |  |
+| few (s <= 5) | 184 | lasso | 1.688 | 11/37 | 28/37 | 22.7 | 19.18 | 0.37 | 1% | 5 |  |
+| few, p > n | 149 | ONE equation (MAP model) | 0.925 | 17/30 | 29/30 | 305.3 | 301.81 | 0.46 | 51% | 9 | 28%, 3.6 |
+| few, p > n | 149 | averaged | 0.924 | 18/30 | 30/30 | 899.3 | 895.40 | 0.00 | 0% | 0 |  |
+| few, p > n | 149 | P > 1/2 | 0.963 | 21/30 | 27/30 | 3.2 | 0.15 | 0.89 | 60% | 24 |  |
+| few, p > n | 149 | P > 3/4 | 1.071 | 20/30 | 24/30 | 2.9 | 0.04 | 1.08 | 59% | 30 |  |
+| few, p > n | 149 | v2 | 0.951 | 21/30 | 26/30 | 2.9 | 0.14 | 1.13 | 62% | 29 |  |
+| few, p > n | 149 | susieR | 1.027 | 25/30 | 29/30 | 2.8 | 0.14 | 1.26 | 58% | 30 |  |
+| few, p > n | 149 | lasso | 1.625 | 11/30 | 22/30 | 24.9 | 21.41 | 0.46 | 1% | 5 |  |
+| few, p <= n | 35 | ONE equation (MAP model) | 1.074 | 4/7 | 7/7 | 12.2 | 8.43 | 0.06 | 80% | 0 | 9%, 4.0 |
+| few, p <= n | 35 | averaged | 1.070 | 5/7 | 7/7 | 145.7 | 141.86 | 0.00 | 0% | 0 |  |
+| few, p <= n | 35 | P > 1/2 | 1.036 | 5/7 | 7/7 | 4.0 | 0.26 | 0.11 | 77% | 0 |  |
+| few, p <= n | 35 | P > 3/4 | 1.131 | 5/7 | 6/7 | 3.8 | 0.11 | 0.20 | 83% | 0 |  |
+| few, p <= n | 35 | v2 | 0.971 | 7/7 | 7/7 | 3.8 | 0.11 | 0.14 | 89% | 0 |  |
+| few, p <= n | 35 | susieR | 1.000 | 7/7 | 7/7 | 3.8 | 0.11 | 0.17 | 89% | 0 |  |
+| few, p <= n | 35 | lasso | 1.986 | 0/7 | 6/7 | 13.6 | 9.71 | 0.00 | 0% | 0 |  |
+| many (s >= 10) | 115 | ONE equation (MAP model) | 0.959 | 18/23 | 20/23 | 606.1 | 584.14 | 1.94 | 9% | 11 | 76%, 14.4 |
+| many (s >= 10) | 115 | averaged | 0.919 | 21/23 | 22/23 | 937.6 | 913.83 | 0.10 | 0% | 0 |  |
+| many (s >= 10) | 115 | P > 1/2 | 1.208 | 9/23 | 12/23 | 6.6 | 1.17 | 18.45 | 5% | 69 |  |
+| many (s >= 10) | 115 | P > 3/4 | 1.261 | 8/23 | 11/23 | 5.0 | 0.42 | 19.36 | 9% | 73 |  |
+| many (s >= 10) | 115 | v2 | 1.232 | 6/23 | 11/23 | 4.7 | 0.80 | 20.03 | 10% | 66 |  |
+| many (s >= 10) | 115 | susieR | 1.333 | 5/23 | 11/23 | 1.8 | 0.47 | 22.57 | 0% | 58 |  |
+| many (s >= 10) | 115 | lasso | 1.030 | 21/23 | 23/23 | 56.5 | 43.10 | 10.51 | 0% | 6 |  |
+| dense | 40 | ONE equation (MAP model) | 1.002 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% | 0 | 100% |
+| dense | 40 | averaged | 1.015 | 8/8 | 8/8 | 55.6 | 0.00 | 0.00 | 100% | 0 |  |
+| dense | 40 | P > 1/2 | 1.308 | 3/8 | 4/8 | 15.6 | 0.00 | 40.00 | 38% | 25 |  |
+| dense | 40 | P > 3/4 | 1.308 | 3/8 | 4/8 | 15.6 | 0.00 | 40.00 | 38% | 25 |  |
+| dense | 40 | v2 | 1.704 | 1/8 | 2/8 | 0.8 | 0.00 | 54.85 | 12% | 31 |  |
+| dense | 40 | susieR | 1.434 | 1/8 | 5/8 | 0.8 | 0.00 | 54.83 | 12% | 29 |  |
+| dense | 40 | lasso | 1.147 | 3/8 | 7/8 | 34.0 | 0.00 | 21.57 | 48% | 3 |  |
+| null | 5 | ONE equation (MAP model) | 1.359 | 0/1 | 1/1 | 100.0 | 100.00 | 0.00 | 80% | 4 | 20%, 0.0 |
+| null | 5 | averaged | 1.334 | 0/1 | 1/1 | 500.0 | 500.00 | 0.00 | 0% | 0 |  |
+| null | 5 | P > 1/2 | 0.730 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 5 |  |
+| null | 5 | P > 3/4 | 0.730 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 5 |  |
+| null | 5 | v2 | 0.730 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 5 |  |
+| null | 5 | susieR | 1.000 | 1/1 | 1/1 | 0.0 | 0.00 | 0.00 | 100% | 5 |  |
+| null | 5 | lasso | 1.501 | 0/1 | 1/1 | 4.6 | 4.60 | 0.00 | 40% | 2 |  |
+| near-copies | 10 | ONE equation (MAP model) | 1.115 | 1/2 | 2/2 | 502.5 | 481.20 | 1.20 | 0% | 0 | 50%, 5.0 |
+| near-copies | 10 | averaged | 0.969 | 2/2 | 2/2 | 632.9 | 611.60 | 1.20 | 0% | 0 |  |
+| near-copies | 10 | P > 1/2 | 2.841 | 0/2 | 1/2 | 9.5 | 5.50 | 18.50 | 0% | 0 |  |
+| near-copies | 10 | P > 3/4 | 4.112 | 0/2 | 0/2 | 2.9 | 1.50 | 21.10 | 0% | 3 |  |
+| near-copies | 10 | v2 | 1.271 | 0/2 | 2/2 | 9.4 | 6.30 | 19.40 | 0% | 0 |  |
+| near-copies | 10 | susieR | 1.132 | 1/2 | 2/2 | 6.3 | 3.90 | 20.10 | 0% | 0 |  |
+| near-copies | 10 | lasso | 1.373 | 1/2 | 1/2 | 55.2 | 47.20 | 14.50 | 0% | 0 |  |
+| AR .9 | 95 | ONE equation (MAP model) | 0.969 | 13/19 | 18/19 | 645.3 | 633.88 | 0.76 | 28% | 4 | 61%, 2.9 |
+| AR .9 | 95 | averaged | 0.953 | 16/19 | 19/19 | 1015.8 | 1003.58 | 0.00 | 0% | 0 |  |
+| AR .9 | 95 | P > 1/2 | 1.249 | 8/19 | 10/19 | 2.9 | 0.62 | 9.92 | 29% | 43 |  |
+| AR .9 | 95 | P > 3/4 | 1.546 | 4/19 | 7/19 | 2.1 | 0.25 | 10.40 | 25% | 45 |  |
+| AR .9 | 95 | v2 | 1.179 | 8/19 | 12/19 | 2.8 | 0.56 | 9.93 | 32% | 27 |  |
+| AR .9 | 95 | susieR | 1.136 | 10/19 | 15/19 | 2.4 | 0.41 | 10.22 | 28% | 26 |  |
+| AR .9 | 95 | lasso | 1.222 | 11/19 | 18/19 | 34.6 | 28.28 | 5.86 | 0% | 3 |  |
