@@ -77,8 +77,8 @@ def grow(m, rng, P, R, drop=15.):
         Bk.append(b); Ik.append(inc); top = {g: max(top[g], zg[g]) for g in Ps}; Ps = {g: x for g, x in Ps.items() if zg[g] > top[g] - drop and (zg[g] > max(lz) - drop or zg[g] > top[g] - 5)}  # a path ends when it is far below its own maximum, or falling and negligible
         if not Ps: break
     return np.array(lz), np.array(Bk), np.array(Ik), out
-def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add / delete / swap (Barker weights), the scale redrawn every 5 steps -> last state, (mean beta, inclusion, p(k))
-    b, inc, pk, p = np.zeros(m.p), np.zeros(m.p + 1), np.zeros(m.p + 1), m.p; wt = lambda h, S: (lambda n, lp: (w := -np.logaddexp(0, lp - n), logsumexp(w), lp))(*m.nbr(h, S)); cur = wt(h, S)
+def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add / delete / swap (Barker weights), the scale redrawn every 5 steps -> last state, (mean beta, inclusion, p(k)), every 5th state
+    dr = []; b, inc, pk, p = np.zeros(m.p), np.zeros(m.p + 1), np.zeros(m.p + 1), m.p; wt = lambda h, S: (lambda n, lp: (w := -np.logaddexp(0, lp - n), logsumexp(w), lp))(*m.nbr(h, S)); cur = wt(h, S)
     for t in range(T):
         if t % 5 == 0: q = m.post(S); g = divmod(int(rng.choice(q.size, p=np.exp(q - logsumexp(q)).ravel())), len(TAU)); cur = cur if g == h else wt(g, S); h = g
         w, z, lp = cur; k = len(S); i = min(int(np.searchsorted(np.cumsum(np.exp(w - z)), rng.random())), len(w) - 1); j, o = (i, None) if i < p else (None, i - p) if i < p + k else ((i - p - k) % p, (i - p - k) // p)
@@ -86,8 +86,8 @@ def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add 
         if np.isfinite(w[i]) and n < m.N - 3:
             new = wt(h, V); back = p + n - 1 if o is None else S[o] if j is None else p + n + (n - 1) * p + S[o]
             if np.log(rng.random()) < new[2] - lp + new[0][back] - new[1] - w[i] + z: S, cur = V, new
-        b += m.coef(h, S) / T; inc[slice(p) if h[0] and p <= min(m.N // 3, 100) else S] += 1 / T; inc[-1] += (h[0] > 0) / T; pk[len(S)] += 1 / T
-    return h, S, (b, inc, pk)
+        b += m.coef(h, S) / T; inc[slice(p) if h[0] and p <= min(m.N // 3, 100) else S] += 1 / T; inc[-1] += (h[0] > 0) / T; pk[len(S)] += 1 / T; t % 5 == 4 and dr.append((h, tuple(S)))
+    return h, S, (b, inc, pk), dr
 def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
     """Two independent SMC runs, pooled with weights Z. If their predictions differ by more than tol x noise sd: M chains started from the pooled weighted samples, T steps at a time, until the means of
     the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip: P(j in S | y), where the dense term counts as S = all inputs if that is a reachable state (p <= K:
@@ -95,11 +95,30 @@ def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
     m = Linear(X, y); Z = (X - m.mu) / m.sd; rng = np.random.default_rng((seed, 2)); runs = [grow(m, np.random.default_rng((seed, r)), P, R) for r in range(2)]; w = np.array([logsumexp(r[0]) for r in runs]); logZ, steps = logsumexp(w) - np.log(2), 0
     q = [np.exp(r[0] - logsumexp(r[0])) for r in runs]; E = [(a @ r[1], a @ r[2], np.pad(a, (0, m.p + 1 - len(a)))) for a, r in zip(q, runs)]; w = np.exp(w - logsumexp(w))
     def summary(E, w, F): res = y - m.ym - Z @ sum(a * e[0] for a, e in zip(w, E)); d = Z @ F / 2; return np.sqrt(d @ d / max(res @ res, 1e-12))
-    gap = summary(E, w, E[0][0] - E[1][0])
+    gap = summary(E, w, E[0][0] - E[1][0]); draws = [(np.exp(np.log(v) + o[0] - logsumexp(r[0])), o[1], tuple(o[2])) for v, r in zip(w, runs) for o in r[3]]
     if gap > tol:
-        out = [o for r in runs for o in r[3]]; v = np.array([o[0] for o in out]); at = np.searchsorted(np.cumsum(np.exp(v - logsumexp(v))), (np.arange(M) + rng.random()) / M).clip(0, len(v) - 1); C = [[*out[a][1:], 0.] for a in at]
+        out = [o for r in runs for o in r[3]]; v = np.array([o[0] for o in out]); at = np.searchsorted(np.cumsum(np.exp(v - logsumexp(v))), (np.arange(M) + rng.random()) / M).clip(0, len(v) - 1); C = [[*out[a][1:], 0.] for a in at]; ds = []
         while gap > tol and M * (steps + T) * max(m.p, 1000) <= work:
-            for c in C: h, S, new = chain(m, rng, *c[:2], T); c[:] = [h, S, [(steps * a + T * b) / (steps + T) for a, b in zip(c[2] or [0., 0., 0.], new)]]
+            for c in C: h, S, new, dr = chain(m, rng, *c[:2], T); ds += dr; c[:] = [h, S, [(steps * a + T * b) / (steps + T) for a, b in zip(c[2] or [0., 0., 0.], new)]]
             steps += T; E, w = [c[2] for c in C], np.ones(M) / M; gap = summary(E, w, np.mean([e[0] for e in E[::2]], 0) - np.mean([e[0] for e in E[1::2]], 0))
+    if steps: draws = [(1 / len(ds), h, S) for h, S in ds]
     beta, pip, pk = (sum(a * e[c] for a, e in zip(w, E)) for c in range(3)); (S, q), b = max(m.seen.items(), key=lambda t: t[1].max()), beta / m.sd
-    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip[:-1], dense=pip[-1], support=np.flatnonzero(pip[:-1] > .75), S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, m=m)
+    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip[:-1], dense=pip[-1], support=np.flatnonzero(pip[:-1] > .75), S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, draws=draws, m=m)
+def fit_var(f, n=200):
+    """Posterior variance of the centred fit, averaged over the rows: the mean over draws of |fit_draw - fit_mean|^2 / N = the spread of the draws' conditional means + the conditional variances s2 tr(I - V^-1) / N."""
+    m = f["m"]; w = np.array([d[0] for d in f["draws"]]); at = np.searchsorted(np.cumsum(w) / w.sum(), (np.arange(n) + .5) / n); mean = f["beta"] * m.sd; A = m.L[0][0]; v, memo = 0., {}  # A = Q'Z: |Z b| = |A b|
+    for i in at:
+        (l, t), S = f["draws"][i][1:]; key = (l, t, tuple(sorted(S)))
+        if key not in memo:
+            B, xy, _, zz, *_ = m.L[l]; BS = B[:, list(S)]; Ai = np.linalg.inv(BS.T @ BS + np.eye(len(S)) / TAU[t]); w2 = 1 / (1 + m.lam[l] * m.d); s2 = (zz - xy[list(S)] @ Ai @ xy[list(S)]) / (m.N - 3)
+            tr = len(w2) - w2.sum() + np.sum((BS.T @ (w2[:, None] * BS)) * Ai); memo[key] = (np.sum((A @ (m.coef((l, t), list(S)) - mean)) ** 2) + s2 * tr) / m.N
+        v += memo[key] / n
+    return v
+def decouple(f):
+    """The smallest equation the posterior cannot tell from its mean (after Hahn and Carvalho 2015): forward selection on the posterior mean fit mu, coefficients = projection of mu on the support, stop at the
+    first size with |fit_S - mu|^2 / N <= fit_var. -> (intercept, beta, support, fit_var)"""
+    m = f["m"]; A = m.L[0][0]; mu = A @ (f["beta"] * m.sd); v = fit_var(f); S, r, Q = [], mu.copy(), np.zeros((len(mu), 0)); g = (A * A).sum(0)
+    while r @ r / m.N > v:
+        d = g - ((Q.T @ A) ** 2).sum(0); c = np.where(d > 1e-8 * g.max(), (A.T @ r) ** 2 / np.maximum(d, 1e-300), -1.); c[S] = -1.; j = int(np.argmax(c)); assert c[j] > 0, (len(S), r @ r / m.N, v)
+        q = A[:, j] - Q @ (Q.T @ A[:, j]); q = q - Q @ (Q.T @ q); q /= np.linalg.norm(q); Q = np.c_[Q, q]; r = r - q * (q @ r); S.append(j)
+    b = np.zeros(m.p); b[S] = np.linalg.lstsq(A[:, S], mu, rcond=None)[0] if S else 0.; b /= m.sd; return m.ym - m.mu @ b, b, np.sort(S).astype(int), v
