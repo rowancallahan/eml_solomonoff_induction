@@ -49,8 +49,8 @@ def one(s, c, k, B, mode):  # runs with cwd = WT/new
     if mode.startswith("single:"): d = U.fit1(X, y, mode[7:], **kw)
     elif s == "linreg": d = U.fit1(X, y, noise, **kw)
     else: d = U.fit(X, y, noise, **kw)[1]
-    raw = time.time() - t; st = d["st"]; out = {}; A = IC.answers(d["m"], st); F = IC.fields(A, X.shape[1])  # printed before the grading, which may be cut
-    print("ROW " + json.dumps(dict(secs=raw, key=U.key(st), constants=st.v.tolist(), expr=F["eq"]) | F), flush=True); rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+    raw = time.time() - t; st = d["st"]; out = {}; F = IC.fields(dict(eq=st), X.shape[1])  # printed before the intercept test and the grading, which may be cut
+    print("ROW " + json.dumps(dict(secs=raw, key=U.key(st), constants=st.v.tolist(), expr=F["eq"]) | F), flush=True); A = IC.answers(d["m"], st); F = IC.fields(A, X.shape[1]); print("ROW " + json.dumps(F), flush=True); rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
     for n, p in zip(("in", "ex"), pts):
         if p is None: continue
         Z, f = p; pr = U.pred(st, Z); bad = not np.isfinite(pr).all()
