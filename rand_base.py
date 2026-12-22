@@ -1,4 +1,4 @@
-"""Baselines on the draws v2 has rows for. usage: SHARD=k/n python rand_base.py METHOD (pysr | operon | bms) > OUT.jsonl     (python rand_base.py subset: print the draws)
+"""Baselines on the draws v2 has rows for. usage: SHARD=k/n python rand_base.py METHOD (pysr | operon | bms) [one_* cell of rand_like] > OUT.jsonl     (python rand_base.py subset: print the draws)
 Subset: well-specified draws of results/rand_{rand,classic}.jsonl, the first 17 of each function family in seed order (v2 overruns included).  BUDGET s wall per draw, 1 thread.
 Same criterion as v2 (bench_unified.check + the root count): the selected formula, with every float, one coefficient per additive term and an intercept refit to the noiseless f on Xt, matches to 1e-6;
 no refit term ~ 0; sim_rand: no more additive terms than the truth (the fewer of the raw and the expanded formula).  front_strict: any member of the PySR Pareto front passes.
@@ -36,12 +36,14 @@ def score(e, D):  # -> strict, max rel. error after the refit, number of additiv
     s = np.abs(f).max(); res = lambda v: np.nan_to_num((v[0] + v[1:1 + m] @ F(v[1 + m:]) - f) / s, nan=1e3, posinf=1e3, neginf=-1e3); v = np.r_[lin(A), k0]
     if len(k0): v = least_squares(res, v, method="lm", xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=4000).x
     err = float(np.abs(res(v)).max()); sz = np.abs(v[1:1 + m]) * F(v[1 + m:]).std(1) / f.std(); return bool(err < 1e-6 and sz.min() > 1e-6), err, n
+def like(cell, i): import rand_like as L; X, y, Xt, ft, _, me, _ = L.cell(cell, i); return dict(X=X, y=y, Xt=Xt, ft=ft, terms=me["terms"], truth=" + ".join(me["terms"]), meta=dict(seed=i, fam="law"))
 def nroots(D): return np.inf if D["meta"]["fam"] == "law" else len(D["terms"])
 if __name__ == "__main__":
     S = subset(); np.seterr(all="ignore")
     if sys.argv[1] == "subset": print(collections.Counter(r["fam"] for r in S), [(r["suite"], r["seed"]) for r in S]); sys.exit()
     import bench_rand as BR
     from bench_unified import shard, emit
+    if len(sys.argv) > 2: S = [dict(suite=sys.argv[2], seed=i) for i in range(40)]  # a one_* cell of rand_like.py (40 laws) instead of the subset
     for r in shard(S):
-        D = (BR.sim_rand if r["suite"] == "rand_rand" else BR.rand_classic)(r["seed"]); assert D["truth"] == r["truth"]; t = time.time(); E = globals()[sys.argv[1]](D["X"], D["y"], r["seed"]); secs = time.time() - t; Q = [score(e, D) for e in E]
+        D = like(r["suite"], r["seed"]) if len(sys.argv) > 2 else (BR.sim_rand if r["suite"] == "rand_rand" else BR.rand_classic)(r["seed"]); assert D["truth"] == r.get("truth", D["truth"]); t = time.time(); E = globals()[sys.argv[1]](D["X"], D["y"], r["seed"]); secs = time.time() - t; Q = [score(e, D) for e in E]
         ok = [q[0] and q[2] <= nroots(D) for q in Q]; emit(dict(D["meta"], suite=r["suite"], method=sys.argv[1], budget=BUDGET, secs=round(secs, 1), strict=ok[0], front_strict=any(ok), numeric=bool(Q[0][1] is not None and Q[0][1] < .01), maxerr=Q[0][1], n_terms=Q[0][2], expr=str(E[0])[:400], truth=D["truth"]))

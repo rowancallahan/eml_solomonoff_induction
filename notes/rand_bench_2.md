@@ -40,7 +40,7 @@ One condition changed at a time (original constants, 40 laws, 5% noise, N = 300,
 | 7 distractors | 32 (1 timeout) | 3 | 1 |
 | sd(f)/sd(noise) = 10 | 35 | 0 | 1 |
 
-(a) Not a random sample of the suite: the run was cut short, and the rest of the queue kept only laws whose constants the jitter really changes. (b) 13 laws x 2 noise levels x 3 seeds, constants x exp(U(-.7, .7)). Losses: logistic 2, allometric 2 (at least one has exponent .99, close to a straight line), Haldane 1, competitive 1, Hill n = 3 1. Monod, Hill n = 2, Michaelis-Menten 18/18.
+(a) Not a random sample of the suite: the run was cut short, and the rest of the queue kept only laws whose constants the jitter really changes. (b) 13 laws x 2 noise levels x 3 seeds, constants x exp(U(-.7, .7)). Losses: logistic 2, allometric 2 (both with exponent .99, almost a straight line), Haldane 1, competitive 1, Hill n = 3 1. Monod, Hill n = 2, Michaelis-Menten 18/18.
 
 **Reading.**
 - Overfitting to the constants is small: 61 -> 55 of 78 with every inner constant redrawn (7 lost, 1 gained; two-sided sign test p = .07). A small loss is not excluded.
@@ -69,7 +69,7 @@ criterion = right structure, rejected by the scorer | search = truth lp > MAP lp
 
 - **Criterion misses are a scoring bug, not tolerance.** All 8 are mult_log: `c x2^2 x3^.5` counted as one term, but v2's log form `exp: ln(x2) + ln(x3)` has two roots, so it could never pass. Fixed in `bench_rand.py` (`nroots`). Corrected part-1 counts: mult_log 13 -> 24/66, sim_rand 86 -> 97/300, well-specified sim_rand 63 -> 71/172. rand_classic is unchanged (laws have no root count). No miss in any family is right structure with constants outside tolerance.
 - **Search: 26 of the 118 real misses (22%)**, 20 of them classic laws. In 2 of the 26 the truth only wins from its true constants, i.e. the fixed starts fail.
-- **Target: 92 of 118 (78%).** v2's own posterior prefers another formula, so more search cannot help. In 69 of the 92 the truth fits better, by a median of about 1 nat (law, rational) while costing 7-10 bits more. These data do not pay for the true formula under this prior.
+- **Target: 92 of 118 (78%).** v2's own posterior prefers another formula, so more search cannot help. In 69 of the 92 the truth fits better, by a median of 1.7 nats, but costs a median of 9.6 bits more. These data do not pay for the true formula under this prior.
 - rational is the clearest case: 0 search misses, 25 target misses, 14 of the 25 already within 1% of f. A saturating term next to linear terms is replaced by a cheaper curve.
 - Monod: 3 likelihood misses at N = 50 or SNR <= 10. Planck: 3 prior, 1 search. Haldane: one of each. Hill: 2 likelihood. Too few to say more.
 - Added linear term (one_term cell, 29 misses): 5 search, 13 prior, 11 likelihood. SNR 2 (21 misses): 11 search. Low SNR also hurts the search, not only the evidence (`results/rand_like_diag.jsonl`).
