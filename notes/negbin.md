@@ -45,3 +45,6 @@ Paired fits (`nb2_ab.py`, `results/nb2_ab_report.txt`); seeds and marks committe
 The whole Poisson error difference is one draw, 3712: the Poisson family was chosen, but with half the budget its search hit the deadline and returned a worse equation (err .002 -> .50);
 on the other 39 the two arms have the same mean err. So the cost here is the split budget, not the likelihood. The marks were fixed before the run and are not changed.
 Lines: model.py +41 -8, infer.py +4 -4, bench_unified.py +2 -2 (plus the deadline line).
+
+**Kept as an option only:** `notes/patches/negbin2.patch`, the two-family version on search-additive ae82c5c (`git apply`). Off unless noise="negbin". With it off, 16 unbudgeted fits
+(poisson, sim_rand, classic, linreg, linear_only) print the same key, lp, logZ, states scored and leading constants as the unpatched head. The measurements above are on f258d6a, not on this head.
