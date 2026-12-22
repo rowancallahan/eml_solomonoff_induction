@@ -236,6 +236,32 @@ p > n (`tools_speed/big_p.py`, c1678ad, max_gb 6, `results/speed/bigp/`): no fai
 | 1 + x4 - x8 + 1.5 exp(.8 x12), n 200, p 500 | right terms | .0033 | .065 |
 | same, p 1000 | right terms | .0068 | .090 |
 
+p = 1000 series, combined version d0c08b9 (`tools_speed/p1000.py`, X ~ U(.5, 3), SNR 5, seeds 760,000-760,009, budget 600 reference s, 4 at a time):
+no failure, no non-finite answer, at most 529 MB, every run stops on its own within 63 reference s. Exact: N = 100: 0 of 10 (mean MSE .148, MAE .346); N = 200: 2 of 10 (.056, .212).
+| truth | N | exact | MSE | MAE | ref s | answer |
+|---|---|---|---|---|---|---|
+| 1 + x4 - x8 + 2 x12 x20 | 100 | no | 0.058 | 0.248 | 14 | mul(x12, x20) + x8 |
+| 1 + x4 - x8 + 2 x12 x20 | 200 | no | 0.033 | 0.203 | 4 | mul(x12, x20) + x8 |
+| x4 + x8 - x30 + 3 x12 / x20 | 100 | no | 0.256 | 0.542 | 17 | exp: x12 + x20 |
+| x4 + x8 - x30 + 3 x12 / x20 | 200 | no | 0.241 | 0.537 | 40 | exp: x12 + x20 |
+| 1 + x4 - x8 + 1.5 exp(.8 x12) | 100 | no | 0.062 | 0.251 | 2 | exp: x12 |
+| 1 + x4 - x8 + 1.5 exp(.8 x12) | 200 | no | 0.063 | 0.251 | 12 | exp: x12 |
+| x4 - x8 + 4 sqrt(x12) | 100 | no | 0.012 | 0.108 | 16 | x12 + x4 + x8 |
+| x4 - x8 + 4 sqrt(x12) | 200 | no | 0.014 | 0.116 | 36 | x12 + x4 + x8 |
+| x4 + x8 + 2 sin(2 x12) | 100 | no | 0.430 | 0.650 | 3 | exp: x12 |
+| x4 + x8 + 2 sin(2 x12) | 200 | yes | 0.002 | 0.047 | 48 | sin(c*x12) + x4 + x8 |
+| x4 - x8 + x12 x20 x33 | 100 | no | 0.115 | 0.373 | 12 | exp: mul(x20, x33) + x12 |
+| x4 - x8 + x12 x20 x33 | 200 | no | 0.119 | 0.365 | 17 | exp: mul(x12, x33) + x20 |
+| 1 + x4 + 6 x12 / (1 + x20) | 100 | no | 0.026 | 0.166 | 34 | mul(x12, x20) + x12 + x4 |
+| 1 + x4 + 6 x12 / (1 + x20) | 200 | no | 0.030 | 0.180 | 47 | mul(x12, x20) + x12 + x4 |
+| x4 - x8 + x30 + 5 exp(-x12) | 100 | no | 0.033 | 0.180 | 21 | x12 + x30 + x4 + x8 |
+| x4 - x8 + x30 + 5 exp(-x12) | 200 | no | 0.027 | 0.175 | 26 | x12 + x30 + x4 + x8 |
+| x4 - x8 + x12^2 | 100 | no | 0.128 | 0.348 | 6 | x12 + x8 |
+| x4 - x8 + x12^2 | 200 | no | 0.031 | 0.181 | 16 | x12 + x4 + x8 |
+| x4 - x8 + 2 x12 sin(2 x20) | 100 | no | 0.363 | 0.593 | 2 | x20 |
+| x4 - x8 + 2 x12 sin(2 x20) | 200 | yes | 0.004 | 0.064 | 62 | mul(cos((c + c*x20)), x12) + x4 + x8 |
+Scores of the truth against the answer (N = 200): x12 x20 case: truth -445.57 < answer -444.02 (x4 is not worth its prior at p = 1000); exp case: truth -465.72 < answer -464.89; x12^2 case: truth -363.57 > answer -371.44, so that one is the search stopping early.
+
 ## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
 
 Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.
