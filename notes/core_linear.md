@@ -49,6 +49,18 @@ Against v2 at 0de6748 (the faster version), same harness and time budget; memory
 "A weight on every input" is size k = p, so the switch would cost its prior mass, 1 / (p + 1)^2, instead of 1 bit. Refit of all 140 development runs (`results/core_linear_dense_as_size_p_dev.jsonl`). Criterion set beforehand: s <= 5 exact at least v2's (53 against 54 of 76: failed by one run), error within 3% of v2 (.978), s >= 10 and dense truths at least 10% below v2 (.724).
 It removes the dense answers for few terms (16% to 0) and costs dense truths (error .998 to 1.136) and s >= 10 (.953 to 1.017). The runs v2 still wins are sparse with 1-2 extra terms: the size prior charges less per term than v2 did. Development is a weak test here: the 1-bit version is only 2 exact runs behind v2 there, 19 of 189 on the fresh seeds. A scan of 0-8 extra bits on stored development states had been looked at before (50 to 53 exact of 79, v2 54).
 
+## Fresh block 2: a decision test between three fixed candidates (seeds 711,000-711,682, 69 cells x 3)
+v2 (0de6748), 1 bit (93ed91d, the code on this branch) and q = dense as size p (ee94280), all frozen before the first run; nothing read before all 207 runs were in. q was proposed after block 1 had been read and had missed its development criterion by one run; block 2 was opened for it by a later decision. `python core_linear_block2.py DIR` makes the table.
+
+| mark, against v2 | 1 bit | q |
+|---|---|---|
+| exact, s <= 5 (114 runs, v2 81), not lower by a sign test at .05 | 75 (5 gained, 11 lost, p .21) pass | 80 (5 gained, 6 lost, p 1.0) pass |
+| error ratio, s <= 5, at most 1.03 | 1.021 [.92, 1.12] pass | .998 [.91, 1.08] pass |
+| error ratio, s >= 10 + dense, at most .90 | .686 [.60, .79] pass | .761 [.66, .86] pass |
+| all cells: error; within 10% / 25%; worst | .944; 55 / 65; 1.36 | .975; 49 / 62; 1.72 (v2 1.099; 38 / 47; 2.99) |
+
+Both pass. The first mark has little power at 114 runs: over blocks 1 and 2 the 1-bit version gained 13 and lost 38 exact answers against v2 (p .0006). q against 1 bit: s <= 5 error .978 [.94, 1.00], exact 5 gained and 0 lost; s >= 10 1.117 [1.03, 1.23]; dense 1.086 [1.00, 1.19]; empty in 41 of 90 runs with s >= 10 instead of 10. So q is better for few terms, 1 bit for many. Open, the owner's decision.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
@@ -60,6 +72,7 @@ It removes the dense answers for few terms (16% to 0) and costs dense truths (er
 HARM_HERE
 
 ## Limits
+- **Open: two scale rules.** The linear part averages over slab scales tau in TAU (g = N tau), non-linear graphs use g = N. At low noise the same equation scores very differently (nguyen7 "x1": 88.9 as a graph, 175.8 in the linear part, found on another branch), a head start of tens of nats for linear answers. Not to be merged into a non-linear search before one rule holds for both. Classic seed 0 is not affected (no linear answers). Real sets: 14 linear answers, v2 (stored, older version) is non-linear in 11 of them; in range v2 is more than 3% better in 3 of these (abalone, auto_mpg, BNG_breastTumor), worse in 3 (SWD, ERA, no2).
 - Non-linear graphs still use g = N and have no dense term, so a law plus many small linear effects is not covered. Lognormal and Poisson noise skip the linear object.
 - The size prior was chosen among 7 by reweighting development runs. Geometric(1/2) was slightly better with few terms and much worse with many (n = 200, p = 1000, s = 20, AR .9: .57 against .33 for the one used; lasso .35).
 - With few terms and p <= n both reports are about 7% above the best baseline and about 9% above v2: the dense switch costs only 1 bit, and an extra term costs less than in v2.
@@ -213,3 +226,78 @@ Fresh seeds, all 5 per cell (344 runs):
 | AR .9 | 95 | v2 | 1.179 | 8/19 | 12/19 | 2.8 | 0.56 | 9.93 | 32% | 27 |  |
 | AR .9 | 95 | susieR | 1.136 | 10/19 | 15/19 | 2.4 | 0.41 | 10.22 | 28% | 26 |  |
 | AR .9 | 95 | lasso | 1.222 | 11/19 | 18/19 | 34.6 | 28.28 | 5.86 | 0% | 3 |  |
+
+Fresh block 2, all three candidates:
+
+| group (runs) | method | error | error / v2 [95%] | exact | gained, lost against v2, sign test p | extra terms, sparse answers | dense | empty |
+|---|---|---|---|---|---|---|---|---|
+| s <= 5 (114) | 1 bit | 0.935 | 1.021 [0.92, 1.12] | 75 | 5, 11, 0.210 | 0.23 | 17% | 4 |
+| s <= 5 (114) | q | 0.915 | 0.998 [0.91, 1.08] | 80 | 5, 6, 1.000 | 0.21 | 0% | 12 |
+| s <= 5 (114) | v2 | 0.916 | 1.000 [1.00, 1.00] | 81 | 0, 0, 1.000 | 0.14 | 0% | 15 |
+| s <= 5 (114) | susieR | 1.039 | 1.134 [1.02, 1.30] | 73 | 0, 8, 0.008 | 0.14 | 0% | 15 |
+| s <= 5 (114) | lasso | 1.643 | 1.794 [1.50, 2.21] | 3 | 0, 78, 0.000 | 19.71 | 0% | 1 |
+| s <= 5 (114) | 1 bit averaged | 0.940 | 1.026 [0.96, 1.13] | - | - | nan | 100% | 0 |
+| s <= 5 (114) | q averaged | 0.918 | 1.002 [0.92, 1.10] | - | - | nan | 100% | 0 |
+| s <= 5, p > n (90) | 1 bit | 0.915 | 1.016 [0.90, 1.12] | 55 | 5, 9, 0.424 | 0.26 | 16% | 4 |
+| s <= 5, p > n (90) | q | 0.899 | 0.998 [0.88, 1.10] | 58 | 5, 6, 1.000 | 0.24 | 0% | 12 |
+| s <= 5, p > n (90) | v2 | 0.900 | 1.000 [1.00, 1.00] | 59 | 0, 0, 1.000 | 0.16 | 0% | 15 |
+| s <= 5, p > n (90) | susieR | 1.049 | 1.165 [1.02, 1.40] | 51 | 0, 8, 0.008 | 0.16 | 0% | 15 |
+| s <= 5, p > n (90) | lasso | 1.630 | 1.810 [1.48, 2.35] | 0 | 0, 59, 0.000 | 21.73 | 0% | 1 |
+| s <= 5, p > n (90) | 1 bit averaged | 0.915 | 1.017 [0.92, 1.14] | - | - | nan | 100% | 0 |
+| s <= 5, p > n (90) | q averaged | 0.892 | 0.991 [0.89, 1.10] | - | - | nan | 100% | 0 |
+| s <= 5, p <= n (24) | 1 bit | 1.015 | 1.037 [0.99, 1.11] | 20 | 0, 2, 0.500 | 0.11 | 21% | 0 |
+| s <= 5, p <= n (24) | q | 0.976 | 0.997 [0.98, 1.02] | 22 | 0, 0, 1.000 | 0.08 | 0% | 0 |
+| s <= 5, p <= n (24) | v2 | 0.979 | 1.000 [1.00, 1.00] | 22 | 0, 0, 1.000 | 0.08 | 0% | 0 |
+| s <= 5, p <= n (24) | susieR | 1.005 | 1.027 [0.98, 1.12] | 22 | 0, 0, 1.000 | 0.08 | 0% | 0 |
+| s <= 5, p <= n (24) | lasso | 1.696 | 1.733 [1.38, 2.35] | 3 | 0, 19, 0.000 | 12.12 | 0% | 0 |
+| s <= 5, p <= n (24) | 1 bit averaged | 1.037 | 1.060 [0.98, 1.20] | - | - | nan | 100% | 0 |
+| s <= 5, p <= n (24) | q averaged | 1.023 | 1.045 [0.98, 1.17] | - | - | nan | 100% | 0 |
+| s >= 10, not dense (69) | 1 bit | 0.935 | 0.728 [0.63, 0.85] | 5 | 0, 2, 0.500 | 1.10 | 70% | 8 |
+| s >= 10, not dense (69) | q | 1.044 | 0.813 [0.71, 0.91] | 5 | 0, 2, 0.500 | 1.34 | 19% | 32 |
+| s >= 10, not dense (69) | v2 | 1.284 | 1.000 [1.00, 1.00] | 7 | 0, 0, 1.000 | 0.64 | 0% | 40 |
+| s >= 10, not dense (69) | susieR | 1.352 | 1.052 [0.91, 1.30] | 0 | 0, 7, 0.016 | 0.43 | 0% | 35 |
+| s >= 10, not dense (69) | lasso | 1.031 | 0.802 [0.71, 0.94] | 0 | 0, 7, 0.016 | 44.43 | 0% | 3 |
+| s >= 10, not dense (69) | 1 bit averaged | 0.914 | 0.711 [0.62, 0.82] | - | - | nan | 100% | 0 |
+| s >= 10, not dense (69) | q averaged | 0.941 | 0.733 [0.64, 0.85] | - | - | nan | 100% | 0 |
+| dense truths (21) | 1 bit | 1.012 | 0.565 [0.42, 0.74] | 19 | 19, 0, 0.000 | 0.00 | 90% | 2 |
+| dense truths (21) | q | 1.099 | 0.614 [0.42, 0.85] | 12 | 12, 0, 0.000 | 0.00 | 29% | 9 |
+| dense truths (21) | v2 | 1.791 | 1.000 [1.00, 1.00] | 0 | 0, 0, 1.000 | 0.00 | 0% | 19 |
+| dense truths (21) | susieR | 1.469 | 0.820 [0.75, 0.89] | 0 | 0, 0, 1.000 | 0.00 | 0% | 17 |
+| dense truths (21) | lasso | 1.177 | 0.657 [0.49, 0.87] | 8 | 8, 0, 0.008 | 0.00 | 0% | 2 |
+| dense truths (21) | 1 bit averaged | 1.010 | 0.564 [0.43, 0.73] | - | - | nan | 100% | 0 |
+| dense truths (21) | q averaged | 1.121 | 0.626 [0.44, 0.84] | - | - | nan | 100% | 0 |
+| s >= 10 + dense (90) | 1 bit | 0.952 | 0.686 [0.60, 0.79] | 24 | 19, 2, 0.000 | 1.00 | 74% | 10 |
+| s >= 10 + dense (90) | q | 1.057 | 0.761 [0.66, 0.86] | 17 | 12, 2, 0.013 | 1.06 | 21% | 41 |
+| s >= 10 + dense (90) | v2 | 1.388 | 1.000 [1.00, 1.00] | 7 | 0, 0, 1.000 | 0.49 | 0% | 59 |
+| s >= 10 + dense (90) | susieR | 1.378 | 0.993 [0.89, 1.20] | 0 | 0, 7, 0.016 | 0.33 | 0% | 52 |
+| s >= 10 + dense (90) | lasso | 1.063 | 0.766 [0.68, 0.89] | 8 | 8, 7, 1.000 | 34.07 | 0% | 5 |
+| s >= 10 + dense (90) | 1 bit averaged | 0.935 | 0.674 [0.59, 0.77] | - | - | nan | 100% | 0 |
+| s >= 10 + dense (90) | q averaged | 0.980 | 0.706 [0.61, 0.81] | - | - | nan | 100% | 0 |
+| near-copies (6) | 1 bit | 1.227 | 0.948 [0.82, 1.14] | 0 | 0, 0, 1.000 | 3.00 | 50% | 0 |
+| near-copies (6) | q | 1.195 | 0.923 [0.83, 1.05] | 0 | 0, 0, 1.000 | 7.20 | 17% | 0 |
+| near-copies (6) | v2 | 1.294 | 1.000 [1.00, 1.00] | 0 | 0, 0, 1.000 | 5.67 | 0% | 0 |
+| near-copies (6) | susieR | 1.187 | 0.917 [0.86, 0.99] | 0 | 0, 0, 1.000 | 3.50 | 0% | 0 |
+| near-copies (6) | lasso | 1.218 | 0.941 [0.61, 1.56] | 0 | 0, 0, 1.000 | 54.67 | 0% | 0 |
+| near-copies (6) | 1 bit averaged | 0.986 | 0.762 [0.60, 0.94] | - | - | nan | 100% | 0 |
+| near-copies (6) | q averaged | 0.992 | 0.767 [0.59, 0.96] | - | - | nan | 100% | 0 |
+| AR .9 (57) | 1 bit | 0.986 | 0.877 [0.76, 1.03] | 15 | 1, 4, 0.375 | 0.74 | 53% | 3 |
+| AR .9 (57) | q | 1.024 | 0.912 [0.79, 1.05] | 17 | 1, 2, 1.000 | 1.00 | 12% | 12 |
+| AR .9 (57) | v2 | 1.123 | 1.000 [1.00, 1.00] | 18 | 0, 0, 1.000 | 0.44 | 0% | 14 |
+| AR .9 (57) | susieR | 1.147 | 1.021 [0.89, 1.24] | 16 | 0, 2, 0.500 | 0.40 | 0% | 15 |
+| AR .9 (57) | lasso | 1.207 | 1.075 [0.86, 1.47] | 0 | 0, 18, 0.000 | 25.93 | 0% | 1 |
+| AR .9 (57) | 1 bit averaged | 0.931 | 0.829 [0.72, 1.00] | - | - | nan | 100% | 0 |
+| AR .9 (57) | q averaged | 0.941 | 0.838 [0.72, 0.98] | - | - | nan | 100% | 0 |
+| no signal (3) | 1 bit | 1.000 | 1.000 [1.00, 1.00] | 3 | 0, 0, 1.000 | 0.00 | 0% | 3 |
+| no signal (3) | q | 1.000 | 1.000 [1.00, 1.00] | 3 | 0, 0, 1.000 | 0.00 | 0% | 3 |
+| no signal (3) | v2 | 1.000 | 1.000 [1.00, 1.00] | 3 | 0, 0, 1.000 | 0.00 | 0% | 3 |
+| no signal (3) | susieR | 1.000 | 1.000 [1.00, 1.00] | 3 | 0, 0, 1.000 | 0.00 | 0% | 3 |
+| no signal (3) | lasso | 1.000 | 1.000 [1.00, 1.00] | 3 | 0, 0, 1.000 | 0.00 | 0% | 3 |
+| no signal (3) | 1 bit averaged | 1.038 | 1.038 [1.00, 1.45] | - | - | nan | 100% | 0 |
+| no signal (3) | q averaged | 0.994 | 0.994 [0.95, 1.00] | - | - | nan | 100% | 0 |
+| all (207) | 1 bit | 0.944 | 0.859 [0.79, 0.94] | 102 | 24, 13, 0.099 | 0.37 | 42% | 17 |
+| all (207) | q | 0.975 | 0.887 [0.81, 0.95] | 100 | 17, 8, 0.108 | 0.53 | 9% | 56 |
+| all (207) | v2 | 1.099 | 1.000 [1.00, 1.00] | 91 | 0, 0, 1.000 | 0.29 | 0% | 77 |
+| all (207) | susieR | 1.174 | 1.069 [0.99, 1.19] | 76 | 0, 15, 0.000 | 0.22 | 0% | 70 |
+| all (207) | lasso | 1.350 | 1.229 [1.06, 1.45] | 14 | 8, 85, 0.000 | 25.67 | 0% | 9 |
+| all (207) | 1 bit averaged | 0.939 | 0.855 [0.79, 0.94] | - | - | nan | 100% | 0 |
+| all (207) | q averaged | 0.946 | 0.861 [0.79, 0.94] | - | - | nan | 100% | 0 |
