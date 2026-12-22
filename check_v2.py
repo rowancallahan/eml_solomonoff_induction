@@ -110,4 +110,23 @@ def densecheck():  # Model.dense: evidence = the marginal density of the centred
         f = np.array([-.5 * np.linalg.slogdet(V)[1] - (N - 1) / 2 * np.log(t @ np.linalg.solve(V, t)) for l in lam for V in [C @ (np.eye(N) + l * Z @ Z.T) @ C.T]]); w = np.exp(f - M.logsumexp(f)); b = sum(u * np.linalg.solve(Z.T @ Z + np.eye(p) / l, Z.T @ (y - y.mean())) for u, l in zip(w, lam)) / X.std(0)
         assert abs(D.lev - (M.lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 + M.logsumexp(f) - np.log(len(f)))) < 1e-8 and np.abs(b - D.v[1:]).max() < 1e-8
     print("densecheck passed")
+def lincheck():
+    """Prior of the linear part (Model.pk): over all subsets of the inputs it sums to v2's mass of the constant (no other root; with Model.dense), and to v2's plain-term token x at most 2 next to n roots, so the whole prior sums to <= 1.
+    Equations with no or one plain term next to a non-linear root: v2's price up to one constant.  Fast scores = exact scores for adds, deletes, swaps and pairs, linear and mixed states, both tops."""
+    import model as M, itertools; c = np.log1p(2 ** -(1 + M.LZ)); v2 = lambda top, T, p: M.lgamma(len(T) + 1) - sum(M.lgamma(T.count(e) + 1) for e in set(T)) - M.LN2 * (len(T) + 1 + 2 * top + np.log2(1.25) + M.bits(T, p)); X0 = np.random.default_rng(0).standard_normal((20, 9)); F = [("sin", ("x", 0)), ("exp", ("sc", ("x", 0))), ("exp", ("sc", ("x", 0)))]
+    for p, top in itertools.product((1, 2, 5, 9), (0, 1)):
+        m = M.Model(X0[:, :p], np.arange(20.) + 1); S = [tuple(("x", j) for j in q) for k in range(p + 1) for q in itertools.combinations(range(p), k)]; tot = lambda O: sum(np.exp(m.lprior(top, tuple(sorted(O + x, key=repr)))) for x in S)
+        assert abs(tot(()) + (0 if top else np.exp(m.dense().lpr)) - (.1 if top else .4) * np.exp(-c)) < 1e-9
+        for n in (1, 2, 3): O = tuple(F[:n]); a = np.exp(v2(top, O, p) - c); assert abs(tot(O) - a * (1 + (n + 1) / 2 * 2 ** -(1 + M.LZ) * 2 * p / (p + 1))) < 1e-9 * a; assert all(abs(m.lprior(top, tuple(sorted(O + x, key=repr))) + c - v2(top, O + x, p)) < 1e-9 for x in S if len(x) < 2)
+    rng = np.random.default_rng(1); n = 0
+    for p, top in ((14, 0), (5, 0), (5, 1)):
+        X = rng.uniform(.5, 3, (60, p)); eta = X[:, :3].sum(1) + np.sin(X[:, 3]) + .3 * rng.standard_normal(60); y = np.exp(eta / 2) if top else eta; m = G.Model(X, y, "lognormal" if top else "normal"); m.extra = [((u, ("x", 3)), ()) for u in ("sin", "ln", "sq")]; m.build(level=G.LIN if p < 12 else -1, vs=() if p > 12 else None); x = lambda *J: [(("x", j), ()) for j in J]; f = [(("sin", ("x", 3)), ())]
+        for it in ([], x(0), x(0, 1, 4), f, f + x(0), f + x(0, 1, 2, 4), f + [(("ln", ("x", 3)), ())] + x(0, 1)):
+            st = m.state(top, it); assert np.isfinite(st.lp); nb, cur, _, kp = m.nbr(st, 1.); nT, T = len(m.pt), [(e, ()) for e in m.pt]; ok = np.array([not G.nth(e) for e in m.pt])
+            for i in np.flatnonzero(nb > -1e300):
+                out = None if i < nT else kp[i - nT] if i < nT + len(kp) else kp[(i - nT - len(kp)) // nT]; j = i if i < nT else None if i < nT + len(kp) else (i - nT - len(kp)) % nT; e = m.state(top, [q for k, q in enumerate(st.items()) if k != out] + ([T[j]] if j is not None else []))
+                if j is None or ok[j]: assert not np.isfinite(e.lp) or abs(nb[i] - cur - e.lp + st.lp) < 1e-6, (it, i, nb[i] - cur, e.lp - st.lp); n += 1
+            Tt, en, s1, s2 = m.tables(top, st, 1.); ex = lambda *a: m.state(top, st.items() + [T[Tt[b]] for b in a]).lp if ok[Tt[list(a)]].all() else np.nan; d = np.array([ex(a) - s1[a] for a in np.flatnonzero(s1 > -1e300)] + [ex(a, b) - s2[a, b] for a, b in np.argwhere(s2 > -1e300)[:400]]); d = d[np.isfinite(d)]; assert np.ptp(d) < 1e-6, (it, np.ptp(d)); n += len(d)
+    print("lincheck passed", n, "fast scores")
+
 if __name__ == "__main__": globals()[sys.argv[1]]()
