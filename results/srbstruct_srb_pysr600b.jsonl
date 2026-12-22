@@ -1,0 +1,3 @@
+{"method": "pysr", "problem": "strogatz_vdp2", "noise": 0.0, "budget": 600.0, "struct": true}
+{"method": "pysr", "problem": "strogatz_vdp1", "noise": 0.0, "budget": 600.0, "struct": true}
+{"method": "pysr", "problem": "strogatz_shearflow2", "noise": 0.0, "budget": 600.0, "struct": true}

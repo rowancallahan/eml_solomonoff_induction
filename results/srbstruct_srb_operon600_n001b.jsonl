@@ -1,0 +1,12 @@
+{"method": "operon_full", "problem": "strogatz_vdp2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_vdp1", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_shearflow2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_shearflow1", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_predprey2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_predprey1", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_lv2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_lv1", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_glider2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_glider1", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_barmag2", "noise": 0.01, "budget": 600.0, "struct": true}
+{"method": "operon_full", "problem": "strogatz_barmag1", "noise": 0.01, "budget": 600.0, "struct": true}

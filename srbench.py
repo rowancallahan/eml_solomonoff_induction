@@ -121,13 +121,24 @@ CODE = dict(v2="graph-v2 origin/fast-path 473bdb0", v2b="graph-v2 fbadc8b")
 METH = dict(pysr=m_pysr, operon_full=m_operon_full, v2b=m_v2b, v2=m_v2, macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
 r2 = lambda y, mu: 1 - np.sum((y - mu) ** 2) / np.sum((y - y.mean()) ** 2)
 
+def struct(model, Xt, ft, syms):  # the returned structure with every Float free, refit to the noiseless target (LM): matches to 1e-6 relative? (bench_classic.refit_sympy + gamma for BMS)
+    import scipy.special, bench_classic as BC
+    from scipy.optimize import least_squares
+    consts = sorted(model.atoms(sp.Float), key=str); cs = sp.symbols(f"k0:{len(consts) + 1}")
+    g = sp.lambdify([cs, syms], model.subs(dict(zip(consts, cs))), [{"gamma": scipy.special.gamma}, "numpy"])
+    with np.errstate(all="ignore"):
+        res = lambda k: np.broadcast_to(np.asarray(g(list(k) + [0], list(Xt.T)), float), ft.shape) - ft
+        k0 = [float(c) for c in consts]; ok = bool(consts) and np.all(np.isfinite(res(k0)))
+        mu = res(least_squares(res, k0, method="lm", xtol=1e-15, ftol=1e-15, max_nfev=5000).x if ok else k0) + ft
+    return BC.close(mu, ft)
+
 def one(method, name, seed, noise):
     X, y, Xt, yt, ft, truth, s = load(name, noise, seed); t = time.time()
     signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget exceeded")); signal.alarm(int(BUDGET) + (150 if method == "pysr" else 5))  # same wall-clock cap for every method (PySR: +150 s for Julia start-up / compilation, which is inside its `secs`)
     model, pred = METH[method](X, y, s); secs = time.time() - t; signal.alarm(0)
     mu = np.nan_to_num(np.asarray(pred(Xt), float), nan=0, posinf=0, neginf=0)
     return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, code=CODE.get(method), info=INFO or None, model=str(model), truth=str(truth),
-                r2_test=r2(yt, mu), r2_clean=r2(ft, mu), acc=bool(r2(yt, mu) > .999)) | dict(zip(("solved", "solved_clean"), solved(truth, model)))
+                r2_test=r2(yt, mu), r2_clean=r2(ft, mu), acc=bool(r2(yt, mu) > .999)) | dict(zip(("solved", "solved_clean"), solved(truth, model))) | dict(struct=struct(model, Xt, ft, s))
 
 def diag(name):  # v2b: the noise-0 MAP structure re-scored on the noisy data vs the noisy MAP; search miss | prior miss | likelihood miss (as paper-benchmarks diagnose.py)
     sys.path.insert(0, V2B_DIR); import bench_unified as U
@@ -140,9 +151,19 @@ def table():
     R = pd.DataFrame([json.loads(l) for f in os.listdir("results") if f.startswith("srb_") for l in open(f"results/{f}")])
     R = R[R.problem.isin(SUBSET) & (R.seed == 0)]  # 120 s and 600 s rows are separate groups (budget column)
     R = R.drop_duplicates(["method", "problem", "noise", "budget"], keep="last")  # the reduced scope
-    R["sol"] = R.solved.fillna(False).astype(float); R["solc"] = R.solved_clean.fillna(False).astype(float); R["acc"] = R.acc.astype(float); R["err"] = R.error.notna() if "error" in R else False; R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
+    ok = R.r2_clean > .9999  # guard: a huge fitted coefficient can make truth/model round to a "constant"
+    R["sol"] = (R.solved.fillna(False) & ok).astype(float); R["solc"] = (R.solved_clean.fillna(False) & ok).astype(float); R["acc"] = R.acc.astype(float); R["err"] = R.error.notna() if "error" in R else False; R["grp"] = np.where(R.problem.str.startswith("feyn"), "feynman", "strogatz")
     print(R.groupby(["method", "budget", "noise"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean"), secs=("secs", "mean"), no_result=("err", "sum")).round(3).reset_index().to_markdown(index=False))
     print(R.groupby(["method", "budget", "grp"]).agg(runs=("sol", "size"), solution_rate=("sol", "mean"), solution_clean=("solc", "mean"), accuracy_rate=("acc", "mean")).round(3).reset_index().to_markdown(index=False))
+
+def table600():  # 600 s rows (v2b: 120 s on the 19 solved, 600 / 1800 s on the rest), strict (guarded: r2_clean > .9999) vs struct vs R2; also problems only PySR / only v2b solve
+    L = lambda f: [json.loads(l) for l in open(f)]; R = pd.DataFrame(sum([L(f"results/{f}") for f in os.listdir("results") if f.startswith("srb_") and "host" not in f and "run601" not in f], []))
+    St = pd.DataFrame(sum([L(f"results/{f}") for f in os.listdir("results") if f.startswith("srbstruct_")], [])).drop_duplicates(["method", "problem", "noise", "budget"], keep="last")
+    R = R[R.problem.isin(SUBSET) & (R.seed == 0) & R.model.notna()].drop_duplicates(["method", "problem", "noise", "budget"], keep="last").merge(St, on=["method", "problem", "noise", "budget"], how="left", suffixes=("", "_s"))
+    R["strict"] = R.solved.fillna(False) & (R.r2_clean > .9999); R["clean"] = R.solved_clean.fillna(False) & (R.r2_clean > .9999); R["struct"] = R.struct.fillna(False).astype(bool)
+    v = R[(R.method == "v2b") & (R.noise == 0)].sort_values("budget").drop_duplicates("problem", keep="last"); v = v.assign(method="v2b_mixed"); R = pd.concat([R[R.budget >= 600], v])
+    g = R.groupby(["noise", "method"]).agg(n=("strict", "size"), strict=("strict", "sum"), clean=("clean", "sum"), struct=("struct", "sum"), acc=("acc", "sum"), med_s=("secs", "median")); print(g.to_markdown())
+    p, q = (R[(R.method == m) & (R.noise == 0)].set_index("problem").strict for m in ("pysr", "v2b_mixed")); print("only PySR:", sorted(p[p & ~q.reindex(p.index).fillna(False)].index), "only v2b:", sorted(q[q & ~p.reindex(q.index).fillna(False)].index))
 
 def published():  # SRBench 2021 (v2.0) published ground-truth results (not rerun): 130 problems, 10k rows, 8 h budget, 10 seeds; PySR is not in that file
     P = pd.read_csv("results/srbpub_published_2021.csv"); P["s"], P["a"] = P.solution_rate * P.runs, P.accuracy_rate * P.runs
@@ -153,6 +174,13 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "fetch": fetch()
     elif c == "table": table(); published()
+    elif c == "table600": table600()
+    elif c == "struct":  # python srbench.py struct IN.jsonl > OUT.jsonl : add `struct` to stored rows (re-parses `model`, refits on the noiseless test split)
+        for l in open(sys.argv[2]):
+            r = json.loads(l)
+            if r.get("model") and r["problem"] in SUBSET:
+                X, y, Xt, yt, ft, truth, s = load(r["problem"], r["noise"], r["seed"])
+                print(json.dumps(dict(method=r["method"], problem=r["problem"], noise=r["noise"], budget=r["budget"], struct=struct(sp.sympify(r["model"], locals={str(v): v for v in s} | FN), Xt, ft, s))), flush=True)
     elif c == "diag": print(json.dumps(diag(sys.argv[2])))
     elif c == "one": print(json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))))
     elif c == "run":  # each run is its own process with a hard wall-clock cap (2 x budget + setup + simplify); a cap hit is logged as a failure
