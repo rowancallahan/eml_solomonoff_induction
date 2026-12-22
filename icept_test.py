@@ -14,7 +14,7 @@ def one(s, c, k):
     if s == "random": D = BR.sim_rand(k); noise, Xg, fg = BR.FIT[D["meta"]["noise_family"]], D["Xt"], D["ft"]
     else: Xv, yv, noise, Xg, fg, _ = GV.data(s, c, k); assert np.array_equal(Xv, X)
     t = time.time(); d = U.fit(X, y, noise, seed=k)[1]; secs = time.time() - t; st = d["st"]; K = len(st.trees); out = dict(secs=round(secs, 1), rule_noise=d["noise"], top=int(st.top), key=U.key(st))
-    if not st.top and d["noise"] == "normal" and 0 not in dict(st.fix):  # t^2 of the intercept: (rss0 - rss1) / (rss1 / (N - d)), d = reals of the free fit
+    if not st.top and d["noise"] != "poisson" and 0 not in dict(st.fix):  # t^2 of the intercept: (rss0 - rss1) / (rss1 / (N - d)), d = reals of the free fit
         from fractions import Fraction; m = d["m"]; s0 = m.state(st.top, st.items(), ((0, Fraction(0)), *st.fix)); rss = lambda q: float((r := m.res(q.top, m.design(q.trees, q.v[1 + K:]) @ q.v[:1 + K])) @ r)
         if s0.lev > -G.INF: out |= dict(rss0=rss(s0), rss1=rss(st), t2=(rss(s0) - rss(st)) / (rss(st) / (len(y) - len(st.v) + len(st.fix))))
     for arm, q in (("free", st), ("test", d["m"].icept(st))):

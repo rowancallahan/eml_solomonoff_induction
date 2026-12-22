@@ -162,11 +162,11 @@ class Model:
         for t in old: K = len(t.trees); r = s.res(t.top, s.design(t.trees, t.v[1 + K:]) @ t.v[:1 + K]); s.cache[t.top, t.trees] = State(t.top, t.trees, s.lev(r @ r, len(t.v) - 1), t.lpr, t.v)
         return max(s.cache.values(), key=lambda t: t.lp)
     def icept(s, st):
-        """Intercept yes or no for the reported state (additive output, normal noise): Bayes factor with the constant as an ordinary column of the g-prior, g = N, y not centred:
-        evidence of d reals = (1 + g)^(-d/2) ((1 + g rss / y'y) / (1 + g))^(-N/2). Equal prior odds, a tie goes to no intercept. A test on the reported equation, not part of the search prior. Not invariant to shifting y: 0 must mean something. exp output: the constant is the scale, kept."""
-        if st.top or s.noise != "normal" or 0 in dict(st.fix): return st
+        """Intercept yes or no for the reported state (additive output; normal noise: exact; lognormal: the same formula on log y, a Laplace approximation; Poisson: not tested): Bayes factor with the constant as an ordinary column of the g-prior, g = N, y not centred:
+        evidence of d reals = (1 + g)^(-d/2) ((1 + g rss / z'z) / (1 + g))^(-N/2). Equal prior odds, a tie goes to no intercept. A test on the reported equation, not part of the search prior. Not invariant to shifting y: 0 must mean something. exp output: the constant is the scale, kept."""
+        if st.top or s.noise == "poisson" or 0 in dict(st.fix): return st
         s0 = s.state(st.top, st.items(), ((0, Fraction(0)), *st.fix)); K = len(st.trees); rss = lambda t: (r := s.res(t.top, s.design(t.trees, t.v[1 + K:]) @ t.v[:1 + K])) @ r
-        return s0 if s0.lev > -INF and np.log1p(s.N) / 2 >= s.N / 2 * (np.log1p(s.N * rss(s0) / (s.y @ s.y)) - np.log1p(s.N * rss(st) / (s.y @ s.y))) else st
+        return s0 if s0.lev > -INF and np.log1p(s.N) / 2 >= s.N / 2 * (np.log1p(s.N * rss(s0) / (s.z @ s.z)) - np.log1p(s.N * rss(st) / (s.z @ s.z))) else st
     def polish(s, st):
         """Greedy on exact scores: a free constant -> a nearby small rational or its node dropped (then the class representative); a collapsed coefficient (a, b) -> a nearby small rational (a: also 0)."""
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e); near = lambda c: {r for r in {Fraction(round(c * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - c) < .05 * abs(c)}
