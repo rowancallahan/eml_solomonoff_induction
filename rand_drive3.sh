@@ -1,0 +1,3 @@
+# usage: rand_drive3.sh GEN SEED OUTDIR  -- v2 on one draw of bench_rand.py, 300 s wall / 4.5 GB as in rand_drive.sh; prints the row with its wall time (start-up, both noise fits, lasso) or a failed row
+s=$(date +%s.%N); r=$( ulimit -v 4500000; timeout 300 python bench_rand.py $1 $2 $(($2+1)) 2> $3/$1_$2.err ); c=$?; w=$(echo "$(date +%s.%N) - $s" | bc)
+[ $c -eq 0 ] && echo "$r" | sed "s/}\$/, \"wall\": 0$w, \"code\": \"7f6ec0d\"}/" | sed 's/"wall": 0\([0-9]\)/"wall": \1/' > $3/$1_$2.jsonl || echo "{\"suite\": \"rand_$1\", \"seed\": $2, \"status\": \"exit$c\", \"rule_strict\": false, \"rule_numeric\": false, \"wall\": 300, \"code\": \"7f6ec0d\"}" > $3/$1_$2.jsonl

@@ -50,36 +50,36 @@ One condition changed at a time (original constants, 40 laws, 5% noise, N = 300,
 - Only constants and conditions were varied. The 40 laws themselves, and any tuning of the grammar and prior on them, are the same in every cell.
 
 ## 1b. New function forms, classic conditions
-The direct overfitting test. `new_forms.py`: 40 forms not in the classic list, committed (e9f604a) before any run. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors) and the same input counts (15 / 13 / 10 / 2). Truth bits: mean 23.0, median 20.8 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types. **Not checked against the holdout manifest** (not read; asked the parent session to do it).
+The direct overfitting test. `new_forms.py`: 35 forms not in the classic list, committed (e9f604a) before any run. 40 were written; 5 overlapped with the holdout manifest (checked by the parent session, not by this one) and are removed here with all their rows. They remain in the git history. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors). Inputs 12 / 11 / 10 / 2 forms with 1 / 2 / 3 / 4 (classic 15 / 13 / 10 / 2). Truth bits: mean 23.9, median 22.4 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types.
 
 | | classic list | new forms |
 |---|---|---|
-| all | 209/240 | 183/240 |
-| per form, 95% bootstrap over forms | 87% [78%, 95%] | 76% [65%, 87%] |
-| 1% noise | 107/120 | 95/120 |
-| 5% noise | 102/120 | 88/120 |
-| 1 inputs | 75/90 | 61/90 |
-| 2 inputs | 69/78 | 61/78 |
+| all | 209/240 | 163/210 |
+| per form, 95% bootstrap over forms | 87% [78%, 95%] | 78% [66%, 89%] |
+| 1% noise | 107/120 | 85/105 |
+| 5% noise | 102/120 | 78/105 |
+| 1 inputs | 75/90 | 49/72 |
+| 2 inputs | 69/78 | 53/66 |
 | 3 inputs | 53/60 | 49/60 |
 | 4 inputs | 12/12 | 12/12 |
-| truth bits 0-15 | 54/54 | 41/42 |
-| truth bits 15-20 | 35/36 | 55/72 |
-| truth bits 20-25 | 44/48 | 35/42 |
+| truth bits 0-15 | 54/54 | 35/36 |
+| truth bits 15-20 | 35/36 | 43/54 |
+| truth bits 20-25 | 44/48 | 33/36 |
 | truth bits 25-30 | 32/42 | 27/36 |
 | truth bits 30-50 | 44/60 | 25/48 |
 
-new forms not 6/6: {'N02 braking distance': '5/6', 'N06 Antoine': '0/6', 'N09 hyperbola': '0/6', 'N12 chirp': '1/6', 'N13 softplus': '3/6', 'N14 Lennard-Jones 12-6': '0/6', 'N15 two tones': '4/6', 'N25 parallel resistors': '3/6', 'N26 growth on one substrate': '2/6', 'N27 travelling wave': '2/6', 'N28 Breit-Wigner': '0/6', 'N35 Vmax S/(K + S)': '5/6', 'N36 norm in 3D': '0/6', 'N37 Shannon capacity': '2/6'}
+new forms not 6/6: {'N02 braking distance': '5/6', 'N09 hyperbola': '0/6', 'N12 chirp': '1/6', 'N13 softplus': '3/6', 'N14 Lennard-Jones 12-6': '0/6', 'N15 two tones': '4/6', 'N25 parallel resistors': '3/6', 'N27 travelling wave': '2/6', 'N28 Breit-Wigner': '0/6', 'N35 Vmax S/(K + S)': '5/6', 'N36 norm in 3D': '0/6', 'N37 Shannon capacity': '2/6'}
 classic not 6/6: {'kinetic m v^2/': '5/6', 'relativistic m': '1/6', 'centripetal m ': '4/6', 'Planck nu^3/(e': '0/6', 'Hill n=3 S^3/(': '4/6', 'logistic 10/(1': '4/6', 'competitive in': '4/6', 'Haldane 2 S/(0': '1/6', 'Bateman 5(exp(': '0/6'}
-permutation test over forms: p = 0.168
+permutation test over forms: p = 0.235
 
 | list | n | ok | criterion | search | prior | likelihood |
 |---|---|---|---|---|---|---|
 | classic | 240 | 209 | 0 | 7 | 16 | 8 |
-| new forms | 240 | 183 | 2 | 38 | 13 | 4 |
+| new forms | 210 | 163 | 1 | 35 | 10 | 1 |
 
-- New forms: 76% vs 87%. The gap of 11 points is not significant over 40 + 40 forms (p = .17), and the intervals overlap. A drop between 0 and about 25 points is compatible with this.
-- **The kind of miss changes: search misses go from 7 to 38** (3 vs 10 forms affected, permutation test over forms p = .02; this comparison was made after seeing the table). On the new forms the truth has the higher posterior in two thirds of the misses and v2 does not find it. On the classic list the search nearly always gets there. That fits a search (moves, starts, pool, stopping rule) tuned on the classic list; the prior and likelihood misses do not grow.
-- Lost completely (0/6): Breit-Wigner, 3D norm, Lennard-Jones (5 of 6 search), and Antoine, hyperbola (evidence: a cheaper curve fits). Mostly lost: chirp 1/6, travelling wave 2/6, both search by 13-70 nats.
+- New forms: 78% vs 87%. The gap of 9 points is not significant over 35 + 40 forms (p = .24). The test cannot tell a gap of 0 from one of about 25 points.
+- **The kind of miss changes: search misses go from 7/240 to 35/210** (3 vs 9 forms affected, permutation test over forms p = 0.018; this comparison was made after seeing the table). On the new forms the truth has the higher posterior in three quarters of the misses and v2 does not find it. That fits a search (moves, starts, pool, stopping rule) tuned on the classic list; prior and likelihood misses do not grow.
+- Lost completely (0/6): Breit-Wigner, 3D norm, Lennard-Jones (nearly all search) and hyperbola (a cheaper curve fits). Mostly lost: chirp 1/6, travelling wave 2/6, both search by 13-70 nats.
 
 ## 1c. Fair added term
 law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws x 3 seeds. "Without" = the suite's own 5% rows (same x and noise draws). `results/rand_like.jsonl` (cell fair_term), `results/fair_term_diag.jsonl`, 7f6ec0d, no run over budget.

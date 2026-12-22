@@ -3,7 +3,7 @@ usage: python rand_like.py CELL INDEX (one row on stdout).  Same v2 call (bench_
  orig_rand  INDEX = seed 50000..50119: the rand_classic draw of that seed with the constants (and the amplitude) left at their classic values; all other random choices identical
  jit_classic INDEX 0..239 = (law, lvl, seed) of the classic suite, constants jittered as in rand_classic (same constants at both noise levels)
  inner_classic INDEX 0..77 = (law, lvl, seed) of the 13 laws with a constant that a + b root cannot absorb: EVERY inner constant times exp(U(-.7, .7)), also the small ints that bench_rand.jitter skips (Monod K, Hill K, Haldane Ki, ...)
- new_forms INDEX 0..239 = (form, lvl, seed): new_forms.NEW under the classic conditions
+ new_forms INDEX 0..209 = (form, lvl, seed): new_forms.NEW under the classic conditions
  fair_term INDEX 0..119 = (law, seed): law + b x1 with sd(b x1) = sd(law) over the box, noise sd = 5% of the LAW's own rms (same x and noise draws as the classic suite, whose rows are the "without the term" arm)
  one_* INDEX 0..39 = law; classic data (original constants, 5% noise, seed 0, N = 300) with one condition changed"""
 import os
