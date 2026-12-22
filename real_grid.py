@@ -71,7 +71,7 @@ def rows():  # mse / mse of the median from the stored R2 and the split's own y
         for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], mse=None if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0], score_mse=1. if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0] / V[r["dataset"]][c][1], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
     for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
         s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, "operon_bic" if r["method"] == "operon" else r["method"], 120, s, "timeout" if r["late"] else r["status"], "real_mae")
-    for r in [r for f in [RUNS] + [f for f in ("results/real_operon600.jsonl", "results/real_pysr_bms600.jsonl") if os.path.exists(f)] for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
+    for r in [r for f in FILES() for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
             if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
@@ -84,4 +84,38 @@ def table():
         for m in ms:
             A, E = D[m, b, "in"], D[m, b, "ex"]; s = lambda Q: np.array([r["score"] for r in Q.values()]); vs = lambda c: "" if m == "v2" or ("v2", b, c) not in D else "{} / {}".format(*[sum(g * (D["v2", b, c][n]["score"] - r["score"]) > .02 for n, r in D[m, b, c].items() if n in D["v2", b, c]) for g in (-1, 1)]); print(f"| {m} | {len(A)} | {np.minimum(s(A), 1).mean():.3f} | {np.median(s(A)):.3f} | {np.minimum(s(E), 1).mean():.3f} | {np.median(s(E)):.3f} | {np.mean([min(1, r['score_mse']) for r in A.values()]):.3f} | {np.mean([min(1, r['score_mse']) for r in E.values()]):.3f} | {sum(r['status'] not in ('ok', 'nonfinite') for r in A.values())} | {vs('in')} | {vs('ex')} |")
         for c in ("in", "ex"): print(f"\n{'In-range' if c == 'in' else 'Extrapolation'}, score per dataset ({b} s)\n\n| dataset | " + " | ".join(ms) + " |\n|---|" + "---|" * len(ms)); [print(f"| {n} | " + " | ".join("" if n not in D[m, b, c] else f"{D[m, b, c][n]['score']:.3g}" + ("" if D[m, b, c][n]["status"] == "ok" else " " + D[m, b, c][n]["status"]) for m in ms) + " |") for n in N]
+EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600"}  # 600 s fits run by other sessions with this script, read from their branches
+def pull():
+    subprocess.run(["git", "fetch", "-q", "origin"], check=True)
+    for b, F in EXT.items():
+        have = subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()
+        for f in [f"results/{f}.jsonl" for f in F.split()]:
+            if f in have: open(f, "w").write(subprocess.run(["git", "show", f"origin/{b}:{f}"], capture_output=True, text=True, check=True).stdout)
+FILES = lambda: [RUNS] + [f"results/{f}.jsonl" for F in EXT.values() for f in F.split() if os.path.exists(f"results/{f}.jsonl")]
+def nnodes(e):  # nodes of a printed equation: operators, functions, variables, constants (a weighted input = 3 nodes)
+    import ast; T = list(ast.walk(ast.parse(e.strip(), mode="eval"))); return sum(isinstance(t, (ast.BinOp, ast.Call, ast.Constant)) for t in T) + sum(isinstance(t, ast.Name) for t in T) - sum(isinstance(t, ast.Call) for t in T) + sum(isinstance(t, ast.UnaryOp) and not isinstance(t.operand, ast.Constant) for t in T)
+def short(cap=20):  # per set: lowest in-range test score of ANY stored formula with <= cap nodes, every method and every member of the PySR / Operon fronts. Chosen on the test rows: an existence check, not a method
+    import run_real as R, data_papers as DP; F = collections.defaultdict(list)
+    for r in map(json.loads, open(OUT)):
+        if r["equation"] and r["src"] == "real_runs": F[r["dataset"]].append((r["method"], r["equation"]))
+    for f in FILES():
+        for r in map(json.loads, open(f)): F[r["dataset"]] += [(r["method"] + " front", m["expr"].replace("^", "**").replace("X", "x")) for m in r.get("front", [])]
+    out = {}
+    for n in names():
+        X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); base = np.abs(y[te] - np.median(y[tr])).mean(); Q = [(np.abs(value(e, X[te]) - y[te]).mean() / base, nnodes(e), m) for m, e in set(F[n]) if nnodes(e) <= cap]; out[n] = min((q for q in Q if np.isfinite(q[0])), default=(np.inf, 0, "none"))
+    return out
+def causes():
+    """Why v2 trails the best method, one line per set, in-range score at 600 s (PySR, BMS, Operon: 600 s if there, else 120 s). d = .02 is a tie. Rules, first match:
+    timeout: the fit failed | level: within d of the best | linear part collapsed: a linear method is better by > d and v2 uses fewer inputs than boom selects | missed structure: another equation is better by > d
+    | no short equation: no equation is better by > d, only TabPFN or gradient boosting"""
+    D = {}; [D.setdefault((r["dataset"], r["method"]), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "bms", "operon", "operon_bic"), ("tabpfn", "gbm"); C = collections.Counter()
+    used = lambda r: len(set(re.findall(r"x\d+", r["equation"]))); print("\n### Why v2 trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)\n\n| dataset | v2 | best | best equation | inputs: v2 / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |\n|---|---|---|---|---|---|---|---|---|---|")
+    B, B2 = short(), short(40); near = lambda q, n: 'yes' if q[n][0] <= 1.05 * D[n, 'tabpfn']['score'] else 'no'
+    for n in names():
+        S = {m: min(1., D[n, m]["score"]) for m in ("v2", *LIN, *EQ, *BB) if (n, m) in D}; v = S.pop("v2", None)
+        if v is None: continue
+        b = min(S, key=S.get); e = min((m for m in S if m not in BB), key=S.get); l = min(LIN, key=S.get); r = D[n, "v2"]; u, k = used(r), used(D[n, "boom"])
+        c = "timeout" if r["status"] not in ("ok", "nonfinite") else "level" if v <= S[b] + d else "linear part collapsed" if S[l] < v - d and u < k else f"missed structure ({e})" if S[e] < v - d else "no short equation"
+        C[c.split(" (")[0]] += 1; print(f"| {n} | {v:.3f} | {b} {S[b]:.3f} | {e} {S[e]:.3f} | {u} / {k} / {D[n, 'boom']['p']} | {c} | {B[n][0]:.3f} ({B[n][2]}, {B[n][1]}) | {near(B, n)} | {B2[n][0]:.3f} ({B2[n][2]}, {B2[n][1]}) | {near(B2, n)} |")
+    print("\nCounts:", ", ".join(f"{k} {v}" for k, v in C.most_common()))
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
