@@ -207,7 +207,7 @@ class Model:
                 eta = s.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K] if np.isfinite(b.lp) else None  # refresh the pilot only if it fits well (IRLS is local)
                 if pas == 0 and eta is not None and (r := s.res(t, eta)) @ r < .01 * s.zz * (1 if s.noise != "poisson" else s.N / s.zz): space(t, np.exp(np.minimum(eta, 700)) if t else eta)
             best += ex
-        s.best = max(best + [s.state(0, [])] * (time.time() > s.t_end), key=lambda st: st.lp)  # starting state: the best exactly scored screen entry over both tops
+        s.best = max(best + [s.state(0, [])] * int(time.time() > s.t_end), key=lambda st: st.lp)  # starting state: the best exactly scored screen entry over both tops
     def greedy(s, kmax):  # forward selection on the fast scores (top 0): the exact states along the path (initialisation only)
         st, path = s.state(0, []), []
         for _ in range(kmax):
