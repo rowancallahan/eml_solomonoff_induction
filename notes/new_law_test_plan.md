@@ -26,7 +26,7 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 | Operon, pyoperon 0.6.2 | driver commit 7a6c50a83d36558cf1af1452b605bffcb5f5ae1b |
 | BMS, clone 315b2d05af406e55 | driver commit 0a840d228e24ff02333365697662ccecdfb0c66c; constants for 1-4 inputs: 10, 10, 3, 8 (the package's own priors); seed 0 always; fac = gamma(a + 1) |
 | SISSO++ 1.2.6 | bd3128217ec2, branch grid-sisso-sindy-autofeat (notes/sisso_frozen.md) |
-| driver | synthesis ab1ff29c20c0a5de1134415904e2b94e9dca2da1; Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, pandas 3.0.5; SISSO++ in its own environment |
+| driver | pending: ab1ff29c20c0 (synthesis) plus two changes that touch no method: no equations in the log, status "adapter fault" for SISSO++; Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, pandas 3.0.5; SISSO++ in its own environment |
 | dry run clean, its rows read by the grader | pending |
 | audit/new_laws.py, new_laws_known.json | 58fcd2685e86d5e2, 55bca91c4e33dc16 |
 | audit/new_law_run.py | pending (its test runs again after the last change; fronts to be checked on the dry-run rows) |

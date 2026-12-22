@@ -1,5 +1,5 @@
 """New-law test: files for the hosts, grading, comparison.  Rules: notes/new_law_test_plan.md.  Committed before the draw.
-usage, in the grid-linear checkout (numpy 2.5.5): export BLOCK OUT (X and y only, with hashes) | dry OUT (old fair_term data in the same format) | grade BLOCK ROWS.jsonl.. | test (debug block's truths, no method)
+usage, in the grid-linear checkout (numpy 2.5.5): export BLOCK OUT (X and y only, with hashes) | dry OUT (old fair_term data in the same format) | grade BLOCK ROWS.jsonl.. | read DRY ROWS.jsonl.. (dry run: every arm's equation is read and checked) | test (debug block's truths, no method)
 A row: seed, method (ours pysr operon bms sissopp), status, secs (reference seconds, search + report, without start-up), host, shard, host_factor, host_factor_after, code, expr (inputs x1.., full precision; pysr and operon: the package's own default pick) mse_train (training error of the package's OWN prediction), and for pysr, operon: front (expr + complexity, loss | length, mse)"""
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
 import json, hashlib, collections, multiprocessing, numpy as np, sympy as sp, new_laws as NL, leads as L
@@ -53,6 +53,15 @@ def grade(block, files):
     J = [(a, R[a.split("_")[0], s], B[s]) for a in ARMS for s in B]
     with multiprocessing.Pool(4) as P: Q = P.map(one, J, chunksize=4)
     open(f"{L.H}/results/new_law_grades.jsonl", "w").write("".join(json.dumps(q) + "\n" for q in Q)); return compare(Q)
+def read(block, files):  # the dry run: every row is read as in grade, against the real truths of the old fair_term laws
+    import audit_cells as A; Z = np.load(block); C = [r for r in L.J("audit_rows") if r["suite"] == "fair_term" and r["method"] == "combined"][::15]; R = {(r["method"], r["seed"]): r for f in files for r in map(json.loads, open(f))}; assert set(R) == {(m, s) for m in METHODS for s in range(len(C))}, sorted({(m, s) for m in METHODS for s in range(len(C))} - set(R))
+    for s, c in enumerate(C):
+        X, y, Xc, fc = A.data("fair_term", c["case"], c["seed"]); assert np.array_equal(Z[f"{s}_X"], X) and np.array_equal(Z[f"{s}_y"], y); xs = sp.symbols(f"x1:{X.shape[1] + 1}", positive=True); f = A.truth("fair_term", c["case"], c["seed"], X)
+        for a in ARMS:
+            r = R[a.split("_")[0], s]; D = dict(X=X, y=y)
+            if r["status"] != "ok" or r["secs"] > LIMIT: print(s, c["case"], a, "FAILED", r["status"], r["secs"]); continue
+            e = parse(x := expr(a, r, X, y), a, xs); v = np.asarray(sp.lambdify(xs, e, ["numpy", "scipy"])(*Xc.T)); j = A.judge(A.dust(e, xs, Xc), xs, X, y, f, Xc, fc); print(s, c["case"][:28], a, "reproduces", reproduces(r, D), "secs", r["secs"], "mse_in %.2g" % (np.mean((v - fc) ** 2) / fc.var()), "right", bool(j["match"] and not j["junk"] and j["near"]), x[:70], flush=True)
+    print("host factors", {(r["host"], r["host_factor"], r["host_factor_after"]) for r in R.values()}, "codes", {(m, r["code"][:10]) for (m, _), r in R.items()})
 def test():
     B = NL.build(NL.DEBUG[:16]); law = lambda D: D["truth"].rsplit(" + ", 1)[0]; J = lambda x, **k: [one(("ours", dict(seed=D["meta"]["seed"], status="ok", secs=10., expr=x(D)) | k, D)) for D in B]
     T, W, F, G = J(lambda D: str(NL.sym(D["truth"]))), J(lambda D: str(NL.sym(law(D)))), J(lambda D: "x1", secs=126.), J(lambda D: "x1", status="crash"); print("truth", sum(q["right"] for q in T), max(q["mse_in"] for q in T), "| law alone", sum(q["right"] for q in W), min(q["mse_in"] for q in W))
@@ -64,4 +73,5 @@ if __name__ == "__main__":
     if c == "test": test()
     if c == "export": write(a[1], {D["meta"]["seed"]: (D["X"], D["y"]) for D in load(a[0])})
     if c == "dry": import audit_cells as A; q = [r for r in L.J("audit_rows") if r["suite"] == "fair_term" and r["method"] == "combined"][::15]; write(a[0], {i: A.data("fair_term", r["case"], r["seed"])[:2] for i, r in enumerate(q)})
+    if c == "read": read(a[0], a[1:])
     if c == "grade": grade(a[0], a[1:])
