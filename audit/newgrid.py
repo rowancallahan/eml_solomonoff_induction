@@ -1,6 +1,6 @@
 """Grade a grid_all.py run (branch search-additive, results/grid_TAG_all_*.jsonl): same grade and same paired tests as for `combined`, for each reported equation of a row.
-usage, in the run directory of audit_cells: newgrid.py TAG CODE NAME=FIELD [NAME=FIELD ...]  (FIELD = row field with the equation; FIELD.exact, FIELD.solved for its own verdicts, FIELD "expr" uses exact, solved)  |  newgrid.py test
-Left out: real, core, bigp (errors only, not graded here) and breadth: its seeds are >= 900,000, which this audit must not touch.  Partial suites are counted but not compared."""
+usage, in the run directory of audit_cells: newgrid.py TAG CODE NAME=FIELD [NAME=FIELD ...]  (tonight: ours=eq side_ic=eq_ic; ours is the column, fixed in notes/grid_audit.md before the run; FIELD = row field with the equation; FIELD.exact, FIELD.solved for its own verdicts, FIELD "expr" uses exact, solved)  |  newgrid.py test
+Left out: real, core, bigp (errors only, not graded here) and breadth (newgrid_breadth.py; the one recorded exception to "no seeds >= 900,000").  Partial suites are counted but not compared."""
 import sys, json, subprocess, collections, multiprocessing, audit_cells as A, leads as L
 SKIP = ("real", "core", "bigp", "breadth"); RIVALS = ("combined", "pysr", "pysr_pick", "operon", "bms", "sissopp")
 def ident(r): return ("srbench" + {"0.0": "0", "0.01": "1"}[r["case"].split("@")[1]], r["case"].split("@")[0], r["seed"]) if r["suite"] == "srbench" else (r["suite"], r["case"], r["seed"])
@@ -8,7 +8,7 @@ def load(tag, code):
     F = sorted(f[8:-6] for f in A.has("search-additive") if f.startswith(f"results/grid_{tag}_all_")); assert F, "no file yet"; R = [r for f in F for r in A.show("search-additive", f) if r["suite"] not in SKIP]
     assert all(r["seed"] < 900_000 and r["code"].startswith(code) and r["budget"] == 120 for r in R) and len({ident(r) for r in R}) == len(R); return R
 def one(a):
-    n, f, r = a; s, c, k = ident(r); g = (lambda x: r[x]) if f == "expr" else (lambda x: r[f"{f}.{x}"]); ok = r["status"] == "ok" or r["status"].startswith("check"); assert not ok or f in r, (s, c, k, "equation field missing")
+    n, f, r = a; s, c, k = ident(r); cut = r["status"].startswith("check"); g = lambda x: (r.get if cut else r.__getitem__)(x if f == "expr" else f"{f}.{x}"); ok = r["status"] == "ok" or r["status"].startswith("check"); assert not ok or f in r, (s, c, k, "equation field missing")
     q = r | dict(expr=r.get(f) or "", exact=g("exact") if ok else False, status="ok" if ok else r["status"]) | (dict(solved=g("solved") if ok else False, model=r.get("model") if f == "expr" else None) if s in A.SR else {}); q = {x: v for x, v in q.items() if x != "model"}
     return A.final(A.one("combined", s, c, k, q, "search-additive:newgrid")) | dict(arm=n)
 def judge(J):
