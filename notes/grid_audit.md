@@ -32,7 +32,7 @@ Scripts: `audit/` (usage in each file). "Exact" = the stored recovery verdict.
 | wide, autofe, odd, ode, poisson | all but v2 | `bl_grid.exact` merges `+c` and `-c`; one constant then looks unused and a true formula is rejected | 1 found (autofe, SISSO++) | negligible |
 | poisson | BMS | the scorer does not give a free scale and intercept, which v2's form always has. BMS ties them (2.5 x1 + 2.5 for 3 x1 + 2) | 7 (5 -> 12 of 48 under v2's rule) | against v2 (18/48), still ahead |
 | srbench | all | the heatmap cell mixes budgets (120-1800 s), noise levels and duplicates, and drops simplify timeouts from the denominator | whole suite | see 6; both directions |
-| linreg | BMS | 20 rows marked crash were killed (rc -9) at 115-144 s: out of memory, not a failed search | 20 | label only |
+| linreg | BMS | the 20 p = 1000 rows are marked out of memory and were not run: one such fit was killed above 13.8 GB. They count as not solved in the 51:0; on the 40 rows BMS did run, combined has 36 right and BMS 0 | 20 | label only, the lead holds without them |
 | classic, wide (heatmap) | v2 | uses the told noise family; the grid uses the domain rule | classic 212 vs 209, wide 95 vs 96 | negligible |
 
 ## 1. Same data: passed
@@ -370,7 +370,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | fair_term | v2_new | pysr | level (8:19, p 0.18) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
 | fair_term | v2_new | pysr_pick | level (8:21, p 0.12) | ahead (-0.003 [-0.0084, -9.3e-05]) | level (0.0032 [-0.042, 0.053]) |
 | fair_term | v2_new | sissopp | ahead (37:2, p 2e-05) | ahead (-0.0053 [-0.0098, -0.0017]) | ahead (-0.084 [-0.18, -0.0034]) |
-| linreg | combined | bms | ahead (51:0, p 0) | - | - |
+| linreg | combined | bms | ahead (51:0, p 0) | ahead (-0.7 [-0.78, -0.62]) | ahead (-0.69 [-0.78, -0.6]) |
 | linreg | combined | operon | ahead (34:1, p 0) | ahead (-0.092 [-0.17, -0.01]) | ahead (-0.19 [-0.3, -0.08]) |
 | linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.27, -0.077]) | ahead (-0.23 [-0.35, -0.12]) |
 | linreg | combined | pysr_pick | ahead (31:4, p 0) | ahead (-0.13 [-0.21, -0.038]) | ahead (-0.22 [-0.34, -0.11]) |
@@ -418,13 +418,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | poisson | combined | operon | level (7:4, p 0.66) | ahead (-0.047 [-0.073, -0.017]) | level (-0.14 [-0.41, 0.08]) |
 | poisson | combined | pysr | ahead (20:0, p 0.016) | ahead (-0.3 [-0.32, -0.27]) | ahead (-0.26 [-0.51, -0.034]) |
 | poisson | combined | pysr_pick | ahead (13:0, p 0.016) | level (-0.019 [-0.043, 0.0061]) | level (-0.12 [-0.38, 0.13]) |
-| poisson | combined | sissopp | ahead (18:0, p 0.016) | - | - |
+| poisson | combined | sissopp | ahead (18:0, p 0.016) | ahead (-0.22 [-0.5, -0.027]) | ahead (-0.27 [-0.44, -0.11]) |
 | poisson | combined | v2_new | level (1:0, p 1) | level (-0.0057 [-0.016, 0]) | level (-0.02 [-0.06, 0]) |
 | poisson | v2_new | bms | level (10:1, p 0.12) | ahead (-0.034 [-0.053, -0.011]) | level (-0.091 [-0.27, 0.11]) |
 | poisson | v2_new | operon | level (7:5, p 0.84) | ahead (-0.041 [-0.072, -0.001]) | level (-0.12 [-0.41, 0.13]) |
 | poisson | v2_new | pysr | ahead (19:0, p 0.031) | ahead (-0.29 [-0.32, -0.26]) | level (-0.24 [-0.5, 0.019]) |
 | poisson | v2_new | pysr_pick | ahead (12:0, p 0.031) | level (-0.014 [-0.041, 0.015]) | level (-0.1 [-0.38, 0.18]) |
-| poisson | v2_new | sissopp | ahead (17:0, p 0.031) | - | - |
+| poisson | v2_new | sissopp | ahead (17:0, p 0.031) | ahead (-0.22 [-0.48, -0.027]) | ahead (-0.25 [-0.44, -0.084]) |
 | random | combined | bms | ahead (29:7, p 0.00031) | ahead (-0.075 [-0.12, -0.04]) | ahead (-0.15 [-0.23, -0.081]) |
 | random:law | combined | bms | level (4:1, p 0.38) | ahead (-0.01 [-0.019, -0.0029]) | level (-0.026 [-0.19, 0.15]) |
 | random:lin_odd | combined | bms | level (3:0, p 0.25) | ahead (-0.14 [-0.22, -0.071]) | ahead (-0.3 [-0.48, -0.13]) |

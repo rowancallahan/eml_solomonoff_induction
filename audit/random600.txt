@@ -20,4 +20,4 @@
 | all so far | pysr_600 | 73 | 40 | 18 | 42 | 19 | 33 | 24:2 | 1e-05 | ahead |
 | all so far | pysr_600_pick | 52 | 36 | 22 | 36 | 22 | 32 | 15:1 | 0.00052 | ahead |
 | all so far | operon_600 | 39 | 21 | 12 | 27 | 13 | 17 | 11:2 | 0.022 | ahead |
-| all so far | bms_600 | 96 | 53 | 35 | - | 32 | 42 | 22:4 | 0.00053 | ahead |
+| all so far | bms_600 | 100 | 53 | 35 | - | 32 | 42 | 22:4 | 0.00053 | ahead |
