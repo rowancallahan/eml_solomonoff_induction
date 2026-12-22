@@ -71,7 +71,11 @@ def pick_front(x):  # the last row added: replace the file's formula by operon_p
     X, y, _ = data(r["suite"], r["case"], r["seed"]); q = x["front"][OP.pick(X, y, x["front"])["mdl"]]; e = formula_of(q)
     r.update(equation=e, exact="" if q.get("exact") is None else int(str(q["exact"]) == "True"), front=False, picked=True); r["use"] = use(r)
 for b, f in FILES:
-    for x in J(b, f):
+    X_ = J(b, f)
+    if f.startswith("grid_pysr_"):  # a rerun with a stored front replaces the older row of the same run (both can be in the file)
+        new = {(x["suite"], x["case"], x["seed"], x["method"]) for x in X_ if "front" in x}; X_ = [x for x in X_ if "front" in x or (x["suite"], x["case"], x["seed"], x["method"]) not in new]
+        assert len({(x["suite"], x["case"], x["seed"], x["method"]) for x in X_}) == len(X_), (b, f)
+    for x in X_:
         m = x["method"]; v2 = m == "v2"
         add(0, f"{b}:results/{f}", f, "nomem" if "nomem" in f else "", x["suite"], x["case"], x["seed"], m, x, (x.get("key") or x.get("expr")) if v2 else x.get("expr"), x.get("exact"), x.get("status"), "front" in x)
         if m == "operon" and x.get("front") and RUNS: pick_front(x)
