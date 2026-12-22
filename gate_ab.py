@@ -1,18 +1,20 @@
 """Paired deletion test, DEVELOPMENT data: base = f258d6a (branch synthesis), G = f258d6a with the gate condition in infer.fast dropped (m.expanded = True).
-usage: WT=dir python gate_ab.py run | report.  WT/base, WT/G = the two arms (differ in that one line), WT/v2 = the calibration code.
+usage: WT=dir python gate_ab.py run LO HI FILE | report.  Draws LO..HI-1 -> results/FILE.jsonl (open_gate: this host, open_gate_2: a second host; both arms of a draw stay on one host).
+WT/base, WT/G = the two arms (differ in that one line), WT/v2 = the calibration code (all made if missing).
 120 draws bench_rand.sim_rand(3000..3119), fitted and scored by bench_synth.one as in the frozen test (noise = BR.FIT of the draw's family with the domain rule, max_gb = 3, errors capped at 1).
 budget = .92 x 120 x F, F as in grid_v2new.cal; 4 processes, the arms of a draw back to back (order alternating); no answer = not right, errors 1, secs = budget.
-T_BF = -inf alone is not the deletion: the condition also asks for a non-shallow root.  Rows: results/open_gate.jsonl.
+T_BF = -inf alone is not the deletion: the condition also asks for a non-shallow root.  Report reads results/open_gate*.jsonl.
 Mark fixed before the run: G goes in if right is not down by more than 2 and err (MSE, in and ex averaged) is at least 2% lower; if err is within 2% either way, prefer G only if median time is at most 1.5 x base."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, io, json, time, contextlib, subprocess, numpy as np
+import sys, io, glob, json, time, contextlib, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
 import grid_v2new as V
-ROOT, BASE, OUT = V.ROOT, "f258d6a", f"{V.ROOT}/results/open_gate.jsonl"
+ROOT, BASE = V.ROOT, "f258d6a"
 OLD = "m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))"
 
 def trees():
+    if not os.path.exists(f"{os.environ['WT']}/v2"): V.git(ROOT, "worktree", "add", "--detach", f"{os.environ['WT']}/v2", "493a3e1")
     for a in ("base", "G"):
         d = f"{os.environ['WT']}/{a}"
         if not os.path.exists(d):
@@ -34,21 +36,22 @@ def one(arm, seed, B):
     with contextlib.redirect_stdout(out): S.one(seed, B)
     print(json.dumps(json.loads(out.getvalue().strip().splitlines()[-1]) | got | dict(rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)))
 
-def draw(arm, s, F):
+def draw(arm, s, F, OUT):
     B = .92 * 120 * F; t = time.time()
     r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, os.path.abspath(__file__), "one", f"{os.environ['WT']}/{arm}", str(s), str(B)], cwd=f"{os.environ['WT']}/{arm}", capture_output=True, text=True)
     r = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else dict(seed=s, p=None, status=f"exit {r.returncode}: {r.stderr[-300:]}", right=False, func=False, numeric=False, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., secs=round(B, 1))
     open(OUT, "a").write(json.dumps(r | dict(seed=s, arm=arm, F=round(F, 3), secs=round(r["secs"] / F, 1), wall=round(time.time() - t, 1))) + "\n"); return r["status"][:40]
 
-def run():
+def run(lo, hi, name):
+    OUT, J = f"{ROOT}/results/{name}.jsonl", range(int(lo), int(hi))
     trees(); done = {(r["seed"], r["arm"]) for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set()
     with ThreadPool(4) as P:
         F = V.cal(P); print("host factor", round(F, 3), flush=True)
-        for s, st in P.imap_unordered(lambda s: (s, [draw(a, s, F) for a in (("base", "G") if (s // 4) % 2 else ("G", "base")) if (s, a) not in done]), range(3000, 3120), chunksize=1): print(s, st, flush=True)
+        for s, st in P.imap_unordered(lambda s: (s, [draw(a, s, F, OUT) for a in (("base", "G") if (s // 4) % 2 else ("G", "base")) if (s, a) not in done]), J, chunksize=1): print(s, st, flush=True)
     print("ALL DONE", flush=True)
 
 def report():
-    R = [json.loads(l) for l in open(OUT)]; B, G = ({r["seed"]: r for r in R if r["arm"] == a} for a in ("base", "G")); S = list(range(3000, 3120)); assert len(R) == 240 and all(s in B and s in G for s in S)
+    R = [json.loads(l) for f in sorted(glob.glob(f"{ROOT}/results/open_gate*.jsonl")) for l in open(f)]; B, G = ({r["seed"]: r for r in R if r["arm"] == a} for a in ("base", "G")); S = list(range(3000, 3120)); assert len(R) == 240 and all(s in B and s in G for s in S)
     p = {s: B[s]["p"] or G[s]["p"] for s in S}; m = lambda A, T, k: float(np.mean([A[s][k] for s in T])); err = lambda A, T: (m(A, T, "mse_in") + m(A, T, "mse_ex")) / 2
     print("| draws | n | right base / G | gained, lost | err base / G | MSE in | MSE ex | MAE in | MAE ex | mean s | median s | full run |\n|" + "---|" * 12)
     for n, T in (("all", S), ("p <= 13", [s for s in S if p[s] < 50]), ("p >= 50", [s for s in S if p[s] >= 50])):
@@ -62,4 +65,4 @@ def report():
 
 if __name__ == "__main__":
     if sys.argv[1] == "one": one(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]))
-    else: globals()[sys.argv[1]]()
+    else: globals()[sys.argv[1]](*sys.argv[2:])
