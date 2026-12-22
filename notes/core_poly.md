@@ -132,6 +132,8 @@ Right equations down by 7 net (202 to 195; mark: at most 2). MSE up 1.8% (mark: 
 | new_forms | 70 | 57, 56 | 0 / 1 | 0.0003, 0.0003, 0.965 | 1.2e-05, 1.2e-05 | 0, 0 |
 | all | 270 | 202, 195 | 3 / 10 | 0.0748, 0.0761, 1.018 | 4.6e-05, 4.6e-05 | 0, 0 |
 
+- **Two different bases.** The +13 right equations on the 108 polynomial / product sets (71 to 84) were measured on top of the ONE screen (2d6bb5e, not adopted); the -7 here on top of units + factor screen. The two numbers must not be added up, and the gain on top of units + factors was not measured.
+- Decision of the coordinating session: the group code does not go in, and the owner is not asked to approve it.
 - 13 sets change: 3 won, 10 lost (exact two-sided test p = .09).
 - What is lost: a false extra term among linear or product terms (linreg 10, 18, 38; rand 4139), or a polynomial / a function plus a linear term in place of the true law (classic 135, 165, 171; new_forms 27; rand 4111, 4141).
 - What is won: linreg with p > n and one product (53, 58), Haldane (classic 216).
