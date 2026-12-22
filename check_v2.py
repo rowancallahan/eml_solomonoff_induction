@@ -103,4 +103,11 @@ def peelcheck():
         assert all(abs(m.lprior(x.top, x.trees) - x.lpr) < 1e-9 for x in T), s
     emit(dict(suite="peelcheck", draws=6, states=n, refit_higher=int(up), creeping=int(creep)))
 
+def densecheck():  # Model.dense: evidence = the marginal density of the centred data at every scale, coefficients = ridge averaged over the scales
+    import model as M; rng = np.random.default_rng(0)
+    for N, p in ((30, 5), (20, 60)):
+        X = rng.standard_normal((N, p)) * rng.uniform(.5, 3, p); y = 1 + X @ rng.standard_normal(p) * .5 + rng.standard_normal(N); D = M.Model(X, y).dense(); Z = (X - X.mean(0)) / X.std(0); C = np.linalg.svd(np.ones((1, N)))[2][1:]; t = C @ y; lam = [min(1., r * (N - 1) / (Z * Z).sum()) for r in M.RHO]
+        f = np.array([-.5 * np.linalg.slogdet(V)[1] - (N - 1) / 2 * np.log(t @ np.linalg.solve(V, t)) for l in lam for V in [C @ (np.eye(N) + l * Z @ Z.T) @ C.T]]); w = np.exp(f - M.logsumexp(f)); b = sum(u * np.linalg.solve(Z.T @ Z + np.eye(p) / l, Z.T @ (y - y.mean())) for u, l in zip(w, lam)) / X.std(0)
+        assert abs(D.lev - (M.lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 + M.logsumexp(f) - np.log(len(f)))) < 1e-8 and np.abs(b - D.v[1:]).max() < 1e-8
+    print("densecheck passed")
 if __name__ == "__main__": globals()[sys.argv[1]]()
