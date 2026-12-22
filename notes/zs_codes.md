@@ -40,7 +40,26 @@ Other: 90% coverage of constants 0.958 -> 0.949 (classic), 0.971 -> 0.962 (wide)
 - Exact codes snap constants to their true values where they are short, e.g. Michaelis-Menten returns c = 0.5 and c = 2 exactly.
 - It costs 83 lines over budget and is not faster.
 
-## Surrogate loop (run first)
+## Four variants on the surrogate loop (flags `EML_ZS`, `EML_CONSTS`, `EML_MERGED`; rows `results/zsvar_*.jsonl`)
+
+Sanity (80), 60 classic runs, 40 random-truth DEV draws, and the 3 Poisson p = 50 runs that graph-v2 lost. "Merged" = the reported mass adds the snapped and free forms of the MAP structure (reporting only, in `fit1`). Brier / ECE / top bin are on the 60 classic runs.
+
+| variant | sanity | classic-60 | Brier | ECE | top bin: mass -> recovered (runs) | rand-40 strict | numeric | timeouts | Poisson p=50 | median s classic / rand |
+|---|---|---|---|---|---|---|---|---|---|---|
+| graph-v2 fbadc8b (state mass) | 80/80 | 58/60 | 0.074 | 0.170 | 0.98 -> 1.00 (24) | 12/40 | 19 | 10 | 0/3 | 15.8 / 36.6 |
+| merged mass only | 80/80 | 58/60 | 0.063 | 0.147 | 0.98 -> 1.00 (26) | 12/40 | 19 | 10 | 0/3 | 14.4 / 15.3 |
+| merged + Zellner-Siow | 79/80 | 59/60 | 0.040 | 0.085 | 0.98 -> 0.97 (37) | 14/40 | 20 | 10 | 0/3 | 13.9 / 14.4 |
+| merged + exact codes | 80/80 | 57/60 | 0.068 | 0.167 | 0.98 -> 1.00 (23) | 10/40 | 18 | 6 | 0/3 | 18.4 / 18.4 |
+| merged + ZS + codes | 79/80 | 58/60 | 0.026 | 0.085 | 0.99 -> 1.00 (28) | 12/40 | 21 | 6 | 0/3 | 15.9 / 17.5 |
+
+- Merged mass alone changes no answer and improves calibration a little (Brier 0.074 -> 0.063).
+- Zellner-Siow is where the calibration gain comes from (Brier 0.040, ECE 0.085) and it is the only variant that gains recovery here (+1 classic, +2 random draws). It is also what loses the sanity run (the 0.03-nat tie above).
+- Exact codes alone lose recovery (classic 57, random 10) and do not improve calibration. They cut random-draw timeouts from 10 to 6.
+- No variant recovers the three Poisson runs: those are misses of the `fast` driver's first phase, which none of these changes touch.
+- The graph-v2 baseline's random-draw times are from the rand-bench branch's own run on another machine; compare the variants with each other, not with that row.
+- Promoted to the full suites: merged + Zellner-Siow (rows `results/zsm_*.jsonl`).
+
+## Surrogate loop of the all-in version (run first)
 
 sanity 79/80 (above); 60 classic runs (SHARD 0-3 of 16): 58 vs 58; 40 random-truth DEV draws (`bench_rand.py` from branch `rand-bench`, seeds 0-33, 35-39, 41, 300 s and 4.5 GB per draw): strict 12 vs 12, numeric 21 vs 19, timeouts 6 vs 10, median extrapolation R2 0.979 vs 0.970 on the 30 draws both finished. Rows: `results/zs_surr_*.jsonl`.
 
