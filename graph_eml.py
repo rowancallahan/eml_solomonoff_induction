@@ -137,7 +137,7 @@ class Model:
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
-        if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()) or None in [box(e, s.X.min(0), s.X.max(0), iter(v[1 + K + cut[k]:])) for k, e in enumerate(trees)]: return -INF, v, J  # support: finite on the box of the inputs
+        if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
@@ -156,6 +156,8 @@ class Model:
                 if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
         return s.cache.get(k) or State(top, trees, -INF, 0., None)
+    def finite(s, S=None):  # the scored equations (or those of S) that are finite on the box of the training inputs. The posterior is conditioned on that: the sampler visits the wider space; answer, logZ, mass and averages use only this set
+        lo, hi = s.X.min(0), s.X.max(0); return [st for st in (s.cache.values() if S is None else S) if st.lp > -INF and all(box(e, lo, hi, iter(th)) is not None for e, th in st.items())]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
         while True:
