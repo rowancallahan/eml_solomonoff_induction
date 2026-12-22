@@ -1,0 +1,205 @@
+# Speed (branch `speed`, cut from graph-v2 19b5e75, code fbadc8b)
+
+Goal: fit faster and reach depth sooner at equal or better parsimony, recovery and calibration. Headline budget: graph_eml.py + bench_unified.py <= 500 lines.
+Sub-branches: git cannot hold `speed/<idea>` next to `speed`, and only `speed` may be pushed, so each idea is a local branch `speed-<idea>` whose diff is
+`notes/speed_patches/<idea>.patch` (against `speed-budget`; `budget.patch` against fbadc8b). Harness: `speed_bench.py`; helpers (fit replay, lasso-free rand runner): `tools_speed/`. Rows: `results/speed/`.
+
+## 1. Profile (cProfile + LM counters; fbadc8b vs 473bdb0; SRBench II_27_16, I_39_22, I_12_11, II_34_29b, shearflow2, noise 0)
+- `deep` is not the cost: 3-18 s of 200 s (1.5-9 %). Every move of the expanded stage is dominated by `state -> fit -> least_squares`.
+- Exact refits: II_27_16 spends 220 s of 300 s in least_squares at fbadc8b, 28.7 s of 102 s at 473bdb0 (calls 7306 vs 2407, function evaluations 1.82 M vs 0.25 M).
+  Cause: `state()` now runs NST = 4 cold grid starts per structure (473bdb0: one start from the passed constants).
+- 28-43 % of LM fits hit max_nfev = 40 (len(v) + 1) and take ~85 % of LM time. About half of all fit time goes to fits that end rank-deficient (-inf) after the full LM budget.
+- Inside a fit `jac` re-evaluated every free-constant tree once per constant, and f / jac rebuilt the design at the same point (57.8 M `ev` calls, 77 s).
+- Multi-start is needed: another start beats start 0 by > 1 nat in 2-54 % of states, start 0 is -inf while another is finite in 5-21 %.
+- Pool build: 30-47 s per full build at p = 3-4 (N = 750), two per problem (normal, lognormal): library 17-33 s (depends on X only), screen 23 s, refit of singles 7 s.
+  With a 60 s budget the p = 3-4 problems spend everything in builds (64 of 67 s, 95 of 97 s).
+
+## 2. Variants (surrogate: 12 SRBench problems capped at fbadc8b, noise 0, hard cap 60 s, fit budget 52 s, 4 processes)
+| variant | capped | median s | R2>.999 | solved | what |
+|---|---|---|---|---|---|
+| budget (base for all) | 4 | 58.0 | 4 | 2 | wall-clock budget in fast() / bench fit, checked once per sweep |
+| fitfast | 3 | 54.9 | 5 | 3 | jac: one tree evaluation per constant; f / jac share the design; LM in 4 chunks of 10 (len(v)+1), a chunk ending rank-deficient ends the fit |
+| libmemo | 2 | 54.1 | 6 | 6 | library memoised on X: the lognormal model reuses the normal model's pool |
+| rows | 0 | 53.6 | 8 | 7 | pool screen and library grids read <= 300 evenly spaced rows (exact scores: all rows); residual screen as one matrix product |
+| combo = fitfast + libmemo + rows (= `speed`) | 0 | 52.5 | 9 | 7 | |
+| starts (on combo) | 0 | 52.5 | 9 | 7 | stop the 4 starts once two agree to 1e-6: +13 % states scored, same counts; in the fit statistics a later start then still wins in 0-5 % of states. Neutral and it touches the target: not adopted |
+
+Fit-level replay (500 recorded fits x 4 problems, same starts; time of the base fit -> variant; lev change among fits finite in both):
+| fit variant | time (s) | finite -> -inf | better > .01 | worse > .01 | verdict |
+|---|---|---|---|---|---|
+| base | 11.6 / 22.5 / 18.7 / 12.0 | | | | |
+| own-tree jac + shared design | 11.7 / 14.5 / 16.0 / 12.4 | 0-1 | 0-2 % | 0-4 % | kept (in fitfast) |
+| + LM chunks of 10, rank check | 6.7 / 10.5 / 10.3 / 10.9 | 5-24 of ~550 | 5-19 % | 0.2-0.9 % | kept (fitfast): LM restarts reach better optima |
+| + chunks of 5 | 6.4 / 12.4 / 11.4 / 10.9 | 5-26 | 5-22 % | 0.2-1.3 % | no gain over 10 |
+| + two-strike rank rule | 8.0 / 13.0 / 13.0 / 11.1 | 3-23 | same | same | loser: slower, same losses |
+| + stop when a chunk gains < 1e-3 (1e-2) nats | 5.9 / 10.9 / 10.4 / 8.9 | same | same | same | no gain: dropped |
+| max_nfev 10 (len(v)+1), no chunks | 3.8 / 6.1 / 6.9 / 7.0 | 1-5 | 0 % | 11-29 % (> 1 nat: 1.5-18 %) | loser: unconverged scores |
+| variable projection (LM over constants only, Kaufman jac) | 4.7 / 9.3 / 10.0 / 10.4 | 34-63 | 1-13 % | 1-16 % | loser: many fits lost or worse by > 1 nat |
+Library: one memo of sub-tree variants shared across trees: 11.2 -> 9.5 s, identical output; loser (15 % for 4 lines).
+Not pursued: gating `deep` (it is < 9 % of the time); numba / jax (the remaining time is LM iterations and Python tree dispatch, not array arithmetic).
+
+Fit-level replay on rand-bench DEV draws 9, 10, 18, 35 (400 fits each): fitfast 1.8 / 5.5 / 4.0 / 7.5 s -> 0.9 / 3.4 / 3.3 / 3.4 s, better > .01 nats 0-10 %, worse 0-3 %.
+ftol 1e-6 (xtol, gtol 1e-9) on top: 0.9 / 3.1 / 2.4 / 2.0 s but worse > .01 nats in 2-10 % of fits: loser.
+
+## 3. Surrogate checks of combo
+- sanity (80): 80 / 80 passed, 80 exact, the same MAP as fbadc8b in all 80.
+- rand-bench DEV seeds 0-39 (`rand`, 200 s per draw, no lasso baselines, 4 processes): fbadc8b 12 timeouts, strict 11, numeric 18; combo 12 timeouts, strict 10, numeric 17.
+  Same MAP in 26 of the 27 draws both finish (seed 18, NB noise: combo's MAP is 4.4 nats lower). Seed 5 (N = 1000, p = 100) finishes only with combo, seed 10 (N = 1000, p = 2, t3)
+  only with fbadc8b (alone it takes 84 s there and 152 s with combo: the chains take a different path and 1.7x the states, not slower fits). Time on the 27 common draws: 1221 -> 1067 s.
+- The 12 timeouts are p >= 50 or Poisson fits. p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path (K up to 80) is 56 of 94 s of LM time; Poisson: every fit is LM
+  (~130 Jacobians per fit). Neither is fixed here (see future work).
+
+## 4. Final code = combo (`speed`, 499 lines: graph_eml.py 401 + bench_unified.py 98)
+1. `fit`: the Jacobian evaluates one tree per free constant (was: every free-constant tree per constant); f and jac share the design at a point;
+   LM runs in 4 chunks of 10 (len(v) + 1) evaluations and a chunk that ends rank-deficient ends the fit. Same optimum definition, same Laplace charge, same 4 starts.
+2. `library` memoised on X (lru_cache, 4 entries): the lognormal model of a data set reuses the normal model's pool.
+3. Pool screen and library grids read <= ROWS = 300 evenly spaced rows; the selected <= 900 columns, their Grams and every exact score use all rows.
+   For N <= 300 nothing changes (sanity: 80 / 80 identical MAPs; classic N = 300: 235 / 240 identical MAPs, the 5 others from LM round-off).
+4. `budget=` seconds in `graph_eml.fast` and `bench_unified.fit` (default: none). Checked once per sweep; a pool build is not interrupted
+   (overrun seen: up to 15 s at budget 105). With a budget the result depends on the machine; without it nothing changes.
+5. (withdrawn) deepmem. The deep move is fbadc8b's code again; see §6b.
+
+## 5. Results against fbadc8b and 473bdb0 (same machine, 4 processes, 1 thread each)
+SRBench, the 54 problems of notes/srbench.md, noise 0, seed 0, hard cap 120 s (+5), rows `results/speed/srb54_*.jsonl`:
+| | 473bdb0 | fbadc8b | speed | speed, budget = 105 |
+|---|---|---|---|---|
+| capped (no result) | 11 | 29 | 14 | 0 |
+| median secs (capped = 120) | 63.3 | 120.0 | 65.8 | 64.5 |
+| mean secs (capped = 120) | 68.7 | 90.0 | 69.8 | 64.2 |
+| R2 > .999 | 33 (.61) | 25 (.46) | 36 (.67) | 46 (.85) |
+| exact solution (strict SRBench check) | 19 (.35) | 18 (.33) | 25 (.46) | 30 (.56) |
+| R2 > .999 by p <= 2 / 3 / >= 4 (n = 18 / 13 / 23) | 18 / 9 / 6 | 16 / 8 / 1 | 18 / 12 / 6 | 18 / 13 / 15 |
+| exact by p <= 2 / 3 / >= 4 | 10 / 6 / 3 | 13 / 5 / 0 | 12 / 9 / 4 | 12 / 10 / 8 |
+| headline lines | 499 | 500 | 499 | 499 |
+The fbadc8b rerun reproduces the srbench runner's numbers (29 capped, .46). One budget run took 120.5 s: use budget = 100 for a 120 s cap.
+On the 25 problems both fbadc8b and speed finish: 21 identical MAPs, time 1380 -> 860 s (median ratio 1.55), exact 18 vs 17, R2 > .999 25 vs 25, median bits 24.7 vs 25.2.
+The 4 different MAPs are search differences, not score differences: speed scores fbadc8b's MAP structures identically (predprey1 120.013, bacres2 183.417, every start),
+both run the same 40 sweeps, and the chains diverge after LM round-off. speed's MAP is lower in 3 (bacres2 -5.7, predprey1 -24.8, I_30_3 -2.7 nats) and higher in 1 (predprey2 +1.8);
+predprey1 loses its exact solution. Mixing of the expanded stage is unchanged (and is the weak part).
+
+Other suites (recovery from the committed rows of each code version; times are same-machine reruns of fbadc8b and speed, sum of both noise fits):
+| suite | 473bdb0 | fbadc8b | speed | secs fbadc8b -> speed (median per run) |
+|---|---|---|---|---|
+| sanity (80) | 80 passed | 80 | 80, 80 / 80 same MAP | 17.3 -> 16.0 (sum 1571 -> 1458) |
+| classic (240) | 207 | 212 (rule 209) | 212 (rule 209), 235 / 240 same MAP, none gained or lost | 43.5 -> 37.8 on every 4th run (60; sum 2985 -> 2575) |
+| odd (16) | 14 | 15 | 15, 12 / 16 same MAP: gains exp(.5x1)+x2x3 seed 1, loses ln(x1)*x2 seed 0 | 77.0 -> 94.6 (sum 2502 -> 1748) |
+Parsimony: classic mean bits 21.19 -> 21.17, K 1.39 -> 1.39; sanity identical. Calibration: 90 % Laplace intervals cover the noiseless-refit constants in
+.958 (547) -> .958 (547) on classic, .887 (380) -> .887 (380) on sanity, 1.000 (58) -> 1.000 (59) on odd. MAP mass .786 -> .790, chains agree .646 -> .631 (classic).
+The odd loss (N = 1000, so the screen reads 300 rows) is a search miss: speed's MAP is `inv(mul(ln(x1), x2)) + mul(ln(x1), x2)`, 9.7 nats below the true single root.
+
+Where the speed-up is and is not: it is large where fits carry many free constants and N > 300 with two noise models (SRBench: 1.55x on finished problems, cap count 29 -> 14);
+it is small on classic (1.16x), sanity (1.08x) and rand-bench DEV (1.14x on the 27 common draws), where closed-form scores and N <= 300 dominate.
+
+## 6. Ablation and chain-seed check (after the promote runs; rows `results/speed/ablation/`)
+Leave-one-out on the 12 surrogate problems, hard cap 120 s, no budget argument:
+| variant | capped | median s | R2>.999 | solved | lines |
+|---|---|---|---|---|---|
+| fbadc8b | 12 | 120.0 | 0 | 0 | 500 |
+| speed (all parts) | 3 | 99.0 | 6 | 5 | 499 |
+| speed without LM chunks (own-tree jac kept) | 9 | 120.0 | 3 | 3 | -2 |
+| speed without the library memo | 5 | 114.3 | 5 | 4 | -2 |
+| speed without the 300-row screen | 4 | 116.3 | 7 | 6 | -1 |
+Chain seeds 0-4 on fixed data (SRBench noise 0; no cap; 7 problems that finish in < 90 s), fbadc8b vs speed:
+| problem | solved | runs reaching the best lp seen | mean lp | mean bits | median s |
+|---|---|---|---|---|---|
+| strogatz_predprey1 | 5 -> 2 | 2 -> 1 | 84.60 -> 76.49 | 47.5 -> 51.6 | 62 -> 48 |
+| strogatz_predprey2 | 5 -> 3 | 0 -> 1 | 243.14 -> 238.51 | 43.7 -> 47.3 | 46 -> 39 |
+| strogatz_bacres2 | 0 -> 0 | 2 -> 1 | 166.70 -> 165.57 | 23.5 -> 25.6 | 49 -> 38 |
+| barmag1, glider2, vdp1, feynman_I_12_5 | 5 -> 5 each | 5 -> 5 each | identical | identical | 46 -> 31, 25 -> 18, 39 -> 21, 47 -> 20 |
+| total | 30 / 35 -> 25 / 35 | 24 -> 23 | | | |
+So the predprey1 loss is real, not luck: on the three problems where the chains do not mix, speed recovers less and its MAPs are longer.
+Cause, isolated on predprey1 (5 seeds): own-tree jac alone 4 / 5 solved with fbadc8b's MAPs in seeds 0, 1, 2, 4; LM chunks without the rank abort 2 / 5 with exactly speed's MAPs;
+so it is the LM restart between chunks (it moves 5-19 % of fits to another, usually higher, optimum; the scores of the true structures are unchanged), not the abort, the memo or the rows.
+A restart with a small step bound (leastsq factor 0.1 after the first chunk): 2 / 5, no better: loser.
+Verdict per part:
+- own-tree jac + shared design: no measurable change of results, small gain. Keep.
+- library memo: 2 lines, results identical by construction, 5 -> 3 capped. Keep.
+- budget argument: 0 lines, off by default. Keep.
+- deep memo bound: withdrawn, it made memory worse (§6b).
+- LM chunks: the main gain (9 -> 3 capped) and the only part that costs recovery (30 -> 25 of 35 chain-seed runs; SRBench 54 total still 18 -> 25 solved because 15 more problems finish).
+  It trades exact recovery on hard-mixing problems for finishing at all. Not a free win: the owner's rule (recovery must not get worse) is broken on predprey1 / predprey2.
+- 300-row screen: ~15 % time at 120 s (median 116 -> 99 s), counts 4 / 7 / 6 without vs 3 / 6 / 5 with; it changes the pool for N > 300 (one odd-suite loss). Earns its line only under a tight budget.
+
+## 6b. p >= 50 on fresh DEV draws (24 seeds of 1000-1064 with p >= 50, 300 s, 4.5 GB address space, 4 processes)
+Rows `results/speed/p50/`.
+
+| code | finished | timeout | MemoryError | rule strict | rule numeric |
+|---|---|---|---|---|---|
+| fbadc8b | 17 | 6 | 1 | 11 | 12 |
+| speed with the gm bound min(300, 3e4 / len(T0)) (pushed as 9cc5312) | 14 | 3 | 7 | 9 | 9 |
+
+14 / 14 common MAPs identical, their time 922 -> 637 s. Three draws only fbadc8b finished (1004, 1008, 1064). So the bound was a loser:
+clearing `gm` more often does not free memory, because each cached deep `table` (lru_cache 256) keeps its context arrays alive (~800 MB per table at p = 100; RSS 4.3 GB with 5 tables).
+The MemoryError is in fbadc8b too (same place: deep -> table -> add -> dfast); a faster fit just reaches the deep move inside 300 s more often.
+
+Retries on the 8 draws that crashed or were lost (1000 1002 1004 1008 1032 1054 1063 1064):
+
+| variant | MemoryError | finished | note |
+|---|---|---|---|
+| table cache 16 + gm bound | 6 of 8 | | loser |
+| tables keep context trees only + table cache 8 + gm bound 1e5 / len(T0) (`speed_patches/deepmem2_trees_only.patch`, 0 lines) | 0 of 8 | 1 of 8 at 4 processes (1064) | RSS flat at 2.7-2.8 GB; 1004 takes 154 s vs 99 s (2 processes), same MAP; times out where fbadc8b finishes 1004 and 1008 |
+| fbadc8b's deep code inside speed (= committed) | 2 of 6 run (1000, 1008) | 2 of 6 (1002, 1004 in 202 s vs 208 s) | 1002 is a timeout at fbadc8b |
+| committed + library cache 1 instead of 4 | 0 of 2 (1000, 1008) | 0 of 2 (timeouts) | undecided |
+
+Verdict: no variant is better than fbadc8b on both memory and time at p = 100. Committed: fbadc8b's deep code unchanged. The trees-only patch is a trade
+(no MemoryError, ~1.5x slower deep move at p = 100) and is left out. p >= 50 memory is an open problem of the deep move, not solved here. Runs at this edge vary with machine load.
+
+## 8. Head of `speed` = the result-neutral subset (3ace035, 499 lines: graph_eml.py 401 + bench_unified.py 98)
+Base 7f6ec0d. Parts: (a) f and jac share the design at a point; (b) a Jacobian column re-evaluates its own tree only, then the same `D @ c` as 7f6ec0d;
+(c) `library` memoised on X, 2 entries (one data set uses two keys: LIN and expanded level); (d) `budget=` seconds, off by default.
+LM call, pool screen and deep move are 7f6ec0d's. Left out, as patches: `lmchunks.patch` (the main speed gain, costs recovery, §6), `rows.patch` (marginal, §6), `deepmem2_trees_only.patch` (§6b).
+Loser on the way: Jacobian column as c_k * (column difference). Not neutral: round-off moved 2 of 15 chain-seed runs (predprey2 seed 3 lost, 250.76 -> 229.32).
+
+Results against 7f6ec0d (rows `results/speed/subset/`; the container was replaced before these runs, so every timing here is a pair rerun on the new machine):
+
+| check | 7f6ec0d | subset | identical MAP and lp |
+|---|---|---|---|
+| sanity (80) passed | 80 | 80 | 80 / 80, coverage .887 = .887 |
+| odd (16) recovered | 15 | 15 | 16 / 16 |
+| chain seeds 0-4: predprey1 / predprey2 / bacres2 solved | 5 / 5 / 0 | 5 / 5 / 0 | 15 / 15 |
+| classic seed 0 (80) recovered / rule | 72 / 71 | 72 / 71 | 80 / 80 |
+| SRBench-54, 120 s cap: capped / median s / R2>.999 / solved | 29 / 120.0 / 25 / 18 (fbadc8b rows, old machine) | 29 / 120.0 / 25 / 18 | 21 / 21 of those both finish here |
+| SRBench-54, budget=100 | - | 0 / 100.6 (max 117.3) / 43 / 31 | 23 / 25 same MAP as without budget, no solved lost |
+
+Time: SRBench, 21 problems both finish, 4 processes: 1159 -> 1041 s (1.11x; per problem median 1.17x, range 0.88-1.32). Under that load 7f6ec0d capped 4 of the 25 problems the subset finishes (109-122 s).
+Classic seed 0, whole-run wall time (data + both noise fits; `tools_speed/tsuite.py`), both codes side by side, 2 processes each:
+
+| | wall median s | sum s | finished <= 60 s | <= 120 s | rule-recovered and <= 60 s | <= 120 s |
+|---|---|---|---|---|---|---|
+| 7f6ec0d | 38.0 | 3408 | 62 | 79 | 56 | 70 |
+| subset | 35.6 | 3104 | 67 | 79 | 60 | 70 |
+
+All seeds, stopped by the coordinator at 218 of 240 pairs: 218 / 218 identical MAP and lp; 7f6ec0d median 35.8 s, <= 60 s 170, <= 120 s 213, rule-recovered and <= 60 s 154, <= 120 s 191;
+subset median 31.1 s, <= 60 s 186, <= 120 s 216, rule-recovered and <= 60 s 169, <= 120 s 194.
+
+Library cache and memory at p = 100 (rand DEV 1004, full run, peak RSS, `tools_speed/rss.py`): 7f6ec0d 2469 MB; cache 1 / 2 / 4: 2496 / 2495 / 2495 MB. +1 % at any size.
+
+Verdict: identical results everywhere checked, ~1.1x faster. It does not change the SRBench cap count; only the budget argument (or LM chunks, at a recovery cost) does.
+
+## 9. Always an answer: deadline and memory limit (graph_eml.py 402 + bench_unified.py 98 = 500 lines)
+- Time: `fast(..., budget=)` sets one deadline on the model. After it `Model.state` fits nothing new (the constant model excepted; an unscored structure is a -inf state, not cached),
+  moves and later pool builds are skipped, so every loop drains and the best scored state is returned. `bench_unified.fit`: half the budget for the first noise model, the rest for the second.
+- Memory: `max_gb=8`. The deep table's bytes are planned before allocation (250 B per label): a table over max_gb / 16 is not built (no deep proposal at that state),
+  the table cache is bounded at max_gb / 2 (was 256 tables), the grow() memo at max_gb / 8 (and 300 entries), tables keep the context trees, not their columns.
+- Without a budget the results are those of 7f6ec0d: sanity 80 / 80 identical MAP and lp, predprey1 / predprey2 chain seeds 10 / 10 identical.
+- Loser on the way: `[state] * (numpy bool)` crashed every second noise fit under a budget (7 of 31 runs); fixed with int().
+
+Step 1, the 31 v2 runs without an answer at 120 s in results/grid_mae.jsonl (branch grid-mae), `tools_speed/anytime.py`, host factor 1.37, budget = 0.92 x 120 reference seconds, 4 in parallel, 9 GB address space.
+Rows `results/speed/anytime/noanswer31_ref120.jsonl`. Scores relative to the training median, capped at 1, as notes/grid_mae.md; exact = bench_unified.check at 1e-6 on the in-range points.
+
+| suite | n | answers | exact | mean MSE in | MSE ex | MAE in | MAE ex |
+|---|---|---|---|---|---|---|---|
+| random | 21 | 21 | 10 | .052 | .053 | .084 | .091 |
+| odd | 4 | 4 | 4 | .000 | .000 | .006 | .007 |
+| fair_term | 3 | 3 | 0 | .010 | .659 | .093 | .721 |
+| autofe | 2 | 2 | 2 | .000 | .000 | .003 | .006 |
+| new_forms | 1 | 1 | 0 | .010 | .007 | .068 | .083 |
+
+Longest run 116.6 reference seconds; peak RSS 6.0 GB (rand 104). One answer is not finite in range: rand 98, a ln of a negative argument inside the training box (scores 1; MSE ex 18).
+
+## 7. Future work (measured, not done)
+- p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
+  but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
+- Poisson / NB data: every fit is LM with ~130 Jacobians; 9 of the 12 DEV timeouts.
+- The pool build is still 15-25 s per noise model at p = 4, N = 750 (library 10 s once, screen 9 s, refit of singles 7 s) and is not interruptible by the budget.
+- Mixing: 4 of 25 SRBench MAPs differ between two codes with identical scores; the stop rule rarely fires on noise-free data (40 sweeps used).

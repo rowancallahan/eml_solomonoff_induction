@@ -1,0 +1,12 @@
+{"problem": "feynman_III_15_27", "p": 3, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_II_10_9", "p": 3, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_II_27_16", "p": 3, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_II_34_11", "p": 4, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_II_34_29b", "p": 5, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_I_12_11", "p": 5, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_I_27_6", "p": 3, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_I_39_22", "p": 4, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_I_50_26", "p": 4, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_I_44_4", "p": 5, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "feynman_test_12", "p": 5, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}
+{"problem": "strogatz_shearflow2", "p": 2, "noise": 0.0, "cap": 120.0, "budget": null, "code": "w_base", "capped": true, "secs": null, "acc": false, "solved": false, "r2_test": null}

@@ -14,7 +14,7 @@ for s in (720000, 720040, 720107): A, B = C.data(s), C.data(s); assert (A["y"] =
 print("ok")
 
 # ---------------- group code: Kraft sum by enumeration of every set of monomials; canonical trees; fast prior = exact prior
-import itertools, graph_eml as G
+import itertools, graph_eml as G; G.GROUP = True
 from math import exp
 monos = lambda p, D: [tuple((j, c.count(j)) for j in sorted(set(c))) for g in range(1, D + 1) for c in itertools.combinations_with_replacement(range(p), g)]
 for p, D in ((1, 4), (2, 4), (3, 2)):

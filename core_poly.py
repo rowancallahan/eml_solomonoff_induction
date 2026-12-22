@@ -50,8 +50,8 @@ def symbols(X): import sympy as sp; return sp.symbols(f"x1:{X.shape[1] + 1}", **
 def lam(e, xs): import sympy as sp; f = sp.lambdify([xs], e, ["numpy", "scipy"]); return lambda X: np.broadcast_to(np.asarray(f(list(X.T)), float), len(X))
 def v2(D, B):
     import bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp
-    t = time.time(); g, r = U.fit(D["X"], D["y"], D["noise"], seed=D["meta"]["seed"]); secs = time.time() - t; st = r["st"]; xs = symbols(D["X"]); K = len(st.trees); it = iter(st.v[1 + K:])
-    eta = sp.Float(st.v[0]) + sum(sp.Float(b) * BS.sym(e, xs, it) for b, e in zip(st.v[1:], st.trees)); ex = dict(secs=secs, key=U.key(st), rule_noise=r["noise"])
+    t = time.time(); g, r = U.fit(D["X"], D["y"], D["noise"], seed=D["meta"]["seed"], budget=B); secs = time.time() - t; st = r["st"]; xs = symbols(D["X"]); K = len(st.trees); it = iter(st.v[1 + K:])
+    eta = sp.Float(st.v[0]) + sum(sp.Float(b) * BS.sym(e, xs, it) for b, e in zip(st.v[1:], st.trees)); ex = dict(secs=secs, key=U.key(st), rule_noise=r["noise"], roots=[G.show(e) for e in st.trees], size=sum(len(G.nodes(e)) for e in st.trees))
     for q, z in (("rule", r), ("gen", g)): s, u = z["st"], truth(z["m"], D["M"]); ex |= {f"lp_{q}": s.lp, f"lpr_{q}": s.lpr, f"lp_true_{q}": u.lp, f"lpr_true_{q}": u.lpr, f"empty_{q}": z["m"].state(0, []).lp}
     return lambda X: U.pred(st, X), sp.exp(eta) if st.top else eta, ex
 def tree(m):  # cheapest graph of a monomial
@@ -105,7 +105,7 @@ def refit(e, xs, X, f, T):  # rand_base.score plus: no constant ~ 0 after the re
     err = float(np.abs(res(v)).max()); sz = np.abs(v[1:1 + m]) * F(v[1 + m:]).std(1) / f.std(); return bool(err < 1e-6 and sz.min() > 1e-6 and (np.abs(v[1 + m:]) > 1e-6).all()), err
 def one(method, seed, B):
     warnings.filterwarnings("ignore"); np.seterr(all="ignore"); D = data(seed); f, e, ex = globals()[method](D, B); out = dict(ex); med = np.median(D["y"])
-    for k, X, y in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])): m = float(np.abs(f(X) - y).mean() / np.abs(med - y).mean()); out |= {f"mae_{k}": m if np.isfinite(m) else 1.}
+    for k, X, y in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])): m = float(np.abs(f(X) - y).mean() / np.abs(med - y).mean()); q = float(((f(X) - y) ** 2).mean() / ((med - y) ** 2).mean()); out |= {f"mae_{k}": m if np.isfinite(m) else 1., f"mse_{k}": q if np.isfinite(q) else 1.}
     T = {frozenset(m.items()) for m in D["M"]}; xs = symbols(D["X"])
     if isinstance(e, dict): out |= dict(expr=" + ".join(f"{c:.6g}*{name(dict(q))}" for q, c in e.items()) if len(e) <= 3000 else f"dense, {len(e)} terms", n_terms=len(e), exact=set(e) == T)
     elif e is not None: out |= dict(expr=str(e))
@@ -118,7 +118,7 @@ def factor():
 def job(a):
     method, seed, F = a; cap = CAP.get(method, 120) * F; B = 120 * F; t = time.time()
     p = subprocess.run(["bash", "-c", f'ulimit -v {16000000 if method in ("pysr", "tabpfn", "lasso3", "ols3") else 6000000}; exec timeout -s KILL {round(cap + 60 * F + 60)} "$@"', "_", sys.executable, "core_poly.py", "one", method, str(seed), str(B)], capture_output=True, text=True); wall = time.time() - t
-    L = [json.loads(l[4:]) for l in p.stdout.splitlines() if l[:4] == "ROW "]; row = dict(method=method, **data(seed)["meta"], status="ok", exact=False, mae_in=1., mae_ex=1., expr="", secs=wall)
+    L = [json.loads(l[4:]) for l in p.stdout.splitlines() if l[:4] == "ROW "]; row = dict(method=method, **data(seed)["meta"], status="ok", exact=False, mae_in=1., mae_ex=1., mse_in=1., mse_ex=1., expr="", secs=wall)
     if L: row |= L[-1]; row["status"] = "ok" if not p.returncode else "check_timeout"
     else: row["status"] = "timeout" if wall >= cap else "oom" if any(s in p.stderr for s in ("MemoryError", "bad_alloc", "Unable to allocate")) else "crash: " + p.stderr[-300:]
     if row["secs"] > cap * 1.15 + 5 and row["status"] != "timeout": row |= dict(late=True)
