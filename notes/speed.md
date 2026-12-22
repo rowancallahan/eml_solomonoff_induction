@@ -207,6 +207,32 @@ Budget split between the two noise models, losers (dropped on the coordinator's 
 - resume by replay, reusing the fits of the cut pass: exact (same MAP, lp, logZ, visited set) but a replay costs ~30 % of the original time (101 s run: replay 31 s).
 - turns of budget / 16 with pausable generators (`speed_patches/split_by_turns.patch`, +13 lines): smoke-tested only, no measured gain.
 
+## 9b. Finite on the box of the training inputs (c1678ad, 1281226)
+
+`box(e, lo, hi, th)`: interval of a tree over the box of the inputs; None if ln of <= 0, sqrt of < 0, a zero in a denominator, or exp > 700. sin / cos use their exact range.
+Stored rule MAPs (constants refit): correct MAPs rejected 0 of 461 (classic 209, random 42, new_forms 163, fair_term 47). With sin / cos = [-1, 1] it rejected 7 correct Snell MAPs (loser).
+Loser: a probe of 256 uniform points in the box misses thin poles (centripetal: 2 of 2000 points).
+
+In the score (fit returns -inf), against no condition (`results/speed/box/`):
+| check | result |
+|---|---|
+| sanity (80) | 80 same MAP, 80 recovered |
+| classic seed 0 (80) | recovered 72 = 72, rule 71 = 71; 2 MAPs changed (centripetal 0.01 pole-free, still wrong) |
+| chain seeds 0-9, predprey1 / predprey2 / bacres2 (30) | solved 15 -> 14; 16 same MAP; lp lower 7, higher 7; time 1319 -> 1475 s |
+| same 30, condition only when answer and logZ are taken | solved 15 -> 15; 29 same MAP; 1 lp lower (its MAP had a pole); time 1349 s |
+
+The condition in the score changes the path in about half of these runs, in both directions (the formulas lost are finite on the box themselves; pole states were stepping stones).
+
+## 9c. 600 s and p > n
+
+The 31 former no-answer runs at 600 s reference (0de6748): 31 / 31 answers, 18 exact (120 s: 16), longest 557.9 s, peak RSS 7.3 GB. 7 runs had to be repeated two at a time: four fits of up to 7 GB side by side were killed by the 15 GB container (the batch runner now sets max_gb = total / fits).
+p > n (`tools_speed/big_p.py`, c1678ad, max_gb 6, `results/speed/bigp/`): no failure, at most 328 MB, all stop on their own within 55 reference seconds (120 and 600 s give the same answer).
+| data | answer | MSE | MAE |
+|---|---|---|---|
+| core_linear n100 p500 s5 unequal variance, seed 700242 | exp(c x292) + ln(c + exp(x128)) + 4 linear terms: wrong, and non-finite on new rows outside the training box | 1 | 1 |
+| 1 + x4 - x8 + 1.5 exp(.8 x12), n 200, p 500 | right terms | .0033 | .065 |
+| same, p 1000 | right terms | .0068 | .090 |
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
