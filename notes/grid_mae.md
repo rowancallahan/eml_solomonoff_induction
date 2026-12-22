@@ -44,6 +44,8 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **`combined`** (search-additive d0c08b9, 120 s): now the headline version of our method. Rows `grid_combined_*.jsonl` of that branch, scored like v2new; the 28 real sets are its stored fits, rescored here on the same splits. Every row reproduces the runner's own errors. Differences to the packages, same runs: `notes/grid_mae_pairs.md` (`grid_pairs.py`).
 
+**`operon_default`**: Operon's own pick on the same fits, the front member with the smallest stored MDL (noise sd fixed at 1). It is much worse than the fair pick `operon` wherever the data are not on that scale; "ahead of Operon" should hold against both, and against `operon` is the harder test.
+
 **Joining.** `md5` in `results/grid_mae.jsonl` = first 12 digits of the md5 of the stored equation text (`expr`, SRBench `model`; for Operon picks the chosen front member). Join on it, not on file and seconds: reruns keep both. Nothing is cached, each run of the script scores the current equations.
 
 ## Checks
@@ -93,7 +95,7 @@ The error results, combined against each package:
 - Our method is told the noise family on random, poisson, wide and autofe.
 - BMS on linreg: 20 of 60 runs fail on memory (all at p = 1000, 13.8 GB even when run alone) and score 1.
 - TabPFN (seed 0, a reference only; a run over 600 s counts as failed). On random, 86 of 102 draws were run, 5 of them over the cap; 16 are left out to save time, every second one per training-set size from 10,000 cells (rows x inputs) on, chosen by position. On linreg all 6 cases tried hit the cap (100 inputs with 2,000 rows, 500 and 1000 inputs with 50 rows); the 6 with 250 or more inputs and 2,000 rows were not run. That cell says nothing about its accuracy.
-- Cut equations (lasso on random, odd, poisson, SRBench; autofeat on 40 classic runs) are bounds, not results. SINDy is stored in full since 14:45 UTC; its cells before that were bounds and looked much worse than they are (odd: in-range average 1.0 before, .09 now). SINDy on linreg (18 of 60) is still being rerun.
+- Cut equations (lasso on random, odd, poisson, SRBench; autofeat on 40 classic runs) are bounds, not results. SINDy is stored in full since 14:45 UTC; its cells before that were bounds and looked much worse than they are (odd: in-range average 1.0 before, .09 now). autofeat on random is being rerun (60 of 102).
 - All suites are development data for our method.
 
 ## Results on real data (28 DEVELOPMENT datasets)
