@@ -206,7 +206,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | suite | method | rows | default pick | length rule | front | v2 at 120 s |
 |---|---|---|---|---|---|---|
 | autofe | pysr | 21 of 21 | 13 | 15 | 19 | 16 |
-| classic | pysr | 123 of 240 | 66 | 77 | 78 | 100 |
+| classic | pysr | 150 of 240 | 93 | 104 | 105 | 126 |
 | fair_term | pysr | 56 of 120 | 11 | 13 | 13 | 8 |
 | nguyen | pysr | 36 of 36 | 22 | 25 | 33 | 10 |
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
@@ -243,7 +243,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 36 / 1 / 9 of 50 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 77 / 0 / 0 of 123 | 59 / 2 / 0 of 67 | 167 / 5 / 3 | none yet | none yet |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 104 / 0 / 0 of 150 | 59 / 2 / 0 of 67 | 167 / 5 / 3 | none yet | none yet |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
