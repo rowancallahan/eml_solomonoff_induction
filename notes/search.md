@@ -41,7 +41,7 @@ Baseline (fbadc8b): 5/17 solved, 4/17 recovered, sum of positive gaps 179 nats, 
 Not tried: annealed early stop, restarts from informed top-k (the pilot + exact checks cover the cases found), larger block moves beyond logprod.
 Still open on the suite: G m1 m2 s1 (MAP `exp: exp(x4/x3) + ln(x1 x2) + ln x4`, d = +11.8; s0, s2 recovered as two roots, d = +6), Bateman s0 (d = +0.4, needs the second copy of `exp(c x)`).
 
-## What changed in graph_eml.py (401 -> 420 lines; bench_unified.py 99, unchanged)
+## What changed in graph_eml.py (401 -> 419 lines; bench_unified.py 99, unchanged)
 1. `flip`: MH move, proposes the same roots under the other top; symmetric, Hastings ratio 1. Phase 1 moves are informed .9 / flip .1. `wrap` keeps its own top toggle.
 2. `logprod` (weight .04 in MOVES) with `img`: a deterministic map T on states. Top 1 with every root `ln(e_k)` and every fitted b_k within .25 of an integer n_k in +-{1, 2, 3} -> top 0 with the single root prod e_k^n_k (mul / div / sq / cube / inv, canonical order). Top 0 with one root -> top 1 with roots ln(factor) for each factor of the root. The move proposes T(x) only if T(T(x)) = x and accepts with the plain posterior ratio. T restricted to those states is an involution, so the kernel is reversible. b_k is a function of the structure (cached fit), so T is a function of the state.
 3. Pilot: after phase 1 the full pool is built with working responses and weights taken at the shallow MAP's fitted mean instead of y. Only the fast scores (proposal weights, screens) change. The pool is fixed during the expanded run, so every Hastings ratio is computed with the same proposal distribution it was drawn from.
@@ -95,7 +95,7 @@ One process per draw, 150 s and 3.5 GB per draw (both noise fits), else a stub r
 - Classic competitive inhibition 5% s1: MAP 13 nats below the baseline's. Not diagnosed.
 - Odd median time 44 vs 32 s per run.
 - Bateman s0, the one-root G m1 m2 form, Planck, relativistic, competitive inhibition: still search misses. They need a second copy of a pool tree, or trees no single move builds.
-- Headline lines: graph_eml.py 420 + bench_unified.py 99 = 519 (was 500).
+- Headline lines: graph_eml.py 419 + bench_unified.py 99 = 518 (was 500).
 - VAL was not run (see above). The holdout was not touched.
 
 Reproduce: `SHARD=k/4 python search_suite.py`; full suites `SHARD=k/4 python {bench_unified.py sanity|classic, bench_fast.py odd, bench_suites.py wide, bench_poisson.py}`; `python search_report.py c5 base`; checks `python check_v2.py kernelcheck|logprodcheck|deepcheck|mixcheck`.
