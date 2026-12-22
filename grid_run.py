@@ -1,9 +1,10 @@
 """Missing grid cells: Operon / gplearn, adapters and exact checks of the existing suites.
 usage: python grid_run.py PACKAGE SUITE   (4 processes, resumable) -> results/grid_PACKAGE_SUITE.jsonl
 Fit cap: BUDGET s wall (SIGALRM kill at BUDGET + 10); 1 thread.
-Operon: model_selection_criterion = BIC (pyoperon's default MDL assumes noise sd 1; those rows are *_mdl1.jsonl), Pareto front stored, budget 120 s x host_factor,
+Operon: final pick = operon_pick.pick (branch grid-audit: MDL at the noise sd estimated from the best front member) on the stored Pareto front; side columns *_bic, *_sd1 (MDL at sd = 1).
+Constants stored with %.17g. Budget 120 s x host_factor,
 host_factor = wall time of `rand_like.py fair_term 109` under 4-way load / 20.3 s (start: median of 4; then hourly; v2 is only a timing probe, output discarded). srbench: srbench.one (its own BUDGET + 5 cap)."""
-import os, sys, json, signal, subprocess, time, itertools, threading, multiprocessing.pool
+import os, re, sys, json, signal, subprocess, time, itertools, threading, multiprocessing.pool
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 SKIP = ("N05", "N06", "N11", "N18", "N26"); SIZE = dict(poisson=48, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
 
@@ -45,25 +46,36 @@ def operon(X, y, seed, raw):  # rand_base.operon unchanged except the selection 
     best = min(o.pareto_front_, key=lambda m: m[CRIT]); assert o.model_selection_criterion == CRIT and o.get_model_string(o.model_, 17) == o.get_model_string(best["tree"], 17)
     return e, o
 
+def g17(o, tree):  # infix with every constant in %.17g (integral ones keep ".0" so that sympy still refits them)
+    num = lambda m: (lambda t: t if "." in t or "e" in t else t + ".0")("%.17g" % float(m[0]))
+    return re.sub(r"\d+\.\d+", num, o.get_model_string(tree, 40))
+
+def picks(suite, D, row):  # headline = operon_pick on the front; BIC and sd = 1 picks as side columns (the check refits the constants)
+    import operon_pick as OP, rand_base as B, sympy as sp
+    front = row["front"]; P = OP.pick(D["X"], D["y"], front); loc = {f"X{j + 1}": v for j, v in enumerate(B.SYM(D["X"].shape[1]))}; out = dict(sd=P["sd"], lost=P["lost"])
+    for tag, k in (("", P["mdl"]), ("_bic", min(range(len(front)), key=lambda k: front[k]["bic"])), ("_sd1", min(range(len(front)), key=lambda k: front[k]["mdl"]))):
+        e = sp.sympify(front[k]["expr"], locals=loc); ok, err = check(suite, D, e) if e.free_symbols else (False, None)
+        out |= {"pick" + tag: k, "exact" + tag: ok, "maxerr" + tag: err, "expr" + tag: front[k]["expr"]}
+        if not tag: out["status"] = "ok" if e.free_symbols else "empty"
+    return out | dict(select="mdl_sdhat")
+
 def one(pkg, suite, case, seed, i):
     import rand_base as B, bl_grid as G, numpy as np; np.seterr(all="ignore")
     D = data(suite, case, seed, i); F = float(os.environ.get("HOST_FACTOR", 1)); raw = round(int(os.environ["BUDGET"]) * F); signal.alarm(raw + 10); t = time.time()
     if pkg == "operon": e, o = operon(D["X"], D["y"], i if suite in ("new_forms", "fair_term") else seed, raw)
     else: e = G.m_gplearn(D["X"], D["y"])[0]
     secs = time.time() - t; signal.alarm(0); out = dict(secs=round(secs / F, 1), expr=str(e)[:2000], status="ok" if e.free_symbols else "empty")
-    if pkg == "operon":
-        out |= dict(secs_raw=round(secs, 1), host_factor=round(F, 3), select="bic",
-                    front=[dict(expr=o.get_model_string(m["tree"], 17), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[CRIT]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_])
+    if pkg == "gplearn": print(json.dumps(out), flush=True); ok, err = check(suite, D, e); print(json.dumps(out | dict(exact=ok and out["status"] == "ok", maxerr=err))); return
+    out |= dict(secs_raw=round(secs, 1), host_factor=round(F, 3), front=[dict(expr=g17(o, m["tree"]), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[CRIT]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_])
     print(json.dumps(out), flush=True)  # kept if a check below fails
-    ok, err = check(suite, D, e); out |= dict(exact=ok and out["status"] == "ok", maxerr=err); print(json.dumps(out), flush=True)
-    if pkg == "operon":
-        import sympy as sp
-        loc = {f"X{j + 1}": v for j, v in enumerate(B.SYM(D["X"].shape[1]))}; P = [sp.sympify(m["expr"], locals=loc) for m in out["front"]]
-        print(json.dumps(out | dict(front_exact=out["exact"] or any(q.free_symbols and check(suite, D, q)[0] for q in P))))
+    out |= picks(suite, D, out); print(json.dumps(out), flush=True)
+    import sympy as sp
+    loc = {f"X{j + 1}": v for j, v in enumerate(B.SYM(D["X"].shape[1]))}; P = [sp.sympify(m["expr"], locals=loc) for m in out["front"]]
+    print(json.dumps(out | dict(front_exact=out["exact"] or any(q.free_symbols and check(suite, D, q)[0] for q in P))))
 
 def go(job):
     pkg, suite, case, seed, i = job; budget = int(os.environ["BUDGET"]); srb = suite.startswith("srbench")
-    cmd = [sys.executable, "srbench.py", "one", pkg, case, str(seed), "0" if suite == "srbench0" else "0.01"] if srb else [sys.executable, "grid_run.py", "one", pkg, suite, case, str(seed), str(i)]
+    cmd = [sys.executable, "grid_run.py", "srb", pkg, case, "0" if suite == "srbench0" else "0.01"] if srb else [sys.executable, "grid_run.py", "one", pkg, suite, case, str(seed), str(i)]
     p = subprocess.run(["timeout", str(3 * budget + 900), *cmd], capture_output=True, text=True); lines = p.stdout.strip().splitlines()
     row = dict(suite=suite, case=case, seed=seed, method=pkg, budget=budget, secs=None, exact=False, maxerr=None, expr="", status="ok")
     if srb and p.returncode == 0:
@@ -76,7 +88,22 @@ def go(job):
         if not timeout: row["err"] = p.stderr[-300:]
     return row
 
+def full_precision():  # str(program) rounds constants to 3 decimals: rebuild it from the node list, full() of gap_gplearn.py (branch report)
+    from gplearn._program import _Program
+    def full(prog):
+        it = iter(prog.program)
+        def walk():
+            n = next(it)
+            if isinstance(n, int): return f"X{n}"
+            if isinstance(n, float): return "%.17g" % n
+            return f"{n.name}({', '.join(walk() for _ in range(n.arity))})"
+        return walk()
+    _Program.__str__ = full
+
 if __name__ == "__main__":
+    if sys.argv[1] in ("one", "srb") and ("gplearn" in sys.argv): full_precision()
+    if sys.argv[1] == "srb":  # srbench.one unchanged, gplearn printed at full precision
+        import srbench as S; print(json.dumps(S.one(sys.argv[2], sys.argv[3], 0, float(sys.argv[4])))); sys.exit()
     if sys.argv[1] == "one": one(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6])); sys.exit()
     pkg, suite = sys.argv[1:3]; assert pkg in ("operon", "gplearn") and suite in SIZE
     os.environ["BUDGET"] = "600" if suite.startswith("srbench") else "120"
