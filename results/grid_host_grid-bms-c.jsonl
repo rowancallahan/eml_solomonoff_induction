@@ -1,0 +1,1 @@
+{"utc": "2026-12-22T05:20:20Z", "host_factor": 1.69, "seconds": 34.3, "reference": 20.3, "load": "3 BMS fits + calibration", "covers": "all rows of grid_bms_fair_term and grid_bms_random: same container (up since 03:14 UTC, no restart); measured once, after the main runs, during the 3 crash reruns"}
