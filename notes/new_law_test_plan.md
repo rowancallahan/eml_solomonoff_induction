@@ -36,6 +36,11 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 
 **Question.** Does the final version recover `law + b x1` more often than PySR (length pick), Operon and BMS, on laws nobody has tuned on? The fair_term suite cannot answer this: the factor screen was designed and selected on its 40 laws.
 
+## Drawn: 22 December, 20:39 to 23:42 UTC, once
+- 360 laws, seeds 850,000-850,359, all different, all finite in both ranges. Inputs 1 / 2 / 3 / 4: 81 / 93 / 104 / 82 laws; operators 2 / 3 / 4 / 5: 38 / 104 / 101 / 117.
+- For the hosts: `data_new_laws/block.npz` (X and y only), sha256 97b344e8d7bdb40f, one sha256 per data set in `block_sha256.json`.
+- Kept by the grader, not pushed: truths file sha256 5085b237245c3baf58cf0f8be236fec1cad4469683af6829e317cfa738811fdd, generator's file sha256 9c93d1a25bb22acacbf99d7fe051c7b41bec2bc43af5ab873bbc239dccec9aac. Nobody, the grader included, has read a law; only counts were printed.
+
 ## Laws
 - **Not `rand_classic`**: it changes only the constants of the same 40 classic laws. **Not `sim_rand`**: its families are the grid's random suite and were used in development.
 - **New generator, `audit/new_laws.py`:** random unary-binary expression trees (uniform over tree shapes, as in Lample & Charton 2020), 2-5 operators from + - * / exp log sqrt square sin cos, 1-4 inputs, constants log-uniform in 0.3-3. Every method has these operators. It must not be built from our prior, nor as power times library tree: that is exactly what the factor screen proposes.
