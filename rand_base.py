@@ -16,14 +16,14 @@ def subset(n=17):
 def pysr(X, y, seed):
     from pysr import PySRRegressor
     m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=BUDGET, parallelism="serial", deterministic=True, random_state=seed % 10 ** 6,
-                      progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull", print_precision=17); m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); RAW.clear(); RAW.update(expr=m.get_best()["equation"])
+                      progress=False, verbosity=0, temp_equation_file=True, input_stream="devnull", print_precision=17); m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); RAW.clear(); RAW.update(expr=m.get_best()["equation"], front=[dict(expr=r.equation, loss=float(r.loss), complexity=int(r.complexity)) for r in m.equations_.itertuples()])
     loc = {f"x{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))} | dict(square=lambda a: a ** 2); return [sp.sympify(e, locals=loc) for e in [m.get_best()["equation"], *m.equations_["equation"]]]
-def operon(X, y, seed):  # -> [selected (min BIC; pyoperon's default MDL assumes noise sd 1), *Pareto front]
+def operon(X, y, seed):  # -> [selected (operon_pick: MDL at the estimated noise sd), *Pareto front]; bic_index: pyoperon's BIC pick
     from pyoperon.sklearn import SymbolicRegressor
     o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=LIMITS[0], generations=LIMITS[1], max_time=BUDGET, n_threads=1, random_state=seed, model_selection_criterion="bayesian_information_criterion").fit(X, y)
     S = lambda t: o.get_model_string(t, 17); F = [dict(expr=S(r["tree"]), length=r["length"], mse=float(r["mean_squared_error"]), bic=float(r["bayesian_information_criterion"])) for r in o.pareto_front_]
     assert S(o.model_) == min(F, key=lambda r: r["bic"])["expr"], "BIC selection not in effect"
-    RAW.clear(); RAW.update(expr=S(o.model_), stats=o.stats_, front=F); return [sp.sympify(e, locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))}) for e in [RAW["expr"], *(r["expr"] for r in F)]]
+    import operon_pick as OP; q = OP.pick(X, y, o.pareto_front_); RAW.clear(); RAW.update(expr=F[q["mdl"]]["expr"], stats=o.stats_, front=F, mdl_index=q["mdl"], bic_index=[r["expr"] for r in F].index(S(o.model_)), mdl_sd=q["sd"]); return [sp.sympify(e, locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))}) for e in [RAW["expr"], *(r["expr"] for r in F)]]
 def bms(X, y, seed):  # bitbucket.org/rguimera/machine-scientist in BMS_DIR; prior file: smallest nv >= p (39 beyond that), then the largest np <= 10
     import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
     p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min((a[0] for a in A if a[0] >= p), default=39); pr = max((a for a in A if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1]); n = min(pr[1], 10)
