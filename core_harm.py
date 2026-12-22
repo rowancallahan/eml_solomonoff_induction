@@ -34,5 +34,5 @@ if __name__ == "__main__":
     elif sys.argv[1] == "table": table()
     else:
         done = {(r["suite"], r["i"], r["group"]) for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set()
-        with ThreadPool(4) as P, open(OUT, "a") as f:
+        with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(OUT, "a") as f:
             for r in P.imap_unordered(job, [(*j, g) for j in jobs() for g in (0, 1) if (*j, g) not in done]): f.write(json.dumps(r) + "\n"); f.flush()

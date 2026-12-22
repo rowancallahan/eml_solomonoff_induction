@@ -121,6 +121,24 @@ Right = the suite's own criterion (domain rule for the noise family; linreg: exa
 
 Interruption during the run: `units` built triples for every p and ran out of memory on linreg with p >= 500, in both arms alike (no earlier test here had p > 50). Fixed: triples only for p <= 50, pairs above. The 160 classic rows (few inputs, code path unchanged) were kept; all linreg rows made so far were discarded (`results/core_harm_discarded.jsonl`) and rerun in both arms. Only the failure status of the rows was looked at before this decision, no comparison of the arms.
 
+### Result: the group code FAILS the harm check
+Right equations down by 7 net (202 to 195; mark: at most 2). MSE up 1.8% (mark: at most 3%), inside.
+
+| suite | n | right: off, on | on only / off only | capped mean MSE: off, on, ratio | median MSE: off, on | failed or late: off, on |
+|---|---|---|---|---|---|---|
+| classic | 80 | 72, 70 | 1 / 3 | 0.0001, 0.0001, 1.337 | 1.2e-05, 1.1e-05 | 0, 0 |
+| linreg | 60 | 50, 49 | 2 / 3 | 0.1067, 0.0950, 0.890 | 0.00022, 0.00022 | 0, 0 |
+| rand | 60 | 23, 20 | 0 / 3 | 0.2293, 0.2472, 1.078 | 0.001, 0.0011 | 0, 0 |
+| new_forms | 70 | 57, 56 | 0 / 1 | 0.0003, 0.0003, 0.965 | 1.2e-05, 1.2e-05 | 0, 0 |
+| all | 270 | 202, 195 | 3 / 10 | 0.0748, 0.0761, 1.018 | 4.6e-05, 4.6e-05 | 0, 0 |
+
+- 13 sets change: 3 won, 10 lost (exact two-sided test p = .09).
+- What is lost: a false extra term among linear or product terms (linreg 10, 18, 38; rand 4139), or a polynomial / a function plus a linear term in place of the true law (classic 135, 165, 171; new_forms 27; rand 4111, 4141).
+- What is won: linreg with p > n and one product (53, 58), Haldane (classic 216).
+- In linreg the wrong picks score 64 to 135 nats higher than the right ones under the group code (that is mostly the cheaper code of the many true terms, which the right equation would get as well).
+- Redone in both arms with the fix 733ccc2, 2 fits at a time: rand 4114 (crash in both arms: more parameters than rows) and rand 4151 (group off killed by the memory of the fits next to it). Rows before the redo: `results/core_harm_before_redo.jsonl`.
+- All four suites are development data.
+
 ## Does the shape price do the group code's work? (written before the run)
 108 new sets, seeds 720,216-720,323, none looked at before. Four arms next to each other, 4 fits in parallel, 120 s x host factor, max_gb 3.5, the same runner (`core_poly.py`) in all.
 - `units`: this branch, group code off
