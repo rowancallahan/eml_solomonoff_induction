@@ -13,7 +13,7 @@ assert not any("holdout" in b for b in BR)
 HAVE = collections.defaultdict(list)
 for b in BR:
     for f in sh("git", "ls-tree", "-r", "--name-only", f"origin/{b}", "results/").split(): HAVE[f.split("/")[-1]].append(b)
-SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real|p1000)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
+SKIP = r"_(calib|cal|host|mdl1|raw120|3dec|bic|real|p1000)\.jsonl$|^grid_(host|mae|cand|pair|v2pair|final1)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_(wide|linreg)", "grid-v2-wide"), (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
          (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress"), (r"grid_combined_", "additive-regress")]
@@ -143,6 +143,14 @@ for x in G.rows():
     if x["method"] == "operon": r["use"] = "" if r["equation"] else "equation not saved"  # already the fair pick
     if x["method"] == "pysr" and r["use"] == "no sin/cos": r["use"] = ""  # grid-mae files old runs as pysr_old: these are not
     if x["method"] == "bms" and not x.get("shift", True): r["equation"] = e
+# final1 (our final version): only from search-additive, only once all seven shards are there. `eq` is the equation, `eq_ic` a second pick (method final1_ic)
+F1 = sh("git", "ls-tree", "--name-only", "origin/search-additive", "results/").split(); F1 = sorted(f.split("/")[-1] for f in F1 if "grid_final1_all_" in f)
+if len(F1) == 7:
+    for f in F1:
+        for x in J("search-additive", f):
+            for m, e in (("final1", x["eq"]), ("final1_ic", x["eq_ic"])):
+                add(1, f"search-additive:results/{f}", f, "", x["suite"], x["case"], x["seed"], m, x, e, x.get("exact") if m == "final1" else None, x.get("status", "ok"))
+else: print("final1 not complete:", len(F1), "of 7 files")
 for _, r in RUNS:  # join the errors (rows made on this branch already carry their own)
     if r["source"].startswith("report:"): continue
     k = (*r["key"], r["md5"]); q = MAE.get((*k, r["mae_src"])) or ANY.get(k)
