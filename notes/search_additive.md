@@ -210,3 +210,10 @@ From synthesis: all three starting answers of a round are improved, not only the
 - sanity 80/80 same formulas and lp. kernelcheck, mixcheck, deepcheck, pathcheck, peelcheck, check_split, check_finite pass. (These and sanity ran without the clock checks, which only act past a deadline, and they have none.)
 - The 20 draws: 18 the same formula; 773014 the same equation in another order, same lp; 773018 a better one, lp -374.2 -> -363.0.
 - The removal of the 3-nat gate failed its test; the gate stays.
+
+## Two reported equations per grid row (`icept.py`, `grid_all.py`)
+`eq` = the answer without the intercept test (our column, fixed before the run); `eq_ic` = with it (rule of branch noise-intercept; side number, waits for the owner). Same fit, model and search untouched. Each has `.exact`, `.solved` (SRBench), errors, `.trees`, `.top` and `.v` (all digits); the equation text has 6 digits as in older grids.
+- An equation whose intercept was dropped counts as exact only if the noiseless target has none. The older check refits a free intercept and would not notice.
+- Against the 108 stored decisions of that branch on d0c08b9's SRBench answers: 105 equal. feynman_test_18: ours also starts at the constants found and gets a better refit. strogatz_shearflow1 (twice): the refit has a pole in the box and is refused by the finiteness rule; so would be the stored answer itself.
+- SRBench: `exact` is now SRBench's own check, `solved_clean` the one after float hygiene.
+- Tested on one job of 12 suites with 6aac3e1; the auditor's `newgrid.py` reads and grades the 8 rows it covers (breadth, core, bigp and real are left out there). `newgrid_breadth.py` needs all 96 rows, so it is not tested.
