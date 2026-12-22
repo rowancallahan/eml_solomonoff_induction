@@ -81,3 +81,10 @@ From this commit on, `search-additive` holds the combined version: factor screen
 - `budget=60`, one noise model: an answer on 5 of 5 draws that had none before (sim_rand 1000, 1006, 1032, 1102, rand_classic 61008), in 60-67 s and at most 1.5 GB. None of the five is the true formula.
 - `kernelcheck`, `mixcheck`, `deepcheck` pass without a deadline. `deepcheck` needed one stale cache call removed.
 - Not done yet: the suites at 120 s and 600 s, the merged-mass line, the linear part, the split into model.py / infer.py, the ablation, the fresh draws.
+
+## Split into model.py and infer.py
+- `model.py` (116 lines): grammar, prior, likelihood. `Model(X, y, noise).score(top, trees)` is the log posterior of one graph, up to p(y). Plain NumPy / SciPy: no JAX, no NumPyro.
+- `infer.py` (308 lines): the search. It scores graphs only through `Model.score`.
+- `graph_eml.py` is an alias of `infer.py`, so the benchmarks run unchanged. The older NumPyro prototypes with these names are now `svi_model.py` and `svi_infer.py`.
+- `check_split.py`: 306 graphs returned by real runs (three noises, both tops) score the same as before the split, difference 0. Two full fair_term runs (48, 105) give the same formula and lp.
+- One rule that affects which graphs count is still in `infer.py` (`state`): a constant-free root equal, up to a + b *, to a cheaper library tree is not a state. It needs the library, so `model.score` alone does not apply it.
