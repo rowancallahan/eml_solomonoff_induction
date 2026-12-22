@@ -18,7 +18,7 @@ f258d6a (branch synthesis) with today's prices against the same code with the ru
 90 draws ran here (host factor 1.33 and 1.15, reruns 1.16), 30 on a second host (1.56, reruns 1.4), returned unread. A deadline bug in the base code (a state adopted after the deadline lost its prior) was found during the run: fixed in both arms by the one line of 1f2ca96, and the 14 draws that could have been touched were rerun in both arms (`node_price_redo.py`). Rows: `results/node_prices_block1.jsonl`.
 
 ## Why recovery falls
-No draw is gained, four are lost. In all four the truth holds a product or ratio, and the new answer really has the higher posterior under the new prices, so this is the price and not the search.
+No draw is gained, four are lost. In all four the truth holds a product or ratio (in 3085 the rule tips a near tie by 0.4 bits), and the new answer really has the higher posterior under the new prices, so this is the price and not the search.
 
 | seed | truth | extra bits of the truth over the new answer: today | with the rule | new answer |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ No draw is gained, four are lost. In all four the truth holds a product or ratio
 | 3074 | x1 x2^2 / x3 | 3.7 | 9.2 | exp(ln x1 + ln x2 + x3) |
 | 3085 | x21 + x9 + x36 x38 | 8.2 | 8.6 | the same without x9 |
 
-- mul and div become the dearest ops (3 nodes, 6.5 bits with LZ against 4.3 today), while exp, ln, sin and cos get about as dear as today. Three of the four are products of powers.
+- mul and div become the dearest ops (3 nodes, 6.5 bits with LZ against 4.3 today), while exp and ln stay about where they were (4.5 against 4.3) and sin and cos get cheaper (4.5 against 5.8). Three of the four are products of powers.
 - mult_log shows it in the error too: +16.7% [+4.6%, +35.0%]. law +12.2%, lin_odd -23.0%, both with intervals that include 0.
 - **Squared error hardly tests the prices here.** 35 of the 120 draws are negative binomial with errors near 0.76 in both arms, and they make up most of the mean. On the other 85 draws (a split I made after seeing the data) the rule is worse: +2.0% [+0.3%, +5.3%].
 - MAE +4.3%. Equations a little shorter (21.9 against 23.0 symbols). 90% intervals cover 85.6% against 87.8% of the constants of recovered runs. Time the same. One run with the rule gave no answer (3059, negative binomial, neither arm recovers it; scored as error 1).
