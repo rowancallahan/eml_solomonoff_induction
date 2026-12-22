@@ -185,6 +185,7 @@ def one(m, s, c, k, r, w):
     if r.get("x0") == 0: x = re.sub(r"\b[xX](\d+)\b", lambda g: f"x{int(g[1]) + 1}", x)  # inputs numbered from 0
     e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + m.startswith('operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
     if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
+    e = e.replace(lambda q: q.is_Pow and q.base.is_Float and q.base > 1e100, lambda q: sp.exp(sp.log(q.base) * q.exp))  # 1.8e308**u overflows in the refit
     e = dust(e, xs, Xc)
     if LR and r.get("front") and m != "pysr": import truths as T; j = judge(e, xs, X, y, T.fun(s, c, k)(X), Xc, fc); out["strict"] = out["lenient"] = bool(j["match"] and not j["junk"])  # our pick from the front, by the linreg rule for every method: exactly the true inputs and product, constants not judged
     if LR: q = grade(e, xs, s, c, k); return out | q | dict(nearly=not out["strict"] and q["values"], by="values" if not out["strict"] and q["values"] else None, expr=str(e)[:300])
