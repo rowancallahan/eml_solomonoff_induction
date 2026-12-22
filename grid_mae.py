@@ -4,7 +4,7 @@ usage: python grid_mae.py [SUITE ...] -> results/grid_mae.jsonl (one row per run
 New suite: one branch in `data`, its size in SIZE, its file in `rows`."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, json, zlib, itertools, collections, subprocess, multiprocessing, numpy as np, scipy.special as ss
+import sys, re, json, zlib, itertools, collections, subprocess, multiprocessing, numpy as np, scipy.special as ss
 import graph_eml as G, bench_unified as U, bench_classic as BC, bench_rand as BR, rand_base as RB, rand_like as L, rand_diag as RD, new_forms as NF
 OLDS = ("classic", "wide", "autofe", "odd", "poisson", "nguyen"); SIZE = dict(fair_term=120, new_forms=210, random=102, nguyen=36, poisson=48, linreg=60, classic=240, wide=108, autofe=21, odd=16, srbench0=54, srbench1=54)
 FORMS = [n for n in NF.NEW if n[:3] not in ("N05", "N06", "N11", "N18", "N26")]; CELL = dict(fair_term=[(n, s) for n in BC.T for s in range(3)], new_forms=[(f"{n}|{l}", s) for n in NF.NEW for l in BC.LVL for s in range(3)], classic=[(f"{n}|{l}", s) for n, l, s in L.GRID])
@@ -42,7 +42,7 @@ def rows():
     B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b == "origin/rand-bench-2"]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
@@ -52,10 +52,11 @@ def rows():
             if v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
             m = r["method"]
             if m == "pysr" and s in OLDS and "trig" not in b: m = "pysr_old"  # reruns with sin / cos: grid-trig-pysr-a / -b only
+            if f.endswith(("_3dec.jsonl", "_bic.jsonl")): assert m in ("gplearn", "sissopp"), (f, m); m += "_old"  # rows replaced by reruns in progress
             if m == "bms": k = dict(shift=not (r.get("fac_fixed") or (f, c, r["seed"]) in {("grid_bms_random.jsonl", "rand_rand", q) for q in (23, 31, 128)}))  # those rows already store gamma(z + 1)
             if m == "operon" and "front" in r: add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"]); m = "operon_bic"  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick
             elif m == "operon": m = "operon_old"  # no front: old selection rule
-            add(r, f, s, c, r["seed"], m, key if v2 else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
+            add(r, f, s, c, r["seed"], m, key if v2 else re.sub(r"\bX(\d+)", r"x\1", r["expr"].replace("^", "**")) if m == "operon_bic" else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), **k)
     for i in range(4):
         for r in J("origin/bl-grid", f"blgrid_{i}.jsonl"):
             if r["method"] != "macro": add(r, "blgrid", r["suite"], r["case"], r["seed"], OLD.get(r["method"], r["method"]), r["expr"], r["exact"], 300, r2=r["r2"])
@@ -64,7 +65,7 @@ def rows():
         for r in J("origin/" + b, f + ".jsonl"):
             if r["method"] != "sisso": add(r, "fm_bms" if r["method"] == "bms" else f + ".jsonl", "classic", f"{r['target']}|{r['noise']}", r["seed"], OLD.get(r["method"], r["method"]), r["expr"], r["recovered"], 400 if f.startswith(("fm", "bl")) else 10 ** 9, x0, r2=r.get("r2"))
     done = {r["problem"] for f in ("srb_run600", "srb_run601") for r in J("origin/srbench", f + ".jsonl") if r["method"] == "v2b"}  # clean v2 at 600 s: these, plus the runs solved at 120 s
-    for f in ("srb_run", "srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001"):
+    for f in ("srb_run", "srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001", "srb_bms600_n001"):
         for r in J("origin/srbench", f + ".jsonl"):
             if r["method"] == "v2b" and r["noise"] == 0 and r["seed"] == 0 and r["problem"] in SUB and (f != "srb_run" or r["problem"] not in done and r["solved"]): add(r, "srb v2 600 s", "srbench0", r["problem"], 0, "v2_fbadc8b", r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
             m = {"v2b": "v2", "operon": "operon_old"}.get(r["method"], r["method"])
