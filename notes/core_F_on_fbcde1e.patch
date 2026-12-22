@@ -1,0 +1,37 @@
+diff --git a/infer.py b/infer.py
+index 4f90cbd..3761c10 100644
+--- a/infer.py
++++ b/infer.py
+@@ -459,6 +459,23 @@ def peel(m, st, rounds=5, few=6):
+         st = new
+     return max(st, new, key=lambda x: x.lp), tab
+ 
++def monostart(m, n=6, rows=1000):
++    """One more starting state: greedy regression on monomials (up to 3 different inputs, p > 12: 2, to the powers +-1, +-2, 3; negative ones only without a sign change), exact score; when no term pays, each term is dropped or swapped."""
++    ix, p = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int), m.p; X = m.X[ix]; pw = {1: lambda x: x, 2: lambda x: ("sq", x), 3: lambda x: ("cube", x)}
++    lab = [(j, a) for j in range(p) for a in (1, 2, 3, -1, -2) if a > 0 or m.X[:, j].min() * m.X[:, j].max() > 0] + [(p, 0)]; J = np.array([j for j, _ in lab]); F = np.array([X[:, j] ** float(a) if a else np.ones(len(ix)) for j, a in lab]); F /= np.sqrt((F * F).mean(1))[:, None]
++    c = np.array([LN2 * (bits([pw[abs(a)](("x", j))], p) + (BITS["mul"] if a > 0 else BITS["div"]) + LZ) if a else 0. for j, a in lab]); a, b = np.nonzero((J[:, None] < J) & (J[:, None] < p)) if p <= 12 else (np.full(len(J) - 1, len(J) - 1), np.arange(len(J) - 1)); P = F[a] * F[b]; ok = (J > J[b][:, None]) | (J == p); pen = c[a][:, None] + c[b][:, None] + c
++    def tree(M): A, B = [[pw[abs(k)](("x", j)) for j, k in M if k * g > 0] for g in (1, -1)]; pr = lambda L: functools.reduce(lambda u, v: ("mul", u, v), L); e = canon(("inv", pr(B)) if not A else ("div", pr(A), pr(B)) if B else pr(A)); return m.rep.get(fkey(ev(e, m.Pf, None)), e)
++    def best(st):  # the best state with one more monomial: n candidates from the screen on the working residual
++        D = m.design(st.trees, ()); mu = D @ st.v; w, t = m.work(0, mu); w = np.sqrt(w[ix]); r = (t - mu)[ix] * w; Q = np.linalg.qr(D[ix] * w[:, None])[0]; r = r - Q @ (Q.T @ r); W = P * w
++        d2 = (W * W) @ (F * F).T; d = d2 - sum(((W * q) @ F.T) ** 2 for q in Q.T); g = np.where(ok & (d > 1e-6 * d2), ((W * r) @ F.T) ** 2 / d / (r @ r), 0.); g = np.where(g > 0, -m.N / 2 * np.log1p(-np.minimum(g, 1 - 1e-9)) - pen, -INF)
++        return max([m.state(0, [(e, ()) for e in {*st.trees, tree([lab[f] for f in (a[i], b[i], k) if lab[f][1]])}]) for i, k in zip(*np.unravel_index(np.argsort(-g, axis=None)[:n], g.shape)) if g[i, k] > -INF], key=lambda s: s.lp, default=st)
++    st, end = m.state(0, []), (time.time() + m.t_end) / 2  # at least half of the time left stays for the move
++    while time.time() < end:
++        new = best(st)
++        if new.lp <= st.lp + 1e-6: L = [m.state(0, [(e, ()) for e in st.trees[:k] + st.trees[k + 1:]]) for k in range(len(st.trees))]; new = max([best(l) for l in L if np.isfinite(l.lp)], key=lambda s: s.lp, default=st)
++        if new.lp <= st.lp + 1e-6: break
++        st = new
++    return st
+ LIN, M_STOP, T_BF, NTOP = -.5, 10, 3., 30  # shallow grammar level; stop after M sweeps of agreement; run the full chains when a deeper state beats the shallow MAP by T nats (BF ~ 20); best peel states kept
+ def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
+ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
+@@ -467,7 +484,7 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
+     m = Model(X, y, noise); m.t_end, m.max_gb = time.time() + budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
+     tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
+     def go(st): st, tab = peel(m, st); [m.adopt(x) for x in sorted(tab.values(), key=lp)[-NTOP:] if np.isfinite(x.lp)]; return m.adopt(st)
+-    t0 = time.time(); st = go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
++    t0 = time.time(); st = go(max(b, monostart(m), key=lp)); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
+     if m.expanded and time.time() < m.t_end:
+         T = sorted((x for x in m.cache.values() if np.isfinite(x.lp)), key=lp)[-NTOP:]; m.extra = [z for x in T for z in x.items()]
+         tr = run(m, chains, seed=seed, stop=M_STOP, warm=st, vs=sorted(set().union(*[xv(e) for x in T[-3:] for e in x.trees])) if big else None, **kw); m.trace += [best().lp]; m.trace += [go(best()).lp]

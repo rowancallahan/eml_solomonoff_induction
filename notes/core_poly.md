@@ -220,7 +220,8 @@ All 216 rows ok. Rows of the two halves: `results/core_s2_host{1,2}_*.jsonl`, jo
 Mark, as in step 2: at most 2 fewer right equations and at most 5% higher capped mean MSE in range. One comparison, after all 216 rows are there. Reported in the same tables as step 2.
 Split over two hosts, both arms of a set on the same host: 720,324-720,377 and 720,378-720,431.
 
-### Fresh test on hold (14:35 UTC, 2026-12-22): no set of 720,324-720,431 has been run or looked at
+### Fresh test on hold (14:27 UTC, 2026-12-22): no set of 720,324-720,431 has been run or looked at
 The deadline bug is not the main reason of the loss: with only the prior in `adopt()` corrected and the 25 affected sets rerun, the move has 64 right equations against 69 of `units` (-5), capped mean MSE in range still 0.80 times (`results/core_s2_deadline_fix.jsonl`, joined `results/core_s2_syn_fixed.jsonl`). Decision of the coordinating session: first find what restores the loss, on the 108 sets already seen (720,216-720,323). Everything below on these sets is development.
 - `P`: fbcde1e + the change of peel in e4542bd (`notes/core_P_on_fbcde1e.patch`): every pilot's answer is improved, scores on up to 1,000 rows
 - `F`: fbcde1e + one more starting state from units + factors
+  (`notes/core_F_on_fbcde1e.patch`, 18 lines added, 1 changed): `monostart`, the monomial screen. The sets lost are sums of squares and products, a cube and a ratio at p = 50, i.e. sparse regressions on monomials; no other part of units + factors is needed for them. Greedy on the exact score, triples for p <= 12, screened on up to 1,000 rows, at most half of the time left. The settings were chosen on about a dozen of these seen sets.
