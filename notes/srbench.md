@@ -82,6 +82,47 @@ Not hand-coded truth trees: "truth" = the structure v2b found at noise 0.
 - 2 / 14 near-ties (< 1 nat): II_38_14 (prior side, 0.7 nats), II_15_5 (equal lp). No sign that the Occam charge drops true terms.
 So most of the noise loss in the table is the exact-constant check (free constants are not snapped under noise), not lost structure; genuine search failures are 2 / 14.
 
+## 2b. Where the time goes in the 29 capped v2b runs (noise 0)
+Re-run at a 601 s budget (label only; `results/srb_run601.jsonl`) with fit1's diagnostics: `fit_s` = v2b fit seconds, `expanded` / `deep_mass` from fit1,
+`sw` = [shallow sweeps, deep sweeps], `ns` = n_scored (structures scored), `v2_old` = the 473bdb0 run of the same problem at 120 s (cap or seconds).
+26 of 29 finished within 606 s (the other 3: test_18, test_20, test_8 hit even that; no stats).
+
+| problem             |   p |   fit_s | expanded   |   deep | sw       |   ns | v2_old    |
+|:--------------------|----:|--------:|:-----------|-------:|:---------|-----:|:----------|
+| feynman_II_10_9     |   3 |      59 | True       |      1 | [40, 40] | 1296 | done 79s  |
+| feynman_I_15_3t     |   4 |      62 | True       |      1 | [11, 40] | 1345 | done 85s  |
+| feynman_I_30_3      |   3 |      78 | True       |      1 | [40, 40] | 1784 | done 60s  |
+| feynman_III_15_27   |   3 |      79 | True       |      1 | [40, 40] | 1085 | done 58s  |
+| feynman_II_34_11    |   4 |      79 | True       |      1 | [40, 40] | 1296 | done 113s |
+| feynman_I_39_22     |   4 |      79 | True       |      1 | [40, 40] | 1353 | done 95s  |
+| feynman_I_32_5      |   4 |      81 | True       |      1 | [40, 40] | 1745 | cap       |
+| feynman_I_6_2b      |   3 |      94 | True       |      1 | [40, 40] | 1635 | done 101s |
+| feynman_I_38_12     |   4 |      97 | True       |      1 | [40, 40] | 1421 | cap       |
+| feynman_test_5      |   4 |     108 | True       |      1 | [40, 40] | 1374 | cap       |
+| feynman_I_27_6      |   3 |     116 | True       |      1 | [40, 40] | 1726 | done 89s  |
+| feynman_III_10_19   |   4 |     123 | True       |      1 | [11, 40] | 1845 | cap       |
+| feynman_II_35_21    |   5 |     123 | True       |      1 | [12, 40] | 3004 | cap       |
+| feynman_II_27_16    |   3 |     139 | True       |      1 | [40, 40] | 1355 | done 69s  |
+| feynman_test_12     |   5 |     142 | True       |      1 | [40, 40] | 1979 | done 48s  |
+| feynman_I_50_26     |   4 |     166 | True       |      1 | [40, 40] | 1830 | done 45s  |
+| feynman_test_15     |   4 |     167 | True       |      1 | [10, 40] | 1750 | cap       |
+| strogatz_shearflow2 |   2 |     174 | True       |      1 | [10, 40] | 1172 | done 49s  |
+| feynman_II_6_15b    |   4 |     188 | True       |      1 | [11, 40] | 1616 | cap       |
+| feynman_I_43_16     |   4 |     197 | True       |      1 | [40, 40] | 1286 | cap       |
+| feynman_test_1      |   7 |     197 | True       |      1 | [40, 40] | 3731 | done 113s |
+| feynman_I_12_11     |   5 |     221 | True       |      1 | [40, 40] | 2291 | done 32s  |
+| feynman_I_24_6      |   4 |     221 | True       |      1 | [40, 40] | 1751 | cap       |
+| feynman_II_34_29b   |   5 |     225 | True       |      1 | [40, 40] | 2838 | done 88s  |
+| feynman_I_44_4      |   5 |     248 | True       |      1 | [40, 40] | 2820 | done 54s  |
+| feynman_III_14_14   |   5 |     309 | True       |      1 | [40, 40] | 3305 | cap       |
+
+- Every run that finished went through the expanded stage (`expanded` True, `deep_mass` 1.0 for all 26): there is no "not expanded" control here, so these rows cannot separate "expanded stage" from "deep moves" as the cause.
+  What they show: fit time grows with p and with n_scored (p <= 3: median 94 s, p >= 4: median 166 s; ns 1085 at 59 s up to 3731 at 197 s and 3305 at 309 s); 15 of 26 need more than 120 s.
+- The old 473bdb0 run finished at 120 s on 16 of these 26 (typically 45-113 s) and capped on 10. On problems both finish, fbadc8b is 1.5-7x slower
+  (I_12_11 32 s vs 221 s, test_12 48 s vs 142 s, I_50_26 45 s vs 166 s, I_44_4 54 s vs 248 s).
+- In the shallow stage the sweep count is 40 for most problems but only 10-12 for 7 of them (III_10_19, II_35_21, test_15, II_6_15b, I_15_3t, shearflow2, ...): the shallow stage stopped early there; the later stage then runs the full 40 sweeps.
+- To locate the slowdown inside the expanded stage, a run with the expansion switched off (or per-stage timing) is needed; I did not change v2 code.
+
 ## 3. Longer budgets (noise 0)
 Hard set = the 35 problems v2b did not solve at 120 s (29 of them capped). The set is chosen by v2b's failures, so it is not hard for the others (BMS solves 9, Operon 7 of them at 120 s).
 35 hard problems, strict / clean / acc / mean secs / no result:
