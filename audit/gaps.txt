@@ -1,14 +1,11 @@
-59 of 156 columns open
-v2_new: new_forms: 39 copied
-v2_new: wide: 104 copied
-v2_new: classic: 224 copied
+56 of 156 columns open
+v2_new: classic: 193 copied
 v2_new: srbench0, srbench1: none
 pysr: fair_term: old: 120 s of a slower host
 pysr: srbench0, srbench1: none
 pysr_pick: fair_term, linreg, srbench0, srbench1: none
-pysr_pick: classic: 211/240
 operon: wide: none
-operon: classic: 117/240
+operon: classic: 141/240
 operon: linreg, srbench0, srbench1: old: default pick, no front
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: nguyen: old: 120 s of a slower host
@@ -33,7 +30,7 @@ autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
 autofeat: poisson: 1 equations cut
 autofeat: classic: 40 equations cut
-autofeat: linreg: none
+autofeat: linreg: 8/60
 autofeat: srbench0: 37 equations cut
 autofeat: srbench1: 33 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals

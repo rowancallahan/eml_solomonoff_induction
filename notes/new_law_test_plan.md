@@ -27,7 +27,7 @@
 2. Draw the 360 laws; store only data hashes. Nobody reads the laws before all methods are done.
 3. Run every method **once**: 120 reference seconds, 8 GB, same host type, speed measured first. PySR and Operon store fronts, all with full-precision constants.
 4. Rerun only machine faults, with the same seed, for any method alike. Timeout, out of memory and no answer count as wrong.
-5. Grade once. No change to method, pick or grade afterwards; a later version needs a new block.
+5. Grade once. **Right** = the audit's grade (`judge` in `audit/audit_cells.py`: match after refitting all constants, no junk term, constants near the truth) **and the limit guard** (`bounded` in `audit/limit_guard.py`: a match exists with every constant within a factor 10 of its stored value and with its sign, intercept free). A row that fails only the guard is "right form". This was fixed before any law was drawn; on the older suites the guard is only a side count. No change to method, pick or grade afterwards; a later version needs a new block.
 
 ## Verdict
 - **Main:** right answers against each of the three rivals, exact two-sided sign test over laws, p < 0.05 is ahead or behind, otherwise level. "Best" only if ahead of all three.

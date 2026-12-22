@@ -29,5 +29,16 @@ A = [r for r in map(json.loads, open(f"{H}/results/audit_rows.jsonl")) if r["sui
 Q = {f: (lambda r, f=f: r["fam"] == f) for f in ("law", "sparse_lin", "lin_odd", "mult_log", "periodic", "rational")} | {"linear (sparse_lin + lin_odd)": lambda r: r["fam"] in ("sparse_lin", "lin_odd"), "p < 50": lambda r: r["p"] < 50, "p >= 50": lambda r: r["p"] >= 50} | {f"p >= 50, N = {n}": (lambda r, n=n: r["p"] >= 50 and r["N"] == n) for n in (50, 200, 1000)}
 W = "v2 v2_new combined pysr pysr_pick operon bms sissopp susier_Lp susier_pairs boom lasso".split(); num = lambda f, m, k: sum(bool(k(r)) for r in A if r["method"] == m and f(r))
 T += "\n### Random suite, right answers by part (120 s; in brackets: truth somewhere on the front)\n| part | n | " + " | ".join(W) + " |\n|" + "---|" * (len(W) + 2) + "\n" + "\n".join(f"| {g} | {num(f, 'v2', lambda r: 1)} | " + " | ".join(f"{num(f, m, ok)}" + (f" [{num(f, m, lambda r: r.get('front'))}]" if m in ("pysr", "operon") else "") for m in W) + " |" for g, f in Q.items()) + "\n"
+G = [r for r in C.values() if r.get("limit_only") and not r["suite"].startswith("random_")]; assert all("limit_only" in r for r in C.values()), "run limit_guard.py first"
+cut("## Right only in a limit", "\n## Is a lead real", """## Right only in a limit: side count
+The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
+- **The main count has no guard.** The grade was declared final before this was seen, every flip hits a rival, and no conclusion depends on it.
+- **Side count, every method alike** (`audit/limit_guard.py`, `limit_only` and `right_guarded` in `audit_cells.jsonl`): a match must exist with every constant within a factor 10 of its stored value and with its sign. Our versions: """ + str(sum(r["limit_only"] for r in G if r["method"] in ("v2", "v2_new", "combined"))) + """ rows fail. Rows that could not be checked: """ + str(sum(r["guard_unknown"] for r in C.values() if not r["suite"].startswith("random_"))) + """.
+- A first version (the refit that was found moves no constant by more than a factor 10) was dropped: it also failed 15 exact truths in which a scale only wandered between two constants.
+- For the 360 new laws the guard is part of the main grade from the start (`notes/new_law_test_plan.md`).
+
+| suite | method | right | right with the guard |
+|---|---|---|---|
+""" + "\n".join(f"| {r['suite']}{'' if r['complete'] else ' (' + str(r['n']) + ' of ' + str(r['n_full']) + ')'} | {r['method']} | {r['right']} | {r['right_guarded']} |" for r in G) + "\n")
 cut("## Is a lead real?", "\n## Host speed", T)
 open(p, "w").write(t); print("incomplete:", part)
