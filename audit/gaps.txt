@@ -1,10 +1,9 @@
-52 of 156 columns open
-v2_new: classic: 193 copied
+51 of 156 columns open
 v2_new: srbench0, srbench1: none
 pysr: srbench0, srbench1: none
 pysr_pick: linreg, srbench0, srbench1: none
 operon: wide: none
-operon: classic: 141/240
+operon: classic: 164/240
 operon: linreg, srbench0, srbench1: old: default pick, no front
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: odd, autofe, wide: old: 120 s, host speed unknown
