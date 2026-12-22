@@ -8,7 +8,7 @@ os.chdir(d); import data_papers; os.chdir(repo)  # reads data/papers/ relative t
 R = [r for r in csv.DictReader(open("results/all_runs.csv")) if not r["use"] and r["mae_in"] and not r["suite"].startswith("srbench")]  # srbench rows need the downloaded PMLB files: not checked here
 for r in random.Random(0).sample(R, 200) + [r for r in R if r["method"] == "operon"]:  # every Operon row: its pick is made here
     suite, case, seed = r["suite"], r["case"], int(r["seed"]); os.chdir(d); X, y, pts = G.data(suite, case, seed); os.chdir(repo)  # some generators read files of the source tree
-    if r["method"] == "v2":
+    if r["method"].startswith("v2"):
         branch, f = r["source"].split(":")
         raw = [x for x in map(json.loads, G.sh("git", "show", f"origin/{branch}:{f}").splitlines()) if (x["suite"], x["case"].split("|")[0] if suite == "random" else x["case"], int(x["seed"])) == (suite, case, seed)]
         assert len(raw) == 1, (r, len(raw)); fn = G.refit(dict(expr=r["equation"], noise=raw[0]["rule_noise"], suite=suite, case=case, seed=seed), X, y, pts)[0]

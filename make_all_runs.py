@@ -16,7 +16,7 @@ for b in BR:
 SKIP = r"_(calib|cal|host|mdl1|raw120)\.jsonl$|^grid_(host|mae|cand|pair|v2pair)"  # calibration, timing, superseded picks, too little time, candidates
 OWNER = [(r"grid_bms_", "grid-bms-[abc]"), (r"grid_(boom|lasso|susier)_", "grid-linear"), (r"grid_gplearn_", "grid-operon-gplearn"), (r"grid_operon_random600\.", "random-600$"), (r"grid_operon_random600_b", "random-600-b"), (r"grid_operon_random600_c", "grid-v2-classic"),
          (r"grid_operon_", "grid-trig-operon|grid-operon-gplearn"), (r"grid_(sindy|sissopp|autofeat)_", "grid-sisso-sindy-autofeat"), (r"grid_pysr_random600\.", "random-600$"), (r"grid_pysr_random600_b", "random-600-b"),
-         (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2")]
+         (r"grid_pysr_random600_c|grid_v2_classic", "grid-v2-classic"), (r"grid_pysr_", "grid-trig-pysr-[ab]|grid-pysr-[ab]"), (r"grid_v2_random_nomem", "random-nomem"), (r"grid_v2_(wide|linreg|poisson)", "grid-v2-wide"), (r"grid_v2_", "rand-bench-2"), (r"grid_v2new_", "additive-regress")]
 here = os.getcwd(); TOOLS = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {TOOLS} && git show origin/grid-audit:operon_pick.py > {TOOLS}/operon_pick.py", shell=True, check=True)
 sys.path.insert(0, TOOLS); os.chdir(TOOLS); import grid_mae as G, data_papers, operon_pick as OP; os.chdir(here)
 @functools.lru_cache(maxsize=None)
@@ -76,7 +76,7 @@ for b, f in FILES:
         new = {(x["suite"], x["case"], x["seed"], x["method"]) for x in X_ if "front" in x}; X_ = [x for x in X_ if "front" in x or (x["suite"], x["case"], x["seed"], x["method"]) not in new]
         assert len({(x["suite"], x["case"], x["seed"], x["method"]) for x in X_}) == len(X_), (b, f)
     for x in X_:
-        m = x["method"]; v2 = m == "v2"
+        m = x["method"]; v2 = m in ("v2", "v2new")  # v2new: graph-v2 variant of additive-regress, its own method name
         add(0, f"{b}:results/{f}", f, "nomem" if "nomem" in f else "", x["suite"], x["case"], x["seed"], m, x, (x.get("key") or x.get("expr")) if v2 else x.get("expr"), x.get("exact"), x.get("status"), "front" in x)
         if m == "operon" and x.get("front") and RUNS: pick_front(x)
 for f in sorted(glob.glob("results/grid_gplearn_*.jsonl")):  # gap fills made on this branch (gap_gplearn.py)
@@ -102,6 +102,14 @@ for _, r in RUNS:
     a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
     if not a or a["secs"] != r["secs"]: continue
     for k in ("right", "nearly", "right_form", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])  # right / nearly / right_form are disjoint; '' = not judged
+# the error join matches on file and run time only, and a rerun can share both: keep joined errors only if this row's own formula gives that MAE (v2 rows: structure only; srbench: data not here)
+STALE = []
+for _, r in RUNS:
+    if r["mae_in"] is None or r["method"].startswith("v2") or r["suite"].startswith("srbench") or r["source"].startswith("report:"): continue
+    _, _, pts = data(r["suite"], r["case"], r["seed"]); mae = abs(G.formula(r["equation"], "x1", r["method"] == "bms")(pts[0][0]) - pts[0][1]).mean()
+    if not abs(mae - r["mae_in"]) <= 1e-6 * r["mae_in"] + 1e-12:
+        STALE.append(r["method"]); r.update(rel_mae_in="", rel_mae_ex="", rel_mse_in="", rel_mse_ex="", mae_in=None, mae_ex=None)
+print("stale errors dropped:", collections.Counter(STALE))
 best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), t[0])): best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
