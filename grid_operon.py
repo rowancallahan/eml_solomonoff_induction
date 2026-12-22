@@ -57,7 +57,18 @@ def member(s, e, pred, X, Xt, ft):  # -> exact, max rel. error, exact_refit, max
     ok, err = (False, None) if e.has(*BAD) else judge(s, e, X, Xt, ft); raw = float(np.abs(pred - ft).max() / np.abs(ft).max())
     return (raw < TOL[s], raw, ok, err) if s == "nguyen" else (ok, err, ok, err)
 num = lambda v: None if v is None or not np.isfinite(v) else float(v)
+def srb(c, k, B):  # srbench.py (branch srbench, unchanged): m_operon_full, default MDL pick, their data and solved check
+    import pyoperon.sklearn as ps, srbench as S
+    class Keep(ps.SymbolicRegressor):
+        def fit(self, X, y): global O; O = self; return super().fit(X, y)
+    ps.SymbolicRegressor = Keep; S.BUDGET = B; name, noise = c.split("|"); r = S.one("operon_full", name, k, float(noise)); st = O.stats_
+    assert O.model_selection_criterion == "minimum_description_length" and O.model_ is min(O.pareto_front_, key=lambda m: m[O.model_selection_criterion])["tree"]
+    evals = st["residual_evaluations"] + st["jacobian_evaluations"]; stop = "time" if r["secs"] >= B else "generations" if st["generations"] >= 10 ** 6 else "evaluations" if evals >= 10 ** 9 else "other"
+    front = [dict(expr=O.get_model_string(m["tree"], 17), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[BIC]), mdl=float(m["minimum_description_length"])) for m in O.pareto_front_]
+    keep = {q: r[q] for q in ("problem", "noise", "truth", "r2_test", "r2_clean", "acc", "solved", "solved_clean")}
+    print(json.dumps(dict(keep, secs_raw=r["secs"], exact=bool(r["solved"]), expr=r["model"], model=O.get_model_string(O.model_, 17), criterion=O.model_selection_criterion, stop=stop, generations=st["generations"], evaluations=evals, front=front)))
 def one(s, c, k, B):
+    if s == "srbench": return srb(c, k, B)
     import pyoperon.sklearn as ps
     class Keep(ps.SymbolicRegressor):  # keeps the fitted object of the unchanged adapter
         def fit(self, X, y): global O; O = self; self.model_selection_criterion = BIC; return super().fit(X, y)
@@ -85,6 +96,9 @@ def main():
     path = lambda s: f"results/grid_operon_{s}.jsonl"; todo = []
     for s in SUITES[:-1]:  # wide is run elsewhere
         done = {(r["case"], r["seed"]) for r in map(json.loads, open(path(s)))} if os.path.exists(path(s)) else set(); todo += [(s, c, k) for c, k in GV.jobs(s) if (c, k) not in done]
+    import srbench as S
+    done = {(r["case"], r["seed"]) for r in map(json.loads, open(path("srbench")))} if os.path.exists(path("srbench")) else set()
+    todo += [("srbench", f"{n}|{z}", 0) for z in (0, .01) for n in S.SUBSET if (f"{n}|{z}", 0) not in done]
     print(len(todo), "fits to do", flush=True); L = threading.Lock()
     with ThreadPool(4) as P: F = log_cal(P.map(cal, range(4), chunksize=1), "start"); last = time.time()
     def worker(_):
