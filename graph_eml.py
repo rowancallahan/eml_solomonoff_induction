@@ -167,12 +167,12 @@ class Model:
         def mk(its, a):  # its: [(tree, constants, snapped b or None)], a: snapped intercept or None
             o = sorted(range(len(its)), key=lambda k: repr(its[k][0])); return s.state(st.top, [its[k][:2] for k in o], tuple(([(0, a)] if a is not None else []) + [(1 + i, its[k][2]) for i, k in enumerate(o) if its[k][2] is not None]))
         while True:
-            fx = dict(st.fix); a = fx.get(0); its = [(e, th, fx.get(1 + k)) for k, (e, th) in enumerate(st.items())]; C = [mk(its, r) for r in near(st.v[0]) | {Fraction(0)}] if a is None else []
+            fx = dict(st.fix); a = fx.get(0); its = [(e, th, fx.get(1 + k)) for k, (e, th) in enumerate(st.items())]; C = [mk(its, r) for r in near(st.v[0]) | {Fraction(0)}] if a is None and s.eb else []
             for k, (e, th, r) in enumerate(its):
                 for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
                     for e2 in [sub(e, q, (*sub(e, q), r2)) for r2 in near(th[i])] + [sub(e, q, sub(e, q)[1])]:
                         e3 = rep(canon(e2)); C.append(mk(its[:k] + [(e3, th[:i] + th[i + 1:] if e3 == e2 else None, r)] + its[k + 1:], a))
-                if r is None: C += [mk(its[:k] + [(e, th, r2)] + its[k + 1:], a) for r2 in near(st.v[1 + k])]
+                if r is None and s.eb: C += [mk(its[:k] + [(e, th, r2)] + its[k + 1:], a) for r2 in near(st.v[1 + k])]
             best = max([st] + C, key=lambda x: x.lp)
             if best is st: break
             st = best
