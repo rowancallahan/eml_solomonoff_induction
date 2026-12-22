@@ -1,0 +1,65 @@
+diff --git a/infer.py b/infer.py
+index 4f90cbd..a899ec6 100644
+--- a/infer.py
++++ b/infer.py
+@@ -294,13 +294,16 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient
+     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
+     return (("sh", e, float(a / b1)) if a else e), b1
+ class Peel:
+-    def __init__(s, m, vs, rows=300, single=False, extra=()):
++    def __init__(s, m, vs, rows=1000, single=False, extra=()):
+         s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
+         s.w = {"normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, m.noise)
+         I = [i for i, e in enumerate(() if single else s.E) if has(e, "x") or e[0] in U and has(e[1], "x")]; T = [(o, s.E[i], s.V[i] ** (1 if o == "mul" else -1), LN2 * (s.pr[i] + BITS[o] + LZ)) for i in I for o in ("mul", "div") if not (o == "div" and has(s.E[i], "inv", "exp"))]
+         s.f = [t for t in T if np.isfinite(t[2]).all()]; s.fv, s.fc = np.array([t[2] for t in s.f]), np.array([t[3] for t in s.f])
+     def at(s, mu):  # square roots of the weights at the fit mu (the noise model's variance function; normal: 1)
+         return s.one if s.m.noise == "normal" else 1 / np.sqrt(np.maximum(mu, .5)) if s.m.noise == "poisson" else 1 / np.maximum(mu, .05 * np.median(s.y))
++    def wy(s, mu):  # the working data at the fit mu: mu + (score / weight); lognormal errors are linear in ln y, not in y
++        if s.m.noise != "lognormal" or mu is None: return s.y
++        k = np.maximum(mu, .05 * np.median(s.y)); return k * (1 + np.log(s.y / k))
+     def col(s, e):
+         if e not in s.memo: s.memo[e] = ev(e, s.X, None)
+         return s.memo[e]
+@@ -344,7 +347,7 @@ class Peel:
+         return t, np.sqrt(w)
+     def entry(s, ctx, pilot, base, Z, Q0, kmax=6, it=2):  # pilot: ("data", t, sw) or ("fit", g0, b) -> the best regression at the hole, its cost in the units of y
+         best, lin = None, all(has(c, "mul", "div") and c[2] == 0 for c in ctx)
+-        def lin_at(g, b, sw=s.sw): v, d = s.fwd(ctx, g); return s.y - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
++        def lin_at(g, b, sw=s.sw, mu=None): v, d = s.fwd(ctx, g); return s.wy(mu) - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
+         T = (s.y, s.sw, s.fwd(ctx, s.one)[1], Q0) if lin else (pilot[1], pilot[2], s.one, Q0[:, :0]) if pilot[0] == "data" else lin_at(*pilot[1:])
+         for k in range(1 + it if not lin or s.m.noise != "normal" else 1):
+             if not all(np.isfinite(z).all() for z in T) or not (sol := s.solve(*T, kmax)): break
+@@ -352,7 +355,7 @@ class Peel:
+             if not (np.isfinite(v).all() and np.isfinite(d).all()): break
+             H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; be = np.linalg.lstsq((H * sw).T, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
+             if best is None or c < best["c"]: best = dict(T=T, c=c, base=base, ctx=ctx, sol=sol, u=s.y - be[:-1] @ Z, F=be[-1] * d, r=s.y - mu + be[-1] * d * g, sw=s.at(mu))
+-            T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu))
++            T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu), mu)
+         return best
+     def pilots(s, o, u, icpt, first, rest):  # rough data for the hole below o: the rest's fit taken off, as they are, and with an unknown offset (just outside the range); ln: unknown scale. The next regression, at the fit, corrects them
+         P = [u] + [s.y] * bool(rest) + [s.y - s.y.min() + .1 * np.ptp(s.y), s.y - s.y.max() - .1 * np.ptp(s.y)] * bool(icpt and first and o != "ln"); return P if o != "ln" else [(v - v.mean()) / (k * v.std()) for v in P for k in (.4, 1, 2.5, -.4, -1, -2.5)]
+@@ -399,9 +402,10 @@ class Peel:
+         if k in s.gs: return s.gs[k]
+         A = np.array([s.one] + [c[0] for c in C]); t, sw = (s.y, s.sw) if not top else s.back((("exp",),), s.y) or (s.y, None); s.gs[k] = -INF
+         if sw is None or not all(np.isfinite(c).all() for c in C): return -INF
+-        b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); d = mu if top else s.one; J = np.array([*A, *[b[1 + i] * c for i, c in enumerate(C) for c in c[1:]]]) * d * sw
++        for _ in range(3 if s.m.noise == "lognormal" and not top else 1): b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); t = s.wy(mu)
++        d = mu if top else s.one; J = np.array([*A, *[b[1 + i] * c for i, c in enumerate(C) for c in c[1:]]]) * d * sw
+         if not np.isfinite(J).all(): return -INF
+-        r = (s.y - mu) * sw; r = r - J.T @ np.linalg.lstsq(J.T, r, rcond=1e-8)[0]; T = tuple(sorted((split(e)[0] for e in R), key=repr)); s.gs[k] = s.m.lev(r @ r * s.N / s.n, len(J) - 1) + s.m.lprior(top, T); return s.gs[k]
++        r = (s.wy(mu) - mu) * sw; r = r - J.T @ np.linalg.lstsq(J.T, r, rcond=1e-8)[0]; T = tuple(sorted((split(e)[0] for e in R), key=repr)); s.gs[k] = s.m.lev(r @ r * s.N / s.n, len(J) - 1) + s.m.lprior(top, T); return s.gs[k]
+     def cols(s, e):  # a frozen root and its derivatives in its free constants
+         if e not in s.cm: t, th = split(e); h = [1e-6 * (abs(c) + 1e-3) for c in th]; v = ev(t, s.X, iter(th)); s.cm[e] = np.array([v] + [(ev(t, s.X, iter(th[:i] + (th[i] + h[i],) + th[i + 1:])) - v) / h[i] for i in range(len(th))])
+         return s.cm[e]
+@@ -453,8 +457,9 @@ def peel(m, st, rounds=5, few=6):
+             use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs, extra = (sorted(list(use)[:few]), ()) if k else pick(m, st, big) if big else (range(m.p), ()); vs = tuple(vs)
+             if time.time() > m.t_end or not vs: continue
+             P = Peel(m, vs, extra=extra); P.tab = tab
+-            if vs not in done: done.add(vs); new = P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in vs]), new)))
+-            new = P.climb(new)
++            S = [new]  # every pilot's answer is improved, not only the best of them: the way to the truth can start at the second best
++            if vs not in done: done.add(vs); S += [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))]
++            new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
+         if new.lp <= st.lp + 1e-6: break
+         st = new
+     return max(st, new, key=lambda x: x.lp), tab
