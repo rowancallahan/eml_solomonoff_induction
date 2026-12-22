@@ -99,3 +99,17 @@ One process per draw, 150 s and 3.5 GB per draw (both noise fits), else a stub r
 - VAL was not run (see above). The holdout was not touched.
 
 Reproduce: `SHARD=k/4 python search_suite.py`; full suites `SHARD=k/4 python {bench_unified.py sanity|classic, bench_fast.py odd, bench_suites.py wide, bench_poisson.py}`; `python search_report.py c5 base`; checks `python check_v2.py kernelcheck|logprodcheck|deepcheck|mixcheck`.
+
+## Frozen c5 on forms it was not developed on (final test) — c5 closed
+Code frozen at f5881d8 before the run, not changed after. Generator and v2 rows: `rand_like.py` cells from origin/rand-bench-2 (9536c28), joined by index (= name + lvl + seed). c5 budget 300 s / 4.5 GB per run, 4 in parallel; v2 rows are from another machine, so times are indicative only. Misses classified with that branch's `rand_diag.py`. Rows: `results/search_c5_{new_forms,fair_term}{,_diag}.jsonl`.
+
+| cell | n | strict ≤120 s c5 / v2 | strict ≤300 s c5 / v2 | search misses c5 / v2 | sum d over search misses c5 / v2 | median wall s c5 / v2 | over budget |
+|---|---|---|---|---|---|---|---|
+| new_forms | 210 | 167 / 163 | 168 / 163 | 30 / 35 | 808 / 970 | 24.1 / 20.1 | 0 / 0 |
+| fair_term | 120 | 46 / 47 | 47 / 47 | 33 / 32 | 483 / 408 | 52.3 / 30.4 | 0 / 0 |
+
+- new_forms: 9 search misses fixed (N25 parallel resistors 3, N27 travelling wave 3, N35, N36, N37 one each), 4 new (N37 Shannon capacity 2, N12 chirp 1, N27 1). Left: N12 chirp 6, N28 Breit-Wigner 6, N14 Lennard-Jones 5, N36 norm in 3D 5, N37 5, N27 2, N15 1. MAP lp higher in 29 runs, lower in 15.
+- fair_term: 7 search misses fixed (projectile, distance, Lorentz, Snell, spring, Stefan-Boltzmann, kinetic, one each), 8 new (Nernst 2, Bateman, Snell, Coulomb, Stefan-Boltzmann, Doppler, distance). Recovered: gained 6, lost 6. MAP lp higher in 22, lower in 18 of 114.
+- Decision (coordinator's rule: forward only on a clear cut in search misses on one of the two): 35 -> 30 with 4 new misses on new_forms and 32 -> 33 on fair_term is not a clear cut. c5 is closed. The logprod move was not dropped and the competitive-inhibition regression was not diagnosed, since both were conditional on c5 surviving.
+- The poisson (23 vs 18) and wide (101 vs 95) gains above are in-sample: those suites contain the runs the variants were selected on. On data c5 was not selected on (160 fresh rand draws 60 vs 60, new_forms +5, fair_term 0) the effect is zero to small, and the changes move as many MAPs down as a third to four fifths of those they move up. The moves are exact, so a lower MAP is a search loss from the changed proposal mix and the pilot's linearisation point, not a target change.
+- What remains usable: the diagnosis (phase 1 never flips the top when p > 12; fast scores at top 1 linearised at y) and the 17-run suite with hand-built truths.
