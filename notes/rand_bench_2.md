@@ -158,7 +158,9 @@ Two readings, side by side. v2 rows are part 1 (fbadc8b, other container, cap 30
 | sparse_lin | 17 | 15 / 15 | 12 / 12 | 9 / 12 | 10 / 13 |
 | all | 102 | 42 / 56 | 28 / 37 | 33 / 52 | 28 / 45 |
 
-- v2 up to 300 s vs PySR 60 s: 42 vs 33 (15 only v2, 6 only PySR, p = .08). v2 counted only when done in 60 s: 28 vs 33. **This is not a v2 win on random equations.**
+- **Correction (measured times).** The "v2 <= 60 s" column above (28) is wrong: it comes from part-1 times, many of them inflated by oversubscribed CPUs, with the second noise fit guessed. All 102 draws rerun at 7f6ec0d with wall time, 4 at a time on this container like PySR (`results/rand_102_7f6ec0d.jsonl`): **39 within 60 s, 40 within 120 s, 42 within 300 s**. The strict outcome is the same as fbadc8b on all 102.
+- At equal 60 s: v2 39, PySR 33 (15 only v2, 9 only PySR, p = 0.31). v2 is ahead but not significantly, so still no established win on random equations.
+- 18 of the 102 never finish: 15 hit the 4.5 GB cap, 3 the 300 s cap.
 - The truth is somewhere on PySR's Pareto front in 53 of 102, more than v2 finds at all; its default selection picks it in 33. (Front membership uses the truth, so it is an upper bound, not a method.)
 - Operon 28/102 (21 only v2, 7 only Operon, p = .01).
 - BMS: stopped at 40 of 102 draws, no result reported. PySR at 300 s: not run. Both moved to the grid runners (120 s).
@@ -170,3 +172,18 @@ Two readings, side by side. v2 rows are part 1 (fbadc8b, other container, cap 30
 `results/rand_rerun_7f6ec0d.jsonl`, same budget. Neither is a recovery, so the part-1 counts do not change.
 - sim_rand 156 (Poisson, SNR 2, N = 200, p = 50): finishes in 9 s; MAP = the truth ln(x19) plus a spurious x19 root. Not strict.
 - sim_rand 215 (Poisson, SNR 10, N = 1000, p = 100): no crash any more, but MemoryError at the 4.5 GB cap. So 41 of the 42 exit1 rows are out-of-memory at 7f6ec0d.
+
+## 6. v2 at grid budgets (7f6ec0d)
+`results/grid_v2_*.jsonl`. Strict recoveries by measured wall time.
+
+| suite | n | strict 60 s | 120 s | 300 s | finished by 120 s | not finished (300 s / 4.5 GB) |
+|---|---|---|---|---|---|---|
+| new_forms | 210 | 161 | 163 | 163 | 209 | 0 |
+| fair_term | 120 | 42 | 47 | 47 | 117 | 0 |
+| random draws | 102 | 39 | 40 | 42 | 81 | 18 |
+|   law | 17 | 7 | 7 | 8 | 15 | 0 |
+|   sparse_lin | 17 | 15 | 15 | 15 | 17 | 0 |
+|   lin_odd | 17 | 0 | 0 | 0 | 10 | 7 |
+|   mult_log | 17 | 7 | 8 | 9 | 11 | 5 |
+|   rational | 17 | 1 | 1 | 1 | 13 | 4 |
+|   periodic | 17 | 9 | 9 | 9 | 15 | 2 |
