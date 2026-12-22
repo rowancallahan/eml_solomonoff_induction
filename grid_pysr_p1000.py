@@ -21,7 +21,7 @@ def lasso(k, n):
     from sklearn.linear_model import LassoCV
     X, y, Xt, ft, truth, true = load(k, n); t = time.time(); m = LassoCV(cv=5, max_iter=100_000, random_state=0).fit(X, y); secs = time.time() - t; sel = np.flatnonzero(m.coef_)
     A = np.c_[np.ones(len(ft)), Xt[:, sel]]; err = np.abs(A @ np.linalg.lstsq(A, ft, rcond=None)[0] - ft).max() / np.abs(ft).max()
-    return dict(k=k, n=n, seed=760_000 + k, method="lasso", truth=truth, secs=round(secs, 1), exact=bool(err < 1e-6), used=[f"x{j + 1}" for j in sel]) | metrics(y, ft, m.predict(Xt), {f"x{j + 1}" for j in sel}, true)
+    return dict(k=k, n=n, seed=760_000 + k, method="lasso", truth=truth, secs=round(secs, 1), exact=bool(err < 1e-6), used=[f"x{j + 1}" for j in sel], expr=" + ".join([f"{m.intercept_:.17g}"] + [f"{m.coef_[j]:.17g}*x{j + 1}" for j in sel])) | metrics(y, ft, m.predict(Xt), {f"x{j + 1}" for j in sel}, true)
 
 def pysr(X, y, seed, secs, k_sel):
     from pysr import PySRRegressor
