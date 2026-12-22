@@ -238,7 +238,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 105 / 4 / 1 of 143 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 161 / 5 / 4 | 166 / 4 / 1 | 140 / 0 / 8 | 154 / 1 / 1 | 165 / 2 / 6 | 140 / 2 / 4 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 66 / 0 / 0 | 58 / 0 / 0 | 60 / 1 / 0 | 54 / 1 / 5 | 43 / 0 / 2 | 12 / 0 / 4 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 54 / 0 / 0 | 25 / 0 / 13 | 31 / 0 / 9 | 25 / 3 / 17 | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 5 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 12 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | 7 / 0 / 0 |
@@ -293,6 +293,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | classic (141 of 240) | operon | 125 | 123 |
 | fair_term | operon | 54 | 53 |
 | new_forms | operon | 165 | 160 |
+| nguyen | bms | 12 | 11 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
 | random | pysr_pick | 31 | 30 |
@@ -341,6 +342,12 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | linreg | v2_new | operon | ahead (34:1, p 0) | - | - |
 | linreg | v2_new | pysr | ahead (38:3, p 0) | - | - |
 | linreg | v2_new | sissopp | ahead (51:0, p 0) | - | - |
+| new_forms | combined | bms | level (46:20, p 0.14) | ahead (-0.0075 [-0.016, -0.0013]) | level (-0.049 [-0.13, 0.033]) |
+| new_forms | combined | operon | level (25:24, p 1) | - | - |
+| new_forms | combined | pysr | level (46:20, p 0.14) | level (-0.00034 [-0.00075, 0.0001]) | level (-0.013 [-0.094, 0.075]) |
+| new_forms | combined | pysr_pick | level (34:22, p 0.48) | level (-0.005 [-0.015, 0.00035]) | level (-0.0077 [-0.079, 0.077]) |
+| new_forms | combined | sissopp | ahead (130:1, p 0) | - | - |
+| new_forms | combined | v2_new | level (9:4, p 0.5) | level (-5.6e-05 [-0.00017, 1.4e-05]) | level (0.0053 [-0.011, 0.028]) |
 | new_forms | v2_new | bms | level (40:19, p 0.17) | ahead (-0.0074 [-0.016, -0.0012]) | level (-0.054 [-0.13, 0.012]) |
 | new_forms | v2_new | operon | level (23:27, p 0.83) | - | - |
 | new_forms | v2_new | pysr | level (42:21, p 0.18) | level (-0.00028 [-0.00075, 0.00026]) | level (-0.018 [-0.092, 0.048]) |
