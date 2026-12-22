@@ -52,13 +52,13 @@ Definitions, written and committed before any error was computed. Later changes 
 - Printed constants are precise enough. Exact rows with a visible error miss a constant (`1.953*log(x1 + x2)` for a true 1.9), mostly gplearn and PySR. The exact criterion frees constants, MAE does not.
 - Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
-## Results on the ten suites (state 2026-12-22, about 12:15 UTC)
+## Results on the ten suites (state 2026-12-22, about 13:10 UTC)
 All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% intervals, MAE and MSE: `notes/grid_mae_pairs.md`. Our method is `combined` at 120 s.
 
 | suite (runs) | exact: combined | PySR default | Operon (MDL) | BMS |
 |---|---|---|---|---|
 | random (102) | 54 | 32 | 31 | 32 |
-| fair_term (120) | 66 | 58 | 58 | 39 of 76 |
+| fair_term (120) | 66 | 58 | 58 | 46 |
 | new_forms (210) | 169 | 148 | 165 | 146 |
 | classic (240) | 213 | 177 | 191 | 171 |
 | wide (108) | 101 | 88 | 66 | 85 |
