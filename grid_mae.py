@@ -76,7 +76,7 @@ def rows():
     return out
 
 # ---------------------------------------------------------------- score
-NS = {k: getattr(np, k) for k in ("exp", "log", "sqrt", "sin", "cos", "tan", "sinh", "cosh", "tanh", "pi")} | dict(Abs=np.abs, E=np.e, gamma=ss.gamma, asin=np.arcsin, acos=np.arccos, atan=np.arctan, atan2=np.arctan2, re=np.real, im=np.imag, sign=np.sign, zoo=np.nan, nan=np.nan, oo=np.inf, I=np.nan, __builtins__={})
+NS = {k: getattr(np, k) for k in ("exp", "log", "sqrt", "sin", "cos", "tan", "sinh", "cosh", "tanh", "pi")} | dict(Abs=np.abs, E=np.e, gamma=ss.gamma, asin=np.arcsin, acos=np.arccos, atan=np.arctan, atan2=np.arctan2, re=np.real, im=np.imag, square=np.square, sign=np.sign, zoo=np.nan, nan=np.nan, oo=np.inf, I=np.nan, __builtins__={})
 def formula(e, x0, shift=False, cols=None):  # BMS: its fac(z) = z! was stored as gamma(z), read as gamma(z + 1).  stored sympy string -> function; integers as floats (no integer overflow, 1/2 stays 0.5)
     code = compile(e, "expr", "eval"); return lambda X: np.broadcast_to(np.asarray(eval(code, NS | ({"gamma": lambda a: ss.gamma(a + 1)} if shift else {}) | {cols[j] if x0 == "cols" else f"{x0[0]}{j + int(x0[1])}": z for j, z in enumerate(X.T)}), float), len(X))
 def refit(r, X, y, pts):  # v2: structure -> constants; must reproduce the stored log posterior / maxerr
@@ -106,6 +106,8 @@ def job(a):
         if r.get("r2") is not None and not bad[0]: q = 1 - np.mean((f(pts[0][0]) - pts[0][1]) ** 2) / np.var(pts[0][1]); d["d_r2"] = abs(q - r["r2"]); assert s.startswith("srbench") or d["d_r2"] < 1e-5 * max(1, abs(q)), (s, c, k, r["method"], q, r["r2"])  # the runner's own R2 of the fitted model
         out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b and (n == "in" or two)], in_=1. if bad[0] else M[0] / base[0], ex=None if not two else 1. if bad[1] else M[1] / base[1], mse_in=S[0], mse_ex=S[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
     return out
+def tabpfn(want):  # tabpfn_sim.py: predictions scored there on the same points, no equation
+    return [{k: v for k, v in r.items() if k in ("suite", "case", "seed", "method", "budget", "secs", "in_", "ex", "mae_in", "mae_ex", "mse_in", "mse_ex")} | dict(src="tabpfn_sim.jsonl", exact=None, status="ok" if r["status"] == "ok" else "fail", why=r["status"], fam=BR.sim_rand(r["seed"])["meta"]["fam"] if r["case"] == "rand_rand" else "law" if r["suite"] == "random" else None) for r in map(json.loads, open("results/tabpfn_sim.jsonl")) if r["suite"] in want]
 def late(R): return [r | dict(method="v2_120", exact=False, status="fail", in_=1., mse_in=1., ex=None if r["ex"] is None else 1., mse_ex=None if r["ex"] is None else 1.) if r["secs"] > 120 else r | dict(method="v2_120") for r in R if r["method"] == "v2"]  # v2 at the 120 s of the others
 def cells(R):
     C = collections.defaultdict(list); out = []
@@ -140,6 +142,6 @@ if __name__ == "__main__":
     want = sys.argv[1:] or list(SIZE); assert set(want) <= set(SIZE); sh("git", "fetch", "-q", "origin"); T = collections.defaultdict(list); P = "results/grid_mae.jsonl"
     for r in rows():
         if r["suite"] in want: T[r["suite"], r["case"], r["seed"]].append(r)
-    with multiprocessing.Pool(4) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in o]
+    with multiprocessing.Pool(4) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in o] + tabpfn(want)
     old = [r for r in map(json.loads, open(P)) if r["suite"] not in want] if os.path.exists(P) else []; R = sorted(old + new, key=lambda r: (list(SIZE).index(r["suite"]), r["method"], r["case"], r["seed"])); assert len({(r["suite"], r["method"], r["case"], r["seed"]) for r in R}) == len(R)
     enc = lambda o: o.item(); open(P, "w").write("".join(json.dumps(r, default=enc) + "\n" for r in R)); open("results/grid_mae_cells.jsonl", "w").write("".join(json.dumps(c, default=enc) + "\n" for c in cells(R))); print(len(new), "runs", collections.Counter(r["status"] for r in new))
