@@ -132,3 +132,20 @@ nguyen (36 runs) is done here; no baseline rows yet.
 - The 3 losses are search misses, 25 to 46 nats below speed's MAP: `sin(c x1 + c' x2)` twice, `sin(c x^2)` once.
 - Chain seeds (`results/combined_chain_seeds.jsonl`; those 3 runs plus chirp 5% seed 1, 6 new chain seeds, one noise model): truth found in 3 of 24 runs by speed, 1 of 24 by combined. Both nearly always miss, so speed's original successes were largely luck. On chirp 5%, however, all six combined runs score below all six speed runs: there the larger pool seems to hurt. Not fixed.
 - classic: the same 6 gained and 2 lost as without a deadline. Its MSE drop in range (.0043 -> .0001) is one run (centripetal 1% seed 0) where speed's formula is not finite.
+
+## Finiteness condition (speed 3964542, merged in 7b21c70, selection only)
+The answer, logZ and mass now use `Model.finite()`: the scored graphs that are finite on the whole box of the training inputs (`model.box`, interval arithmetic). The search and the score of a graph are unchanged.
+- `check_split.py`: 306 graphs, difference 0. sanity: 80/80, every formula and lp identical.
+- `check_finite.py`: `box` is sound on 6,878 random trees (4,328 accepted, all finite and inside their interval at 2,000 points). Of the 989 stored answers of the 120 s grid it rejects 5; those were rerun:
+
+| run | exact before / after | before | after |
+|---|---|---|---|
+| centripetal 1% seed 0 | no / **yes** | truth + `inv(c + x2)`, a real pole | the truth |
+| competitive inhibition 1% seeds 0, 2 | yes / yes | `x1/(c + c x1 + x2 + x1)` | same function, other encoding, same lp |
+| Planck 1% seed 2 | no / no | truth + a root with a pole | truth + `exp(c (x1 + x2))` |
+| BNG breastTumor (real) | - | `inv(c + x5)` | `sin(c x5)`, same error |
+
+- classic seed 0 rerun: 80 runs, 71 -> 72 exact, only the three rejected answers above changed.
+- **It can reject a correct formula.** The interval of `c x1 + x1` treats the two x1 as independent, so `x1/(c + c x1 + x2 + x1)` is rejected though its denominator has no zero in the box. Here an equal-scoring encoding was available both times; that is not guaranteed.
+- Not checked: runs whose stored answer is accepted but whose noise model could change through logZ, outside classic seed 0 and sanity.
+- The sampler still visits the wider space, so `mixcheck` tests that space. `deep_mass` (a search statistic) still counts all scored graphs.
