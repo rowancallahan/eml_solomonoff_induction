@@ -74,6 +74,7 @@ Eight laws, each written as a sympy formula.
 
 ## 5. Settings
 - **Operon.** 31 sampled dev cases (16 classic, 12 new_forms, 3 fair_term), 30 s, sin/cos on. Exact by selection rule: default 9, pyoperon BIC 7, N log mse + length log N 21, MDL with the noise sd estimated from its own best fit 20, truth on the front 24. On the 16 classic cases: default 3, length rule 12. An earlier fair_term sample of 12: default 1, estimated sd 5. The estimated-sd rule used a second fit. These rules were compared with the truth known, so freeze one before the rerun.
+  **Decision (coordinator): headline = pyoperon's own MDL at the noise sd estimated from the best front member; side columns: length rule and front_exact.** `operon_pick.py` applies it to a finished regressor or to a stored front. With objectives r2 and length the sd does not enter the search or the optimizer (source, and identical fronts in 14 of 14 fits with a fixed evaluation count), so BIC runs can be re-picked without refitting. On the stored fronts of grid-trig-operon (120 s, sin/cos): odd 16/16 (BIC 3), above v2's 15/16; autofe 8/8 rows so far (BIC 1).
 - **PySR.** Its default "best" pick misses a truth that is on its front in 22 of 102 random rows (31 picked, 53 on the front), 7 of 210 on new_forms and 3 of 120 on fair_term. Ten failed classic rows rerun with sin/cos at 120 s: 3 became exact, two of them laws with sin.
 - **Equal courtesy for v2.** Of 14 sampled misses, the truth was among v2's 20 best scored structures in 4 (fair_term 2/6, random 2/8). So front counts must not be set against v2's single pick.
 - **gplearn.** Run for 110 s instead of 7 s: 0 of 8 sampled failures recovered. Default settings otherwise; its low count is not caused by the early stop.
@@ -107,7 +108,7 @@ PySR has only 20 problems, at 600 s: 14 solved, BMS 10, Operon 9; v2 has rows fo
 99 stored rows were rerun with the runners' own code (5 per package and suite where the suite was fast, 4 for v2 on random, 2 for BMS on fair_term and random, 1 for susieR on random). **Every verdict matched.** Formulas matched exactly for v2, SINDy, SISSO++, gplearn, susieR and lasso; BMS, PySR, autofeat and BoomSpikeSlab sometimes returned a different formula with the same verdict. Not rerun: Operon, and PySR on random and new_forms.
 
 ## Before any claim
-1. Rerun Operon everywhere with one frozen selection rule, sin/cos and the full budget.
+1. Rerun Operon everywhere with sin/cos and the full budget; pick with `operon_pick.py`.
 2. Rerun PySR and SISSO++ on classic, wide, single and ode with sin/cos; fix the SISSO++ wrapper.
 3. Use one scorer for every package and suite: v2's rule (free scale and intercept, no constant without effect).
 4. Report v2 at 120 s, with the same host correction for everyone.
