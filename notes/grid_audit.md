@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 97 of 102 | 23 | 30 | 54 | 39 |
+| random | pysr_600 | 101 of 102 | 23 | 30 | 54 | 40 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |

@@ -1,7 +1,6 @@
-8 of 156 columns open
+7 of 156 columns open
 sissopp: linreg, srbench1: old: BIC pick, no sin/cos
 sindy: classic: 2 equations cut
-sindy: linreg: 30/60
-autofeat: odd: 5/16
+sindy: linreg: 10/60
 autofeat: classic: 40 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals
