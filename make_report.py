@@ -44,7 +44,7 @@ for r in rows("fm_linreg.jsonl", "baselines"):
 for r in ([] if "v2_linreg.jsonl" in FILES else rows("linreg_ours.jsonl", "graph-linear")):  # graph-linear sampler (spike-and-slab on leaves), only p = 100/500/1000 regimes
     add("linreg", r["regime"], "v2", r["recovered"], r["wall"])
 for f in sorted(FILES):
-    if f.startswith("srb_"):
+    if f.startswith("srb_run"):
         for r in [r for r in rows(f) if r["solved"] is not None]: add("srbench", r["problem"], r["method"], r["solved"], r["secs"])
 for f in ["bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"]:
     for r in {(r["target"], r["noise"], r["seed"]): r for r in rows(f, "bl-ref")}.values(): add("classic", r["target"], r["method"], r["recovered"], r["secs"])
@@ -244,6 +244,10 @@ Branch `rand-bench` (`c02a27e`, `notes/rand_bench.md`; code fbadc8b; numbers cop
 
 {open('notes/dev_status.md').read()}
 Stress is final at `f8052cc`; its tables are in the noise sweep and mismatched-generator sections below.
+
+## Graded by the auditor (column `right`, leading count)
+{open("results/right.md").read()}
+The tables below use each runner's own verdict (`exact_runner`), which is not comparable between packages.
 
 **Headline: graph-v2 `{HEAD}`** (code `{CODE}`: scoring fixes A + B, fast path and deep moves; RSS about 0.5 GB). Every suite below is read from `results/v2_*.jsonl` on that commit, so all rows come from one code version. The graph-v2 branch tip is `{TIP}`.
 

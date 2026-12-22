@@ -1483,7 +1483,6 @@
 {"suite": "srbench", "case": "feynman_III_4_33", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_4_33", "method": "operon", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_7_38", "method": "bms", "rec": 1.0, "n": 3}
-{"suite": "srbench", "case": "feynman_III_7_38", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_III_7_38", "method": "macro", "rec": 1.0, "n": 2}
 {"suite": "srbench", "case": "feynman_III_7_38", "method": "operon", "rec": 3.0, "n": 3}
 {"suite": "srbench", "case": "feynman_III_7_38", "method": "v2", "rec": 1.0, "n": 2}
@@ -1604,7 +1603,6 @@
 {"suite": "srbench", "case": "feynman_I_18_12", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_I_18_12", "method": "v2b", "rec": 2.0, "n": 2}
 {"suite": "srbench", "case": "feynman_I_24_6", "method": "bms", "rec": 0.0, "n": 3}
-{"suite": "srbench", "case": "feynman_I_24_6", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "feynman_I_24_6", "method": "macro", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "feynman_I_24_6", "method": "operon", "rec": 0.0, "n": 3}
 {"suite": "srbench", "case": "feynman_I_24_6", "method": "v2", "rec": 0.0, "n": 2}
@@ -1751,7 +1749,7 @@
 {"suite": "srbench", "case": "strogatz_lv2", "method": "v2", "rec": 2.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_lv2", "method": "v2b", "rec": 2.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_predprey1", "method": "bms", "rec": 0.0, "n": 4}
-{"suite": "srbench", "case": "strogatz_predprey1", "method": "gplearn", "rec": 0.0, "n": 2}
+{"suite": "srbench", "case": "strogatz_predprey1", "method": "gplearn", "rec": 0.0, "n": 1}
 {"suite": "srbench", "case": "strogatz_predprey1", "method": "operon", "rec": 0.0, "n": 4}
 {"suite": "srbench", "case": "strogatz_predprey1", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_predprey1", "method": "v2b", "rec": 1.0, "n": 2}
@@ -1761,7 +1759,7 @@
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "operon", "rec": 0.0, "n": 4}
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "v2", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_predprey2", "method": "v2b", "rec": 1.0, "n": 2}
-{"suite": "srbench", "case": "strogatz_shearflow1", "method": "bms", "rec": 0.0, "n": 3}
+{"suite": "srbench", "case": "strogatz_shearflow1", "method": "bms", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "gplearn", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "macro", "rec": 0.0, "n": 2}
 {"suite": "srbench", "case": "strogatz_shearflow1", "method": "operon", "rec": 0.0, "n": 3}
