@@ -1,7 +1,9 @@
 """Missing grid cells: Operon / gplearn, adapters and exact checks of the existing suites.
 usage: python grid_run.py PACKAGE SUITE   (4 processes, resumable) -> results/grid_PACKAGE_SUITE.jsonl
-Fit cap: BUDGET s wall (SIGALRM kill at BUDGET + 10); 1 thread. srbench: srbench.one (its own BUDGET + 5 cap)."""
-import os, sys, json, signal, subprocess, time, itertools, multiprocessing.pool
+Fit cap: BUDGET s wall (SIGALRM kill at BUDGET + 10); 1 thread.
+Operon: model_selection_criterion = BIC (pyoperon's default MDL assumes noise sd 1; those rows are *_mdl1.jsonl), Pareto front stored, budget 120 s x host_factor,
+host_factor = wall time of `rand_like.py fair_term 109` under 4-way load / 20.3 s (start: median of 4; then hourly; v2 is only a timing probe, output discarded). srbench: srbench.one (its own BUDGET + 5 cap)."""
+import os, sys, json, signal, subprocess, time, itertools, threading, multiprocessing.pool
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 SKIP = ("N05", "N06", "N11", "N18", "N26"); SIZE = dict(poisson=48, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
 
@@ -33,18 +35,36 @@ def check(suite, D, e):  # -> exact, maxerr
         import bl_grid as G; return G.exact(e, D["Xt"], D["ft"], 1e-6), err
     return bool(strict and n <= B.nroots(D)), err
 
+CRIT = "bayesian_information_criterion"
+
+def operon(X, y, seed, raw):  # rand_base.operon unchanged except the selection criterion -> selected expression, fitted regressor
+    import pyoperon.sklearn as ps, rand_base as B
+    orig, made = ps.SymbolicRegressor, []
+    ps.SymbolicRegressor = lambda **kw: made.append(orig(model_selection_criterion=CRIT, **kw)) or made[-1]
+    B.BUDGET = raw; e = B.operon(X, y, seed)[0]; o, = made
+    best = min(o.pareto_front_, key=lambda m: m[CRIT]); assert o.model_selection_criterion == CRIT and o.get_model_string(o.model_, 17) == o.get_model_string(best["tree"], 17)
+    return e, o
+
 def one(pkg, suite, case, seed, i):
     import rand_base as B, bl_grid as G, numpy as np; np.seterr(all="ignore")
-    D = data(suite, case, seed, i); signal.alarm(int(os.environ["BUDGET"]) + 10); t = time.time()
-    e = B.operon(D["X"], D["y"], i if suite in ("new_forms", "fair_term") else seed)[0] if pkg == "operon" else G.m_gplearn(D["X"], D["y"])[0]
-    secs = round(time.time() - t, 1); signal.alarm(0); out = dict(secs=secs, expr=str(e)[:2000], status="ok" if e.free_symbols else "empty")
-    print(json.dumps(out), flush=True)  # kept if the check below fails
-    ok, err = check(suite, D, e); print(json.dumps(out | dict(exact=ok and out["status"] == "ok", maxerr=err)))
+    D = data(suite, case, seed, i); F = float(os.environ.get("HOST_FACTOR", 1)); raw = round(int(os.environ["BUDGET"]) * F); signal.alarm(raw + 10); t = time.time()
+    if pkg == "operon": e, o = operon(D["X"], D["y"], i if suite in ("new_forms", "fair_term") else seed, raw)
+    else: e = G.m_gplearn(D["X"], D["y"])[0]
+    secs = time.time() - t; signal.alarm(0); out = dict(secs=round(secs / F, 1), expr=str(e)[:2000], status="ok" if e.free_symbols else "empty")
+    if pkg == "operon":
+        out |= dict(secs_raw=round(secs, 1), host_factor=round(F, 3), select="bic",
+                    front=[dict(expr=o.get_model_string(m["tree"], 17), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[CRIT]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_])
+    print(json.dumps(out), flush=True)  # kept if a check below fails
+    ok, err = check(suite, D, e); out |= dict(exact=ok and out["status"] == "ok", maxerr=err); print(json.dumps(out), flush=True)
+    if pkg == "operon":
+        import sympy as sp
+        loc = {f"X{j + 1}": v for j, v in enumerate(B.SYM(D["X"].shape[1]))}; P = [sp.sympify(m["expr"], locals=loc) for m in out["front"]]
+        print(json.dumps(out | dict(front_exact=out["exact"] or any(q.free_symbols and check(suite, D, q)[0] for q in P))))
 
 def go(job):
     pkg, suite, case, seed, i = job; budget = int(os.environ["BUDGET"]); srb = suite.startswith("srbench")
     cmd = [sys.executable, "srbench.py", "one", pkg, case, str(seed), "0" if suite == "srbench0" else "0.01"] if srb else [sys.executable, "grid_run.py", "one", pkg, suite, case, str(seed), str(i)]
-    p = subprocess.run(["timeout", str(budget + 400), *cmd], capture_output=True, text=True); lines = p.stdout.strip().splitlines()
+    p = subprocess.run(["timeout", str(3 * budget + 900), *cmd], capture_output=True, text=True); lines = p.stdout.strip().splitlines()
     row = dict(suite=suite, case=case, seed=seed, method=pkg, budget=budget, secs=None, exact=False, maxerr=None, expr="", status="ok")
     if srb and p.returncode == 0:
         r = json.loads(lines[-1]); row |= dict(secs=r["secs"], exact=bool(r["solved"]), expr=r["model"][:2000], status="ok" if any(v in r["model"] for v in ("X", "x")) else "empty", solved_clean=bool(r["solved_clean"]), check_timeout=r["solved"] is None, r2_test=r["r2_test"])
@@ -63,5 +83,24 @@ if __name__ == "__main__":
     path = f"results/grid_{pkg}_{suite}.jsonl"
     done = {(r["case"], r["seed"]) for r in map(json.loads, open(path))} if os.path.exists(path) else set()
     todo = [(pkg, suite, *j) for j in jobs(suite) if j[:2] not in done][:int(os.environ.get("LIMIT", 10 ** 6))]
+
+    def cal(why):
+        t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], capture_output=True, check=True); return time.time() - t
+
+    def set_factor(secs, why):
+        F = sorted(secs)[len(secs) // 2 - 1:len(secs) // 2 + 1] if len(secs) % 2 == 0 else [secs[len(secs) // 2]] * 2
+        F = sum(F) / 2 / 20.3; assert .3 < F < 5, (F, secs); os.environ["HOST_FACTOR"] = str(F)
+        print(suite, why, "host factor", round(F, 3), flush=True)
+        with open("results/grid_operon_bic_cal.jsonl", "a") as c: print(json.dumps(dict(suite=suite, time=time.strftime("%F %T"), why=why, secs=[round(v, 2) for v in secs], host_factor=round(F, 3))), file=c)
+
+    lock, last = threading.Lock(), [time.time()]
+    def run(job):
+        with lock:
+            due = pkg == "operon" and time.time() - last[0] > 3600
+            if due: last[0] = time.time()
+        if due: set_factor([cal("hourly")], "hourly")
+        return go(job)
+
     with multiprocessing.pool.ThreadPool(4) as P, open(path, "a") as f:
-        for r in P.imap_unordered(go, todo): print(json.dumps(r), file=f, flush=True)
+        if pkg == "operon" and todo: set_factor(P.map(cal, ["start"] * 4, chunksize=1), "start")
+        for r in P.imap_unordered(run, todo): print(json.dumps(r), file=f, flush=True)
