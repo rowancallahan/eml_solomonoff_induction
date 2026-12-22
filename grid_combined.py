@@ -54,7 +54,7 @@ def one(s, c, k, B, mode):  # runs with cwd = WT/new
         Z, f = p; pr = U.pred(st, Z); bad = not np.isfinite(pr).all()
         out |= {"mse_" + n: 1. if bad else float(((pr - f) ** 2).mean() / ((med - f) ** 2).mean()), "mae_" + n: 1. if bad else float(np.abs(pr - f).mean() / np.abs(med - f).mean()), "nonfinite_" + n: bad}
     ok, err = verdict(d)
-    per = {n: dict(exact=bool(verdict(r)[0]), logZ=round(r["logZ"], 2), lp=round(float(r["st"].lp), 2), mass=round(r["mass"], 4), size=sum(len(G.nodes(e)) for e in r["st"].trees) + len(r["st"].trees) + r["st"].top, secs_raw=round(r["secs"], 1), expanded=bool(r["expanded"]), sweeps=r["sweeps"], n_scored=r["n_scored"], key=U.key(r["st"])[:300]) for n, r in fits.items()}
+    per = {n: dict(exact=bool(verdict(r)[0]), logZ=round(r["logZ"], 2), lp=round(float(r["st"].lp), 2), mass=round(r["mass"], 4), size=sum(len(G.nodes(e)) for e in r["st"].trees) + len(r["st"].trees) + r["st"].top, secs_raw=round(r["secs"], 1), expanded=bool(r["expanded"]), sweeps=r["sweeps"], n_scored=r["n_scored"], key=U.key(r["st"]), v=r["st"].v.tolist()) for n, r in fits.items()}
     print(json.dumps(dict(secs=round(raw, 1), exact=bool(ok), maxerr=None if err is None or not np.isfinite(err) else float(err), expr=BS.equation(st, X.shape[1]), status="ok", key=U.key(st), rule_noise=d["noise"], noise=noise,
                           constants=st.v.tolist(), lp=round(float(st.lp), 2), rss_mb=rss, fits=per, **out), default=lambda o: o.item()), flush=True)
 

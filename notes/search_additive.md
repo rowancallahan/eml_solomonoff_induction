@@ -182,3 +182,6 @@ Both false alarms are nested sums, 2 of the 20 draws of that group: an input tha
 
 ## Grid driver (`grid_all.py`, not started)
 Suites of `grid_combined.py` + SRBench at both noise levels + core_poly 720,108-720,215, split over hosts by `k/n`, resumable. Usage is in the file. `breadth` stops at an assert: its seeds are 960,000-960,095, and seeds >= 900,000 are off limits.
+- Tested with 428519e: setup from nothing (77 s), one job of each suite (all finished), sharding and resuming. 1,205 jobs.
+- Time on 7 hosts at host factor 1.5: 20 min at 17 s per run, 55 min at 49 s. 49 s is the mean of the 13 test jobs; the median was 30 s. On the 11 that d0c08b9 also ran, this version took 1.6 times as long in total.
+- Exact SRBench runs can count as unsolved: `sqrt(Bx^2 m^2 + By^2 m^2 + Bz^2 m^2)` against `m sqrt(Bx^2 + By^2 + Bz^2)` fails the check, which does not know m > 0 (feynman_III_10_19, R2 = 1).
