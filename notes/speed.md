@@ -144,6 +144,35 @@ Retries on the 8 draws that crashed or were lost (1000 1002 1004 1008 1032 1054 
 Verdict: no variant is better than fbadc8b on both memory and time at p = 100. Committed: fbadc8b's deep code unchanged. The trees-only patch is a trade
 (no MemoryError, ~1.5x slower deep move at p = 100) and is left out. p >= 50 memory is an open problem of the deep move, not solved here. Runs at this edge vary with machine load.
 
+## 8. Head of `speed` = the result-neutral subset (3ace035, 499 lines: graph_eml.py 401 + bench_unified.py 98)
+Base 7f6ec0d. Parts: (a) f and jac share the design at a point; (b) a Jacobian column re-evaluates its own tree only, then the same `D @ c` as 7f6ec0d;
+(c) `library` memoised on X, 2 entries (one data set uses two keys: LIN and expanded level); (d) `budget=` seconds, off by default.
+LM call, pool screen and deep move are 7f6ec0d's. Left out, as patches: `lmchunks.patch` (the main speed gain, costs recovery, §6), `rows.patch` (marginal, §6), `deepmem2_trees_only.patch` (§6b).
+Loser on the way: Jacobian column as c_k * (column difference). Not neutral: round-off moved 2 of 15 chain-seed runs (predprey2 seed 3 lost, 250.76 -> 229.32).
+
+Results against 7f6ec0d (rows `results/speed/subset/`; the container was replaced before these runs, so every timing here is a pair rerun on the new machine):
+
+| check | 7f6ec0d | subset | identical MAP and lp |
+|---|---|---|---|
+| sanity (80) passed | 80 | 80 | 80 / 80, coverage .887 = .887 |
+| odd (16) recovered | 15 | 15 | 16 / 16 |
+| chain seeds 0-4: predprey1 / predprey2 / bacres2 solved | 5 / 5 / 0 | 5 / 5 / 0 | 15 / 15 |
+| classic seed 0 (80) recovered / rule | 72 / 71 | 72 / 71 | 80 / 80 |
+| SRBench-54, 120 s cap: capped / median s / R2>.999 / solved | 29 / 120.0 / 25 / 18 (fbadc8b rows, old machine) | 29 / 120.0 / 25 / 18 | 21 / 21 of those both finish here |
+| SRBench-54, budget=100 | - | 0 / 100.6 (max 117.3) / 43 / 31 | 23 / 25 same MAP as without budget, no solved lost |
+
+Time: SRBench, 21 problems both finish, 4 processes: 1159 -> 1041 s (1.11x; per problem median 1.17x, range 0.88-1.32). Under that load 7f6ec0d capped 4 of the 25 problems the subset finishes (109-122 s).
+Classic seed 0, whole-run wall time (data + both noise fits; `tools_speed/tsuite.py`), both codes side by side, 2 processes each:
+
+| | wall median s | sum s | finished <= 60 s | <= 120 s | rule-recovered and <= 60 s | <= 120 s |
+|---|---|---|---|---|---|---|
+| 7f6ec0d | 38.0 | 3408 | 62 | 79 | 56 | 70 |
+| subset | 35.6 | 3104 | 67 | 79 | 60 | 70 |
+
+Library cache and memory at p = 100 (rand DEV 1004, full run, peak RSS, `tools_speed/rss.py`): 7f6ec0d 2469 MB; cache 1 / 2 / 4: 2496 / 2495 / 2495 MB. +1 % at any size.
+
+Verdict: identical results everywhere checked, ~1.1x faster. It does not change the SRBench cap count; only the budget argument (or LM chunks, at a recovery cost) does.
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
