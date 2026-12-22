@@ -1,9 +1,10 @@
-35 of 156 columns open
+36 of 156 columns open
 combined: srbench0, srbench1: none
 pysr: srbench0: none
 pysr_pick: srbench0: none
 operon: srbench0, srbench1: old: default pick, no front
 bms: fair_term: old: 120 s of a 1.69x slower host
+bms: linreg: 40/60
 sissopp: odd, autofe, poisson, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut

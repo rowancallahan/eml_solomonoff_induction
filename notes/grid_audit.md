@@ -216,7 +216,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
 | random | pysr_600 | 42 of 102 | 15 | 18 | 27 | 26 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
-| srbench1 | pysr_600 | 48 of 54 | 29 | 29 | 0 | 21 |
+| srbench1 | pysr_600 | 50 of 54 | 29 | 29 | 0 | 21 |
 | srbench1 | pysr | 54 of 54 | 30 | 31 | 0 | 21 |
 | wide | pysr | 108 of 108 | 75 | 70 | 93 | 96 |
 
@@ -258,8 +258,8 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | combined_600 | 33 / 4 / 0 | 31 | none yet | - |
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
-| pysr_600 | 30 / 4 / 0 of 41 | 29 | 29 / 3 / 0 of 48 | 25 |
-| pysr_600_pick | none yet | - | 29 / 6 / 0 of 48 | - |
+| pysr_600 | 30 / 5 / 0 of 43 | 29 | 29 / 3 / 0 of 50 | 25 |
+| pysr_600_pick | none yet | - | 29 / 6 / 0 of 50 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
 | bms_600 | 28 / 4 / 2 of 53 | 20 | 19 / 3 / 1 of 34 | 19 |
 | pysr | none yet | - | 30 / 3 / 0 | 26 |
@@ -368,13 +368,11 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | fair_term | v2_new | pysr | level (8:19, p 0.18) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
 | fair_term | v2_new | pysr_pick | level (8:21, p 0.12) | ahead (-0.003 [-0.0084, -9.3e-05]) | level (0.0032 [-0.042, 0.053]) |
 | fair_term | v2_new | sissopp | ahead (37:2, p 2e-05) | ahead (-0.0053 [-0.0098, -0.0017]) | ahead (-0.084 [-0.18, -0.0034]) |
-| linreg | combined | bms | ahead (51:0, p 0) | ahead (-0.73 [-0.81, -0.64]) | ahead (-0.78 [-0.86, -0.69]) |
 | linreg | combined | operon | ahead (34:1, p 0) | ahead (-0.092 [-0.17, -0.01]) | ahead (-0.19 [-0.3, -0.08]) |
 | linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.27, -0.077]) | ahead (-0.23 [-0.35, -0.12]) |
 | linreg | combined | pysr_pick | ahead (31:4, p 0) | ahead (-0.13 [-0.21, -0.038]) | ahead (-0.22 [-0.34, -0.11]) |
 | linreg | combined | sissopp | ahead (51:0, p 0) | - | - |
 | linreg | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
-| linreg | v2_new | bms | ahead (51:0, p 0) | - | - |
 | linreg | v2_new | operon | ahead (34:1, p 0) | - | - |
 | linreg | v2_new | pysr | ahead (38:2, p 0) | - | - |
 | linreg | v2_new | pysr_pick | ahead (31:4, p 0) | - | - |
@@ -568,6 +566,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | wide | v2_new | pysr | ahead (25:4, p 0.0044) | ahead (-0.0018 [-0.0044, -6e-05]) | level (0.0054 [-0.0028, 0.017]) |
 | wide | v2_new | pysr_pick | ahead (31:5, p 0.0013) | level (0.00037 [-0.00032, 0.0014]) | level (-0.0066 [-0.029, 0.0094]) |
 | wide | v2_new | sissopp | ahead (43:0, p 0.0019) | level (-0.0018 [-0.0052, 1.9e-05]) | ahead (-0.083 [-0.21, -0.00098]) |
+| linreg | combined | bms | - | ahead (-0.73 [-0.81, -0.64]) | ahead (-0.78 [-0.86, -0.69]) |
 | real_120s | combined | operon | - | level (-0.0069 [-0.037, 0.034]) | level (-0.054 [-0.16, 0.044]) |
 | real_120s | v2_new | operon | - | level (0.0071 [-0.025, 0.049]) | level (0.019 [-0.089, 0.12]) |
 | real_600s | v2_new | operon | - | level (-0.012 [-0.072, 0.04]) | level (0.053 [-0.08, 0.18]) |
