@@ -59,3 +59,9 @@ What it is: a formatting step. Structure, posterior masses, logZ and the domain 
 - Exact recovery at SNR 2 (autofe lin+exp 0/10, single-exp 0/10 at SNR 2; rand SNR 2 5/22): no variant moved these; the truth is not identifiable there (see Diagnosis).
 - Heteroskedastic interval coverage: only measured (HC3 column); the variance root was not ported.
 - Domain-rule ties Normal / LogNormal: not examined.
+
+## Autofe base count against results/v2_autofe200.jsonl
+My base is 40/60 at SNR 10 (results/noise_autofe_base.jsonl); the report runner gets 44/60 from v2_autofe200.jsonl. The two are not the same data: cells with the same label
+(truth, p, N, SNR, seed) have different true variable sets in the two files (e.g. lin+x1x2 p5 N1000 SNR2 s0: `x2, x4, x5` there, `x1, x3` here), so noise_bench.py's simulator draws differently
+from the one behind v2_autofe200. On the matched labels the fits disagree in both directions (at least 15 cells, 8 against me, 7 for me). Not a difference of check or time cap.
+All comparisons in this note (base vs variants) use the same draws, so they are paired. Brier / ECE here are on mass_fam (merged structure mass).
