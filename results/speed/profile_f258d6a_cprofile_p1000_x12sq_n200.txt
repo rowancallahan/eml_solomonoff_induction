@@ -1,0 +1,23 @@
+total 100.1 s
+  8.0% own   19.6% cum    114390 calls  infer.py:312 add
+  7.5% own   15.3% cum       696 calls  infer.py:131 tables
+  7.2% own   29.4% cum      5352 calls  infer.py:310 solve
+  6.2% own    6.2% cum   2632650 calls  ~:0 <method 'reduce' of 'numpy.ufunc' objects>
+  3.8% own    7.0% cum    207243 calls  model.py:46 variants
+  3.7% own    4.4% cum   2420912 calls  model.py:34 ev
+  3.3% own    3.3% cum     15900 calls  infer.py:61 pre
+  2.6% own    3.4% cum        54 calls  infer.py:424 pairs
+  2.5% own    4.0% cum    111740 calls  _linalg.py:1666 svd
+  2.2% own    2.2% cum      3480 calls  numeric.py:905 outer
+  2.1% own    2.6% cum       172 calls  infer.py:306 table
+  2.1% own    3.9% cum     59776 calls  model.py:94 jac
+  2.0% own    7.9% cum    109074 calls  _linalg.py:2153 pinv
+  1.7% own    3.6% cum      4847 calls  _logsumexp.py:201 _logsumexp
+  1.6% own    2.3% cum       106 calls  infer.py:205 table
+  1.4% own    1.5% cum    539991 calls  ~:0 <built-in method numpy.array>
+  1.3% own    1.5% cum     24643 calls  _index_tricks_impl.py:343 __getitem__
+  1.3% own    4.4% cum    157402 calls  infer.py:22 fkey
+  1.2% own    5.4% cum      4847 calls  _logsumexp.py:15 logsumexp
+  1.1% own    1.7% cum      2701 calls  infer.py:6 sample
+  1.1% own    1.1% cum    194880 calls  model.py:77 res
+  0.9% own    1.0% cum        14 calls  infer.py:81 <lambda>

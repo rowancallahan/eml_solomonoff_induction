@@ -47,7 +47,8 @@ def polish(s, st): cur.setdefault("lp_end", st.lp); cur.setdefault("t_end", time
 f10 = U.fit1
 def fit1(X, y, noise, **k):
     sw("other"); sw(None); cur.clear(); cur.update(t0=time.perf_counter(), trace=[], T0=dict(T)); r = f10(X, y, noise, **k); sw("other"); sw(None); tot = time.perf_counter() - cur["t0"]
-    runs.append(dict(noise=noise, secs=tot / F, found=next(t for t, lp in cur["trace"] if lp >= cur["lp_end"] - .01) / F, search_end=cur["t_end"] / F, n_scored=r["n_scored"], share={c: (T[c] - cur["T0"][c]) / tot for c in T}, expanded=bool(r["expanded"]), sweeps=r["sweeps"])); return r
+    runs.append(dict(noise=noise, secs=tot / F, found=next((t for t, lp in cur["trace"] if lp >= cur["lp_end"] - .01), cur["t_end"]) / F,  # default: the best state entered the cache without a call of state (adopt): counted as found at the end of the search
+                      search_end=cur["t_end"] / F, n_scored=r["n_scored"], share={c: (T[c] - cur["T0"][c]) / tot for c in T}, expanded=bool(r["expanded"]), sweeps=r["sweeps"])); return r
 G.Model.state, G.Model.polish, U.fit1 = state, polish, fit1
 t = time.perf_counter(); g, d = U.fit(X, y, noise, budget=.92 * ref * F, max_gb=float(os.environ.get("MAX_GB", 8)), **kw); sw("other"); sw(None); raw = time.perf_counter() - t; st = d["st"]; tot = sum(T.values())
 ch = next(r for r in runs if r["noise"] == d["noise"])

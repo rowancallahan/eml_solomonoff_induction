@@ -1,0 +1,23 @@
+total 130.9 s
+ 19.1% own   49.3% cum    332527 calls  infer.py:312 add
+ 12.1% own   66.0% cum     10030 calls  infer.py:310 solve
+  7.0% own    7.0% cum   1679001 calls  ~:0 <method 'reduce' of 'numpy.ufunc' objects>
+  6.8% own   10.7% cum    324840 calls  _linalg.py:1666 svd
+  5.5% own   21.9% cum    322667 calls  _linalg.py:2153 pinv
+  4.9% own    8.9% cum     97669 calls  model.py:94 jac
+  3.2% own    4.4% cum   2018020 calls  model.py:34 ev
+  3.0% own   20.7% cum      1790 calls  ~:0 <built-in method scipy.optimize._minpack._lmder>
+  2.1% own    2.3% cum     33670 calls  _index_tricks_impl.py:343 __getitem__
+  1.9% own    1.9% cum    322717 calls  model.py:77 res
+  1.6% own    1.6% cum    350673 calls  infer.py:305 cost
+  1.6% own    1.9% cum       276 calls  infer.py:306 table
+  1.5% own    1.6% cum    971738 calls  ~:0 <built-in method numpy.array>
+  1.2% own    1.7% cum     27405 calls  _linalg.py:2417 lstsq
+  0.9% own    3.7% cum    217482 calls  model.py:88 des
+  0.8% own    1.9% cum    335057 calls  fromnumeric.py:66 _wrapreduction
+  0.8% own    1.6% cum    436157 calls  numeric.py:2471 array_equal
+  0.8% own    0.8% cum    322667 calls  _linalg.py:3317 matmul
+  0.8% own    1.9% cum   1060082 calls  fromnumeric.py:48 _wrapfunc
+  0.7% own    0.7% cum   1275822 calls  ~:0 <method 'astype' of 'numpy.ndarray' objects>
+  0.7% own   67.9% cum      4826 calls  infer.py:343 entry
+  0.6% own    1.1% cum    354175 calls  _linalg.py:201 _commonType
