@@ -209,7 +209,7 @@ def rand_truth(c, k):  # sim_rand / rand_classic do not return f at X: capture i
 def linreg(m, r):  # exact = exactly the true inputs, and exactly the true product where there is one; -> exact, regime
     if m == "v2": return bool(r["exact"]), r["case"]
     if "tp" in r and "regime" in r: return bool(r["tp"] == r["k"] and r["fp"] == 0 and r["missed"] == 0 and (r["interaction"] in (None, True) or r["interaction"] == 1.) and not (r["interaction"] is None and "int" in r["regime"])), r["regime"]
-    if r.get("status") == "crash": return False, r.get("case") or r["regime"]
+    if r.get("status", "ok") != "ok" and "exact" not in r: return False, r.get("case") or r["regime"]
     return bool(r["exact"]), r["case"]
 def final(r):  # judged row -> the three columns
     if r["method"].endswith("_pick") and ":grid_pysr_srbench" not in r["src"]: r.pop("official", None)  # the stored check is the default pick's
