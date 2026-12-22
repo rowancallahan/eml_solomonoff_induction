@@ -51,3 +51,15 @@ Median secs: PySR 120, BMS 120, Operon 3-13, SISSO++ 1-32, gplearn 5-6, macro 18
 - Poisson: PySR's built-in Poisson loss acts on a log-mean output, so a custom deviance loss on the mean is used. GLM-on-pairs exact check needs more check points than constants: false at p = 50.
 - Exactness is stricter than the classic baseline columns (bench_classic.refit_sympy has no dead-constant test); intercepts are free, as in bench_unified.check.
 - Three worker crashes (BMS gamma in lambdify, gplearn check set, SISSO++ SIS size) were fixed and the affected jobs rerun; no job is counted twice.
+
+## Operon on new_forms (210 runs), driver grid_run.py from grid-operon-gplearn d511e94
+Run in a checkout of grid-operon-gplearn d511e94 (grid_run.py, grid_pick.py and operon_pick.py from grid-audit 745e735 are copied here for the record; they import that branch's modules).
+120 s x host factor (1.776 at start, hourly 1.435 / 1.687), 4 fits in parallel, single-threaded; full Pareto front stored (17 decimals). `results/grid_operon_new_forms.jsonl`:
+exact = MDL pick (operon_pick, noise sd from the best front member), exact_bic = the driver's BIC pick, exact_len = N log mse + length log N, front_exact = any front member exact.
+| noise | runs | exact (MDL) | exact_bic | exact_len | front_exact |
+|---|---|---|---|---|---|
+| 0.01 | 105 | 85 | 38 | – | 93 |
+| 0.05 | 105 | 80 | 20 | – | 90 |
+| all | 210 | 165 | 58 | 159 | 183 |
+Median secs 119.9 (host-normalised; raw 202). One run (N10 Gaussian peak, 0.01, seed 1) had 2 front members whose 17-decimal string does not reproduce the stored mse
+(0.00000000000000000 * exp(41.9 * ...)); they are dropped before the pick (`dropped` field).
