@@ -13,17 +13,21 @@ def table(F):
         R = [d[s] for s in S]; V = [r for r in R if r["tmin"] >= 4]; c = lambda Q: f"{sum(map(ex, Q))}/{len(Q)}"; i, e = [np.array([err(r, k) for r in R]) for k in ("mae_in", "mae_ex")]
         print(f"| {m} | {c(R)} | {c(V)} | " + " | ".join(c([r for r in V if G[r['form']] == g]) for g in GROUPS) + f" | {np.median(i):.3f}, {i.mean():.3f} | {np.median(e):.3f}, {e.mean():.3f} | {sum(r['status'] not in ('ok', 'check_timeout') or late(r) for r in R)} | {np.median([r['secs'] for r in R]):.0f} |")
     return S
+def pair(a, b): from scipy.stats import binomtest; return f"{a} / {b} (p = {binomtest(int(a), int(a + b)).pvalue if a + b else 1:.2g})"
 def arms(F, B=20000):  # paired arms on the same seeds: squared error first, then MAE, right equations, extra terms, length; differences with 90% bootstrap intervals over data sets
     S = sorted(set.intersection(*[set(d) for d in F.values()])); W = np.random.default_rng(0).integers(len(S), size=(B, len(S))); cap = lambda d, k: np.array([1. if late(d[s]) else min(1., d[s][k]) for s in S]); extra = lambda r: max(0, len(r.get("roots", [])) - r["K"])
     print(f"{len(S)} data sets\n\n| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |\n|" + "---|" * 11)
     for m, d in F.items():
         R = [d[s] for s in S]; V = [r for r in R if r["tmin"] >= 4]; e = [extra(r) for r in R]; c = [cap(d, k) for k in ("mse_in", "mse_ex", "mae_in", "mae_ex")]
         print(f"| {m} | " + " | ".join(f"{np.median(v):.2g}, {v.mean():.4f}" for v in c) + f" | {sum(map(ex, R))}/{len(R)} | {sum(map(ex, V))}/{len(V)} | {sum(x > 0 for x in e)}, {sum(e)} | {np.median([r.get('size', 0) for r in R]):.0f} | {sum(r['status'] not in ('ok', 'check_timeout') or late(r) for r in R)} | {np.median([r['secs'] for r in R]):.0f}, {max(r['secs'] for r in R):.0f} |")
-    N = list(F); print("\n| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | MSE in lower / higher by > 5% |\n|" + "---|" * 5)
+    N = list(F); print("\n| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | exact only b / only a (McNemar p) | MSE in lower / higher by > 5% (sign test p) |\n|" + "---|" * 6)
     def ratio(a, b, k): x, y = cap(F[a], k), cap(F[b], k); t = y[W].mean(1) / x[W].mean(1); return f"{y.mean() / x.mean():.2f} [{np.quantile(t, .05):.2f}, {np.quantile(t, .95):.2f}]"
     for a, b in itertools.combinations(N, 2):
         x, y = cap(F[a], "mse_in"), cap(F[b], "mse_in"); e = np.array([ex(F[b][s]) - ex(F[a][s]) for s in S]); t = e[W].sum(1)
-        print(f"| {b} against {a} | {ratio(a, b, 'mse_in')} | {ratio(a, b, 'mse_ex')} | {e.sum():+d} [{np.quantile(t, .05):.0f}, {np.quantile(t, .95):.0f}] | {(y < .95 * x).sum()} / {(y > 1.05 * x).sum()} |")
+        print(f"| {b} against {a} | {ratio(a, b, 'mse_in')} | {ratio(a, b, 'mse_ex')} | {e.sum():+d} [{np.quantile(t, .05):.0f}, {np.quantile(t, .95):.0f}] | {pair((e > 0).sum(), (e < 0).sum())} | {pair((y < .95 * x).sum(), (y > 1.05 * x).sum())} |")
+    print("\n| form | n | " + " | ".join(f"{m}: exact, MSE in, MAE in (capped means)" for m in N) + " |\n|" + "---|" * (len(N) + 2))
+    for g, fs in GROUPS.items():
+        I = [i for i, s in enumerate(S) if F[N[0]][s]["form"] in fs]; print(f"| {g} | {len(I)} | " + " | ".join(f"{sum(ex(F[m][S[i]]) for i in I)}, {cap(F[m], 'mse_in')[I].mean():.4f}, {cap(F[m], 'mae_in')[I].mean():.3f}" for m in N) + " |")
 def cls(r):  # failure class of a graph-model run; truth and pick scored by the same model under the reported noise family
     if ex(r): return "exact"
     if r["status"] != "ok" or late(r): return "unfinished"

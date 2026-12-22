@@ -1,0 +1,592 @@
+{"kind": "core", "i": 0, "nm": "prod2", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1872.39, "secs": 0.57, "top": "mul(sq(x1), sq(x5))"}
+{"kind": "core", "i": 0, "nm": "prod2", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 43, "has": true, "lp": 1883.98, "secs": 0.57, "top": "mul(sq(x1), sq(x5))"}
+{"kind": "core", "i": 0, "nm": "prod2", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": 30, "has": true, "lp": 1883.98, "secs": 0.97, "top": "mul(add(c*x3, x1), x5)"}
+{"kind": "core", "i": 0, "nm": "prod2", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1883.98, "secs": 0.83, "top": "mul(x1, x5)"}
+{"kind": "core", "i": 1, "nm": "prod3", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": 26, "has": true, "lp": 2925.34, "secs": 0.47, "top": "mul(ln((c + mul(x1, x8))), sqrt(x4))"}
+{"kind": "core", "i": 1, "nm": "prod3", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 21, "has": true, "lp": 2925.34, "secs": 0.51, "top": "mul(ln((c + mul(x1, x8))), sqrt(x4))"}
+{"kind": "core", "i": 1, "nm": "prod3", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 2925.34, "secs": 1.23, "top": "mul(mul(x1, x4), x8)"}
+{"kind": "core", "i": 1, "nm": "prod3", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2925.34, "secs": 0.78, "top": "mul(mul(x1, x4), x8)"}
+{"kind": "core", "i": 10, "nm": "quad2", "p": 2, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 168.78, "secs": 0.45, "top": "mul(add(c*x1, sin(c*x2)), exp(x1))"}
+{"kind": "core", "i": 10, "nm": "quad2", "p": 2, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 168.78, "secs": 0.45, "top": "mul(add(add(c*x2, x1), x1), exp(x1))"}
+{"kind": "core", "i": 10, "nm": "quad2", "p": 2, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 137.11, "secs": 0.36, "top": "ln((c + add(exp(c*x2), x1)))"}
+{"kind": "core", "i": 10, "nm": "quad2", "p": 2, "N": 200, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 137.11, "secs": 0.3, "top": "ln((c + add(exp(c*x2), x1)))"}
+{"kind": "core", "i": 100, "nm": "quad2", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 31, "has": true, "lp": 35.96, "secs": 1.25, "top": "div(sin(x44), x30)"}
+{"kind": "core", "i": 100, "nm": "quad2", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 4, "has": true, "lp": 35.96, "secs": 0.84, "top": "div(sin(x44), x30)"}
+{"kind": "core", "i": 100, "nm": "quad2", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 21, "has": true, "lp": 35.96, "secs": 4.09, "top": "mul(ln(x44), sqrt(x30))"}
+{"kind": "core", "i": 100, "nm": "quad2", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 3, "has": true, "lp": 35.96, "secs": 4.47, "top": "mul(ln(x44), sqrt(x30))"}
+{"kind": "core", "i": 101, "nm": "quad3", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 3, "has": true, "lp": 493.15, "secs": 0.64, "top": "mul(sin(x33), sin(x40))"}
+{"kind": "core", "i": 101, "nm": "quad3", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 469.71, "secs": 0.38, "top": "mul(x33, x40)"}
+{"kind": "core", "i": 101, "nm": "quad3", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 3, "has": true, "lp": 436.05, "secs": 1.45, "top": "mul(sin(x40), x33)"}
+{"kind": "core", "i": 101, "nm": "quad3", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 469.71, "secs": 1.45, "top": "mul(x33, x40)"}
+{"kind": "core", "i": 102, "nm": "quad4", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -7.67, "secs": 1.42, "top": "div(mul(x24, x33), x9)"}
+{"kind": "core", "i": 102, "nm": "quad4", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": -0.36, "secs": 1.18, "top": "x24"}
+{"kind": "core", "i": 102, "nm": "quad4", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -7.67, "secs": 0.82, "top": "div(mul(x24, x33), x9)"}
+{"kind": "core", "i": 102, "nm": "quad4", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -0.36, "secs": 0.95, "top": "x24"}
+{"kind": "core", "i": 103, "nm": "quad5", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 19, "has": true, "lp": 86.63, "secs": 0.51, "top": "mul(cos(x31), sq(x16))"}
+{"kind": "core", "i": 103, "nm": "quad5", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 86.63, "secs": 0.37, "top": "exp(x16)"}
+{"kind": "core", "i": 103, "nm": "quad5", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 23, "has": true, "lp": 86.63, "secs": 0.66, "top": "mul(mul(sq(x10), x16), x42)"}
+{"kind": "core", "i": 103, "nm": "quad5", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": 86.63, "secs": 1.81, "top": "exp(x16)"}
+{"kind": "core", "i": 104, "nm": "sparsequad", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 294.65, "secs": 0.64, "top": "sq(sq(x47))"}
+{"kind": "core", "i": 104, "nm": "sparsequad", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 294.65, "secs": 0.44, "top": "sq(x47)"}
+{"kind": "core", "i": 104, "nm": "sparsequad", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 3, "has": true, "lp": 294.65, "secs": 1.83, "top": "sq(sq(x47))"}
+{"kind": "core", "i": 104, "nm": "sparsequad", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": 294.65, "secs": 1.65, "top": "sq(sq(x47))"}
+{"kind": "core", "i": 105, "nm": "inter1", "p": 7, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 36.65, "secs": 0.52, "top": "div(x7, (c + add(c*x4, x3)))"}
+{"kind": "core", "i": 105, "nm": "inter1", "p": 7, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 48.33, "secs": 0.29, "top": "mul(x4, x7)"}
+{"kind": "core", "i": 105, "nm": "inter1", "p": 7, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 32.63, "secs": 0.42, "top": "mul(cos(c*x7), exp(x4))"}
+{"kind": "core", "i": 105, "nm": "inter1", "p": 7, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 48.33, "secs": 0.32, "top": "mul(x4, x7)"}
+{"kind": "core", "i": 106, "nm": "inter2", "p": 6, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -8.6, "secs": 0.28, "top": "mul(sin(x2), sub(x1, x5))"}
+{"kind": "core", "i": 106, "nm": "inter2", "p": 6, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": -0.09, "secs": 0.33, "top": "mul(x1, x2)"}
+{"kind": "core", "i": 106, "nm": "inter2", "p": 6, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -11.31, "secs": 0.26, "top": "mul(ln((c + add(c*x1, x5))), x2)"}
+{"kind": "core", "i": 106, "nm": "inter2", "p": 6, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": -0.09, "secs": 0.06, "top": "mul(x1, x2)"}
+{"kind": "core", "i": 107, "nm": "inter3", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 5, "has": true, "lp": 2166.86, "secs": 1.3, "top": "mul(mul(x4, x5), x42)"}
+{"kind": "core", "i": 107, "nm": "inter3", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 2166.86, "secs": 1.57, "top": "mul(mul(x4, x5), x42)"}
+{"kind": "core", "i": 107, "nm": "inter3", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 4, "has": true, "lp": 2166.86, "secs": 4.46, "top": "mul(mul(x4, x5), sq(x42))"}
+{"kind": "core", "i": 107, "nm": "inter3", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 2166.86, "secs": 4.47, "top": "mul(mul(x4, x5), sq(x42))"}
+{"kind": "core", "i": 11, "nm": "quad3", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 8.7, "secs": 0.06, "top": "mul(add(c*x7, x5), cube(x9))"}
+{"kind": "core", "i": 11, "nm": "quad3", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 14.23, "secs": 0.15, "top": "mul(x7, x9)"}
+{"kind": "core", "i": 11, "nm": "quad3", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 8.7, "secs": 0.27, "top": "mul(ln((c + add(x5, x9))), x7)"}
+{"kind": "core", "i": 11, "nm": "quad3", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": 14.23, "secs": 0.21, "top": "mul(add(x5, x9), x7)"}
+{"kind": "core", "i": 12, "nm": "quad4", "p": 4, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -27.91, "secs": 3.29, "top": "div(cos(x2), (c + sub(ln(x1), cos(c*x4))))"}
+{"kind": "core", "i": 12, "nm": "quad4", "p": 4, "N": 50, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": -6.25, "secs": 2.82, "top": "exp(x3)"}
+{"kind": "core", "i": 12, "nm": "quad4", "p": 4, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -27.29, "secs": 2.56, "top": "div(cos(x2), (c + add(sin(x4), sqrt(x1))))"}
+{"kind": "core", "i": 12, "nm": "quad4", "p": 4, "N": 50, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": -6.25, "secs": 3.42, "top": "exp(x3)"}
+{"kind": "core", "i": 13, "nm": "quad5", "p": 5, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -9.57, "secs": 0.12, "top": "div(x5, (c + sub(x1, x4)))"}
+{"kind": "core", "i": 13, "nm": "quad5", "p": 5, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": -0.26, "secs": 0.21, "top": "mul(x4, x5)"}
+{"kind": "core", "i": 13, "nm": "quad5", "p": 5, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -10.96, "secs": 0.23, "top": "mul(ln((c + sub(x1, x5))), sq(x4))"}
+{"kind": "core", "i": 13, "nm": "quad5", "p": 5, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": -1.01, "secs": 0.24, "top": "mul(x4, x5)"}
+{"kind": "core", "i": 14, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 471.53, "secs": 0.29, "top": "mul(ln((c + mul(x1, x10))), sqrt(x4))"}
+{"kind": "core", "i": 14, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 15, "has": true, "lp": 469.35, "secs": 0.3, "top": "mul(add(x1, x10), sqrt(x4))"}
+{"kind": "core", "i": 14, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 470.56, "secs": 0.45, "top": "div(exp(x4), (c + add(x1, x10)))"}
+{"kind": "core", "i": 14, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 58, "has": true, "lp": 469.35, "secs": 0.48, "top": "mul(ln(add(x1, x10)), sqrt(x4))"}
+{"kind": "core", "i": 15, "nm": "inter1", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 995.1, "secs": 0.7, "top": "mul(x17, x24)"}
+{"kind": "core", "i": 15, "nm": "inter1", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 995.1, "secs": 1.0, "top": "mul(x17, x24)"}
+{"kind": "core", "i": 15, "nm": "inter1", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 995.1, "secs": 3.61, "top": "mul(x17, x24)"}
+{"kind": "core", "i": 15, "nm": "inter1", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 995.1, "secs": 4.59, "top": "mul(x17, x24)"}
+{"kind": "core", "i": 16, "nm": "inter2", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 3.63, "secs": 0.19, "top": "div(sin(x3), (c + sub(x6, x9)))"}
+{"kind": "core", "i": 16, "nm": "inter2", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 3.63, "secs": 0.1, "top": "div(x3, (c + sub(x6, x9)))"}
+{"kind": "core", "i": 16, "nm": "inter2", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 3.02, "secs": 0.38, "top": "mul(add(c*x3, x9), sin(x6))"}
+{"kind": "core", "i": 16, "nm": "inter2", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": 2.14, "secs": 0.4, "top": "exp(x10)"}
+{"kind": "core", "i": 17, "nm": "inter3", "p": 5, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1397.61, "secs": 0.22, "top": "mul(add(c*x1, x3), x2)"}
+{"kind": "core", "i": 17, "nm": "inter3", "p": 5, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 1397.61, "secs": 0.27, "top": "mul(add(c*x1, x3), x2)"}
+{"kind": "core", "i": 17, "nm": "inter3", "p": 5, "N": 1000, "pj": "lin", "bit": 0, "rank": 54, "has": true, "lp": 1397.61, "secs": 0.29, "top": "mul(ln((c + add(c*x1, x3))), x2)"}
+{"kind": "core", "i": 17, "nm": "inter3", "p": 5, "N": 1000, "pj": "lin", "bit": 1, "rank": 3, "has": true, "lp": 1371.02, "secs": 0.27, "top": "mul(add(x1, x3), x2)"}
+{"kind": "core", "i": 18, "nm": "prod2", "p": 4, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 307.87, "secs": 3.19, "top": "mul(ln((c + add(exp(x1), c*x4))), x3)"}
+{"kind": "core", "i": 18, "nm": "prod2", "p": 4, "N": 200, "pj": "fit", "bit": 1, "rank": 51, "has": true, "lp": 326.25, "secs": 1.65, "top": "mul(ln((c + add(exp(x1), c*x4))), x3)"}
+{"kind": "core", "i": 18, "nm": "prod2", "p": 4, "N": 200, "pj": "lin", "bit": 0, "rank": 52, "has": true, "lp": 326.25, "secs": 1.83, "top": "mul(ln((c + div(exp(c*x1), exp(x1)))), x3)"}
+{"kind": "core", "i": 18, "nm": "prod2", "p": 4, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 326.25, "secs": 2.19, "top": "mul(x1, x3)"}
+{"kind": "core", "i": 19, "nm": "prod3", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 43.71, "secs": 0.1, "top": "mul(mul(x3, x6), x10)"}
+{"kind": "core", "i": 19, "nm": "prod3", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 43.71, "secs": 0.13, "top": "mul(mul(x3, x6), x10)"}
+{"kind": "core", "i": 19, "nm": "prod3", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 43.71, "secs": 0.27, "top": "mul(mul(x3, x6), x10)"}
+{"kind": "core", "i": 19, "nm": "prod3", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 43.71, "secs": 0.25, "top": "mul(mul(x3, x6), x10)"}
+{"kind": "core", "i": 2, "nm": "ratio", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 784.12, "secs": 0.96, "top": "div(x44, x39)"}
+{"kind": "core", "i": 2, "nm": "ratio", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 784.12, "secs": 1.14, "top": "div(x44, x39)"}
+{"kind": "core", "i": 2, "nm": "ratio", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 784.12, "secs": 5.32, "top": "div(x44, x39)"}
+{"kind": "core", "i": 2, "nm": "ratio", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 784.12, "secs": 5.0, "top": "div(x44, x39)"}
+{"kind": "core", "i": 20, "nm": "ratio", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": 56, "has": true, "lp": 472.8, "secs": 0.37, "top": "inv((c + div(x6, x7)))"}
+{"kind": "core", "i": 20, "nm": "ratio", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": 38, "has": true, "lp": 472.8, "secs": 0.47, "top": "inv((c + div(x6, x7)))"}
+{"kind": "core", "i": 20, "nm": "ratio", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": 3, "has": true, "lp": 472.8, "secs": 0.65, "top": "div(add(c*x7, x6), x6)"}
+{"kind": "core", "i": 20, "nm": "ratio", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 472.8, "secs": 0.68, "top": "div(x7, x6)"}
+{"kind": "core", "i": 21, "nm": "ratio3", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 83.5, "secs": 0.17, "top": "div(x10, (c + div(x8, x4)))"}
+{"kind": "core", "i": 21, "nm": "ratio3", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 83.5, "secs": 0.29, "top": "div(x10, (c + div(x8, x4)))"}
+{"kind": "core", "i": 21, "nm": "ratio3", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": 24, "has": true, "lp": 5.28, "secs": 0.5, "top": "div(x9, (c + sub(x4, x6)))"}
+{"kind": "core", "i": 21, "nm": "ratio3", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 5, "has": true, "lp": 6.65, "secs": 0.59, "top": "div(mul(sq(x6), x9), x4)"}
+{"kind": "core", "i": 22, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 9252.81, "secs": 1.06, "top": "div(mul(x43, x10), sq(x35))"}
+{"kind": "core", "i": 22, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 9252.81, "secs": 0.89, "top": "div(mul(x43, x10), sq(x35))"}
+{"kind": "core", "i": 22, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 9252.81, "secs": 4.36, "top": "div(mul(x43, x10), sq(x35))"}
+{"kind": "core", "i": 22, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 9252.81, "secs": 3.77, "top": "div(mul(x43, x10), sq(x35))"}
+{"kind": "core", "i": 23, "nm": "square", "p": 2, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 3079.06, "secs": 0.37, "top": "mul(sq(x2), sub(sin(x2), exp(c*x1)))"}
+{"kind": "core", "i": 23, "nm": "square", "p": 2, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 3089.77, "secs": 0.46, "top": "mul(cos(x2), sub(x2, exp(c*x1)))"}
+{"kind": "core", "i": 23, "nm": "square", "p": 2, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 3081.3, "secs": 0.6, "top": "mul(ln((c + mul(cos(c*x1), exp(x2)))), sq(x2))"}
+{"kind": "core", "i": 23, "nm": "square", "p": 2, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 3103.8, "secs": 0.51, "top": "sq(x2)"}
+{"kind": "core", "i": 24, "nm": "cube", "p": 3, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 6.64, "secs": 2.26, "top": "mul(ln(sub(exp(c*x1), sin(c*x2))), sqrt(x3))"}
+{"kind": "core", "i": 24, "nm": "cube", "p": 3, "N": 200, "pj": "fit", "bit": 1, "rank": 3, "has": true, "lp": 21.19, "secs": 2.42, "top": "sq(x2)"}
+{"kind": "core", "i": 24, "nm": "cube", "p": 3, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 6.64, "secs": 1.35, "top": "mul(ln(sub(exp(c*x1), sin(c*x2))), sqrt(x3))"}
+{"kind": "core", "i": 24, "nm": "cube", "p": 3, "N": 200, "pj": "lin", "bit": 1, "rank": 3, "has": true, "lp": 21.19, "secs": 1.41, "top": "sq(x2)"}
+{"kind": "core", "i": 25, "nm": "poly2", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 631.15, "secs": 0.42, "top": "mul(ln((c + div(x3, x8))), sin(x4))"}
+{"kind": "core", "i": 25, "nm": "poly2", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 649.62, "secs": 0.37, "top": "sq(x4)"}
+{"kind": "core", "i": 25, "nm": "poly2", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 631.15, "secs": 0.59, "top": "div(sin(x4), (c + sub(x1, x3)))"}
+{"kind": "core", "i": 25, "nm": "poly2", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 649.62, "secs": 0.66, "top": "sq(x4)"}
+{"kind": "core", "i": 26, "nm": "poly3", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -27.2, "secs": 0.3, "top": "mul(cube(x8), ln((c + div(x2, x5))))"}
+{"kind": "core", "i": 26, "nm": "poly3", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": 48, "has": true, "lp": -2.89, "secs": 0.27, "top": "mul(x5, x8)"}
+{"kind": "core", "i": 26, "nm": "poly3", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -23.82, "secs": 0.55, "top": "mul(cube(x8), ln((c + div(x2, x5))))"}
+{"kind": "core", "i": 26, "nm": "poly3", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -2.92, "secs": 0.56, "top": "mul(x2, x8)"}
+{"kind": "core", "i": 27, "nm": "poly4", "p": 4, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -21.45, "secs": 4.05, "top": "mul(div(cos(c*x1), sq(x3)), sqrt(x4))"}
+{"kind": "core", "i": 27, "nm": "poly4", "p": 4, "N": 200, "pj": "fit", "bit": 1, "rank": 20, "has": true, "lp": -8.73, "secs": 5.05, "top": "x1"}
+{"kind": "core", "i": 27, "nm": "poly4", "p": 4, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -21.45, "secs": 5.72, "top": "mul(div(cos(c*x1), sq(x3)), sqrt(x4))"}
+{"kind": "core", "i": 27, "nm": "poly4", "p": 4, "N": 200, "pj": "lin", "bit": 1, "rank": 20, "has": true, "lp": -8.73, "secs": 5.53, "top": "x1"}
+{"kind": "core", "i": 28, "nm": "quad2", "p": 4, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 9777.64, "secs": 3.23, "top": "inv((c + add(exp(c*x4), neg(x2))))"}
+{"kind": "core", "i": 28, "nm": "quad2", "p": 4, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 9777.64, "secs": 2.53, "top": "inv((c + add(exp(c*x4), neg(x2))))"}
+{"kind": "core", "i": 28, "nm": "quad2", "p": 4, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 9777.64, "secs": 2.18, "top": "inv((c + add(exp(c*x4), neg(x2))))"}
+{"kind": "core", "i": 28, "nm": "quad2", "p": 4, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 9777.64, "secs": 2.14, "top": "inv((c + add(exp(c*x4), neg(x2))))"}
+{"kind": "core", "i": 29, "nm": "quad3", "p": 5, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 319.47, "secs": 0.16, "top": "mul(exp(x4), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 29, "nm": "quad3", "p": 5, "N": 1000, "pj": "fit", "bit": 1, "rank": 47, "has": true, "lp": 319.47, "secs": 0.23, "top": "mul(exp(x4), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 29, "nm": "quad3", "p": 5, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 319.47, "secs": 0.02, "top": "mul(exp(x4), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 29, "nm": "quad3", "p": 5, "N": 1000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 319.47, "secs": 0.11, "top": "mul(exp(x4), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 3, "nm": "ratio3", "p": 3, "N": 1000, "pj": "fit", "bit": 0, "rank": 11, "has": true, "lp": 802.01, "secs": 3.36, "top": "div(x2, (c + div(add(c*x3, x1), x3)))"}
+{"kind": "core", "i": 3, "nm": "ratio3", "p": 3, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 802.01, "secs": 1.47, "top": "div(mul(x2, x3), x1)"}
+{"kind": "core", "i": 3, "nm": "ratio3", "p": 3, "N": 1000, "pj": "lin", "bit": 0, "rank": 44, "has": true, "lp": 802.01, "secs": 2.0, "top": "div(x3, (c + ln(div(x1, x2))))"}
+{"kind": "core", "i": 3, "nm": "ratio3", "p": 3, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 802.01, "secs": 1.42, "top": "div(mul(x2, x3), x1)"}
+{"kind": "core", "i": 30, "nm": "quad4", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1532.15, "secs": 0.55, "top": "mul(ln((c + add(x5, x6))), sqrt(x2))"}
+{"kind": "core", "i": 30, "nm": "quad4", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 1523.69, "secs": 0.58, "top": "mul(ln(add(x5, x6)), sqrt(x2))"}
+{"kind": "core", "i": 30, "nm": "quad4", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 1523.69, "secs": 0.63, "top": "mul(ln((c + add(x5, x6))), sqrt(x2))"}
+{"kind": "core", "i": 30, "nm": "quad4", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 1523.69, "secs": 0.47, "top": "mul(ln(add(x5, x6)), sqrt(x2))"}
+{"kind": "core", "i": 31, "nm": "quad5", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 188.04, "secs": 0.52, "top": "mul(exp(x5), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 31, "nm": "quad5", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 30, "has": true, "lp": 188.04, "secs": 0.4, "top": "mul(exp(x5), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 31, "nm": "quad5", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 188.04, "secs": 0.45, "top": "mul(exp(x5), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 31, "nm": "quad5", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 32, "has": true, "lp": 188.04, "secs": 0.44, "top": "mul(exp(x5), ln((c + add(x2, x3))))"}
+{"kind": "core", "i": 32, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 587.44, "secs": 0.33, "top": "mul(add(c*x4, x2), sqrt(x3))"}
+{"kind": "core", "i": 32, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 587.44, "secs": 0.27, "top": "mul(add(c*x4, x2), sqrt(x3))"}
+{"kind": "core", "i": 32, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 272.53, "secs": 0.8, "top": "div(sq(x4), (c + add(c*x1, x9)))"}
+{"kind": "core", "i": 32, "nm": "sparsequad", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 3, "has": true, "lp": 444.23, "secs": 0.88, "top": "mul(ln(x4), x1)"}
+{"kind": "core", "i": 33, "nm": "inter1", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 4207.03, "secs": 1.63, "top": "mul(cos(x41), ln(x22))"}
+{"kind": "core", "i": 33, "nm": "inter1", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 4207.03, "secs": 1.26, "top": "mul(x22, x41)"}
+{"kind": "core", "i": 33, "nm": "inter1", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 4207.03, "secs": 5.6, "top": "mul(x22, x41)"}
+{"kind": "core", "i": 33, "nm": "inter1", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 4207.03, "secs": 5.86, "top": "mul(x22, x41)"}
+{"kind": "core", "i": 34, "nm": "inter2", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 66.09, "secs": 0.61, "top": "mul(x33, x9)"}
+{"kind": "core", "i": 34, "nm": "inter2", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 66.09, "secs": 0.55, "top": "mul(x33, x9)"}
+{"kind": "core", "i": 34, "nm": "inter2", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 1, "has": true, "lp": 66.09, "secs": 1.86, "top": "mul(sin(x33), x9)"}
+{"kind": "core", "i": 34, "nm": "inter2", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 66.09, "secs": 2.1, "top": "mul(x33, x9)"}
+{"kind": "core", "i": 35, "nm": "inter3", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 30.84, "secs": 2.25, "top": "mul(x19, x36)"}
+{"kind": "core", "i": 35, "nm": "inter3", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 30.84, "secs": 1.69, "top": "mul(x19, x36)"}
+{"kind": "core", "i": 35, "nm": "inter3", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 30.84, "secs": 5.51, "top": "mul(x19, x36)"}
+{"kind": "core", "i": 35, "nm": "inter3", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 30.84, "secs": 4.41, "top": "mul(x19, x36)"}
+{"kind": "core", "i": 36, "nm": "prod2", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 78.89, "secs": 0.28, "top": "mul(ln((c + exp(x2))), x1)"}
+{"kind": "core", "i": 36, "nm": "prod2", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 78.89, "secs": 0.17, "top": "mul(x1, x2)"}
+{"kind": "core", "i": 36, "nm": "prod2", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": 7, "has": true, "lp": 78.89, "secs": 0.42, "top": "mul(ln((c + exp(c*x1))), x2)"}
+{"kind": "core", "i": 36, "nm": "prod2", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 78.89, "secs": 0.29, "top": "mul(x1, x2)"}
+{"kind": "core", "i": 37, "nm": "prod3", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 14720.88, "secs": 0.5, "top": "mul(mul(x4, x6), x7)"}
+{"kind": "core", "i": 37, "nm": "prod3", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 14720.88, "secs": 0.27, "top": "mul(mul(x4, x6), x7)"}
+{"kind": "core", "i": 37, "nm": "prod3", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 14720.88, "secs": 0.7, "top": "mul(mul(x4, x6), x7)"}
+{"kind": "core", "i": 37, "nm": "prod3", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 14720.88, "secs": 0.84, "top": "mul(mul(x4, x6), x7)"}
+{"kind": "core", "i": 38, "nm": "ratio", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": 3, "has": true, "lp": 473.01, "secs": 0.55, "top": "div(add(c*x4, x5), x5)"}
+{"kind": "core", "i": 38, "nm": "ratio", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 473.01, "secs": 0.42, "top": "div(x4, x5)"}
+{"kind": "core", "i": 38, "nm": "ratio", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": 1, "has": true, "lp": 473.01, "secs": 0.65, "top": "div(add(c*x4, x5), x5)"}
+{"kind": "core", "i": 38, "nm": "ratio", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 473.01, "secs": 0.91, "top": "div(x4, x5)"}
+{"kind": "core", "i": 39, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 233.89, "secs": 1.58, "top": "div(mul(x6, x9), x49)"}
+{"kind": "core", "i": 39, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 233.89, "secs": 1.54, "top": "div(mul(x6, x9), x49)"}
+{"kind": "core", "i": 39, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 233.89, "secs": 3.56, "top": "div(mul(x6, x9), x49)"}
+{"kind": "core", "i": 39, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 233.89, "secs": 4.95, "top": "div(mul(x6, x9), x49)"}
+{"kind": "core", "i": 4, "nm": "ratio3sq", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 185.21, "secs": 1.61, "top": "div(mul(sq(x20), x15), sq(x30))"}
+{"kind": "core", "i": 4, "nm": "ratio3sq", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 185.21, "secs": 0.97, "top": "div(mul(x15, x20), sq(x30))"}
+{"kind": "core", "i": 4, "nm": "ratio3sq", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 185.21, "secs": 3.79, "top": "div(mul(x15, x20), sq(x30))"}
+{"kind": "core", "i": 4, "nm": "ratio3sq", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 185.21, "secs": 3.84, "top": "div(mul(x15, x20), sq(x30))"}
+{"kind": "core", "i": 40, "nm": "ratio3sq", "p": 3, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 6548.78, "secs": 2.52, "top": "div(sqrt(x1), (c + div(x3, sqrt(x2))))"}
+{"kind": "core", "i": 40, "nm": "ratio3sq", "p": 3, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 6548.78, "secs": 1.75, "top": "ln((c + div(add(x1, x2), x3)))"}
+{"kind": "core", "i": 40, "nm": "ratio3sq", "p": 3, "N": 5000, "pj": "lin", "bit": 0, "rank": 17, "has": true, "lp": 7591.39, "secs": 1.84, "top": "div(x1, (c + div(sq(x3), x2)))"}
+{"kind": "core", "i": 40, "nm": "ratio3sq", "p": 3, "N": 5000, "pj": "lin", "bit": 1, "rank": 6, "has": true, "lp": 7591.39, "secs": 1.66, "top": "div(x1, (c + div(sq(x3), x2)))"}
+{"kind": "core", "i": 41, "nm": "square", "p": 1, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 78.86, "secs": 0.16, "top": "ln((c + div(cube(x1), sin(c*x1))))"}
+{"kind": "core", "i": 41, "nm": "square", "p": 1, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 78.86, "secs": 0.15, "top": "ln((c + sq(x1)))"}
+{"kind": "core", "i": 41, "nm": "square", "p": 1, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 74.05, "secs": 0.1, "top": "div(sq(x1), (c + exp(sin(c*x1))))"}
+{"kind": "core", "i": 41, "nm": "square", "p": 1, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 89.26, "secs": 0.17, "top": "sq(x1)"}
+{"kind": "core", "i": 42, "nm": "cube", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 45.87, "secs": 0.46, "top": "cube(x22)"}
+{"kind": "core", "i": 42, "nm": "cube", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 45.87, "secs": 0.21, "top": "cube(x22)"}
+{"kind": "core", "i": 42, "nm": "cube", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 1, "has": true, "lp": 45.87, "secs": 2.13, "top": "mul(cube(x22), sq(x22))"}
+{"kind": "core", "i": 42, "nm": "cube", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 45.87, "secs": 1.66, "top": "cube(x22)"}
+{"kind": "core", "i": 43, "nm": "poly2", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 30, "has": true, "lp": 14.97, "secs": 0.93, "top": "div(sqrt(x47), x47)"}
+{"kind": "core", "i": 43, "nm": "poly2", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 4, "has": true, "lp": 14.97, "secs": 1.06, "top": "ln(x47)"}
+{"kind": "core", "i": 43, "nm": "poly2", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 31, "has": true, "lp": 14.97, "secs": 3.52, "top": "mul(sin(x47), sqrt(x30))"}
+{"kind": "core", "i": 43, "nm": "poly2", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 4, "has": true, "lp": 14.97, "secs": 4.05, "top": "ln(x47)"}
+{"kind": "core", "i": 44, "nm": "poly3", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 5759.82, "secs": 0.2, "top": "mul(exp(x7), ln((c + sin(c*x7))))"}
+{"kind": "core", "i": 44, "nm": "poly3", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 5759.82, "secs": 0.28, "top": "mul(exp(x7), ln((c + sin(c*x7))))"}
+{"kind": "core", "i": 44, "nm": "poly3", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 5759.82, "secs": 0.46, "top": "div(x7, (c + sin(c*x7)))"}
+{"kind": "core", "i": 44, "nm": "poly3", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 5759.82, "secs": 0.3, "top": "exp(c*x7)"}
+{"kind": "core", "i": 45, "nm": "poly4", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -15.15, "secs": 1.0, "top": "mul(ln(x46), sin(x2))"}
+{"kind": "core", "i": 45, "nm": "poly4", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 55, "has": true, "lp": -3.14, "secs": 0.81, "top": "x46"}
+{"kind": "core", "i": 45, "nm": "poly4", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -15.15, "secs": 0.77, "top": "mul(ln(x46), sin(x2))"}
+{"kind": "core", "i": 45, "nm": "poly4", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 55, "has": true, "lp": -3.14, "secs": 1.01, "top": "x46"}
+{"kind": "core", "i": 46, "nm": "quad2", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": 57, "has": true, "lp": 4.69, "secs": 0.52, "top": "mul(sqrt(x13), sqrt(x23))"}
+{"kind": "core", "i": 46, "nm": "quad2", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 5, "has": true, "lp": 4.69, "secs": 0.72, "top": "mul(sqrt(x13), sqrt(x23))"}
+{"kind": "core", "i": 46, "nm": "quad2", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": 57, "has": true, "lp": 4.69, "secs": 0.75, "top": "mul(sqrt(x13), sqrt(x23))"}
+{"kind": "core", "i": 46, "nm": "quad2", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 5, "has": true, "lp": 4.69, "secs": 0.58, "top": "mul(sqrt(x13), sqrt(x23))"}
+{"kind": "core", "i": 47, "nm": "quad3", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 60.35, "secs": 0.38, "top": "div(sin(x3), (c + div(x7, x10)))"}
+{"kind": "core", "i": 47, "nm": "quad3", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 60.35, "secs": 0.27, "top": "div(sin(x3), (c + exp(x7)))"}
+{"kind": "core", "i": 47, "nm": "quad3", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 44.82, "secs": 0.33, "top": "div(sqrt(x7), (c + div(x3, x10)))"}
+{"kind": "core", "i": 47, "nm": "quad3", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 44.82, "secs": 0.61, "top": "div(sqrt(x7), (c + div(x3, x10)))"}
+{"kind": "core", "i": 48, "nm": "quad4", "p": 4, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1238.74, "secs": 6.82, "top": "mul(add(div(x3, x1), c*x4), sin(x2))"}
+{"kind": "core", "i": 48, "nm": "quad4", "p": 4, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 1026.32, "secs": 4.24, "top": "mul(add(div(x3, x1), c*x4), sin(x2))"}
+{"kind": "core", "i": 48, "nm": "quad4", "p": 4, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 1238.74, "secs": 2.92, "top": "div(sqrt(x4), (c + add(div(x3, x1), x2)))"}
+{"kind": "core", "i": 48, "nm": "quad4", "p": 4, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 1238.74, "secs": 3.12, "top": "mul(ln(add(mul(x1, x4), x2)), sqrt(x3))"}
+{"kind": "core", "i": 49, "nm": "quad5", "p": 5, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -7.03, "secs": 0.05, "top": "div(cos(x3), (c + add(c*x4, x1)))"}
+{"kind": "core", "i": 49, "nm": "quad5", "p": 5, "N": 50, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": -0.33, "secs": 0.04, "top": "x4"}
+{"kind": "core", "i": 49, "nm": "quad5", "p": 5, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -8.28, "secs": 0.14, "top": "div(cos(x3), (c + exp(x4)))"}
+{"kind": "core", "i": 49, "nm": "quad5", "p": 5, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": -0.33, "secs": 0.14, "top": "sq(x3)"}
+{"kind": "core", "i": 5, "nm": "square", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 77.49, "secs": 0.37, "top": "div(ln((c + sin(x5))), x5)"}
+{"kind": "core", "i": 5, "nm": "square", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 77.49, "secs": 0.25, "top": "ln((c + sqrt(x5)))"}
+{"kind": "core", "i": 5, "nm": "square", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 68.77, "secs": 0.42, "top": "mul(cube(x5), ln((c + div(x3, x6))))"}
+{"kind": "core", "i": 5, "nm": "square", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 86.22, "secs": 0.63, "top": "cube(x5)"}
+{"kind": "core", "i": 50, "nm": "sparsequad", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": 12, "has": true, "lp": -0.13, "secs": 0.27, "top": "mul(cos(x12), sq(x28))"}
+{"kind": "core", "i": 50, "nm": "sparsequad", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": -0.13, "secs": 0.11, "top": "sq(x28)"}
+{"kind": "core", "i": 50, "nm": "sparsequad", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": 12, "has": true, "lp": -0.13, "secs": 0.12, "top": "mul(cos(x12), sq(x28))"}
+{"kind": "core", "i": 50, "nm": "sparsequad", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": -0.13, "secs": 0.18, "top": "sq(x28)"}
+{"kind": "core", "i": 51, "nm": "inter1", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 6536.26, "secs": 0.37, "top": "inv((c + add(x3, x10)))"}
+{"kind": "core", "i": 51, "nm": "inter1", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 6536.26, "secs": 0.26, "top": "add(x3, x10)"}
+{"kind": "core", "i": 51, "nm": "inter1", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 6178.82, "secs": 0.56, "top": "mul(add(c*x4, x1), sqrt(x10))"}
+{"kind": "core", "i": 51, "nm": "inter1", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1196.92, "secs": 0.68, "top": "mul(x4, x10)"}
+{"kind": "core", "i": 52, "nm": "inter2", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 8434.38, "secs": 0.29, "top": "mul(ln((c + add(x6, x9))), x4)"}
+{"kind": "core", "i": 52, "nm": "inter2", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 8434.38, "secs": 0.49, "top": "mul(ln((c + add(x6, x9))), x4)"}
+{"kind": "core", "i": 52, "nm": "inter2", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 8434.38, "secs": 0.56, "top": "mul(add(x6, x9), x4)"}
+{"kind": "core", "i": 52, "nm": "inter2", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": 47, "has": true, "lp": 8434.38, "secs": 0.53, "top": "mul(add(x6, x9), x4)"}
+{"kind": "core", "i": 53, "nm": "inter3", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 5, "has": true, "lp": 383.03, "secs": 1.1, "top": "div(mul(sq(x21), sq(x31)), x16)"}
+{"kind": "core", "i": 53, "nm": "inter3", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 4, "has": true, "lp": 383.03, "secs": 0.93, "top": "div(mul(sq(x21), sq(x31)), x16)"}
+{"kind": "core", "i": 53, "nm": "inter3", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 3, "has": true, "lp": 383.03, "secs": 3.49, "top": "div(mul(sq(x21), x31), x16)"}
+{"kind": "core", "i": 53, "nm": "inter3", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 383.03, "secs": 3.62, "top": "div(mul(sq(x21), x31), x16)"}
+{"kind": "core", "i": 54, "nm": "prod2", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -18.36, "secs": 0.77, "top": "div(x36, mul(sq(x49), x19))"}
+{"kind": "core", "i": 54, "nm": "prod2", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": -4.93, "secs": 0.59, "top": "x36"}
+{"kind": "core", "i": 54, "nm": "prod2", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -18.36, "secs": 0.52, "top": "div(x36, mul(sq(x49), x19))"}
+{"kind": "core", "i": 54, "nm": "prod2", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -4.93, "secs": 0.61, "top": "x36"}
+{"kind": "core", "i": 55, "nm": "prod3", "p": 3, "N": 1000, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 2304.93, "secs": 1.97, "top": "mul(ln((c + exp(mul(x1, x3)))), x2)"}
+{"kind": "core", "i": 55, "nm": "prod3", "p": 3, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 2304.93, "secs": 2.05, "top": "mul(mul(x1, x2), x3)"}
+{"kind": "core", "i": 55, "nm": "prod3", "p": 3, "N": 1000, "pj": "lin", "bit": 0, "rank": 1, "has": true, "lp": 2304.93, "secs": 1.17, "top": "mul(ln((c + exp(mul(x1, x3)))), x2)"}
+{"kind": "core", "i": 55, "nm": "prod3", "p": 3, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2304.93, "secs": 1.06, "top": "mul(mul(x1, x2), x3)"}
+{"kind": "core", "i": 56, "nm": "ratio", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -14.16, "secs": 0.18, "top": "mul(ln((c + add(x4, x8))), sin(x5))"}
+{"kind": "core", "i": 56, "nm": "ratio", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": -0.83, "secs": 0.27, "top": "x6"}
+{"kind": "core", "i": 56, "nm": "ratio", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -14.91, "secs": 0.13, "top": "div(ln(x5), (c + mul(x8, x10)))"}
+{"kind": "core", "i": 56, "nm": "ratio", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -0.83, "secs": 0.35, "top": "ln(x5)"}
+{"kind": "core", "i": 57, "nm": "ratio3", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 1662.97, "secs": 1.35, "top": "div(mul(x25, x26), x46)"}
+{"kind": "core", "i": 57, "nm": "ratio3", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 1662.97, "secs": 1.14, "top": "div(mul(x25, x26), x46)"}
+{"kind": "core", "i": 57, "nm": "ratio3", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 1662.97, "secs": 4.07, "top": "div(mul(x25, x26), x46)"}
+{"kind": "core", "i": 57, "nm": "ratio3", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1662.97, "secs": 5.99, "top": "div(mul(x25, x26), x46)"}
+{"kind": "core", "i": 58, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 1010.42, "secs": 1.98, "top": "div(mul(x32, x37), sq(x2))"}
+{"kind": "core", "i": 58, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 1010.42, "secs": 2.22, "top": "div(mul(x32, x37), sq(x2))"}
+{"kind": "core", "i": 58, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 1010.42, "secs": 4.89, "top": "div(mul(x32, x37), sq(x2))"}
+{"kind": "core", "i": 58, "nm": "ratio3sq", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1010.42, "secs": 4.59, "top": "div(mul(x32, x37), sq(x2))"}
+{"kind": "core", "i": 59, "nm": "square", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 1843.48, "secs": 0.38, "top": "cos(x9)"}
+{"kind": "core", "i": 59, "nm": "square", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 1843.48, "secs": 0.29, "top": "cos(x9)"}
+{"kind": "core", "i": 59, "nm": "square", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 1843.48, "secs": 1.56, "top": "sq(x9)"}
+{"kind": "core", "i": 59, "nm": "square", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1843.48, "secs": 1.52, "top": "sq(x9)"}
+{"kind": "core", "i": 6, "nm": "cube", "p": 1, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 4034.07, "secs": 0.22, "top": "div(cube(x1), (c + div(sin(c*x1), cos(x1))))"}
+{"kind": "core", "i": 6, "nm": "cube", "p": 1, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 4052.33, "secs": 0.1, "top": "cube(x1)"}
+{"kind": "core", "i": 6, "nm": "cube", "p": 1, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 4030.15, "secs": 0.11, "top": "div(cube(x1), (c + div(sin(c*x1), cos(x1))))"}
+{"kind": "core", "i": 6, "nm": "cube", "p": 1, "N": 5000, "pj": "lin", "bit": 1, "rank": 1, "has": true, "lp": 4052.33, "secs": 0.14, "top": "sin(x1)"}
+{"kind": "core", "i": 60, "nm": "cube", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 2, "has": true, "lp": 417.42, "secs": 0.95, "top": "mul(sq(x7), sqrt(x7))"}
+{"kind": "core", "i": 60, "nm": "cube", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 3, "has": true, "lp": 417.42, "secs": 0.74, "top": "exp(x7)"}
+{"kind": "core", "i": 60, "nm": "cube", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 23, "has": true, "lp": 417.42, "secs": 3.68, "top": "mul(cube(x7), sqrt(x47))"}
+{"kind": "core", "i": 60, "nm": "cube", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 417.42, "secs": 4.04, "top": "exp(x7)"}
+{"kind": "core", "i": 61, "nm": "poly2", "p": 2, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 276.48, "secs": 0.49, "top": "inv((c + add(c*x1, x2)))"}
+{"kind": "core", "i": 61, "nm": "poly2", "p": 2, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 276.48, "secs": 0.3, "top": "inv((c + add(c*x1, x2)))"}
+{"kind": "core", "i": 61, "nm": "poly2", "p": 2, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 114.6, "secs": 0.44, "top": "mul(ln((c + mul(exp(c*x1), x2))), sq(x2))"}
+{"kind": "core", "i": 61, "nm": "poly2", "p": 2, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 282.54, "secs": 0.54, "top": "sq(x2)"}
+{"kind": "core", "i": 62, "nm": "poly3", "p": 4, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 2402.54, "secs": 1.88, "top": "div(x1, (c + sub(c*x1, add(x2, x3))))"}
+{"kind": "core", "i": 62, "nm": "poly3", "p": 4, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 2402.54, "secs": 2.33, "top": "mul(sub(c*x3, exp(c*x1)), x1)"}
+{"kind": "core", "i": 62, "nm": "poly3", "p": 4, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 2572.72, "secs": 2.22, "top": "mul(ln((c + add(exp(x1), sin(x1)))), x1)"}
+{"kind": "core", "i": 62, "nm": "poly3", "p": 4, "N": 1000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 2572.72, "secs": 2.18, "top": "mul(ln(sin(exp(c*x1))), sq(x1))"}
+{"kind": "core", "i": 63, "nm": "poly4", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 85.96, "secs": 0.29, "top": "mul(exp(x10), sin(c*x10))"}
+{"kind": "core", "i": 63, "nm": "poly4", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": 5, "has": true, "lp": 85.96, "secs": 0.08, "top": "mul(exp(x10), sin(c*x10))"}
+{"kind": "core", "i": 63, "nm": "poly4", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 85.96, "secs": 0.35, "top": "mul(exp(x10), sin(c*x10))"}
+{"kind": "core", "i": 63, "nm": "poly4", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 5, "has": true, "lp": 85.96, "secs": 0.28, "top": "mul(exp(x10), sin(c*x10))"}
+{"kind": "core", "i": 64, "nm": "quad2", "p": 4, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 5710.84, "secs": 3.57, "top": "inv((c + sub(exp(x1), sq(x3))))"}
+{"kind": "core", "i": 64, "nm": "quad2", "p": 4, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 5710.84, "secs": 3.23, "top": "inv((c + sub(exp(x1), sq(x3))))"}
+{"kind": "core", "i": 64, "nm": "quad2", "p": 4, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 5880.65, "secs": 3.48, "top": "mul(ln((c + sub(exp(x1), cos(x3)))), sqrt(x3))"}
+{"kind": "core", "i": 64, "nm": "quad2", "p": 4, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 5880.65, "secs": 4.73, "top": "mul(add(c*x3, sq(x1)), x3)"}
+{"kind": "core", "i": 65, "nm": "quad3", "p": 4, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 12.59, "secs": 3.89, "top": "div(sqrt(x2), (c + sub(c*x3, add(x1, x4))))"}
+{"kind": "core", "i": 65, "nm": "quad3", "p": 4, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 18.71, "secs": 3.22, "top": "mul(mul(x1, x2), x3)"}
+{"kind": "core", "i": 65, "nm": "quad3", "p": 4, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -3.2, "secs": 2.98, "top": "inv(mul((c + add(cos(c*x2), cos(x4))), x3))"}
+{"kind": "core", "i": 65, "nm": "quad3", "p": 4, "N": 50, "pj": "lin", "bit": 1, "rank": 3, "has": true, "lp": 13.94, "secs": 2.29, "top": "ln(x3)"}
+{"kind": "core", "i": 66, "nm": "quad4", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -7.37, "secs": 1.31, "top": "div(sq(x43), mul(sq(x15), sq(x29)))"}
+{"kind": "core", "i": 66, "nm": "quad4", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": -1.34, "secs": 1.02, "top": "x29"}
+{"kind": "core", "i": 66, "nm": "quad4", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -18.39, "secs": 3.45, "top": "div(sq(x43), mul(sq(x15), sq(x29)))"}
+{"kind": "core", "i": 66, "nm": "quad4", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -1.34, "secs": 3.31, "top": "mul(x32, x48)"}
+{"kind": "core", "i": 67, "nm": "quad5", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1.16, "secs": 1.05, "top": "mul(mul(sq(x22), x4), sq(x27))"}
+{"kind": "core", "i": 67, "nm": "quad5", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 4, "has": true, "lp": 3.37, "secs": 1.06, "top": "x4"}
+{"kind": "core", "i": 67, "nm": "quad5", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 1.16, "secs": 3.47, "top": "div(sq(x28), mul(sq(x22), sq(x27)))"}
+{"kind": "core", "i": 67, "nm": "quad5", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 4.53, "secs": 3.57, "top": "mul(x22, x27)"}
+{"kind": "core", "i": 68, "nm": "sparsequad", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 6581.29, "secs": 0.59, "top": "mul(exp(x18), x40)"}
+{"kind": "core", "i": 68, "nm": "sparsequad", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 6581.29, "secs": 0.3, "top": "mul(exp(x18), x40)"}
+{"kind": "core", "i": 68, "nm": "sparsequad", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 6581.29, "secs": 0.5, "top": "mul(x18, x40)"}
+{"kind": "core", "i": 68, "nm": "sparsequad", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 6581.29, "secs": 1.25, "top": "mul(x18, x40)"}
+{"kind": "core", "i": 69, "nm": "inter1", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": 4, "has": true, "lp": 2.23, "secs": 0.17, "top": "mul(mul(sq(x15), x30), x37)"}
+{"kind": "core", "i": 69, "nm": "inter1", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 2.23, "secs": 0.22, "top": "mul(x30, x37)"}
+{"kind": "core", "i": 69, "nm": "inter1", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": 4, "has": true, "lp": 2.23, "secs": 0.16, "top": "mul(mul(sq(x15), x30), x37)"}
+{"kind": "core", "i": 69, "nm": "inter1", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2.23, "secs": 0.23, "top": "mul(x30, x37)"}
+{"kind": "core", "i": 7, "nm": "poly2", "p": 1, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1139.65, "secs": 0.27, "top": "mul(ln((c + sub(sin(c*x1), cos(x1)))), ln(x1))"}
+{"kind": "core", "i": 7, "nm": "poly2", "p": 1, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 1139.65, "secs": 0.15, "top": "ln(x1)"}
+{"kind": "core", "i": 7, "nm": "poly2", "p": 1, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 1122.0, "secs": 0.19, "top": "mul(div(cos(x1), cos(c*x1)), sq(x1))"}
+{"kind": "core", "i": 7, "nm": "poly2", "p": 1, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 1144.55, "secs": 0.13, "top": "sq(x1)"}
+{"kind": "core", "i": 70, "nm": "inter2", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 20.73, "secs": 0.46, "top": "mul(add(c*x10, x9), sq(x1))"}
+{"kind": "core", "i": 70, "nm": "inter2", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 29.69, "secs": 0.54, "top": "mul(sq(x1), x9)"}
+{"kind": "core", "i": 70, "nm": "inter2", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 20.73, "secs": 0.8, "top": "mul(add(c*x10, x9), sq(x1))"}
+{"kind": "core", "i": 70, "nm": "inter2", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 29.69, "secs": 0.73, "top": "mul(x1, x9)"}
+{"kind": "core", "i": 71, "nm": "inter3", "p": 6, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -10.66, "secs": 0.15, "top": "mul(add(c*x2, x1), x6)"}
+{"kind": "core", "i": 71, "nm": "inter3", "p": 6, "N": 50, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": -0.98, "secs": 0.11, "top": "x3"}
+{"kind": "core", "i": 71, "nm": "inter3", "p": 6, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -10.9, "secs": 0.17, "top": "div(x1, (c + add(c*x4, x6)))"}
+{"kind": "core", "i": 71, "nm": "inter3", "p": 6, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": -0.98, "secs": 0.17, "top": "mul(x1, x4)"}
+{"kind": "core", "i": 72, "nm": "prod2", "p": 50, "N": 1000, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 2995.43, "secs": 0.36, "top": "mul(x19, x43)"}
+{"kind": "core", "i": 72, "nm": "prod2", "p": 50, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 2995.43, "secs": 0.3, "top": "mul(x19, x43)"}
+{"kind": "core", "i": 72, "nm": "prod2", "p": 50, "N": 1000, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 2995.43, "secs": 1.54, "top": "mul(x19, x43)"}
+{"kind": "core", "i": 72, "nm": "prod2", "p": 50, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2995.43, "secs": 1.5, "top": "mul(x19, x43)"}
+{"kind": "core", "i": 73, "nm": "prod3", "p": 3, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 2897.43, "secs": 2.62, "top": "ln((c + mul(mul(x2, x3), x1)))"}
+{"kind": "core", "i": 73, "nm": "prod3", "p": 3, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 2897.43, "secs": 2.03, "top": "ln((c + mul(mul(x2, x3), x1)))"}
+{"kind": "core", "i": 73, "nm": "prod3", "p": 3, "N": 1000, "pj": "lin", "bit": 0, "rank": 2, "has": true, "lp": 2936.74, "secs": 1.4, "top": "div(x3, (c + inv(mul(x1, x2))))"}
+{"kind": "core", "i": 73, "nm": "prod3", "p": 3, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2936.74, "secs": 1.81, "top": "mul(mul(x1, x2), x3)"}
+{"kind": "core", "i": 74, "nm": "ratio", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": 2, "has": true, "lp": 22.68, "secs": 1.0, "top": "mul(ln(x9), sqrt(x48))"}
+{"kind": "core", "i": 74, "nm": "ratio", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 2, "has": true, "lp": 22.68, "secs": 0.77, "top": "mul(ln(x9), sqrt(x48))"}
+{"kind": "core", "i": 74, "nm": "ratio", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": 2, "has": true, "lp": 22.68, "secs": 0.79, "top": "mul(ln(x9), sqrt(x48))"}
+{"kind": "core", "i": 74, "nm": "ratio", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 22.68, "secs": 0.96, "top": "mul(ln(x9), sqrt(x48))"}
+{"kind": "core", "i": 75, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 32.87, "secs": 0.79, "top": "div(mul(x12, x49), x38)"}
+{"kind": "core", "i": 75, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 32.87, "secs": 1.09, "top": "div(mul(x12, x49), x38)"}
+{"kind": "core", "i": 75, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 32.87, "secs": 3.63, "top": "div(mul(x12, x49), x38)"}
+{"kind": "core", "i": 75, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 32.87, "secs": 3.8, "top": "div(mul(x12, x49), x38)"}
+{"kind": "core", "i": 76, "nm": "ratio3sq", "p": 3, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 121.19, "secs": 2.46, "top": "mul(ln((c + div(sqrt(x3), x2))), sqrt(x1))"}
+{"kind": "core", "i": 76, "nm": "ratio3sq", "p": 3, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 121.19, "secs": 1.8, "top": "ln((c + div(add(x1, x3), x2)))"}
+{"kind": "core", "i": 76, "nm": "ratio3sq", "p": 3, "N": 200, "pj": "lin", "bit": 0, "rank": 14, "has": true, "lp": 133.95, "secs": 1.9, "top": "inv(mul((c + sub(inv(x3), ln(x1))), sq(x2)))"}
+{"kind": "core", "i": 76, "nm": "ratio3sq", "p": 3, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 133.95, "secs": 1.56, "top": "div(mul(x1, x3), sq(x2))"}
+{"kind": "core", "i": 77, "nm": "square", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 62.74, "secs": 0.21, "top": "div(sqrt(x6), (c + neg(x6)))"}
+{"kind": "core", "i": 77, "nm": "square", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 67.5, "secs": 0.1, "top": "inv((c + neg(x6)))"}
+{"kind": "core", "i": 77, "nm": "square", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 49.06, "secs": 0.39, "top": "mul(ln((c + add(c*x2, x6))), x6)"}
+{"kind": "core", "i": 77, "nm": "square", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 72.71, "secs": 0.51, "top": "exp(x6)"}
+{"kind": "core", "i": 78, "nm": "cube", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 134.26, "secs": 0.17, "top": "mul(add(c*x4, x1), sq(x1))"}
+{"kind": "core", "i": 78, "nm": "cube", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 150.61, "secs": 0.12, "top": "cube(x1)"}
+{"kind": "core", "i": 78, "nm": "cube", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 134.09, "secs": 0.36, "top": "mul(add(c*x1, x8), sq(x1))"}
+{"kind": "core", "i": 78, "nm": "cube", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 150.61, "secs": 0.38, "top": "cube(x1)"}
+{"kind": "core", "i": 79, "nm": "poly2", "p": 1, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 227.07, "secs": 0.37, "top": "mul(cos(x1), ln((c + sub(cos(x1), cos(c*x1)))))"}
+{"kind": "core", "i": 79, "nm": "poly2", "p": 1, "N": 5000, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": 250.96, "secs": 0.28, "top": "exp(x1)"}
+{"kind": "core", "i": 79, "nm": "poly2", "p": 1, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 227.07, "secs": 0.19, "top": "div(cos(x1), (c + mul(cos(c*x1), sin(x1))))"}
+{"kind": "core", "i": 79, "nm": "poly2", "p": 1, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 250.96, "secs": 0.19, "top": "sq(x1)"}
+{"kind": "core", "i": 8, "nm": "poly3", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 19.44, "secs": 0.57, "top": "mul(exp(x12), exp(x12))"}
+{"kind": "core", "i": 8, "nm": "poly3", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 29, "has": true, "lp": 25.51, "secs": 0.78, "top": "mul(exp(x12), exp(x12))"}
+{"kind": "core", "i": 8, "nm": "poly3", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 19.44, "secs": 0.66, "top": "mul(exp(x12), exp(x12))"}
+{"kind": "core", "i": 8, "nm": "poly3", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 29, "has": true, "lp": 25.51, "secs": 0.63, "top": "mul(exp(x12), exp(x12))"}
+{"kind": "core", "i": 80, "nm": "poly3", "p": 1, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 1550.55, "secs": 0.25, "top": "mul(ln((c + sub(sin(x1), sin(c*x1)))), ln(x1))"}
+{"kind": "core", "i": 80, "nm": "poly3", "p": 1, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 1552.94, "secs": 0.15, "top": "ln(x1)"}
+{"kind": "core", "i": 80, "nm": "poly3", "p": 1, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 1541.87, "secs": 0.14, "top": "div(ln(x1), (c + sub(cos(c*x1), cos(x1))))"}
+{"kind": "core", "i": 80, "nm": "poly3", "p": 1, "N": 1000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 1552.94, "secs": 0.2, "top": "ln(x1)"}
+{"kind": "core", "i": 81, "nm": "poly4", "p": 50, "N": 50, "pj": "fit", "bit": 0, "rank": 1, "has": true, "lp": 9.07, "secs": 0.87, "top": "mul(ln(x31), sqrt(x31))"}
+{"kind": "core", "i": 81, "nm": "poly4", "p": 50, "N": 50, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 9.07, "secs": 0.69, "top": "sq(x31)"}
+{"kind": "core", "i": 81, "nm": "poly4", "p": 50, "N": 50, "pj": "lin", "bit": 0, "rank": 1, "has": true, "lp": 9.07, "secs": 0.71, "top": "mul(ln(x31), sqrt(x31))"}
+{"kind": "core", "i": 81, "nm": "poly4", "p": 50, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 9.07, "secs": 0.52, "top": "sq(x31)"}
+{"kind": "core", "i": 82, "nm": "quad2", "p": 2, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 304.2, "secs": 1.1, "top": "mul(ln((c + add(sin(c*x2), sq(x1)))), sqrt(x2))"}
+{"kind": "core", "i": 82, "nm": "quad2", "p": 2, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 304.2, "secs": 0.61, "top": "div(exp(c*x2), sqrt(x1))"}
+{"kind": "core", "i": 82, "nm": "quad2", "p": 2, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 322.17, "secs": 0.86, "top": "ln((c + add(exp(x1), exp(x2))))"}
+{"kind": "core", "i": 82, "nm": "quad2", "p": 2, "N": 200, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 324.67, "secs": 0.97, "top": "sq(sub(x1, x2))"}
+{"kind": "core", "i": 83, "nm": "quad3", "p": 3, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 219.91, "secs": 2.59, "top": "mul(add(cos(x2), exp(c*x3)), sqrt(x1))"}
+{"kind": "core", "i": 83, "nm": "quad3", "p": 3, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 219.91, "secs": 2.38, "top": "mul(add(cos(x2), exp(c*x3)), sqrt(x1))"}
+{"kind": "core", "i": 83, "nm": "quad3", "p": 3, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 207.95, "secs": 2.28, "top": "div(sqrt(x3), (c + add(inv(x1), c*x2)))"}
+{"kind": "core", "i": 83, "nm": "quad3", "p": 3, "N": 200, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 207.95, "secs": 1.99, "top": "div(sqrt(x3), (c + add(inv(x1), c*x2)))"}
+{"kind": "core", "i": 84, "nm": "quad4", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -7.33, "secs": 0.16, "top": "mul(sin(x1), sub(x4, x7))"}
+{"kind": "core", "i": 84, "nm": "quad4", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": 1, "has": true, "lp": -3.68, "secs": 0.14, "top": "mul(sub(x4, x7), x1)"}
+{"kind": "core", "i": 84, "nm": "quad4", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -7.33, "secs": 0.18, "top": "div(exp(x1), (c + cos(c*x8)))"}
+{"kind": "core", "i": 84, "nm": "quad4", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": -3.68, "secs": 0.25, "top": "mul(exp(x1), exp(x4))"}
+{"kind": "core", "i": 85, "nm": "quad5", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 8, "has": true, "lp": 304.98, "secs": 0.47, "top": "mul(cos(x26), sq(x39))"}
+{"kind": "core", "i": 85, "nm": "quad5", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 304.98, "secs": 0.35, "top": "sq(x26)"}
+{"kind": "core", "i": 85, "nm": "quad5", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": 12, "has": true, "lp": 304.98, "secs": 1.41, "top": "mul(cos(x39), sq(x39))"}
+{"kind": "core", "i": 85, "nm": "quad5", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 304.98, "secs": 1.45, "top": "sq(x39)"}
+{"kind": "core", "i": 86, "nm": "sparsequad", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 91.16, "secs": 0.33, "top": "mul(ln((c + sub(x3, x4))), x8)"}
+{"kind": "core", "i": 86, "nm": "sparsequad", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 91.16, "secs": 0.36, "top": "mul(ln((c + sub(x3, x4))), x8)"}
+{"kind": "core", "i": 86, "nm": "sparsequad", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -1.33, "secs": 0.54, "top": "mul(add(c*x8, x6), sq(x4))"}
+{"kind": "core", "i": 86, "nm": "sparsequad", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 31, "has": true, "lp": 0.75, "secs": 0.57, "top": "mul(mul(sq(x4), x6), x8)"}
+{"kind": "core", "i": 87, "nm": "inter1", "p": 3, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 26.76, "secs": 1.12, "top": "ln((c + exp(mul(x1, x2))))"}
+{"kind": "core", "i": 87, "nm": "inter1", "p": 3, "N": 50, "pj": "fit", "bit": 1, "rank": 25, "has": true, "lp": 39.69, "secs": 0.49, "top": "ln((c + exp(mul(x1, x2))))"}
+{"kind": "core", "i": 87, "nm": "inter1", "p": 3, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 24.66, "secs": 0.74, "top": "mul(add(div(x2, x1), c*x1), sq(x1))"}
+{"kind": "core", "i": 87, "nm": "inter1", "p": 3, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 39.69, "secs": 0.9, "top": "mul(x1, x2)"}
+{"kind": "core", "i": 88, "nm": "inter2", "p": 3, "N": 5000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 14225.15, "secs": 1.0, "top": "div(x3, (c + add(add(c*x2, x3), x1)))"}
+{"kind": "core", "i": 88, "nm": "inter2", "p": 3, "N": 5000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 14225.15, "secs": 1.38, "top": "mul(sub(c*x1, exp(c*x2)), x3)"}
+{"kind": "core", "i": 88, "nm": "inter2", "p": 3, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 14225.15, "secs": 0.85, "top": "mul(add(add(c*x2, x1), c*x2), x3)"}
+{"kind": "core", "i": 88, "nm": "inter2", "p": 3, "N": 5000, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 14225.15, "secs": 1.27, "top": "mul(add(c*x2, x1), x3)"}
+{"kind": "core", "i": 89, "nm": "inter3", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 159.61, "secs": 0.26, "top": "mul(ln((c + cos(x9))), sqrt(x1))"}
+{"kind": "core", "i": 89, "nm": "inter3", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 160.86, "secs": 0.2, "top": "mul(ln((c + cos(x9))), sqrt(x1))"}
+{"kind": "core", "i": 89, "nm": "inter3", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 141.01, "secs": 0.51, "top": "mul(add(c*x9, x10), sqrt(x1))"}
+{"kind": "core", "i": 89, "nm": "inter3", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 153.27, "secs": 0.57, "top": "mul(x1, x9)"}
+{"kind": "core", "i": 9, "nm": "poly4", "p": 1, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 472.74, "secs": 0.14, "top": "inv((c + sqrt(exp(x1))))"}
+{"kind": "core", "i": 9, "nm": "poly4", "p": 1, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 477.05, "secs": 0.1, "top": "mul(ln((c + x1)), x1)"}
+{"kind": "core", "i": 9, "nm": "poly4", "p": 1, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 471.03, "secs": 0.18, "top": "mul(ln((c + sub(cos(c*x1), exp(x1)))), sq(x1))"}
+{"kind": "core", "i": 9, "nm": "poly4", "p": 1, "N": 200, "pj": "lin", "bit": 1, "rank": 5, "has": true, "lp": 477.05, "secs": 0.12, "top": "ln((c + x1))"}
+{"kind": "core", "i": 90, "nm": "prod2", "p": 10, "N": 5000, "pj": "fit", "bit": 0, "rank": 5, "has": true, "lp": 9502.67, "secs": 0.38, "top": "mul(add(c*x7, x2), x9)"}
+{"kind": "core", "i": 90, "nm": "prod2", "p": 10, "N": 5000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 9502.67, "secs": 0.47, "top": "mul(x2, x9)"}
+{"kind": "core", "i": 90, "nm": "prod2", "p": 10, "N": 5000, "pj": "lin", "bit": 0, "rank": 7, "has": true, "lp": 9502.67, "secs": 1.03, "top": "mul(add(c*x7, x2), x9)"}
+{"kind": "core", "i": 90, "nm": "prod2", "p": 10, "N": 5000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 9502.67, "secs": 0.5, "top": "mul(x2, x9)"}
+{"kind": "core", "i": 91, "nm": "prod3", "p": 4, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 33.31, "secs": 2.95, "top": "mul(ln((c + add(mul(x2, x3), x4))), sqrt(x1))"}
+{"kind": "core", "i": 91, "nm": "prod3", "p": 4, "N": 50, "pj": "fit", "bit": 1, "rank": 22, "has": true, "lp": 49.84, "secs": 2.94, "top": "mul(ln((c + mul(exp(x3), x2))), x1)"}
+{"kind": "core", "i": 91, "nm": "prod3", "p": 4, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 33.99, "secs": 3.42, "top": "div(sqrt(x3), (c + mul(exp(x1), sq(x2))))"}
+{"kind": "core", "i": 91, "nm": "prod3", "p": 4, "N": 50, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 49.84, "secs": 3.6, "top": "mul(mul(x1, x2), x3)"}
+{"kind": "core", "i": 92, "nm": "ratio", "p": 10, "N": 50, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": -13.96, "secs": 0.4, "top": "div(sin(x4), (c + cos(c*x7)))"}
+{"kind": "core", "i": 92, "nm": "ratio", "p": 10, "N": 50, "pj": "fit", "bit": 1, "rank": 39, "has": true, "lp": -0.79, "secs": 0.31, "top": "ln(x4)"}
+{"kind": "core", "i": 92, "nm": "ratio", "p": 10, "N": 50, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": -14.71, "secs": 0.49, "top": "div(sin(x4), (c + cos(c*x7)))"}
+{"kind": "core", "i": 92, "nm": "ratio", "p": 10, "N": 50, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": -0.79, "secs": 0.53, "top": "ln(x4)"}
+{"kind": "core", "i": 93, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 0, "rank": 0, "has": true, "lp": 70.76, "secs": 1.22, "top": "div(mul(x33, x43), x26)"}
+{"kind": "core", "i": 93, "nm": "ratio3", "p": 50, "N": 200, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 70.76, "secs": 1.28, "top": "div(mul(x33, x43), x26)"}
+{"kind": "core", "i": 93, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 0, "rank": 0, "has": true, "lp": 70.76, "secs": 4.81, "top": "div(mul(x33, x43), x26)"}
+{"kind": "core", "i": 93, "nm": "ratio3", "p": 50, "N": 200, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 70.76, "secs": 4.95, "top": "div(mul(x33, x43), x26)"}
+{"kind": "core", "i": 94, "nm": "ratio3sq", "p": 5, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 78.34, "secs": 0.21, "top": "div(sqrt(x3), (c + exp(x5)))"}
+{"kind": "core", "i": 94, "nm": "ratio3sq", "p": 5, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 78.34, "secs": 0.14, "top": "div(x3, (c + cube(x5)))"}
+{"kind": "core", "i": 94, "nm": "ratio3sq", "p": 5, "N": 200, "pj": "lin", "bit": 0, "rank": 42, "has": true, "lp": 9.67, "secs": 0.23, "top": "mul(ln((c + div(x5, x1))), sqrt(x4))"}
+{"kind": "core", "i": 94, "nm": "ratio3sq", "p": 5, "N": 200, "pj": "lin", "bit": 1, "rank": 23, "has": true, "lp": -0.9, "secs": 0.24, "top": "div(x1, x5)"}
+{"kind": "core", "i": 95, "nm": "square", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": 6, "has": true, "lp": 2084.42, "secs": 0.28, "top": "mul(ln((c + exp(c*x10))), sq(x4))"}
+{"kind": "core", "i": 95, "nm": "square", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": 0, "has": true, "lp": 2084.42, "secs": 0.13, "top": "sq(x4)"}
+{"kind": "core", "i": 95, "nm": "square", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": 10, "has": true, "lp": 2084.42, "secs": 0.5, "top": "mul(ln((c + exp(c*x10))), sq(x4))"}
+{"kind": "core", "i": 95, "nm": "square", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 0, "has": true, "lp": 2084.42, "secs": 0.41, "top": "sq(x4)"}
+{"kind": "core", "i": 96, "nm": "cube", "p": 50, "N": 5000, "pj": "fit", "bit": 0, "rank": 27, "has": true, "lp": 290.68, "secs": 1.04, "top": "mul(exp(x31), sqrt(x39))"}
+{"kind": "core", "i": 96, "nm": "cube", "p": 50, "N": 5000, "pj": "fit", "bit": 1, "rank": 3, "has": true, "lp": 290.68, "secs": 0.96, "top": "exp(x31)"}
+{"kind": "core", "i": 96, "nm": "cube", "p": 50, "N": 5000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 143.31, "secs": 4.3, "top": "div(mul(x13, x6), sq(x31))"}
+{"kind": "core", "i": 96, "nm": "cube", "p": 50, "N": 5000, "pj": "lin", "bit": 1, "rank": 5, "has": true, "lp": 290.68, "secs": 4.25, "top": "exp(x31)"}
+{"kind": "core", "i": 97, "nm": "poly2", "p": 10, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 257.79, "secs": 0.28, "top": "div(cos(x2), (c + exp(x10)))"}
+{"kind": "core", "i": 97, "nm": "poly2", "p": 10, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 271.27, "secs": 0.2, "top": "mul(cos(x2), exp(c*x10))"}
+{"kind": "core", "i": 97, "nm": "poly2", "p": 10, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 269.18, "secs": 0.44, "top": "mul(ln((c + add(c*x1, x2))), x2)"}
+{"kind": "core", "i": 97, "nm": "poly2", "p": 10, "N": 200, "pj": "lin", "bit": 1, "rank": 2, "has": true, "lp": 277.47, "secs": 0.44, "top": "ln((c + x2))"}
+{"kind": "core", "i": 98, "nm": "poly3", "p": 4, "N": 200, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 203.74, "secs": 2.74, "top": "mul(add(c*x3, sq(x3)), x3)"}
+{"kind": "core", "i": 98, "nm": "poly3", "p": 4, "N": 200, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 206.56, "secs": 2.9, "top": "mul(add(c*x3, sq(x3)), x3)"}
+{"kind": "core", "i": 98, "nm": "poly3", "p": 4, "N": 200, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 203.74, "secs": 3.02, "top": "mul(add(c*x3, sq(x3)), x3)"}
+{"kind": "core", "i": 98, "nm": "poly3", "p": 4, "N": 200, "pj": "lin", "bit": 1, "rank": null, "has": true, "lp": 206.56, "secs": 2.46, "top": "mul(add(c*x3, sq(x3)), x3)"}
+{"kind": "core", "i": 99, "nm": "poly4", "p": 10, "N": 1000, "pj": "fit", "bit": 0, "rank": null, "has": true, "lp": 737.68, "secs": 0.43, "top": "div(sqrt(x6), (c + sub(x7, x8)))"}
+{"kind": "core", "i": 99, "nm": "poly4", "p": 10, "N": 1000, "pj": "fit", "bit": 1, "rank": null, "has": true, "lp": 737.68, "secs": 0.32, "top": "div(sqrt(x6), (c + sub(x7, x8)))"}
+{"kind": "core", "i": 99, "nm": "poly4", "p": 10, "N": 1000, "pj": "lin", "bit": 0, "rank": null, "has": true, "lp": 428.26, "secs": 0.66, "top": "div(exp(x4), (c + add(c*x5, x6)))"}
+{"kind": "core", "i": 99, "nm": "poly4", "p": 10, "N": 1000, "pj": "lin", "bit": 1, "rank": 19, "has": true, "lp": 451.85, "secs": 0.74, "top": "x1"}
+{"kind": "fair", "i": 0, "nm": "gravity G m1 m2/r^2", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 603.35, "secs": 1.65, "top": "div(add(mul(x1, x2), c*x3), sq(x3))"}
+{"kind": "fair", "i": 0, "nm": "gravity G m1 m2/r^2", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 603.35, "secs": 1.46, "top": "div(mul(x1, x2), sq(x3))"}
+{"kind": "fair", "i": 0, "nm": "gravity G m1 m2/r^2", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 603.35, "secs": 1.89, "top": "div(add(mul(x1, x2), c*x2), sq(x3))"}
+{"kind": "fair", "i": 0, "nm": "gravity G m1 m2/r^2", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 603.35, "secs": 1.76, "top": "div(mul(x1, x2), sq(x3))"}
+{"kind": "fair", "i": 102, "nm": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 666.65, "secs": 1.13, "top": "div(sqrt(x1), (c + div(add(x1, x2), x1)))"}
+{"kind": "fair", "i": 102, "nm": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 666.65, "secs": 0.81, "top": "div(sqrt(x1), (c + div(x2, x1)))"}
+{"kind": "fair", "i": 102, "nm": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 666.65, "secs": 0.76, "top": "div(x1, (c + add(add(c*x2, x1), x1)))"}
+{"kind": "fair", "i": 102, "nm": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 666.65, "secs": 0.69, "top": "div(x1, (c + add(add(c*x2, x1), x1)))"}
+{"kind": "fair", "i": 105, "nm": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 533.83, "secs": 0.15, "top": "mul(ln((c + add(exp(c*x1), sqrt(x1)))), ln(x1))"}
+{"kind": "fair", "i": 105, "nm": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 533.83, "secs": 0.18, "top": "mul(ln((c + x1)), ln(x1))"}
+{"kind": "fair", "i": 105, "nm": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 512.23, "secs": 0.23, "top": "div(ln((c + sub(cos(c*x1), sin(x1)))), x1)"}
+{"kind": "fair", "i": 105, "nm": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 548.21, "secs": 0.22, "top": "inv(x1)"}
+{"kind": "fair", "i": 108, "nm": "Haldane 2 S/(0.5 + S + S^2/3)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 324.96, "secs": 0.19, "top": "mul(ln((c + add(cube(x1), exp(c*x1)))), ln(x1))"}
+{"kind": "fair", "i": 108, "nm": "Haldane 2 S/(0.5 + S + S^2/3)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 324.96, "secs": 0.16, "top": "mul(ln((c + sq(x1))), ln(x1))"}
+{"kind": "fair", "i": 108, "nm": "Haldane 2 S/(0.5 + S + S^2/3)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 324.96, "secs": 0.24, "top": "mul(ln((c + add(cube(x1), exp(c*x1)))), ln(x1))"}
+{"kind": "fair", "i": 108, "nm": "Haldane 2 S/(0.5 + S + S^2/3)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 324.96, "secs": 0.25, "top": "mul(ln((c + sq(x1))), ln(x1))"}
+{"kind": "fair", "i": 111, "nm": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 338.3, "secs": 1.09, "top": "mul(ln((c + div(inv(x1), sin(x2)))), sqrt(x1))"}
+{"kind": "fair", "i": 111, "nm": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 338.3, "secs": 0.46, "top": "sub(sqrt(x1), sqrt(x2))"}
+{"kind": "fair", "i": 111, "nm": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 329.74, "secs": 0.53, "top": "mul(ln(add(sin(c*x2), sq(x1))), sqrt(x1))"}
+{"kind": "fair", "i": 111, "nm": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 338.3, "secs": 0.55, "top": "ln(div(x1, x2))"}
+{"kind": "fair", "i": 114, "nm": "Nernst 0.0862 T ln(Co/Ci)", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 454.01, "secs": 1.4, "top": "mul(ln((c + div(x3, add(c*x2, x3)))), x1)"}
+{"kind": "fair", "i": 114, "nm": "Nernst 0.0862 T ln(Co/Ci)", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 454.01, "secs": 1.33, "top": "mul(ln(div(x2, x3)), x1)"}
+{"kind": "fair", "i": 114, "nm": "Nernst 0.0862 T ln(Co/Ci)", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 454.01, "secs": 1.55, "top": "mul(ln((c + div(x3, add(c*x2, x3)))), x1)"}
+{"kind": "fair", "i": 114, "nm": "Nernst 0.0862 T ln(Co/Ci)", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 454.01, "secs": 1.54, "top": "mul(ln(div(x2, x3)), x1)"}
+{"kind": "fair", "i": 117, "nm": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 424.76, "secs": 0.21, "top": "mul(ln((c + mul(ln(x1), x1))), ln(x1))"}
+{"kind": "fair", "i": 117, "nm": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 424.76, "secs": 0.14, "top": "mul(ln((c + sq(inv(x1)))), x1)"}
+{"kind": "fair", "i": 117, "nm": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 424.76, "secs": 0.14, "top": "mul(ln((c + mul(ln(x1), x1))), ln(x1))"}
+{"kind": "fair", "i": 117, "nm": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 424.76, "secs": 0.2, "top": "mul(ln((c + sq(inv(x1)))), x1)"}
+{"kind": "fair", "i": 12, "nm": "grav. potential G M m/r", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 537.37, "secs": 1.89, "top": "div(sq(x1), (c + mul(div(x3, x2), x1)))"}
+{"kind": "fair", "i": 12, "nm": "grav. potential G M m/r", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 537.37, "secs": 1.48, "top": "div(mul(x1, x2), x3)"}
+{"kind": "fair", "i": 12, "nm": "grav. potential G M m/r", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 537.37, "secs": 1.58, "top": "div(sq(x1), (c + mul(div(x3, x2), x1)))"}
+{"kind": "fair", "i": 12, "nm": "grav. potential G M m/r", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 537.37, "secs": 1.8, "top": "div(mul(x1, x2), x3)"}
+{"kind": "fair", "i": 15, "nm": "Kepler T = 2pi sqrt(a^3/(G M))", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 734.01, "secs": 0.83, "top": "mul(ln((c + div(x1, x2))), x1)"}
+{"kind": "fair", "i": 15, "nm": "Kepler T = 2pi sqrt(a^3/(G M))", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 734.01, "secs": 0.69, "top": "mul(ln((c + div(x1, x2))), x1)"}
+{"kind": "fair", "i": 15, "nm": "Kepler T = 2pi sqrt(a^3/(G M))", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 734.01, "secs": 0.7, "top": "mul(ln((c + exp(div(x1, x2)))), x2)"}
+{"kind": "fair", "i": 15, "nm": "Kepler T = 2pi sqrt(a^3/(G M))", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 734.01, "secs": 0.61, "top": "mul(sqrt(div(x1, x2)), x1)"}
+{"kind": "fair", "i": 18, "nm": "pendulum 2pi sqrt(L/g)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 630.06, "secs": 1.14, "top": "div(sqrt(x1), (c + div(sqrt(x2), exp(c*x1))))"}
+{"kind": "fair", "i": 18, "nm": "pendulum 2pi sqrt(L/g)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 630.06, "secs": 1.02, "top": "div(x1, (c + ln(mul(x1, x2))))"}
+{"kind": "fair", "i": 18, "nm": "pendulum 2pi sqrt(L/g)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 630.06, "secs": 0.58, "top": "inv((c + sqrt(div(x2, x1))))"}
+{"kind": "fair", "i": 18, "nm": "pendulum 2pi sqrt(L/g)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 626.61, "secs": 0.62, "top": "sqrt(div(x1, x2))"}
+{"kind": "fair", "i": 21, "nm": "ideal gas n R T/V", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 537.37, "secs": 2.23, "top": "div(sq(x1), (c + mul(div(x3, x2), x1)))"}
+{"kind": "fair", "i": 21, "nm": "ideal gas n R T/V", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 537.37, "secs": 1.85, "top": "div(mul(x1, x2), x3)"}
+{"kind": "fair", "i": 21, "nm": "ideal gas n R T/V", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 537.37, "secs": 1.75, "top": "div(sq(x1), (c + mul(div(x3, x2), x1)))"}
+{"kind": "fair", "i": 21, "nm": "ideal gas n R T/V", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 537.37, "secs": 1.77, "top": "div(mul(x1, x2), x3)"}
+{"kind": "fair", "i": 24, "nm": "Snell n2 = n1 sin t1/sin t2", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 592.92, "secs": 3.15, "top": "mul(div(sin(x2), sin(x3)), x1)"}
+{"kind": "fair", "i": 24, "nm": "Snell n2 = n1 sin t1/sin t2", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 592.92, "secs": 1.68, "top": "mul(div(sin(x2), sin(x3)), x1)"}
+{"kind": "fair", "i": 24, "nm": "Snell n2 = n1 sin t1/sin t2", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 592.92, "secs": 2.22, "top": "mul(div(x1, sin(x3)), sin(x2))"}
+{"kind": "fair", "i": 24, "nm": "Snell n2 = n1 sin t1/sin t2", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 592.92, "secs": 1.84, "top": "mul(div(x1, sin(x3)), sin(x2))"}
+{"kind": "fair", "i": 27, "nm": "relativistic m0/sqrt(1-v^2/c^2)", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 113.14, "secs": 2.51, "top": "mul(ln((c + cos(div(x2, x3)))), x1)"}
+{"kind": "fair", "i": 27, "nm": "relativistic m0/sqrt(1-v^2/c^2)", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 114.61, "secs": 2.29, "top": "mul(ln((c + cos(div(x2, x3)))), x1)"}
+{"kind": "fair", "i": 27, "nm": "relativistic m0/sqrt(1-v^2/c^2)", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 113.14, "secs": 1.89, "top": "mul(ln((c + cos(div(x2, x3)))), x1)"}
+{"kind": "fair", "i": 27, "nm": "relativistic m0/sqrt(1-v^2/c^2)", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 114.61, "secs": 1.84, "top": "mul(ln((c + cos(div(x2, x3)))), x1)"}
+{"kind": "fair", "i": 3, "nm": "Coulomb q1 q2/(4 pi eps r^2)", "p": 4, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 585.82, "secs": 3.81, "top": "div(mul(x1, x2), mul(sq(x4), x3))"}
+{"kind": "fair", "i": 3, "nm": "Coulomb q1 q2/(4 pi eps r^2)", "p": 4, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 585.82, "secs": 3.06, "top": "div(mul(x1, x2), mul(sq(x4), x3))"}
+{"kind": "fair", "i": 3, "nm": "Coulomb q1 q2/(4 pi eps r^2)", "p": 4, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 585.82, "secs": 4.23, "top": "div(mul(x1, x2), mul(sq(x4), x3))"}
+{"kind": "fair", "i": 3, "nm": "Coulomb q1 q2/(4 pi eps r^2)", "p": 4, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 585.82, "secs": 3.72, "top": "div(mul(x1, x2), mul(sq(x4), x3))"}
+{"kind": "fair", "i": 30, "nm": "Gaussian exp(-x^2/2)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 335.92, "secs": 0.24, "top": "mul(ln((c + sub(c*x1, sin(x1)))), sq(x1))"}
+{"kind": "fair", "i": 30, "nm": "Gaussian exp(-x^2/2)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 335.92, "secs": 0.21, "top": "mul(cos(c*x1), x1)"}
+{"kind": "fair", "i": 30, "nm": "Gaussian exp(-x^2/2)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 334.87, "secs": 0.19, "top": "div(cube(sin(x1)), cube(x1))"}
+{"kind": "fair", "i": 30, "nm": "Gaussian exp(-x^2/2)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 334.43, "secs": 0.2, "top": "mul(exp(sin(x1)), x1)"}
+{"kind": "fair", "i": 33, "nm": "I.6.2 normal(th; sig)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 259.46, "secs": 1.01, "top": "mul(ln((c + inv(add(c*x1, x2)))), ln(x1))"}
+{"kind": "fair", "i": 33, "nm": "I.6.2 normal(th; sig)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 259.46, "secs": 0.68, "top": "mul(ln((c + inv(add(c*x1, x2)))), ln(x1))"}
+{"kind": "fair", "i": 33, "nm": "I.6.2 normal(th; sig)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 141.5, "secs": 0.56, "top": "inv(mul((c + cube(div(x1, x2))), x2))"}
+{"kind": "fair", "i": 33, "nm": "I.6.2 normal(th; sig)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 141.5, "secs": 0.52, "top": "inv(mul((c + cube(div(x1, x2))), x2))"}
+{"kind": "fair", "i": 36, "nm": "Doppler f0 c/(c - v)", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 480.82, "secs": 2.18, "top": "mul(div(x2, sub(x2, x3)), x1)"}
+{"kind": "fair", "i": 36, "nm": "Doppler f0 c/(c - v)", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 480.82, "secs": 1.72, "top": "mul(div(x2, sub(x2, x3)), x1)"}
+{"kind": "fair", "i": 36, "nm": "Doppler f0 c/(c - v)", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 480.82, "secs": 1.87, "top": "mul(div(x2, sub(x2, x3)), x1)"}
+{"kind": "fair", "i": 36, "nm": "Doppler f0 c/(c - v)", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 480.82, "secs": 1.81, "top": "mul(div(x2, sub(x2, x3)), x1)"}
+{"kind": "fair", "i": 39, "nm": "centripetal m v^2/r", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 595.22, "secs": 2.38, "top": "div(mul(sq(x2), x1), x3)"}
+{"kind": "fair", "i": 39, "nm": "centripetal m v^2/r", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 595.22, "secs": 1.79, "top": "div(mul(sq(x2), x1), x3)"}
+{"kind": "fair", "i": 39, "nm": "centripetal m v^2/r", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 595.22, "secs": 2.18, "top": "div(x1, (c + div(x3, sq(x2))))"}
+{"kind": "fair", "i": 39, "nm": "centripetal m v^2/r", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 595.22, "secs": 1.73, "top": "div(mul(sq(x2), x1), x3)"}
+{"kind": "fair", "i": 42, "nm": "spring k x^2/2", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 586.35, "secs": 0.79, "top": "mul(ln(sub(exp(x1), exp(c*x2))), sq(x2))"}
+{"kind": "fair", "i": 42, "nm": "spring k x^2/2", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 602.59, "secs": 0.54, "top": "mul(sq(x2), x1)"}
+{"kind": "fair", "i": 42, "nm": "spring k x^2/2", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 587.79, "secs": 0.88, "top": "mul(ln((c + add(mul(x1, x2), c*x2))), x2)"}
+{"kind": "fair", "i": 42, "nm": "spring k x^2/2", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 602.59, "secs": 0.6, "top": "mul(sq(x2), x1)"}
+{"kind": "fair", "i": 45, "nm": "projectile v^2 sin(2 th)/g", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 362.17, "secs": 2.24, "top": "div(mul(sin(c*x2), sq(x1)), x3)"}
+{"kind": "fair", "i": 45, "nm": "projectile v^2 sin(2 th)/g", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 362.17, "secs": 1.78, "top": "mul(div(sin(c*x2), x3), sq(x1))"}
+{"kind": "fair", "i": 45, "nm": "projectile v^2 sin(2 th)/g", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 362.17, "secs": 1.65, "top": "div(sq(x1), (c + div(x3, sin(c*x2))))"}
+{"kind": "fair", "i": 45, "nm": "projectile v^2 sin(2 th)/g", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 362.17, "secs": 1.67, "top": "mul(div(sin(c*x2), x3), sq(x1))"}
+{"kind": "fair", "i": 48, "nm": "Stefan-Boltzmann 5.67 A T^4", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 751.68, "secs": 1.03, "top": "div(x1, (c + add(cos(x2), sqrt(x2))))"}
+{"kind": "fair", "i": 48, "nm": "Stefan-Boltzmann 5.67 A T^4", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 751.68, "secs": 0.83, "top": "div(x1, (c + add(cos(x2), sqrt(x2))))"}
+{"kind": "fair", "i": 48, "nm": "Stefan-Boltzmann 5.67 A T^4", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 751.68, "secs": 0.75, "top": "mul(cube(x2), ln((c + exp(mul(x1, x2)))))"}
+{"kind": "fair", "i": 48, "nm": "Stefan-Boltzmann 5.67 A T^4", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 751.68, "secs": 0.62, "top": "mul(sq(sq(x2)), x1)"}
+{"kind": "fair", "i": 51, "nm": "Lorentz q (E + v B)", "p": 4, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 469.34, "secs": 4.41, "top": "mul(add(mul(x3, x4), x2), x1)"}
+{"kind": "fair", "i": 51, "nm": "Lorentz q (E + v B)", "p": 4, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 469.34, "secs": 4.05, "top": "mul(add(mul(x3, x4), x2), x1)"}
+{"kind": "fair", "i": 51, "nm": "Lorentz q (E + v B)", "p": 4, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 469.34, "secs": 4.09, "top": "mul(add(mul(x3, x4), x2), x1)"}
+{"kind": "fair", "i": 51, "nm": "Lorentz q (E + v B)", "p": 4, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 469.34, "secs": 3.47, "top": "mul(add(mul(x3, x4), x2), x1)"}
+{"kind": "fair", "i": 54, "nm": "sin x", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 522.27, "secs": 0.22, "top": "div(x1, (c + mul(exp(x1), sqrt(x1))))"}
+{"kind": "fair", "i": 54, "nm": "sin x", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 522.27, "secs": 0.17, "top": "div(x1, (c + mul(exp(x1), sqrt(x1))))"}
+{"kind": "fair", "i": 54, "nm": "sin x", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 513.25, "secs": 0.38, "top": "mul(cos(x1), ln((c + div(cube(x1), sin(c*x1)))))"}
+{"kind": "fair", "i": 54, "nm": "sin x", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 522.27, "secs": 0.2, "top": "sin(x1)"}
+{"kind": "fair", "i": 57, "nm": "oscillator A cos(1.5 t)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 691.22, "secs": 0.86, "top": "mul(sub(sin(x2), cos(c*x2)), x1)"}
+{"kind": "fair", "i": 57, "nm": "oscillator A cos(1.5 t)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 691.22, "secs": 0.68, "top": "mul(sub(sin(x2), cos(c*x2)), x1)"}
+{"kind": "fair", "i": 57, "nm": "oscillator A cos(1.5 t)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 691.22, "secs": 0.61, "top": "mul(sub(sin(x2), cos(c*x2)), x1)"}
+{"kind": "fair", "i": 57, "nm": "oscillator A cos(1.5 t)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 691.22, "secs": 0.76, "top": "mul(sub(sin(x2), cos(c*x2)), x1)"}
+{"kind": "fair", "i": 6, "nm": "kinetic m v^2/2", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 753.45, "secs": 0.75, "top": "mul(ln((c + sub(exp(c*x2), sqrt(x2)))), x1)"}
+{"kind": "fair", "i": 6, "nm": "kinetic m v^2/2", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 753.45, "secs": 0.5, "top": "mul(ln((c + sq(exp(x2)))), x1)"}
+{"kind": "fair", "i": 6, "nm": "kinetic m v^2/2", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 708.65, "secs": 0.63, "top": "div(x2, (c + inv(mul(x1, x2))))"}
+{"kind": "fair", "i": 6, "nm": "kinetic m v^2/2", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 748.08, "secs": 0.73, "top": "mul(sq(x2), x1)"}
+{"kind": "fair", "i": 60, "nm": "damped exp(-0.3 t) cos(2 t)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 376.68, "secs": 0.24, "top": "mul(mul(exp(c*x1), sin(x1)), sin(x1))"}
+{"kind": "fair", "i": 60, "nm": "damped exp(-0.3 t) cos(2 t)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 376.68, "secs": 0.21, "top": "mul(mul(exp(c*x1), sin(x1)), sin(x1))"}
+{"kind": "fair", "i": 60, "nm": "damped exp(-0.3 t) cos(2 t)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 394.27, "secs": 0.19, "top": "mul(cos(x1), mul(cos(x1), exp(c*x1)))"}
+{"kind": "fair", "i": 60, "nm": "damped exp(-0.3 t) cos(2 t)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 394.27, "secs": 0.14, "top": "mul(cos(x1), mul(cos(x1), exp(c*x1)))"}
+{"kind": "fair", "i": 63, "nm": "x^2 + y^2", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 662.5, "secs": 0.9, "top": "mul(ln((c + add(cube(x2), exp(x1)))), sqrt(x1))"}
+{"kind": "fair", "i": 63, "nm": "x^2 + y^2", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 662.5, "secs": 0.56, "top": "mul(ln((c + add(cube(x2), exp(x1)))), sqrt(x1))"}
+{"kind": "fair", "i": 63, "nm": "x^2 + y^2", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 578.38, "secs": 0.67, "top": "add(sq(x1), sq(x2))"}
+{"kind": "fair", "i": 63, "nm": "x^2 + y^2", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 578.38, "secs": 0.95, "top": "add(sq(x1), sq(x2))"}
+{"kind": "fair", "i": 66, "nm": "distance sqrt(x^2 + y^2)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 52.08, "secs": 1.09, "top": "mul(ln((c + sq(div(x1, x2)))), x2)"}
+{"kind": "fair", "i": 66, "nm": "distance sqrt(x^2 + y^2)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 53.25, "secs": 0.77, "top": "sq(sub(x1, x2))"}
+{"kind": "fair", "i": 66, "nm": "distance sqrt(x^2 + y^2)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 52.08, "secs": 0.84, "top": "mul(ln((c + sq(div(x1, x2)))), x2)"}
+{"kind": "fair", "i": 66, "nm": "distance sqrt(x^2 + y^2)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 53.25, "secs": 0.77, "top": "sq(sub(x1, x2))"}
+{"kind": "fair", "i": 69, "nm": "Planck nu^3/(exp(nu/T) - 1)", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 533.08, "secs": 1.24, "top": "div(cube(x2), (c + sq(div(x2, x1))))"}
+{"kind": "fair", "i": 69, "nm": "Planck nu^3/(exp(nu/T) - 1)", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 533.08, "secs": 0.99, "top": "div(cube(x2), (c + sq(div(x2, x1))))"}
+{"kind": "fair", "i": 69, "nm": "Planck nu^3/(exp(nu/T) - 1)", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 533.08, "secs": 1.13, "top": "div(cube(x1), (c + exp(div(x1, x2))))"}
+{"kind": "fair", "i": 69, "nm": "Planck nu^3/(exp(nu/T) - 1)", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 533.08, "secs": 0.74, "top": "div(cube(x1), (c + exp(div(x1, x2))))"}
+{"kind": "fair", "i": 72, "nm": "Michaelis-Menten 2 S/(0.5 + S)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 591.32, "secs": 0.2, "top": "mul(ln((c + div(ln(x1), exp(c*x1)))), ln(x1))"}
+{"kind": "fair", "i": 72, "nm": "Michaelis-Menten 2 S/(0.5 + S)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 591.32, "secs": 0.26, "top": "sqrt(sqrt(x1))"}
+{"kind": "fair", "i": 72, "nm": "Michaelis-Menten 2 S/(0.5 + S)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 584.4, "secs": 0.27, "top": "div(ln(add(cos(x1), c*x1)), x1)"}
+{"kind": "fair", "i": 72, "nm": "Michaelis-Menten 2 S/(0.5 + S)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 591.32, "secs": 0.19, "top": "ln((c + x1))"}
+{"kind": "fair", "i": 75, "nm": "Hill n=2 1.5 S^2/(1 + S^2)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 262.0, "secs": 0.28, "top": "mul(ln((c + sub(sq(x1), ln(x1)))), sqrt(x1))"}
+{"kind": "fair", "i": 75, "nm": "Hill n=2 1.5 S^2/(1 + S^2)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 268.07, "secs": 0.22, "top": "inv((c + sq(x1)))"}
+{"kind": "fair", "i": 75, "nm": "Hill n=2 1.5 S^2/(1 + S^2)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 262.0, "secs": 0.19, "top": "mul(ln((c + sub(sq(x1), ln(x1)))), sqrt(x1))"}
+{"kind": "fair", "i": 75, "nm": "Hill n=2 1.5 S^2/(1 + S^2)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 268.07, "secs": 0.24, "top": "inv((c + sq(x1)))"}
+{"kind": "fair", "i": 78, "nm": "Hill n=3 S^3/(1.2^3 + S^3)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 275.19, "secs": 0.29, "top": "div(cube(x1), (c + add(cube(x1), c*x1)))"}
+{"kind": "fair", "i": 78, "nm": "Hill n=3 S^3/(1.2^3 + S^3)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 275.19, "secs": 0.15, "top": "inv((c + cube(x1)))"}
+{"kind": "fair", "i": 78, "nm": "Hill n=3 S^3/(1.2^3 + S^3)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 275.19, "secs": 0.13, "top": "div(cube(x1), (c + add(cube(x1), c*x1)))"}
+{"kind": "fair", "i": 78, "nm": "Hill n=3 S^3/(1.2^3 + S^3)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 275.19, "secs": 0.22, "top": "inv((c + cube(x1)))"}
+{"kind": "fair", "i": 81, "nm": "Monod 0.8 S/(2 + S)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 226.21, "secs": 0.14, "top": "div(sqrt(x1), (c + sub(ln(x1), cos(c*x1))))"}
+{"kind": "fair", "i": 81, "nm": "Monod 0.8 S/(2 + S)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 230.94, "secs": 0.15, "top": "sqrt(x1)"}
+{"kind": "fair", "i": 81, "nm": "Monod 0.8 S/(2 + S)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 226.21, "secs": 0.14, "top": "div(sqrt(x1), (c + sub(ln(x1), cos(c*x1))))"}
+{"kind": "fair", "i": 81, "nm": "Monod 0.8 S/(2 + S)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 230.94, "secs": 0.24, "top": "sqrt(x1)"}
+{"kind": "fair", "i": 84, "nm": "logistic 10/(1 + 9 exp(-0.8 t))", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 231.68, "secs": 0.25, "top": "div(x1, (c + sub(sqrt(x1), ln(x1))))"}
+{"kind": "fair", "i": 84, "nm": "logistic 10/(1 + 9 exp(-0.8 t))", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 233.45, "secs": 0.19, "top": "inv((c + inv(exp(x1))))"}
+{"kind": "fair", "i": 84, "nm": "logistic 10/(1 + 9 exp(-0.8 t))", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 231.68, "secs": 0.25, "top": "div(x1, (c + sub(sqrt(x1), ln(x1))))"}
+{"kind": "fair", "i": 84, "nm": "logistic 10/(1 + 9 exp(-0.8 t))", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 233.45, "secs": 0.22, "top": "inv((c + inv(exp(x1))))"}
+{"kind": "fair", "i": 87, "nm": "Gompertz 5 exp(-3 exp(-0.5 t))", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 198.55, "secs": 0.16, "top": "div(sq(x1), (c + div(cube(x1), ln(x1))))"}
+{"kind": "fair", "i": 87, "nm": "Gompertz 5 exp(-3 exp(-0.5 t))", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 203.25, "secs": 0.2, "top": "inv((c + sq(x1)))"}
+{"kind": "fair", "i": 87, "nm": "Gompertz 5 exp(-3 exp(-0.5 t))", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 198.55, "secs": 0.18, "top": "div(sq(x1), (c + div(cube(x1), ln(x1))))"}
+{"kind": "fair", "i": 87, "nm": "Gompertz 5 exp(-3 exp(-0.5 t))", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 203.25, "secs": 0.28, "top": "inv((c + sq(x1)))"}
+{"kind": "fair", "i": 9, "nm": "potential m g h", "p": 2, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 490.3, "secs": 1.03, "top": "mul(ln(mul(exp(c*x1), sqrt(x1))), x2)"}
+{"kind": "fair", "i": 9, "nm": "potential m g h", "p": 2, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 506.43, "secs": 0.66, "top": "mul(x1, x2)"}
+{"kind": "fair", "i": 9, "nm": "potential m g h", "p": 2, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 492.39, "secs": 0.64, "top": "mul(ln((c + sub(c*x1, div(x1, x2)))), x2)"}
+{"kind": "fair", "i": 9, "nm": "potential m g h", "p": 2, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 506.43, "secs": 0.7, "top": "mul(x1, x2)"}
+{"kind": "fair", "i": 90, "nm": "allometric 3.4 M^0.75", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 9.29, "secs": 0.21, "top": "div(sq(x1), (c + sub(x1, sin(c*x1))))"}
+{"kind": "fair", "i": 90, "nm": "allometric 3.4 M^0.75", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 27.55, "secs": 0.16, "top": "sq(x1)"}
+{"kind": "fair", "i": 90, "nm": "allometric 3.4 M^0.75", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 9.29, "secs": 0.22, "top": "div(sq(x1), (c + sub(x1, sin(c*x1))))"}
+{"kind": "fair", "i": 90, "nm": "allometric 3.4 M^0.75", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 27.55, "secs": 0.15, "top": "sq(x1)"}
+{"kind": "fair", "i": 93, "nm": "Arrhenius 5 exp(-4/T)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 739.72, "secs": 0.17, "top": "mul(ln((c + add(c*x1, sqrt(x1)))), ln(x1))"}
+{"kind": "fair", "i": 93, "nm": "Arrhenius 5 exp(-4/T)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 740.8, "secs": 0.15, "top": "mul(sin(ln(x1)), x1)"}
+{"kind": "fair", "i": 93, "nm": "Arrhenius 5 exp(-4/T)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 732.48, "secs": 0.23, "top": "mul(ln((c + mul(exp(c*x1), neg(x1)))), sin(x1))"}
+{"kind": "fair", "i": 93, "nm": "Arrhenius 5 exp(-4/T)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 740.8, "secs": 0.22, "top": "cos(x1)"}
+{"kind": "fair", "i": 96, "nm": "Q10 2 * 2.3^((T-20)/10)", "p": 1, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 232.8, "secs": 0.16, "top": "mul(ln((c + add(sin(c*x1), sqrt(x1)))), sq(x1))"}
+{"kind": "fair", "i": 96, "nm": "Q10 2 * 2.3^((T-20)/10)", "p": 1, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 244.44, "secs": 0.14, "top": "sq(sq(x1))"}
+{"kind": "fair", "i": 96, "nm": "Q10 2 * 2.3^((T-20)/10)", "p": 1, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 232.8, "secs": 0.13, "top": "mul(ln((c + add(sin(c*x1), sqrt(x1)))), sq(x1))"}
+{"kind": "fair", "i": 96, "nm": "Q10 2 * 2.3^((T-20)/10)", "p": 1, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 244.44, "secs": 0.2, "top": "sq(sq(x1))"}
+{"kind": "fair", "i": 99, "nm": "half-life N0 2^(-t/tau)", "p": 3, "N": 300, "pj": "fit", "bit": 0, "rank": null, "has": false, "lp": 683.77, "secs": 2.08, "top": "mul(ln((c + div(x3, add(x2, x3)))), x1)"}
+{"kind": "fair", "i": 99, "nm": "half-life N0 2^(-t/tau)", "p": 3, "N": 300, "pj": "fit", "bit": 1, "rank": null, "has": false, "lp": 683.77, "secs": 1.55, "top": "mul(ln((c + div(x3, add(x2, x3)))), x1)"}
+{"kind": "fair", "i": 99, "nm": "half-life N0 2^(-t/tau)", "p": 3, "N": 300, "pj": "lin", "bit": 0, "rank": null, "has": false, "lp": 683.77, "secs": 1.67, "top": "div(x1, (c + div(x2, x3)))"}
+{"kind": "fair", "i": 99, "nm": "half-life N0 2^(-t/tau)", "p": 3, "N": 300, "pj": "lin", "bit": 1, "rank": null, "has": false, "lp": 683.77, "secs": 1.47, "top": "div(x1, (c + div(x2, x3)))"}

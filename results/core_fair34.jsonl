@@ -1,0 +1,160 @@
+{"arm": "fairt", "law": "gravity G m1 m2/r^2", "index": 0, "seed": 3, "strict": true, "mse": 6.1188873583515755e-06, "key": "div(mul(x1, x2), sq(x3)) + x1", "lp": -692.17, "K": 2, "secs": 22.2}
+{"arm": "fac", "law": "gravity G m1 m2/r^2", "index": 0, "seed": 3, "strict": true, "mse": 6.1188873583515755e-06, "key": "div(mul(x1, x2), sq(x3)) + x1", "lp": -692.17, "K": 2, "secs": 32.2}
+{"arm": "fac", "law": "kinetic m v^2/2", "index": 2, "seed": 3, "strict": true, "mse": 1.5895809871766972e-05, "key": "mul(sq(x2), x1) + x1", "lp": -122.37, "K": 2, "secs": 25.1}
+{"arm": "fairt", "law": "kinetic m v^2/2", "index": 2, "seed": 3, "strict": true, "mse": 1.5895809871766972e-05, "key": "mul(sq(x2), x1) + x1", "lp": -122.37, "K": 2, "secs": 16.1}
+{"arm": "fairt", "law": "Coulomb q1 q2/(4 pi eps r^2)", "index": 1, "seed": 3, "strict": true, "mse": 7.577007815800157e-06, "key": "div(mul(x1, x2), mul(sq(x4), x3)) + x1", "lp": 842.47, "K": 2, "secs": 56.3}
+{"arm": "fac", "law": "Coulomb q1 q2/(4 pi eps r^2)", "index": 1, "seed": 3, "strict": true, "mse": 7.5770078158001485e-06, "key": "div(mul(div(x2, x3), x1), sq(x4)) + x1", "lp": 842.12, "K": 2, "secs": 42.3}
+{"arm": "fac", "law": "potential m g h", "index": 3, "seed": 3, "strict": true, "mse": 2.1310264125176382e-05, "key": "mul(x1, x2) + x1", "lp": -726.99, "K": 2, "secs": 14.2}
+{"arm": "fairt", "law": "potential m g h", "index": 3, "seed": 3, "strict": true, "mse": 2.1310264125176382e-05, "key": "mul(x1, x2) + x1", "lp": -726.99, "K": 2, "secs": 15.3}
+{"arm": "fairt", "law": "grav. potential G M m/r", "index": 4, "seed": 3, "strict": true, "mse": 9.254848121663016e-06, "key": "div(mul(x1, x2), x3) + x1", "lp": -764.75, "K": 2, "secs": 21.0}
+{"arm": "fairt", "law": "Kepler T = 2pi sqrt(a^3/(G M))", "index": 5, "seed": 3, "strict": false, "mse": 0.00029438911001969804, "key": "exp: div(x1, x2) + ln(x1) + x2", "lp": -361.0, "K": 3, "secs": 19.0}
+{"arm": "fac", "law": "Kepler T = 2pi sqrt(a^3/(G M))", "index": 5, "seed": 3, "strict": true, "mse": 2.2608302922885697e-05, "key": "mul(sqrt(div(x1, x2)), x1) + x1", "lp": -361.11, "K": 2, "secs": 25.3}
+{"arm": "fac", "law": "grav. potential G M m/r", "index": 4, "seed": 3, "strict": true, "mse": 9.254848121660084e-06, "key": "mul(div(x2, x3), x1) + x1", "lp": -764.75, "K": 2, "secs": 41.1}
+{"arm": "fac", "law": "pendulum 2pi sqrt(L/g)", "index": 6, "seed": 3, "strict": false, "mse": 0.000988815792160925, "key": "exp: ln(x1) + ln(x2)", "lp": 103.99, "K": 2, "secs": 21.8}
+{"arm": "fairt", "law": "pendulum 2pi sqrt(L/g)", "index": 6, "seed": 3, "strict": false, "mse": 0.000988815792160925, "key": "exp: ln(x1) + ln(x2)", "lp": 103.99, "K": 2, "secs": 24.4}
+{"arm": "fairt", "law": "ideal gas n R T/V", "index": 7, "seed": 3, "strict": true, "mse": 9.25484812166202e-06, "key": "mul(div(x2, x3), x1) + x1", "lp": -830.44, "K": 2, "secs": 21.9}
+{"arm": "fac", "law": "ideal gas n R T/V", "index": 7, "seed": 3, "strict": true, "mse": 9.25484812166202e-06, "key": "mul(div(x2, x3), x1) + x1", "lp": -830.44, "K": 2, "secs": 45.5}
+{"arm": "fac", "law": "Snell n2 = n1 sin t1/sin t2", "index": 8, "seed": 3, "strict": true, "mse": 9.863052125213156e-06, "key": "mul(div(sin(x2), sin(x3)), x1) + x1", "lp": 97.47, "K": 2, "secs": 52.8}
+{"arm": "fac", "law": "relativistic m0/sqrt(1-v^2/c^2)", "index": 9, "seed": 3, "strict": false, "mse": 0.0006581701845782931, "key": "mul(cube(div(x2, x3)), x1) + x1", "lp": 133.78, "K": 2, "secs": 29.5}
+{"arm": "fairt", "law": "Snell n2 = n1 sin t1/sin t2", "index": 8, "seed": 3, "strict": true, "mse": 9.863052125213156e-06, "key": "mul(div(sin(x2), sin(x3)), x1) + x1", "lp": 97.47, "K": 2, "secs": 48.1}
+{"arm": "fairt", "law": "relativistic m0/sqrt(1-v^2/c^2)", "index": 9, "seed": 3, "strict": false, "mse": 0.0007441968576367921, "key": "exp: exp(sq(div(x2, x3))) + ln(x1)", "lp": 135.03, "K": 2, "secs": 28.5}
+{"arm": "fac", "law": "Gaussian exp(-x^2/2)", "index": 10, "seed": 3, "strict": false, "mse": 0.004118552460017237, "key": "cos(x1) + exp(cos(x1)) + x1", "lp": 661.4, "K": 3, "secs": 10.8}
+{"arm": "fairt", "law": "Gaussian exp(-x^2/2)", "index": 10, "seed": 3, "strict": false, "mse": 0.004118552460017237, "key": "cos(x1) + exp(cos(x1)) + x1", "lp": 661.4, "K": 3, "secs": 11.8}
+{"arm": "fac", "law": "I.6.2 normal(th; sig)", "index": 11, "seed": 3, "strict": true, "mse": 0.0003198939789031959, "key": "div(exp(c*sq(div(x1, x2))), x2) + x1", "lp": 884.74, "K": 2, "secs": 86.2}
+{"arm": "fac", "law": "Doppler f0 c/(c - v)", "index": 12, "seed": 3, "strict": true, "mse": 2.7125988526944585e-05, "key": "mul(div(x2, sub(x2, x3)), x1) + x1", "lp": -184.03, "K": 2, "secs": 43.1}
+{"arm": "fairt", "law": "Doppler f0 c/(c - v)", "index": 12, "seed": 3, "strict": true, "mse": 2.7125988526945066e-05, "key": "mul(div(x1, sub(x2, x3)), x3) + x1", "lp": -184.03, "K": 2, "secs": 50.8}
+{"arm": "fairt", "law": "I.6.2 normal(th; sig)", "index": 11, "seed": 3, "strict": true, "mse": 0.0003198939789031959, "key": "div(exp(c*sq(div(x1, x2))), x2) + x1", "lp": 884.74, "K": 2, "secs": 88.5}
+{"arm": "fairt", "law": "centripetal m v^2/r", "index": 13, "seed": 3, "strict": true, "mse": 9.285665177188209e-06, "key": "div(mul(sq(x2), x1), x3) + x1", "lp": -621.71, "K": 2, "secs": 23.1}
+{"arm": "fairt", "law": "spring k x^2/2", "index": 14, "seed": 3, "strict": true, "mse": 1.638962197554913e-05, "key": "mul(sq(x2), x1) + x1", "lp": -276.99, "K": 2, "secs": 20.6}
+{"arm": "fac", "law": "spring k x^2/2", "index": 14, "seed": 3, "strict": true, "mse": 1.638962197554913e-05, "key": "mul(sq(x2), x1) + x1", "lp": -276.99, "K": 2, "secs": 21.1}
+{"arm": "fac", "law": "centripetal m v^2/r", "index": 13, "seed": 3, "strict": true, "mse": 9.285665177195065e-06, "key": "mul(div(x1, x3), sq(x2)) + x1", "lp": -621.71, "K": 2, "secs": 36.5}
+{"arm": "fairt", "law": "Stefan-Boltzmann 5.67 A T^4", "index": 16, "seed": 3, "strict": true, "mse": 1.5152257557575006e-05, "key": "mul(sq(sq(x2)), x1) + x1", "lp": -987.74, "K": 2, "secs": 20.1}
+{"arm": "fac", "law": "projectile v^2 sin(2 th)/g", "index": 15, "seed": 3, "strict": true, "mse": 3.027523437983877e-05, "key": "mul(div(sin(c*x2), x3), sq(x1)) + x1", "lp": 238.47, "K": 2, "secs": 39.5}
+{"arm": "fac", "law": "Stefan-Boltzmann 5.67 A T^4", "index": 16, "seed": 3, "strict": true, "mse": 1.5152257557575006e-05, "key": "mul(sq(sq(x2)), x1) + x1", "lp": -987.74, "K": 2, "secs": 23.2}
+{"arm": "fairt", "law": "projectile v^2 sin(2 th)/g", "index": 15, "seed": 3, "strict": true, "mse": 3.027523437983877e-05, "key": "mul(div(sin(c*x2), x3), sq(x1)) + x1", "lp": 238.47, "K": 2, "secs": 45.2}
+{"arm": "fac", "law": "sin x", "index": 18, "seed": 3, "strict": true, "mse": 0.0005572864503432164, "key": "sin(x1) + x1", "lp": 509.04, "K": 2, "secs": 14.2}
+{"arm": "fairt", "law": "sin x", "index": 18, "seed": 3, "strict": true, "mse": 0.0005572864503432164, "key": "sin(x1) + x1", "lp": 509.04, "K": 2, "secs": 9.7}
+{"arm": "fairt", "law": "Lorentz q (E + v B)", "index": 17, "seed": 3, "strict": true, "mse": 3.985749476235873e-06, "key": "mul(add(mul(x3, x4), x2), x1) + x1", "lp": -784.31, "K": 2, "secs": 56.5}
+{"arm": "fac", "law": "Lorentz q (E + v B)", "index": 17, "seed": 3, "strict": true, "mse": 3.985749476235873e-06, "key": "mul(add(mul(x3, x4), x2), x1) + x1", "lp": -784.31, "K": 2, "secs": 55.1}
+{"arm": "fairt", "law": "oscillator A cos(1.5 t)", "index": 19, "seed": 3, "strict": true, "mse": 2.0599754616871205e-05, "key": "mul(cos(c*x2), x1) + x1", "lp": 147.38, "K": 2, "secs": 41.8}
+{"arm": "fac", "law": "oscillator A cos(1.5 t)", "index": 19, "seed": 3, "strict": true, "mse": 2.0599754616871205e-05, "key": "mul(cos(c*x2), x1) + x1", "lp": 147.38, "K": 2, "secs": 49.4}
+{"arm": "fac", "law": "damped exp(-0.3 t) cos(2 t)", "index": 20, "seed": 3, "strict": true, "mse": 2.0359503862227843e-05, "key": "mul(cos(c*x1), exp(c*x1)) + x1", "lp": 619.9, "K": 2, "secs": 46.6}
+{"arm": "fairt", "law": "damped exp(-0.3 t) cos(2 t)", "index": 20, "seed": 3, "strict": true, "mse": 2.0359503862227843e-05, "key": "mul(cos(c*x1), exp(c*x1)) + x1", "lp": 619.9, "K": 2, "secs": 52.6}
+{"arm": "fairt", "law": "x^2 + y^2", "index": 21, "seed": 3, "strict": true, "mse": 4.979057959375957e-05, "key": "sq(x1) + sq(x2) + x1", "lp": -270.21, "K": 3, "secs": 17.7}
+{"arm": "fairt", "law": "distance sqrt(x^2 + y^2)", "index": 22, "seed": 3, "strict": false, "mse": 0.0014992766896626214, "key": "mul(sqrt(x1), x2) + x1 + x2", "lp": 106.01, "K": 3, "secs": 15.6}
+{"arm": "fac", "law": "distance sqrt(x^2 + y^2)", "index": 22, "seed": 3, "strict": false, "mse": 0.0001296424831876314, "key": "sqrt(mul(x1, x2)) + x1 + x2", "lp": 106.64, "K": 3, "secs": 23.3}
+{"arm": "fac", "law": "x^2 + y^2", "index": 21, "seed": 3, "strict": true, "mse": 4.979057959375957e-05, "key": "sq(x1) + sq(x2) + x1", "lp": -270.21, "K": 3, "secs": 26.7}
+{"arm": "fairt", "law": "Michaelis-Menten 2 S/(0.5 + S)", "index": 24, "seed": 3, "strict": false, "mse": 0.000993205405315738, "key": "sqrt(sqrt(x1))", "lp": 293.7, "K": 1, "secs": 6.9}
+{"arm": "fac", "law": "Michaelis-Menten 2 S/(0.5 + S)", "index": 24, "seed": 3, "strict": false, "mse": 0.000993205405315738, "key": "sqrt(sqrt(x1))", "lp": 293.7, "K": 1, "secs": 8.0}
+{"arm": "fac", "law": "Planck nu^3/(exp(nu/T) - 1)", "index": 23, "seed": 3, "strict": false, "mse": 0.00025491955688544037, "key": "exp: ln(x1) + mul(ln(x1), x2) + x1 + x2", "lp": -382.02, "K": 4, "secs": 27.4}
+{"arm": "fac", "law": "Hill n=2 1.5 S^2/(1 + S^2)", "index": 25, "seed": 3, "strict": false, "mse": 0.0005608683630955323, "key": "sin(x1) + x1", "lp": 346.34, "K": 2, "secs": 9.0}
+{"arm": "fairt", "law": "Hill n=2 1.5 S^2/(1 + S^2)", "index": 25, "seed": 3, "strict": false, "mse": 0.0005608683630955323, "key": "sin(x1) + x1", "lp": 346.34, "K": 2, "secs": 6.2}
+{"arm": "fairt", "law": "Planck nu^3/(exp(nu/T) - 1)", "index": 23, "seed": 3, "strict": true, "mse": 2.2479793754242926e-05, "key": "div(cube(x1), (c + exp(div(x1, x2)))) + x1", "lp": -382.07, "K": 2, "secs": 38.9}
+{"arm": "fairt", "law": "Hill n=3 S^3/(1.2^3 + S^3)", "index": 26, "seed": 3, "strict": true, "mse": 0.00014491017821163232, "key": "inv((c + cube(x1))) + x1", "lp": 433.78, "K": 2, "secs": 14.7}
+{"arm": "fac", "law": "Monod 0.8 S/(2 + S)", "index": 27, "seed": 3, "strict": false, "mse": 0.0003033600122401445, "key": "sqrt(x1) + x1", "lp": 594.01, "K": 2, "secs": 9.6}
+{"arm": "fac", "law": "Hill n=3 S^3/(1.2^3 + S^3)", "index": 26, "seed": 3, "strict": true, "mse": 0.00014491017821163232, "key": "inv((c + cube(x1))) + x1", "lp": 433.78, "K": 2, "secs": 11.6}
+{"arm": "fairt", "law": "Monod 0.8 S/(2 + S)", "index": 27, "seed": 3, "strict": false, "mse": 0.0003033600122401445, "key": "sqrt(x1) + x1", "lp": 594.01, "K": 2, "secs": 7.3}
+{"arm": "fairt", "law": "Gompertz 5 exp(-3 exp(-0.5 t))", "index": 29, "seed": 3, "strict": false, "mse": 0.0001920576666946334, "key": "exp: sin(sqrt(x1)) + sqrt(x1)", "lp": -28.35, "K": 2, "secs": 6.0}
+{"arm": "fairt", "law": "logistic 10/(1 + 9 exp(-0.8 t))", "index": 28, "seed": 3, "strict": false, "mse": 0.00019996896885837072, "key": "exp(c*sq(x1)) + x1", "lp": -248.92, "K": 2, "secs": 8.8}
+{"arm": "fac", "law": "logistic 10/(1 + 9 exp(-0.8 t))", "index": 28, "seed": 3, "strict": false, "mse": 0.00019996896885837072, "key": "exp(c*sq(x1)) + x1", "lp": -248.92, "K": 2, "secs": 13.5}
+{"arm": "fac", "law": "Gompertz 5 exp(-3 exp(-0.5 t))", "index": 29, "seed": 3, "strict": false, "mse": 0.0002123118707872561, "key": "exp: exp(c*x1) + x1", "lp": -27.29, "K": 2, "secs": 18.7}
+{"arm": "fairt", "law": "allometric 3.4 M^0.75", "index": 30, "seed": 3, "strict": false, "mse": 6.645060462872674e-05, "key": "exp: ln(x1)", "lp": -740.23, "K": 1, "secs": 5.5}
+{"arm": "fac", "law": "allometric 3.4 M^0.75", "index": 30, "seed": 3, "strict": false, "mse": 6.645060462872674e-05, "key": "exp: ln(x1)", "lp": -740.23, "K": 1, "secs": 10.3}
+{"arm": "fac", "law": "Arrhenius 5 exp(-4/T)", "index": 31, "seed": 3, "strict": false, "mse": 0.00016246354151637247, "key": "exp: ln(x1) + x1", "lp": 243.76, "K": 2, "secs": 11.5}
+{"arm": "fairt", "law": "Arrhenius 5 exp(-4/T)", "index": 31, "seed": 3, "strict": false, "mse": 0.00016246354151637247, "key": "exp: ln(x1) + x1", "lp": 243.76, "K": 2, "secs": 8.7}
+{"arm": "fairt", "law": "Q10 2 * 2.3^((T-20)/10)", "index": 32, "seed": 3, "strict": false, "mse": 9.833679477487504e-05, "key": "exp(sqrt(x1)) + x1", "lp": -20.4, "K": 2, "secs": 8.0}
+{"arm": "fac", "law": "Q10 2 * 2.3^((T-20)/10)", "index": 32, "seed": 3, "strict": false, "mse": 9.833679477487504e-05, "key": "exp(sqrt(x1)) + x1", "lp": -20.4, "K": 2, "secs": 10.6}
+{"arm": "fairt", "law": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "index": 34, "seed": 3, "strict": false, "mse": 0.0010346036832368014, "key": "div(sqrt(x1), (c + div(x2, x1)))", "lp": 325.59, "K": 1, "secs": 16.4}
+{"arm": "fac", "law": "half-life N0 2^(-t/tau)", "index": 33, "seed": 3, "strict": false, "mse": 0.00016705233481213562, "key": "exp: exp(c*div(x2, x3)) + ln(x1)", "lp": 145.52, "K": 2, "secs": 33.1}
+{"arm": "fairt", "law": "half-life N0 2^(-t/tau)", "index": 33, "seed": 3, "strict": false, "mse": 0.00016705233481213562, "key": "exp: exp(c*div(x2, x3)) + ln(x1)", "lp": 145.52, "K": 2, "secs": 36.0}
+{"arm": "fairt", "law": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "index": 35, "seed": 3, "strict": true, "mse": 0.00021172720157554978, "key": "inv(x1) + x1", "lp": 524.71, "K": 2, "secs": 6.4}
+{"arm": "fac", "law": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "index": 35, "seed": 3, "strict": true, "mse": 0.00021172720157554978, "key": "inv(x1) + x1", "lp": 524.71, "K": 2, "secs": 8.5}
+{"arm": "fac", "law": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "index": 34, "seed": 3, "strict": true, "mse": 0.00014792795450666716, "key": "div(x1, (c + add(add(c*x2, x1), x1))) + x1", "lp": 323.2, "K": 2, "secs": 24.0}
+{"arm": "fairt", "law": "Haldane 2 S/(0.5 + S + S^2/3)", "index": 36, "seed": 3, "strict": false, "mse": 0.006336618048422428, "key": "exp: sq(ln(x1)) + x1", "lp": 511.74, "K": 2, "secs": 7.9}
+{"arm": "fac", "law": "Haldane 2 S/(0.5 + S + S^2/3)", "index": 36, "seed": 3, "strict": false, "mse": 0.006336618048422428, "key": "exp: sq(ln(x1)) + x1", "lp": 511.74, "K": 2, "secs": 11.4}
+{"arm": "fairt", "law": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "index": 37, "seed": 3, "strict": false, "mse": 0.006857779569367766, "key": "sqrt(x1) + sqrt(x2)", "lp": -19.63, "K": 2, "secs": 11.5}
+{"arm": "fac", "law": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "index": 37, "seed": 3, "strict": false, "mse": 0.006857779569367766, "key": "sqrt(x1) + sqrt(x2)", "lp": -19.63, "K": 2, "secs": 14.8}
+{"arm": "fairt", "law": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "index": 39, "seed": 3, "strict": false, "mse": 0.0031509638687946544, "key": "exp: ln(x1) + mul(ln(x1), x1) + sq(x1) + x1", "lp": 293.05, "K": 4, "secs": 11.9}
+{"arm": "fac", "law": "Nernst 0.0862 T ln(Co/Ci)", "index": 38, "seed": 3, "strict": true, "mse": 2.3009158597780714e-05, "key": "mul(ln(div(x2, x3)), x1) + x1", "lp": -872.4, "K": 2, "secs": 26.6}
+{"arm": "fairt", "law": "Nernst 0.0862 T ln(Co/Ci)", "index": 38, "seed": 3, "strict": true, "mse": 2.3009158597780714e-05, "key": "mul(ln(div(x2, x3)), x1) + x1", "lp": -872.4, "K": 2, "secs": 27.4}
+{"arm": "fac", "law": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "index": 39, "seed": 3, "strict": false, "mse": 0.0017634396381339902, "key": "exp: exp(c*x1) + ln(x1)", "lp": 302.81, "K": 2, "secs": 30.8}
+{"arm": "fac", "law": "gravity G m1 m2/r^2", "index": 0, "seed": 4, "strict": true, "mse": 5.9402598241117224e-06, "key": "div(mul(x1, x2), sq(x3)) + x1", "lp": -695.3, "K": 2, "secs": 26.5}
+{"arm": "fairt", "law": "Coulomb q1 q2/(4 pi eps r^2)", "index": 1, "seed": 4, "strict": true, "mse": 6.596071458137271e-06, "key": "div(mul(x1, x2), mul(sq(x4), x3)) + x1", "lp": 844.89, "K": 2, "secs": 31.2}
+{"arm": "fairt", "law": "gravity G m1 m2/r^2", "index": 0, "seed": 4, "strict": true, "mse": 5.9402598241117224e-06, "key": "div(mul(x1, x2), sq(x3)) + x1", "lp": -695.3, "K": 2, "secs": 19.7}
+{"arm": "fairt", "law": "kinetic m v^2/2", "index": 2, "seed": 4, "strict": true, "mse": 1.1830041632453824e-05, "key": "mul(sq(x2), x1) + x1", "lp": -139.29, "K": 2, "secs": 15.2}
+{"arm": "fac", "law": "kinetic m v^2/2", "index": 2, "seed": 4, "strict": true, "mse": 1.1830041632453824e-05, "key": "mul(sq(x2), x1) + x1", "lp": -139.29, "K": 2, "secs": 21.5}
+{"arm": "fac", "law": "Coulomb q1 q2/(4 pi eps r^2)", "index": 1, "seed": 4, "strict": true, "mse": 6.596071458139632e-06, "key": "div(mul(div(x2, x3), x1), sq(x4)) + x1", "lp": 844.54, "K": 2, "secs": 48.8}
+{"arm": "fac", "law": "potential m g h", "index": 3, "seed": 4, "strict": true, "mse": 1.8838553948819583e-05, "key": "mul(x1, x2) + x1", "lp": -743.5, "K": 2, "secs": 12.7}
+{"arm": "fairt", "law": "potential m g h", "index": 3, "seed": 4, "strict": true, "mse": 1.8838553948819583e-05, "key": "mul(x1, x2) + x1", "lp": -743.5, "K": 2, "secs": 13.4}
+{"arm": "fac", "law": "grav. potential G M m/r", "index": 4, "seed": 4, "strict": true, "mse": 8.07482776355207e-06, "key": "mul(div(x2, x3), x1) + x1", "lp": -779.9, "K": 2, "secs": 20.5}
+{"arm": "fairt", "law": "Kepler T = 2pi sqrt(a^3/(G M))", "index": 5, "seed": 4, "strict": true, "mse": 2.354509148311529e-05, "key": "mul(sqrt(div(x1, x2)), x1) + x1", "lp": -377.45, "K": 2, "secs": 17.7}
+{"arm": "fac", "law": "Kepler T = 2pi sqrt(a^3/(G M))", "index": 5, "seed": 4, "strict": true, "mse": 2.354509148311529e-05, "key": "mul(sqrt(div(x1, x2)), x1) + x1", "lp": -377.45, "K": 2, "secs": 21.1}
+{"arm": "fairt", "law": "grav. potential G M m/r", "index": 4, "seed": 4, "strict": true, "mse": 8.074827763552067e-06, "key": "div(mul(x1, x2), x3) + x1", "lp": -779.9, "K": 2, "secs": 17.7}
+{"arm": "fairt", "law": "pendulum 2pi sqrt(L/g)", "index": 6, "seed": 4, "strict": true, "mse": 6.823239514335724e-05, "key": "sqrt(div(x1, x2)) + x1", "lp": 93.48, "K": 2, "secs": 14.3}
+{"arm": "fac", "law": "pendulum 2pi sqrt(L/g)", "index": 6, "seed": 4, "strict": true, "mse": 6.823239514335724e-05, "key": "sqrt(div(x1, x2)) + x1", "lp": 93.48, "K": 2, "secs": 14.1}
+{"arm": "fac", "law": "ideal gas n R T/V", "index": 7, "seed": 4, "strict": true, "mse": 8.074827763552492e-06, "key": "mul(div(x2, x3), x1) + x1", "lp": -845.6, "K": 2, "secs": 21.9}
+{"arm": "fairt", "law": "ideal gas n R T/V", "index": 7, "seed": 4, "strict": true, "mse": 8.07482776355251e-06, "key": "div(mul(x1, x2), x3) + x1", "lp": -845.6, "K": 2, "secs": 18.2}
+{"arm": "fac", "law": "Snell n2 = n1 sin t1/sin t2", "index": 8, "seed": 4, "strict": true, "mse": 9.443018142218778e-06, "key": "mul(div(sin(x2), sin(x3)), x1) + x1", "lp": 94.74, "K": 2, "secs": 22.7}
+{"arm": "fairt", "law": "Snell n2 = n1 sin t1/sin t2", "index": 8, "seed": 4, "strict": true, "mse": 9.443018142219703e-06, "key": "mul(div(x1, sin(x3)), sin(x2)) + x1", "lp": 94.74, "K": 2, "secs": 27.2}
+{"arm": "fac", "law": "Gaussian exp(-x^2/2)", "index": 10, "seed": 4, "strict": false, "mse": 0.003177935432383295, "key": "cos(cos(x1)) + cos(x1) + x1", "lp": 665.35, "K": 3, "secs": 14.0}
+{"arm": "fairt", "law": "Gaussian exp(-x^2/2)", "index": 10, "seed": 4, "strict": false, "mse": 0.003195990274542037, "key": "div(cube(sin(x1)), cube(x1)) + x1", "lp": 660.84, "K": 2, "secs": 8.9}
+{"arm": "fac", "law": "relativistic m0/sqrt(1-v^2/c^2)", "index": 9, "seed": 4, "strict": false, "mse": 0.0003466759196582384, "key": "mul(cube(div(x2, x3)), x1) + x1", "lp": 118.54, "K": 2, "secs": 21.4}
+{"arm": "fairt", "law": "relativistic m0/sqrt(1-v^2/c^2)", "index": 9, "seed": 4, "strict": false, "mse": 0.00021775822102928155, "key": "exp: cube(div(x2, x3)) + ln(x1)", "lp": 120.52, "K": 2, "secs": 32.9}
+{"arm": "fac", "law": "I.6.2 normal(th; sig)", "index": 11, "seed": 4, "strict": false, "mse": 0.0006268424414557519, "key": "div(inv((c + exp(sqrt(cube(div(x1, x2)))))), x2) + x1 + x2", "lp": 907.46, "K": 3, "secs": 48.0}
+{"arm": "fac", "law": "Doppler f0 c/(c - v)", "index": 12, "seed": 4, "strict": true, "mse": 8.79372206808203e-06, "key": "mul(div(x1, sub(x2, x3)), x3) + x1", "lp": -203.76, "K": 2, "secs": 36.4}
+{"arm": "fairt", "law": "I.6.2 normal(th; sig)", "index": 11, "seed": 4, "strict": false, "mse": 0.0006268424404001396, "key": "inv(mul((c + exp(sqrt(cube(div(x1, x2))))), x2)) + x1 + x2", "lp": 907.8, "K": 3, "secs": 48.3}
+{"arm": "fairt", "law": "Doppler f0 c/(c - v)", "index": 12, "seed": 4, "strict": true, "mse": 4.442038176107862e-05, "key": "div(x1, (c + div(x3, x2))) + x1", "lp": -203.4, "K": 2, "secs": 31.7}
+{"arm": "fairt", "law": "spring k x^2/2", "index": 14, "seed": 4, "strict": true, "mse": 1.219845164952494e-05, "key": "mul(sq(x2), x1) + x1", "lp": -293.67, "K": 2, "secs": 15.7}
+{"arm": "fac", "law": "spring k x^2/2", "index": 14, "seed": 4, "strict": true, "mse": 1.219845164952494e-05, "key": "mul(sq(x2), x1) + x1", "lp": -293.67, "K": 2, "secs": 26.1}
+{"arm": "fairt", "law": "centripetal m v^2/r", "index": 13, "seed": 4, "strict": true, "mse": 6.161990096752197e-06, "key": "div(mul(sq(x2), x1), x3) + x1", "lp": -641.22, "K": 2, "secs": 18.6}
+{"arm": "fac", "law": "centripetal m v^2/r", "index": 13, "seed": 4, "strict": true, "mse": 6.161990096752197e-06, "key": "div(mul(sq(x2), x1), x3) + x1", "lp": -641.22, "K": 2, "secs": 33.0}
+{"arm": "fairt", "law": "Stefan-Boltzmann 5.67 A T^4", "index": 16, "seed": 4, "strict": true, "mse": 9.873703433087646e-06, "key": "mul(sq(sq(x2)), x1) + x1", "lp": -1005.39, "K": 2, "secs": 18.5}
+{"arm": "fac", "law": "projectile v^2 sin(2 th)/g", "index": 15, "seed": 4, "strict": true, "mse": 1.0202655635744758e-05, "key": "mul(div(sin(c*x2), x3), sq(x1)) + x1", "lp": 223.97, "K": 2, "secs": 33.1}
+{"arm": "fac", "law": "Stefan-Boltzmann 5.67 A T^4", "index": 16, "seed": 4, "strict": true, "mse": 9.873703433087646e-06, "key": "mul(sq(sq(x2)), x1) + x1", "lp": -1005.39, "K": 2, "secs": 27.9}
+{"arm": "fairt", "law": "projectile v^2 sin(2 th)/g", "index": 15, "seed": 4, "strict": true, "mse": 1.0202655635744758e-05, "key": "mul(div(sin(c*x2), x3), sq(x1)) + x1", "lp": 223.97, "K": 2, "secs": 30.4}
+{"arm": "fairt", "law": "sin x", "index": 18, "seed": 4, "strict": true, "mse": 0.0005193941838377165, "key": "sin(x1) + x1", "lp": 517.82, "K": 2, "secs": 5.9}
+{"arm": "fac", "law": "sin x", "index": 18, "seed": 4, "strict": true, "mse": 0.0005193941838377165, "key": "sin(x1) + x1", "lp": 517.82, "K": 2, "secs": 8.0}
+{"arm": "fairt", "law": "oscillator A cos(1.5 t)", "index": 19, "seed": 4, "strict": true, "mse": 2.837326375572904e-05, "key": "mul(cos(c*x2), x1) + x1", "lp": 129.08, "K": 2, "secs": 23.0}
+{"arm": "fac", "law": "oscillator A cos(1.5 t)", "index": 19, "seed": 4, "strict": true, "mse": 2.837326375572904e-05, "key": "mul(cos(c*x2), x1) + x1", "lp": 129.08, "K": 2, "secs": 39.2}
+{"arm": "fairt", "law": "Lorentz q (E + v B)", "index": 17, "seed": 4, "strict": true, "mse": 2.2197250358812022e-06, "key": "mul(add(mul(x3, x4), x2), x1) + x1", "lp": -798.62, "K": 2, "secs": 38.8}
+{"arm": "fac", "law": "Lorentz q (E + v B)", "index": 17, "seed": 4, "strict": true, "mse": 2.2197250358812022e-06, "key": "mul(add(mul(x3, x4), x2), x1) + x1", "lp": -798.62, "K": 2, "secs": 56.5}
+{"arm": "fac", "law": "damped exp(-0.3 t) cos(2 t)", "index": 20, "seed": 4, "strict": true, "mse": 2.731033452381533e-05, "key": "mul(cos(c*x1), exp(c*x1)) + x1", "lp": 644.13, "K": 2, "secs": 47.1}
+{"arm": "fac", "law": "x^2 + y^2", "index": 21, "seed": 4, "strict": true, "mse": 2.7330266588326078e-05, "key": "sq(x1) + sq(x2) + x1", "lp": -287.28, "K": 3, "secs": 25.1}
+{"arm": "fairt", "law": "damped exp(-0.3 t) cos(2 t)", "index": 20, "seed": 4, "strict": true, "mse": 2.731033452381533e-05, "key": "mul(cos(c*x1), exp(c*x1)) + x1", "lp": 644.13, "K": 2, "secs": 55.2}
+{"arm": "fairt", "law": "x^2 + y^2", "index": 21, "seed": 4, "strict": true, "mse": 2.7330266588326078e-05, "key": "sq(x1) + sq(x2) + x1", "lp": -287.28, "K": 3, "secs": 15.5}
+{"arm": "fairt", "law": "distance sqrt(x^2 + y^2)", "index": 22, "seed": 4, "strict": false, "mse": 0.00013907976943891768, "key": "mul(sqrt(x1), sqrt(x2)) + x1 + x2", "lp": 93.03, "K": 3, "secs": 18.9}
+{"arm": "fac", "law": "distance sqrt(x^2 + y^2)", "index": 22, "seed": 4, "strict": false, "mse": 0.0001390797694389175, "key": "sqrt(mul(x1, x2)) + x1 + x2", "lp": 96.57, "K": 3, "secs": 14.7}
+{"arm": "fairt", "law": "Michaelis-Menten 2 S/(0.5 + S)", "index": 24, "seed": 4, "strict": false, "mse": 0.0006175663488562614, "key": "exp(c*x1) + x1", "lp": 278.44, "K": 2, "secs": 4.9}
+{"arm": "fac", "law": "Michaelis-Menten 2 S/(0.5 + S)", "index": 24, "seed": 4, "strict": false, "mse": 0.0006175663488562614, "key": "exp(c*x1) + x1", "lp": 278.44, "K": 2, "secs": 22.2}
+{"arm": "fairt", "law": "Planck nu^3/(exp(nu/T) - 1)", "index": 23, "seed": 4, "strict": true, "mse": 1.1858711891917402e-05, "key": "div(cube(x1), (c + exp(div(x1, x2)))) + x1", "lp": -399.38, "K": 2, "secs": 26.4}
+{"arm": "fac", "law": "Planck nu^3/(exp(nu/T) - 1)", "index": 23, "seed": 4, "strict": true, "mse": 1.1858711887089917e-05, "key": "mul(cube(x1), inv((c + exp(div(x1, x2))))) + x1", "lp": -402.58, "K": 2, "secs": 41.6}
+{"arm": "fac", "law": "Hill n=2 1.5 S^2/(1 + S^2)", "index": 25, "seed": 4, "strict": false, "mse": 0.00046334585923340485, "key": "sin(ln(x1)) + x1", "lp": 332.03, "K": 2, "secs": 7.8}
+{"arm": "fairt", "law": "Hill n=2 1.5 S^2/(1 + S^2)", "index": 25, "seed": 4, "strict": false, "mse": 0.00046334585923340485, "key": "sin(ln(x1)) + x1", "lp": 332.03, "K": 2, "secs": 8.8}
+{"arm": "fairt", "law": "Monod 0.8 S/(2 + S)", "index": 27, "seed": 4, "strict": false, "mse": 0.0003246538044723999, "key": "sin(sqrt(x1)) + x1", "lp": 579.21, "K": 2, "secs": 5.1}
+{"arm": "fac", "law": "Monod 0.8 S/(2 + S)", "index": 27, "seed": 4, "strict": false, "mse": 0.0003246538044723999, "key": "sin(sqrt(x1)) + x1", "lp": 579.21, "K": 2, "secs": 8.4}
+{"arm": "fairt", "law": "Hill n=3 S^3/(1.2^3 + S^3)", "index": 26, "seed": 4, "strict": false, "mse": 9.75342892792486e-05, "key": "exp: exp(c*x1) + x1", "lp": 426.51, "K": 2, "secs": 17.7}
+{"arm": "fac", "law": "logistic 10/(1 + 9 exp(-0.8 t))", "index": 28, "seed": 4, "strict": false, "mse": 0.0001273267402735116, "key": "exp(c*sq(x1)) + x1", "lp": -259.08, "K": 2, "secs": 12.4}
+{"arm": "fac", "law": "Gompertz 5 exp(-3 exp(-0.5 t))", "index": 29, "seed": 4, "strict": false, "mse": 0.00012823491709738978, "key": "exp: inv((c + x1))", "lp": -36.37, "K": 1, "secs": 12.5}
+{"arm": "fairt", "law": "logistic 10/(1 + 9 exp(-0.8 t))", "index": 28, "seed": 4, "strict": false, "mse": 0.0001273267402735116, "key": "exp(c*sq(x1)) + x1", "lp": -259.08, "K": 2, "secs": 6.5}
+{"arm": "fac", "law": "allometric 3.4 M^0.75", "index": 30, "seed": 4, "strict": false, "mse": 9.962108729773473e-05, "key": "exp: ln(x1)", "lp": -759.17, "K": 1, "secs": 6.0}
+{"arm": "fairt", "law": "allometric 3.4 M^0.75", "index": 30, "seed": 4, "strict": false, "mse": 9.962108729773473e-05, "key": "exp: ln(x1)", "lp": -759.17, "K": 1, "secs": 6.9}
+{"arm": "fac", "law": "Arrhenius 5 exp(-4/T)", "index": 31, "seed": 4, "strict": false, "mse": 0.00017693547192036663, "key": "exp(x1) + x1", "lp": 226.63, "K": 2, "secs": 8.0}
+{"arm": "fairt", "law": "Arrhenius 5 exp(-4/T)", "index": 31, "seed": 4, "strict": false, "mse": 0.00017693547192036663, "key": "exp(x1) + x1", "lp": 226.63, "K": 2, "secs": 4.9}
+{"arm": "fac", "law": "Hill n=3 S^3/(1.2^3 + S^3)", "index": 26, "seed": 4, "strict": false, "mse": 0.0001088418045677179, "key": "cube(x1) + exp(cos(x1))", "lp": 425.49, "K": 2, "secs": 7.9}
+{"arm": "fairt", "law": "Gompertz 5 exp(-3 exp(-0.5 t))", "index": 29, "seed": 4, "strict": false, "mse": 0.00012823491709738978, "key": "exp: inv((c + x1))", "lp": -36.37, "K": 1, "secs": 14.1}
+{"arm": "fairt", "law": "Q10 2 * 2.3^((T-20)/10)", "index": 32, "seed": 4, "strict": false, "mse": 9.945809231727916e-05, "key": "exp: inv(x1) + x1", "lp": -51.45, "K": 2, "secs": 6.7}
+{"arm": "fac", "law": "Q10 2 * 2.3^((T-20)/10)", "index": 32, "seed": 4, "strict": false, "mse": 9.945809231727916e-05, "key": "exp: inv(x1) + x1", "lp": -51.45, "K": 2, "secs": 11.4}
+{"arm": "fac", "law": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "index": 34, "seed": 4, "strict": false, "mse": 0.0005127142418392095, "key": "div(x1, (c + add(add(x1, x2), x2))) + x1", "lp": 319.35, "K": 2, "secs": 25.6}
+{"arm": "fairt", "law": "competitive inhib. 2 S/(0.5(1 + I/0.3) + S)", "index": 34, "seed": 4, "strict": false, "mse": 0.0005127142418392095, "key": "div(x1, (c + add(add(x1, x2), x2))) + x1", "lp": 319.35, "K": 2, "secs": 25.6}
+{"arm": "fac", "law": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "index": 35, "seed": 4, "strict": true, "mse": 0.00033319518110339644, "key": "inv(x1) + x1", "lp": 538.84, "K": 2, "secs": 9.5}
+{"arm": "fairt", "law": "Lineweaver-Burk 1/v = 0.25/S + 0.5", "index": 35, "seed": 4, "strict": true, "mse": 0.00033319518110339644, "key": "inv(x1) + x1", "lp": 538.84, "K": 2, "secs": 5.8}
+{"arm": "fac", "law": "half-life N0 2^(-t/tau)", "index": 33, "seed": 4, "strict": false, "mse": 0.0001476253899450736, "key": "exp: exp(c*div(x2, x3)) + ln(x1)", "lp": 149.76, "K": 2, "secs": 41.0}
+{"arm": "fairt", "law": "Haldane 2 S/(0.5 + S + S^2/3)", "index": 36, "seed": 4, "strict": false, "mse": 0.0036835048613619724, "key": "exp: ln(x1) + sqrt(x1) + x1", "lp": 507.81, "K": 3, "secs": 9.1}
+{"arm": "fac", "law": "Haldane 2 S/(0.5 + S + S^2/3)", "index": 36, "seed": 4, "strict": false, "mse": 0.005751491084356917, "key": "div(x1, exp(x1)) + ln(x1)", "lp": 507.29, "K": 2, "secs": 13.8}
+{"arm": "fairt", "law": "half-life N0 2^(-t/tau)", "index": 33, "seed": 4, "strict": false, "mse": 0.0001476253899450736, "key": "exp: exp(c*div(x2, x3)) + ln(x1)", "lp": 149.76, "K": 2, "secs": 36.6}
+{"arm": "fairt", "law": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "index": 37, "seed": 4, "strict": false, "mse": 0.0014406873264247687, "key": "ln(x2) + sqrt(x1)", "lp": -27.2, "K": 2, "secs": 10.9}
+{"arm": "fac", "law": "Henderson-Hasselbalch 4.76 + log10(A/HA)", "index": 37, "seed": 4, "strict": false, "mse": 0.0014406873264247687, "key": "ln(x2) + sqrt(x1)", "lp": -27.2, "K": 2, "secs": 15.2}
+{"arm": "fairt", "law": "Nernst 0.0862 T ln(Co/Ci)", "index": 38, "seed": 4, "strict": true, "mse": 2.4489989027633234e-05, "key": "mul(ln(div(x3, c*x2)), x1)", "lp": -886.44, "K": 1, "secs": 21.3}
+{"arm": "fairt", "law": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "index": 39, "seed": 4, "strict": false, "mse": 0.0014620096894184024, "key": "exp: cube(x1) + ln(x1) + mul(ln(x1), x1) + x1", "lp": 298.78, "K": 4, "secs": 12.8}
+{"arm": "fac", "law": "Nernst 0.0862 T ln(Co/Ci)", "index": 38, "seed": 4, "strict": true, "mse": 2.4489989368398848e-05, "key": "mul(ln(div(c*x2, x3)), x1)", "lp": -886.44, "K": 1, "secs": 38.6}
+{"arm": "fac", "law": "Bateman 5(exp(-0.2 t) - exp(-1.5 t))", "index": 39, "seed": 4, "strict": false, "mse": 0.0016663413888230306, "key": "exp: cos(ln(x1)) + inv(exp(x1)) + x1", "lp": 299.21, "K": 3, "secs": 41.1}

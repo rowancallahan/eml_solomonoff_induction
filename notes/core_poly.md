@@ -1,0 +1,112 @@
+# Products, ratios, powers, low polynomials, interactions (branch core-poly)
+
+Benchmark `core_poly.py`, tables `core_report.py`, checks `check_core.py`. Development data, seeds 720,000-720,215 used so far.
+
+## Benchmark
+- 36 cells: 18 forms, each alone and with 1-3 linear terms. N in {50, 200, 1000, 5000}, p in {inputs of the truth, 10, 50}, SNR in {2, 5, 20}, normal and lognormal noise, balanced. Random coefficients; every term has sd U(.5, 1.5).
+- exact, the same rule for every method: the model expands to the true monomials, or its refit equals the noise-free truth to 1e-6 with no more terms than the truth and no constant near 0.
+- Errors are relative to predicting median(y_train), on noise-free targets, capped at 1; no answer = 1. `ex` moves the true inputs 40% of their range beyond the box.
+- visible: every true term has |t| >= 4 in the OLS fit of the true form. The others can hardly be recovered by any method.
+- Budget 120 s x host factor.
+
+## Why v2 fails (first block, 108 sets, 7f6ec0d)
+`python core_report.py classes results/core_v2.jsonl`: 36 exact, 31 unfinished within 120 s, 19 prior, 18 likelihood (tie or worse), 4 search. Of the 72 misses 51 are visible.
+- N <= 200: the prior. A term costs its own code, so a full quadratic in 3-5 inputs scores 19 to 113 nats below the pick.
+- N >= 1000: time. Any square, cube or product of 3 inputs started the full search.
+- My development runs shared the CPU with part of this run (at low priority), so v2's times are somewhat pessimistic.
+
+## Changes in the search (the target is unchanged)
+1. **One screen** (`screen`): products a * b scored by their gain next to given columns, minus bits. a, b: one-input functions, b also a library tree; for p <= 50 also three powers of inputs. Replaces the pair loop, `units` and the factor screen f438a70.
+2. The first, cheap phase covers all products of powers.
+3. Chains start at a local optimum (`climb`, best-neighbour steps).
+4. Deeper terms are also tried next to the linear part and next to a linear term in every input (top 0).
+5. Pool screening and pre-fitting of pool constants on at most 500 rows.
+
+One tree per monomial: products of powers in another factor order are no longer separate states.
+Sampler checks (kraft, pathcheck, kernelcheck, mixcheck, deepcheck) pass with the group code off and on. deepcheck needed a repair: it cleared a cache that 0de6748 had removed.
+
+### Settings of the screen (108 sets of the first block, 40 fair_term laws with noise seed 0)
+| next to | bits subtracted | true term among the best 60 | best exact score within 1 nat of the best option: core / fair |
+|---|---|---|---|
+| current fit | no | 41 / 108 | 62 / 108, 27 / 40 |
+| current fit | yes | 69 / 108 | 90 / 108, 38 / 40 |
+| a linear term in every input | no | 48 / 108 | 57 / 108, 21 / 40 |
+| a linear term in every input | yes | 88 / 108 | 92 / 108, 35 / 40 |
+| both | yes | 91 / 108 | 105 / 108, 40 / 40 |
+
+Used: both, bits subtracted. "Both" has 120 entries instead of 60, so part of its lead is size.
+
+### fair_term against the factor screen f438a70
+Criterion set beforehand: exact count not worse.
+- Noise seeds 1, 2 (80 runs): 43 against 44. **Missed by one.** The lost run (Planck) was a driver fault: the term was ranked first but never tried next to a linear part. Change 4 repairs it and was made after seeing this run, so these 80 runs are no longer unseen.
+- New noise seeds 3, 4 (80 runs): 44 against 45. **Missed by one again.** Median MSE 9.8e-5 against 9.9e-5, median 17.7 s against 23.0 s; the final score is lower by more than .5 nat on 5 runs and higher on 5.
+- The coordinating session accepted this as a tie. That is a judgement, not a pass of the criterion.
+
+pumadyn32nh (smoke test): x16 * cos(x5) is ranked first and is the fitted equation; relative MAE .663 in range.
+
+## Group code (a prior change, off by default: `GROUP=1`)
+The monomials of a model are coded as a set: number of active inputs uniform on 0..p, which ones, highest degree, a size per degree, a subset. Mixed 1/2 : 1/2 with the per-tree code, so no model loses more than .7 nats. Kraft sum by enumeration: .875 (p = 1, degree 4), .873 (p = 2, degree 4), .743 (p = 3, degree 2).
+
+## Three arms on 108 new sets (seeds 720,108-720,215)
+None of these sets was used for a choice. Same 120 s x 1.43, interleaved, 4 fits in parallel. base = 0de6748; screen = the search changes above; screen + group = the same with `GROUP=1`.
+
+108 data sets
+
+| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| base | 0.00069, 0.0873 | 0.0027, 0.1808 | 0.027, 0.1473 | 0.057, 0.2397 | 51/108 | 51/92 | 8, 15 | 6 | 0 | 30, 126 |
+| screen | 0.00031, 0.0582 | 0.00065, 0.1088 | 0.018, 0.1003 | 0.024, 0.1689 | 71/108 | 71/92 | 0, 0 | 6 | 2 | 16, 179 |
+| screen+group | 0.00027, 0.0218 | 0.00043, 0.0493 | 0.016, 0.0634 | 0.021, 0.1069 | 84/108 | 83/92 | 2, 3 | 6 | 0 | 16, 133 |
+
+| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | exact only b / only a (McNemar p) | MSE in lower / higher by > 5% (sign test p) |
+|---|---|---|---|---|---|
+| screen against base | 0.67 [0.36, 1.11] | 0.60 [0.40, 0.86] | +20 [12, 28] | 23 / 3 (p = 8.8e-05) | 28 / 9 (p = 0.0026) |
+| screen+group against base | 0.25 [0.11, 0.44] | 0.27 [0.15, 0.43] | +33 [25, 41] | 33 / 0 (p = 2.3e-10) | 38 / 5 (p = 2.5e-07) |
+| screen+group against screen | 0.37 [0.18, 0.69] | 0.45 [0.25, 0.72] | +13 [7, 19] | 14 / 1 (p = 0.00098) | 22 / 6 (p = 0.0037) |
+
+| form | n | base: exact, MSE in, MAE in (capped means) | screen: exact, MSE in, MAE in (capped means) | screen+group: exact, MSE in, MAE in (capped means) |
+|---|---|---|---|---|
+| product | 12 | 7, 0.1899, 0.230 | 9, 0.0235, 0.068 | 10, 0.0362, 0.079 |
+| ratio | 18 | 8, 0.1176, 0.205 | 14, 0.0285, 0.078 | 14, 0.0174, 0.064 |
+| power | 12 | 6, 0.0707, 0.104 | 8, 0.0019, 0.023 | 10, 0.0019, 0.022 |
+| poly | 18 | 7, 0.0006, 0.018 | 11, 0.0004, 0.015 | 14, 0.0003, 0.014 |
+| quad | 24 | 4, 0.0931, 0.207 | 11, 0.1474, 0.214 | 16, 0.0275, 0.098 |
+| sparsequad | 6 | 3, 0.3074, 0.357 | 2, 0.3031, 0.347 | 4, 0.1360, 0.176 |
+| interaction | 18 | 16, 0.0050, 0.043 | 16, 0.0058, 0.048 | 16, 0.0056, 0.045 |
+
+- An error interval is a 90% bootstrap over data sets. "Extra terms" counts models with more roots than the truth, not every false term.
+- Search changes: 20 more exact. In extrapolation the capped mean MSE falls by 40%; in range by 33%, with an interval that includes no change.
+- Two `screen` fits ran 150 s and 179 s, past the 138 s tolerance, and count as failures (error 1). The deadline is not checked inside the new code (`climb`, `screen`); open defect. Not counting them as failures, the in-range capped mean MSE is .0873 / .0398 / .0218.
+- Three sets are lost by `screen` against base: in 720126 and 720158 the wrong pick has the higher score, in 720154 it has the lower one (search).
+- The group code lowers the in-range capped mean MSE by 63% beyond the search changes (45% without the lateness penalty), far more than the 5% asked for. It is a prior change and stays off until the owner approves it.
+
+## The one screen against units + factor screen (same 108 sets)
+Rule set beforehand by the coordinating session: swap if the one screen has at most 2 fewer exact answers and at most 5% higher error. **Not met: 4 fewer, 48% higher in-range capped mean MSE. No swap.**
+The comparison arm is this code with only the screens swapped back (`units` of abc599f, `factors` of f438a70, the old pair loop). It ran after the other three arms, not interleaved with them, with 4 fits in parallel as well.
+
+108 data sets
+
+| arm | MSE in: median, capped mean | MSE ex: median, capped mean | MAE in | MAE ex | exact | exact, visible | extra terms: runs, total | median nodes | no answer | s: median, max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| units+factors | 0.00025, 0.0394 | 0.00054, 0.0733 | 0.016, 0.0817 | 0.022, 0.1347 | 75/108 | 75/92 | 0, 0 | 6 | 0 | 21, 130 |
+| screen | 0.00031, 0.0582 | 0.00065, 0.1088 | 0.018, 0.1003 | 0.024, 0.1689 | 71/108 | 71/92 | 0, 0 | 6 | 2 | 16, 179 |
+
+| b against a | capped mean MSE in, b / a | capped mean MSE ex, b / a | exact b - a | exact only b / only a (McNemar p) | MSE in lower / higher by > 5% (sign test p) |
+|---|---|---|---|---|---|
+| screen against units+factors | 1.48 [1.01, 2.54] | 1.48 [1.14, 2.08] | -4 [-8, -1] | 0 / 4 (p = 0.12) | 5 / 7 (p = 0.77) |
+
+| form | n | units+factors: exact, MSE in, MAE in (capped means) | screen: exact, MSE in, MAE in (capped means) |
+|---|---|---|---|
+| product | 12 | 9, 0.0235, 0.068 | 9, 0.0235, 0.068 |
+| ratio | 18 | 14, 0.0285, 0.078 | 14, 0.0285, 0.078 |
+| power | 12 | 8, 0.0019, 0.023 | 8, 0.0019, 0.023 |
+| poly | 18 | 13, 0.0005, 0.016 | 11, 0.0004, 0.015 |
+| quad | 24 | 12, 0.0625, 0.130 | 11, 0.1474, 0.214 |
+| sparsequad | 6 | 3, 0.3030, 0.345 | 2, 0.3031, 0.347 |
+| interaction | 18 | 16, 0.0058, 0.048 | 16, 0.0058, 0.048 |
+
+- Without the lateness penalty the in-range capped mean MSE is equal (.0394 / .0398); in extrapolation the one screen is still 28% higher (.0733 / .0941). It failed the count of exact answers either way.
+- The 4 lost sets: in 720134, 720154 and 720207 its pick has the higher score (by .3 to 1.4 nats) than the right equation, in 720158 the lower one by 8 nats (search). Why the one screen overruns the deadline in two sets and units + factors does not is not known.
+
+## Not done
+PySR, BMS, SISSO++ and TabPFN on this benchmark; harm checks of the new code on classic, linreg and sim_rand 4,100-4,159; the deadline inside `climb` and `screen`.

@@ -117,7 +117,7 @@ def factor():
     with ThreadPool(4) as P: return float(np.median(P.map(cal, range(4))) / 20.3)
 def job(a):
     method, seed, F = a; cap = CAP.get(method, 120) * F; B = 120 * F; t = time.time()
-    p = subprocess.run(["bash", "-c", f'ulimit -v {16000000 if method in ("pysr", "tabpfn", "lasso3", "ols3") else 6000000}; exec timeout -s KILL {round(cap + 60 * F + 60)} "$@"', "_", sys.executable, "core_poly.py", "one", method, str(seed), str(B)], capture_output=True, text=True); wall = time.time() - t
+    p = subprocess.run(["bash", "-c", f'ulimit -v {16000000 if method in ("pysr", "tabpfn", "lasso3", "ols3") else 10000000}; exec timeout -s KILL {round(cap + 60 * F + 60)} "$@"', "_", sys.executable, "core_poly.py", "one", method, str(seed), str(B)], capture_output=True, text=True); wall = time.time() - t
     L = [json.loads(l[4:]) for l in p.stdout.splitlines() if l[:4] == "ROW "]; row = dict(method=method, **data(seed)["meta"], status="ok", exact=False, mae_in=1., mae_ex=1., mse_in=1., mse_ex=1., expr="", secs=wall)
     if L: row |= L[-1]; row["status"] = "ok" if not p.returncode else "check_timeout"
     else: row["status"] = "timeout" if wall >= cap else "oom" if any(s in p.stderr for s in ("MemoryError", "bad_alloc", "Unable to allocate")) else "crash: " + p.stderr[-300:]
