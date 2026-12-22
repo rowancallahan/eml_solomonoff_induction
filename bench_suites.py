@@ -14,7 +14,7 @@ def sym(e, xs, th):  # tree -> sympy
     return dict(sq=lambda a: a ** 2, cube=lambda a: a ** 3, sqrt=sp.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=sp.exp, ln=sp.log, sin=sp.sin, cos=sp.cos, add=sp.Add, mul=sp.Mul,
                 sub=lambda a, b: a - b, div=lambda a, b: a / b, eml=lambda a, b: sp.exp(a) - sp.log(b))[e[0]](*a)
 def equation(st, p):
-    xs = sp.symbols(f"x1:{p + 1}", positive=True); K = len(st.trees); it = iter(st.v[1 + K:]); eta = sp.Float(st.v[0], 6) + sum(sp.Float(b, 6) * sym(e, xs, it) for b, e in zip(st.v[1:], st.trees))
+    xs = sp.symbols(f"x1:{p + 1}", positive=True); K = len(st.trees); it = iter(st.v[1 + K:]); c = [sp.Rational(dict(st.fix)[i]) if i in dict(st.fix) else sp.Float(b, 6) for i, b in enumerate(st.v[:1 + K])]; eta = c[0] + sum(b * sym(e, xs, it) for b, e in zip(c[1:], st.trees))
     return str(sp.exp(eta) if st.top else eta)
 
 def wide(names=None, seeds=(0, 1, 2), noises=("rel", "abs")):

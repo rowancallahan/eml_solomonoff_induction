@@ -35,7 +35,8 @@ def srb(name, noise, budget=120):
     X, y, Xt, yt, ft, truth, s = load(name, float(noise)); t = time.time(); signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget")); signal.alarm(budget + 5)
     _, d = U.fit(X, y, "normal"); signal.alarm(0); st = d["st"]; mu = U.pred(st, Xt); r2 = lambda a: float(1 - np.sum((a - mu) ** 2) / np.sum((a - a.mean()) ** 2))
     model = sp.sympify(BS.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)})
-    U.emit(dict(suite="srb", id=f"{name}@{noise}", p=len(s), secs=round(time.time() - t, 1), ok=solved(truth, model), acc=r2(yt) > .999, r2_clean=r2(ft), model=str(model), truth=str(truth), key=U.key(st), mass=d["mass"], mass_fam=d["mass_fam"], rule_noise=d["noise"]))
+    U.emit(dict(suite="srb", id=f"{name}@{noise}", p=len(s), secs=round(time.time() - t, 1), ok=solved(truth, model), acc=r2(yt) > .999, r2_clean=r2(ft), model=str(model), truth=str(truth), key=U.key(st), mass=d["mass"], mass_fam=d["mass_fam"], rule_noise=d["noise"],
+                struct=U.check(d | dict(st=d["m"].state(st.top, st.items())), Xt, ft, 1e-6)[0], struct_pre=U.check(d | dict(st=d["st0"]), Xt, ft, 1e-6)[0]))  # structure exact with every coefficient free: the MAP after / before polish (before = the g = N MAP)
 
 def af_sim(truth, p, N, snr, seed, Nt=2000):  # origin/autofe bench_autofe.sim, Gaussian truths only (same rng stream)
     r = np.random.default_rng([seed, p, N, snr, AF.index(truth)]); n = N + Nt; X = r.uniform(.5, 3, (n, p)); assert truth in ("linear", "lin+x1x2", "lin+x3/x4", "lin+exp", "lin+ln", "single-exp")

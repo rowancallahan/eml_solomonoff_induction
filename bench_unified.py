@@ -8,16 +8,21 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import sys, json, time, itertools, numpy as np
 from scipy.special import logsumexp
 import graph_eml as G
+SNAP = bool(os.environ.get("SNAP"))  # optional rational snapping of constants and coefficients (notes/noise.md); off by default
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
-def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
+def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees) + "".join(f" | {'a' if i == 0 else 'b%d' % i} = {r}" for i, r in st.fix)
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
 def fit1(X, y, noise, **kw):
-    t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); b = max(m.cache.values(), key=lambda s: s.lp)
+    if not SNAP: b = m.polish(b)  # default: fbadc8b behaviour
+    C = list(m.cache.values()); lp = np.array([s.lp for s in C]); lp = lp[np.isfinite(lp)]; st = b
+    if SNAP:  # OPTIONAL (SNAP=1): structure, masses and logZ stay those of the g = N search; the empirical-Bayes g only decides which constants and coefficients of that MAP are reported as rationals
+        m.rescore(); st = m.polish(m.cache[b.top, b.trees]); print("POLISH " + json.dumps(dict(noise=noise, pre=key(b), post=key(st))), file=sys.stderr, flush=True)
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
-    return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(st.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in m.cache.values() if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
-                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
+    return dict(m=m, st=st, st0=m.cache[b.top, b.trees] if SNAP else b, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(b.lp - logsumexp(lp))), mass_fam=float(np.exp(logsumexp([s.lp for s in C if np.isfinite(s.lp) and fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+                chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(C), acc=m.acc, secs=time.time() - t,
                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
 
 def fit(X, y, noise, **kw):
@@ -28,13 +33,16 @@ def fit(X, y, noise, **kw):
 
 def check(r, Xg, fg, tol):
     """Refit the MAP structure to the noiseless target; exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
-    st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15)
+    st, m = r["st"], r["m"]; K = len(st.trees); M2 = G.Model(Xg, fg); _, v, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15, fix=st.fix); ix = [i for i in range(len(st.v)) if i not in dict(st.fix)]
     if v is None: return False, None
+    if st.fix:  # snap audit (stderr): each snapped coefficient against its value in the free refit to the noiseless target; exact = that free refit matches (the structure is right, so the true value is defined)
+        _, vf, _ = M2.fit(st.top, st.trees, st.v[1 + K:], tol=1e-15); e = vf is not None and bool(np.abs(pred(st, Xg, vf) - fg).max() < tol * np.abs(fg).max())
+        print("SNAP " + json.dumps(dict(key=key(st), exact=e, snaps=[[i, str(r), None if vf is None else float(vf[i])] for i, r in st.fix])), file=sys.stderr, flush=True)
     mu = pred(st, Xg, v); F = M2.design(st.trees, v[1 + K:])[:, 1:]; sc = np.abs(v[1:1 + K]) * F.std(0) / np.std(np.log(fg) if st.top else fg)
     ok = bool(np.isfinite(mu).all() and np.abs(mu - fg).max() < tol * np.abs(fg).max() and (K == 0 or sc.min() > 1e-6 and sc.max() < 1e3) and np.all(np.abs(v[1 + K:]) > 1e-8))
-    _, _, J = m.fit(st.top, st.trees, st.v[1 + K:]); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
+    _, _, J = m.fit(st.top, st.trees, st.v[1 + K:], fix=st.fix); rr = m.res(st.top, m.design(st.trees, st.v[1 + K:]) @ st.v[:1 + K]); se = np.sqrt(np.diag(np.linalg.pinv(J.T @ J)) * (rr @ rr) / max(m.N - len(st.v), 1))
     A = np.linalg.pinv(J.T @ J); h = np.minimum(np.einsum('ij,jk,ik->i', J, A, J), .99); hc = np.sqrt(np.diag(A @ (J.T * (rr / (1 - h)) ** 2) @ J @ A))  # HC3 sandwich (robust to unequal variances)
-    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), covered90=(np.abs(st.v - v) <= 1.645 * se).tolist(), covered90_hc3=(np.abs(st.v - v) <= 1.645 * hc).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
+    return ok, dict(v=v.tolist(), est=st.v.tolist(), se=se.tolist(), fix=[[i, str(r)] for i, r in st.fix], covered90=(np.abs(st.v - v)[ix] <= 1.645 * se).tolist(), covered90_hc3=(np.abs(st.v - v)[ix] <= 1.645 * hc).tolist(), maxerr=float(np.abs(mu - fg).max() / np.abs(fg).max()),
                     test_rmse=float(np.sqrt(np.mean((pred(st, Xg) - fg) ** 2) / np.mean(fg ** 2))))
 
 def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
@@ -68,7 +76,7 @@ def sanity(seeds=range(10)):
         def post(g, out):  # pass = refit equals the true function with no more terms than the truth; exact = the very same roots; coefficients vs the oracle OLS on the true support
             ks = {G.show(e) for e in g["st"].trees}; ex = ks == true and g["st"].top == (kind != "lin"); N = 200
             dz = float(np.max(np.abs(g["st"].v - ols.params) / ols.bse)) if ex else None
-            return dict(passed=out["recovered"] and out["K"] <= len(true), exact=ex, spurious=sorted(ks - true), missed=sorted(true - ks), coef_vs_ols_sd=dz, se_vs_ols=float(np.max(np.array(out["refit"]["se"]) / ols.bse)) if ex else None)
+            return dict(passed=out["recovered"] and out["K"] <= len(true), exact=ex, spurious=sorted(ks - true), missed=sorted(true - ks), coef_vs_ols_sd=dz, se_vs_ols=float(np.max(np.array(out["refit"]["se"]) / ols.bse)) if ex and not g["st"].fix else None)
         g, d, out = row("sanity", X, y, "normal" if kind == "lin" else "lognormal", Xg, fg, 1e-6, dict(kind=kind, p=p, dense=dense, seed=seed), post, seed=seed)
         fails += [] if out["recovered"] and out["K"] <= len(true) else [(kind, p, dense, seed, out["key"])]
     assert not fails, fails  # must-pass suite

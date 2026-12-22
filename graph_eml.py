@@ -20,7 +20,7 @@ np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
-COMM, RANK = ("add", "mul"), 1e-5
+COMM, RANK, GMAX = ("add", "mul"), 1e-5, float(__import__("os").environ.get("GMAX", 1e12))
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
@@ -92,7 +92,7 @@ def library(X, vs, level, cap):
             if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, b))
     return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
 class State:
-    def __init__(s, top, trees, lev, lpr, v): s.top, s.trees, s.lev, s.lpr, s.v, s.lp = top, trees, lev, lpr, v, lev + lpr
+    def __init__(s, top, trees, lev, lpr, v, fix=()): s.top, s.trees, s.lev, s.lpr, s.v, s.lp, s.fix = top, trees, lev, lpr, v, lev + lpr, fix  # fix: ((i, rational), ...) snapped entries of (a, b)
     def items(s):  # [(tree, its fitted constants)]
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
@@ -111,26 +111,33 @@ class Model:
         mu = np.exp(np.minimum(eta, 700)) if top else eta
         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
         return np.where(np.isfinite(r), r, s.big)
-    def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
+    eb = False  # the search runs at g = N (flat once rss / zz < 1 / N: it stops instead of chasing approximants of clean data); rescore() switches to the empirical-Bayes g
+    def g(s, q, d):  # local empirical-Bayes g: argmax_g of the g-prior evidence at residual fraction q = rss / zz (g = N cannot tell fits apart once q < 1 / N), capped at GMAX
+        return np.clip(((s.N - 1 - d) - (s.N - 1) * q) / (q * np.maximum(d, 1) + 1e-300), 0, GMAX) if s.eb else s.N + 0 * q
+    def lev(s, rss, d, g=None):  # d = number of collapsed reals besides the intercept (b's + free constants)
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
-        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+        g = s.g(rss / s.zz, d) if g is None else g; return s.c0 + (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
-    def fit(s, top, trees, th0, tol=1e-9):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v
+    def fit(s, top, trees, th0, tol=1e-9, fix=(), g=None):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v (free entries only; fix: snapped entries of (a, b))
         K, n = len(trees), len(th0); cut = np.cumsum([0] + [nth(e) for e in trees]); D = s.design(trees, th0); var = [k for k in range(K) if cut[k + 1] > cut[k]]
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # only the columns with free constants change
             for k in var: D[:, 1 + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
             return D
-        f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
-        def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
+        fx = dict(fix); ix = np.array([i for i in range(1 + K + n) if i not in fx], int); v0 = np.zeros(1 + K + n); v0[list(fx)] = [float(r) for r in fx.values()]
+        def full(u): v = v0.copy(); v[ix] = u; return v
+        f = lambda u: s.res(top, des((v := full(u))[1 + K:]) @ v[:1 + K])
+        def jac(u): return jfull(full(u))[:, ix]
+        def jfull(v):  # d res / d eta elementwise by a difference; linear part exact; one design evaluation per free constant
             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
-            for i in range(n): t2 = th.copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i] += hi; J[:, 1 + K + i] = g * (des(t2) @ c - eta) / hi
+            for i in range(n):  # only the root holding constant i is re-evaluated
+                k = int(np.searchsorted(cut, i, 'right')) - 1; t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; J[:, 1 + K + i] = g * c[1 + k] * (ev(trees[k], s.X, iter(t2)) - D[:, 1 + k]) / hi
             return J
-        w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
-        if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
-        rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+        w, t = s.work(top); sw = np.sqrt(w); lin = ix[ix <= K]; v = np.r_[np.linalg.lstsq(D[:, lin] * sw[:, None], (t - D @ v0[:1 + K]) * sw, rcond=None)[0], th0]
+        if (n or (s.noise, top) not in (("normal", 0), ("lognormal", 1))) and len(v): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
+        rr, J, v = f(v), jac(v), full(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+        sv = np.linalg.svd(J / nJ, compute_uv=False) if len(ix) else [1]; return (s.lev(rr @ rr, len(ix) - 1, g) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
@@ -138,31 +145,46 @@ class Model:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
             s.th0[e] = [V[i][1] for i in np.argsort(-np.array(c), kind="stable")]
         return s.th0[e][k % len(s.th0[e])] if s.th0[e] else None
-    def state(s, top, items):
+    def state(s, top, items, fix=()):
         """Cached exact log posterior of a structure (a function of the structure only: NST fixed starts, start d puts copy j at grid variant d + 4 j; passed constants unused)."""
-        trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
+        trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees, fix) if fix else (top, trees)  # fix indexes (a, b) in sorted-tree order
         if k not in s.cache:
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees); lev, v = -INF, None  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
+            par = s.state(top, items) if fix else None; ok = ok and (par is None or par.lev > -INF); K = len(trees)  # a snapped state keeps the g of its free form (same prior scale on the remaining reals)
+            g = s.g((r := s.res(top, s.design(trees, par.v[1 + K:]) @ par.v[:1 + K])) @ r / s.zz, len(par.v) - 1) if fix and ok else None
             for d in range((NST if any(map(nth, trees)) else 1) if ok else 0):
-                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float)) if None not in th0 else (-INF, None, None)
+                th0 = [s.init(e, d + 4 * trees[:i].count(e)) for i, e in enumerate(trees)]; l2, v2, _ = s.fit(top, trees, np.array([t for th in th0 for t in th], float), fix=fix, g=g) if None not in th0 else (-INF, None, None)
                 if l2 > lev or v is None: lev, v = l2, v2
-            s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
+            s.cache[k] = State(top, trees, lev, s.lprior(top, trees) - LN2 * sum(CR - CF + rat_bits(r) for _, r in fix), v, fix)  # a coefficient is free (3/4, inside the 1 bit per root) or rational (1/4)
         return s.cache[k]
-    def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
-        rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
+    def rescore(s):  # after the search: every scored free-form state at the empirical-Bayes g (same optimum, the evidence at its rss; no refit) -> the MAP, for polish
+        s.eb, old, s.cache = True, [t for t in s.cache.values() if not t.fix and np.isfinite(t.lev)], {}
+        for t in old: K = len(t.trees); r = s.res(t.top, s.design(t.trees, t.v[1 + K:]) @ t.v[:1 + K]); s.cache[t.top, t.trees] = State(t.top, t.trees, s.lev(r @ r, len(t.v) - 1), t.lpr, t.v)
+        return max(s.cache.values(), key=lambda t: t.lp)
+    def polish(s, st):
+        """Greedy on exact scores: a free constant -> a nearby small rational or its node dropped (then the class representative); a collapsed coefficient (a, b) -> a nearby small rational (a: also 0)."""
+        rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e); near = lambda c: {r for r in {Fraction(round(c * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - c) < .05 * abs(c)}
+        def mk(its, a):  # its: [(tree, constants, snapped b or None)], a: snapped intercept or None
+            o = sorted(range(len(its)), key=lambda k: repr(its[k][0])); return s.state(st.top, [its[k][:2] for k in o], tuple(([(0, a)] if a is not None else []) + [(1 + i, its[k][2]) for i, k in enumerate(o) if its[k][2] is not None]))
         while True:
-            best, it = st, st.items()
-            for k, (e, th) in enumerate(it):
+            fx = dict(st.fix); a = fx.get(0); its = [(e, th, fx.get(1 + k)) for k, (e, th) in enumerate(st.items())]; C = [mk(its, r) for r in near(st.v[0]) | {Fraction(0)}] if a is None and s.eb else []
+            for k, (e, th, r) in enumerate(its):
                 for i, q in enumerate([q for q in nodes(e) if free(sub(e, q))]):
-                    R = [r for r in {Fraction(round(th[i] * d), d) for d in (1, 2, 3, 4)} - {0} if abs(r - th[i]) < .05 * abs(th[i])]
-                    for e2 in [sub(e, q, (*sub(e, q), r)) for r in R] + [sub(e, q, sub(e, q)[1])]:
-                        c = s.state(st.top, [x if j != k else (rep(canon(e2)), th[:i] + th[i + 1:] if rep(canon(e2)) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
-            if best is st: return st
+                    for e2 in [sub(e, q, (*sub(e, q), r2)) for r2 in near(th[i])] + [sub(e, q, sub(e, q)[1])]:
+                        e3 = rep(canon(e2)); C.append(mk(its[:k] + [(e3, th[:i] + th[i + 1:] if e3 == e2 else None, r)] + its[k + 1:], a))
+                if r is None and s.eb: C += [mk(its[:k] + [(e, th, r2)] + its[k + 1:], a) for r2 in near(st.v[1 + k])]
+            best = max([st] + C, key=lambda x: x.lp)
+            if best is st: break
             st = best
+        while st.fix:  # a coefficient stays snapped only on strong evidence: freeing it alone must cost T_SNAP nats (Bayes factor 10); the weakest is freed first
+            d, o = min(((st.lp - (o := s.state(st.top, st.items(), tuple(f for f in st.fix if f != x))).lp, o) for x in st.fix), key=lambda t: t[0])
+            if d >= T_SNAP: break
+            st = o
+        return st
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
-        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+        q = np.maximum(1 - R / s.W[t].zz, 1e-15); g = s.g(q, d); return (s.N - 1 - d) / 2 * np.log1p(g) - (s.N - 1) / 2 * np.log1p(g * q)
     def build(s, vs=None, level=None, keep=None, T=600, res=(), lite=False):  # res: extra residuals to screen against (stage 2: the chains' current fits); lite: pool + Grams only
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
         ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
@@ -370,7 +392,7 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
         start = [init or ((max(path, key=lambda st: st.lp), m.state(0, []) if stop else path[-1]) if path else (m.best, m.state(0, [])))[c % 2] for c in range(chains)]
         w = warm and not L and m.state(warm.top, warm.items()); start = [max(st, w, key=lambda s: s.lp) if w and c % 2 == 0 else st for c, st in enumerate(start)]  # warm: even chains start at the better of their start and this state
         L = L or [[Chain(start[c], b, (seed, c, i)) for i, b in enumerate(betas)] for c in range(chains)]
-        for l in L[::2] if big and stage else (): l[0].st = max(l[0].st, *path, key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
+        for l in L[::2] if big and stage else (): l[0].st = max([l[0].st, *path], key=lambda st: st.lp)  # an even chain moves to that path's best state if it is better (initialisation)
         for it in range(sweeps):
             for c, l in enumerate(L):
                 for ch in l:
@@ -382,7 +404,7 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
             if stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break
     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
 
-LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
+LIN, M_STOP, T_BF, T_SNAP = -.5, 10, 3., log(10)  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
 def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
