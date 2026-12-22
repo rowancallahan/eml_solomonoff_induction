@@ -107,3 +107,63 @@ n = 120: sparse_lin 20, lin_odd 17, law 25, mult_log 18, rational 19, periodic 2
 - Rescoring cannot show what a search run under a new prior would find. "+ truth" bounds the recoveries from above, except where a search would find an exact form that is neither in v2's cache nor among the encodings of the truth.
 - 120 draws cannot exclude a small effect: 3 gains of 120, the most seen, is compatible with a rate up to about 7%.
 - Two mistakes of mine, both repaired: for a few minutes 8 runs shared the memory and two were killed (all unfinished runs were redone), and the dump crashed on 5 mult_log draws whose truth has a cheaper equivalent form (fixed and rerun).
+
+## 6. Follow-up: where the search loses the truth
+Script: `prior_probe.py`. Rows: `results/prior_probe.jsonl`. The saved runs hold the scored states but not the library or the pool, so the 13 + 19 draws were **rerun** with recording on (v2 unchanged, 400 s, 4.5 GB). For the 13, the gaps match the saved runs. "Library" = v2's list of candidate trees; "pool" = what is left after its screen; "visited" = some chain stood in a state with that root.
+
+**In short**
+- Of the 19 over-budget draws, **8 already held the correct formula as their best state when they were cut**. In 6 the truth was still ahead, in 5 v2's best state scored above the truth.
+- That leaves 19 draws where the truth is ahead and not found (13 + 6). In 9 a true root was never in the library, in 5 it was in the pool but no chain visited it, in 3 one of its inputs had been dropped by the leaves-only first stage, in 2 the screen dropped it.
+- **Factor screen B would put every missing root in the pool in 5 of these 19** (2 of the 13, 3 of the 6). That is an upper bound for what it recovers.
+
+### The 13 draws a perfect search would gain
+gap = truth's log posterior minus the MAP's, in nats, under the noise with which the truth wins. "Full run" = did `fast()` start its second phase (all moves)?
+
+| seed | family | p | N | gap | lost root | where lost | full run | B |
+|---|---|---|---|---|---|---|---|---|
+| 2014 | rational | 50 | 1000 | 13.7 | 1/(c + x31^3) | screen | yes | no |
+| 2029 | lin_odd | 100 | 50 | 47.3 | x17 x77/x98^2 | input x77 dropped | no | no |
+| 2039 | periodic | 100 | 50 | 29.2 | sin(c x46) | in pool, not visited | no | no |
+| 2085 | mult_log | 10 | 200 | 2.1 | x2^2 x4/x8 | not in library | yes | yes, rank 1 |
+| 2115 | mult_log | 100 | 200 | 16.3 | x14 x81/x73^2 | inputs dropped | no | no |
+| 2117 | periodic | 50 | 50 | 175.0 | sin(c x1) | in pool, not visited | no | no |
+| 2119 | lin_odd | 50 | 50 | 24.6 | sin(c x23); 1/x17 | input x23 dropped; in pool, not visited | no | no |
+| 2126 | law | 2 | 50 | 0.4 | sqrt(x1^2 + x2^2) | not in library | no | no |
+| 2131 | lin_odd | 3 | 1000 | 5.0 | x2 x3/x1^2 | not in library | yes | yes, rank 2 |
+| 2133 | mult_log | 50 | 200 | 1.7 | ln x48, ln x19, ln x47 (exp top) | in pool, not visited | no | no |
+| 2137 | lin_odd | 10 | 1000 | 8.4 | sin(c x2) | screen | yes | no |
+| 2162 | law | 5 | 200 | 30.0 | x1/sqrt(1 - (x2/x3)^2) | not in library | yes | no |
+| 2165 | periodic | 100 | 50 | 3.4 | sin(c x66) | in pool, not visited | yes | no |
+
+- So "the root never enters the pool", found on fair_term, holds for 9 of the 13 here, not all.
+- **In 7 of the 13 the full run never started**: no deeper state beat the shallow answer by 3 nats, though the truth was ahead by up to 175. In 3 of the 7 (2039, 2117, 2133) every true root was already in the pool.
+
+### The 19 over-budget draws
+State at the cut, under the noise being fitted then.
+
+| best state at the cut | draws | seeds |
+|---|---|---|
+| correct formula | 8 | 2043, 2049, 2059, 2097, 2103, 2109, 2111, 2159 |
+| truth ahead, not found | 6 | 2023 (11.4 nats), 2035 (25.0), 2053 (90.6), 2089 (26.9), 2134 (8.8), 2191 (10,331) |
+| scores above the truth | 5 | 2007, 2047, 2163, 2173, 2182 |
+
+- All 8 were in their first fit, the one with the generating noise family. Returning the best state at the limit would report them as correct with that noise.
+- The domain rule needs a second fit when y > 0 and the noise is not Poisson. That applies to 4 of the 8 (2043, 2059, 2103, 2109), and there the second fit never ran, so the rule's choice is unknown.
+- 2173 was cut in its second fit, with the wrong noise, so its -50 nats says little about the truth.
+- Of the 6 with the truth ahead: in 5 a root was not in the library (three times u v/w^2; 1/(c + x^2) and u/v because the library is smaller above 12 inputs), in 1 (2023) all roots were in the pool.
+
+### What screen B covers
+B as described in the search-additive session (its code was not pushed): x_j^a times a library tree, a = +-1, 2, 3, scored beside a linear term in every input, best 60 join the pool. Its ranking was recomputed here on the last pool of each run. Covered = every root missing from the pool ranks in the top 60.
+
+- Covered, 5 of 19: 2085, 2131, 2035, 2053, 2089, all u v/w^2 or x^2 y/z, all at rank 1-5. The last three are also over budget, so they need the time or memory fix as well.
+- Not covered, 14 of 19: 5 already have every root in the pool; 3 need an input the first stage dropped; 2 lose a term with a free constant in the screen (Hill, sin); 2 are other nested forms (sqrt(x^2 + y^2), relativistic mass); 2 have more than 12 inputs in stage 2, where B does not run (2134, 2191).
+
+### Memory or time, by p
+| p | draws (no NB) | memory | time |
+|---|---|---|---|
+| 1-8 | 54 | 0 | 0 |
+| 10 | 27 | 0 | 2 |
+| 50 | 35 | 6 | 3 |
+| 100 | 23 | 5 | 3 |
+
+By N: all 8 time cuts are at N = 1000; memory cuts are 9 at N = 200 and 2 at N = 1000; none at N = 50. The memory cuts came after 66-390 s. What holds the memory was not settled: dropping the deep move's caches at the cut returned only about 0.1 GB of address space, which does not show whether they were the cause.
