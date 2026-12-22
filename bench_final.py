@@ -4,10 +4,12 @@
          p in (20, 100, 500, 1000) (dense: 20-200), N in (50, 100, 200), inputs independent or AR(.7), SNR = var f / var noise in (1, 3, 10)
   near   764,000+ (48)  nearly linear laws: one smooth function of 1-2 of p = 1-5 inputs on a narrow range U(1, 1 + w), w in (.3, .6, 1), N in (100, 300, 1000), SNR in (100, 400, 2500)
   classic 765,000+ (60) and rand 766,000+ (40): bench_rand.rand_classic, sim_rand        wide 767,000+ (40): bench_synth.wide (products, single functions, laws among 100-1000 inputs; linear kind too)
+  mixed 768,000+ (36)  2, 5 or 10 linear terms + one non-linear term (a function of one other input or a product of two), p in (15, 50, 200), N in (100, 300), SNR in (5, 20), inputs U(.5, 3); its weight as large as a linear term's
 MARKS for B and for C, each against A (all must hold; squared error relative to the training median, capped at 1, no answer = 1; mean over the group)
   1 many + dense: squared error in range at least 10% lower          2 few: squared error at most 2% higher, right not down by more than 1
   3 near: squared error in range and beyond at most 2% higher, right not down by more than 1
   4 classic: squared error at most 2% higher, right not down by more than 1        5 rand + wide: squared error at most 2% higher, right not down by more than 2
+  6 mixed: squared error at most 2% higher, right not down by more than 1 (added after the review of C, which prices k linear terms lower alone than beside a non-linear root)
 Reported, no mark: p > N, absolute error, extrapolation, size, time, share of dense answers, wins and losses, 90% intervals.
 Right: linear groups: the roots are exactly the true inputs; the others: refit to the noiseless target within 1e-6 (bench_unified.check) and not the all-inputs answer.
 A and B: one run (B only adds a state to the scored ones, key "dense" in the cache), so nothing else differs; C: a second run, back to back on the same host. Rows hold the whole structure and all constants at full precision.
@@ -16,7 +18,7 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, numpy as np, bench_synth as S
 from multiprocessing.pool import ThreadPool
-HERE = os.path.dirname(os.path.abspath(__file__)); SIZE = dict(few=48, many=40, dense=32, near=48, classic=60, rand=40, wide=40); OFF = {g: 761000 + 1000 * i for i, g in enumerate(SIZE)}
+HERE = os.path.dirname(os.path.abspath(__file__)); SIZE = dict(few=48, many=40, dense=32, near=48, classic=60, rand=40, wide=40, mixed=36); OFF = {g: 761000 + 1000 * i for i, g in enumerate(SIZE)}
 NEAR = dict(ln=lambda a, b: np.log(a), sqrt=lambda a, b: np.sqrt(a), inv=lambda a, b: 1 / a, exp=lambda a, b: np.exp(-a), sat=lambda a, b: a / (.5 + a), prod=lambda a, b: a * b, ratio=lambda a, b: a / b, norm=lambda a, b: np.sqrt(a * a + b * b))
 def linear(g, seed):
     rng = np.random.default_rng([seed, 9]); p, N, snr, ar = int(rng.choice((20, 50, 100, 200) if g == "dense" else (100, 500, 1000) if g == "many" else (20, 100, 500, 1000))), int(rng.choice((50, 100, 200))), float(rng.choice((1, 3, 10))), float(rng.choice((0, .7)))
@@ -29,10 +31,13 @@ def linear(g, seed):
 def near(seed):
     rng = np.random.default_rng([seed, 10]); u = list(NEAR)[seed % 8]; two = u in ("prod", "ratio", "norm"); p, N, snr, w = int(rng.integers(1 + two, 6)), int(rng.choice((100, 300, 1000))), float(rng.choice((100, 400, 2500))), float(rng.choice((.3, .6, 1))); i, j = (*rng.permutation(p), 0)[:2]; c = rng.uniform(1, 3) * rng.choice([-1, 1])
     U = lambda lo, hi, n: rng.uniform(lo, hi, (n, p)); return S.finish(rng, lambda X: 1 + c * NEAR[u](X[:, i], X[:, j]), U(1, 1 + w, N), U(1, 1 + w, 1000), U(1 + w, 1 + 1.4 * w, 1000), snr ** .5, f"1 + {c}*{u}(x{i + 1}, x{j + 1})", dict(group="near", kind=u, seed=seed, w=w))
+def mixed(seed):
+    rng = np.random.default_rng([seed, 11]); k, u = (2, 5, 10)[seed % 3], ("ln", "inv", "sat", "exp", "prod", "prod")[seed // 3 % 6]; p, N, snr = int(rng.choice((15, 50, 200))), int(rng.choice((100, 300))), float(rng.choice((5, 20))); J = rng.permutation(p); i, j = J[k:k + 2]; c = rng.choice([-1, 1], k) * rng.uniform(.5, 1.5, k); P = rng.uniform(.5, 3, (4000, p)); h = lambda X: NEAR[u](X[:, i], X[:, j]); b = float(rng.choice([-1, 1]) * P[:, 0].std() / h(P).std())
+    U = lambda lo, hi, n: rng.uniform(lo, hi, (n, p)); return S.finish(rng, lambda X: 1 + X[:, J[:k]] @ c + b * h(X), U(.5, 3, N), U(.5, 3, 1000), U(3, 4, 1000), snr ** .5, f"1 + {c.tolist()} x{(J[:k] + 1).tolist()} + {b}*{u}(x{i + 1}, x{j + 1})", dict(group="mixed", kind=u, seed=seed, terms=k))
 def data(seed):
     g = next(g for g in reversed(OFF) if seed >= OFF[g]); assert 0 <= seed - OFF[g] < SIZE[g]
     if g in ("few", "many", "dense"): return linear(g, seed)
-    if g == "near": return near(seed)
+    if g in ("near", "mixed"): return globals()[g](seed)
     if g == "wide": return S.wide(seed)
     import bench_rand as BR; D = (BR.rand_classic if g == "classic" else BR.sim_rand)(seed); D["noise"] = BR.FIT[D["meta"]["noise_family"]]; D["lim"] = (lambda top: BR.nroots(D["terms"], top)) if D["meta"]["fam"] != "law" else None; D["meta"] |= dict(group=g, kind=D["meta"]["fam"], seed=seed); return D
 def one(seed, B):
@@ -70,7 +75,7 @@ def compare(a, b, A, B, T):
         d = lambda k, f=".4f": f"{v(A, U, k).mean():{f}} -> {v(B, U, k).mean():{f}}"; x, y, r = v(A, U, "mse_in"), v(B, U, "mse_in"), v(B, U, "right") - v(A, U, "right"); i = rng.integers(0, len(U), (10000, len(U))); q = y[i].mean(1) / x[i].mean(1) - 1; sec = lambda X: np.median([X[s]["secs"] / X[s]["F"] for s in U])
         print(f"| {g} | {len(U)} | {v(A, U, 'right').sum():.0f} -> {v(B, U, 'right').sum():.0f} | +{(r > 0).sum()} -{(r < 0).sum()} | {d('mse_in')} | {y.mean() / x.mean() - 1:+.1%} [{np.quantile(q, .05):+.1%}, {np.quantile(q, .95):+.1%}] | {d('mse_ex')} | {d('mae_in')} | {d('mae_ex')} | {d('size', '.1f')} | {v(B, U, 'all_inputs').sum():.0f} | {sec(A):.0f} -> {sec(B):.0f} |")
     q = lambda g, k="mse_in": v(B, G[g], k).mean() / v(A, G[g], k).mean(); d = lambda g: v(B, G[g], "right").sum() - v(A, G[g], "right").sum()
-    M = {"1 many + dense": q("many + dense") <= .9, "2 few": q("few") <= 1.02 and d("few") >= -1, "3 near": q("near") <= 1.02 and q("near", "mse_ex") <= 1.02 and d("near") >= -1, "4 classic": q("classic") <= 1.02 and d("classic") >= -1, "5 rand + wide": q("rand + wide") <= 1.02 and d("rand + wide") >= -2}
+    M = {"1 many + dense": q("many + dense") <= .9, "2 few": q("few") <= 1.02 and d("few") >= -1, "3 near": q("near") <= 1.02 and q("near", "mse_ex") <= 1.02 and d("near") >= -1, "4 classic": q("classic") <= 1.02 and d("classic") >= -1, "5 rand + wide": q("rand + wide") <= 1.02 and d("rand + wide") >= -2, "6 mixed": q("mixed") <= 1.02 and d("mixed") >= -1}
     if a == "A": print("MARKS", b, {k: bool(x) for k, x in M.items()}, "PASSED" if all(M.values()) else "FAILED")
 if __name__ == "__main__":
     if sys.argv[1] == "one": sys.path.insert(0, sys.argv[2]); one(int(sys.argv[3]), float(sys.argv[4]))
