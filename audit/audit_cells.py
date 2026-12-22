@@ -77,9 +77,9 @@ def v2_expr(key, X, y, noise):  # best training fit of the stored structure
 def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
     for (m, s), w in have.items():
-        for r in show(*w.split(":")):
+        for r in {(r["method"], r["case"], r["seed"]): r for r in sorted(show(*w.split(":")), key=lambda r: bool(r.get("front")))}.values():  # a repeated key: the row with the front
             yield r["method"], s, r["case"], r["seed"], r, w
-            if m == "pysr" and r.get("front"): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front
+            if m == "pysr" and (r.get("front") or "front" in r and r["exact"]): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front; front null + exact: the default pick is ASSUMED to be the length pick too
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
             if r["method"] in OLD and r["suite"] in N and (r["method"], r["suite"]) not in have: yield r["method"], r["suite"], r["case"], r["seed"], r | dict(status="ok"), "bl-grid:blgrid"
@@ -88,7 +88,8 @@ def one(m, s, c, k, r, w):
     out = dict(method=m, suite=s, case=c, seed=k, stored=bool(r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False); x = r.get("expr") or ""
     if out["status"] != "ok" or not x: return out | no
     X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
-    if m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; x = f"exp({x})" if "poisson" in m else x; out["stored"] = None
+    if m.endswith("_pick") and not r["front"]: out["assumed"] = True
+    elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; x = f"exp({x})" if "poisson" in m else x; out["stored"] = None
     if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) >= cut and not m.endswith("_pick"): return out | dict(strict=False, lenient=None, close=None)
@@ -123,7 +124,7 @@ def cells(R):
     for (s, m), q in sorted(C.items()):
         assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = q[0]["src"]; y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src, HOST.get(src.split(":")[0])); b, f = src.split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m == "v2" else None
         out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, exact_strict=y("strict"), exact_lenient=y("lenient"), lenient_unknown=sum(r.get("lenient") is None for r in q), stored_exact=y("stored"), front_exact=y("front") if any("front" in r for r in q) else None,
-                        close_fit=y("close") if s == "nguyen" else None, exact_strict_120s=lim("strict"), exact_lenient_120s=lim("lenient"), close_fit_120s=lim("close") if s == "nguyen" else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w))
+                        close_fit=y("close") if s == "nguyen" else None, exact_strict_120s=lim("strict"), exact_lenient_120s=lim("lenient"), close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=sum(bool(r.get("assumed")) for r in q) if m.endswith("_pick") else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w))
     L = collections.defaultdict(list); P = lambda b, f, ok=lambda r: True: [L[r["method"]].append((*linreg(r["method"], r), r["seed"], f"{b}:{f}", r.get("secs") or 0)) for r in show(b, f) if ok(r)]
     P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg"); P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in ("oom", "timeout")); [P("grid-sisso-sindy-autofeat", f"grid_{m}_linreg") for m in ("sissopp", "sindy", "autofeat")]; [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso"))
     P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in ("oom", "timeout"))  # failed reruns only fill gaps
