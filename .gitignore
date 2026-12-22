@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/holdout_next/R1_raw/
 data/holdout_next/H*/
+data/holdout_next/C1*/

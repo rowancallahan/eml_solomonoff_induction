@@ -10,6 +10,7 @@ Sealed means: any change of a manifest changes its sha256 (table below) and void
 | H2 | 120 (40 forms x 3) | 920,000+ | `ecbfd638424b740c76336dfd7df9f859992997b4fe04c0b88c08879fb40716f9` |
 | H3 | 120 (40 forms x 3) | 930,000+ | `fd3c9a1dd960d8dad6d86e7a998f7e182cb0c9ee543b7032feceb2e4fd606ec7` |
 | R1 | 28 (18 regression, 10 laws) | 940,000+ | `4c6b4f96989366abfaa3450fdca83d95941f3d21df41cb86892ff84d47acb854` |
+| C1 | 189 (A 100, B 80, C 9) | 941,000-945,999 | `44e7aed8a967013009f348d23eaa9b9dc843404ff141cec674e93de89daec2cb` |
 
 Check: `cd holdout_next; python gen.py check H1 H2 H3; python real.py check` (numpy 2.5.3; `real.py fetch` first to rebuild R1 from the raw files, otherwise only the sealed arrays are verified).
 Open: `python gen.py data H1` writes `data/holdout_next/H1/<seed>.npz` with X, y (train), Xt, ft (2000 points in the box, noiseless), Xe, fe (1000 points, each input in the 25% of its range above the box, less if a physical limit is nearer).
@@ -37,3 +38,12 @@ Limits: the search is a multi-start fit, so a missed overlap is possible; at mos
 1. Law sets and regression sets are reported apart, never pooled into one number.
 2. The partly circular law set (R1_18) is reported on its own line and left out of the headline count: accepted laws recovered out of 9, not 10.
 3. R1_05, R1_09 and R1_13 stay in, but every regression summary is shown twice: all 18 sets, and the 15 without them.
+
+## C1, core batch (linear regression, products and polynomials, real data with p > n)
+Same opening rule. Its files are apart, in `holdout_core/`, so opening C1 does not expose H1-H3 or R1, nor the other way round. Do not read `holdout_core/c1.py` or `manifest_C1.json` before C1 is opened; `C1_RULE.md` is the written rule and has the factor grid and the metrics.
+Check: `cd holdout_core; python c1.py fetch; python c1.py check` (needs the raw files, 11 downloads, about 8 MB, and the package rdata). Open: `python c1.py data` writes `data/holdout_next/C1/*.npz`.
+- Part A: 100 sets, 75 with p > n, 18 dense, 15 with no signal, 24 on real predictor matrices. Part B: 80 sets, 10 families x 8. Part C: 9 real sets, 3 splits each; 1 candidate rejected (p <= n).
+- SNR is var(f) / var(noise) here, not sd / sd as in H1-H3.
+- Seeds start at 941,000 because R1 uses 940,000-940,279.
+- Known weaknesses: (1) core_linear.py and core_poly.py were not read, so a shared design, form or real dataset with them is possible and not checked; no part C set was found by name on any other branch; (2) part B has common forms on purpose, so it tests new draws, not new forms; (3) five of the six real matrices of part A are also the inputs of a part C set, with another outcome;
+  (4) small real sets: three part C sets have < 75 rows, and part A test sets on two expression matrices and one spectra set have 20-22 rows, so single ratios are noisy; (5) heavy tails and small test sets make the realised test SNR differ from the nominal one (80% of the sets within a factor .8-1.35).
