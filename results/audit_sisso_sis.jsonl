@@ -1,0 +1,28 @@
+{"case": "spring k x^2/2", "seed": 50, "sis": 100, "res": 1, "secs": 19.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "spring k x^2/2", "seed": 50, "sis": 100, "res": 10, "secs": 15.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "spring k x^2/2", "seed": 50, "sis": 200, "res": 1, "secs": 124.4, "right": [false, false, false], "form": [false, true, false]}
+{"case": "x^2 + y^2", "seed": 50, "sis": 100, "res": 1, "secs": 16.0, "right": [false, true, false], "form": [false, true, false]}
+{"case": "x^2 + y^2", "seed": 50, "sis": 100, "res": 10, "secs": 16.5, "right": [false, true, false], "form": [false, true, false]}
+{"case": "x^2 + y^2", "seed": 50, "sis": 200, "res": 1, "secs": 172.7, "right": [false, true, false], "form": [false, true, false]}
+{"case": "spring k x^2/2", "seed": 51, "sis": 100, "res": 1, "secs": 15.7, "right": [false, false, false], "form": [false, false, false]}
+{"case": "kinetic m v^2/2", "seed": 50, "sis": 100, "res": 1, "secs": 21.1, "right": [false, false, false], "form": [false, false, false]}
+{"case": "kinetic m v^2/2", "seed": 50, "sis": 100, "res": 10, "secs": 16.2, "right": [false, false, false], "form": [false, false, false]}
+{"case": "kinetic m v^2/2", "seed": 50, "sis": 200, "res": 1, "secs": 130.0, "right": [false, true, false], "form": [false, true, false]}
+{"case": "potential m g h", "seed": 50, "sis": 100, "res": 1, "secs": 15.3, "right": [false, false, false], "form": [false, false, false]}
+{"case": "potential m g h", "seed": 50, "sis": 100, "res": 10, "secs": 17.3, "right": [false, false, false], "form": [false, true, false]}
+{"case": "potential m g h", "seed": 50, "sis": 200, "res": 1, "secs": 165.6, "right": [false, false, false], "form": [false, true, false]}
+{"case": "kinetic m v^2/2", "seed": 51, "sis": 100, "res": 1, "secs": 15.1, "right": [false, false, false], "form": [false, false, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 50, "sis": 100, "res": 1, "secs": 20.7, "right": [false, false, false], "form": [false, false, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 50, "sis": 100, "res": 10, "secs": 15.7, "right": [false, false, false], "form": [false, false, false]}
+{"case": "gravity G m1 m2/r^2", "seed": 50, "sis": 200, "res": 1, "secs": 131.9, "right": [false, false, false], "form": [false, false, false]}
+{"case": "grav. potential G M m/r", "seed": 50, "sis": 100, "res": 1, "secs": 17.4, "right": [false, false, false], "form": [false, false, true]}
+{"case": "grav. potential G M m/r", "seed": 50, "sis": 100, "res": 10, "secs": 18.5, "right": [false, false, false], "form": [false, false, true]}
+{"case": "grav. potential G M m/r", "seed": 50, "sis": 200, "res": 1, "secs": 169.8, "right": [false, true, false], "form": [false, true, true]}
+{"case": "gravity G m1 m2/r^2", "seed": 51, "sis": 100, "res": 1, "secs": 15.8, "right": [false, false, false], "form": [false, false, false]}
+{"case": "ideal gas n R T/V", "seed": 50, "sis": 100, "res": 1, "secs": 20.6, "right": [false, false, false], "form": [false, false, true]}
+{"case": "ideal gas n R T/V", "seed": 50, "sis": 100, "res": 10, "secs": 16.2, "right": [false, false, false], "form": [false, false, true]}
+{"case": "ideal gas n R T/V", "seed": 50, "sis": 200, "res": 1, "secs": 122.8, "right": [false, true, false], "form": [false, true, true]}
+{"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 100, "res": 1, "secs": 15.5, "right": [false, true, false], "form": [false, true, true]}
+{"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 100, "res": 10, "secs": 16.4, "right": [false, true, false], "form": [false, true, true]}
+{"case": "Doppler f0 c/(c - v)", "seed": 50, "sis": 200, "res": 1, "secs": 167.5, "right": [false, true, false], "form": [false, true, true]}
+{"case": "ideal gas n R T/V", "seed": 51, "sis": 100, "res": 1, "secs": 16.5, "right": [false, false, false], "form": [false, false, false]}

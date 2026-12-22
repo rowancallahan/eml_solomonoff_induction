@@ -23,5 +23,9 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | suite | ours | rival | right (wins:losses) | squared error in range | squared error, extrapolation |
 |---|---|---|---|---|---|
 """ + "\n".join(f"| {s} | {a} | {b} | " + " | ".join(lead(s, a, b, c) for c in ("right", "mse_in", "mse_ex")) + " |" for s, a, b in P) + "\n"
+A = [r for r in map(json.loads, open(f"{H}/results/audit_rows.jsonl")) if r["suite"] == "random"]; ok = lambda r: bool(r["right"]) and (r["method"] not in ("v2", "v2_new") or r["secs"] <= 121)
+Q = {f: (lambda r, f=f: r["fam"] == f) for f in ("law", "sparse_lin", "lin_odd", "mult_log", "periodic", "rational")} | {"linear (sparse_lin + lin_odd)": lambda r: r["fam"] in ("sparse_lin", "lin_odd"), "p < 50": lambda r: r["p"] < 50, "p >= 50": lambda r: r["p"] >= 50} | {f"p >= 50, N = {n}": (lambda r, n=n: r["p"] >= 50 and r["N"] == n) for n in (50, 200, 1000)}
+W = "v2 v2_new pysr pysr_pick operon bms sissopp susier_Lp susier_pairs boom lasso".split(); num = lambda f, m, k: sum(bool(k(r)) for r in A if r["method"] == m and f(r))
+T += "\n### Random suite, right answers by part (120 s; in brackets: truth somewhere on the front)\n| part | n | " + " | ".join(W) + " |\n|" + "---|" * (len(W) + 2) + "\n" + "\n".join(f"| {g} | {num(f, 'v2', lambda r: 1)} | " + " | ".join(f"{num(f, m, ok)}" + (f" [{num(f, m, lambda r: r.get('front'))}]" if m in ("pysr", "operon") else "") for m in W) + " |" for g, f in Q.items()) + "\n"
 cut("## Is a lead real?", "\n## Host speed", T)
 open(p, "w").write(t); print("incomplete:", part)

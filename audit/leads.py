@@ -3,6 +3,7 @@ unit      the law (srbench: problem; random, linreg: the draw, each has its own 
 right     wins / losses = cases that only our method / only the rival has right; exact two-sided sign-flip test on (wins - losses) per law; ahead / behind if p < 0.05
 mse_in, mse_ex   min(relative squared error, 1), ours - rival, per case; mean over cases, 95% percentile bootstrap over laws (10,000, seed 0); ahead / behind if the interval excludes 0
 otherwise level.  A row whose equation was cut or not stored is tried as the best and as the worst case; if the verdict depends on it: "unknown".
+random:...  the same test on parts of the random suite (families; linear = sparse_lin + lin_odd; p >= 50, also by N).  Few draws each: p < 0.05 is hard to reach
 v2 and v2_new count at 120 s only (later answers: wrong, error 1).  *_600 methods against *_600.  v2_new errors: its own runs, then the 31 reruns, then v2 rows (copied = how many).
 usage: python leads.py   (after git fetch)"""
 import json, os, subprocess, collections, numpy as np
@@ -43,7 +44,9 @@ def main():
     lost = lambda r: r["status"] == "ok" and r["nearly"] is None and not r["right"]  # equation cut: right is not known
     info = lambda s, a, b: dict(setup=(C.get((s if s != "linreg" else "linreg_interaction", b)) or {}).get("setup"), setup_ours=(C.get((s if s != "linreg" else "linreg_interaction", a)) or {}).get("setup"))
     pairs = [(s, a, b) for s in N for a in OURS for q, b in list(V) if q == s and b not in OURS and full(s, a) and full(s, b) and (a == "v2_600") == b.endswith("_600")]
-    for s, a, b in pairs: A, Q = V[s, a], V[s, b]; assert set(A) == set(Q); out.append(dict(suite=s, measure="right", method=a, rival=b, **right({k: ok(r) for k, r in A.items()}, {k: None if lost(r) and s != "linreg" else ok(r) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
+    F = {k: (r["fam"], r["p"], r["N"]) for k, r in V["random", "v2"].items()}; P = {f"random:{f}": (lambda q, f=f: q[0] == f) for f in sorted({q[0] for q in F.values()})} | {"random:linear": lambda q: q[0] in ("sparse_lin", "lin_odd"), "random:p>=50": lambda q: q[1] >= 50} | {f"random:p>=50,N={n}": (lambda q, n=n: q[1] >= 50 and q[2] == n) for n in (50, 200, 1000)}
+    def parts(s): return [(s, lambda k: True)] + [(g, lambda k, f=f: f(F[k])) for g, f in P.items()] * (s == "random")
+    for s, a, b, g, in_ in [(*q, *x) for q in pairs for x in parts(q[0])]: A, Q = ({k: r for k, r in V[s, m].items() if in_(k)} for m in (a, b)); assert set(A) == set(Q); out.append(dict(suite=g, measure="right", method=a, rival=b, **right({k: ok(r) for k, r in A.items()}, {k: None if lost(r) and s != "linreg" else ok(r) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
     M = collections.defaultdict(dict); E = lambda r, c: None if r["status"] == "cut" else min(1., r["mse_" + c])
     for r in G("origin/grid-mae:results/grid_mae.jsonl"): M[r["suite"], r["method"]][r["case"], r["seed"]] = r
     late = lambda r: dict(r, mse_in=1., mse_ex=1.) if (r["secs"] or 0) > 121 else r
@@ -56,7 +59,8 @@ def main():
         for a in ("v2_new", "v2"):
             A = M[s, a]
             if len(A) == len(Q) == N[s] and set(A) == set(Q) and not (a == "v2_new" and s == "linreg"):
-                for c in ("in", "ex"): out.append(dict(suite=s, measure="mse_" + c, method=a, rival=b, **error({k: E(r, c) for k, r in A.items()}, {k: E(r, c) for k, r in Q.items()}, s), n=len(A), copied=sum(bool(r.get("copied")) for r in A.values()), **info(s, a, b)))
+                for c in ("in", "ex"):
+                    for g, in_ in parts(s): x = [k for k in A if in_(k)]; out.append(dict(suite=g, measure="mse_" + c, method=a, rival=b, **error({k: E(A[k], c) for k in x}, {k: E(Q[k], c) for k in x}, s), n=len(x), copied=sum(bool(A[k].get("copied")) for k in x), **info(s, a, b)))
     R = collections.defaultdict(dict)
     for r in G("origin/grid-mae:results/grid_mae_real.jsonl"): assert (r["dataset"], 0) not in R[r["split"], r["budget"], r["method"]], r; R[r["split"], r["budget"], r["method"]][r["dataset"], 0] = min(1., r["score_mse"])
     for (c, t, b), Q in R.items():

@@ -1,4 +1,4 @@
-82 of 156 columns open
+79 of 156 columns open
 v2_new: new_forms: 191 copied
 v2_new: fair_term: 20 copied
 v2_new: random: 78 copied
@@ -7,20 +7,19 @@ v2_new: poisson: 46 copied
 v2_new: wide: 104 copied
 v2_new: classic: 224 copied
 v2_new: linreg, srbench0, srbench1: none
-pysr: new_forms, random: old: 120 s of a slower host
+pysr: new_forms, fair_term: old: 120 s of a slower host
 pysr: srbench0, srbench1: none
-pysr_pick: new_forms, random, linreg, srbench0, srbench1: none
-pysr_pick: fair_term: 56/120
-pysr_pick: wide: 50/108
-pysr_pick: classic: 150/240
-operon: random, wide: none
-operon: classic: 88/240
+pysr_pick: new_forms, fair_term, linreg, srbench0, srbench1: none
+pysr_pick: wide: 97/108
+pysr_pick: classic: 179/240
+operon: wide: none
+operon: classic: 92/240
 operon: linreg, srbench0, srbench1: old: default pick, no front
 bms: new_forms: 194/210
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: nguyen, poisson: old: 120 s of a slower host
 bms: odd, autofe, wide: old: 120 s, host speed unknown
-sissopp: new_forms, fair_term, nguyen, odd, autofe, poisson, wide, classic, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
+sissopp: new_forms, nguyen, odd, autofe, poisson, wide, classic, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut
 sindy: random: 68 equations cut
@@ -29,7 +28,7 @@ sindy: autofe: 21 equations cut
 sindy: poisson: 39 equations cut
 sindy: wide: 38 equations cut
 sindy: classic: 2 equations cut
-sindy: linreg: failed 30/30
+sindy: linreg: 30/60
 sindy: srbench0: 43 equations cut
 sindy: srbench1: 42 equations cut
 autofeat: new_forms, wide: 28 equations cut

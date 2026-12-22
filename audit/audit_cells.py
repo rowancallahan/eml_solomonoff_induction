@@ -23,7 +23,7 @@ GRID = "classic wide autofe odd poisson nguyen new_forms fair_term random srbenc
 SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once it is complete, else its _raw120 version, else the partial rescaled one
  "v2": dict(classic="grid-v2-classic", wide="grid-v2-wide", poisson="grid-v2-wide") | {s: "rand-bench-2" for s in ("autofe", "odd", "nguyen", "new_forms", "fair_term", "random")},
  "pysr": dict(classic="grid-trig-pysr-a", new_forms="grid-pysr-a", fair_term="grid-pysr-b", random="grid-pysr-b") | {s: "grid-trig-pysr-b" for s in ("wide", "autofe", "odd", "poisson", "nguyen")},
- "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="bl-grid") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
+ "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="grid-operon-gplearn") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
  "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c"),
  "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")}} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
 OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
@@ -207,5 +207,5 @@ def refresh():
         for q in p.imap_unordered(group, G.values()):
             for r in map(final, q): old[r["id"]] = r; print(json.dumps(r), file=o, flush=True)
     A = [old[i] | dict(src=R[i][5]) for i in R]; new = {(r["suite"], r["case"], r["seed"]) for r in A if r["method"] == "v2_new"}; v2 = [r for r in A if r["method"] == "v2" and r["suite"] in GRID and r["suite"] not in SR]; assert {q for q in new if q[0] != "linreg"} <= {(r["suite"], r["case"], r["seed"]) for r in v2}
-    A += [r | dict(method="v2_new", copied=True, id=r["id"] + "n") for r in v2 if (r["suite"], r["case"], r["seed"]) not in new]; A = sorted(A, key=lambda r: (r["suite"], r["method"], r["case"], r["seed"])); assert len({r["id"] for r in A}) == len(A); w = lambda f, q: open(f"{ROOT}/results/{f}.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in q)); w("audit_cells", cells(A)); w("audit_rows", A); os.remove(f"{P}.part")
+    A += [r | dict(method="v2_new", copied=True, id=r["id"] + "n") for r in v2 if (r["suite"], r["case"], r["seed"]) not in new]; import rand_base as RB; Q = {(r["suite"], r["seed"]): dict(fam=r["fam"], p=r["p"], N=r["N"]) for r in RB.subset()}; A = [r | Q[r["case"].split("|")[0], r["seed"]] if r["suite"] == "random" else r for r in A]; A = sorted(A, key=lambda r: (r["suite"], r["method"], r["case"], r["seed"])); assert len({r["id"] for r in A}) == len(A); w = lambda f, q: open(f"{ROOT}/results/{f}.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in q)); w("audit_cells", cells(A)); w("audit_rows", A); os.remove(f"{P}.part")
 if __name__ == "__main__": assert sys.argv[1:] == ["refresh"]; refresh()
