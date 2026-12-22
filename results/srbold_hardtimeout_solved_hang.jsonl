@@ -1,0 +1,7 @@
+{"method": "pysr", "problem": "feynman_I_6_2b", "seed": 0, "noise": 0.0, "budget": 600.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "pysr", "problem": "strogatz_bacres1", "seed": 0, "noise": 0.01, "budget": 600.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "pysr", "problem": "feynman_test_20", "seed": 0, "noise": 0.01, "budget": 600.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "gplearn", "problem": "feynman_III_7_38", "seed": 0, "noise": 0.0, "budget": 120.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "gplearn", "problem": "feynman_I_24_6", "seed": 0, "noise": 0.0, "budget": 120.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "gplearn", "problem": "strogatz_predprey1", "seed": 0, "noise": 0.01, "budget": 120.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
+{"method": "bms", "problem": "strogatz_shearflow1", "seed": 0, "noise": 0.0, "budget": 600.0, "error": "hard timeout", "acc": false, "solved": false, "secs": null}
