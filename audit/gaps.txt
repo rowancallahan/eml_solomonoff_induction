@@ -1,14 +1,14 @@
-25 of 156 columns open
+24 of 156 columns open
 combined: srbench0, srbench1: none
 operon: srbench0, srbench1: old: default pick, no front
 bms: fair_term: old: 120 s of a 1.69x slower host
-sissopp: odd, autofe, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
+sissopp: autofe, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: odd: 16 equations cut
 sindy: autofe: 21 equations cut
 sindy: wide: 38 equations cut
 sindy: classic: 2 equations cut
 sindy: linreg: 30/60
-sindy: srbench0: 15/54
+sindy: srbench0: 33/54
 sindy: srbench1: 42 equations cut
 autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
