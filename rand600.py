@@ -1,11 +1,11 @@
 """PySR / Operon at 600 reference-host seconds per fit, no memory cap, on the 102 draws of results/grid_v2_random.jsonl; adapters and strict rule of rand_base.py.
-usage: python rand600.py   (4 fits in parallel, resumable) -> results/grid_{pysr,operon}_random600.jsonl
+usage: python rand600.py   (4 fits in parallel, resumable) -> results/grid_{pysr,operon}_random600_b.jsonl (fam law and periodic only; the other families run elsewhere)
 host_factor = median time of 4 parallel `rand_like.py fair_term 109` / 20.3, redone between batches when an hour old and after every start.  A fit gets 600 * factor raw seconds, secs = secs_raw / factor.
-secs_raw = wall of fit() (package import excluded).  Order: lin_odd first, then family by family, both packages."""
+secs_raw = wall of fit() (package import excluded).  Order: law, then periodic, both packages."""
 import os, sys, json, time, subprocess, numpy as np
 import rand_base as RB
 from multiprocessing.pool import ThreadPool
-M, FAMS, OUT = ("pysr", "operon"), ("lin_odd", "law", "sparse_lin", "mult_log", "rational", "periodic"), "results/grid_{}_random600.jsonl"
+M, FAMS, OUT = ("pysr", "operon"), ("lin_odd", "law", "sparse_lin", "mult_log", "rational", "periodic"), "results/grid_{}_random600_b.jsonl"
 def draw(case, seed):
     import bench_rand as BR; assert seed < 900000; return (BR.sim_rand if case == "rand_rand" else BR.rand_classic)(seed)
 def one(method, case, seed, F):
@@ -24,7 +24,7 @@ if __name__ == "__main__":
     if sys.argv[1:]: one(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5])); sys.exit()
     S = [(r["case"], r["seed"]) for r in map(json.loads, open("results/grid_v2_random.jsonl"))]; assert len(set(S)) == 102
     fam = {d: draw(*d)["meta"]["fam"] for d in S}; assert sorted(fam.values()) == sorted(FAMS * 17)
-    jobs = [(m, *d) for f in FAMS for d in S if fam[d] == f for m in M]
+    jobs = [(m, *d) for f in ("law", "periodic") for d in S if fam[d] == f for m in M]; assert len(jobs) == 68
     done = {(r["method"], r["case"], r["seed"]) for m in M if os.path.exists(OUT.format(m)) for r in map(json.loads, open(OUT.format(m)))}
     jobs = [j for j in jobs if j not in done]; last = 0
     with ThreadPool(4) as P:
