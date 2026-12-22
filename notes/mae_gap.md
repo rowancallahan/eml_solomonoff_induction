@@ -39,3 +39,13 @@ What cannot be closed without touching recovery: the other 60% is the identity o
 - No check that the best package's equation would score higher than the MAP under v2's model: package equations are not encoded as v2 trees.
 - The intercept test keeps inner constants fixed and covers normal noise with identity top only.
 - Unfinished v2 runs (18 of 102 on random) are excluded by the brief.
+
+## The noise rule on fair_term (`mae_gap/noise_rule.py`, refits only)
+
+Lognormal was chosen on normal noise in 9 of 120 fair_term runs (y > 0 in 117). For each, the truth and both stored MAPs were scored under both families.
+
+- **The comparison is fair in form.** The lognormal evidence carries the Jacobian (minus the sum of log y), both families use the same g-prior (g = N) and the same search settings.
+- **In all 9 runs the normal fit also missed the truth.** The rule compared two wrong equations, and the lognormal chain's wrong equation scored 2 to 22 nats higher.
+- **In 7 of the 9 the truth scores higher than both MAPs under normal noise** (Snell 2, I.6.2 2, Coulomb, projectile 2; by 14 to 106 nats over the normal MAP, 4 to 87 over the lognormal MAP). If the normal search finds it, the rule picks normal in 6 of them; in Snell seed 1 the truth scores 61.5 under normal and 64.0 under lognormal, so that one stays close.
+- In 2 of the 9 (Bateman, Gaussian) the truth scores lower than the MAP under both families: a score loss, not a rule problem.
+- So the rule itself is not the cause. This class is mostly search misses and should shrink when the search does.
