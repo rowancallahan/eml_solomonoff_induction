@@ -306,7 +306,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
 
 ## Random at 600 s
-`audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. PySR and BMS cover all 102 draws, Operon still lacks periodic. PySR final: default 23, pysr_pick 30, `combined` 54 (33:2 and 27:3). Without mult_log and periodic, the two families with the largest gaps, 17:2 and 12:3. v2 was never run at 600 s on this suite; its column had up to 300 s.
+`audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. Complete: every rival covers all 102 draws. Operon final: 23 against 54 (35:4), the truth on its front 60 times. PySR final: default 23, pysr_pick 30, `combined` 54 (33:2 and 27:3). Without mult_log and periodic, the two families with the largest gaps, 17:2 and 12:3. v2 was never run at 600 s on this suite; its column had up to 300 s.
 
 ## SRBench at 120 s: combined (d0c08b9)
 54 problems per level, one seed, unit = problem. Wins:losses are combined's.
@@ -377,7 +377,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
-| random (98 of 102) | operon_600 | 21 | 20 |
+| random | operon_600 | 23 | 22 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
 

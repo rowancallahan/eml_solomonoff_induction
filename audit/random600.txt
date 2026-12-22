@@ -6,7 +6,7 @@
 | sparse_lin | bms_600 | 17 | 15 | 11 | - | 10 | 15 | 4:0 | 0.12 | level |
 | lin_odd | pysr_600 | 17 | 3 | 2 | 5 | 2 | 0 | 2:1 | 1 | level |
 | lin_odd | pysr_600_pick | 17 | 3 | 4 | 5 | 4 | 0 | 1:2 | 1 | level |
-| lin_odd | operon_600 | 17 | 3 | 3 | 7 | 4 | 0 | 2:2 | 1 | level |
+| lin_odd | operon_600 | 17 | 3 | 4 | 7 | 4 | 0 | 1:2 | 1 | level |
 | lin_odd | bms_600 | 17 | 3 | 0 | - | 0 | 0 | 3:0 | 0.25 | level |
 | mult_log | pysr_600 | 17 | 14 | 5 | 15 | 6 | 9 | 9:0 | 0.0039 | ahead |
 | mult_log | pysr_600_pick | 17 | 14 | 4 | 15 | 5 | 9 | 10:0 | 0.0019 | ahead |
@@ -22,12 +22,13 @@
 | law | bms_600 | 17 | 9 | 7 | - | 6 | 8 | 3:1 | 0.62 | level |
 | periodic | pysr_600 | 17 | 11 | 4 | 9 | 4 | 9 | 7:0 | 0.016 | ahead |
 | periodic | pysr_600_pick | 17 | 11 | 6 | 9 | 6 | 9 | 5:0 | 0.062 | level |
+| periodic | operon_600 | 17 | 11 | 5 | 13 | 5 | 9 | 7:1 | 0.07 | level |
 | periodic | bms_600 | 17 | 11 | 1 | - | 0 | 9 | 10:0 | 0.0019 | ahead |
 | linear | pysr_600 | 34 | 18 | 11 | 19 | 11 | 15 | 9:2 | 0.065 | level |
 | linear | pysr_600_pick | 34 | 18 | 14 | 19 | 14 | 15 | 7:3 | 0.34 | level |
-| linear | operon_600 | 34 | 18 | 11 | 24 | 12 | 15 | 9:2 | 0.065 | level |
+| linear | operon_600 | 34 | 18 | 12 | 24 | 12 | 15 | 8:2 | 0.11 | level |
 | linear | bms_600 | 34 | 18 | 11 | - | 10 | 15 | 7:0 | 0.016 | ahead |
 | all so far | pysr_600 | 102 | 54 | 23 | 54 | 25 | 42 | 33:2 | 0 | ahead |
 | all so far | pysr_600_pick | 102 | 54 | 30 | 54 | 31 | 42 | 27:3 | 1e-05 | ahead |
-| all so far | operon_600 | 98 | 52 | 21 | 58 | 24 | 40 | 35:4 | 0 | ahead |
+| all so far | operon_600 | 102 | 54 | 23 | 60 | 25 | 42 | 35:4 | 0 | ahead |
 | all so far | bms_600 | 102 | 54 | 36 | - | 32 | 42 | 22:4 | 0.00053 | ahead |
