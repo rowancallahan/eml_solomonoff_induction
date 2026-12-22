@@ -64,6 +64,14 @@ LEAF = wt(x=-1)  # leaves 4 times as likely as in v2 (2 against .5): about a thi
 P = {"v2": gram(W0), "A1 lin + v2": mix(lin, gram(W0)), "A2 lin + leafy": mix(lin, gram(LEAF)), "A3 v2 + leafy": mix(gram(W0), gram(LEAF)), "A4 root: leaf 1/2": split_root(), "A5 lin + leafy + v2": mix(lin, gram(LEAF), gram(W0)),
      **{f"B Dirichlet {a}": dirich(a) for a in (2, 5, 10, 20, 50)}, "D leafy x=2": gram(LEAF), "D leafy x=1": gram(wt(x=0)), "D leafy x=4": gram(wt(x=-2)),
      **{f"C one price t={t}": gram(t * W0) for t in (.5, 1.5, 2, 3)}, "C t in .5,1,2": mix(*[gram(t * W0) for t in (.5, 1, 2)]), "C t in 1,2,3": mix(*[gram(t * W0) for t in (1, 2, 3)])}
+# One rule for all symbol prices: weight = c * (EML nodes of its circuit) + the cost of the fixed constants in it; the weights are then normalised (norm), so the Kraft sum is 1 for every c.
+# A constant costs its rational code relative to 1: units +-1, +-i cost 0, 2: 1.17, 3: 2, 1/2: 2 bits. Sums, weights c *, shifts c +, inputs, 1 and pointers have 0 nodes; names of inputs / targets and free constants are paid as before.
+NODES = dict(add=0, sub=0, neg=0, sc=0, sh=0, x=0, ptr=0, eml=1, exp=1, ln=1, sin=1, cos=1, sq=2, cube=2, sqrt=2, inv=2, mul=3, div=3) | {"1": 0}; FIXED = dict(sq=2, cube=3, sqrt=G.Fraction(1, 2))
+def nodes_w(c): return np.array([c * NODES[k] + (G.rat_bits(FIXED[k]) - G.rat_bits(1) if k in FIXED else 0) for k in SY])
+def nodeprice(d):
+    """The EML-node prices for several c on the saved DEV states, against v2 (c = 1: number of nodes ~ Geometric(1/2), the same rule as the number of roots)."""
+    for c in (0, .5, 1, 1.5, 2, 3): P[f"nodes c={c}"] = gram(nodes_w(c)); assert abs((2. ** -norm(nodes_w(c))).sum() - 1) < 1e-12; print(c, " ".join(f"{k} {v:.1f}" for k, v in zip(SY, norm(nodes_w(c)))))
+    [P.pop(k) for k in list(P) if k != "v2" and not k.startswith("nodes")]; rescore(d)
 def kraft():
     """Every prior sums to <= 1. (1) Symbol codes, fixed or learned: from any counts, the probabilities of the next symbol sum to 1. (2) Whole priors: the sum over ALL graphs with <= 2 roots of <= 3 symbols each (p = 1) stays <= 1."""
     rng = np.random.default_rng(0); Z = np.zeros((1, 4))

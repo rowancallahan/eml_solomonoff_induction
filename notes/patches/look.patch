@@ -1,0 +1,18 @@
+--- a/graph_eml.py
++++ b/graph_eml.py
+@@ -166,9 +166,12 @@
+         if time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
+         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
+         ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+-        for r in res:  # pairwise products over ALL inputs screened against each residual on <= 200 rows (an interaction may carry no main effect): the best 100 join the pool
+-            Z = s.X[:200] - s.X[:200].mean(0); C = (Z.T @ (Z * r[:200, None])) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-300); C[np.tril_indices(p)] = 0
+-            ents += [(e, (), ev(e, s.X, None), bits([e], p)) for i in np.argsort(-C.ravel())[:100] if (e := canon(("mul", ("x", int(i // p)), ("x", int(i % p))))) and not any(l[0] == e for l in ents)]
++        for r in res:  # x_i u(x_j) and u(x_j) over ALL inputs, u = identity or any unary node, screened against each residual on <= 200 rows (neither input need have a main effect): the best 100 join the pool
++            A = np.c_[np.ones(min(s.N, 200)), s.X[:200]]; r2 = r[:200] - r[:200].mean(); C = []
++            for u in (None, *U): V = np.nan_to_num(U[u](s.X[:200]) if u else s.X[:200], posinf=0, neginf=0); C.append((A.T @ (V * r2[:, None])) ** 2 / np.maximum((A * A).T @ (V * V) - (A.T @ V) ** 2 / len(A), 1e-9 * (A * A).T @ (V * V) + 1e-300))
++            for k in np.argsort(-np.ravel(C))[:100]:
++                u, i, j = np.unravel_index(k, np.shape(C)); e = ((list(U)[u - 1], ("x", int(j))) if u else ("x", int(j))); e = canon(("mul", ("x", int(i) - 1), e)) if i else e; c = ev(e, s.X, None)
++                if np.isfinite(c).all() and not any(l[0] == e for l in ents): ents.append((e, (), c, bits([e], p)))
+         s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
+         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
+         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
