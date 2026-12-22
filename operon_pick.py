@@ -18,9 +18,9 @@ def parse(s, names):  # two printed forms come back with extra nodes, which woul
         st.append(([q for a, _ in A for q in a] + [n], False))
     assert len(st) == 1; return op.Tree(st[0][0]).UpdateNodes()
 
-def pick(X, y, front):
+def pick(X, y, front, sd=None):  # sd=1: Operon's own default pick
     X, y = np.asarray(X, float), np.asarray(y, float); n = len(y); ds, P, names = problem(X, y); dt = op.DispatchTable(); rng = op.RandomGenerator(np.uint64(0)); assert front and len(X) == n
-    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []
+    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = sd or float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []
     for m, e2 in zip(front, mse):
         T = m["tree"] if "tree" in m else parse(m["expr"], names); f = np.asarray(op.Evaluate(dt, T, ds, P.TrainingRange), float); I = op.Individual(); I.Genotype = T
         assert not np.isfinite(e2) or abs(np.mean((f - y) ** 2) - e2) < 1e-3 * e2 + 1e-9 * y.var(), ("formula does not reproduce its stored mse: wrong training data or string", np.mean((f - y) ** 2), e2)

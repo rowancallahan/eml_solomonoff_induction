@@ -261,6 +261,16 @@ Extrapolation, score per dataset (120 s)
 | 120 | tabpfn | 28 | +0.088 [+0.057, +0.121] | +0.070 [+0.005, +0.141] | +0.080 [+0.046, +0.118] | +0.109 [+0.023, +0.203] |
 | 120 | v2 | 28 | -0.165 [-0.260, -0.081] | -0.143 [-0.240, -0.059] | -0.211 [-0.327, -0.107] | -0.172 [-0.283, -0.072] |
 
+### final1 minus method, same data sets, capped mean, 90% interval (negative: final1 better)
+
+| budget | method | sets | in-range MAE | extrapolation MAE | in-range MSE | extrapolation MSE |
+|---|---|---|---|---|---|---|
+
+### final1_ic minus method, same data sets, capped mean, 90% interval (negative: final1_ic better)
+
+| budget | method | sets | in-range MAE | extrapolation MAE | in-range MSE | extrapolation MSE |
+|---|---|---|---|---|---|---|
+
 ### combined minus method, same data sets, capped mean, 90% interval (negative: combined better)
 
 | budget | method | sets | in-range MAE | extrapolation MAE | in-range MSE | extrapolation MSE |
@@ -284,6 +294,13 @@ Extrapolation, score per dataset (120 s)
 | 120 | tabpfn | 28 | +0.075 [+0.047, +0.106] | +0.012 [-0.032, +0.061] | +0.066 [+0.035, +0.100] | +0.036 [-0.025, +0.104] |
 | 120 | v2 | 28 | -0.177 [-0.275, -0.092] | -0.200 [-0.303, -0.108] | -0.225 [-0.343, -0.120] | -0.245 [-0.370, -0.135] |
 | 120 | v2new | 28 | -0.012 [-0.022, -0.005] | -0.057 [-0.115, -0.008] | -0.014 [-0.027, -0.004] | -0.073 [-0.150, -0.009] |
+
+### Why final1 trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)
+
+| dataset | final1 | best | best equation | inputs: final1 / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |
+|---|---|---|---|---|---|---|---|---|---|
+
+Counts: 
 
 ### Why combined trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)
 

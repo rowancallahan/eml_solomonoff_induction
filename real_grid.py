@@ -8,7 +8,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
 import sys, re, json, time, subprocess, collections, numpy as np
 from multiprocessing.pool import ThreadPool
-RUNS, OUT, ANY = os.environ.get("RUNS", "results/real_runs.jsonl"), "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new", "combined"); names = lambda: __import__("real_mae").names()
+RUNS, OUT, ANY = os.environ.get("RUNS", "results/real_runs.jsonl"), "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new", "combined", "final1", "final1_ic"); names = lambda: __import__("real_mae").names()
 NS = lambda: __import__("grid_mae").NS | dict(pow2=np.square, pow3=lambda a: a ** 3, fac=lambda a: __import__("scipy.special").special.gamma(a + 1), square=np.square)
 def value(eq, X): return np.broadcast_to(np.asarray(eval(eq, NS() | {f"x{j + 1}": z for j, z in enumerate(X.T)}), float), len(X))
 def lineq(a, c): return " + ".join([repr(float(a))] + [f"{float(v)!r}*x{j + 1}" for j, v in enumerate(c) if v != 0])
@@ -31,8 +31,10 @@ def graph(st, U, G):  # equation, size and prediction of a fitted graph
     import types, bench_suites as BS, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); p = max([int(m) + 1 for t in st.trees for m in re.findall(r"\('x', (\d+)\)", repr(t))], default=1); xs = sp.symbols(f"x1:{p + 1}", real=True)
     e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), K=K, lp=float(st.lp))
 def v2(X, y, B, **k): import bench_unified as U, graph_eml as G; g, r = U.fit(X, y, "normal", **k); f, n, e, d = graph(r["st"], U, G); return f, n, e, d | dict(rule_noise=r["noise"])
-def combined(X, y, B):  # no fit: the stored row of the combined version (branch search-additive), its structure and constants
-    import bench_unified as U, graph_eml as G, rand_diag as RD; r, = [r for r in map(json.loads, subprocess.run(["git", "show", "origin/search-additive:results/grid_combined_real.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()) if r["case"] == os.environ["DATASET"]]
+def final1(X, y, B, m="final1"): import grid_mae as GM; return combined(X, y, B, next(r for r in GM.final1() if (r["suite"], r["case"], r["method"]) == ("real", os.environ["DATASET"], m)))
+def final1_ic(X, y, B): return final1(X, y, B, "final1_ic")
+def combined(X, y, B, r=None):  # no fit: the stored row of the combined version (branch search-additive), its structure and constants
+    import bench_unified as U, graph_eml as G, rand_diag as RD; r = r or [r for r in map(json.loads, subprocess.run(["git", "show", "origin/search-additive:results/grid_combined_real.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()) if r["case"] == os.environ["DATASET"]][0]
     assert r["status"] == "ok" and r["budget"] == int(B) == 120; m = G.Model(X, y, r["rule_noise"]); m.Pf = X[:48]; top, T = RD.parse(r["key"]); st = m.state(top, [(t, None) for t in T]); assert U.key(st) == r["key"] and len(st.v) == len(r["constants"]); st.v = np.array(r["constants"]); f, n, e, d = graph(st, U, G)
     return f, n, e, d | dict(rule_noise=r["rule_noise"], secs=r["secs"], secs_fit=r["secs_raw"], host_factor=r["host_factor"], code=r["code"], own=[r["mae_in"], r["mae_ex"], r["mse_in"], r["mse_ex"]])
 def v2new(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=.92 * B)  # margin as in tools_speed/real_any.py
@@ -94,6 +96,9 @@ def second(r, X, y, tr, te, ex):  # pysr_pick.py (grid-audit) on the stored fron
     import pysr_pick as PP, run_real as RR; np.seterr(all="ignore"); F = [dict(expr=m["expr"], loss=m["mse"], complexity=m["length"]) for m in r["front"]]; m = F[PP.pick(X[tr], y[tr], F)]; o = dict(size=m["complexity"], equation=m["expr"])
     for c, i in (("in", te), ("ex", ex)): q = value(m["expr"], X[i]); ok = bool(np.isfinite(q).all()); mae = np.abs(q - y[i]).mean(); base = r[c]["mae_median"]; o[c] = dict(ok=ok, mae=float(mae) if ok else None, mae_median=base, score=float(mae / base) if ok else 1., r2=RR.r2(y[i], q) if ok else None, eq_err=0.)
     return o
+def default(r, X, y, tr, te, ex):  # Operon's own pick on the stored front: MDL at noise sd 1, recomputed (the stored mdl is the one at the estimated sd)
+    import operon_pick as OP; np.seterr(all="ignore"); F = [m for m in r["front"] if not abs(np.mean((value(m["expr"].replace("^", "**").replace("X", "x"), X[tr]) - y[tr]) ** 2) / m["mse"] - 1) > .01]; assert len(F) >= len(r["front"]) - 1  # one member (forest_fires, 8,000 nats behind) is not its printed equation
+    m = F[OP.pick(X[tr], y[tr], F, 1.)["mdl"]]; return second(r | dict(front=[m | dict(expr=m["expr"].replace("^", "**").replace("X", "x"))]), X, y, tr, te, ex)
 def rows():  # mse / mse of the median from the stored R2 and the split's own y
     import run_real as R, data_papers as DP; out, V, DAT = {}, {}, {}
     for n in names(): X, y, j, tr, te, ex = R.split(*DP.load(n)[:2]); DAT[n] = X, y, tr, te, ex; V[n] = {c: (np.var(y[i]), np.mean((y[i] - np.median(y[tr])) ** 2)) for c, i in (("in", te), ("ex", ex))}
@@ -107,6 +112,7 @@ def rows():  # mse / mse of the median from the stored R2 and the split's own y
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
             if r["method"] == "pysr" and r["status"] == "ok": put(r, "pysr_pick", b, second(r, *DAT[r["dataset"]]), "ok", "real_runs")
+            if r["method"] == "operon": put(r, "operon_default", b, default(r, *DAT[r["dataset"]]) if st == "ok" else {}, st, "real_runs")
             if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
     for k in [k for k in out if k[1].endswith("_unscaled") and (k[0], k[1][:-9], *k[2:]) in out]: del out[k]  # a rerun at 120 reference seconds replaces the old row
     open(OUT, "w").write("".join(json.dumps(r) + "\n" for r in out.values())); print(len(out), "rows", sorted(collections.Counter((k[1], k[2]) for k in out).items()))

@@ -36,9 +36,16 @@ def data(suite, case, seed):
     fe = f(Xe); k = np.isfinite(fe); assert k.all() or suite.startswith('srbench'), (suite, case); return X, y, [(Xi, fi), (Xe[k], fe[k]) if k.sum() >= 200 else None]
 
 # ---------------------------------------------------------------- stored rows -> suite, case, seed, method, expr, status, src, exact, cap, x0 (name of the first input), check
-OWN = dict(v2new=["origin/additive-regress"], combined=["origin/search-additive", "origin/noise", "origin/additive-regress"])  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
+OWN = dict(v2new=["origin/additive-regress"], combined=["origin/search-additive", "origin/noise", "origin/additive-regress"], final1=[], final1_ic=[])  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
 OLD = dict(pysr="pysr_old", operon="operon_old")
 import srbench as SB; SUB = set(SB.SUBSET); assert len(SUB) == 54
+def final1(ref="origin/search-additive"):  # one row per run and reported equation: final1 = `eq` (our column), final1_ic = `eq_ic` (after the intercept test). The breadth rows (seeds >= 900,000) are dropped as text, before parsing
+    seen = set()
+    for f in sh("git", "ls-tree", "-r", "--name-only", ref, "results/").split():
+        for l in sh("git", "show", f"{ref}:{f}").splitlines() if f.startswith("results/grid_final1_all_") else ():
+            if '"suite": "breadth"' in l: continue
+            r = json.loads(l); i = r["suite"], r["case"], r["seed"]; assert r["seed"] < 900_000 and i not in seen and r["code"] == "6aac3e1"; seen.add(i)
+            for n, m in (("eq", "final1"), ("eq_ic", "final1_ic")): q = {k[len(n) + 1:]: v for k, v in r.items() if k.startswith(n + ".")}; yield {k: r.get(k) for k in ("suite", "case", "seed", "status", "secs", "secs_raw", "budget", "rule_noise", "code", "host_factor")} | dict(exact=False) | q | dict(method=m, expr=r.get(n) or "", constants=q.get("v"))
 def rows():
     B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/bl-grid", *sum(OWN.values(), []))]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
@@ -88,6 +95,11 @@ def rows():
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
     for r in J("origin/grid-trig-operon", "grid_operon_srbench.jsonl"):  # fair pick from the front; the runner's own pick (MDL at sd 1, `model`) only lends its exactness where both picks agree
         add(r, "grid_operon_srbench.jsonl", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], r["seed"], "operon", "front", None, front=[m | dict(exact=bool(r["solved"])) if m["expr"] == r["model"] else m for m in r["front"]], default=None, raw="")
+    for r in final1():
+        if r["suite"] in ("real", "core", "bigp"): continue
+        s, c = r["suite"], r["case"]; ok = r["status"] == "ok"
+        if s == "srbench": c, z = c.split("@"); s = {0.: "srbench0", .01: "srbench1"}[float(z)]
+        add(r, "grid_final1_all", s, c.split("|")[0] if s == "random" else c, r["seed"], r["method"], r["key"] if ok else "", r["exact"], status=r["status"], **(dict(noise=r["rule_noise"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex"), r["mse_in"], r.get("mse_ex"))) if ok else {}))
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r in R: C[r["suite"], r["method"]][r["src"]][r["case"], r["seed"]] = r  # reruns are appended to the same file: the last row wins
     out = []
@@ -100,7 +112,7 @@ def formula(e, x0, shift=False, cols=None):  # BMS: its fac(z) = z! was stored a
     code = compile(e, "expr", "eval"); return lambda X: np.broadcast_to(np.asarray(eval(code, NS | ({"gamma": lambda a: ss.gamma(a + 1)} if shift else {}) | {cols[j] if x0 == "cols" else f"{x0[0]}{j + int(x0[1])}": z for j, z in enumerate(X.T)}), float), len(X))
 def refit(r, X, y, pts):  # v2new: constants are stored and set, not refitted. v2: structure -> constants; must reproduce the stored log posterior / maxerr
     m = G.Model(X, y, r["noise"]); m.Pf = X[:48]; top, T = RD.parse(r["expr"]); st = m.state(top, [(t, None) for t in T]); assert U.key(st) == r["expr"], (r["expr"], U.key(st)); d = {}
-    if "v" in r: assert len(st.v) == len(r["v"]); st.v = np.array(r["v"])
+    if "v" in r: assert st.v is None or len(st.v) == len(r["v"]); st.v = np.array(r["v"])  # None: no fit found here from the fixed starts; the stored constants are used and must give the runner's errors (d_own)
     if r.get("lp") is not None: d["d_lp"] = abs(st.lp - r["lp"]); assert d["d_lp"] < .02, (r["suite"], r["case"], r["seed"], r["expr"], st.lp, r["lp"])
     if r.get("maxerr") is not None:
         Xi, fi = pts[0]
@@ -130,7 +142,7 @@ def job(a):
         if failed or cut: out.append(o | dict(status="fail" if failed else "cut", why=r["status"][:60], in_=1., ex=1. if len(pts) > 1 else None, mae_in=None, mae_ex=None, mse_in=1., mse_ex=1. if len(pts) > 1 else None)); continue
         f, d = refit(r, X, y, pts) if r["method"] in ("v2", *OWN) else (formula(r["expr"], r["x0"], r["method"] == "bms" and r.get("shift", True), cols), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; S = [((f(Z) - t) ** 2).mean() / ((med - t) ** 2).mean() for Z, t in pts]; S = [v if np.isfinite(v) else 1. for v in S] + [None] * (2 - len(S)); two = len(M) > 1; M += [np.nan] * (2 - len(M)); base = (base * 2)[:2]; bad = [not np.isfinite(m) for m in M]
         if r.get("r2") is not None and not bad[0]: q = 1 - np.mean((f(pts[0][0]) - pts[0][1]) ** 2) / np.var(pts[0][1]); d["d_r2"] = abs(q - r["r2"]); assert s.startswith("srbench") or d["d_r2"] < 1e-5 * max(1, abs(q)), (s, c, k, r["method"], q, r["r2"])  # the runner's own R2 of the fitted model
-        if r.get("own"): d["d_own"] = max(abs(a - b) / b for a, b in zip([m / q for m, q in zip(M, base)], r["own"]) if b and np.isfinite(a)); assert d["d_own"] < 1e-6, (s, c, k, M, base, r["own"])  # the runner's own errors
+        if r.get("own"): d["d_own"] = max(abs(a - b) / max(b, 1e-6) for a, b in zip([m / q for m, q in zip(M, base)], r["own"]) if b and np.isfinite(a)); assert d["d_own"] < 1e-6, (s, c, k, M, base, r["own"])  # the runner's own errors
         out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b and (n == "in" or two)], in_=1. if bad[0] else M[0] / base[0], ex=None if not two else 1. if bad[1] else M[1] / base[1], mse_in=S[0], mse_ex=S[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
     return out
 def tabpfn(want):  # tabpfn_sim.py: predictions scored there on the same points, no equation
@@ -148,7 +160,7 @@ def cells(R):
     return out
 def g(x): return "0" if x == 0 else f"{x:.0e}".replace("e-0", "e-") if x < .001 else f"{x:.3f}" if x < 10 else f"{x:.0f}" if x < 1e4 else f"{x:.0e}"
 def table():
-    C = [json.loads(l) for l in open("results/grid_mae_cells.jsonl")]; R = [json.loads(l) for l in open("results/grid_mae.jsonl")]; ms = sorted({c["method"] for c in C}, key=lambda m: (m != "combined", not m.startswith("v2"), m)); S = list(dict.fromkeys(c["suite"] for c in C)); D = {(c["suite"], c["method"], c["column"]): c for c in C}
+    C = [json.loads(l) for l in open("results/grid_mae_cells.jsonl")]; R = [json.loads(l) for l in open("results/grid_mae.jsonl")]; ms = sorted({c["method"] for c in C}, key=lambda m: (m != "final1", m != "final1_ic", m != "combined", not m.startswith("v2"), m)); S = list(dict.fromkeys(c["suite"] for c in C)); D = {(c["suite"], c["method"], c["column"]): c for c in C}
     def cell(c): return f"{g(c['median_best']) + ' to ' if c['median'] > 1.2 * c.get('median_best', c['median']) + 1e-9 else ''}{g(c['median'])} ({100 * c['share_lt_01']:.0f}/{100 * c['share_gt_1']:.0f})" + (f" n={c['n']}" if c["n"] < c["n_suite"] else "") + (f" cut {c['n_cut']}" if c["n_cut"] else "")
     def show(title, suites, f): print(f"\n**{title}**\n\n| method | " + " | ".join(s.replace("random:", "") for s in suites) + " |\n|---|" + "---|" * len(suites)); [print(f"| {m} | " + " | ".join("" if (s, m, "in") not in D else f(s, m) for s in suites) + " |") for m in ms if any((s, m, "in") in D for s in suites)]
     P = collections.defaultdict(dict)
