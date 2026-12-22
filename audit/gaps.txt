@@ -1,12 +1,11 @@
-48 of 156 columns open
+45 of 156 columns open
 v2_new: srbench0, srbench1: none
 pysr: srbench0, srbench1: none
 pysr_pick: srbench0, srbench1: none
-operon: wide: none
-operon: classic: 184/240
+operon: classic: 205/240
 operon: linreg, srbench0, srbench1: old: default pick, no front
 bms: fair_term: old: 120 s of a 1.69x slower host
-bms: odd, autofe, wide: old: 120 s, host speed unknown
+bms: wide: old: 120 s, host speed unknown
 sissopp: new_forms, nguyen, odd, autofe, poisson, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut
@@ -30,4 +29,5 @@ autofeat: classic: 40 equations cut
 autofeat: linreg: 42/60
 autofeat: srbench0: 37 equations cut
 autofeat: srbench1: 33 equations cut
-gplearn: srbench0, srbench1: old: constants stored with 3 decimals
+gplearn: srbench0: 52/54
+gplearn: srbench1: 53/54

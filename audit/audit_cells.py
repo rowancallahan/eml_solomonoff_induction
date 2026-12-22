@@ -23,8 +23,8 @@ GRID = "classic wide autofe odd poisson nguyen new_forms fair_term random srbenc
 SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once it is complete, else its _raw120 version, else the partial rescaled one
  "v2": dict(classic="grid-v2-classic", wide="grid-v2-wide", poisson="grid-v2-wide") | {s: "rand-bench-2" for s in ("autofe", "odd", "nguyen", "new_forms", "fair_term", "random")},
  "pysr": dict(classic="grid-trig-pysr-a", new_forms="grid-pysr-a", fair_term="grid-pysr-b", random="grid-pysr-b") | {s: "grid-trig-pysr-b" for s in ("wide", "autofe", "odd", "poisson", "nguyen")},
- "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="grid-operon-gplearn") | {s: "grid-trig-operon" for s in ("classic", "wide", "autofe", "odd", "poisson", "nguyen")},
- "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c"),
+ "operon": dict(new_forms="bl-grid", fair_term="grid-operon-gplearn", random="grid-operon-gplearn", wide="grid-v2-wide") | {s: "grid-trig-operon" for s in ("classic", "autofe", "odd", "poisson", "nguyen")},
+ "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c", wide="grid-bms-a", odd="grid-bms-a", autofe="grid-bms-a"),
  "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")} | {s: "bl-grid" for s in ("classic", "wide", "odd", "autofe")} | dict(nguyen="report")} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
 OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
 N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
@@ -95,8 +95,9 @@ def v2_expr(key, X, y, noise):  # best training fit of the stored structure
 def rows():  # method, suite, case, seed, stored verdict, secs, expression or None, status, source
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
     if len(show("bl-grid", "grid_bms_random120")) == N["random"]: have["bms", "random"] = "bl-grid:grid_bms_random120"  # rerun at the scaled budget, once complete
-    for m in ("sindy", "gplearn", "autofeat", "sissopp"):  # an unfinished rerun never replaces a complete old column
-        for s in ("classic", "wide", "odd", "autofe") if m in OLD else ("classic",):
+    if len(show("grid-bms-b", "grid_bms_fair_term")) == N["fair_term"]: have["bms", "fair_term"] = "grid-bms-b:grid_bms_fair_term"
+    for m in ("sindy", "gplearn", "autofeat", "sissopp", "bms"):  # an unfinished rerun never replaces a complete old column
+        for s in ("wide", "odd", "autofe") if m == "bms" else ("classic", "wide", "odd", "autofe") if m in OLD else ("classic",):
             if (m, s) in have and len({(r["case"], r["seed"]) for r in show(*have[m, s].split(":"))}) < N[s]: del have[m, s]
     for (m, s), w in have.items():
         for r in {(r["method"], r["case"], r["seed"]): r for r in sorted(show(*w.split(":")), key=lambda r: bool(r.get("front")))}.values():  # a repeated key: the row with the front
@@ -127,8 +128,9 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
 def linrows():  # one row per method, case, seed: earlier sources win, failed reruns only fill gaps
     L = {}; bad = ("oom", "timeout")
     def P(b, f, ok=lambda r: True): [L.setdefault((r["method"], linreg(r["method"], r)[1], r["seed"]), (r, f"{b}:{f}")) for r in show(b, f) if ok(r)]
-    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); whole = lambda b, f: f"results/{f}.jsonl" in has(b) and len(show(b, f)) == N["linreg"]
-    P("grid-pysr-a", "grid_pysr_linreg" if whole("grid-pysr-a", "grid_pysr_linreg") else "grid_pysr_linreg_nofront"); [P(b, "grid_operon_linreg") for b in ("grid-trig-operon", "grid-operon-gplearn", "bl-grid") if whole(b, "grid_operon_linreg")]; P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
+    P("grid-v2-wide", "grid_v2_linreg"); whole = lambda b, f: f"results/{f}.jsonl" in has(b) and len(show(b, f)) == N["linreg"]
+    P(*("bl-grid", "grid_bms_linreg120") if whole("bl-grid", "grid_bms_linreg120") else ("grid-bms-a", "grid_bms_linreg"))
+    P("grid-pysr-a", "grid_pysr_linreg" if whole("grid-pysr-a", "grid_pysr_linreg") else "grid_pysr_linreg_nofront"); [P(b, "grid_operon_linreg") for b in ("grid-v2-wide", "grid-trig-operon") if whole(b, "grid_operon_linreg")]; P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
     [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; P("report", "grid_gplearn_linreg"); [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
     for (m, c, k), (r, w) in L.items():
         yield m, "linreg", c, k, r, w
@@ -209,7 +211,7 @@ def setup(s, m, src):  # "final", or why the column still needs a rerun
     if m == "gplearn" and (has_("_3dec", "classic_gplearn", "blgrid", "srb_run", "fm_linreg")): return "old: constants stored with 3 decimals"
     if has_("_raw120"): return "old: 120 s of a slower host"
     if m == "bms" and has_("blgrid"): return "old: 120 s, host speed unknown"
-    if m == "bms" and (has_("grid_bms_fair_term", "grid_bms_random") and not has_("random120")): return "old: 120 s of a 1.69x slower host"
+    if m == "bms" and has_("grid-bms-c:"): return "old: 120 s of a 1.69x slower host"
     if m.startswith("operon") and has_("srbench:", "fm_linreg"): return "old: default pick, no front"
     if m.startswith("v2") and has_("srbench:"): return "old: earlier code version, equations printed with 6 digits"
     return "final"
