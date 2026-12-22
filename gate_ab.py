@@ -52,30 +52,31 @@ def run(lo, hi, name):
 
 FIX, BUG = "1f2ca96", "return s.cache.get(k) or State(top, trees, -INF, 0., None)"  # deadline bug: a state made after the deadline had prior 0
 def rows(f): return [json.loads(l) for l in open(f)]
-def original(): return [r for f in ("open_gate", "open_gate_2") for r in rows(f"{ROOT}/results/{f}.jsonl")]
+def original(): return [r for f in ("open_gate", "open_gate_2") if os.path.exists(f"{ROOT}/results/{f}.jsonl") for r in rows(f"{ROOT}/results/{f}.jsonl")]  # report asserts all 120 draws
 def hit():  # redo_deadline.py's selection (branch synthesis): either arm reached 97% of the budget, or of half of it when two noise models are fitted
     sys.path.append(f"{os.environ['WT']}/base"); import bench_rand as BR
     R = original(); J = []
-    for s in range(3000, 3120):
+    for s in sorted({r["seed"] for r in R}):
         D = BR.sim_rand(s); two = D["y"].min() > 0 and BR.FIT[D["meta"]["noise_family"]] != "poisson"; q = [r for r in R if r["seed"] == s]; assert len(q) == 2
         if any(r["secs"] >= .97 * .92 * 120 / (1 + two) for r in q): J.append(s)
     return J
 
-def redo():  # the hit draws again with the fix, both arms on this host, the budget of this host's first pass -> results/open_gate_redo.jsonl
+def redo():  # the hit draws again with the fix, both arms on this host, host factor measured again -> results/open_gate_redo.jsonl
     trees(); fix = subprocess.check_output(["git", "-C", ROOT, "show", f"{FIX}:infer.py"], text=True); new = next(l for l in fix.splitlines() if "(the prior is kept" in l).strip()
     for a in ("base", "G"):
         d = f"{os.environ['WT']}/{a}_fix"
         if not os.path.exists(d):
             V.git(ROOT, "worktree", "add", "--detach", d, BASE); s = open(f"{os.environ['WT']}/{a}/infer.py").read(); assert s.count(BUG) == 1; open(f"{d}/infer.py", "w").write(s.replace(BUG, new))
         assert len(set(open(f"{d}/infer.py").read().splitlines()) - set(open(f"{os.environ['WT']}/{a}/infer.py").read().splitlines())) == 1
-    F = {r["F"] for r in rows(f"{ROOT}/results/open_gate.jsonl")}; assert len(F) == 1; F = F.pop(); J = hit(); OUT = f"{ROOT}/results/open_gate_redo.jsonl"; done = {(r["seed"], r["arm"]) for r in rows(OUT)} if os.path.exists(OUT) else set()
-    print(len(J), "of 120 draws to rerun, F", F, flush=True)
+    J = hit(); OUT = f"{ROOT}/results/open_gate_redo.jsonl"; done = {(r["seed"], r["arm"]) for r in rows(OUT)} if os.path.exists(OUT) else set()
+    print(len(J), "of", len({r["seed"] for r in original()}), "draws to rerun", J, flush=True)
     with ThreadPool(4) as P:
+        F = V.cal(P); print("host factor", round(F, 3), flush=True)
         for s, st in P.imap_unordered(lambda s: (s, [draw(a + "_fix", s, F, OUT) for a in (("base", "G") if (s // 4) % 2 else ("G", "base")) if (s, a + "_fix") not in done]), J, chunksize=1): print(s, st, flush=True)
     print("ALL DONE", flush=True)
 
 def report():  # corrected table: the rerun draws replace both arms of the first pass
-    new = [r | dict(arm=r["arm"].removesuffix("_fix")) for r in rows(f"{ROOT}/results/open_gate_redo.jsonl")]; J = {r["seed"] for r in new}; assert J == set(hit()) and len(new) == 2 * len(J)
+    new = [r | dict(arm=r["arm"].removesuffix("_fix")) for f in ("open_gate_redo", "open_gate_redo_2") for r in rows(f"{ROOT}/results/{f}.jsonl")]; J = {r["seed"] for r in new}; assert J == set(hit()) and len(new) == 2 * len(J)
     R = [r for r in original() if r["seed"] not in J] + new; B, G = ({r["seed"]: r for r in R if r["arm"] == a} for a in ("base", "G")); S = list(range(3000, 3120)); assert len(R) == 240 and all(s in B and s in G for s in S)
     print(f"deadline bug fixed ({FIX}): {len(J)} of 120 draws rerun, both arms\n")
     p = {s: B[s]["p"] or G[s]["p"] for s in S}; m = lambda A, T, k: float(np.mean([A[s][k] for s in T])); err = lambda A, T: (m(A, T, "mse_in") + m(A, T, "mse_ex")) / 2
