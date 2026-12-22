@@ -14,7 +14,7 @@ def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in 
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
 def fit1(X, y, noise, **kw):
-    t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st = st if m.finite([st]) else b; assert m.finite([st]); lp = np.array([s.lp for s in ok])
+    t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st = st if m.finite([st]) else b; assert m.finite([st]) and abs(st.lpr - m.lprior(st.top, st.trees)) < 1e-9; lp = np.array([s.lp for s in ok])
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
     return dict(m=m, st=st, noise=noise, logZ=float(logsumexp(lp)), mass=float(np.exp(logsumexp([s.lp for s in ok if fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,

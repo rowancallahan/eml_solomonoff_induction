@@ -194,3 +194,12 @@ Clean data, R2 = 1, equal to the truth when the variables are positive (they are
 | feynman_test_5 | `6.283 d^1.5 / (G^.5 (m1 + m2)^.5)` | `2 pi d^1.5 / sqrt(G (m1 + m2))` | d0c08b9, 120 s and 600 s |
 
 Three d0c08b9 answers (III_10_19, I_30_3, shearflow2) fail the raw check only through constants like 1e-16 or powers like 1.0, and pass after float hygiene (`solved_clean`). The opposite error: feynman_test_1 passes wrongly (speed's notes, section 9d).
+
+## Bug: states without their prior after the deadline (in f258d6a and every version since, up to 428519e; fixed)
+Past the deadline `Model.state` returned a placeholder for an unscored graph with log prior 0, and `adopt` then cached a finite evidence with that 0. Such a graph scores too high by its whole prior (up to 83 nats seen) and can win the answer, logZ, mass and the choice of the noise model.
+- Fix: the placeholder and `adopt` both use `lprior`. `fast` now asserts that every scored state carries its own prior, and `fit1` asserts it for the answer. All other places that build a `State` were read; they use `lprior`.
+- `check_deadline.py` (`results/check_deadline.jsonl`): 16 runs with 5-25 s budgets on 428519e, 14 past the deadline. 6 had states without a prior (29-30 each), and in 3 of them it changed the answer. The 8 rerun on the fixed code, those 6 included: none, and every lp equals evidence + prior of a refit.
+- Stored frozen-test answers of f258d6a: 196 of 200 could be rescored (the other keys were cut). 3 have an lp too high by about their prior: 770033 (counted right), 771046, 771059. 770059 and 771049 also score above a fresh fit, but not by their prior; undecided. An effect on logZ or on the noise choice cannot be seen from stored rows.
+- The 20 draws used to check the merges had been chosen among runs that finished before the deadline, so they could not show this.
+- Not fixed: building the second-stage pool does not look at the clock. With 10-20 s budgets and a loaded machine it ran 9-20 s over.
+- On the fixed code: sanity 80/80 and the 20 draws 20/20, same formulas and lp as before; check_split 306 graphs, difference 0.
