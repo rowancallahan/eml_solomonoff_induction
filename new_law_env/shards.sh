@@ -1,9 +1,10 @@
 #!/bin/bash
 # Runs shards one after the other and pushes each as "unread":  shards.sh HOST REPO BLOCK.npz N K1 K2 ..      REPO = your checkout, on your own branch.  The same line resumes after a stop; finished and moved shards are skipped.
+# Setup elsewhere than /tmp/newlaw: put NL=dir in front.
 # The first run of a shard whose host factor stays within 20% counts.  A shard that drifts twice here is stopped and reported as MOVED: another host runs it, all five methods.  Every .drift file is pushed.
 # Shows law, method, status, seconds, memory only.  Nobody opens rows or equations before all 1,800 rows are graded.
 set -euo pipefail; shopt -s nullglob
-HOST=$1; REPO=$2; BLOCK=$(realpath "$3"); N=$4; shift 4; export HOST; S=/tmp/newlaw_drv; T=/tmp/newlaw; DRIVE=${DRIVE:-"$T/py/bin/python $S/new_law_drive.py"}; cd "$REPO"
+HOST=$1; REPO=$2; BLOCK=$(realpath "$3"); N=$4; shift 4; export HOST; export NL=${NL:-/tmp/newlaw}; S=$NL/drv; T=$NL; [ -e "$T/julia_ok" ]; DRIVE=${DRIVE:-"$T/py/bin/python $S/new_law_drive.py"}; cd "$REPO"
 [ -e $S ] || git worktree add -q --detach $S 37ad88a6344c0a0c11a7bac494eed18b6d049bbd
 [ "$(sha256sum $S/new_law_drive.py | cut -c1-16)" = ad0d5b1f945c16ab ]
 drifts() { local a=("$T/$b".drift.*); echo ${#a[@]}; }
