@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 68 of 102 | 18 | 26 | 45 | 35 |
+| random | pysr_600 | 76 of 102 | 18 | 27 | 46 | 35 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
@@ -359,13 +359,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | autofe | combined | operon | level (6:1, p 0.5) | ahead (-0.0027 [-0.0081, -5e-06]) | level (-0.0022 [-0.0052, 0.00027]) |
 | autofe | combined | pysr | level (5:0, p 0.25) | ahead (-0.00067 [-0.0012, -0.00021]) | ahead (-0.0084 [-0.017, -0.0012]) |
 | autofe | combined | pysr_pick | level (3:0, p 1) | level (-0.00098 [-0.003, 1.2e-05]) | level (-0.0055 [-0.017, 0.00071]) |
-| autofe | combined | sissopp | level (5:0, p 0.5) | ahead (-0.004 [-0.011, -0.00011]) | level (-0.0055 [-0.017, 0.00051]) |
+| autofe | combined | sissopp | level (5:0, p 0.5) | ahead (-7.5e-05 [-0.00019, -4e-06]) | level (-0.0023 [-0.0069, 0.00025]) |
 | autofe | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (-4e-06 [-1.1e-05, 0]) |
 | autofe | v2_new | bms | level (8:0, p 0.12) | ahead (-0.00089 [-0.0025, -3.6e-05]) | ahead (-0.01 [-0.027, -0.00054]) |
 | autofe | v2_new | operon | level (6:1, p 0.5) | ahead (-0.0027 [-0.0081, -5e-06]) | level (-0.0022 [-0.0052, 0.00027]) |
 | autofe | v2_new | pysr | level (5:0, p 0.25) | ahead (-0.00067 [-0.0012, -0.00021]) | ahead (-0.0084 [-0.016, -0.0012]) |
 | autofe | v2_new | pysr_pick | level (3:0, p 1) | level (-0.00098 [-0.003, 1.2e-05]) | level (-0.0055 [-0.017, 0.0007]) |
-| autofe | v2_new | sissopp | level (5:0, p 0.5) | ahead (-0.004 [-0.011, -0.00012]) | level (-0.0055 [-0.017, 0.00051]) |
+| autofe | v2_new | sissopp | level (5:0, p 0.5) | ahead (-7.5e-05 [-0.00019, -4e-06]) | level (-0.0023 [-0.0068, 0.00016]) |
 | classic | combined | bms | ahead (54:8, p 0.0013) | ahead (-0.0096 [-0.024, -9.4e-05]) | ahead (-0.024 [-0.054, -0.0019]) |
 | classic | combined | operon | ahead (35:8, p 0.028) | ahead (-3.9e-05 [-7e-05, -1.3e-05]) | ahead (-0.018 [-0.042, -0.0023]) |
 | classic | combined | pysr | ahead (42:4, p 0.00076) | ahead (-0.00095 [-0.0018, -0.00036]) | ahead (-0.033 [-0.075, -0.0045]) |
@@ -377,13 +377,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | classic | v2_new | pysr | ahead (40:6, p 0.0022) | level (0.0032 [-0.0015, 0.012]) | ahead (-0.027 [-0.061, -0.0025]) |
 | classic | v2_new | pysr_pick | ahead (29:6, p 0.02) | level (-4.1e-05 [-0.013, 0.012]) | level (-0.017 [-0.045, 0.0029]) |
 | classic | v2_new | sissopp | ahead (131:3, p 0) | level (-0.0054 [-0.022, 0.0084]) | ahead (-0.18 [-0.29, -0.086]) |
-| fair_term | combined | bms | ahead (26:5, p 0.012) | - | - |
+| fair_term | combined | bms | ahead (26:5, p 0.012) | ahead (-0.0058 [-0.014, -0.00029]) | ahead (-0.055 [-0.11, -0.012]) |
 | fair_term | combined | operon | level (18:6, p 0.11) | level (1e-06 [-0.00024, 0.00025]) | level (-0.0064 [-0.022, 0.0039]) |
 | fair_term | combined | pysr | level (13:5, p 0.21) | ahead (-0.014 [-0.034, -0.0015]) | ahead (-0.053 [-0.1, -0.016]) |
 | fair_term | combined | pysr_pick | level (13:7, p 0.4) | ahead (-0.0032 [-0.0092, -9.7e-05]) | ahead (-0.033 [-0.066, -0.0089]) |
 | fair_term | combined | sissopp | ahead (55:1, p 0) | ahead (-0.0055 [-0.01, -0.0017]) | ahead (-0.12 [-0.22, -0.036]) |
 | fair_term | combined | v2_new | ahead (19:0, p 0.00049) | level (-0.00023 [-0.00078, 0.00013]) | ahead (-0.036 [-0.087, -0.00096]) |
-| fair_term | v2_new | bms | level (16:14, p 0.89) | - | - |
+| fair_term | v2_new | bms | level (16:14, p 0.89) | ahead (-0.0055 [-0.013, -0.00032]) | level (-0.019 [-0.063, 0.017]) |
 | fair_term | v2_new | operon | level (7:14, p 0.35) | level (0.00023 [-0.00012, 0.00074]) | level (0.03 [-0.011, 0.084]) |
 | fair_term | v2_new | pysr | level (8:19, p 0.18) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
 | fair_term | v2_new | pysr_pick | level (8:21, p 0.12) | ahead (-0.003 [-0.0084, -9.3e-05]) | level (0.0032 [-0.042, 0.053]) |
@@ -425,13 +425,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | odd | combined | operon | level (0:1, p 1) | level (0 [-1e-06, 2e-06]) | level (1.3e-05 [-0, 4e-05]) |
 | odd | combined | pysr | level (7:1, p 0.25) | ahead (-0.0021 [-0.0049, -0.00028]) | level (-0.00077 [-0.0018, 4.7e-05]) |
 | odd | combined | pysr_pick | level (1:1, p 1) | level (4e-06 [-6.2e-05, 6.2e-05]) | level (-0.00062 [-0.0021, 0.00017]) |
-| odd | combined | sissopp | level (9:0, p 0.062) | ahead (-0.0019 [-0.0048, -0.00024]) | ahead (-0.027 [-0.066, -0.00033]) |
+| odd | combined | sissopp | level (9:0, p 0.062) | ahead (-0.00055 [-0.0014, -6.5e-05]) | ahead (-0.022 [-0.067, -2.3e-05]) |
 | odd | combined | v2_new | level (0:0, p 1) | level (0 [-0, 0]) | level (-2.3e-05 [-7e-05, 0]) |
 | odd | v2_new | bms | level (5:1, p 0.38) | ahead (-0.012 [-0.028, -0.00036]) | level (-0.075 [-0.23, 4.6e-05]) |
 | odd | v2_new | operon | level (0:1, p 1) | level (0 [-1e-06, 2e-06]) | level (3.7e-05 [-0, 8.4e-05]) |
 | odd | v2_new | pysr | level (7:1, p 0.25) | ahead (-0.0021 [-0.0049, -0.0003]) | level (-0.00075 [-0.0018, 8.9e-05]) |
 | odd | v2_new | pysr_pick | level (1:1, p 1) | level (4e-06 [-6.2e-05, 5.6e-05]) | level (-0.0006 [-0.0021, 0.00024]) |
-| odd | v2_new | sissopp | level (9:0, p 0.062) | ahead (-0.0019 [-0.0048, -0.00023]) | ahead (-0.027 [-0.066, -0.00034]) |
+| odd | v2_new | sissopp | level (9:0, p 0.062) | ahead (-0.00055 [-0.0014, -6.4e-05]) | level (-0.022 [-0.067, 1.9e-05]) |
 | poisson | combined | bms | level (11:1, p 0.078) | ahead (-0.04 [-0.064, -0.013]) | level (-0.11 [-0.27, 0.057]) |
 | poisson | combined | operon | level (7:4, p 0.66) | ahead (-0.047 [-0.073, -0.017]) | level (-0.14 [-0.41, 0.08]) |
 | poisson | combined | pysr | ahead (20:0, p 0.016) | ahead (-0.3 [-0.32, -0.27]) | ahead (-0.26 [-0.51, -0.034]) |
