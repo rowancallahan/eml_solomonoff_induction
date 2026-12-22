@@ -138,6 +138,8 @@ gap = truth's log posterior minus the MAP's, in nats, under the noise with which
 - So "the root never enters the pool", found on fair_term, holds for 9 of the 13 here, not all.
 - **In 7 of the 13 the full run never started**: no deeper state beat the shallow answer by 3 nats, though the truth was ahead by up to 175. In 3 of the 7 (2039, 2117, 2133) every true root was already in the pool.
 
+- **Correction (from notes/search_gate.md):** a longer search on 2133 found a formula 8.7 nats above the truth. So the truth is not the best answer there, and "a perfect search gains 13" is an upper bound: at most 12.
+
 ### The 19 over-budget draws
 State at the cut, under the noise being fitted then.
 

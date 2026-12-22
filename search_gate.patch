@@ -1,0 +1,27 @@
+--- a/graph_eml.py
++++ b/graph_eml.py
+@@ -382,11 +382,11 @@
+             if stop and it + 1 >= stop and hb[-1] == hb[-stop] and len({max(t[-stop:], key=t[-stop:].count) for t in tr}) == 1: break
+     m.acc = {k: sum(l[0].acc.get(k, 0) for l in L) for k in mv}; m.sweeps = len(tr[0]); return m, tr
+ 
+-LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
++LIN, M_STOP = -.5, 10  # shallow grammar level; stop after M sweeps of agreement
+ def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
+ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
+-    """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
+-    (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
++    """(1) shallow chains (leaves + pair products), early stop; (2) exact scores: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
++    (3) full run on the same model (early stop, even chains warm-started at the best state so far). -> model, traces"""
+     m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
+     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
+     m.build(vs=vs, res=[m.res(b.top, m.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K])] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
+@@ -395,7 +395,5 @@
+         [m.state(b.top, b.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])]
+     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
+     for k, e in [(k, e) for k, e in enumerate(b.items()) if e[0][0] == "mul"]: [m.state(b.top, it + [(canon(("mul", e[0], ("x", j))), ())]) for j in vs for it in (b.items(), b.items()[:k] + b.items()[k + 1:])]  # a product root grows by one factor
+-    lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]
+-    m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
+-    if not m.expanded: return m, tr
+-    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
++    m.deep_mass, m.expanded, m.sweeps_shallow = None, True, m.sweeps
++    return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(m.cache.values(), key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
