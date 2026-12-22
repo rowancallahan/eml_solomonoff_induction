@@ -331,6 +331,56 @@ PySR solves, v2 does not:
 | test_1 Rutherford 1 / sin^4(t / 2) | - | .99999 | form: log link with sqrt(t) + t in place of -4 ln sin(t / 2); off by up to 1.2 % |
 Only test_18 is limited by time; the others stop on their own with the wrong structure.
 
+## 9e. SRBench at 120 s: what Operon has right and the combined version has not (diagnosis, no fix)
+
+Lists from the audit (grid-audit `results/audit_rows.jsonl` method combined = d0c08b9, `audit_operon_srb.jsonl` pick_right): 12 problems clean, 14 at 1 % noise, 17 different laws.
+Per problem (`tools_speed/srb_truth.py`, rows `results/speed/srb_operon_only_merged_c65240f.jsonl`): (1) the merged version c65240f, budget .92 x 120 x 1.37 s, data and split of origin/srbench `srbench.load(name, noise, 0)`, 4 at a time;
+(2) the true law entered by hand as roots of our grammar and scored in the same model object as the answer (same data, the answer's noise model), constants fitted from the model's fixed starts and from the true values; the better counts.
+Every entered law reproduces the noiseless test target (relative error <= 6e-15 clean, <= 6e-3 at 1 % noise). found = SRBench's check and r2_clean > .9999, or the answer scores exactly as the truth structure (SRBench's check fails on such answers at 1 % noise and on log(V1 / V2) forms).
+
+clean (12): found 7, search 3, prior 2
+
+| problem | verdict | truth - answer (nats) | of it evidence | of it price | stops after (ref s) | noise model | roots answer / truth | r2 clean | the answer has |
+|---|---|---|---|---|---|---|---|---|---|
+| III_14_14 | found |  |  |  | 111 | lognormal | 2 / 2 | 1.00000 | the law |
+| II_6_15b | found |  |  |  | 112 | normal | 1 / 1 | 1.00000 | the law |
+| I_12_11 | found |  |  |  | 56 | normal | 2 / 2 | 1.00000 | the law |
+| I_44_4 | found |  |  |  | 39 | normal | 1 / 1 | 1.00000 | the law |
+| predprey1 | found |  |  |  | 83 | normal | 3 / 3 | 1.00000 | the law |
+| I_24_6 | found |  |  |  | 110 | lognormal | 1 / 2 | 1.00000 | the law |
+| bacres2 | found |  |  |  | 111 | normal | 1 / 1 | 1.00000 | the law |
+| I_50_26 | search | +1312.6 | +1286.2 | +26.4 | 110 | normal | 8 / 2 | 0.97134 | `exp: cos(mul(x2, x3)) + cos((1 + cos(mul(x2, x3)))) + ln(add(mul(x2, x` |
+| shearflow1 | search | +540.0 | +536.2 | +3.8 | 46 | normal | 2 / 1 | 0.94171 | `cos(sin((c + x2))) + cube(ln((c + sq(x2))))` |
+| test_1 | search | +316.6 | +324.7 | -8.1 | 111 | lognormal | 8 / 1 | 0.99561 | `exp: div(x2, x6) + div(x6, x2) + exp(c*x4) + exp(c*x7) + ln(x5) + x1 +` |
+| bacres1 | prior | -8.3 | +0.6 | -8.9 | 52 | normal | 2 / 2 | 0.99998 | `div(x2, (c + x1)) + x1` |
+| test_18 | prior | -34.8 | +11.2 | -45.9 | 111 | lognormal | 2 / 2 | 1.00000 | `div(div(mul(sq(x5), x2), x1), cube(x3)) + mul(inv(x1), mul(add(add(add` |
+
+1 % noise (14): found 4, found* 1, nearly 1, search 4, prior 4
+
+| problem | verdict | truth - answer (nats) | of it evidence | of it price | stops after (ref s) | noise model | roots answer / truth | r2 clean | the answer has |
+|---|---|---|---|---|---|---|---|---|---|
+| II_6_15b | found |  |  |  | 82 | normal | 1 / 1 | 1.00000 | the law |
+| I_12_11 | found |  |  |  | 58 | normal | 2 / 2 | 1.00000 | the law |
+| I_44_4 | found |  |  |  | 38 | normal | 1 / 1 | 1.00000 | the law |
+| shearflow2 | found |  |  |  | 41 | normal | 2 / 2 | 1.00000 | the law |
+| test_18 | found* | +0.2 | -2.6 | +2.9 | 111 | lognormal | 1 / 2 | 0.99999 | found, equivalent form (one root (c^2 k_f + r^2 H_G^2) / (r^2 G); the two-root form scores .2 higher) |
+| predprey2 | nearly | +2.8 | +2.9 | -0.1 | 104 | normal | 3 / 2 | 1.00000 | nearly: equivalent form y - y/(c + x) - .075 y^2 with a free c = 1.002 (the truth with c fixed at 1 scores 2.8 higher) |
+| I_50_26 | search | +1242.3 | +1151.5 | +90.7 | 110 | normal | 7 / 2 | 0.97455 | `exp: cos(mul(x2, x3)) + ln(add(mul(x2, x3), x4)) + ln(x1) + mul(add(c*` |
+| shearflow1 | search | +645.7 | +657.9 | -12.2 | 39 | normal | 1 / 1 | 0.62291 | `cube(cos(c*x2))` |
+| I_30_3 | search | +100.1 | +49.7 | +50.3 | 111 | normal | 1 / 1 | 0.99989 | `mul(exp(c*add(add(cos(add(mul(x2, x3), c*sin(add(mul(x2, x3), c*sin(ad` |
+| predprey1 | search | +46.5 | +14.9 | +31.6 | 111 | normal | 2 / 3 | 0.99914 | `mul(sq((c + add(add(c*sq(div(x1, x2)), sqrt(div(x1, x2))), c*exp(c*x1)` |
+| barmag1 | prior | -5.9 | +15.2 | -21.1 | 111 | lognormal | 5 / 2 | 0.99596 | `cos(x2) + mul(cos(x1), x1) + sin(x2) + sq(add(sin(x2), x1)) + x1` |
+| bacres2 | prior | -7.5 | +1.4 | -8.9 | 59 | normal | 1 / 1 | 0.99996 | `div(x2, (c + x1))` |
+| I_39_22 | prior | -23.2 | -49.1 | +25.9 | 111 | lognormal | 3 / 1 | 0.99999 | `exp(sq(div(x3, x4))) + inv(ln(x4)) + mul(div(mul(x1, x4), x3), x2)` |
+| III_14_14 | prior | -35.5 | +3.3 | -38.8 | 111 | normal | 3 / 2 | 1.00000 | `inv(exp(x5)) + mul(exp(exp(sub(ln(div(x3, x5)), ln(div(x4, x2))))), x1` |
+
+Totals over the 26: found now 12, an equivalent form 1 (found*), nearly 1, search miss 7, prior miss 6.
+- Search misses (truth higher by 46 to 1313 nats): I.50.26 twice, shearflow1 twice, I.30.3, test_1, predprey1 at 1 %. Six of the seven are laws that are ONE product or ratio with a sin or cos factor: x1 cos(w t) (1 + a cos(w t)), cos x cos y / sin y, sin^2(n t / 2) / sin^2(t / 2), 1 / sin^4(t / 2). The answers are sums of 7-8 unrelated roots or one deep nest; five of the seven runs use the whole budget, shearflow1 stops on its own after 39-46 s. test_1 has a second cause: from the model's fixed starts the true structure scores -1938, from the true constant (sin(.5 t)) 536, so the search could not have recognised it even if proposed.
+- Prior misses (the answer scores higher by 6 to 35 nats): in 5 of 6 the truth has the better evidence (+.6 to +15) and loses on price (-9 to -46): bacres1 and bacres2 (y / (c + x) is 8.9 nats cheaper than x y / (c + x^2)), test_18 clean, barmag1, III.14.14 at 1 %. In I.39.22 the lognormal model is chosen and an answer with two extra roots has 49 nats more evidence than T kb n / V.
+- Observation for the model's owner, not a conclusion: equivalent forms differ in price by 9 to 46 nats (III.14.14 clean: the found form is 8.9 nats cheaper than the plain product form; test_18 clean: an answer with a seven-term second root is 45.9 nats cheaper than the two short true roots).
+
+One cause for most: of the 13 still missed, 6 are the search not reaching a single product / ratio that contains a trigonometric factor (gaps of 100-1300 nats, so it is not a close call and not the prior); the second cause, 5 of 13, is the price of the true form against a cheaper near-equivalent.
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
