@@ -11,6 +11,7 @@ MARKS for B and for C, each against A (all must hold; squared error relative to 
   3 near: squared error in range and beyond at most 2% higher, right not down by more than 1
   4 classic: squared error at most 2% higher, right not down by more than 1        5 rand + wide: squared error at most 2% higher, right not down by more than 2
   6 mixed: squared error at most 2% higher, right not down by more than 1 (added after the review of C, which prices k linear terms lower alone than beside a non-linear root)
+First start (15:06 UTC, shard 7 of 8, one host) stopped after a minute: arm C crashed in an assertion on 2 draws of the group few; only status and error text were read, its rows were discarded, scores are unchanged by the fix.
 Reported, no mark: p > N, absolute error, extrapolation, size, time, share of dense answers, wins and losses, 90% intervals.
 Right: linear groups: the roots are exactly the true inputs; the others: refit to the noiseless target within 1e-6 (bench_unified.check) and not the all-inputs answer.
 A and B: one run (B only adds a state to the scored ones, key "dense" in the cache), so nothing else differs; C: a second run, back to back on the same host. Rows hold the whole structure and all constants at full precision.
