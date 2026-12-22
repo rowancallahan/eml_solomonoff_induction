@@ -71,25 +71,43 @@ def kraft():
     for n in (2, 3): T[n] = list({G.canon((u, a)) for u in un for a in T[n - 1]} | {G.canon((o, a, b)) for o in G.B for i in range(1, n - 1) for a in T[i] for b in T[n - 1 - i]})
     A = sorted((t for n in T for t in T[n]), key=repr); S = [(), *[(a,) for a in A], *[(a, b) for i, a in enumerate(A) for b in A[i:]]]; F = np.array([feat(t, x, 1) for x in S for t in (0, 1)])
     for k, f in P.items(): m = (2. ** f(F)).sum(); print(f"{k}: mass of the {len(F)} smallest graphs {m:.3f}"); assert m <= 1
-def rescore(d="", *names):
-    """Every prior on the saved states of the DEV runs: recovered draws, against v2. 'cache': states v2 scored; '+truth': the truth's states added (what a perfect search would see)."""
-    import glob; R = [pickle.load(open(f, "rb")) for f in sorted(glob.glob(d + "/*.pkl"))]; ck = {}; res = {}
-    for i, r in enumerate(R):
-        s = r["meta"]["seed"]; D0 = None
-        for n, q in r["runs"].items():
-            q["k"] = list(q["states"]); q["n0"] = len(q["k"]); L = [q["states"][k] for k in q["k"]] + [(l, v) for _, l, v in q["truth"]]; q["k"] += [k for k, _, _ in q["truth"]]
-            q["lev"], q["v"] = np.array([l for l, _ in L]), [v for _, v in L]; q["F"] = np.array([feat(*k, r["meta"]["p"]) for k in q["k"]]); q["fresh"] = np.array([k not in q["states"] for k in q["k"][q["n0"]:]], bool)
-        def ok(n, j):
-            nonlocal D0; q = r["runs"][n]; k = q["k"][j]
-            if (s, n, k) not in ck:
-                D0 = D0 or draw_dev(s); st = G.State(*k, 0., 0., q["v"][j]); o, _ = BU.check(dict(st=st, m=G.Model(D0["X"], D0["y"], n)), D0["Xt"], D0["ft"], 1e-6); ck[s, n, k] = o and (r["meta"]["fam"] == "law" or len(k[1]) <= BR.nroots(D0["terms"], k[0]))
-            return ck[s, n, k]
-        for nm, f in P.items():
-            for full in (0, 1):
-                b = {}
-                for n, q in r["runs"].items(): m = np.r_[np.ones(q["n0"], bool), q["fresh"] & bool(full)]; lp = np.where(m, q["lev"] + G.LN2 * f(q["F"]), -np.inf); b[n] = (logsumexp(lp), int(np.argmax(lp)))
-                n = max(b, key=lambda n: b[n][0]); res.setdefault((nm, full), []).append(ok(n, b[n][1]))
-    fam = np.array([r["meta"]["fam"] for r in R]); base = {f: np.array(res["v2", f]) for f in (0, 1)}; print(f"n = {len(R)}: " + ", ".join(f"{f} {sum(fam == f)}" for f in BR.FUNC)); print("| prior | cache | gained | lost | +truth | gained | lost | " + " | ".join(BR.FUNC) + " |\n|" + "---|" * 13)
-    for nm in P:
-        a, c = (np.array(res[nm, f]) for f in (0, 1)); print(f"| {nm} | {a.sum()} | {(a & ~base[0]).sum()} | {(~a & base[0]).sum()} | {c.sum()} | {(c & ~base[1]).sum()} | {(~c & base[1]).sum()} | " + " | ".join(str(c[fam == f].sum()) for f in BR.FUNC) + " |")
+def pairs(steps=3000):
+    """Truth against v2's old MAP on the 45 prior misses of results/rand_diag.jsonl: how many each prior flips. Necessary, not sufficient: other graphs may win, and nothing here counts lost draws. any = hill climbing on all 19 prices."""
+    R = [r for r in map(json.loads, open("results/rand_diag.jsonl")) if r["cls"] == "prior"]; F = [np.array([feat(t, tuple(sorted(T, key=repr)), r["p"]) for r in R for t, T in [D.parse(r[k])]]) for k in ("truth_key", "rule_key")]
+    lev = np.array([r["D"]["lev"] for r in R]) / G.LN2; fam = np.array([r["fam"] for r in R]); win = lambda f: lev + f(F[0]) - f(F[1]) > 0
+    for nm, f in P.items(): w = win(f); print(f"| {nm} | {w.sum()} | " + " | ".join(f"{w[fam == k].sum()}/{(fam == k).sum()}" for k in BR.FUNC) + f" | {np.median(f(F[0]) - f(F[1]) - P['v2'](F[0]) + P['v2'](F[1])):+.1f} |")
+    for lim in (1, 2, 4):
+        out = []
+        for s in range(3):
+            rng = np.random.default_rng(s); w, c = W0.copy(), 0
+            for _ in range(steps): w2 = np.clip(w + rng.normal(0, lim / 3, len(w)) * (rng.random(len(w)) < .3), W0 - lim, W0 + lim); c2 = win(gram(w2)).sum(); w, c = (w2, c2) if c2 >= c else (w, c)
+            out.append(int(c))
+        print(f"any prices within {lim} bits of v2's: at most {out} of {len(R)} flipped (3 climbs)")
+class Saved:  # the saved DEV runs: MAP and recovery under any prior
+    def __init__(z, d, fams=BR.FUNC):
+        import glob; z.R = [r for f in sorted(glob.glob(d + "/*.pkl")) if (r := pickle.load(open(f, "rb")))["meta"]["fam"] in fams]; z.ck = {}; z.fam = np.array([r["meta"]["fam"] for r in z.R])
+        for r in z.R:
+            for q in r["runs"].values():
+                T = [t for t in q["truth"] if t[0] not in q["states"]]; q["k"] = [*q["states"], *[k for k, _, _ in T]]; L = [*q["states"].values(), *[(l, v) for _, l, v in T]]
+                q["lev"], q["v"], q["new"], q["F"] = np.array([l for l, _ in L]), [v for _, v in L], np.arange(len(L)) >= len(q["states"]), np.array([feat(*k, r["meta"]["p"]) for k in q["k"]])
+    def ok(z, i, n, j):  # strict recovery of bench_rand
+        r = z.R[i]; q = r["runs"][n]; k = q["k"][j]
+        if (i, n, j) not in z.ck:
+            D0 = z.__dict__.setdefault("D0", {}); D0[i] = D0.get(i) or draw_dev(r["meta"]["seed"]); d = D0[i]; o, _ = BU.check(dict(st=G.State(*k, 0., 0., q["v"][j]), m=G.Model(d["X"], d["y"], n)), d["Xt"], d["ft"], 1e-6)
+            z.ck[i, n, j] = bool(o and (r["meta"]["fam"] == "law" or len(k[1]) <= BR.nroots(d["terms"], k[0])))
+        return z.ck[i, n, j]
+    def __call__(z, f, full):  # full: the truth's own states count as found
+        out = []
+        for i, r in enumerate(z.R):
+            b = {n: (logsumexp(lp), int(np.argmax(lp))) for n, q in r["runs"].items() for lp in [np.where(q["new"] & (not full), -np.inf, q["lev"] + G.LN2 * f(q["F"]))]}; n = max(b, key=lambda n: b[n][0]); out.append(z.ok(i, n, b[n][1]))
+        return np.array(out)
+def rescore(d):
+    """Every prior on the saved states of the DEV runs: recovered draws, against v2. cache: states v2 scored; + truth: the truth's states added (what a perfect search could see)."""
+    z = Saved(d); base = [z(P["v2"], f) for f in (0, 1)]; print(f"n = {len(z.R)}: " + ", ".join(f"{f} {sum(z.fam == f)}" for f in BR.FUNC)); print("| prior | cache | gained | lost | + truth | gained | lost | " + " | ".join(BR.FUNC) + " |\n|" + "---|" * 13)
+    for nm, f in P.items(): a, c = z(f, 0), z(f, 1); g = lambda x, y: f"{x.sum()} | {(x & ~y).sum()} | {(~x & y).sum()}"; print(f"| {nm} | {g(a, base[0])} | {g(c, base[1])} | " + " | ".join(str(c[z.fam == f].sum()) for f in BR.FUNC) + " |", flush=True)
+def ceiling(d, seed=0, steps=400):
+    """How far ANY fixed symbol prices can go: hill climbing on all 19 prices (Kraft renormalised) for the number of recovered draws, on one random half; the other half is the honest number."""
+    z = Saved(d); rng = np.random.default_rng(int(seed)); h = rng.permutation(len(z.R)) % 2 == 0; w = W0.copy(); s0 = s = z(gram(w), 1)
+    for _ in range(int(steps)): w2 = w + rng.normal(0, 1, len(w)) * (rng.random(len(w)) < .3); s2 = z(gram(w2), 1); w, s = (w2, s2) if s2[h].sum() >= s[h].sum() else (w, s)
+    print(f"seed {seed}: trained half {s0[h].sum()} -> {s[h].sum()} of {h.sum()}; other half {s0[~h].sum()} -> {s[~h].sum()} of {(~h).sum()}; prices " + " ".join(f"{k} {v:.1f}" for k, v in zip(SY, norm(w))))
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
