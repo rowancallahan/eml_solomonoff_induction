@@ -22,7 +22,7 @@ for p, D in ((1, 4), (2, 4), (3, 2)):
     t = sum(exp(G.glp(p, len(V), k)) for b in itertools.product((0, 1), repeat=len(A)) for V, k in [G.gstat([m for m, x in zip(A, b) if x])]); print(f"Kraft sum p={p} D={D}: {t:.4f}"); assert t <= 1
 D = C.data(720019); m = G.Model(D["X"], D["y"], D["noise"]); m.build(); base = m.lprior(0, ()) - m.pri(())[0]; n = 0; mon = np.flatnonzero(m.pdeg > 0)
 for i in range(60):
-    tr = tuple(sorted((m.pt[j] for j in rng.choice(mon if i % 2 else len(m.pt), rng.integers(0, 6), replace=False)), key=repr)); P0, P1 = m.pri(tr); assert abs(m.lprior(0, tr) - P0 - base) < 1e-8
+    tr = tuple(sorted((m.pt[j] for j in rng.choice(mon if i % 2 else len(m.pt), rng.integers(0, 6), replace=False)), key=repr)); P0, P1 = m.pri(tr); own = abs(G.bits(tr, m.p) - sum(G.bits([e], m.p) for e in tr)) < 1e-9; assert not own or abs(m.lprior(0, tr) - P0 - base) < 1e-8
     for j in rng.choice(len(m.pt), 20):
         new = (*tr, m.pt[j]); plain = abs(G.bits(new, m.p) - sum(G.bits([e], m.p) for e in new)) < 1e-9  # no shared subtree (pointers are only in the exact prior)
         if m.pt[j] not in tr and plain: assert abs(m.lprior(0, tuple(sorted(new, key=repr))) - P1[j] - base) < 1e-8; n += 1
