@@ -149,3 +149,27 @@ The answer, logZ and mass now use `Model.finite()`: the scored graphs that are f
 - **It can reject a correct formula.** The interval of `c x1 + x1` treats the two x1 as independent, so `x1/(c + c x1 + x2 + x1)` is rejected though its denominator has no zero in the box. Here an equal-scoring encoding was available both times; that is not guaranteed.
 - Not checked: runs whose stored answer is accepted but whose noise model could change through logZ, outside classic seed 0 and sanity.
 - The sampler still visits the wider space, so `mixcheck` tests that space. `deep_mass` (a search statistic) still counts all scored graphs.
+
+# The regression move (f258d6a, branch synthesis) merged: c65240f
+Lines: model.py 125 (unchanged by the merge; 116 without `box`), infer.py 474, bench_unified.py 99, graph_eml.py 2 (alias). The factor screen, the pair screen, the `exp(c * tree)` entries, the residual screen and the expansion checks are gone.
+Conflicts decided: `finite` and `adopt` both kept in infer.py; bench_fast.py and deep_moves.py use the new `run(m, ...)` with `finite()`.
+- check_split 306 graphs, difference 0. check_finite: same as before. kernelcheck, mixcheck, deepcheck, pathcheck, peelcheck pass. sanity 80/80, same formulas and lp as before the merge.
+- 20 frozen draws (5 per group, `check_merge20.py`): 19 give the formula and lp of f258d6a. The other, 773018, is the finiteness rule at work (next section).
+- `adopt` keeps the better of two optima: from the fixed starts of `Model.score`, and from the constants peel found. The formula and prior are the model's, but such a state can score higher than `Model.score` alone gives. In the 20 draws no answer did.
+
+## The finiteness rule now rejects good equations
+Checked on 390 answers of the frozen test (195 per version; keys cut at 400 characters left out). Real = a pole or a negative ln / sqrt argument found inside the box by sampling and minimisation.
+
+| answers of | rejected | real | false alarm |
+|---|---|---|---|
+| 39e780c | 12 | 12 | 0 |
+| f258d6a | 12 | 10 | **2** |
+
+Both false alarms are nested sums, 2 of the 20 draws of that group: an input that appears twice is treated as two independent ones.
+
+| draw | rule off: lp, MSE in / extrapolation | rule on |
+|---|---|---|
+| 773018 | -374.2, .00018 / .00001 | -461.0, .00020 / .00003, a much longer equation |
+| 773003 | -308.4, .00088 / .0079 | -321.8, .0020 / .018 |
+
+**Proposal, not merged:** where `box` fails, halve the box along one used input and test both halves, up to 2,000 cells (about 8 lines). It accepts only what `box` proves finite on every cell, so it cannot let a pole through. On the 24 rejected answers above and the two competitive-inhibition formulas: 4 of 4 false alarms accepted, 22 of 22 real ones still rejected, at most .07 s each.
