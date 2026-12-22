@@ -288,6 +288,20 @@ Truth against answer for all 20 sets, same model, no search (`tools_speed/p1000_
 N = 100: 5 search, 5 prior; true inputs found 23 of 37. N = 200: 2 found, 6 search, 2 prior; 29 of 37. False inputs: 0 in all 20 answers.
 Data for other methods: `import p1000; X, y, Xt, yt, ft, truth = p1000.data(k, n)` (k 0-9, n 100 | 200); checksums `results/speed/bigp/p1000_data.sha256` (the arrays are 350 MB, so they are not stored).
 
+More search on the 11 search misses (`tools_speed/p1000_more.py`: existing parameters set from outside, normal noise model only, budget 600 reference s; `results/speed/bigp/p1000_more_search.jsonl`):
+| variant | runs | exact | score >= truth | median ref s | longest | mean MSE |
+|---|---|---|---|---|---|---|
+| base | 11 | 0 | 0 | 13 | 26 | 0.141 |
+| seed1 | 11 | 0 | 0 | 14 | 27 | 0.141 |
+| seed2 | 11 | 0 | 0 | 14 | 27 | 0.141 |
+| seed3 | 11 | 1 | 1 | 13 | 40 | 0.120 |
+| chains16 | 11 | 1 | 1 | 18 | 167 | 0.120 |
+| expand | 11 | 3 | 8 | 32 | 54 | 0.036 |
+| nostop | 11 | 2 | 5 | 96 | 161 | 0.054 |
+| nostop200 | 11 | 2 | 5 | 324 | 389 | 0.054 |
+| nostop16 | 10 | 2 | 5 | 552 | 552 | 0.056 |
+In all 11 base runs the expanded stage never ran (no deeper state beat the shallow MAP by T_BF = 3 nats in the 30-root check). expand = T_BF = -inf, early stop as usual: 8 of 11 reach a score >= the truth's within 54 s (3 exact; 5 end on a form that scores above the truth, e.g. ln(x12) for sqrt and exp(-x12), so those are "prior" cases once searched). Other chain seeds and 16 chains: 1 of 11. Early stop off on top of the forced expansion is worse than expand alone (5 of 11) and 2-10 times slower. One nostop16 run was killed by the container (the driver did not pass max_gb; 16 chains reached 5.5 GB).
+
 ## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
 
 Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.

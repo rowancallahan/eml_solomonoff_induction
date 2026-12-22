@@ -1,6 +1,6 @@
 """Diagnosis for the search misses of the p = 1000 series: does plain more search find the truth? No change of the code under test: existing parameters only, set from outside.
 usage: python p1000_more.py CODE_DIR K N VARIANT LP_TRUTH REF_SECONDS HOST_FACTOR -> one JSON row. Normal noise model only (the truth's), whole budget.
-VARIANT: base | seedS (chain seed S) | chains16 | nostop (early stop off in every stage, expansion forced, 40 sweeps a stage) | nostop200 (same, 200 sweeps) | nostop16 (nostop + 16 chains)
+VARIANT: base | seedS (chain seed S) | chains16 | expand (expansion forced, early stop on) | nostop (early stop off in every stage, expansion forced, 40 sweeps a stage) | nostop200 (same, 200 sweeps) | nostop16 (nostop + 16 chains)
 t_truth: reference seconds until a state scoring >= LP_TRUTH - .01 was first scored (None: never)."""
 import os, sys
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
@@ -8,6 +8,7 @@ sys.path[:0] = [sys.argv[1], os.path.dirname(os.path.abspath(__file__))]; import
 k, n, var, lpt, ref, F = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7]); X, y, Xt, _, ft, truth = P.data(k, n); kw, t0, hit = {}, time.time(), []
 if var.startswith("seed"): kw["seed"] = int(var[4:])
 if var in ("chains16", "nostop16"): kw["chains"] = 16
+if var == "expand": G.T_BF = -G.INF  # the expanded stage always runs, early stop as usual
 if var.startswith("nostop"):
     run0 = G.run; G.T_BF = -G.INF; G.run = lambda *a, **q: run0(*a, **(q | dict(stop=None, sweeps=200 if var == "nostop200" else 40)))
 st0 = G.Model.state
