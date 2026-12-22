@@ -1,0 +1,59 @@
+# One principle for the prior and the search (branch synthesis, part 1)
+
+**Principle.** The equation is a network of weighted sums. Given the rest of the equation, each sum is a sparse linear regression of a *working response*, and its terms are priced by shape.
+At a node with value g and mu = rest + C(g):
+
+    t = g + (y - mu) / C'(g),    w = w_y C'(g)^2,    t ~ a + sum_j b_j phi_j(x),    price = shape once + number of copies + which inputs
+
+- mu = the current fit: a Gauss-Newton (IRLS) step, i.e. a local move. mu = the data (y itself): t = C^-1(y), i.e. "undo the operation", which needs no starting equation.
+- The gain of a term is N/2 log(rss ratio) - 1/2 log N - price. It is the only criterion: for adding, swapping, stopping and signal ("found only if (N/2) log(1 + v snr^2) exceeds the price").
+- A proper Bayesian model is untouched: the regression only proposes, `Model` scores.
+
+## What was tried and what it points to
+"Search miss" = the truth outscores the returned equation and was never scored.
+
+| idea | changed | effect | cause it points to |
+|---|---|---|---|
+| answer at the deadline, memory plan (speed) | stopping | 31 of 31 unanswered runs answered, 16 right | exact fits (LM) are ~60% of the time; anything that needs fewer of them counts |
+| 3-nat gate removed (prior-mix) | stopping | 0 of 7 at 300 s, 2 of 7 at 600 s / 12 GB; error about halved on those 7 | the gate tests one root at a time; behind it the search is too slow |
+| factors x_j^a * tree, linear terms projected out (search-additive) | proposal | fair_term, unseen noise seeds: 31 -> 44 of 80, 0 lost | regression at the hole of x_j^a * g. By marginal correlation the true term ranked 160-457, given the rest it ranked 1 |
+| products / ratios of up to 3 inputs; x_i * u(x_j) (core-poly) | proposal | found x16 * cos(x5) on a real set | the same regression, another context |
+| pilot: fast scores linearised at the fit, not at y (search c5) | proposal | 14 of 17 with it, 10 of 17 without | working response at the current fit |
+| exp top (v2) | model + proposal | laws found through it fall 44 -> 10 once b x1 is added; the others 58 -> 37 | the exp top is the *only* operation v2 undoes, and only for the whole y |
+| deep move: contexts on a grid around a subtree | proposal | relativistic 0 -> 4 of 6, Planck 1-3 of 6 | enumerates blindly what a regression at that node ranks at once |
+| `res` (pair products against the residual, p > 12) | proposal | needed for interactions without main effects | regression of the residual, additive context |
+| logprod, flip, final image check (search c5) | proposal | +9 on its own 17 runs; new_forms 163 -> 167, fair_term 47 -> 46 | hand-made jumps between contexts; do not generalise |
+| linear part as one subset; dense term; scale of b (core-linear) | prior | truths with 10+ terms no longer lose to "constant"; error / best baseline 1.34 -> 0.95 | ~9 nats per term is the shape price paid k times for one shape |
+| shape once, then copies, then inputs (one-framework) | prior | contains the linear case exactly; tests running | the same statement for every shape |
+| mixtures, learned and cheaper op prices (prior-mix) | prior | 52-54 against 53 of 120 | rival and truth use the same symbols: a generic price cannot separate them |
+| EML lengths as prices (grammar-ablation) | prior | classic 211 -> 111 of 240 | price has to follow use as a building block, not length of a proof |
+| Zellner-Siow, EB g, exact constant codes (zs-codes, noise) | likelihood | 506 -> 501-505 over nine suites; fresh draws 0 gained, 3 lost | rescoring cannot return what was never scored |
+| rational snapping (noise) | reporting | SRBench strict 4 -> 11 of 18, structures unchanged | formatting |
+| neural first guess (neural-init) | proposal | inside the noise of a second chain seed | the net ranks shapes from y; so does one regression, exactly |
+| Rao-Blackwell masses, unseen mass, box filter | reporting | no better answer | none about the search |
+| 10x sweeps, more chains (deep-search, calibration) | search | competitive inhibition 0 -> 5 of 6; Planck, relativistic 0 | barriers: the way there passes through worse states; a jump is needed |
+| greedy clean-up of the answer | search | repairs 2 of 35 | the misses are other shapes, not junk on the right one |
+
+**Pattern.** Every search change that generalised is the regression above in one more context, and it helped by *conditioning on the rest* (projecting it out) instead of guessing it.
+Every change that did not help re-ranked equations already scored. The prior change that helped removes a price paid several times for one shape.
+Prior and likelihood misses (78% of the misses on random draws, `rand_bench_2`) stay: the data do not pay for the true form. The principle does not promise anything there.
+
+## First test (development data)
+`peel.py`: start from y, regress, and grow the context (multiply by u(x_j)^+-1, or undo inv, sqrt, sq, exp), at most 3 operations deep; then the same for each root's residual given the other roots.
+On the 78 known search misses with p <= 12 of `rand_diag`, `rand_like_diag`, `search_additive_fair_term_diag`:
+
+| | right function | another equation above the truth | time |
+|---|---|---|---|
+| peel, from y alone | 39 of 78 | 6 | about 1 s, 3 runs above 5 s |
+
+What it took, both consequences of the principle:
+1. **The data are only the first pilot.** Undoing 1/g on noisy y gives weights y^4: a few points decide and useless equations looked perfect. Two more regressions linearised at the fit, scored in the units of y, repair it (17 of 78 rows done at that point: 6 right before).
+2. **Condition on the rest.** With all inputs projected out, `law + b x1` is reached although the slope b is unknown.
+
+## Predictions, and what would disprove it
+1. One move replaces the factor screen, the pair screen for p > 12, the exp(c * tree) entries and probably the depth-2 library, without loss. *Disproved if* removing them after adding the move loses more than 2 right equations.
+2. The gain is on nested sums (a function around a sum of 2-4 terms) and laws next to linear terms, and near zero where misses are prior / likelihood misses (rational next to linear terms, SNR 2). *Disproved if* the gain is the same everywhere: then it is just more search.
+3. Given the true rest and context, the true terms are the best subset whenever the gain exceeds the price. *Disproved if* the truth outscores the result, its context was tried, and the regression ranked something else first.
+4. The two halves add: a cheaper repeated shape makes g with 3 equal terms (norm in 3D) both cheaper and easier to find.
+
+Limits: sin / cos of a sum and ln with unknown scale cannot be undone (periodic; the scale is not absorbed); they are only in the list of simple functions, on a grid. A pole inside the box breaks the data pilot.
