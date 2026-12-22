@@ -240,7 +240,10 @@ Branch `rand-bench` (`c02a27e`, `notes/rand_bench.md`; code fbadc8b; numbers cop
 | same, v2's noise family, SNR >= 10, N >= 200 (closest like-for-like) | 20/32 (62%) | | | classic 88% |
 | fully random draws (`sim_rand`) | 86/300 (29%) | 127/300 | 14/300 | odd 15/16 |
 
-The cause is not established. PySR, Operon and BMS have not been run on these draws, so it is not known how much of the gap is the draws being harder for every method. `rand-bench-2` is investigating.
+(That was part 1; part 2 below now explains most of the gap and adds PySR. Operon and BMS have still not been run on these draws.)
+
+{open('notes/dev_status.md').read()}
+Stress is final at `f8052cc`; its tables are in the noise sweep and mismatched-generator sections below.
 
 **Headline: graph-v2 `{HEAD}`** (code `{CODE}`: scoring fixes A + B, fast path and deep moves; RSS about 0.5 GB). Every suite below is read from `results/v2_*.jsonl` on that commit, so all rows come from one code version. The graph-v2 branch tip is `{TIP}`.
 
