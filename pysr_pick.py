@@ -5,7 +5,7 @@ import numpy as np, sympy as sp
 from scipy.special import xlogy
 def loss32(X, y, m, poisson):  # PySR's own loss, evaluated as PySR does: Float32, in the written order
     np.seterr(all="ignore"); F = {k: getattr(np, k) for k in ("exp", "log", "sqrt", "sin", "cos", "square")}; f = np.asarray(eval(m["equation"] if "equation" in m else m["expr"], {"__builtins__": {}}, F | {f"x{j + 1}": X[:, j].astype(np.float32) for j in range(X.shape[1])}), float)
-    return float(np.mean(f - y * np.log(f) + xlogy(y, y) - y if poisson else (f - y) ** 2))
+    return float(np.mean(f - xlogy(y, f) + xlogy(y, y) - y if poisson else (f - y) ** 2))
 def pick(X, y, front, poisson=False):
     X, y = np.asarray(X, float), np.asarray(y, float); N = len(y); assert front and len(X) == N; xs = sp.symbols(f"x1:{X.shape[1] + 1}"); loc = {v.name: v for v in xs} | dict(square=lambda a: a ** 2); S = []; good = []
     for m in front:

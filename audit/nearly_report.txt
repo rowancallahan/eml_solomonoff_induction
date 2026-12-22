@@ -3,7 +3,7 @@ classic 120 s | best by right ['v2', 'v2_new'] | best by right + nearly ['v2', '
 fair_term 120 s | best by right ['pysr'] | best by right + nearly ['pysr'] | changed pairs: none | all methods: 0 strict reversals
 linreg_interaction 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: none | all methods: 0 strict reversals
 linreg_no_interaction 120 s | best by right ['boom', 'v2'] | best by right + nearly ['boom', 'v2'] | changed pairs: none | all methods: 0 strict reversals
-new_forms 120 s | best by right ['v2', 'v2_new'] | best by right + nearly ['v2', 'v2_new'] | changed pairs: none | all methods: 3 strict reversals
+new_forms 120 s | best by right ['v2', 'v2_new'] | best by right + nearly ['v2_new'] | changed pairs: ['v2 162:162 v2_new -> 166:167'] | all methods: 3 strict reversals
 nguyen 120 s | best by right ['pysr_pick'] | best by right + nearly ['pysr_pick'] | changed pairs: ['bms 12:11 operon -> 12:13'] | all methods: 1 strict reversals
 odd 120 s | best by right ['operon'] | best by right + nearly ['operon'] | changed pairs: none | all methods: 0 strict reversals
 poisson 120 s | best by right ['v2', 'v2_new'] | best by right + nearly ['v2', 'v2_new'] | changed pairs: none | all methods: 0 strict reversals
@@ -13,7 +13,7 @@ srbench0 600 s | best by right ['pysr_600'] | best by right + nearly ['pysr_600'
 srbench1 120 s | best by right ['operon'] | best by right + nearly ['bms'] | changed pairs: ['bms 21:22 operon -> 24:23', 'bms 21:21 v2 -> 24:22'] | all methods: 1 strict reversals
 wide 120 s | best by right ['v2', 'v2_new'] | best by right + nearly ['v2', 'v2_new'] | changed pairs: none | all methods: 0 strict reversals
 
-nearly rows 77 methods 17
+nearly rows 85 methods 17
 
 1. operon_600, srbench0, feynman_test_12, seed 0; error in range 0.076%, extrapolation 0.12%; nodes 13 (truth 38)
    truth    x1*(-x1*x2**3*x4/(x2**2 - x4**2)**2 + 4*pi*x3*x4*x5)/(4*pi*x2**2*x5)
@@ -31,9 +31,9 @@ nearly rows 77 methods 17
    truth    x1*x2*x3/x4
    returned x1*x2*x3/(x4 - 0.01185805*cos(89.3654649841533*x4))
 
-5. operon, new_forms, N02 braking distance|0.01, seed 0; error in range 0.12%, extrapolation 0.46%; nodes 8 (truth 6)
-   truth    0.62*x1**2 + 1.7
-   returned 35541.0390625 - 35539.3359375*cos(0.00590363889932632*x1)
+5. operon, fair_term, Kepler T = 2pi sqrt(a^3/(G M)), seed 0; error in range 0.72%, extrapolation 0.73%; nodes 19 (truth 12)
+   truth    4.3121*x1 + 2.4321*sqrt(x1**3/x2)
+   returned 15.3328182359788763*x1**2/(1.82065105438232422*x1 + 8.70287895202636719*x2) + 5.31953700547961717*x1 - 0.16953793168067932
 
 6. sindy, nguyen, nguyen1, seed 1; error in range 0.21%, extrapolation 0.78%; nodes 14 (truth 7)
    truth    x1**3 + x1**2 + x1

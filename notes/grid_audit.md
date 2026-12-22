@@ -200,17 +200,19 @@ Strict 13, lenient 18. All 5 differences carry junk; no closeness limit makes th
 | new_forms | operon | 115 | 85 | 91 | 100 |
 | new_forms | bms | 194 | 118 | 146 | - |
 
-## PySR, second pick (`pysr_pick`), first rows
-Only rows with a stored front. **These are not a random sample** (whatever ran after fronts were added, so another mix of problems), so compare the columns with each other, not with full cells.
+## PySR, second pick (`pysr_pick`)
+Only rows with a stored front; where a suite is incomplete they are not a random sample.
 
 | suite | method | rows | default pick | length rule | front | v2 at 120 s |
 |---|---|---|---|---|---|---|
-| classic | pysr | 32 | 17 | 20 | 20 | 26 |
-| fair_term | pysr | 56 | 11 | 13 | 13 | 8 |
-| nguyen | pysr | 36 | 22 | 25 | 33 | 10 |
-| poisson | pysr | 22 | 0 | 4 | 8 | 11 |
-| poisson | pysr_poisson | 21 | 0 | 5 | 13 | 11 |
-| wide | pysr | 13 | 8 | 6 | 11 | 12 |
+| autofe | pysr | 17 of 21 | 9 | 12 | 15 | 13 |
+| classic | pysr | 123 of 240 | 66 | 77 | 78 | 100 |
+| fair_term | pysr | 56 of 120 | 11 | 13 | 13 | 8 |
+| nguyen | pysr | 36 of 36 | 22 | 25 | 33 | 10 |
+| odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
+| poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
+| poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
+| wide | pysr | 13 of 108 | 8 | 6 | 11 | 12 |
 
 - The length rule is not always better: on wide it loses 2 rows that the default gets right. So "already exact, no front" must not be counted as exact for `pysr_pick`.
 - PySR's stored loss is Float32. Long members such as sin(4.5e10 / x^2) fit its rounding errors, and their loss is not reproducible in exact arithmetic. `pysr_pick` therefore recomputes the mse in double precision; on the squared-loss rows checked (81 in classic, nguyen and wide) this changes no pick.
@@ -233,15 +235,15 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 162 / 4 / 4 | 139 / 0 / 8 | none yet | 103 / 1 / 6 of 140 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 162 / 5 / 3 | 139 / 0 / 8 | none yet | 146 / 2 / 6 of 186 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 57 / 0 / 0 | 13 / 1 / 0 of 56 | 54 / 1 / 5 | 43 / 0 / 2 | 16 / 2 / 8 | 0 / 0 / 0 |
-| random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 24 / 0 / 11 | none yet | none yet | 29 / 0 / 4 | 2 / 0 / 14 | 2 / 0 / 6 |
+| random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 24 / 0 / 11 | none yet | none yet | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 6 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | none yet |
-| odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | none yet | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
-| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | none yet | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
-| poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 4 / 0 / 0 of 22 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
+| odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
+| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 12 / 0 / 2 of 17 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
+| poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 6 / 1 / 5 of 13 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 146 / 0 / 0 of 188 | 37 / 0 / 0 of 64 | 25 / 0 / 0 of 25 | 70 / 2 / 1 of 98 | none yet | none yet |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 77 / 0 / 0 of 123 | 59 / 2 / 0 of 67 | 167 / 5 / 3 | none yet | none yet |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
@@ -260,10 +262,13 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - The official check rounds constants to 3 decimals and so rejects correct answers: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. It rejects 11 (clean) and 15 (1% noise) right answers of Operon, 0 and 14 of v2 at 120 s. It also accepts two wrong ones.
 - Best method per suite and 12 random nearly rows: `audit/nearly_report.txt`.
 
-**v2_new is a splice, not a run of one program.** 31 rows are reruns with the always-answering version, chosen because v2 had no answer at 120 s; all others are copied from v2. My refit agrees with the runner's verdict on all 31.
-- Its notes show the same answers as v2 on 80 + 10 runs *without* a time budget. *With* one, each of the two noise models gets half of 110 s, so v2 successes that took 55-120 s might be lost. 65 copied rows took that long; 37 of them are right. Until those are rerun with the budget, v2_new is an upper estimate.
-- On random 50019 the budgeted version already loses a truth that v2 found without a limit (228 s).
+**v2_new** = the always-answering version. Its own grid runs are used first, then the 31 reruns of v2's runs without an answer, and v2 rows are copied where nothing else exists yet (`copied` counts them).
+- The 65 copied rows that took 55-120 s, where the budget could have cost answers, were rerun with the budget: 37 right before, 37 after, none lost. The remaining copies took under 55 s.
+- One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
+
+**Incomplete columns that could change a row:** new_forms operon: 146 of 186, v2 on the same cases 142; classic operon: 59 of 67, v2 on the same cases 61.
+
 
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.

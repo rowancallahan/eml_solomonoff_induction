@@ -8,7 +8,7 @@ Three disjoint columns (fixed; null = the stored text was cut, or none was store
  nearly      not right, but RMS error / sd(truth) < 1% on BOTH the in-range and the extrapolation points of grid_mae.data(), with at most 2x the truth's nodes (truths.nodes on both)
  right_form  match only: right form, badly fitted or with junk.  Never added to the other two
 close_fit (nguyen) = max |fit - f| < 1% of max |f| (the old count).  v2 rows without stored constants (new_forms, fair_term, random; v2_new): the stored structure is refit to the training data under its stored noise family first.
-v2_new = the 31 runs without an answer at 120 s, rerun with the always-answering version (branch speed); every other row is COPIED from v2 (copied = true).
+v2_new = the always-answering version (speed 0de6748): its grid runs (branch additive-regress), then the 31 reruns of v2's runs without an answer at 120 s; missing rows are COPIED from v2 (copied = true).
 Before grading, constants that are numerically zero are dropped (dust).
 srbench: the same three columns on the noise-free truth; official = the SRBench check as stored by its runner.  Methods with _600 had 600 s.
 linreg: exactly the true inputs, product included, for both.  nguyen: the same rule; close_fit = max |fit - f| < 1% of max |f| (the old count).
@@ -31,7 +31,7 @@ N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
     f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b); raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
-    return f"{b}:{f}" if n == N[s] or new and not raw else f"{b}:{raw}" if raw else None
+    return f"{b}:{f}" if n == N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
 show = lambda b, f: [json.loads(l) for l in subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()]
 
 @functools.lru_cache(maxsize=4)
@@ -99,7 +99,14 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
             yield r["method"], s, r["case"], r["seed"], r, w
             if m == "pysr" and (r.get("front") or "front" in r and r["exact"]): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front; front null + exact: the default pick is ASSUMED to be the length pick too
     yield from linrows(); yield from srbrows()
-    for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/anytime/noanswer31_ref120.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()): yield "v2_new", r["suite"], r["case"], r["seed"], r | dict(expr=r["key"]), "speed:anytime"
+    for r in show("bl-bms", "fm_bms_classic"):  # the 5% noise, seed 0 block of BMS classic was not repeated (120 s, not scaled)
+        if r["noise"] == .05 and r["seed"] == 0: yield "bms", "classic", f"{r['target']}|{r['noise']}", 0, dict(r, exact=r["recovered"], status="ok"), "bl-bms:fm_bms_classic"
+    V = {}; done = set()  # v2_new: grid runs of the new version first; the 31 reruns and the copies only fill suites that are not complete
+    for s in GRID + ["linreg"]:
+        if f"results/grid_v2new_{s}.jsonl" in has("additive-regress"):
+            Q = show("additive-regress", f"grid_v2new_{s}"); V |= {(s, r["case"], r["seed"]): (r, f"additive-regress:grid_v2new_{s}") for r in Q}; assert len({(r["case"], r["seed"]) for r in Q}) == len(Q) <= N[s]
+    for r in map(json.loads, subprocess.run(["git", "show", "origin/speed:results/speed/anytime/noanswer31_ref120.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()): V.setdefault((r["suite"], r["case"], r["seed"]), (r, "speed:anytime"))
+    for (s, c, k), (r, w) in V.items(): yield "v2_new", s, c, k, dict(r, expr=r["expr"] if "constants" in r else r["key"]), w
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
             if r["method"] in OLD and r["suite"] in N and (r["method"], r["suite"]) not in have: yield r["method"], r["suite"], r["case"], r["seed"], r | dict(status="ok"), "bl-grid:blgrid"
@@ -118,7 +125,7 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
     for (m, s, c), (r, w) in L.items(): yield m, s, c, 0, r, w
 def one(m, s, c, k, r, w):
     print(m, s, c, k, file=sys.stderr, flush=True) if os.environ.get("V") else None
-    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg(m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
+    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg("v2" if m == "v2_new" else m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
     if LR: out |= dict(strict=out["stored"], lenient=out["stored"])
     if s in SR and "solved" in r: out["official"] = bool(r["solved"])
     if LR and not x and out["status"] in ("ok", "empty"): return out | dict(nearly=False if out["stored"] else None)
@@ -127,7 +134,7 @@ def one(m, s, c, k, r, w):
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
     elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
     if m == "operon" and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
-    elif m == "v2_new" or m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
+    elif m == "v2_new" and "constants" not in r and r["expr"] or m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) == cut and not m.endswith("_pick"): return out | (dict(nearly=False if out["stored"] else None) if LR else dict(strict=False, lenient=None, close=None, nearly=None))  # text cut at the cap
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
     shift = m.startswith("bms") and not (r.get("fac_fixed") or (s, c.split("|")[0], k) in {("random", "rand_rand", q) for q in (23, 31, 128)})  # BMS: z! was stored as gamma(z)
@@ -170,7 +177,7 @@ def cells(R):
         C[r["suite"] if r["suite"] != "linreg" else "linreg_interaction" if "int" in r["case"] else "linreg_no_interaction", r["method"]].append(r)
         if r["suite"] == "random": C["random_" + FAM[r["case"].split("|")[0], r["seed"]], r["method"]].append(r)
     for (s, m), q in sorted(C.items()):
-        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = " + ".join(sorted({r["src"] for r in q}));  y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src.split(" + ")[0], HOST.get(src.split(":")[0], dict(host="not measured", host_known=False, host_factor=None))); b, f = src.split(" + ")[0].split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = 30 if s.startswith("linreg") else N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m in ("v2", "v2_new") else None
+        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = " + ".join(k for k, _ in collections.Counter(r["src"] for r in q).most_common());  y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src.split(" + ")[0], HOST.get(src.split(":")[0], dict(host="not measured", host_known=False, host_factor=None))); b, f = src.split(" + ")[0].split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = 30 if s.startswith("linreg") else N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m in ("v2", "v2_new") else None
         un = lambda k: sum(r[k] is None for r in q); v2 = m in ("v2", "v2_new"); has_ = lambda k: any(k in r for r in q)
         out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, right=y("right"), nearly=y("nearly"), right_form=y("right_form"), nearly_unknown=un("nearly"), right_form_unknown=un("right_form"), right_120s=lim("right"), nearly_120s=lim("nearly"), right_form_120s=lim("right_form"),
                         official=y("official") if has_("official") else None, stored_exact=y("stored"), front_exact=y("front") if has_("front") else None, close_fit=y("close") if s == "nguyen" else None, close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=y("assumed") if m.endswith("_pick") else None, copied=y("copied") if m == "v2_new" else None,
@@ -184,6 +191,6 @@ def refresh():
     with multiprocessing.Pool(4) as p, open(f"{P}.part", "a") as o:
         for q in p.imap_unordered(group, G.values()):
             for r in map(final, q): old[r["id"]] = r; print(json.dumps(r), file=o, flush=True)
-    A = [old[i] | dict(src=R[i][5]) for i in R]; new = {(r["suite"], r["case"], r["seed"]) for r in A if r["method"] == "v2_new"}; v2 = [r for r in A if r["method"] == "v2" and r["suite"] in GRID and r["suite"] not in SR]; assert new <= {(r["suite"], r["case"], r["seed"]) for r in v2} and len(new) == 31
+    A = [old[i] | dict(src=R[i][5]) for i in R]; new = {(r["suite"], r["case"], r["seed"]) for r in A if r["method"] == "v2_new"}; v2 = [r for r in A if r["method"] == "v2" and r["suite"] in GRID and r["suite"] not in SR]; assert {q for q in new if q[0] != "linreg"} <= {(r["suite"], r["case"], r["seed"]) for r in v2}
     A += [r | dict(method="v2_new", copied=True, id=r["id"] + "n") for r in v2 if (r["suite"], r["case"], r["seed"]) not in new]; A = sorted(A, key=lambda r: (r["suite"], r["method"], r["case"], r["seed"])); assert len({r["id"] for r in A}) == len(A); w = lambda f, q: open(f"{ROOT}/results/{f}.jsonl", "w").write("".join(json.dumps(r) + "\n" for r in q)); w("audit_cells", cells(A)); w("audit_rows", A); os.remove(f"{P}.part")
 if __name__ == "__main__": assert sys.argv[1:] == ["refresh"]; refresh()
