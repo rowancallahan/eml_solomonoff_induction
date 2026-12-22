@@ -437,37 +437,31 @@ classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,bms
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,gplearn
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,sindy
 classic,Lineweaver-Burk 1/v = 0.25/S + 0.5|0.05,2,autofeat
-classic,Lorentz q (E + v B)|0.01,0,pysr
 classic,Lorentz q (E + v B)|0.01,0,operon
 classic,Lorentz q (E + v B)|0.01,0,bms
 classic,Lorentz q (E + v B)|0.01,0,gplearn
 classic,Lorentz q (E + v B)|0.01,0,sindy
 classic,Lorentz q (E + v B)|0.01,0,autofeat
-classic,Lorentz q (E + v B)|0.01,1,pysr
 classic,Lorentz q (E + v B)|0.01,1,operon
 classic,Lorentz q (E + v B)|0.01,1,bms
 classic,Lorentz q (E + v B)|0.01,1,gplearn
 classic,Lorentz q (E + v B)|0.01,1,sindy
 classic,Lorentz q (E + v B)|0.01,1,autofeat
-classic,Lorentz q (E + v B)|0.01,2,pysr
 classic,Lorentz q (E + v B)|0.01,2,operon
 classic,Lorentz q (E + v B)|0.01,2,bms
 classic,Lorentz q (E + v B)|0.01,2,gplearn
 classic,Lorentz q (E + v B)|0.01,2,sindy
 classic,Lorentz q (E + v B)|0.01,2,autofeat
-classic,Lorentz q (E + v B)|0.05,0,pysr
 classic,Lorentz q (E + v B)|0.05,0,operon
 classic,Lorentz q (E + v B)|0.05,0,bms
 classic,Lorentz q (E + v B)|0.05,0,gplearn
 classic,Lorentz q (E + v B)|0.05,0,sindy
 classic,Lorentz q (E + v B)|0.05,0,autofeat
-classic,Lorentz q (E + v B)|0.05,1,pysr
 classic,Lorentz q (E + v B)|0.05,1,operon
 classic,Lorentz q (E + v B)|0.05,1,bms
 classic,Lorentz q (E + v B)|0.05,1,gplearn
 classic,Lorentz q (E + v B)|0.05,1,sindy
 classic,Lorentz q (E + v B)|0.05,1,autofeat
-classic,Lorentz q (E + v B)|0.05,2,pysr
 classic,Lorentz q (E + v B)|0.05,2,operon
 classic,Lorentz q (E + v B)|0.05,2,bms
 classic,Lorentz q (E + v B)|0.05,2,gplearn
@@ -683,37 +677,31 @@ classic,Snell n2 = n1 sin t1/sin t2|0.05,2,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,0,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,1,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.01,2,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,0,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,gplearn
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,sindy
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,1,autofeat
-classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,pysr
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,operon
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,bms
 classic,Stefan-Boltzmann 5.67 A T^4|0.05,2,gplearn
@@ -821,19 +809,16 @@ classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,bms
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,gplearn
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,sindy
 classic,competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.05,2,autofeat
-classic,damped exp(-0.3 t) cos(2 t)|0.01,0,pysr
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,operon
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.01,0,autofeat
-classic,damped exp(-0.3 t) cos(2 t)|0.01,1,pysr
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,operon
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,gplearn
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,sindy
 classic,damped exp(-0.3 t) cos(2 t)|0.01,1,autofeat
-classic,damped exp(-0.3 t) cos(2 t)|0.01,2,pysr
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,operon
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,bms
 classic,damped exp(-0.3 t) cos(2 t)|0.01,2,gplearn
@@ -1085,37 +1070,31 @@ classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,bms
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,gplearn
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,sindy
 classic,logistic 10/(1 + 9 exp(-0.8 t))|0.05,2,autofeat
-classic,oscillator A cos(1.5 t)|0.01,0,pysr
 classic,oscillator A cos(1.5 t)|0.01,0,operon
 classic,oscillator A cos(1.5 t)|0.01,0,bms
 classic,oscillator A cos(1.5 t)|0.01,0,gplearn
 classic,oscillator A cos(1.5 t)|0.01,0,sindy
 classic,oscillator A cos(1.5 t)|0.01,0,autofeat
-classic,oscillator A cos(1.5 t)|0.01,1,pysr
 classic,oscillator A cos(1.5 t)|0.01,1,operon
 classic,oscillator A cos(1.5 t)|0.01,1,bms
 classic,oscillator A cos(1.5 t)|0.01,1,gplearn
 classic,oscillator A cos(1.5 t)|0.01,1,sindy
 classic,oscillator A cos(1.5 t)|0.01,1,autofeat
-classic,oscillator A cos(1.5 t)|0.01,2,pysr
 classic,oscillator A cos(1.5 t)|0.01,2,operon
 classic,oscillator A cos(1.5 t)|0.01,2,bms
 classic,oscillator A cos(1.5 t)|0.01,2,gplearn
 classic,oscillator A cos(1.5 t)|0.01,2,sindy
 classic,oscillator A cos(1.5 t)|0.01,2,autofeat
-classic,oscillator A cos(1.5 t)|0.05,0,pysr
 classic,oscillator A cos(1.5 t)|0.05,0,operon
 classic,oscillator A cos(1.5 t)|0.05,0,bms
 classic,oscillator A cos(1.5 t)|0.05,0,gplearn
 classic,oscillator A cos(1.5 t)|0.05,0,sindy
 classic,oscillator A cos(1.5 t)|0.05,0,autofeat
-classic,oscillator A cos(1.5 t)|0.05,1,pysr
 classic,oscillator A cos(1.5 t)|0.05,1,operon
 classic,oscillator A cos(1.5 t)|0.05,1,bms
 classic,oscillator A cos(1.5 t)|0.05,1,gplearn
 classic,oscillator A cos(1.5 t)|0.05,1,sindy
 classic,oscillator A cos(1.5 t)|0.05,1,autofeat
-classic,oscillator A cos(1.5 t)|0.05,2,pysr
 classic,oscillator A cos(1.5 t)|0.05,2,operon
 classic,oscillator A cos(1.5 t)|0.05,2,bms
 classic,oscillator A cos(1.5 t)|0.05,2,gplearn
@@ -1241,37 +1220,31 @@ classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,autofeat
-classic,sin x|0.01,0,pysr
 classic,sin x|0.01,0,operon
 classic,sin x|0.01,0,bms
 classic,sin x|0.01,0,gplearn
 classic,sin x|0.01,0,sindy
 classic,sin x|0.01,0,autofeat
-classic,sin x|0.01,1,pysr
 classic,sin x|0.01,1,operon
 classic,sin x|0.01,1,bms
 classic,sin x|0.01,1,gplearn
 classic,sin x|0.01,1,sindy
 classic,sin x|0.01,1,autofeat
-classic,sin x|0.01,2,pysr
 classic,sin x|0.01,2,operon
 classic,sin x|0.01,2,bms
 classic,sin x|0.01,2,gplearn
 classic,sin x|0.01,2,sindy
 classic,sin x|0.01,2,autofeat
-classic,sin x|0.05,0,pysr
 classic,sin x|0.05,0,operon
 classic,sin x|0.05,0,bms
 classic,sin x|0.05,0,gplearn
 classic,sin x|0.05,0,sindy
 classic,sin x|0.05,0,autofeat
-classic,sin x|0.05,1,pysr
 classic,sin x|0.05,1,operon
 classic,sin x|0.05,1,bms
 classic,sin x|0.05,1,gplearn
 classic,sin x|0.05,1,sindy
 classic,sin x|0.05,1,autofeat
-classic,sin x|0.05,2,pysr
 classic,sin x|0.05,2,operon
 classic,sin x|0.05,2,bms
 classic,sin x|0.05,2,gplearn
@@ -1719,15 +1692,12 @@ wide,x^3|rel,2,autofeat
 autofe,gravity,0,operon
 autofe,gravity,0,sindy
 autofe,gravity,0,autofeat
-autofe,gravity,0,lasso
 autofe,gravity,1,operon
 autofe,gravity,1,sindy
 autofe,gravity,1,autofeat
-autofe,gravity,1,lasso
 autofe,gravity,2,operon
 autofe,gravity,2,sindy
 autofe,gravity,2,autofeat
-autofe,gravity,2,lasso
 autofe,lin+exp,0,operon
 autofe,lin+exp,0,sindy
 autofe,lin+exp,0,autofeat
@@ -1750,7 +1720,6 @@ autofe,lin+ln,2,autofeat
 autofe,lin+x1x2,0,operon
 autofe,lin+x1x2,0,sindy
 autofe,lin+x1x2,0,autofeat
-autofe,lin+x1x2,0,lasso
 autofe,lin+x1x2,1,operon
 autofe,lin+x1x2,1,sindy
 autofe,lin+x1x2,1,autofeat
@@ -1763,11 +1732,9 @@ autofe,lin+x3/x4,0,autofeat
 autofe,lin+x3/x4,1,operon
 autofe,lin+x3/x4,1,sindy
 autofe,lin+x3/x4,1,autofeat
-autofe,lin+x3/x4,1,lasso
 autofe,lin+x3/x4,2,operon
 autofe,lin+x3/x4,2,sindy
 autofe,lin+x3/x4,2,autofeat
-autofe,lin+x3/x4,2,lasso
 autofe,linear,0,operon
 autofe,linear,0,sindy
 autofe,linear,0,autofeat
@@ -1923,67 +1890,51 @@ linreg,p500_n50_int,4,bms
 odd,3lin+2inter,0,operon
 odd,3lin+2inter,0,sindy
 odd,3lin+2inter,0,autofeat
-odd,3lin+2inter,0,lasso
 odd,3lin+2inter,1,operon
 odd,3lin+2inter,1,sindy
 odd,3lin+2inter,1,autofeat
-odd,3lin+2inter,1,lasso
 odd,exp(.5x1)+x2x3,0,operon
 odd,exp(.5x1)+x2x3,0,sindy
 odd,exp(.5x1)+x2x3,0,autofeat
-odd,exp(.5x1)+x2x3,0,lasso
 odd,exp(.5x1)+x2x3,1,operon
 odd,exp(.5x1)+x2x3,1,sindy
 odd,exp(.5x1)+x2x3,1,autofeat
-odd,exp(.5x1)+x2x3,1,lasso
 odd,lin+1.5x1x2,0,operon
 odd,lin+1.5x1x2,0,sindy
 odd,lin+1.5x1x2,0,autofeat
-odd,lin+1.5x1x2,0,lasso
 odd,lin+1.5x1x2,1,operon
 odd,lin+1.5x1x2,1,sindy
 odd,lin+1.5x1x2,1,autofeat
-odd,lin+1.5x1x2,1,lasso
 odd,lin+x1x2x3,0,operon
 odd,lin+x1x2x3,0,sindy
 odd,lin+x1x2x3,0,autofeat
-odd,lin+x1x2x3,0,lasso
 odd,lin+x1x2x3,1,operon
 odd,lin+x1x2x3,1,sindy
 odd,lin+x1x2x3,1,autofeat
-odd,lin+x1x2x3,1,lasso
 odd,ln(x1)*x2,0,operon
 odd,ln(x1)*x2,0,sindy
 odd,ln(x1)*x2,0,autofeat
-odd,ln(x1)*x2,0,lasso
 odd,ln(x1)*x2,1,operon
 odd,ln(x1)*x2,1,sindy
 odd,ln(x1)*x2,1,autofeat
-odd,ln(x1)*x2,1,lasso
 odd,x1/x2+x3,0,operon
 odd,x1/x2+x3,0,sindy
 odd,x1/x2+x3,0,autofeat
-odd,x1/x2+x3,0,lasso
 odd,x1/x2+x3,1,operon
 odd,x1/x2+x3,1,sindy
 odd,x1/x2+x3,1,autofeat
-odd,x1/x2+x3,1,lasso
 odd,x1^2*x2-x3,0,operon
 odd,x1^2*x2-x3,0,sindy
 odd,x1^2*x2-x3,0,autofeat
-odd,x1^2*x2-x3,0,lasso
 odd,x1^2*x2-x3,1,operon
 odd,x1^2*x2-x3,1,sindy
 odd,x1^2*x2-x3,1,autofeat
-odd,x1^2*x2-x3,1,lasso
 odd,x1x2/x3^2,0,operon
 odd,x1x2/x3^2,0,sindy
 odd,x1x2/x3^2,0,autofeat
-odd,x1x2/x3^2,0,lasso
 odd,x1x2/x3^2,1,operon
 odd,x1x2/x3^2,1,sindy
 odd,x1x2/x3^2,1,autofeat
-odd,x1x2/x3^2,1,lasso
 poisson,exp1|100,0,operon
 poisson,exp1|100,0,bms
 poisson,exp1|100,0,sindy
@@ -2095,41 +2046,31 @@ poisson,mm|1000,2,bms
 poisson,mm|1000,2,sindy
 poisson,sp50a|100,0,operon
 poisson,sp50a|100,0,bms
-poisson,sp50a|100,0,lasso
 poisson,sp50a|100,1,operon
 poisson,sp50a|100,1,bms
 poisson,sp50a|100,2,operon
 poisson,sp50a|100,2,bms
-poisson,sp50a|100,2,lasso
 poisson,sp50a|1000,0,operon
 poisson,sp50a|1000,0,bms
-poisson,sp50a|1000,0,lasso
 poisson,sp50a|1000,1,operon
 poisson,sp50a|1000,1,bms
-poisson,sp50a|1000,1,lasso
 poisson,sp50a|1000,2,operon
 poisson,sp50a|1000,2,bms
-poisson,sp50a|1000,2,lasso
 poisson,sp50b|100,0,operon
 poisson,sp50b|100,0,bms
 poisson,sp50b|100,0,sindy
 poisson,sp50b|100,1,operon
 poisson,sp50b|100,1,bms
 poisson,sp50b|100,1,sindy
-poisson,sp50b|100,1,lasso
 poisson,sp50b|100,2,operon
 poisson,sp50b|100,2,bms
 poisson,sp50b|100,2,sindy
-poisson,sp50b|100,2,lasso
 poisson,sp50b|1000,0,operon
 poisson,sp50b|1000,0,bms
-poisson,sp50b|1000,0,lasso
 poisson,sp50b|1000,1,operon
 poisson,sp50b|1000,1,bms
-poisson,sp50b|1000,1,lasso
 poisson,sp50b|1000,2,operon
 poisson,sp50b|1000,2,bms
-poisson,sp50b|1000,2,lasso
 nguyen,nguyen1,0,pysr
 nguyen,nguyen1,0,operon
 nguyen,nguyen1,0,bms
@@ -3068,14 +3009,11 @@ fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,1,pysr
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,1,operon
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,2,pysr
 fair_term,Lineweaver-Burk 1/v = 0.25/S + 0.5,2,operon
-fair_term,Lorentz q (E + v B),0,pysr
 fair_term,Lorentz q (E + v B),0,operon
 fair_term,Lorentz q (E + v B),0,sindy
 fair_term,Lorentz q (E + v B),0,autofeat
-fair_term,Lorentz q (E + v B),1,pysr
 fair_term,Lorentz q (E + v B),1,operon
 fair_term,Lorentz q (E + v B),1,sindy
-fair_term,Lorentz q (E + v B),2,pysr
 fair_term,Lorentz q (E + v B),2,operon
 fair_term,Lorentz q (E + v B),2,sindy
 fair_term,Michaelis-Menten 2 S/(0.5 + S),0,pysr
@@ -3120,13 +3058,10 @@ fair_term,Snell n2 = n1 sin t1/sin t2,1,operon
 fair_term,Snell n2 = n1 sin t1/sin t2,1,sindy
 fair_term,Snell n2 = n1 sin t1/sin t2,2,operon
 fair_term,Snell n2 = n1 sin t1/sin t2,2,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,0,pysr
 fair_term,Stefan-Boltzmann 5.67 A T^4,0,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,0,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,1,pysr
 fair_term,Stefan-Boltzmann 5.67 A T^4,1,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,1,sindy
-fair_term,Stefan-Boltzmann 5.67 A T^4,2,pysr
 fair_term,Stefan-Boltzmann 5.67 A T^4,2,operon
 fair_term,Stefan-Boltzmann 5.67 A T^4,2,sindy
 fair_term,allometric 3.4 M^0.75,0,pysr
@@ -3137,10 +3072,8 @@ fair_term,allometric 3.4 M^0.75,2,pysr
 fair_term,allometric 3.4 M^0.75,2,operon
 fair_term,centripetal m v^2/r,0,operon
 fair_term,centripetal m v^2/r,0,sindy
-fair_term,centripetal m v^2/r,1,pysr
 fair_term,centripetal m v^2/r,1,operon
 fair_term,centripetal m v^2/r,1,sindy
-fair_term,centripetal m v^2/r,2,pysr
 fair_term,centripetal m v^2/r,2,operon
 fair_term,centripetal m v^2/r,2,sindy
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),0,pysr
@@ -3152,11 +3085,8 @@ fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,pysr
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,operon
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,sindy
 fair_term,competitive inhib. 2 S/(0.5(1 + I/0.3) + S),2,autofeat
-fair_term,damped exp(-0.3 t) cos(2 t),0,pysr
 fair_term,damped exp(-0.3 t) cos(2 t),0,operon
-fair_term,damped exp(-0.3 t) cos(2 t),1,pysr
 fair_term,damped exp(-0.3 t) cos(2 t),1,operon
-fair_term,damped exp(-0.3 t) cos(2 t),2,pysr
 fair_term,damped exp(-0.3 t) cos(2 t),2,operon
 fair_term,distance sqrt(x^2 + y^2),0,pysr
 fair_term,distance sqrt(x^2 + y^2),0,operon
@@ -3211,13 +3141,10 @@ fair_term,logistic 10/(1 + 9 exp(-0.8 t)),1,pysr
 fair_term,logistic 10/(1 + 9 exp(-0.8 t)),1,operon
 fair_term,logistic 10/(1 + 9 exp(-0.8 t)),2,pysr
 fair_term,logistic 10/(1 + 9 exp(-0.8 t)),2,operon
-fair_term,oscillator A cos(1.5 t),0,pysr
 fair_term,oscillator A cos(1.5 t),0,operon
 fair_term,oscillator A cos(1.5 t),0,sindy
-fair_term,oscillator A cos(1.5 t),1,pysr
 fair_term,oscillator A cos(1.5 t),1,operon
 fair_term,oscillator A cos(1.5 t),1,sindy
-fair_term,oscillator A cos(1.5 t),2,pysr
 fair_term,oscillator A cos(1.5 t),2,operon
 fair_term,oscillator A cos(1.5 t),2,sindy
 fair_term,pendulum 2pi sqrt(L/g),0,operon
@@ -3230,15 +3157,12 @@ fair_term,potential m g h,1,operon
 fair_term,potential m g h,1,sindy
 fair_term,potential m g h,2,operon
 fair_term,potential m g h,2,sindy
-fair_term,projectile v^2 sin(2 th)/g,0,pysr
 fair_term,projectile v^2 sin(2 th)/g,0,operon
 fair_term,projectile v^2 sin(2 th)/g,0,sindy
 fair_term,projectile v^2 sin(2 th)/g,0,autofeat
-fair_term,projectile v^2 sin(2 th)/g,1,pysr
 fair_term,projectile v^2 sin(2 th)/g,1,operon
 fair_term,projectile v^2 sin(2 th)/g,1,sindy
 fair_term,projectile v^2 sin(2 th)/g,1,autofeat
-fair_term,projectile v^2 sin(2 th)/g,2,pysr
 fair_term,projectile v^2 sin(2 th)/g,2,operon
 fair_term,projectile v^2 sin(2 th)/g,2,sindy
 fair_term,projectile v^2 sin(2 th)/g,2,autofeat
@@ -3248,22 +3172,15 @@ fair_term,relativistic m0/sqrt(1-v^2/c^2),1,operon
 fair_term,relativistic m0/sqrt(1-v^2/c^2),1,sindy
 fair_term,relativistic m0/sqrt(1-v^2/c^2),2,operon
 fair_term,relativistic m0/sqrt(1-v^2/c^2),2,sindy
-fair_term,sin x,0,pysr
 fair_term,sin x,0,operon
-fair_term,sin x,1,pysr
 fair_term,sin x,1,operon
-fair_term,sin x,2,pysr
 fair_term,sin x,2,operon
-fair_term,spring k x^2/2,0,pysr
 fair_term,spring k x^2/2,0,operon
 fair_term,spring k x^2/2,0,sindy
-fair_term,spring k x^2/2,1,pysr
 fair_term,spring k x^2/2,1,operon
 fair_term,spring k x^2/2,1,sindy
-fair_term,spring k x^2/2,2,pysr
 fair_term,spring k x^2/2,2,operon
 fair_term,spring k x^2/2,2,sindy
-fair_term,x^2 + y^2,0,pysr
 fair_term,x^2 + y^2,0,operon
 fair_term,x^2 + y^2,0,sindy
 fair_term,x^2 + y^2,1,pysr
@@ -3323,10 +3240,8 @@ random,rand_classic,50022,sindy
 random,rand_rand,0,pysr
 random,rand_rand,0,operon
 random,rand_rand,0,sindy
-random,rand_rand,0,lasso
 random,rand_rand,2,pysr
 random,rand_rand,2,operon
-random,rand_rand,2,lasso
 random,rand_rand,5,pysr
 random,rand_rand,5,operon
 random,rand_rand,8,pysr
@@ -3334,16 +3249,13 @@ random,rand_rand,8,operon
 random,rand_rand,8,autofeat
 random,rand_rand,11,operon
 random,rand_rand,11,sindy
-random,rand_rand,11,lasso
 random,rand_rand,13,pysr
 random,rand_rand,13,operon
 random,rand_rand,13,sindy
 random,rand_rand,13,autofeat
-random,rand_rand,13,lasso
 random,rand_rand,14,pysr
 random,rand_rand,14,operon
 random,rand_rand,14,sindy
-random,rand_rand,14,lasso
 random,rand_rand,17,pysr
 random,rand_rand,17,operon
 random,rand_rand,17,sindy
@@ -3354,30 +3266,24 @@ random,rand_rand,20,pysr
 random,rand_rand,20,operon
 random,rand_rand,20,sindy
 random,rand_rand,20,autofeat
-random,rand_rand,20,lasso
 random,rand_rand,23,pysr
 random,rand_rand,23,operon
 random,rand_rand,23,sindy
-random,rand_rand,23,lasso
 random,rand_rand,24,pysr
 random,rand_rand,24,operon
-random,rand_rand,24,lasso
 random,rand_rand,25,pysr
 random,rand_rand,25,operon
-random,rand_rand,25,lasso
 random,rand_rand,26,pysr
 random,rand_rand,26,operon
 random,rand_rand,26,sindy
 random,rand_rand,27,pysr
 random,rand_rand,27,operon
-random,rand_rand,27,lasso
 random,rand_rand,28,pysr
 random,rand_rand,28,operon
 random,rand_rand,28,sindy
 random,rand_rand,29,pysr
 random,rand_rand,29,operon
 random,rand_rand,29,sindy
-random,rand_rand,29,lasso
 random,rand_rand,31,pysr
 random,rand_rand,31,operon
 random,rand_rand,31,sindy
@@ -3385,30 +3291,24 @@ random,rand_rand,32,pysr
 random,rand_rand,32,operon
 random,rand_rand,32,sindy
 random,rand_rand,32,autofeat
-random,rand_rand,32,lasso
 random,rand_rand,33,pysr
 random,rand_rand,33,operon
-random,rand_rand,33,lasso
 random,rand_rand,34,pysr
 random,rand_rand,34,operon
-random,rand_rand,34,lasso
 random,rand_rand,36,pysr
 random,rand_rand,36,operon
 random,rand_rand,36,sindy
 random,rand_rand,37,pysr
 random,rand_rand,37,operon
-random,rand_rand,37,lasso
 random,rand_rand,41,pysr
 random,rand_rand,41,operon
 random,rand_rand,41,sindy
 random,rand_rand,45,pysr
 random,rand_rand,45,operon
 random,rand_rand,45,sindy
-random,rand_rand,45,lasso
 random,rand_rand,51,pysr
 random,rand_rand,51,operon
 random,rand_rand,51,sindy
-random,rand_rand,51,lasso
 random,rand_rand,52,pysr
 random,rand_rand,52,operon
 random,rand_rand,52,sindy
@@ -3426,11 +3326,9 @@ random,rand_rand,63,sindy
 random,rand_rand,64,pysr
 random,rand_rand,64,operon
 random,rand_rand,64,sindy
-random,rand_rand,64,lasso
 random,rand_rand,65,pysr
 random,rand_rand,65,operon
 random,rand_rand,65,sindy
-random,rand_rand,65,lasso
 random,rand_rand,66,pysr
 random,rand_rand,66,operon
 random,rand_rand,66,sindy
@@ -3445,7 +3343,6 @@ random,rand_rand,69,operon
 random,rand_rand,69,sindy
 random,rand_rand,73,pysr
 random,rand_rand,73,operon
-random,rand_rand,73,lasso
 random,rand_rand,74,pysr
 random,rand_rand,74,operon
 random,rand_rand,74,sindy
@@ -3453,22 +3350,17 @@ random,rand_rand,74,autofeat
 random,rand_rand,76,pysr
 random,rand_rand,76,operon
 random,rand_rand,76,sindy
-random,rand_rand,76,lasso
 random,rand_rand,77,pysr
 random,rand_rand,77,operon
-random,rand_rand,77,lasso
 random,rand_rand,78,pysr
 random,rand_rand,78,operon
-random,rand_rand,78,lasso
 random,rand_rand,79,pysr
 random,rand_rand,79,operon
 random,rand_rand,79,sindy
-random,rand_rand,79,lasso
 random,rand_rand,83,pysr
 random,rand_rand,83,operon
 random,rand_rand,83,sindy
 random,rand_rand,83,autofeat
-random,rand_rand,83,lasso
 random,rand_rand,86,pysr
 random,rand_rand,86,operon
 random,rand_rand,86,sindy
@@ -3477,44 +3369,35 @@ random,rand_rand,87,operon
 random,rand_rand,89,pysr
 random,rand_rand,89,operon
 random,rand_rand,89,sindy
-random,rand_rand,89,lasso
 random,rand_rand,90,pysr
 random,rand_rand,90,operon
 random,rand_rand,90,sindy
-random,rand_rand,90,lasso
 random,rand_rand,91,pysr
 random,rand_rand,91,operon
 random,rand_rand,93,pysr
 random,rand_rand,93,operon
-random,rand_rand,93,lasso
 random,rand_rand,95,pysr
 random,rand_rand,95,operon
 random,rand_rand,98,pysr
 random,rand_rand,98,operon
 random,rand_rand,98,sindy
 random,rand_rand,98,autofeat
-random,rand_rand,98,lasso
 random,rand_rand,100,operon
-random,rand_rand,100,lasso
 random,rand_rand,104,pysr
 random,rand_rand,104,operon
-random,rand_rand,104,lasso
 random,rand_rand,110,operon
 random,rand_rand,110,sindy
 random,rand_rand,112,pysr
 random,rand_rand,112,operon
 random,rand_rand,112,sindy
-random,rand_rand,112,lasso
 random,rand_rand,115,operon
 random,rand_rand,115,sindy
-random,rand_rand,115,lasso
 random,rand_rand,116,pysr
 random,rand_rand,116,operon
 random,rand_rand,116,sindy
 random,rand_rand,117,pysr
 random,rand_rand,117,operon
 random,rand_rand,117,sindy
-random,rand_rand,117,lasso
 random,rand_rand,118,operon
 random,rand_rand,118,sindy
 random,rand_rand,119,operon
@@ -3523,19 +3406,15 @@ random,rand_rand,123,operon
 random,rand_rand,123,sindy
 random,rand_rand,125,pysr
 random,rand_rand,125,operon
-random,rand_rand,125,lasso
 random,rand_rand,127,pysr
 random,rand_rand,127,operon
-random,rand_rand,127,lasso
 random,rand_rand,128,pysr
 random,rand_rand,128,operon
 random,rand_rand,128,sindy
-random,rand_rand,128,lasso
 random,rand_rand,129,pysr
 random,rand_rand,129,operon
 random,rand_rand,129,sindy
 random,rand_rand,129,autofeat
-random,rand_rand,129,lasso
 random,rand_rand,131,pysr
 random,rand_rand,131,operon
 random,rand_rand,131,sindy
@@ -3543,47 +3422,36 @@ random,rand_rand,132,operon
 random,rand_rand,133,pysr
 random,rand_rand,133,operon
 random,rand_rand,133,sindy
-random,rand_rand,133,lasso
 random,rand_rand,142,pysr
 random,rand_rand,142,operon
-random,rand_rand,142,lasso
 random,rand_rand,143,pysr
 random,rand_rand,143,operon
-random,rand_rand,143,lasso
 random,rand_rand,144,pysr
 random,rand_rand,144,operon
 random,rand_rand,144,sindy
 random,rand_rand,149,pysr
 random,rand_rand,149,operon
 random,rand_rand,149,sindy
-random,rand_rand,149,lasso
 random,rand_rand,153,pysr
 random,rand_rand,153,operon
 random,rand_rand,153,sindy
-random,rand_rand,153,lasso
 random,rand_rand,163,pysr
 random,rand_rand,163,operon
-random,rand_rand,168,pysr
 random,rand_rand,168,operon
 random,rand_rand,168,sindy
 random,rand_rand,170,pysr
 random,rand_rand,170,operon
 random,rand_rand,175,pysr
 random,rand_rand,175,operon
-random,rand_rand,175,lasso
 random,rand_rand,176,pysr
 random,rand_rand,176,operon
 random,rand_rand,176,sindy
-random,rand_rand,176,lasso
-random,rand_rand,180,pysr
 random,rand_rand,180,operon
 random,rand_rand,180,sindy
-random,rand_rand,180,lasso
 random,rand_rand,189,pysr
 random,rand_rand,189,operon
 random,rand_rand,201,pysr
 random,rand_rand,201,operon
-random,rand_rand,201,lasso
 random,rand_rand,203,pysr
 random,rand_rand,203,operon
 random,rand_rand,260,pysr

@@ -3,7 +3,7 @@ Good standard-budget rows per method and suite (suite size in brackets).
 | method | classic (240) | wide (108) | autofe (21) | linreg (60) | odd (16) | poisson (48) | nguyen (36) | new_forms (210) | fair_term (120) | random (102) | srbench_clean (54) | srbench_noise1 (54) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | v2 | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 54 | 32 |
-| pysr | 96 | 62 | 21 | 60 | 16 | 48 | 0 | 0 | 40 | 0 | 0 | 0 |
+| pysr | 123 | 62 | 21 | 60 | 16 | 48 | 0 | 0 | 64 | 0 | 0 | 0 |
 | operon | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | bms | 0 | 108 | 21 | 0 | 16 | 0 | 0 | 48 | 120 | 102 | 54 | 54 |
 | sissopp | 240 | 108 | 21 | 60 | 16 | 48 | 18 | 204 | 120 | 102 | 0 | 0 |
@@ -12,4 +12,4 @@ Good standard-budget rows per method and suite (suite size in brackets).
 | autofeat | 0 | 0 | 0 | 60 | 0 | 47 | 32 | 182 | 102 | 92 | 0 | 0 |
 | boom | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 0 | 0 |
 | susier_Lp | 240 | 108 | 21 | 59 | 16 | 48 | 36 | 210 | 120 | 102 | 0 | 0 |
-| lasso | 240 | 108 | 15 | 60 | 0 | 38 | 36 | 210 | 120 | 55 | 0 | 0 |
+| lasso | 240 | 108 | 21 | 60 | 16 | 48 | 36 | 210 | 120 | 102 | 0 | 0 |
