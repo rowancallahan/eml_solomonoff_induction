@@ -72,7 +72,7 @@ def rows():
             m = {"v2b": "v2", "operon": "operon_old"}.get(r["method"], r["method"])
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
-    for r in R: C[r["suite"], r["method"]][r["src"]].setdefault((r["case"], r["seed"]), r)
+    for r in R: C[r["suite"], r["method"]][r["src"]][r["case"], r["seed"]] = r  # reruns are appended to the same file: the last row wins
     out = []
     for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
     return out
