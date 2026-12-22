@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 76 of 102 | 18 | 27 | 46 | 35 |
+| random | pysr_600 | 79 of 102 | 19 | 28 | 48 | 35 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
@@ -325,6 +325,18 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - Without the five problems whose laws were used for tuning, all strict verdicts stay the same.
 - 600 s does not help combined on clean data: 33 at both times.
 - Errors (capped relative MSE, difference combined minus rival, 95% interval). Against PySR default: in range level on both levels; extrapolation clean BEHIND (+0.065 [0.006, 0.138]), 1% level (+0.022 [-0.035, 0.088]). Against pysr_pick: level on all four. Against BMS: ahead in range on both levels and in extrapolation at 1%; clean extrapolation level.
+
+## Frozen test of the regression move (f258d6a against 39e780c, seeds 770,000-773,019)
+Scripts `audit/frozen_check.py` (datasets rebuilt, every stored structure refitted here), `audit/frozen_report.py`, tables `audit/frozen_report.txt`. Unit = draw, 200 pairs.
+- Reported counts and means reproduce exactly from the rows: right 82 -> 90 (+12 -4), MSE .180 -> .132 and .230 -> .188.
+- Errors are confirmed: my refit gives .173 -> .130 in range (43 draws better, 11 worse, p 1e-5) and .226 -> .187 beyond (42:13, p 1e-4). 95% intervals from the stored rows: -15% to -38% and -3% to -32%.
+- **The gain in right equations is borderline, not established**: +12 -4 is p 0.077; my strict grade gives 81 -> 90, +13 -4, p 0.049. Five single grades differ between the two.
+- By group: p >= 100 and nested sums carry the error result (11:0 and 12:0 draws in range). Classic laws do not gain: +0 -3 right (mine +0 -2), 10:8 draws in range, extrapolation unchanged.
+- Order of commits: freeze f258d6a 11:32; shards first pushed 12:02, 12:10, 12:17 and 12:56, each marked unread or without a result; report 13:00. All 400 rows are identical to their first push, and no search or model code changed after the freeze. Commits cannot show that nobody looked at a file.
+- The marks ("MSE down 5%, right not down by more than 2") are first committed together with the result at 13:00, and so is the report script. The groups and seeds were written down at 08:58, before any run.
+- The rows hold no constants and cut the structure at 400 characters (9 of 400, none counted right); so the errors can be checked by refit only.
+- One base draw (771017) crashed and counts as error 1; without it the result is the same.
+- SRBench 1% noise, 600 s: strict 36, official 14 (`results/audit_frozen_srb.jsonl`). Strict: PySR 31 (9:4, p 0.27), BMS 28 (11:3, p 0.057), the plain version 31 (8:3, p 0.23): level. Official: PySR 27 (2:15, p 0.002, BEHIND), BMS 22 (3:11, p 0.057, level, just), plain version 10 (5:1, level).
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
