@@ -79,3 +79,6 @@ Against it:
 SRBench, 54 problems, 1% noise, 600 s (measurement only; the old rows are of speed 0de6748, from another host, so not paired): strict 10 -> 14, right structure 31 -> 36 (+8 -3), mean MSE .0018 -> .0002.
 
 For the owner (model, not search): a dispersion parameter for counts; a fit that stops at its iteration limit can give a finite score to a state that is rank-deficient in the limit.
+
+**Rerun after a bug.** In f258d6a an equation adopted by peel after the deadline was scored without its prior (found by core-poly; the old arm has no such code). 26 of the 200 draws came near a deadline (97% of the budget, or of half of it where two noise models share it). Rerun with the fix, both arms on one host (`results/synth_frozen_redo_*.jsonl`): right 8 -> 11 (as frozen: 8 -> 10), MSE .243 -> .194. All 200 with these 26 replaced: **right 82 -> 91 (+13 -4), MSE .180 -> .132 in range, .230 -> .188 beyond**; the 174 others alone: 74 -> 80, .170 -> .122. The marks hold either way.
+The budget was longer than stated: the host factor was timed with the code of 39e780c, not 7f6ec0d (1.60 instead of 1.43 on one host), equally for both arms.
