@@ -11,7 +11,7 @@ def iv(e, lo, hi):  # interval of a frozen tree over the box, or the name of the
     if any(isinstance(a, str) for a in A): return next(a for a in A if isinstance(a, str))
     sn = lambda a, b: (-1. if np.ceil((a + np.pi / 2) / (2 * np.pi)) <= np.floor((b + np.pi / 2) / (2 * np.pi)) else min(np.sin(a), np.sin(b)), 1. if np.ceil((a - np.pi / 2) / (2 * np.pi)) <= np.floor((b - np.pi / 2) / (2 * np.pi)) else max(np.sin(a), np.sin(b)))  # exact range of sin on [a, b]
     (a, b), (c, d) = A[0], A[-1]; pr = lambda a, b, c, d: (min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)); k = float(e[2]) if o in ("sc", "sh") else 0
-    if o in ("ln", "sqrt") and a <= 0 or o == "inv" and a <= 0 <= b or o in ("div", "eml") and (c <= 0 <= d if o == "div" else c <= 0) or o in ("exp", "eml") and b > 700: return o
+    if o == "ln" and a <= 0 or o == "sqrt" and a < 0 or o == "inv" and a <= 0 <= b or o in ("div", "eml") and (c <= 0 <= d if o == "div" else c <= 0) or o in ("exp", "eml") and b > 700: return o
     return dict(sq=lambda: (0. if a <= 0 <= b else min(a * a, b * b), max(a * a, b * b)), cube=lambda: (a ** 3, b ** 3), sqrt=lambda: (a ** .5, b ** .5), inv=lambda: (1 / b, 1 / a), neg=lambda: (-b, -a), exp=lambda: (np.exp(a), np.exp(b)),
                 ln=lambda: (np.log(a), np.log(b)), sin=lambda: sn(a, b), cos=lambda: sn(a + np.pi / 2, b + np.pi / 2), sc=lambda: (min(k * a, k * b), max(k * a, k * b)), sh=lambda: (k + a, k + b), add=lambda: (a + c, b + d), sub=lambda: (a - d, b - c),
                 mul=lambda: pr(a, b, c, d), div=lambda: pr(a, b, 1 / d, 1 / c), eml=lambda: (np.exp(a) - np.log(d), np.exp(b) - np.log(c)))[o]()
