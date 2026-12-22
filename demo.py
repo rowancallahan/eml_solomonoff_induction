@@ -1,8 +1,8 @@
-"""Run model.py/infer.py on classic targets; print recovered formulas; plot data vs fit."""
+"""Run svi_model.py/svi_infer.py on classic targets; print recovered formulas; plot data vs fit."""
 import json, time, numpy as np, sympy as sp, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from infer import posterior
+from svi_infer import posterior
 
 rng = np.random.default_rng(0)
 U = lambda p, lo=0.5, hi=3.0: rng.uniform(lo, hi, (200, p))

@@ -1,0 +1,1 @@
+{"suite": "splitcheck", "graphs": 306, "by_noise_top": {"normal top 0": 175, "normal top 1": 49, "lognormal top 0": 39, "poisson top 1": 12, "poisson top 0": 22, "lognormal top 1": 9}, "max_d_lp": 0, "max_d_stored_lp": 0.005}

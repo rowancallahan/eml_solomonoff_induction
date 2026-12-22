@@ -1,0 +1,129 @@
+# Random-truth benchmark, part 2 (branch rand-bench-2)
+
+v2 code: graph-v2 7f6ec0d (= fbadc8b plus the empty-greedy-path crash fix). The rows from part 1 (`results/rand_{rand,classic}.jsonl`) are from fbadc8b. All v2 numbers: domain rule, strict.
+VAL not run. The holdout was not read: `bench_rand.py` used to load its manifest at import; that check is now off unless `HOLDOUT_CHECK=1`, so no overlap check was made for the new seed range 1e5-899,999.
+
+## 1. Like for like
+Harness differences, read off the code:
+
+| | classic suite | rand_classic |
+|---|---|---|
+| criterion | `bench_unified.check`, 1e-6 on 2000 noiseless points of the box | the same call; no root count for laws |
+| box | `BC.T` | the same |
+| N | 300 | 50 / 200 / 1000 |
+| noise | Normal, sd = 1% or 5% of rms f; as sd(f)/sd(noise): median 52 (1%), 10 (5%), range 1.8-20 at 5% | 9 families; sd(f)/sd(noise) = 2 / 5 / 10 / 50 (Gamma: shape 5) |
+| p | the law's inputs (1-4) | + 0 / 2 / 7 distractors |
+| truth | the law | + a linear term in one of its own inputs with probability .3 |
+| constants | fixed | jittered |
+
+**The jitter hardly tests the constants.** For 29 of the 40 laws it only changes scale and offset, which v2's free a + b root absorbs. Among them: Monod (K = 2 is an int <= 4, so it is never jittered), Hill n = 2 (K = 1) and Planck. The part-1 statement that these laws "fail once their constants are jittered" is wrong: their failures there cannot come from the constants.
+**Planck and Haldane are not random-draw failures either.** On the fixed suite Planck is 0/6, Bateman 0/6, Haldane 1/6, relativistic 1/6.
+
+Cells (`rand_like.py`, `rand_like_report.py`, rows `results/rand_like.jsonl`; same budget as part 1). "Only A / only B" = discordant pairs.
+
+| comparison (A vs B, same draws) | n | A | B | only A | only B |
+|---|---|---|---|---|---|
+| classic conditions, original vs rand_classic jitter (a) | 78 | 67 | 65 | 3 | 1 |
+| classic conditions, original vs every inner constant jittered, small ints too (b) | 78 | 61 | 55 | 7 | 1 |
+| random conditions (well-specified draws), original vs jittered constants | 84 | 32 | 31 | 2 | 1 |
+| .. SNR >= 10, N >= 200 | 32 | 20 | 20 | 0 | 0 |
+| .. .. without the extra linear term | 23 | 18 | 18 | 0 | 0 |
+| .. .. with it | 9 | 2 | 2 | 0 | 0 |
+
+One condition changed at a time (original constants, 40 laws, 5% noise, N = 300, seed 0; base 34/40):
+
+| change | recovered | lost | gained |
+|---|---|---|---|
+| + 1.5 x1 | 11 | 23 | 0 |
+| sd(f)/sd(noise) = 2 | 19 | 15 | 0 |
+| N = 50 | 24 | 10 | 0 |
+| 7 distractors | 32 (1 timeout) | 3 | 1 |
+| sd(f)/sd(noise) = 10 | 35 | 0 | 1 |
+
+(a) Not a random sample of the suite: the run was cut short, and the rest of the queue kept only laws whose constants the jitter really changes. (b) 13 laws x 2 noise levels x 3 seeds, constants x exp(U(-.7, .7)). Losses: logistic 2, allometric 2 (both with exponent .99, almost a straight line), Haldane 1, competitive 1, Hill n = 3 1. Monod, Hill n = 2, Michaelis-Menten 18/18.
+
+**Reading.**
+- Overfitting to the constants is small: 61 -> 55 of 78 with every inner constant redrawn (7 lost, 1 gained; two-sided sign test p = .07). A small loss is not excluded.
+- The 62% vs 88% gap comes from the conditions, mainly the added linear term. Without it the near-classic draws recover 18/23 = 78%, and the 5 misses are Planck, Haldane, Bateman (which also fail on the fixed suite) and 2 timeouts. This split was chosen after seeing the data; the +1.5 x1 cell (34 -> 11) confirms it on other data.
+- **Correction: the +1.5 x1 cell overstates the loss.** The noise there is 5% of the total, so it often buries the law. Where the part of the law that a linear fit cannot explain is below the noise sd (20 laws), recovery goes 15 -> 1; where it is above (20 laws), 19 -> 10. Section 1c is the fair version.
+- 88% describes isolated laws at N = 300 and low noise, nothing wider.
+- Only constants and conditions were varied. The 40 laws themselves, and any tuning of the grammar and prior on them, are the same in every cell.
+
+## 1b. New function forms, classic conditions
+The direct overfitting test. `new_forms.py`: 40 forms not in the classic list, committed (e9f604a) before any run. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors) and the same input counts (15 / 13 / 10 / 2). Truth bits: mean 23.0, median 20.8 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types. **Not checked against the holdout manifest** (not read; asked the parent session to do it).
+
+| | classic list | new forms |
+|---|---|---|
+| all | 209/240 | 183/240 |
+| per form, 95% bootstrap over forms | 87% [78%, 95%] | 76% [65%, 87%] |
+| 1% noise | 107/120 | 95/120 |
+| 5% noise | 102/120 | 88/120 |
+| 1 inputs | 75/90 | 61/90 |
+| 2 inputs | 69/78 | 61/78 |
+| 3 inputs | 53/60 | 49/60 |
+| 4 inputs | 12/12 | 12/12 |
+| truth bits 0-15 | 54/54 | 41/42 |
+| truth bits 15-20 | 35/36 | 55/72 |
+| truth bits 20-25 | 44/48 | 35/42 |
+| truth bits 25-30 | 32/42 | 27/36 |
+| truth bits 30-50 | 44/60 | 25/48 |
+
+new forms not 6/6: {'N02 braking distance': '5/6', 'N06 Antoine': '0/6', 'N09 hyperbola': '0/6', 'N12 chirp': '1/6', 'N13 softplus': '3/6', 'N14 Lennard-Jones 12-6': '0/6', 'N15 two tones': '4/6', 'N25 parallel resistors': '3/6', 'N26 growth on one substrate': '2/6', 'N27 travelling wave': '2/6', 'N28 Breit-Wigner': '0/6', 'N35 Vmax S/(K + S)': '5/6', 'N36 norm in 3D': '0/6', 'N37 Shannon capacity': '2/6'}
+classic not 6/6: {'kinetic m v^2/': '5/6', 'relativistic m': '1/6', 'centripetal m ': '4/6', 'Planck nu^3/(e': '0/6', 'Hill n=3 S^3/(': '4/6', 'logistic 10/(1': '4/6', 'competitive in': '4/6', 'Haldane 2 S/(0': '1/6', 'Bateman 5(exp(': '0/6'}
+permutation test over forms: p = 0.168
+
+| list | n | ok | criterion | search | prior | likelihood |
+|---|---|---|---|---|---|---|
+| classic | 240 | 209 | 0 | 7 | 16 | 8 |
+| new forms | 240 | 183 | 2 | 38 | 13 | 4 |
+
+- New forms: 76% vs 87%. The gap of 11 points is not significant over 40 + 40 forms (p = .17), and the intervals overlap. A drop between 0 and about 25 points is compatible with this.
+- **The kind of miss changes: search misses go from 7 to 38** (3 vs 10 forms affected, permutation test over forms p = .02; this comparison was made after seeing the table). On the new forms the truth has the higher posterior in two thirds of the misses and v2 does not find it. On the classic list the search nearly always gets there. That fits a search (moves, starts, pool, stopping rule) tuned on the classic list; the prior and likelihood misses do not grow.
+- Lost completely (0/6): Breit-Wigner, 3D norm, Lennard-Jones (5 of 6 search), and Antoine, hyperbola (evidence: a cheaper curve fits). Mostly lost: chirp 1/6, travelling wave 2/6, both search by 13-70 nats.
+
+## 1c. Fair added term
+law + b x1 with sd(b x1) = sd(law), noise sd = 5% of the law's own rms, 40 laws x 3 seeds. "Without" = the suite's own 5% rows (same x and noise draws). `results/rand_like.jsonl` (cell fair_term), `results/fair_term_diag.jsonl`, 7f6ec0d, no run over budget.
+
+| | n | without the term | with it | search | prior | likelihood |
+|---|---|---|---|---|---|---|
+| all | 120 | 102 | 47 | 32 | 9 | 32 |
+| nonlinear part of the law / noise sd < 1 | 12 | 12 | 1 | 2 | 2 | 7 |
+| 1-3 | 36 | 29 | 11 | 8 | 5 | 12 |
+| >= 3 | 72 | 61 | 35 | 22 | 2 | 13 |
+
+| MAP without the term (102 recovered runs) | n | still recovered with it | search | prior | likelihood |
+|---|---|---|---|---|---|
+| exp top (one product / exponential of everything) | 44 | 10 | 20 | 1 | 13 |
+| linear top | 58 | 37 | 7 | 5 | 9 |
+
+- **The exp top is what breaks.** v2 finds products and exponentials cheaply as `exp(sum of roots)`; once a linear term is added that top no longer applies and the law must be one nested root. Those laws fall 44 -> 10, the others 58 -> 37. (Split chosen after the run.)
+- 55 runs lost, 0 gained. The unfair cell exaggerated the loss (34 -> 11 of 40), but the fair one still loses more than half, and still loses 26 of 61 where the law stands well clear of the noise.
+- 32 of the 73 misses are search misses: the truth scores higher and is not found (Kepler, half-life, the normal density and projectile fail this way on 3/3 seeds).
+- The prior and likelihood misses are mostly smooth one-input curves (Monod, Michaelis-Menten, Hill n = 2, Gompertz, Arrhenius, Q10, allometric, all 3/3 -> 0/3): next to a free linear term, a cheaper curve fits as well.
+
+## 2. Why draws are missed
+`rand_diag.py` -> `results/rand_diag.jsonl`: the 220 finished well-specified draws of part 1. The MAP is rebuilt from its key (every stored lp reproduced to .02) and the truth is scored under the same model, best of several encodings, all of which match the noiseless f to 1e-6. 36 of the 256 well-specified draws went over budget and are not classified.
+criterion = right structure, rejected by the scorer | search = truth lp > MAP lp | prior = truth has the higher evidence, bits decide | likelihood = MAP evidence >= truth evidence.
+
+| fam | n | ok | criterion | search | prior | likelihood | truth fits better (of prior + likelihood) | MAP = truth + spurious root |
+|---|---|---|---|---|---|---|---|---|
+| law | 106 | 45 | 0 | 20 | 23 | 18 | 27/41 | 0 |
+| lin_odd | 15 | 2 | 0 | 1 | 8 | 4 | 12/12 | 0 |
+| mult_log | 25 | 8 | 8 | 4 | 3 | 2 | 3/5 | 1 |
+| periodic | 19 | 11 | 0 | 1 | 3 | 4 | 4/7 | 0 |
+| rational | 28 | 3 | 0 | 0 | 7 | 18 | 22/25 | 0 |
+| sparse_lin | 27 | 25 | 0 | 0 | 1 | 1 | 1/2 | 0 |
+| all | 220 | 94 | 8 | 26 | 45 | 47 | 69/92 | 1 |
+| Monod | 3 | 0 | 0 | 0 | 0 | 3 | 2/3 | 0 |
+| Michaelis | 5 | 3 | 0 | 0 | 1 | 1 | 2/2 | 0 |
+| Hill | 2 | 0 | 0 | 0 | 0 | 2 | 1/2 | 0 |
+| Haldane | 3 | 0 | 0 | 1 | 1 | 1 | 1/2 | 0 |
+| Planck | 4 | 0 | 0 | 1 | 3 | 0 | 3/3 | 0 |
+
+- **Criterion misses are a scoring bug, not tolerance.** All 8 are mult_log: `c x2^2 x3^.5` counted as one term, but v2's log form `exp: ln(x2) + ln(x3)` has two roots, so it could never pass. Fixed in `bench_rand.py` (`nroots`). Corrected part-1 counts: mult_log 13 -> 24/66, sim_rand 86 -> 97/300, well-specified sim_rand 63 -> 71/172. rand_classic is unchanged (laws have no root count). No miss in any family is right structure with constants outside tolerance.
+- **Search: 26 of the 118 real misses (22%)**, 20 of them classic laws. In 2 of the 26 the truth only wins from its true constants, i.e. the fixed starts fail.
+- **Target: 92 of 118 (78%).** v2's own posterior prefers another formula, so more search cannot help. In 69 of the 92 the truth fits better, by a median of 1.7 nats, but costs a median of 9.6 bits more. These data do not pay for the true formula under this prior.
+- rational is the clearest case: 0 search misses, 25 target misses, 14 of the 25 already within 1% of f. A saturating term next to linear terms is replaced by a cheaper curve.
+- Monod: 3 likelihood misses at N = 50 or SNR <= 10. Planck: 3 prior, 1 search. Haldane: one of each. Hill: 2 likelihood. Too few to say more.
+- Added linear term (one_term cell, 29 misses): 5 search, 13 prior, 11 likelihood. SNR 2 (21 misses): 11 search. Low SNR also hurts the search, not only the evidence (`results/rand_like_diag.jsonl`).
+- "Well-specified" follows part 1 and includes hetero1 and hetero|f|, which are not v2 noise families. One hetero1 miss is the truth's formula plus a spurious sin(cube(inv(cos(x1)))) root that wins by 34 nats of evidence: an overfit.

@@ -6,7 +6,7 @@ For each experiment: recovered structure, coefficients +- sd (inverse Fisher), c
 import json, numpy as np, sympy as sp, statsmodels.api as sm, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from infer import posterior, glm_fit, loglik, FAM
+from svi_infer import posterior, glm_fit, loglik, FAM
 
 np.seterr(all="ignore")
 rng = np.random.default_rng(0)
