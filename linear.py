@@ -10,6 +10,7 @@ import numpy as np
 np.seterr(divide="ignore")  # log 0 = -inf: an impossible move
 from scipy.special import gammaln
 LN2, RHO, TAU = np.log(2), (.1, .3, 1., 3., 10., 30.), np.array([.01, .03, .1, .3, 1., 3., 10., 30.])
+DENSE_K = False  # True: no switch bit, the dense term is priced as the size k = p, 1 / ((p + 1) (p + 2)) (the few-term sets keep their price; S = all is then counted twice)
 def logsumexp(x, axis=None):  # scipy.special.logsumexp without its overhead
     x = np.asarray(x); m = np.max(x, axis, keepdims=True); r = m + np.log(np.sum(np.exp(x - np.where(np.isfinite(m), m, 0.)), axis, keepdims=True)); return r.item() if axis is None else np.squeeze(r, axis)
 def lsub(k, p): return np.log(p + 2) - np.log(p + 1) - np.log((k + 1.) * (k + 2.)) - gammaln(p + 1) + gammaln(k + 1) + gammaln(p - k + 1)  # log prior of one subset of size k; sums to 1 over all 2^p
@@ -18,7 +19,7 @@ class Linear:
         s.N, s.p = N, p = X.shape; s.seen = {}; s.mu, s.sd, s.ym = X.mean(0), X.std(0), y.mean(); s.sd = np.where(s.sd > 0, s.sd, 1.); Z, yc = (X - s.mu) / s.sd, y - s.ym
         d, Q = np.linalg.eigh(Z @ Z.T); ok = d > 1e-9 * d[-1]; d, Q = d[ok], Q[:, ok]; A, t = Q.T @ Z, Q.T @ yc; e0 = max(yc @ yc - t @ t, 0.); s.Q, s.d, s.t, s.yc = Q, d, t, yc; s.lam = np.r_[0., np.array(RHO) * (N - 1) / d.sum()]
         s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
-        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + LN2 * (-1 if l == 0 else -1 - np.log2(len(RHO))), {}))
+        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + (-LN2 * (not DENSE_K) + (l > 0) * (DENSE_K * lsub(p, p) - np.log(len(RHO)))), {}))
         s.gc = s.c + np.array([[l[4]] for l in s.L]); s.pk = np.r_[lsub(np.arange(p + 1.), p), -np.inf]
     def rows(s, l, S):  # Gram rows B'B[:, S], cached
         B, *_, G = s.L[l]
