@@ -35,7 +35,7 @@ def check(truth, model, q):  # SRBench criterion; runs in a child process so a h
     q.put([bool(sp.simplify(rnd(truth - m)).is_constant()) or bool(sp.simplify(rnd(truth / m)).is_constant()) for m in (model, clean(model))])
 def solved(truth, model):  # (strict SRBench, with float hygiene); None = simplify timeout (counted as unsolved)
     q = mp.Queue(); p = mp.Process(target=check, args=(truth, model, q)); p.start(); p.join(SIMP)
-    if p.is_alive(): p.terminate(); return None, None
+    if p.is_alive(): p.kill(); p.join(); return None, None  # kill, not terminate: a process that loaded Julia blocks SIGTERM, and the child inherits that
     return (None, None) if p.exitcode else q.get()  # a crashed sympy child (nonzero exit) leaves the queue empty: unsolved, keep the model
 
 # ---- methods: (X, y, p, symbols) -> (sympy model over `s`, predict fn) ----
