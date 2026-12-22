@@ -7,7 +7,7 @@ BUDGET, NOISES = 194, (0.0,)  # the 1% level is run by another session
 
 def solved(truth, model):  # from grid_run.py (branch grid-operon-gplearn): a check process that dies counts as unsolved (srbench.py blocks on q.get() for ever)
     q = mp.Queue(); p = mp.Process(target=S.check, args=(truth, model, q)); p.start(); p.join(S.SIMP)
-    if p.is_alive(): p.terminate(); return None, None
+    if p.is_alive(): p.kill(); p.join(); return None, None  # SIGTERM is blocked once Julia is loaded and the child inherits that
     return tuple(q.get()) if p.exitcode == 0 else (None, None)
 S.solved = solved  # S.one uses it
 
