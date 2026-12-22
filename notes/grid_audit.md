@@ -261,7 +261,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
 | pysr_600 | 40 / 5 / 1 | 39 | 31 / 3 / 0 | 27 |
 | pysr_600_pick | none yet | - | 31 / 6 / 0 | - |
-| operon_600 | 27 / 1 / 0 | 14 | none yet | - |
+| operon_600 | 27 / 1 / 0 | 14 | 41 / 6 / 0 | 9 |
 | bms_600 | 29 / 4 / 2 | 20 | 28 / 4 / 1 | 22 |
 | pysr | 37 / 5 / 0 | 36 | 30 / 3 / 0 | 26 |
 | pysr_pick | 36 / 5 / 0 | 36 | 31 / 5 / 0 | 26 |
@@ -284,7 +284,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
 `v2_new_600` in the tables. Same rows and noise draw as the packages (loader code is the same).
-- Our grade: 31 of 54 right, 3 nearly; PySR 31 with either pick (7:7), BMS 28 (7:4, p 0.55): level. Official: 10 against PySR 27 (1:18, p 0.0001) and BMS 22 (1:13, p 0.002): BEHIND both. Reason as at 120 s: leftover constants and exponents near an integer. All three columns complete, PySR with the 6 reruns. Operon has no 600 s run at 1% noise yet.
+- Our grade: 31 of 54 right, 3 nearly; PySR 31 with either pick (7:7), BMS 28 (7:4, p 0.55): level. Official: 10 against PySR 27 (1:18, p 0.0001) and BMS 22 (1:13, p 0.002): BEHIND both. Reason as at 120 s: leftover constants and exponents near an integer. All three columns complete, PySR with the 6 reruns. Operon with fronts and the fair pick: 41 right, the most of all (2:12, p 0.013, BEHIND); official 9 (4:3, level).
 - **Official check: 10 for ours (9 without the false pass on feynman_test_1, see above), 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS 1:13, p 0.002. That is a real difference in the answer, so show the official count next to ours.
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
 
@@ -340,7 +340,7 @@ Scripts `audit/frozen_check.py` (datasets rebuilt, every stored structure refitt
 - Marks ("MSE down 5%, right not down by more than 2"): marks sent by message at 08:55 and 10:57 UTC, first committed with the result at 13:00. The message times are as given by the coordinating session; this audit has not read those transcripts, and the repository alone does not show it. The report script is also first committed at 13:00. Later frozen tests will have their marks committed before the run. The groups and seeds were written down at 08:58, before any run.
 - The rows hold no constants and cut the structure at 400 characters (9 of 400, none counted right); so the errors can be checked by refit only.
 - One base draw (771017) crashed and counts as error 1; without it the result is the same.
-- SRBench 1% noise, 600 s: strict 36, official 14 (`results/audit_frozen_srb.jsonl`). Strict: PySR 31 (9:4, p 0.27), BMS 28 (11:3, p 0.057), the plain version 31 (8:3, p 0.23): level. Official: PySR 27 (2:15, p 0.002, BEHIND), BMS 22 (3:11, p 0.057, level, just), plain version 10 (5:1, level).
+- SRBench 1% noise, 600 s: strict 36, official 14 (`results/audit_frozen_srb.jsonl`). Strict: PySR 31 (9:4, p 0.27), BMS 28 (11:3, p 0.057), the plain version 31 (8:3, p 0.23): level. Official: PySR 27 (2:15, p 0.002, BEHIND), BMS 22 (3:11, p 0.057, level, just), plain version 10 (5:1, level). Added later: Operon with the fair pick has 41 right (2:7, p 0.18, level) and 9 official (7:2, p 0.18, level); so f258d6a does not have the highest strict count.
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
@@ -608,6 +608,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |
 | srbench1 | combined | sissopp | ahead (14:1, p 0.00098) | - | - |
 | srbench1 | v2_new_600 | bms_600 | level (7:4, p 0.55) | - | - |
+| srbench1 | v2_new_600 | operon_600 | behind (2:12, p 0.013) | - | - |
 | srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
 | srbench1 | v2_new_600 | pysr_600_pick | level (7:7, p 1) | - | - |
 | wide | combined | bms | ahead (17:1, p 0.047) | level (-0.00038 [-0.0011, 2.5e-05]) | level (-0.019 [-0.048, 0.00068]) |

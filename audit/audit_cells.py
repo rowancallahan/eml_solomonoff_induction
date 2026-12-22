@@ -167,6 +167,8 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
     L_ = {(r["suite"], r["problem"]): r for r in map(json.loads, open(f"{ROOT}/results/audit_operon_srb.jsonl"))}  # Operon at 120 s with fronts: official check of our pick and truth on the front, from operon_srb.py
     for r in show("grid-trig-operon", "grid_operon_srbench"):
         s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; q = L_[s, r["problem"]]; yield "operon", s, r["problem"], 0, {k: v for k, v in r.items() if k != "model"} | dict(solved=q["solved"], exact=q["solved"], front_exact=q["front_exact"]), "grid-trig-operon:grid_operon_srbench"
+    L6 = {r["problem"]: r for r in map(json.loads, open(f"{ROOT}/results/audit_operon_srb600.jsonl"))}
+    for r in show("srbench", "srb_operon600_n001") + show("srbench", "srb_operon600_n001b"): q = L6[r["problem"]]; yield "operon_600", "srbench1", r["problem"], 0, {k: v for k, v in r.items() if k not in ("model", "info")} | dict(front=r["info"]["front"], solved=q["solved"], exact=q["solved"], front_exact=q["front_exact"]), "srbench:srb_operon600_n001"
     for s in SR:  # combined at 120 reference seconds (secs are already scaled); solved = None: the official check gave no answer, counted as no
         Q = show("additive-regress", f"grid_combined_{s}"); assert len(Q) == 54 and {(r["code"], r["budget"]) for r in Q} == {("d0c08b9", 120)}
         for r in Q: yield "combined", s, r["problem"], 0, r | dict(expr=r["model"], exact=r["solved"]), f"additive-regress:grid_combined_{s}"
@@ -233,7 +235,7 @@ def setup(s, m, src):  # "final", or why the column still needs a rerun
     if has_("_raw120"): return "old: 120 s of a slower host"
     if m == "bms" and has_("blgrid"): return "old: 120 s, host speed unknown"
     if m == "bms" and has_("grid-bms-c:"): return "old: 120 s of a 1.69x slower host"
-    if m.startswith("operon") and has_("srbench:", "fm_linreg"): return "old: default pick, no front"
+    if m.startswith("operon") and has_("srbench:", "fm_linreg"): return "old: default pick, no front" if not has_("srb_operon600") else "final"
     if m.startswith("v2") and has_("srbench:"): return "old: earlier code version, equations printed with 6 digits"
     return "final"
 def cells(R):
