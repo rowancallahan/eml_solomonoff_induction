@@ -5,7 +5,7 @@ no refit term ~ 0; sim_rand: no more additive terms than the truth (the fewer of
 v2 is told the noise family; PySR / Operon minimise squared error, BMS assumes Gaussian noise."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, json, time, collections, numpy as np, sympy as sp
+import sys, json, time, collections, numpy as np, sympy as sp, scipy.special
 from scipy.optimize import least_squares
 BUDGET = int(os.environ.get("BUDGET", 60)); TAG = "" if BUDGET == 60 else str(BUDGET); FAMS = ("law", "sparse_lin", "lin_odd", "mult_log", "rational", "periodic"); WELL = ("normal", "hetero1", "hetero|f|", "lognormal", "poisson")
 SYM = lambda p: sp.symbols([f"x{j + 1}" for j in range(p)], positive=True)
@@ -25,10 +25,10 @@ def bms(X, y, seed):  # bitbucket.org/rguimera/machine-scientist in BMS_DIR; pri
     import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
     p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min((a[0] for a in A if a[0] >= p), default=39); pr = max((a for a in A if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1]); n = min(pr[1], 10)
     b = BMS(pd.DataFrame(X, columns=c), pd.Series(y), variables=c, npar=n, prior_par=pr[3], seed=seed, quiet=True); b.sample(max_time=BUDGET, quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
-    loc = dict(zip(c, SYM(p))) | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma); return [sp.sympify(t.pr(show_pow=True), locals=loc)]
+    loc = dict(zip(c, SYM(p))) | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1)); bms.raw = dict(raw=t.pr(show_pow=True), par_values={k: float(v) for k, v in pv.items()}); return [sp.sympify(bms.raw["raw"], locals=loc)]
 def score(e, D):  # -> strict, max rel. error after the refit, number of additive terms
     p = D["X"].shape[1]; xs = SYM(p); f = D["ft"]; terms = [t for t in sp.Add.make_args(e) if t.free_symbols]; n = min(len(terms), sum(bool(t.free_symbols) for t in sp.Add.make_args(sp.expand(e))))
-    cs = sorted({c for t in terms for c in t.atoms(sp.Float)}, key=str); k = sp.symbols(f"k0:{len(cs) + 1}"); g = sp.lambdify([k, xs], [t.subs(dict(zip(cs, k))) for t in terms], "numpy"); X = D["Xt"].T; m = len(terms)
+    cs = sorted({c for t in terms for c in t.atoms(sp.Float)}, key=str); k = sp.symbols(f"k0:{len(cs) + 1}"); g = sp.lambdify([k, xs], [t.subs(dict(zip(cs, k))) for t in terms], [{"gamma": scipy.special.gamma}, "numpy"]); X = D["Xt"].T; m = len(terms)
     if not terms: return False, None, 0
     F = lambda th: np.array([np.broadcast_to(np.asarray(v, float), f.shape) for v in g([*th, 0], X)]); lin = lambda A: np.linalg.lstsq(np.c_[np.ones(len(f)), A.T], f, rcond=None)[0]
     k0 = np.array([float(c) for c in cs]); A = F(k0)
