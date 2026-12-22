@@ -59,6 +59,25 @@ Sanity (80), 60 classic runs, 40 random-truth DEV draws, and the 3 Poisson p = 5
 - The graph-v2 baseline's random-draw times are from the rand-bench branch's own run on another machine; compare the variants with each other, not with that row.
 - Promoted to the full suites: merged + Zellner-Siow (rows `results/zsm_*.jsonl`).
 
+## Merged mass + Zellner-Siow on the full suites (`results/zsm_*.jsonl`, `EML_ZS=1 EML_CONSTS=bic`)
+
+| suite | graph-v2 | merged + ZS | gained / lost | median s |
+|---|---|---|---|---|
+| sanity | 80/80 | 79/80 | 0 / 1 | 9.1 -> 9.1 |
+| classic | 212/240 | 213/240 | 3 / 2 | 20.4 -> 17.6 |
+| wide | 95/108 | 93/108 | 1 / 3 | 19.8 -> 18.1 |
+| linreg | 51/60 | 50/60 | 0 / 1 | 2.9 -> 3.3 |
+| autofe (stub) | 18/21 | 18/21 | 0 / 0 | 19.8 -> 20.9 |
+| single | 9/19 | 8/19 | 0 / 1 | 10.6 -> 13.9 |
+| ode | 8/8 | 8/8 | 0 / 0 | 5.9 -> 5.2 |
+| odd-term | 15/16 | 14/16 | 1 / 2 | 38.5 -> 32.9 |
+| poisson | 18/48 | 18/48 | 0 / 0 | 21.1 -> 16.6 |
+
+- **506 -> 501 over the nine suites (5 gained, 10 lost).** The surrogate loop's small recovery gain does not hold on the full suites.
+- Classic: 213/240, with the first Bateman recovery (two exponentials, 1% noise) and gains on Hill n=3 and Haldane; losses on relativistic and logistic. Calibration on classic with the merged mass: Brier 0.101, ECE 0.090, bins 0.29->0.25 (4), 0.52->0.71 (14), 0.68->0.96 (27), 0.89->0.83 (53), 0.99->0.93 (142). graph-v2 with state mass: Brier 0.138, ECE 0.173. The top bin is over-confident under Zellner-Siow.
+- 90% constant coverage: classic 0.958 -> 0.962, wide 0.971 -> 0.965, sanity 0.887 -> 0.888.
+- Exact codes are dropped: they lose recovery and do not help calibration (table above).
+
 ## Surrogate loop of the all-in version (run first)
 
 sanity 79/80 (above); 60 classic runs (SHARD 0-3 of 16): 58 vs 58; 40 random-truth DEV draws (`bench_rand.py` from branch `rand-bench`, seeds 0-33, 35-39, 41, 300 s and 4.5 GB per draw): strict 12 vs 12, numeric 21 vs 19, timeouts 6 vs 10, median extrapolation R2 0.979 vs 0.970 on the 30 draws both finished. Rows: `results/zs_surr_*.jsonl`.
