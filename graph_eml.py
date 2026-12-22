@@ -40,6 +40,15 @@ def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's
     if o in ("sc", "sh"): c = float(e[2]) if len(e) > 2 else next(th); v = ev(e[1], X, th); return c * v if o == "sc" else c + v
     if o in U: return U[o](ev(e[1], X, th))
     a = ev(e[1], X, th); return B[o](a, ev(e[2], X, th))
+def box(e, lo, hi, th):  # interval of a tree over the box [lo, hi] of the inputs, None if it is not finite somewhere on it (ln / sqrt of <= 0, a zero in a denominator, exp overflow); conservative: x - x is not 0
+    if e[0] in ("x", "1"): return (lo[e[1]], hi[e[1]]) if e[0] == "x" else (1., 1.)
+    o = e[0]; k = (next(th) if free(e) else float(e[2])) if o in ("sc", "sh") else 0; A = [box(c, lo, hi, th) for c in kids(e)]; pr = lambda a, b, c, d: (min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d))
+    if None in A: return None
+    (a, b), (c, d) = A[0], A[-1]; sn = lambda a, b: (-1. if np.ceil((a + np.pi / 2) / (2 * np.pi)) <= np.floor((b + np.pi / 2) / (2 * np.pi)) else min(np.sin(a), np.sin(b)), 1. if np.ceil((a - np.pi / 2) / (2 * np.pi)) <= np.floor((b - np.pi / 2) / (2 * np.pi)) else max(np.sin(a), np.sin(b)))
+    if o == "ln" and a <= 0 or o == "sqrt" and a < 0 or o == "inv" and a <= 0 <= b or o in ("div", "eml") and (c <= 0 <= d if o == "div" else c <= 0) or o in ("exp", "eml") and b > 700 or not np.isfinite([a, b, c, d]).all(): return None
+    return dict(sq=lambda: (0. if a <= 0 <= b else min(a * a, b * b), max(a * a, b * b)), cube=lambda: (a ** 3, b ** 3), sqrt=lambda: (a ** .5, b ** .5), inv=lambda: (1 / b, 1 / a), neg=lambda: (-b, -a), exp=lambda: (np.exp(a), np.exp(b)), ln=lambda: (np.log(a), np.log(b)),
+                sin=lambda: sn(a, b), cos=lambda: sn(a + np.pi / 2, b + np.pi / 2), sc=lambda: (min(k * a, k * b), max(k * a, k * b)), sh=lambda: (k + a, k + b), add=lambda: (a + c, b + d), sub=lambda: (a - d, b - c), mul=lambda: pr(a, b, c, d), div=lambda: pr(a, b, 1 / d, 1 / c),
+                eml=lambda: (np.exp(a) - np.log(d), np.exp(b) - np.log(c)))[o]()
 def show(e, th=None):
     if e[0] in ("x", "1"): return f"x{e[1] + 1}" if e[0] == "x" else "1"
     if e[0] in ("sc", "sh"): c = str(e[2]) if len(e) > 2 else "c" if th is None else f"{next(th):.4g}"; return f"{c}{'*' if e[0] == 'sc' else ' + '}{show(e[1], th)}" if e[0] == "sc" else f"({c} + {show(e[1], th)})"
@@ -152,6 +161,8 @@ class Model:
                 if l2 > lev or v is None: lev, v = l2, v2
             s.cache[k] = State(top, trees, lev, s.lprior(top, trees), v)
         return s.cache.get(k) or State(top, trees, -INF, 0., None)
+    def finite(s, S=None):  # the scored equations (or those of S) that are finite on the box of the training inputs. The posterior is conditioned on that: the sampler visits the wider space; answer, logZ, mass and averages use only this set
+        lo, hi = s.X.min(0), s.X.max(0); return [st for st in (s.cache.values() if S is None else S) if st.lp > -INF and all(box(e, lo, hi, iter(th)) is not None for e, th in st.items())]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
         while True:
@@ -421,17 +432,19 @@ def beyond(m, f):
         for i in list(tree.values())[:30]: best = max(best, G[i])
         for i in [i for i in list(tree.values())[:30] if E[i][1]] if best <= T_BF else []: best = max(best, -minimize(lambda t: min(1e9, -g([(E[i][0], t, None, E[i][3])])[0]), E[i][1], method="Nelder-Mead", options=dict(maxfev=80)).fun)
     return best
-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, **kw):
+def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, linear_only=False, **kw):
     """normal noise: the linear object first (linear.py). If no non-linear root beats it by T_BF nats, stop: the answer is linear. Else the graph search, and the class with more evidence answers.
     -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None
     (the MAP state of the linear model; the averaged equation is m.linear["a"], m.linear["beta"]).
+    linear_only: the linear object, no look at non-linear roots (normal noise only).
     budget: wall-clock seconds; it cuts the non-linear search only (the linear fit has its own work limit)"""
+    assert not linear_only or noise == "normal"
     if noise != "normal": m, tr = search(X, y, noise, chains, seed, budget, **kw); m.linear = m.beta = None; return m, tr
-    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in (f["one"]["terms"] if len(f["one"]["terms"]) < m.N // 3 else f["one"]["S"])]
+    t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = -INF if linear_only else beyond(m, f); S = [(("x", int(j)), ()) for j in (f["one"]["terms"] if len(f["one"]["terms"]) < m.N // 3 else f["one"]["S"])]
     if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, budget - (time.time() - t0), **kw)
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
-    nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
+    nl = [s.lp for s in m.finite() if (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
     m.beta = (f["one"]["a"], f["one"]["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
 def predict(m, X):  # the answer at new inputs
     if m.beta: return m.beta[0] + X @ m.beta[1]
-    b = max(m.cache.values(), key=lambda s: s.lp); K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:], X) @ b.v[:1 + K]; return np.exp(eta) if b.top else eta
+    b = max(m.finite(), key=lambda s: s.lp); K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:], X) @ b.v[:1 + K]; return np.exp(eta) if b.top else eta

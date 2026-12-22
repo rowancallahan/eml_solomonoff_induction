@@ -49,7 +49,7 @@ def baselines(X, y, Xt, S):
 def sparse(f, T):  # the equation with exactly the inputs T: posterior mean given S = T, no dense term, averaged over the slab scale -> (intercept, beta)
     m = f["m"]; q = m.grid(list(T))[0]; w = np.exp(q - q.max()); u = sum(v * m.coef((0, t), list(T)) for t, v in enumerate(w / w.sum())) / m.sd; return m.ym - m.mu @ u, u
 def graph(X, y, Xt):
-    import graph_eml as G, linear as L; t = time.process_time(); m, tr = G.fast(X, y, budget=300 * FAC); st = max(m.cache.values(), key=lambda s: s.lp); b = np.zeros(X.shape[1]); f = getattr(m, "linear", None); lin = f and m.beta
+    import graph_eml as G, linear as L; t = time.process_time(); m, tr = G.fast(X, y, budget=300 * FAC); st = max(m.finite(), key=lambda s: s.lp); b = np.zeros(X.shape[1]); f = getattr(m, "linear", None); lin = f and m.beta
     if lin: b = f["one"]["beta"]
     else: b[[e[1] for e in st.trees if e[0] == "x"]] = [c for e, c in zip(st.trees, st.v[1:]) if e[0] == "x"]
     K = len(st.trees); eta = G.Model.design(None, st.trees, st.v[1 + K:], Xt) @ st.v[:1 + K]; pred = m.beta[0] + Xt @ m.beta[1] if lin else np.exp(eta) if st.top else eta; ex = dict(nonlinear=0 if lin else st.top + sum(e[0] != "x" for e in st.trees), expanded=bool(m.expanded), key="linear" if lin else ("exp: " if st.top else "") + " + ".join(map(G.show, st.trees)), v=[] if lin else [float(f"{c:.4g}") for c in st.v], lp=round(st.lp, 2))
