@@ -1,0 +1,45 @@
+classic	Coulomb q1 q2/(4 pi eps r^2)|0.01	0
+classic	I.6.2 normal(th; sig)|0.01	1
+classic	Snell n2 = n1 sin t1/sin t2|0.01	0
+classic	competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01	1
+classic	damped exp(-0.3 t) cos(2 t)|0.01	1
+classic	grav. potential G M m/r|0.01	1
+classic	gravity G m1 m2/r^2|0.01	0
+classic	half-life N0 2^(-t/tau)|0.01	1
+classic	projectile v^2 sin(2 th)/g|0.01	0
+classic	centripetal m v^2/r|0.01	0
+fair_term	Coulomb q1 q2/(4 pi eps r^2)	1
+fair_term	Lorentz q (E + v B)	0
+fair_term	centripetal m v^2/r	0
+fair_term	gravity G m1 m2/r^2	1
+fair_term	I.6.2 normal(th; sig)	0
+new_forms	N12 chirp|0.01	1
+new_forms	N27 travelling wave|0.05	2
+new_forms	N28 Breit-Wigner|0.01	1
+new_forms	N30 discharge|0.01	2
+new_forms	N30 discharge|0.05	1
+new_forms	N32 series circuit|0.01	2
+wide	I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel	0
+wide	I.12.2 Coulomb q1 q2/(4 pi eps r^2)|rel	1
+wide	I.6.2 normal(th; sig)|rel	0
+autofe	gravity	0
+autofe	gravity	2
+autofe	lin+x3/x4	0
+autofe	lin+x1x2	0
+odd	exp(.5x1)+x2x3	0
+odd	x1^2*x2-x3	1
+odd	x1x2/x3^2	1
+odd	lin+x1x2x3	1
+poisson	sp50a|1000	1
+random	rand_rand	23
+random	rand_rand	45
+random	rand_rand	83
+random	rand_rand	98
+random	rand_rand	149
+random	rand_classic	50013
+random	rand_classic	50019
+p1000	1	200
+p1000	4	100
+p1000	6	200
+p1000	8	200
+p1000	9	200

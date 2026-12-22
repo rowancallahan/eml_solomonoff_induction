@@ -70,3 +70,10 @@ Measured on the same structures and data, `tools_speed/perscore.py`, f258d6a aga
 - Prior: the shape code costs 10-70 us against 5-30 us: negligible next to any fit.
 - Fast scores: `pre` picks the best grid value in closed form (a clip and two logs per entry in place of one log): about twice a term that is 3 % of the run.
 - Net estimate for the combination: +5-15 % of the whole fit where linear-mean structures dominate the exact fits (large p, the shallow stage), under +10 % elsewhere. Item 2 above would not change it; a rank-one update of the standardised Gram across the tau grid would remove most of it.
+
+## Identity check for the optimisation (fixed now, before any change)
+
+Each of the savings 1, 2, 3 goes in on its own and is accepted only if, on the fixed sets of `tools_speed/identity_sets.tsv`, the reported equation (key) is the same and its score agrees to 1e-6 with the reference, for both noise models where two are run, without a time budget (a budget makes the answer depend on speed).
+The sets: 40 development sets of the grid (suite, case, seed as in `grid_mae.data`: classic 10, fair_term 5, new_forms 6, wide 3, autofe 4, odd 4, poisson 1, random 7 with seeds below 900,000) and 5 of the p = 1000 series (`p1000.data(k, n)`: k, n in the last 5 lines). No holdout seed, no VAL row.
+They cover: runs that stop early and runs near the limit, one and two noise models, a MAP with a pole inside the box (centripetal 0.01 seed 0), a former non-finite answer (rand 98), p from 2 to 1000.
+Reference answers: to be written once, with the merged version the owner settles on, to `results/speed/identity_reference.jsonl` (key, lp, logZ per noise model, rule noise) before the first optimisation commit. Not run yet: no merged commit exists.
