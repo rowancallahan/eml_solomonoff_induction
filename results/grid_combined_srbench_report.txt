@@ -1,0 +1,2 @@
+noise 0.01: status {'ok': 54} | solved 11 | solved_clean 9 | R2>.999 42 | sympy check gave none 6 | over 120 s [] | median s 85 max 111 | peak MB 1482 | host factor 1.281
+noise 0.0: status {'ok': 54} | solved 31 | solved_clean 33 | R2>.999 47 | sympy check gave none 3 | over 120 s [] | median s 78 max 112 | peak MB 1677 | host factor 1.428
