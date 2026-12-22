@@ -1,13 +1,14 @@
 """PySR on grid cells. usage: python grid_pysr.py run|smoke SUITE   (SUITE = new_forms | linreg; 4 workers, resumable)
-new_forms: rand_base.pysr / rand_base.score (BUDGET 120, random_state = cell index, as the rows in results/rand_base.jsonl).
+new_forms: rand_base.pysr / rand_base.score (BUDGET 120 x FACTOR, random_state = cell index, as the rows in results/rand_base.jsonl).
 linreg: baselines_fm.m_pysr / lin_coef; exact = the criterion of the v2 rows (true inputs, true product, nothing else).
 A worker that dies gives a status row (timeout: SIGALRM after HARD s; else crash) and is restarted."""
 import os, sys
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "JULIA_NUM_THREADS", "PYTHON_JULIACALL_THREADS"): os.environ[v] = "1"
-os.environ["BUDGET"] = "120"
+FACTOR = 1.62  # host speed: rand_like fair_term 109 wall / 20.3 s with 4 workers running (results/grid_host_grid-pysr-a.jsonl)
+os.environ["BUDGET"] = str(round(120 * FACTOR))
 import json, time, signal, subprocess, itertools, numpy as np
 import rand_base as R, new_forms as NF, bench_classic as BC, bench_linreg as BL, baselines_fm as F
-BUDGET, HARD, NW = 120, 600, 4
+BUDGET, HARD, NW = R.BUDGET, 600, 4
 
 def jobs(suite):  # (case, seed, index)
     if suite == "linreg": J = [(g, s, None) for g in BL.REGIMES for s in range(5)]; assert len(J) == 60; return J
