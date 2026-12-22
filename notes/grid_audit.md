@@ -235,7 +235,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 162 / 5 / 3 | 139 / 0 / 8 | none yet | 152 / 2 / 6 of 196 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 162 / 5 / 3 | 139 / 0 / 8 | none yet | 165 / 2 / 6 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 57 / 0 / 0 | 13 / 1 / 0 of 56 | 54 / 1 / 5 | 43 / 0 / 2 | 16 / 2 / 8 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 24 / 0 / 11 | none yet | none yet | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 6 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | none yet |
@@ -243,14 +243,14 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 36 / 1 / 9 of 50 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 104 / 0 / 0 of 150 | 59 / 2 / 0 of 67 | 167 / 5 / 3 | none yet | none yet |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 104 / 0 / 0 of 150 | 76 / 3 / 3 of 88 | 167 / 5 / 3 | none yet | none yet |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 | method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
-| pysr_600 | 41 / 4 / 1 | 39 | 28 / 2 / 0 of 48 | 25 |
+| pysr_600 | 41 / 4 / 1 | 39 | 30 / 2 / 0 of 51 | 26 |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
 | bms_600 | 28 / 4 / 2 | 20 | 10 / 2 / 0 of 17 | 10 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
@@ -267,8 +267,41 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
-**Incomplete columns that could change a row:** new_forms operon: 152 of 196, v2 on the same cases 148; new_forms bms: 118 of 194, v2 on the same cases 146; classic operon: 59 of 67, v2 on the same cases 61.
+**Incomplete columns that could change a row:** new_forms bms: 118 of 194, v2 on the same cases 146; classic operon: 76 of 88, v2 on the same cases 80.
 
+
+## Is a lead real? Same cases, v2_new at 120 s against each complete rival
+Sign test on the cases that only one of the two solves. The seeds of one law are not independent, so the p-values are too small: read p > 0.01 as no clear difference. On an incomplete v2_new column some rows are copies of v2.
+
+| suite | rival | v2_new right | rival right | only v2_new | only rival | p | reading |
+|---|---|---|---|---|---|---|---|
+| new_forms | pysr | 162 | 139 | 42 | 19 | 0.0044 | v2_new ahead |
+| new_forms | operon | 162 | 165 | 23 | 26 | 0.78 | no clear difference |
+| fair_term | pysr | 47 | 57 | 9 | 19 | 0.087 | no clear difference |
+| fair_term | operon | 47 | 54 | 7 | 14 | 0.19 | no clear difference |
+| fair_term | bms | 47 | 43 | 18 | 14 | 0.6 | no clear difference |
+| random | pysr | 50 | 24 | 30 | 4 | 6.2e-06 | v2_new ahead |
+| random | bms | 50 | 29 | 26 | 5 | 0.00019 | v2_new ahead |
+| nguyen | pysr | 10 | 22 | 3 | 15 | 0.0075 | rival ahead |
+| nguyen | pysr_pick | 10 | 25 | 1 | 16 | 0.00027 | rival ahead |
+| nguyen | operon | 10 | 11 | 1 | 2 | 1 | no clear difference |
+| nguyen | bms | 10 | 12 | 4 | 6 | 0.75 | no clear difference |
+| odd | pysr | 15 | 9 | 7 | 1 | 0.07 | no clear difference |
+| odd | pysr_pick | 15 | 15 | 1 | 1 | 1 | no clear difference |
+| odd | operon | 15 | 16 | 0 | 1 | 1 | no clear difference |
+| odd | bms | 15 | 11 | 5 | 1 | 0.22 | no clear difference |
+| autofe | pysr | 18 | 13 | 5 | 0 | 0.062 | no clear difference |
+| autofe | pysr_pick | 18 | 15 | 3 | 0 | 0.25 | no clear difference |
+| autofe | operon | 18 | 13 | 6 | 1 | 0.12 | no clear difference |
+| autofe | bms | 18 | 10 | 8 | 0 | 0.0078 | v2_new ahead |
+| poisson | pysr | 19 | 0 | 19 | 0 | 3.8e-06 | v2_new ahead |
+| poisson | pysr_pick | 19 | 7 | 12 | 0 | 0.00049 | v2_new ahead |
+| poisson | operon | 19 | 17 | 7 | 5 | 0.77 | no clear difference |
+| poisson | bms | 19 | 11 | 9 | 1 | 0.021 | no clear difference |
+| wide | pysr | 96 | 75 | 25 | 4 | 0.0001 | v2_new ahead |
+| wide | bms | 96 | 84 | 15 | 3 | 0.0075 | v2_new ahead |
+| classic | pysr | 209 | 176 | 39 | 6 | 5.4e-07 | v2_new ahead |
+| classic | bms | 209 | 167 | 51 | 9 | 3.1e-08 | v2_new ahead |
 
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.

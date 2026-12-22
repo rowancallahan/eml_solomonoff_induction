@@ -13,4 +13,12 @@ cut("| method | clean: right / nearly", "\n\n- The official", "| method | clean:
 cut("| suite | method | rows | default pick |", "\n\n- The length", "| suite | method | rows | default pick | length rule | front | v2 at 120 s |\n|---|---|---|---|---|---|---|\n" + "\n".join(f"| {s} | {m[:-5]} | {len(q)} of {C[s, m]['n_full']} | {right({k: D[s, m[:-5]][k] for k in q})} | {right(q)} | {front(q)} | {v2(s, q)} |" for (s, m), q in D.items() if m.endswith("_pick")))
 part = [(s, m) for s in S for m in ("operon", "pysr", "bms") if (s, m) in C and not C[s, m]["complete"]]
 cut("**Incomplete columns that could change a row:**", "\n", "**Incomplete columns that could change a row:** " + ("; ".join(f"{s} {m}: {right(D[s, m])} of {len(D[s, m])}, v2 on the same cases {v2(s, D[s, m])}" for s, m in part) or "none") + ".")
+from math import comb
+ok = lambda r: r["right"] and (r["method"] not in ("v2", "v2_new") or r["secs"] <= 121)
+def pair(s, m):  # cases that only v2_new / only m solves; two-sided sign test
+    a = sum(ok(D[s, "v2_new"][k]) and not ok(r) for k, r in D[s, m].items()); b = sum(ok(r) and not ok(D[s, "v2_new"][k]) for k, r in D[s, m].items()); n = a + b; return a, b, min(1, 2 * sum(comb(n, i) for i in range(min(a, b) + 1)) / 2 ** n)
+R = [(s, m, ok_n, right(D[s, m]), *pair(s, m)) for s in S for m in ("pysr", "pysr_pick", "operon", "bms") if (s, m) in C and C[s, m]["complete"] for ok_n in [sum(map(ok, D[s, "v2_new"].values()))]]
+T = "## Is a lead real? Same cases, v2_new at 120 s against each complete rival\nSign test on the cases that only one of the two solves. The seeds of one law are not independent, so the p-values are too small: read p > 0.01 as no clear difference. On an incomplete v2_new column some rows are copies of v2.\n\n| suite | rival | v2_new right | rival right | only v2_new | only rival | p | reading |\n|---|---|---|---|---|---|---|---|\n" + "\n".join(f"| {s} | {m} | {x} | {y} | {a} | {b} | {q:.2g} | {'no clear difference' if q > .01 else 'v2_new ahead' if a > b else 'rival ahead'} |" for s, m, x, y, a, b, q in R) + "\n"
+if "## Is a lead real?" in t: cut("## Is a lead real?", "\n## Host speed", T)
+else: t = t.replace("\n## Host speed\n", "\n" + T + "\n## Host speed\n", 1)
 open(p, "w").write(t); print("incomplete:", part)
