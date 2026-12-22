@@ -2,3 +2,4 @@
 {"utc": "2026-12-22T05:25:58Z", "host_factor": 1.564, "seconds": [32.9, 31.6, 30.7, 31.9], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 1 to the next entry"}
 {"utc": "2026-12-22T06:29:41Z", "host_factor": 1.86, "seconds": [36.3, 38.1, 37.4, 38.8], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 17 to the next entry"}
 {"utc": "2026-12-22T07:45:12Z", "host_factor": 1.499, "seconds": [32.3, 30.6, 28.4, 30.3], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 33 to the next entry"}
+{"utc": "2026-12-22T08:46:07Z", "host_factor": 1.505, "seconds": [29.5, 30.6, 30.5, 31.0], "reference": 20.3, "load": "4 parallel calibrations", "covers": "grid_bms_random600 rows from line 49 to the next entry"}
