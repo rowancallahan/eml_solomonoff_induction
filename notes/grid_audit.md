@@ -444,6 +444,44 @@ Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `
 
 **Changed at 16:48 UTC, before any complete file existed: CODE = 6aac3e1**, not b4f682a. The runner of the grid withdrew b4f682a because its one change, the root fix of the search (6 lines of infer.py), failed its mark in core-poly's fresh test, a test apart from this grid (search-additive 04790b7, 16:47). Rows of b4f682a are set aside and not graded; `newgrid.py` refuses them. Confirmed by the coordinating session (CODE 6aac3e15d517665fb1baa1193ddfa55e011bfed6): the reason is the fresh core_poly test alone, by a rule set before it ran; the hold before that came from the merge checks (2 of 20 frozen draws worse), not from grid rows. Hosts 2-6 had already started with b4f682a because a GO crossed with the hold. The coordinating session on those rows: "I haven't read any row of it, and no host has reported a result from it to me; I can't vouch for more than that." They stay aside, unread, until the grid is graded. The runner tried `newgrid.py` on 8 smoke rows (one job each, before the grid). 6aac3e1: infer.py 12d7ec68f1c3a4013584d7e7bf63aec501ea46b2666d2af89a8affdca46b3577; model.py, graph_eml.py, bench_unified.py as in the table above. The rule for our column does not change.
 
+## New column final1 (6aac3e1, search-additive 7450fb9), 120 s
+1,321 of 1,321 rows, one code version, no duplicates; 1,319 ok. Our column is `eq`, without the intercept test, as fixed before the run. Verdicts are for final1 against each method (right answers, paired by law). Full numbers: audit/newgrid.txt.
+
+| suite | final1 | combined | PySR | pysr_pick | Operon | Operon default | BMS | SISSO++ |
+|---|---|---|---|---|---|---|---|---|
+| autofe | **18** of 21 | 18 level | 13 level | 15 level | 13 level | 4 level | 10 level | 13 level |
+| classic | **212** of 240 | 213 level | 175 ahead | 186 ahead | 186 ahead | 96 ahead | 167 ahead | 81 ahead |
+| fair_term | **68** of 120 | 66 level | 58 level | 60 level | 54 level | 13 ahead | 45 ahead | 12 ahead |
+| linreg | **51** of 60 | 51 level | 15 ahead | 24 ahead | 18 ahead | 23 ahead | 0 ahead | 14 ahead |
+| new_forms | **171** of 210 | 166 level | 140 level | 154 level | 165 level | 121 ahead | 140 level | 88 ahead |
+| nguyen | **13** of 36 | 12 level | 22 level | 25 level | 11 level | 0 level | 12 level | 6 level |
+| odd | **16** of 16 | 15 level | 9 level | 15 level | 16 level | 15 level | 11 level | 6 level |
+| poisson | **24** of 48 | 20 level | 0 ahead | 7 ahead | 17 level | 7 ahead | 10 ahead | 2 ahead |
+| random | **60** of 102 | 54 level | 25 ahead | 31 ahead | 25 ahead | 26 ahead | 32 ahead | 18 ahead |
+| srbench0 | **36** of 54 | 33 level | 37 level | 36 level | 40 level | 26 ahead | 23 (open: too little time) | 20 ahead |
+| srbench1 | **36** of 54 | 28 ahead | 30 level | 31 level | 40 level | 22 ahead | 21 (open: too little time) | 15 ahead |
+| wide | **101** of 108 | 101 level | 75 ahead | 70 ahead | 56 ahead | 62 ahead | 85 ahead | 53 ahead |
+
+breadth (96 rows, the recorded exception):
+
+| arm | rival | ours | rival | wins:losses | p | verdict |
+|---|---|---|---|---|---|---|
+| ours | v2 | 71 | 72 | 6:7 | 1 | level |
+| ours | pysr | 71 | 56 | 20:5 | 0.022 | ahead |
+| ours | pysr_pick | 71 | 57 | 19:5 | 0.032 | ahead |
+| ours | operon | 71 | 54 | 23:6 | 0.023 | ahead |
+| ours | operon_default | 71 | 41 | 36:6 | 0.00052 | ahead |
+| ours | bms | 71 | 58 | 19:6 | 0.046 | ahead |
+
+- **Against `combined`:** better only on srbench1 (36 v 28, 9:1, p .021); level on all other suites. One of 12 tests at p = .021 would not survive a correction for 12 tests.
+- **SRBench is not unseen:** the problems that Operon had right and `combined` had not were diagnosed one by one before this version (branch speed, notes/speed.md 9e, from this audit's lists). The misses of `combined` on the whole grid were open to the developers. Only the test on new laws can confirm a gain.
+- **SRBench official check:** clean 35 (PySR 36, level); 1% noise 13, BEHIND PySR and pysr_pick (26; 2:15, p .002).
+- **Side number, with the intercept test (`eq_ic`):** same right answers except srbench1 37 and nguyen 12. Official at 1% 23 against 13, level with PySR (3:6, p .51). Not our column.
+- Failures: wide I.6.2 seed 1 (SVD did not converge in the search); srbench1 feynman_I_50_26 (timeout in the driver's side test after the fit had ended; graded as a failure as agreed; at most +1). Two N28 rows over 121 s count as not solved; both are wrong anyway.
+- Limit guard: 51 right answers looked at, 0 right only in a limit.
+- The runner's own `exact` is not used: on nguyen it accepts 8 approximations that this grade rejects.
+- Errors of final1 are not scored here yet; bigp, core and real are not graded here.
+
 ## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
 `audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:
 - B fails mark 3 only: near, error in range +4.07% (limit +2%); beyond -2.71%. One draw of 48 causes it (764040, 0.0018 -> 0.0024). Mark 2 passes exactly at its limit (right -1).

@@ -1,0 +1,14 @@
+| arm | rival | ours | rival | wins:losses | p | verdict |
+|---|---|---|---|---|---|---|
+| ours | v2 | 71 | 72 | 6:7 | 1 | level |
+| ours | pysr | 71 | 56 | 20:5 | 0.022 | ahead |
+| ours | pysr_pick | 71 | 57 | 19:5 | 0.032 | ahead |
+| ours | operon | 71 | 54 | 23:6 | 0.023 | ahead |
+| ours | operon_default | 71 | 41 | 36:6 | 0.00052 | ahead |
+| ours | bms | 71 | 58 | 19:6 | 0.046 | ahead |
+| side_ic | v2 | 71 | 72 | 6:7 | 1 | level |
+| side_ic | pysr | 71 | 56 | 20:5 | 0.022 | ahead |
+| side_ic | pysr_pick | 71 | 57 | 19:5 | 0.032 | ahead |
+| side_ic | operon | 71 | 54 | 23:6 | 0.023 | ahead |
+| side_ic | operon_default | 71 | 41 | 36:6 | 0.00052 | ahead |
+| side_ic | bms | 71 | 58 | 19:6 | 0.046 | ahead |

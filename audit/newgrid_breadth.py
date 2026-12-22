@@ -4,7 +4,7 @@ import os, sys, json, subprocess, multiprocessing; H = os.path.dirname(os.path.a
 git = lambda *a: subprocess.run(["git", "-C", H, *a], capture_output=True, text=True, check=True).stdout
 def one(a): n, f, r = a; assert 960_000 <= r["seed"] < 960_096; return dict(arm=n, case=r["case"], seed=r["seed"], secs=r["secs"], status=r["status"]) | BG.grade(r["case"], r["seed"] % 2, r.get(f) or "")
 if __name__ == "__main__":
-    tag, code = sys.argv[1:3]; F = [f for f in git("ls-tree", "--name-only", "origin/search-additive", "results/").split() if f.startswith(f"results/grid_{tag}_all_")]; R = [r for f in F for r in map(json.loads, git("show", f"origin/search-additive:{f}").splitlines()) if r["suite"] == "breadth"]
+    tag, code = sys.argv[1:3]; F = [f for f in git("ls-tree", "--full-tree", "--name-only", "origin/search-additive", "results/").split() if f.startswith(f"results/grid_{tag}_all_")]; R = [r for f in F for r in map(json.loads, git("show", f"origin/search-additive:{f}").splitlines()) if r["suite"] == "breadth"]
     assert all(r["code"].startswith(code) and r["budget"] == 120 for r in R) and len({(r["case"], r["seed"]) for r in R}) == len(R) == 96, len(R); assert all(f in r for r in R if r["status"] == "ok" for _, f in (a.split("=") for a in sys.argv[3:]))
     with multiprocessing.Pool(4) as P: Q = P.map(one, [(*a.split("="), r) for a in sys.argv[3:] for r in R])
     open(f"{H}/../results/audit_newgrid_breadth.jsonl", "w").write("".join(json.dumps(q) + "\n" for q in Q)); G = [r for r in map(json.loads, open("results/breadth_grades.jsonl")) if r["budget"] == 120]; o = open(f"{H}/newgrid_breadth.txt", "w")
