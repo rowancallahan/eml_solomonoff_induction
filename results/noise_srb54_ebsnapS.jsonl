@@ -1,0 +1,108 @@
+{"suite": "srb", "id": "feynman_III_10_19@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_10_19@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_14_14@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_14_14@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_15_27@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_15_27@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_21_20@0.0", "p": 4, "secs": 96.5, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-A_vec*q*rho_c_0/m", "truth": "-A_vec*q*rho_c_0/m", "key": "mul(mul(div(x3, x4), x1), x2) | a = 0 | b1 = -1", "mass": 0.2826505486275729, "mass_fam": 0.2826505486275729, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_III_21_20@0.01", "p": 4, "secs": 114.0, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-A_vec*q*rho_c_0/m", "truth": "-A_vec*q*rho_c_0/m", "key": "mul(mul(div(x3, x4), x1), x2) | a = 0 | b1 = -1", "mass": 0.399352224146948, "mass_fam": 0.399352224146948, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_III_7_38@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_III_7_38@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_10_9@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_10_9@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_11_28@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_11_28@0.01", "p": 2, "secs": 99.5, "ok": false, "acc": false, "r2_clean": 0.9999938891566695, "model": "0.293943*alpha*n + 0.698019*exp(alpha*n) + 0.302045", "truth": "alpha*n/(-alpha*n/3 + 1) + 1", "key": "exp(mul(x1, x2)) + mul(x1, x2)", "mass": 0.5576747664493208, "mass_fam": 0.5576747664493208, "rule_noise": "lognormal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "feynman_II_13_23@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_13_23@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_15_5@0.0", "p": 3, "secs": 122.9, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-Ef*p_d*cos(theta)", "truth": "-Ef*p_d*cos(theta)", "key": "mul(cos(x3), mul(x1, x2)) | a = 0 | b1 = -1", "mass": 0.4725171729491054, "mass_fam": 0.4725171729491054, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_II_15_5@0.01", "p": 3, "secs": 109.9, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-Ef*p_d*cos(theta)", "truth": "-Ef*p_d*cos(theta)", "key": "mul(mul(cos(x3), x2), x1) | a = 0 | b1 = -1", "mass": 0.3229876479426867, "mass_fam": 0.3229876479426867, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_II_27_16@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_27_16@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_34_11@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_34_11@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_34_29b@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_34_29b@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_35_21@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_35_21@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_38_14@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_38_14@0.01", "p": 2, "secs": 110.9, "ok": true, "acc": true, "r2_clean": 0.999999543556212, "model": "0.499847*Y/(sigma + 1)", "truth": "Y/(2*sigma + 2)", "key": "exp: ln((1 + x2)) + ln(x1) | b1 = -1 | b2 = 1", "mass": 0.477582590735855, "mass_fam": 0.7033102506806276, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_II_4_23@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_4_23@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_6_15b@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_II_6_15b@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_10_7@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_10_7@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_12_11@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_12_11@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_12_5@0.0", "p": 2, "secs": 78.4, "ok": true, "acc": true, "r2_clean": 1.0, "model": "Ef*q2", "truth": "Ef*q2", "key": "mul(x1, x2) | a = 0 | b1 = 1", "mass": 0.9798468801340527, "mass_fam": 0.9798468801340527, "rule_noise": "lognormal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_12_5@0.01", "p": 2, "secs": 73.3, "ok": true, "acc": true, "r2_clean": 1.0, "model": "Ef*q2", "truth": "Ef*q2", "key": "mul(x1, x2) | a = 0 | b1 = 1", "mass": 0.9802231208052244, "mass_fam": 0.9802231208052244, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_14_3@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_14_3@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_15_3t@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_15_3t@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_18_12@0.0", "p": 3, "secs": 94.6, "ok": true, "acc": true, "r2_clean": 1.0, "model": "F*r*sin(theta)", "truth": "F*r*sin(theta)", "key": "mul(mul(sin(x3), x1), x2) | a = 0 | b1 = 1", "mass": 0.4669929555015849, "mass_fam": 0.4669929555015849, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_18_12@0.01", "p": 3, "secs": 106.2, "ok": true, "acc": true, "r2_clean": 1.0, "model": "F*r*sin(theta)", "truth": "F*r*sin(theta)", "key": "mul(mul(sin(x3), x1), x2) | a = 0 | b1 = 1", "mass": 0.4645428433367924, "mass_fam": 0.4645428433367924, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_24_6@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_24_6@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_27_6@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_27_6@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_30_3@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_30_3@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_32_5@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_32_5@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_34_27@0.0", "p": 2, "secs": 86.9, "ok": true, "acc": true, "r2_clean": 1.0, "model": "0.159155*h*omega", "truth": "h*omega/(2*pi)", "key": "mul(x1, x2) | a = 0", "mass": 0.9798400391932365, "mass_fam": 0.9798400391932365, "rule_noise": "lognormal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_34_27@0.01", "p": 2, "secs": 69.7, "ok": true, "acc": true, "r2_clean": 0.9999997415172508, "model": "0.159116*h*omega", "truth": "h*omega/(2*pi)", "key": "mul(x1, x2) | a = 0", "mass": 0.9789219943123638, "mass_fam": 0.9789219943123638, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "feynman_I_38_12@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_38_12@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_39_22@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_39_22@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_43_16@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_43_16@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_44_4@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_44_4@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_50_26@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_50_26@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_6_2b@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_I_6_2b@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_12@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_12@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_15@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_15@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_18@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_18@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_1@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_1@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_20@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_20@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_5@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_5@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_8@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "feynman_test_8@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_bacres1@0.0", "p": 2, "secs": 30.4, "ok": false, "acc": true, "r2_clean": 0.9999842251211761, "model": "-0.989261*x - 2.0995*y/(x + 0.795565) + 19.8631", "truth": "-x*y/(0.5*x**2 + 1) - x + 20", "key": "div(x2, (c + x1)) + x1", "mass": 0.61359047677045, "mass_fam": 0.8310753056791232, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_bacres1@0.01", "p": 2, "secs": 29.0, "ok": false, "acc": true, "r2_clean": 0.9999837935185405, "model": "-0.991018*x - 2.09356*y/(x + 0.759138) + 19.8852", "truth": "-x*y/(0.5*x**2 + 1) - x + 20", "key": "div(x2, (c + x1)) + x1", "mass": 0.593172129828895, "mass_fam": 0.7581843523954002, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_bacres2@0.0", "p": 2, "secs": 114.4, "ok": false, "acc": true, "r2_clean": 0.9999619871275741, "model": "-2.07259*y/(x + 0.597881) + 10.0192", "truth": "-x*y/(0.5*x**2 + 1) + 10", "key": "div(x2, (c + x1))", "mass": 0.9348838788015157, "mass_fam": 0.9348838788015157, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_bacres2@0.01", "p": 2, "secs": 84.1, "ok": false, "acc": true, "r2_clean": 0.9999967365001715, "model": "0.00845904*y - 2.24281*y/(x + 1) + 9.9816", "truth": "-x*y/(0.5*x**2 + 1) + 10", "key": "div(x2, (1 + x1)) + x2", "mass": 0.47639755429354663, "mass_fam": 0.47639755429354663, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_barmag1@0.0", "p": 2, "secs": 91.4, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-sin(x) + sin(x - y)/2", "truth": "-sin(x) + 0.5*sin(x - y)", "key": "sin(sub(x1, x2)) + sin(x1) | a = 0 | b1 = 1/2 | b2 = -1", "mass": 0.9795656117574818, "mass_fam": 0.9795656117574818, "rule_noise": "lognormal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_barmag1@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_barmag2@0.0", "p": 2, "secs": 28.5, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-sin(y) - sin(x - y)/2", "truth": "-sin(y) - 0.5*sin(x - y)", "key": "sin(sub(x1, x2)) + sin(x2) | a = 0 | b1 = -1/2 | b2 = -1", "mass": 0.9826589207414426, "mass_fam": 0.9826589207414426, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_barmag2@0.01", "p": 2, "secs": 27.4, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-sin(y) - sin(x - y)/2", "truth": "-sin(y) - 0.5*sin(x - y)", "key": "sin(sub(x1, x2)) + sin(x2) | a = 0 | b1 = -1/2 | b2 = -1", "mass": 0.9821038259900025, "mass_fam": 0.9821038259900025, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_glider1@0.0", "p": 2, "secs": 16.4, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-0.05*x**2 - sin(y)", "truth": "-0.05*x**2 - sin(y)", "key": "sin(x2) + sq(x1) | a = 0 | b1 = -1", "mass": 0.9752851734397016, "mass_fam": 0.9752851734397016, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_glider1@0.01", "p": 2, "secs": 17.6, "ok": true, "acc": true, "r2_clean": 0.999999992939888, "model": "-0.0499912*x**2 - sin(y)", "truth": "-0.05*x**2 - sin(y)", "key": "sin(x2) + sq(x1) | a = 0 | b1 = -1", "mass": 0.9758706984848972, "mass_fam": 0.9758706984848972, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_glider2@0.0", "p": 2, "secs": 51.3, "ok": true, "acc": true, "r2_clean": 1.0, "model": "x - cos(y)/x", "truth": "x - cos(y)/x", "key": "div(cos(x2), x1) + x1 | a = 0 | b1 = -1 | b2 = 1", "mass": 0.9857486281245329, "mass_fam": 0.9857486281245329, "rule_noise": "lognormal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_glider2@0.01", "p": 2, "secs": 50.9, "ok": true, "acc": true, "r2_clean": 1.0, "model": "x - cos(y)/x", "truth": "x - cos(y)/x", "key": "div(cos(x2), x1) + x1 | a = 0 | b1 = -1 | b2 = 1", "mass": 0.9847959139170718, "mass_fam": 0.9847959139170718, "rule_noise": "lognormal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_lv1@0.0", "p": 2, "secs": 22.6, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-x**2 - 2*x*y + 3*x", "truth": "-x**2 - 2*x*y + 3*x", "key": "mul(x1, x2) + sq(x1) + x1 | a = 0 | b1 = -2 | b2 = -1 | b3 = 3", "mass": 0.9856602312788144, "mass_fam": 0.9856602312788144, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_lv1@0.01", "p": 2, "secs": 22.7, "ok": false, "acc": false, "r2_clean": 0.9998700107950194, "model": "-x**2 - 2*x*y + 2.99902*x", "truth": "-x**2 - 2*x*y + 3*x", "key": "mul(x1, x2) + sq(x1) + x1 | a = 0 | b1 = -2 | b2 = -1", "mass": 0.9833781173879692, "mass_fam": 0.9833781173879692, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_lv2@0.0", "p": 2, "secs": 36.7, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-y*(x + y) + 2*y", "truth": "-x*y - y**2 + 2*y", "key": "mul(add(x1, x2), x2) + x2 | a = 0 | b1 = -1 | b2 = 2", "mass": 0.9299463708464261, "mass_fam": 0.9299463708464261, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_lv2@0.01", "p": 2, "secs": 43.0, "ok": true, "acc": false, "r2_clean": 1.0, "model": "-y*(x + y) + 2*y", "truth": "-x*y - y**2 + 2*y", "key": "mul(add(x1, x2), x2) + x2 | a = 0 | b1 = -1 | b2 = 2", "mass": 0.933420806801098, "mass_fam": 0.933420806801098, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_predprey1@0.0", "p": 2, "secs": 124.7, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-x**2 + 4*x - y/(1 + 1/x)", "truth": "x*(-x - y/(x + 1) + 4)", "key": "div(x2, (1 + inv(x1))) + sq(x1) + x1 | a = 0 | b1 = -1 | b2 = -1 | b3 = 4", "mass": 0.9601485565854064, "mass_fam": 0.9601485565854064, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_predprey1@0.01", "p": 2, "secs": 102.2, "ok": false, "acc": false, "r2_clean": 0.9984390630257077, "model": "-2.34107*x - 0.0112738*exp(x) - 1.56224*exp(cos(x)) - 0.498267*cos(x) + 4.73398 + 5.26877*cos(0.214765*y)/(1 + 1/x)", "truth": "x*(-x - y/(x + 1) + 4)", "key": "cos(x1) + exp(cos(x1)) + exp(x1) + mul(cos(c*x2), inv((1 + inv(x1)))) + x1", "mass": 0.48961055682536525, "mass_fam": 0.48961055682536525, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_predprey2@0.0", "p": 2, "secs": 90.9, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-0.075*y**2 + y - y/(x + 1)", "truth": "y*(x/(x + 1) - 0.075*y)", "key": "div(x2, (1 + x1)) + sq(x2) + x2 | a = 0 | b1 = -1 | b3 = 1", "mass": 0.9883352794586975, "mass_fam": 0.9883352794586975, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_predprey2@0.01", "p": 2, "secs": 89.7, "ok": false, "acc": true, "r2_clean": 0.9999701547382321, "model": "0.103234*sqrt(x)*y - 0.0749541*y**2 - 0.359467*y*exp(exp(-0.76914*x)) + 0.967319*y", "truth": "y*(x/(x + 1) - 0.075*y)", "key": "mul(exp(exp(c*x1)), x2) + mul(sqrt(x1), x2) + sq(x2) + x2 | a = 0", "mass": 0.32208358305051876, "mass_fam": 0.32208358305051876, "rule_noise": "normal", "struct": false, "struct_pre": false}
+{"suite": "srb", "id": "strogatz_shearflow1@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_shearflow1@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_shearflow2@0.0", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_shearflow2@0.01", "error": true, "ok": false}
+{"suite": "srb", "id": "strogatz_vdp1@0.0", "p": 2, "secs": 43.4, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-10*x**3/3 + 10*x/3 + 10*y", "truth": "-10*x**3/3 + 10*x/3 + 10*y", "key": "cube(x1) + x1 + x2 | a = 0 | b1 = -10/3 | b2 = 10/3 | b3 = 10", "mass": 0.9829776455451048, "mass_fam": 0.9829776455451048, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_vdp1@0.01", "p": 2, "secs": 67.4, "ok": false, "acc": true, "r2_clean": 0.999999135536248, "model": "-3.33497*x**3 + 3.33553*x + 9.99845*y", "truth": "-10*x**3/3 + 10*x/3 + 10*y", "key": "cube(x1) + x1 + x2 | a = 0", "mass": 0.9833774495907572, "mass_fam": 0.9833774495907572, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_vdp2@0.0", "p": 2, "secs": 11.3, "ok": true, "acc": true, "r2_clean": 1.0, "model": "-0.1*x", "truth": "-x/10", "key": "x1 | a = 0", "mass": 0.9952267097006035, "mass_fam": 0.9952267097006035, "rule_noise": "normal", "struct": true, "struct_pre": true}
+{"suite": "srb", "id": "strogatz_vdp2@0.01", "p": 2, "secs": 13.1, "ok": true, "acc": true, "r2_clean": 0.9999998185123439, "model": "-0.100038*x", "truth": "-x/10", "key": "x1 | a = 0", "mass": 0.9950975352968295, "mass_fam": 0.9950975352968295, "rule_noise": "normal", "struct": true, "struct_pre": true}
