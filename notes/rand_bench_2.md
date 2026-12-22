@@ -1,7 +1,7 @@
 # Random-truth benchmark, part 2 (branch rand-bench-2)
 
 v2 code: graph-v2 7f6ec0d (= fbadc8b plus the empty-greedy-path crash fix). The rows from part 1 (`results/rand_{rand,classic}.jsonl`) are from fbadc8b. All v2 numbers: domain rule, strict.
-VAL not run. The holdout was not read: `bench_rand.py` used to load its manifest at import; that check is now off unless `HOLDOUT_CHECK=1`, so no overlap check was made for the new seed range 1e5-899,999.
+VAL not run. The holdout was not read: `bench_rand.py` used to load its manifest at import; that check is now off unless `HOLDOUT_CHECK=1`, so names and truths of new draws are not compared with it. Seeds cannot collide: the parent session gives the holdout seeds as 900,000-900,061, outside both the DEV and the VAL ranges.
 
 ## 1. Like for like
 Harness differences, read off the code:
@@ -130,3 +130,43 @@ criterion = right structure, rejected by the scorer | search = truth lp > MAP lp
 - Monod: 3 likelihood misses at N = 50 or SNR <= 10. Planck: 3 prior, 1 search. Haldane: one of each. Hill: 2 likelihood. Too few to say more.
 - Added linear term (one_term cell, 29 misses): 5 search, 13 prior, 11 likelihood. SNR 2 (21 misses): 11 search. Low SNR also hurts the search, not only the evidence (`results/rand_like_diag.jsonl`).
 - "Well-specified" follows part 1 and includes hetero1 and hetero|f|, which are not v2 noise families. One hetero1 miss is the truth's formula plus a spurious sin(cube(inv(cos(x1)))) root that wins by 34 nats of evidence: an overfit.
+
+## 3. Baselines
+PySR 2.7.3 (+ - * / exp log sqrt square sin cos, maxsize 30, serial, squared error, `model_selection = best`), Operon (pyoperon, same operators, length <= 30, MDL selection), 60 s wall per draw, one thread, 4 runs at a time on this container (4 cores). `rand_base.py`; the scorer applies v2's criterion to the refitted formula (truths with perturbed constants pass it). v2 is told the noise family; PySR and Operon are not.
+
+### Cells, noise seed 0
+| cell (noise seed 0) | n | v2 strict | v2 within 60 s | PySR 60 s strict | PySR any front member | v2 only / PySR only |
+|---|---|---|---|---|---|---|
+| classic | 80 | 71 | 50 (median 43 s, p90 91 s) | 54 | 59 | 19 / 2 |
+| new_forms | 70 | 56 | 56 (median 21 s, p90 47 s) | 47 | 50 | 14 / 5 |
+| fair_term | 40 | 16 | 15 (median 32 s, p90 72 s) | 17 | 17 | 3 / 4 |
+
+- **New forms are not harder in general.** PySR: 54/80 = 68% on the classic list, 47/70 = 67% on the new forms. v2: 89% -> 80%. So v2's lead over PySR falls from 21 to 13 points off its own list. That is the size of its home advantage here, with wide error bars (one noise seed).
+- **With the fair added term v2's lead is gone: 16 vs 17 of 40.** On the same laws at 5% noise without the term, v2 has 34 and PySR 24. v2 loses 18, PySR 7. The term makes the problem harder for both, but more than half of v2's extra loss is v2's own.
+- v2's classic rows have no wall time and come from another machine, so its 60 s count there is approximate.
+
+### 102 random draws (17 per function family, well-specified noise)
+Two readings, side by side. v2 rows are part 1 (fbadc8b, other container, cap 300 s, some times inflated):
+
+| fam | n | v2 | v2 <= 60 s | pysr | operon |
+|---|---|---|---|---|---|
+| law | 17 | 8 / 11 | 4 / 5 | 7 / 8 | 4 / 7 |
+| lin_odd | 17 | 0 / 2 | 0 / 2 | 1 / 2 | 4 / 7 |
+| mult_log | 17 | 9 / 9 | 4 / 4 | 12 / 13 | 5 / 8 |
+| periodic | 17 | 9 / 11 | 8 / 10 | 4 / 9 | 5 / 8 |
+| rational | 17 | 1 / 8 | 0 / 4 | 0 / 8 | 0 / 2 |
+| sparse_lin | 17 | 15 / 15 | 12 / 12 | 9 / 12 | 10 / 13 |
+| all | 102 | 42 / 56 | 28 / 37 | 33 / 52 | 28 / 45 |
+
+- v2 up to 300 s vs PySR 60 s: 42 vs 33 (15 only v2, 6 only PySR, p = .08). v2 counted only when done in 60 s: 28 vs 33. **This is not a v2 win on random equations.**
+- The truth is somewhere on PySR's Pareto front in 53 of 102, more than v2 finds at all; its default selection picks it in 33. (Front membership uses the truth, so it is an upper bound, not a method.)
+- Operon 28/102 (21 only v2, 7 only Operon, p = .01).
+- BMS: stopped at 40 of 102 draws, no result reported. PySR at 300 s: not run. Both moved to the grid runners (120 s).
+
+## 4. Seed ranges
+`bench_rand.py` accepts DEV seeds 0-899,999. With `--val` it accepts exactly sim_rand 901,000-901,199 and rand_classic 902,000-902,099, and nothing else. `check_rand.py` tests the assert on the boundary seeds without generating a draw. No VAL draw was generated.
+
+## 5. The two crashed rows, rerun at 7f6ec0d
+`results/rand_rerun_7f6ec0d.jsonl`, same budget. Neither is a recovery, so the part-1 counts do not change.
+- sim_rand 156 (Poisson, SNR 2, N = 200, p = 50): finishes in 9 s; MAP = the truth ln(x19) plus a spurious x19 root. Not strict.
+- sim_rand 215 (Poisson, SNR 10, N = 1000, p = 100): no crash any more, but MemoryError at the 4.5 GB cap. So 41 of the 42 exit1 rows are out-of-memory at 7f6ec0d.
