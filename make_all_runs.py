@@ -36,7 +36,6 @@ GM = J("grid-mae", "grid_mae.jsonl"); MAE = {(r["suite"], r["case"], r["seed"], 
 ANY = {k[:5]: r for k, r in MAE.items() if r["status"] == "ok" and r["md5"] != md5("") and not k[3].startswith("v2")}  # same equation from another copy (not v2: its refit depends on the file's noise)
 DROP = ("N05", "N06", "N11", "N18", "N26")
 SIZE = dict(classic=240, wide=108, autofe=21, linreg=60, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench_clean=54, srbench_noise1=54)
-METHODS = "v2 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
 
 def use(r):
     "why a row is not good ('' = good)"
@@ -49,6 +48,7 @@ def use(r):
     if len(e) in (300, 400): return "equation cut"
     return "" if e else "equation not saved"
 
+METHODS = "v2 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
 RUNS = []  # (priority, row)
 def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equation, exact, status, front=False):
     if suite == "new_forms" and case.startswith(DROP): return
@@ -108,6 +108,41 @@ for _, r in RUNS:
     a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
     if not a or a["secs"] != r["secs"]: continue
     for k in ("right", "nearly", "right_form", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])  # right / nearly / right_form are disjoint; '' = not judged
+# every other cell: grid-mae's own loader (grid_mae.rows(), the source map behind its errors: bl-grid, baselines, main, *_linreg120, srbench ...), only where no good row exists yet
+J0 = G.J; G.J = lambda ref, f: J0("origin/grid-mae" if ref == "HEAD" else ref, f)
+WHERE = {}
+for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split():
+    if "holdout" not in b:
+        for f in sh("git", "ls-tree", "--name-only", b, "results/").split():
+            f = f.split("/")[-1]; WHERE.setdefault(f.replace("_nofront", ""), []).append(b[7:])
+PREF = ("bl-grid", "baselines", "bl-bms", "bl-ref", "main")
+def where(src):
+    if src == "blgrid": return "bl-grid:blgrid"
+    f = "fm_bms_classic.jsonl" if src == "fm_bms" else src
+    if f not in WHERE: return "srbench:" + src
+    return f"{next((b for b in PREF if b in WHERE[f]), WHERE[f][0])}:results/{f}"
+good = {(*r["key"][:3], r["method"]) for _, r in RUNS if not r["use"]}
+ERR = collections.defaultdict(list)
+for r in GM:
+    if r["method"] == "operon": ERR[r["suite"], r["case"], r["seed"], r["src"]].append(r["md5"])
+for x in G.rows():
+    k = (x["suite"], x["case"], x["seed"], x["method"])
+    if x["method"] not in METHODS or k in good: continue
+    e, h = x["expr"], x["md5"]
+    if e == "front":  # Operon: the pick grid-mae scored, found in the front by its md5 (no training data needed)
+        hit = [m for m in x["front"] if md5(m["expr"]) in ERR[x["suite"], x["case"], x["seed"], x["src"]]]
+        if not hit: continue
+        e, h = formula_of(hit[0]), md5(hit[0]["expr"]); x = x | dict(exact=hit[0].get("exact"))
+    cut = len(e) >= x["cap"]
+    if x["x0"] in ("x0", "X0"): e = re.sub(r"\b[xX](\d+)\b", lambda m: f"x{int(m[1]) + 1}", e)  # the CSV counts inputs from x1
+    raw = dict(secs=x["secs"], budget=x["budget"], expr=x["expr"])
+    n = len(RUNS); add(1, where(x["src"]), x["src"], "", x["suite"], x["case"], x["seed"], x["method"], raw, e, x["exact"], x["status"])
+    if len(RUNS) == n: continue
+    r = RUNS[-1][1]; r["md5"] = h
+    if cut and not str(x["status"]).startswith(("timeout", "oom", "nonpositive")): r["use"] = "equation cut"
+    if x["method"] == "operon": r["use"] = "" if r["equation"] else "equation not saved"  # already the fair pick
+    if x["method"] == "pysr" and r["use"] == "no sin/cos": r["use"] = ""  # grid-mae files old runs as pysr_old: these are not
+    if x["method"] == "bms" and not x.get("shift", True): r["equation"] = e
 for _, r in RUNS:  # join the errors (rows made on this branch already carry their own)
     if r["source"].startswith("report:"): continue
     k = (*r["key"], r["md5"]); q = MAE.get((*k, r["mae_src"])) or ANY.get(k)
