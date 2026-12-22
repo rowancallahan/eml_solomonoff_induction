@@ -465,10 +465,10 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
     t_end = time.time() + budget; m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN, t_end=t_end, max_gb=max_gb); b = max(m.cache.values(), key=lambda s: s.lp)
     vs = sorted(set().union(set(range(X.shape[1])) if X.shape[1] <= 12 else set(), *[xvars(e) for t in tr for e in t[-1].trees])); K = len(b.trees)
     m.build(vs=vs, res=[m.now(b)] if b.top == 0 else (), lite=X.shape[1] > 12)  # p <= 12: the full v2 pool, kept by the expanded run
-    for a in dict.fromkeys([b, m.state(b.top, [(e, th) for e, th in b.items() if e[0] == "x"])]) if b.top in m.W else ():  # next to the shallow MAP and next to its linear part (a polynomial can stand in for a deeper term)
+    for a in dict.fromkeys([b, m.state(b.top, [(e, th) for e, th in b.items() if e[0] == "x"])] + [m.state(0, [(("x", j), ()) for j in vs])] * (4 * len(vs) <= min(m.N, 200))) if b.top in m.W else ():  # next to the shallow MAP, its linear part, and a linear term in every input (a polynomial or the exp top can stand in for a deeper term)
         if a.lev == -INF: continue
         R, _, _, _, c, d, _ = m.proj(a.top, a); g = np.nan_to_num(m.pre(a.top, R + c * c / d, len(a.trees) + 1 + m.nE) + m.pri(a.trees)[1][m.tid], nan=-INF); g[[a is not b and shallow(m.pt[j]) or m.pt[j] in b.trees for j in m.tid]] = -INF
-        [m.state(a.top, a.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])]
+        x = max([m.state(a.top, a.items() + [(m.pt[m.tid[i]], m.pth[i])]) for i in np.argsort(-g)[:30] if np.isfinite(g[i])] or [a], key=lambda s: s.lp); a is not b and x.lev > -INF and m.climb(x)
     if 1 - b.top in m.tops: m.state(1 - b.top, b.items())
     for k, e in [(k, e) for k, e in enumerate(b.items()) if e[0][0] == "mul"]: [m.state(b.top, it + [(norm(("mul", e[0], ("x", j))), ())]) for j in vs for it in (b.items(), b.items()[:k] + b.items()[k + 1:])]  # a product root grows by one factor
     lp = lambda S: logsumexp([s.lp for s in S]) if S else -INF; sh = [s for s in m.cache.values() if all(map(shallow, s.trees)) and np.isfinite(s.lp)]; dp = [s for s in m.cache.values() if s not in sh and np.isfinite(s.lp)]

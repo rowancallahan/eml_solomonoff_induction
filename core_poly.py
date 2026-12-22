@@ -52,7 +52,7 @@ def v2(D, B):
     import bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp
     t = time.time(); g, r = U.fit(D["X"], D["y"], D["noise"], seed=D["meta"]["seed"], budget=B); secs = time.time() - t; st = r["st"]; xs = symbols(D["X"]); K = len(st.trees); it = iter(st.v[1 + K:])
     eta = sp.Float(st.v[0]) + sum(sp.Float(b) * BS.sym(e, xs, it) for b, e in zip(st.v[1:], st.trees)); ex = dict(secs=secs, key=U.key(st), rule_noise=r["noise"], roots=[G.show(e) for e in st.trees], size=sum(len(G.nodes(e)) for e in st.trees))
-    for q, z in (("rule", r), ("gen", g)): s, u = z["st"], truth(z["m"], D["M"]); ex |= {f"lp_{q}": s.lp, f"lpr_{q}": s.lpr, f"lp_true_{q}": u.lp, f"lpr_true_{q}": u.lpr, f"empty_{q}": z["m"].state(0, []).lp}
+    for q, z in (("rule", r), ("gen", g)): z["m"].t_end = np.inf; s, u = z["st"], truth(z["m"], D["M"]); ex |= {f"lp_{q}": s.lp, f"lpr_{q}": s.lpr, f"lp_true_{q}": u.lp, f"lpr_true_{q}": u.lpr, f"empty_{q}": z["m"].state(0, []).lp}
     return lambda X: U.pred(st, X), sp.exp(eta) if st.top else eta, ex
 def tree(m):  # cheapest graph of a monomial
     pw = {1: lambda x: x, 2: lambda x: ("sq", x), 3: lambda x: ("cube", x), 4: lambda x: ("sq", ("sq", x))}; f = lambda s: [pw[abs(k)](("x", j)) for j, k in sorted(m.items()) if k * s > 0]
