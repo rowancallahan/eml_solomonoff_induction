@@ -200,8 +200,8 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - The linear gain is confirmed on fresh seeds, the harm on nearly linear laws too. Neither prior is adopted.
 
 ## linear_only=True (patch, not merged)
-`linear_only.patch` against search-additive f67451a, infer.py only; `check_linear_only.py` runs where it is applied. `infer.fast(X, y, linear_only=True)`: normal noise, linear equations only. Prior: size k ~ 1 / ((k + 1)(k + 2)) on 0..p, then a uniform subset, so it sums to 1. k < p: g = N as in the model. k = p is always scored as the all-inputs state (ridge evidence, scale at most unit information), so no equation has two scores (the flaw of arm B). Search: stage 1 of the existing one (greedy path, informed add / delete / swap), no peel, no new sampler.
-- Option off: every scored state, constant and chain bit-identical on 13 data sets (all groups, three noise models).
+`linear_only.patch` against search-additive 77a2a7f, infer.py only (+24 / -7 lines); `check_linear_only.py` runs where it is applied. `infer.fast(X, y, linear_only=True)`: normal noise, linear equations only. Prior: size k ~ 1 / ((k + 1)(k + 2)) on 0..p, then a uniform subset, so it sums to 1. k < p: g = N as in the model. k = p is always scored as the all-inputs state (ridge evidence, scale at most unit information), so no equation has two scores (the flaw of arm B). Search: stage 1 of the existing one (greedy path, informed add / delete / swap), no peel, no new sampler.
+- Option off: every scored state, constant and chain bit-identical on 13 data sets with f67451a and on 10 with 77a2a7f (normal, lognormal and count data). The tables were made on f67451a; on 77a2a7f all 252 linear_only answers are the same.
 - Option on: MAP = enumeration for p <= 9, fast scores = exact, evidence = direct computation; deadlines of 0, .05 and .5 s give a finite answer that carries its prior. Other noise models are refused by an assertion.
 
 132 development sets:
@@ -256,7 +256,7 @@ Linear groups of the frozen test (already seen; error relative to the training m
 
 - **Better than v2 and susieR on both benchmarks, but lasso has lower squared error on the frozen groups** (.387 against .438), all of it from 10-40 terms (.537 against .703). Lasso finds the exact equation in 6 of 120 (linear_only 54) and adds 14 false terms on average.
 - Few terms, p <= N: 14 of 16 exact, v2 and susieR 16.
-- Best sparse score against the SMC of linear.py: equal on 120 of 132, better on 10 (3 of them by less than 1), worse on 2 (700291 by 8.5 nats, no effect; 700621 by 6.3, a miss). No sampler added.
+- Best sparse score against the SMC of linear.py: equal on 120 of 132, better on 10 (8 of them by more than 1 nat), worse on 2 (700291 by 8.5 nats, no effect; 700621 by 6.3, a miss). No sampler added.
 - **Limit: low noise with very few inputs.** The all-inputs state then beats the true sparse equation: p = 3, two true inputs, noise sd .05: 4 of 12; with a near-copy among the inputs 12 of 12, also at p = 6. Not seen at p = 6 or 20 with independent inputs. This follows from the prior as specified; not tuned.
 - Median .9 s, slowest 8.2 s of CPU time on this host.
 
