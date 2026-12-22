@@ -175,6 +175,13 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - Prior mass of the linear class .4 (enumerated); fast scores exact for moves between the linear and the graph class. Off by up to 14 nats for roots that share a subexpression (inherited, proposals only).
 - **Weakness of its prior:** the size prior holds for purely linear equations only. Next to a non-linear root the linear terms pay the old price, so k linear terms alone are 3 (k = 2) to 24 nats (k = 10) cheaper than the same terms plus a root. 36 sets with k = 2, 5, 10 linear terms and one non-linear root (seeds 705,000-705,011, n 200, p 20; `results/core_linear_mixed_dev.jsonl`): root found in 31 with f8b04d6 and in 27 with aad1952, 4 lost and 0 gained (sign test p = .125), mean MSE for k = 2 .020 to .056, for k = 5 .063 to .099, for k = 10 .164 to .162. All 4 lost roots are sin(2x); in each the linear answer scores above the truth, by 1.9 to 7.6 nats, so it is the prior and not the search. The q code prices the linear part next to other roots with the size prior too (`pk`), which avoids this.
 
+### Review of the corrected form, 6e17296 (size prior for the linear part next to a root too)
+- Mixed sets (36): root found in 32 (f8b04d6 31, aad1952 27), mean MSE .082 (.082, .106). By k = 2 / 5 / 10: 10 / 11 / 11 roots, MSE .056 / .083 / .106; f8b04d6 12 / 11 / 8 and .020 / .063 / .164. The two sets still lost at k = 2 are near-ties (the truth is .5 and 1.2 nats behind).
+- Price: false extra plain terms, 5 in the 11 sets with k = 5 where both find the root and 2 in the 8 with k = 10; f8b04d6 has none.
+- 132 linear sets: MSE / v2 .732 [.57, .88] (aad1952 .715), exact 67, empty 34. Two answers changed, both now with a spurious non-linear root on a linear truth (700240, 700330), as f8b04d6 has too.
+- Prior mass at most 1.024 before their constant 1.115, so below 1 with it. Fast scores exact for linear, mixed and crossing moves.
+- Correction: next to another root the q code (ee94280) charges ONE linear term log(2p / (p + 1)) nats more than v2 (0 at p = 1, .69 for large p), not the same price. 6e17296 keeps v2's price up to the constant -.11.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
