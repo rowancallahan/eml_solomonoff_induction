@@ -216,6 +216,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench1 | pysr_600 | 48 of 54 | 29 | 29 | 0 | 21 |
+| srbench1 | pysr | 54 of 54 | 30 | 31 | 0 | 21 |
 | wide | pysr | 108 of 108 | 75 | 70 | 93 | 96 |
 
 - The length rule is not always better: on wide it loses 2 rows that the default gets right. So "already exact, no front" must not be counted as exact for `pysr_pick`.
