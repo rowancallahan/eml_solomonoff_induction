@@ -1,0 +1,24 @@
+diff --git a/breadth_base.py b/breadth_base.py
+index 9ff4424..247dfc7 100644
+--- a/breadth_base.py
++++ b/breadth_base.py
+@@ -19,5 +19,5 @@ def _bms(X, y, m, T):  # as rand_base.bms
+     import pandas as pd, sympy as sp; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
+     p = X.shape[1]; c = V(p); A = available_priors(d + "/Prior"); nv = min((a[0] for a in A if a[0] >= p), default=39); pr = max((a for a in A if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1]); n = min(pr[1], 10)
+     b = BMS(pd.DataFrame(X, columns=c), pd.Series(y), variables=c, npar=n, prior_par=pr[3], seed=m["seed"], quiet=True); b.sample(max_time=int(T), quiet=True); t = b.mdl_model; pv = list(t.par_values.values())[0]
+-    loc = dict(zip(c, sp.symbols(c, positive=True))) | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=sp.gamma); return str(sp.sympify(t.pr(show_pow=True), locals=loc)), {}
++    loc = dict(zip(c, sp.symbols(c, positive=True))) | {k: sp.Float(v) for k, v in pv.items()} | dict(pow2=lambda a: a ** 2, pow3=lambda a: a ** 3, fac=lambda a: sp.gamma(a + 1)); return str(sp.sympify(t.pr(show_pow=True), locals=loc)), {}
+ RUN = dict(pysr=_pysr, pysr_pois=lambda X, y, m, T: _pysr(X, y, m, T, True), operon=_operon, bms=_bms)
+diff --git a/breadth_run.py b/breadth_run.py
+index 81ccc0c..2d7f8c6 100644
+--- a/breadth_run.py
++++ b/breadth_run.py
+@@ -12,7 +12,7 @@ import breadth_eqs as E
+ REF, CAL = {104: 35.0, 109: 20.3, 111: 24.4, 112: 20.7}, os.environ.get("CAL_DIR", "../cal")
+ def err(mu, f): mu = np.asarray(mu, float); ok = np.isfinite(mu).all(); return (float(np.mean((mu - f) ** 2) / np.var(f)), float(np.mean(np.abs(mu - f)) / np.mean(np.abs(f - f.mean())))) if ok else (None, None)
+ def measures(expr, p, Xi, fi, Xe, fe):  # any method: the stored equation on the held-out points
+-    import sympy as sp; xs = sp.symbols(f"x1:{p + 1}"); e = sp.sympify(expr, locals={v.name: v for v in xs} | dict(square=lambda a: a ** 2)); g = sp.lambdify(xs, e, "numpy"); ev = lambda Z: np.broadcast_to(np.asarray(g(*Z.T), float), len(Z))
++    import sympy as sp; xs = sp.symbols(f"x1:{p + 1}"); e = sp.sympify(expr, locals={v.name: v for v in xs} | dict(square=lambda a: a ** 2)); import scipy.special; g = sp.lambdify(xs, e, [{"gamma": scipy.special.gamma}, "numpy"]); ev = lambda Z: np.broadcast_to(np.asarray(g(*Z.T), float), len(Z))
+     with np.errstate(all="ignore"): (si, ai), (se, ae) = err(ev(Xi), fi), err(ev(Xe), fe)
+     return dict(rse_in=si, rae_in=ai, rse_ex=se, rae_ex=ae, length=sum(1 for _ in sp.preorder_traversal(e)))
+ def one(method, i, s, T):
