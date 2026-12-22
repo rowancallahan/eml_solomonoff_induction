@@ -9,7 +9,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_N
 import sys, json, time, types, signal, resource, itertools, subprocess, tempfile, multiprocessing.pool, numpy as np, sympy as sp
 MEM, CHECK = 8 * 2 ** 30, 300
 FACTOR = json.loads(open("results/grid_host_grid-sisso.jsonl").readline())["factor"]  # this host / reference host
-SETTINGS = dict(sindy=(3, 2, 1), autofeat=(2, 1, 0), sissopp=(None,))  # polynomial degree / feateng_steps: the next one on oom or timeout
+SETTINGS = dict(sindy=(3, 2, 1), autofeat=(2, 1, 0), sissopp=(2, 1, 0))  # polynomial degree / feateng_steps / max_rung: the next one on oom or timeout
 budget = lambda suite: 600 if suite.startswith("srbench") else 120
 
 def keys(suite):
@@ -104,9 +104,9 @@ def fitter(pkg, X, y, setting):  # sindy, autofeat: imports happen here, before 
         assert np.allclose(a, b, rtol=1e-4, atol=1e-4 * np.abs(b).max()), "expression != fitted model"; return e
     return f
 
-def sisso(X, y, mode):  # sisso_dims.py under the conda env
+def sisso(X, y, mode, rung):  # sisso_dims.py under the conda env
     d = tempfile.mkdtemp(); np.save(f"{d}/X.npy", X); np.save(f"{d}/y.npy", y)
-    out = subprocess.run([os.path.expanduser("~/miniconda/envs/ref/bin/python"), "sisso_dims.py", f"{d}/X.npy", f"{d}/y.npy", mode], check=True, stdout=subprocess.PIPE, text=True).stdout
+    out = subprocess.run([os.path.expanduser("~/miniconda/envs/ref/bin/python"), "sisso_dims.py", f"{d}/X.npy", f"{d}/y.npy", mode, str(rung)], check=True, stdout=subprocess.PIPE, text=True).stdout
     return json.loads([l for l in out.splitlines() if l.startswith("OUT ")][-1][4:])
 
 def one_se(mse):  # mse[fold][dim] -> smallest dimension (1..3) with mean <= min mean + 1 SE of the minimum over the folds
@@ -119,14 +119,15 @@ def one(pkg, suite, case, seed, setting):
     resource.setrlimit(resource.RLIMIT_AS, (MEM, MEM))
     X, y, check, Xh, fh = data(suite, case, seed); set_syms(X)
     if "rand_base" in sys.modules: sys.modules["rand_base"].SYM = lambda p: XS  # rand_base.score
-    fit = (lambda: sisso(X, y, "fit")) if pkg == "sissopp" else fitter(pkg, X, y, setting)
+    rung = 2 if setting is None else setting
+    fit = (lambda: sisso(X, y, "fit", rung)) if pkg == "sissopp" else fitter(pkg, X, y, setting)
     limit = int(round(budget(suite) * FACTOR))
     signal.alarm(limit); t = time.time(); r = fit(); raw = time.time() - t; signal.alarm(0)  # SIGALRM default action: the process dies
     emit("ROW", dict(secs_raw=round(raw, 2), secs=round(raw / FACTOR, 2)))
     if pkg == "sissopp":
         dims = [dict(dim=i + 1, **d) for i, d in enumerate(r)]; bic = min(dims, key=lambda d: d["bic"])
         emit("ROW", dict(dims=dims, expr_bic=bic["expr"], dim_bic=bic["dim"]))
-        signal.alarm(5 * limit); t = time.time(); mse = sisso(X, y, "cv"); emit("ROW", dict(secs_cv=round((time.time() - t) / FACTOR, 2))); signal.alarm(0)
+        signal.alarm(5 * limit); t = time.time(); mse = sisso(X, y, "cv", rung); emit("ROW", dict(secs_cv=round((time.time() - t) / FACTOR, 2))); signal.alarm(0)
         for d in dims: d["fold_mse"] = [f[d["dim"] - 1] for f in mse]
         k = one_se(mse); emit("ROW", dict(dims=dims, dim=k))
         e, ebic = parse(dims[k - 1]["expr"]), parse(bic["expr"])
@@ -160,7 +161,7 @@ def attempt(pkg, suite, case, seed, setting):
 def job(pkg, suite, case, seed):
     for setting in SETTINGS[pkg]:
         r = attempt(pkg, suite, case, seed, setting)
-        if pkg == "sissopp" or r["status"] not in ("oom", "timeout"): break
+        if r["status"] not in ("oom", "timeout"): break
     return r
 
 path = lambda pkg, suite, tag="": f"results/grid_{pkg}_{suite}{tag}.jsonl"
@@ -178,9 +179,10 @@ def report(pkg, suite):
     print(pkg, suite, f"exact {sum(r['exact'] for r in R)}/{len(R)}", dict(collections.Counter(r["status"] for r in R)), "median secs", np.median([r["secs"] for r in R if r["secs"] is not None] or [np.nan]),
           *([f"BIC pick exact {sum(r.get('exact_bic', False) for r in R)}"] if pkg == "sissopp" else []))
 
-def redo(pkg, suite, which):  # which = fail (rows that ended in oom / timeout) | cut (equation cut at 400 characters or not stored). Old file -> *_fixedlib.jsonl
+def redo(pkg, suite, which):  # which = fail (rows that ended in oom / timeout) | cut (equation cut at 400 characters or not stored). Old file -> *_fixedlib.jsonl (sissopp: *_rung2.jsonl)
     import shutil
-    out, old = path(pkg, suite), path(pkg, suite, "_fixedlib")
+    out, old = path(pkg, suite), path(pkg, suite, "_rung2" if pkg == "sissopp" else "_fixedlib")
+    if pkg == "sissopp": SETTINGS[pkg] = (1, 0)  # the rows redone here already ran out at rung 2, same limits
     if not os.path.exists(old): shutil.copy(out, old)
     bad = (lambda r: r["status"] in ("oom", "timeout") and ("setting" not in r or r["setting"] != SETTINGS[pkg][-1])) if which == "fail" else (lambda r: r["status"] == "check_timeout" or len(r["expr"] or "") == 400)
     R = load(out); keep = [r for r in R if not bad(r)]; gone = {(r["case"], r["seed"]): r for r in R if bad(r)}
