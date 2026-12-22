@@ -80,6 +80,12 @@ The error results, combined against each package:
 - **wide**: ahead of Operon. In-range BMS is closer on 41 runs against 18, but the averages are level.
 - **linreg**: far ahead of PySR and BMS (20 of 60 BMS runs fail on memory), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
 
+**SRBench, 54 problems, seed 0** (120 reference seconds, combined from additive-regress 2862291; full-precision `constants` with `key`, each row reproduces the runner's own R2). SRBench's own strict check, clean / 1% noise: combined 31 / 11, PySR default 36 / 26; it rounds constants to 3 decimals, so a right formula with unrounded constants fails it. The audit grades the same formulas separately (33 / 28 for combined).
+- **PySR is ahead on clean data in extrapolation**: combined +.063 [.001, .131] against the default pick, +.045 [-.025, .121] against `pysr_pick`; it is closer on 16 to 17 runs against 7. In-range +.006 and +.007, not clear.
+- With 1% noise level with both picks (in-range +.002 and -.014, extrapolation +.018 and +.015, no interval excludes 0).
+- Ahead of BMS on both, in-range and in extrapolation. Operon has only old rows there (`operon_old`).
+- Bad runs of combined on clean data: feynman_I_44_4 (extrapolation error 2e6), II_6_15b (not finite), shearflow1, I_12_11.
+
 **What limits these comparisons**
 - Averages are capped at 1 and are moved by few bad runs; the counts of closer runs often point the other way. Both are in the pairs table.
 - Columns ending in `_old` are rows replaced by reruns. `_raw120` sources had 120 s of wall time on slower hosts. The source and budget of each cell are listed at the end of the tables file.

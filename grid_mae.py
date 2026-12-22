@@ -36,7 +36,7 @@ def data(suite, case, seed):
     fe = f(Xe); k = np.isfinite(fe); assert k.all() or suite.startswith('srbench'), (suite, case); return X, y, [(Xi, fi), (Xe[k], fe[k]) if k.sum() >= 200 else None]
 
 # ---------------------------------------------------------------- stored rows -> suite, case, seed, method, expr, status, src, exact, cap, x0 (name of the first input), check
-OWN = dict(v2new=["origin/additive-regress"], combined=["origin/search-additive", "origin/noise"])  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
+OWN = dict(v2new=["origin/additive-regress"], combined=["origin/search-additive", "origin/noise", "origin/additive-regress"])  # later versions of our method: files grid_NAME_SUITE.jsonl of these branches, constants stored
 OLD = dict(pysr="pysr_old", operon="operon_old")
 import srbench as SB; SUB = set(SB.SUBSET); assert len(SUB) == 54
 def rows():
@@ -50,9 +50,10 @@ def rows():
     for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in sorted(F.items(), key=lambda t: "_nofront" not in t[0])):  # copies on several branches: the latest commit. _nofront = first pass, read first so that reruns replace it
         for r in Q:
             if "target" in r and "case" not in r: r |= dict(case=f"{r['target']}|{r['noise']}", exact=r["recovered"])  # classic gplearn on bl-grid
+            if "problem" in r and r["method"] == "combined": r |= dict(suite={0.: "srbench0", .01: "srbench1"}[r["noise"]], case=r["problem"], expr=r["equation"], exact=bool(r["solved"]))  # SRBench rows of the combined version; exact = SRBench's own check, constants from `constants`
             if "regime" in r: r |= dict(suite="linreg", case=r["regime"], expr=r.get("expr") or "", exact=r["status"] == "ok" and r["tp"] == r["k"] and r["fp"] == 0 and r["n_other_terms"] == 0 and r["interaction"] is not False, fac_fixed=True)  # BMS linreg on bl-grid; exact = exactly the true roots
             v2 = r["method"] in ("v2", *OWN); s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
-            if r["method"] in OWN and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r["maxerr"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex")))
+            if r["method"] in OWN and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r.get("maxerr"), v=r["constants"], own=(r["mae_in"], r.get("mae_ex")) if "mae_in" in r else None, r2=r.get("r2_clean"))
             elif v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
             m = r["method"]
             if m == "pysr" and s in OLDS and "trig" not in b: m = "pysr_old"  # reruns with sin / cos: grid-trig-pysr-a / -b only
