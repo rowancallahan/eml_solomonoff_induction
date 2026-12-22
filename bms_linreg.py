@@ -25,5 +25,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "one": one(sys.argv[2], int(sys.argv[3])); sys.exit()
     import bench_linreg as L; os.environ.setdefault("BMS_DIR", "/tmp/claude-0/s/641783059367/scratchpad/ext/bms_orig"); assert os.path.isdir(os.environ["BMS_DIR"])
     done = {(r["regime"], r["seed"]) for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set()
-    with ThreadPool(4) as P, open(OUT, "a") as f:
-        for r in P.imap_unordered(go, [(g, s) for g in L.REGIMES for s in range(5) if (g, s) not in done]): f.write(json.dumps(r) + "\n"); f.flush()
+    with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(OUT, "a") as f:  # NPROC < 4 where 4 BMS fits at p >= 500 exceed memory
+        for r in P.imap_unordered(go, [(g, s) for g in L.REGIMES for s in range(5) if (g, s) not in done and g in os.environ.get("REGS", g).split(",")]): f.write(json.dumps(r) + "\n"); f.flush()
