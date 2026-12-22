@@ -23,7 +23,7 @@
 | linear | pysr_600_pick | 34 | 18 | 14 | 19 | 14 | 15 | 7:3 | 0.34 | level |
 | linear | operon_600 | 34 | 18 | 11 | 24 | 12 | 15 | 9:2 | 0.065 | level |
 | linear | bms_600 | 34 | 18 | 11 | - | 10 | 15 | 7:0 | 0.016 | ahead |
-| all so far | pysr_600 | 87 | 52 | 23 | 54 | 25 | 41 | 31:2 | 0 | ahead |
-| all so far | pysr_600_pick | 87 | 52 | 30 | 54 | 31 | 41 | 25:3 | 3e-05 | ahead |
-| all so far | operon_600 | 53 | 33 | 13 | 37 | 16 | 25 | 22:2 | 4e-05 | ahead |
+| all so far | pysr_600 | 93 | 53 | 23 | 54 | 25 | 41 | 32:2 | 0 | ahead |
+| all so far | pysr_600_pick | 93 | 53 | 30 | 54 | 31 | 41 | 26:3 | 2e-05 | ahead |
+| all so far | operon_600 | 59 | 36 | 16 | 41 | 19 | 28 | 23:3 | 9e-05 | ahead |
 | all so far | bms_600 | 102 | 54 | 36 | - | 32 | 42 | 22:4 | 0.00053 | ahead |
