@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 101 of 102 | 23 | 30 | 54 | 40 |
+| random | pysr_600 | 102 of 102 | 23 | 30 | 54 | 40 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
@@ -306,7 +306,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
 
 ## Random at 600 s
-`audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. PySR lin_odd has no fronts yet, so only its default pick is judged there. v2 was never run at 600 s on this suite; its column had up to 300 s.
+`audit/random600.txt` (refreshed with every cycle): PySR, Operon and BMS at 600 reference seconds against `combined` at 120 s on the same draws, by family. The unit is the draw. PySR and BMS cover all 102 draws, Operon still lacks periodic. PySR final: default 23, pysr_pick 30, `combined` 54 (33:2 and 27:3). Without mult_log and periodic, the two families with the largest gaps, 17:2 and 12:3. v2 was never run at 600 s on this suite; its column had up to 300 s.
 
 ## SRBench at 120 s: combined (d0c08b9)
 54 problems per level, one seed, unit = problem. Wins:losses are combined's.
@@ -358,7 +358,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
-| random (65 of 102) | operon_600 | 16 | 15 |
+| random (90 of 102) | operon_600 | 19 | 18 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
 

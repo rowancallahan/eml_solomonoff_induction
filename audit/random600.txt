@@ -12,9 +12,13 @@
 | mult_log | pysr_600_pick | 17 | 14 | 4 | 15 | 5 | 9 | 10:0 | 0.0019 | ahead |
 | mult_log | operon_600 | 17 | 14 | 2 | 12 | 4 | 9 | 12:0 | 0.00049 | ahead |
 | mult_log | bms_600 | 17 | 14 | 14 | - | 14 | 9 | 2:2 | 1 | level |
+| rational | pysr_600 | 17 | 2 | 0 | 0 | 0 | 1 | 2:0 | 0.5 | level |
+| rational | pysr_600_pick | 17 | 2 | 0 | 0 | 0 | 1 | 2:0 | 0.5 | level |
+| rational | operon_600 | 17 | 2 | 0 | 0 | 0 | 1 | 2:0 | 0.5 | level |
 | rational | bms_600 | 17 | 2 | 3 | - | 2 | 1 | 0:1 | 1 | level |
 | law | pysr_600 | 17 | 9 | 3 | 11 | 4 | 8 | 6:0 | 0.031 | ahead |
 | law | pysr_600_pick | 17 | 9 | 6 | 11 | 6 | 8 | 3:0 | 0.25 | level |
+| law | operon_600 | 17 | 9 | 4 | 11 | 4 | 8 | 6:1 | 0.12 | level |
 | law | bms_600 | 17 | 9 | 7 | - | 6 | 8 | 3:1 | 0.62 | level |
 | periodic | pysr_600 | 17 | 11 | 4 | 9 | 4 | 9 | 7:0 | 0.016 | ahead |
 | periodic | pysr_600_pick | 17 | 11 | 6 | 9 | 6 | 9 | 5:0 | 0.062 | level |
@@ -23,7 +27,7 @@
 | linear | pysr_600_pick | 34 | 18 | 14 | 19 | 14 | 15 | 7:3 | 0.34 | level |
 | linear | operon_600 | 34 | 18 | 11 | 24 | 12 | 15 | 9:2 | 0.065 | level |
 | linear | bms_600 | 34 | 18 | 11 | - | 10 | 15 | 7:0 | 0.016 | ahead |
-| all so far | pysr_600 | 101 | 54 | 23 | 54 | 25 | 42 | 33:2 | 0 | ahead |
-| all so far | pysr_600_pick | 101 | 54 | 30 | 54 | 31 | 42 | 27:3 | 1e-05 | ahead |
-| all so far | operon_600 | 65 | 38 | 16 | 45 | 19 | 29 | 25:3 | 3e-05 | ahead |
+| all so far | pysr_600 | 102 | 54 | 23 | 54 | 25 | 42 | 33:2 | 0 | ahead |
+| all so far | pysr_600_pick | 102 | 54 | 30 | 54 | 31 | 42 | 27:3 | 1e-05 | ahead |
+| all so far | operon_600 | 90 | 48 | 19 | 52 | 22 | 36 | 32:3 | 0 | ahead |
 | all so far | bms_600 | 102 | 54 | 36 | - | 32 | 42 | 22:4 | 0.00053 | ahead |

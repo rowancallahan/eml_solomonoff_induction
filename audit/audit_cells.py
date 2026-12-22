@@ -106,7 +106,7 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
             if m == "pysr" and (r.get("front") or "front" in r and r["exact"]): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front; front null + exact: the default pick is ASSUMED to be the length pick too
     yield from linrows(); yield from srbrows()
     U = {}  # random at 600 reference seconds, several hosts: a row with its front beats one without
-    for b, f in (("random-600", "grid_pysr_random600"), ("grid-trig-pysr-b", "random600_pysr"), ("random-600", "grid_operon_random600"), ("grid-bms-c", "grid_bms_random600"), ("random-600-b", "grid_pysr_random600_b"), ("grid-v2-classic", "grid_pysr_random600_c")):
+    for b, f in (("random-600", "grid_pysr_random600"), ("grid-trig-pysr-b", "random600_pysr"), ("grid-trig-pysr-b", "random600_operon"), ("random-600", "grid_operon_random600"), ("grid-bms-c", "grid_bms_random600"), ("random-600-b", "grid_pysr_random600_b"), ("grid-v2-classic", "grid_pysr_random600_c")):
         for r in show(b, f):
             k = r["method"], r["case"], r["seed"]
             if k not in U or r.get("front") and not U[k][0].get("front"): U[k] = r, f"{b}:{f}"
