@@ -98,6 +98,28 @@ Merged mass at g = N against merged mass + Zellner-Siow used only to rescore (se
 - Both arms are over-confident on fresh draws: the top bin reports 0.98 and recovers 0.76 (0.57 on rand_classic, n = 7). That is a property of the g = N model, not of this trial.
 - 9-10 crashes per arm are all p >= 50: the `deep` move's table exceeds the 4.5 GB cap. 21-23 timeouts at 300 s. Two draws changed status between arms (load, not the model).
 
+## Confident misses on the fresh draws (saved rows of the merged arm, no refits)
+
+13 of the 47 finished draws with mass > 0.9 are not strict recoveries.
+
+| cause | count | draws |
+|---|---|---|
+| noise misspecified (hetero1 5, t3 3, hetero-f 2, nb2 1), MAP numerically wrong | 10 | classic 61008, 61009, 61016, 61019, 61049; rand 1023, 1050, 1051, 1052, 1093 |
+| noise misspecified, scorer miss (numeric within 1%, not strict) | 1 | rand 1072: `ln(x2)` in place of a Hill term |
+| noise well specified, MAP numerically wrong | 2 | rand 1017 (normal, N = 50, p = 50, Hill term dropped); classic 61037 (Poisson, kinetic law) |
+
+- 11 of 13 have misspecified noise. In 7 of the 13 the MAP is the truth with a weak nonlinear term dropped or replaced by nothing (61009, 61019, 61049, 1051, 1052, 1017, 1093 is the empty model).
+- **Search miss against score loss cannot be separated from the rows**: they hold the MAP's log posterior but not the truth's. That needs the truth scored on each of the 13 draws (one fit each, no search).
+- Calibration by noise specification (MAP mass against strict):
+
+| | n | recovered | Brier | ECE | top two bins |
+|---|---|---|---|---|---|
+| well specified (normal, lognormal, Poisson) | 56 | 39 | 0.167 | 0.100 | 0.90 -> 0.85 (13), 0.98 -> 0.94 (16) |
+| misspecified (hetero, t3, nb, gamma) | 72 | 27 | 0.308 | 0.306 | 0.90 -> 0.53 (19), 0.98 -> 0.54 (13) |
+| all | 128 | 66 | 0.246 | 0.199 | 0.90 -> 0.66 (32), 0.98 -> 0.76 (29) |
+
+- Well specified against numeric recovery: Brier 0.163, ECE 0.056. The over-confidence on fresh draws is mostly a noise-model problem; the 0.5 bin is still poor when well specified (0.52 -> 0.25, n = 12).
+
 ## Surrogate loop of the all-in version (run first)
 
 sanity 79/80 (above); 60 classic runs (SHARD 0-3 of 16): 58 vs 58; 40 random-truth DEV draws (`bench_rand.py` from branch `rand-bench`, seeds 0-33, 35-39, 41, 300 s and 4.5 GB per draw): strict 12 vs 12, numeric 21 vs 19, timeouts 6 vs 10, median extrapolation R2 0.979 vs 0.970 on the 30 draws both finished. Rows: `results/zs_surr_*.jsonl`.
