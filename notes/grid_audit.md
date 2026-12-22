@@ -271,6 +271,12 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 **Incomplete columns that could change a row:** classic operon: 105 of 117, v2 on the same cases 109.
 
 
+## Right only in a limit (open: no grade changed yet)
+The refit in the grader can push a constant to an extreme, where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth. `audit/limit_guard.py`, `results/audit_limit_guard.jsonl`; linreg is not included.
+- Guard as first proposed (the refit moves no constant by more than a factor 10 or through 0): 28 rows fail. 15 of them ARE the truth's form: a scale only wandered between two constants, as in `x1*(6.63*x2/x3**2 + 16.26)` for gravity.
+- Same intent, tested directly (does a match exist with every constant within a factor 10 and with its sign?): 13 rows fail: Operon 10, PySR's second pick 1, BMS 1, gplearn 1, our versions 0. The wrongly caught rows refit to 1e-14 or better, the 13 stay at 2e-6 or worse.
+- The grades had been declared final, and every flip hits a rival, so this needs a decision, not a silent change.
+
 ## Is a lead real?
 `results/audit_leads.jsonl` (`audit/leads.py`), all rivals. Rule fixed before the first run, the same for every suite and not to be changed: the law is the independent unit, not the seed. Right answers: exact sign-flip test over laws, ahead / behind if p < 0.05. Squared error (capped at 1): 95% bootstrap interval over laws. Otherwise "level"; "unknown" if equations cut in storage could change the verdict.
 **Our one column is `combined`, on every suite.** Decided before its classic, wide, new_forms and poisson rows existed; v2 and v2_new are history. A later version replaces it on all suites or on none. fair_term is shown as "tuned on this suite". A fair test is drafted in notes/new_law_test_plan.md.
