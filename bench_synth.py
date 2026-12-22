@@ -9,10 +9,10 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
-HERE = os.path.dirname(os.path.abspath(__file__)); GR = dict(classic=(0, 60), rand=(1000, 60), wide=(2000, 60), nested=(3000, 20))
+HERE = os.path.dirname(os.path.abspath(__file__)); GR = dict(classic=(0, 60), rand=(1000, 60), wide=(2000, 60), nested=(3000, 20), long=(4000, 40))
 UN = {"ln": np.log, "exp(-)": lambda x: np.exp(-x), "inv": lambda x: 1 / x, "sq": np.square, "sqrt": np.sqrt, "x/(1+x)": lambda x: x / (1 + x), "sin2": lambda x: np.sin(2 * x)}
 H = {"sqrt": np.sqrt, "inv": lambda g: 1 / g, "ln": np.log, "sq": np.square, "exp(-)": lambda g: np.exp(-g)}
-def finish(rng, f, X, Xt, Xe, snr, truth, meta): F = f(X); y = F + F.std() / snr * rng.standard_normal(len(X)); assert np.isfinite(y).all(); return dict(X=X, y=y, Xt=Xt, Xe=Xe, ft=f(Xt), fe=f(Xe), truth=truth, noise="normal", lim=None, meta=dict(meta, N=len(X), p=X.shape[1], snr=int(snr)))
+def finish(rng, f, X, Xt, Xe, snr, truth, meta): F = f(X); y = F + F.std() / snr * rng.standard_normal(len(X)); assert np.isfinite(y).all(); return dict(X=X, y=y, Xt=Xt, Xe=Xe, ft=f(Xt), fe=f(Xe), truth=truth, noise="normal", lim=None, meta=dict(meta, N=len(X), p=X.shape[1], snr=float(snr)))
 def wide(seed):
     import bench_classic as BC
     rng = np.random.default_rng([seed, 5]); p, N, snr, kind = int(rng.choice((100, 500, 1000))), int(rng.choice((50, 100, 200))), rng.choice((2, 5, 10)), ("lin", "pair", "one", "law")[seed % 4]; J = rng.permutation(p); co = lambda k: rng.choice([-1, 1], k) * rng.uniform(.5, 2, k)
@@ -29,8 +29,14 @@ def nested(seed):
     rng = np.random.default_rng([seed, 6]); k = int(rng.integers(2, 5)); p = k + int(rng.integers(0, 4)); N, snr, h = int(rng.choice((100, 300, 1000))), rng.choice((5, 10, 20)), str(rng.choice(list(H))); J = rng.permutation(p)[:k]; a = rng.choice([-1, 1, 1, 2, 2, 3], k); c = rng.uniform(.5, 2, k) * (.3 if h == "exp(-)" else 1); pr = bool(rng.random() < .4); b, s0 = rng.choice([-1, 1]) * rng.uniform(1, 4), rng.uniform(-2, 2) * (rng.random() < .5)
     T = lambda X: (X[:, J] ** a * c) * (np.where(np.arange(k) == 0, X[:, J[1]][:, None], 1) if pr else 1); f = lambda X: s0 + b * H[h](T(X).sum(1)); s = f"{s0:.3g} + {b:.3g}*{h}(" + " + ".join(f"{c[i]:.3g}*x{J[i] + 1}^{a[i]}" + (f"*x{J[1] + 1}" if pr and i == 0 else "") for i in range(k)) + ")"
     U = lambda n, lo, hi: rng.uniform(lo, hi, (n, p)); return finish(rng, f, U(N, .5, 3), U(1000, .5, 3), U(1000, 3, 4), snr, s, dict(group="nested", kind=h, seed=seed, k=k))
+def long(seed):  # development only (+4000): b1 (product of 4-5 factors, one of them a function or a ratio of sums) + b2 (another product of 2-3), noise 0 (even seeds) or 1% (odd)
+    rng = np.random.default_rng([seed, 7]); p, N = int(rng.integers(4, 9)), int(rng.choice((200, 1000))); J = rng.permutation(p); k = int(rng.integers(3, 5)) if p > 4 else 3; a = rng.choice([1, 1, 1, -1, 2], k); x = J[k % p]; y, z = J[0], J[(k + 1) % p]; kind = str(rng.choice(["sin", "cos", "exp(-)", "ln1", "ratio"])); b = rng.uniform(.5, 3, 2) * rng.choice([-1, 1], 2); K = rng.permutation(p)[:rng.integers(2, 4)]
+    g = {"sin": lambda X: np.sin(X[:, x]), "cos": lambda X: np.cos(X[:, x]), "exp(-)": lambda X: np.exp(-X[:, x]), "ln1": lambda X: np.log(1 + X[:, x]), "ratio": lambda X: (X[:, x] + X[:, y]) / (X[:, z] + X[:, y])}[kind]
+    f = lambda X: b[0] * (X[:, J[:k]] ** a).prod(1) * g(X) + b[1] * X[:, K].prod(1); s = f"{b[0]:.3g}*" + "*".join(f"x{j + 1}^{e}" for j, e in zip(J, a)) + f"*{kind}(x{x + 1}{f',x{y + 1},x{z + 1}' if kind == 'ratio' else ''}) + {b[1]:.3g}*" + "*".join(f"x{j + 1}" for j in K); U = lambda n, lo, hi: rng.uniform(lo, hi, (n, p))
+    return finish(rng, f, U(N, .5, 3), U(1000, .5, 3), U(1000, 3, 4), 100 if seed % 2 else 1e12, s, dict(group="long", kind=kind, seed=seed))
 def data(seed):
-    o = seed % 10000
+    o = seed % 10000; assert o < 4000 or seed < 760000
+    if o >= 4000: return long(seed)
     if o >= 2000: return (wide if o < 3000 else nested)(seed)
     import bench_rand as BR; D = (BR.rand_classic if o < 1000 else BR.sim_rand)(seed); D["noise"] = BR.FIT[D["meta"]["noise_family"]]; D["lim"] = (lambda top: BR.nroots(D["terms"], top)) if D["meta"]["fam"] != "law" else None; D["meta"] |= dict(group="classic" if o < 1000 else "rand", kind=D["meta"]["fam"]); return D
 def one(seed, B):
@@ -48,7 +54,7 @@ def run(arm, name, off, groups, n, F=1.43):
 def report(a, b):
     A, B = ({r["seed"]: r for r in map(json.loads, open(f"{HERE}/results/synth_{n}.jsonl"))} for n in (a, b)); S = sorted(A.keys() & B.keys()); m = lambda R, S, k: float(np.mean([R[s][k] for s in S]))
     print(f"| group | n | right {a} / {b} | gained, lost | numeric | MSE in | MSE ex | MAE in | MAE ex | size | median s |\n|" + "---|" * 11)
-    for g in ("classic", "rand", "wide", "nested", "all"):
+    for g in ("classic", "rand", "wide", "nested", "long", "all"):
         T = [s for s in S if g in ("all", A[s]["group"])]
         if T: print(f"| {g} | {len(T)} | {sum(A[s]['right'] for s in T)} / {sum(B[s]['right'] for s in T)} | +{sum(B[s]['right'] > A[s]['right'] for s in T)} -{sum(B[s]['right'] < A[s]['right'] for s in T)} | {sum(A[s]['numeric'] for s in T)} / {sum(B[s]['numeric'] for s in T)} | " + " | ".join(f"{m(A, T, k):.4f} / {m(B, T, k):.4f}" for k in ("mse_in", "mse_ex", "mae_in", "mae_ex")) + f" | {m(A, T, 'size'):.1f} / {m(B, T, 'size'):.1f} | {np.median([A[s]['secs'] for s in T]):.0f} / {np.median([B[s]['secs'] for s in T]):.0f} |")
 if __name__ == "__main__":
