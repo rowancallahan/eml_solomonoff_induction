@@ -39,6 +39,8 @@ One condition changed at a time (original constants, 40 laws, 5% noise, N = 300,
 | N = 50 | 24 | 10 | 0 |
 | 7 distractors | 32 (1 timeout) | 3 | 1 |
 | sd(f)/sd(noise) = 10 | 35 | 0 | 1 |
+| lognormal noise, 5% (38 laws with f > 0, base 32/38) | 34 of 38 | 0 | 2 |
+| Poisson noise, mean count 400 (same 38 laws) | 31 of 38 | 2 | 1 |
 
 (a) Not a random sample of the suite: the run was cut short, and the rest of the queue kept only laws whose constants the jitter really changes. (b) 13 laws x 2 noise levels x 3 seeds, constants x exp(U(-.7, .7)). Losses: logistic 2, allometric 2 (both with exponent .99, almost a straight line), Haldane 1, competitive 1, Hill n = 3 1. Monod, Hill n = 2, Michaelis-Menten 18/18.
 
@@ -49,7 +51,7 @@ One condition changed at a time (original constants, 40 laws, 5% noise, N = 300,
 - 88% describes isolated laws at N = 300 and low noise, nothing wider.
 - Only constants and conditions were varied. The 40 laws themselves, and any tuning of the grammar and prior on them, are the same in every cell.
 
-90% intervals of the one-at-a-time differences in points, resampling laws: + 1.5 x1 -58 [-70, -45], SNR 2 -38 [-50, -25], N = 50 -25 [-38, -15], distractors -5 [-13, 3], SNR 10 +3 [0, 8].
+90% intervals of the one-at-a-time differences in points, resampling laws: + 1.5 x1 -58 [-70, -45], SNR 2 -38 [-50, -25], N = 50 -25 [-38, -15], distractors -5 [-13, 3], SNR 10 +3 [0, 8], lognormal +5 [0, 11], Poisson -3 [-11, 5]. Noise type does not matter here as long as v2 is told the right family.
 
 ## 1b. New function forms, classic conditions
 The direct overfitting test. `new_forms.py`: 35 forms not in the classic list, committed (e9f604a) before any run. 40 were written; the parent session compared them with the holdout formulas and dropped 5 (one matches in form, four share a name). Their rows are removed; they remain in the git history. That check was not exhaustive, so for the 35: no known overlap. Same conditions as the suite (N = 300, 1% and 5% noise, 3 seeds, no distractors). Inputs 12 / 11 / 10 / 2 forms with 1 / 2 / 3 / 4 (classic 15 / 13 / 10 / 2). Truth bits: mean 23.9, median 22.4 (classic 24.1, 23.9). The forms were chosen by the same agent that ran the test, who knew v2's node types, and all are written in those node types: this tests new combinations of known operators, not functions outside the grammar.
@@ -176,17 +178,16 @@ Two readings, side by side. v2 rows are part 1 (fbadc8b, other container, cap 30
 ## 6. v2 at grid budgets (7f6ec0d)
 `results/grid_v2_*.jsonl`. Strict recoveries by measured wall time.
 
-| suite | n | strict 60 s | 120 s | 300 s | finished by 120 s | not finished (300 s / 4.5 GB) |
-|---|---|---|---|---|---|---|
-| new_forms | 210 | 161 | 163 | 163 | 209 | 0 |
-| fair_term | 120 | 42 | 47 | 47 | 117 | 0 |
-| random draws | 102 | 39 | 40 | 42 | 81 | 18 |
-|   law | 17 | 7 | 7 | 8 | 15 | 0 |
-|   sparse_lin | 17 | 15 | 15 | 15 | 17 | 0 |
-|   lin_odd | 17 | 0 | 0 | 0 | 10 | 7 |
-|   mult_log | 17 | 7 | 8 | 9 | 11 | 5 |
-|   rational | 17 | 1 | 1 | 1 | 13 | 4 |
-|   periodic | 17 | 9 | 9 | 9 | 15 | 2 |
+| suite | n | exact 60 s | 120 s | 300 s | median / p90 s | out of memory | timeout |
+|---|---|---|---|---|---|---|---|
+| new_forms | 210 | 161 | 163 | 163 | 20 / 53 | 0 | 0 |
+| fair_term | 120 | 42 | 47 | 47 | 30 / 62 | 0 | 0 |
+| random | 102 | 39 | 40 | 42 | 18 / 300 | 15 | 3 |
+| autofe | 21 | 13 | 16 | 18 | 20 / 93 | 0 | 0 |
+| odd | 16 | 10 | 11 | 15 | 43 / 152 | 0 | 0 |
+| nguyen | 36 | 19 | 19 | 19 | 7 / 20 | 0 | 0 |
+
+classic, wide, linreg and poisson run on other branches (grid-v2-classic, grid-v2-wide). For odd and autofe the outcome is the same as in the stored fbadc8b rows on every run. **Odd depends on the budget: 15/16 at 300 s, 11/16 at 120 s.**
 
 **Times.** random, new_forms and fair_term ran on the first host, like the PySR and Operon rows of section 3. After a container restart the host was about 3x slower: four fair_term runs repeated, same posterior values, 20-35 s -> 61-112 s; numpy and scipy unchanged. For the other suites `grid_v2.py` repeats those four runs before each suite, scales the 300 s cap by the median ratio and reports first-host seconds (`secs`), with `secs_raw` and `host_factor` in each row. The four ratios spread by about +-10%, so a count at exactly 60 or 120 s carries that uncertainty. For random, new_forms and fair_term `secs` includes about 2 s of start-up.
 
