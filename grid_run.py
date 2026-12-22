@@ -76,6 +76,12 @@ def one(pkg, suite, case, seed, i):
 def is_empty(name, model):  # srbench: no column of the problem appears in the model
     import srbench as S; return not any(re.search(rf"\b{v}\b", model) for v in S.load(name, 0, 0)[6])
 
+def solved(truth, model):  # srbench.solved, but a check process that dies counts as unsolved (srbench.py blocks on q.get() for ever)
+    import srbench as S, multiprocessing as mp
+    q = mp.Queue(); p = mp.Process(target=S.check, args=(truth, model, q)); p.start(); p.join(S.SIMP)
+    if p.is_alive(): p.terminate(); return None, None
+    return tuple(q.get()) if p.exitcode == 0 else (None, None)
+
 def go(job):
     pkg, suite, case, seed, i = job; budget = int(os.environ["BUDGET"]); srb = suite.startswith("srbench")
     cmd = [sys.executable, "grid_run.py", "srb", pkg, case, "0" if suite == "srbench0" else "0.01"] if srb else [sys.executable, "grid_run.py", "one", pkg, suite, case, str(seed), str(i)]
@@ -106,7 +112,7 @@ def full_precision():  # str(program) rounds constants to 3 decimals: rebuild it
 if __name__ == "__main__":
     if sys.argv[1] in ("one", "srb") and ("gplearn" in sys.argv): full_precision()
     if sys.argv[1] == "srb":  # srbench.one unchanged, gplearn printed at full precision
-        import srbench as S; r = S.one(sys.argv[2], sys.argv[3], 0, float(sys.argv[4])); print(json.dumps(r | dict(empty=is_empty(sys.argv[3], r["model"])))); sys.exit()
+        import srbench as S; S.solved = solved; r = S.one(sys.argv[2], sys.argv[3], 0, float(sys.argv[4])); print(json.dumps(r | dict(empty=is_empty(sys.argv[3], r["model"])))); sys.exit()
     if sys.argv[1] == "one": one(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6])); sys.exit()
     pkg, suite = sys.argv[1:3]; assert pkg in ("operon", "gplearn") and suite in SIZE
     os.environ["BUDGET"] = "600" if suite.startswith("srbench") else "120"
