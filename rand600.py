@@ -1,5 +1,6 @@
 """PySR / Operon at 600 reference-host seconds per fit, no memory cap, on the 102 draws of results/grid_v2_random.jsonl; adapters and strict rule of rand_base.py.
 Operon's pick: operon_pick.py (MDL, from grid-audit), BIC pick in exact_bic.  Both keep the whole front as text with exact per member (PySR: from sparse_lin on).
+The 21 earlier PySR rows without a front are refit after all families and appended; for those draws take the row that has "front".
 usage: python rand600.py   (4 fits in parallel, resumable) -> results/grid_{pysr,operon}_random600.jsonl
 host_factor = median time of 4 parallel `rand_like.py fair_term 109` / 20.3, redone between batches when an hour old and after every start.  A fit gets 600 * factor raw seconds, secs = secs_raw / factor.
 secs_raw = wall of fit() (package import excluded).  Order: lin_odd first, then family by family, both packages."""
@@ -28,8 +29,9 @@ if __name__ == "__main__":
     S = [(r["case"], r["seed"]) for r in map(json.loads, open("results/grid_v2_random.jsonl"))]; assert len(set(S)) == 102
     fam = {d: draw(*d)["meta"]["fam"] for d in S}; assert sorted(fam.values()) == sorted(FAMS * 17)
     jobs = [(m, *d) for f in FAMS for d in S if fam[d] == f for m in M]
-    done = {(r["method"], r["case"], r["seed"]) for m in M if os.path.exists(OUT.format(m)) for r in map(json.loads, open(OUT.format(m)))}
-    jobs = [j for j in jobs if j not in done]; last = 0
+    rows = [r for m in M if os.path.exists(OUT.format(m)) for r in map(json.loads, open(OUT.format(m)))]; k_ = lambda r: (r["method"], r["case"], r["seed"])
+    done = {k_(r) for r in rows if "front" in r}; old = {k_(r) for r in rows} - done  # rows without a stored front are refit, last
+    jobs = [j for j in jobs if j not in done | old] + [j for j in jobs if j in old - done]; last = 0; print(len(jobs), "fits to do,", len(old - done), "of them refits", flush=True)
     with ThreadPool(4) as P:
         while jobs:
             if time.time() - last > 3600: F, last = cal(P), time.time()
