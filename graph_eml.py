@@ -90,7 +90,20 @@ def library(X, vs, level, cap):
     for b, e in sorted(((bits([e], p), e) for e in grammar(vs, level)), key=lambda t: t[0]):
         for v, th in variants(e, P, None, cap, {}):  # a memo per tree: one shared across trees holds every subtree column (GBs at N >= 1000)
             if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, b))
-    return list(keep.values()), {k: l[0] for k, l in keep.items() if not l[1]}, P[fp]
+    rep, g = {k: l[0] for k, l in keep.items() if not l[1]}, [e for e in grammar(vs, 1) if e[0] not in ("x", "exp", "ln") and not nth(e)] if level >= 1 else []
+    for e in [("exp", ("sc", t)) for t in g + [("sq", t) for t in g if t[0] in B]]:  # exp(c * tree): proposals only, the class representatives (part of the target) stay the grammar's
+        for v, th in variants(e, P, None, cap, {}):
+            if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, bits([e], p)))
+    return list(keep.values()), rep, P[fp]
+def factors(s, ents, vs, chunks, n=60):
+    """Products x_j^a * (library tree), a in +-{1, 2, 3}, scored next to a linear term in EVERY input (projected out, so its fitted slope never has to be guessed) -> the n best (tree, theta)."""
+    W, p = s.W[0], s.p; L = np.linalg.qr(np.c_[np.ones(s.N), s.X[:, vs]] * W.sw[:, None])[0]; r = W.tc - L @ (L.T @ W.tc); R0, Z = W.zz - r @ r, np.c_[r, L]
+    M = [(o, u) for j in vs for x in [("x", j)] for u in (x, ("sq", x), ("cube", x)) for o in ("mul", "div")]; H = [W.sw * ev(u, s.X, None) ** (1 if o == "mul" else -1) for o, u in M]
+    def gain(F, F2, h): D = F @ (h[:, None] * Z); d2 = F2 @ (h * h); d = d2 - (D[:, 1:] ** 2).sum(1); return np.where(d > 1e-6 * d2, D[:, 0] ** 2 / d, 0)
+    g = np.concatenate([np.stack([gain(F, F * F, h) for h in H], 1) for F in chunks]); g = np.nan_to_num(s.pre(0, R0 + g, len(vs) + 1 + np.array([[len(l[1])] for l in ents])) - LN2 * (np.array([[l[3]] for l in ents]) + [bits([u], p) for _, u in M]), nan=-INF); new = {}
+    for i, j in (divmod(int(k), len(M)) for k in np.argsort(-g, axis=None)[:3000]):
+        (o, u), (e, th) = M[j], ents[i][:2]; e = canon((o, u, e) if o == "mul" else (o, e, u)); new.setdefault(e if th else s.rep.get(fkey(ev(e, s.Pf, None)), e), th)
+    return list(new.items())[:n]
 class State:
     def __init__(s, top, trees, lev, lpr, v): s.top, s.trees, s.lev, s.lpr, s.v, s.lp = top, trees, lev, lpr, v, lev + lpr
     def items(s):  # [(tree, its fitted constants)]
@@ -188,7 +201,9 @@ class Model:
                 per[ents[i][0]] = per.get(ents[i][0], 0) + 1
                 if per[ents[i][0]] <= 4: sel.add(int(i)); n += 1
                 if n >= keep // 3: break
-        E = [(l[0], l[1], c, l[3]) for l, c in zip([ents[i] for i in sorted(sel)], col(sorted(sel)))]; n0 = len(E)
+        E = [(l[0], l[1], c, l[3]) for l, c in zip([ents[i] for i in sorted(sel)], col(sorted(sel)))]
+        if level >= 1: E += [(e, th, ev(e, s.X, iter(th)), bits([e], p)) for e, th in factors(s, ents, vs, (col(range(i, min(i + 2 ** 22 // s.N, len(ents)))) for i in range(0, len(ents), 2 ** 22 // s.N)))]
+        n0 = len(E)
         for t in () if lite else s.tops:  # one refined variant per tree with constants and top: the constants of its exact single-root fit (fast scores of singles become near exact)
             Pc = s.cen(t, np.array([l[2] for l in E[:n0]])); g = np.nan_to_num((Pc @ s.W[t].tc) ** 2 / (Pc ** 2).sum(1)); best = {}
             for i in np.argsort(g): best[E[i][0]] = i
