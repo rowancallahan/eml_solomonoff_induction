@@ -20,6 +20,7 @@ Today every coefficient has Zellner's prior with g = N, one fixed scale. The pro
 - The 100 development sets only decide "goes on or stops" (Ag or Bg at least as good as A in right answers and in mean mse). The mismatch was found on them, so they are not evidence.
 - If an arm passes: at least 100 new sets, seeds from 781,000, the same mixture of suites as the 100; A rerun next to the new arms at the same load, nothing else running; same limit (120 reference seconds, max_gb 3.5).
 - Pass mark: right answers not lower than A AND mean relative squared error (capped at 1, no answer = 1) not higher than A. Intervals are reported, but the mark is on the point values.
+- Added before any Ag / Bg result was looked at: 20 further sets with NO noise (y = f exactly, truths drawn by bench_rand.sim_rand / rand_classic from seeds 781,500-781,519, N and p as drawn, nonlinear truths only: a linear draw is replaced by the next seed from 781,520), reported separately and not part of the pass mark.
 - Reported separately: the high-SNR part = sets where N x (residual variance of the refitted truth / variance of y) < 1, computed from the data and the truth, not from any arm's answer.
 
 ## One scale rule (linear.slab), arms Ag = A + rule, Bg = B + rule + dense term as size k = p (mass 1 / (p + 1)^2, the rest for the few-term sets)
