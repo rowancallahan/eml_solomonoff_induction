@@ -64,7 +64,6 @@ def jobs(SET, out):
     if SET == "sanity": B("bench_unified.py", "sanity", range(80), 80)
     if SET == "classic": B("bench_unified.py", "classic", range(240), 240)
     if SET == "wide": B("bench_suites.py", "wide", range(108), 108)
-    if SET == "val": R("rand", range(900000, 900200), 300); R("classic", range(900000, 900100), 300)
     print("\n".join(J))
 
 def rows(d): return [json.loads(l) for f in sorted(glob.glob(f"{d}/*.jsonl")) for l in open(f) if l.strip()]
