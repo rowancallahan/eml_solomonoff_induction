@@ -38,6 +38,10 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **`v2_120`.** v2 may use 300 s, the others 120 s. The line `v2_120` counts v2 runs over 120 s as failed (added after part 1, when the budget turned out to matter).
 
+**`v2new`** (suites: `results/grid_v2new_*.jsonl` on additive-regress, 120 s; real data: `real_runs.jsonl`): the version that always answers at its deadline. Its stored constants are used, not refitted; every row reproduces the runner's own errors to 1e-6.
+
+**Joining.** `md5` in `results/grid_mae.jsonl` = first 12 digits of the md5 of the stored equation text (`expr`, SRBench `model`; for Operon picks the chosen front member). Join on it, not on file and seconds: reruns keep both. Nothing is cached, each run of the script scores the current equations.
+
 ## Checks
 - v2 refits: 414 rows reproduce the stored log posterior (largest gap .005), 528 the stored maxerr (gap 0). One finished classic row has neither. All 1,849 package rows that store the fitted model's R2 are reproduced by their stored equation to 3e-7.
 - That check found a conversion bug: BMS's `fac(z)` = z! was stored as `gamma(z)`. It is read as gamma(z + 1) here (one row, autofe). `rand_base.bms` and `baselines_fm` still have it.

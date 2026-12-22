@@ -4,7 +4,7 @@ usage: python grid_mae.py [SUITE ...] -> results/grid_mae.jsonl (one row per run
 New suite: one branch in `data`, its size in SIZE, its file in `rows`."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, re, json, zlib, itertools, collections, subprocess, multiprocessing, numpy as np, scipy.special as ss
+import sys, re, json, zlib, hashlib, itertools, collections, subprocess, multiprocessing, numpy as np, scipy.special as ss
 import graph_eml as G, bench_unified as U, bench_classic as BC, bench_rand as BR, rand_base as RB, rand_like as L, rand_diag as RD, new_forms as NF
 OLDS = ("classic", "wide", "autofe", "odd", "poisson", "nguyen"); SIZE = dict(fair_term=120, new_forms=210, random=102, nguyen=36, poisson=48, linreg=60, classic=240, wide=108, autofe=21, odd=16, srbench0=54, srbench1=54)
 FORMS = [n for n in NF.NEW if n[:3] not in ("N05", "N06", "N11", "N18", "N26")]; CELL = dict(fair_term=[(n, s) for n in BC.T for s in range(3)], new_forms=[(f"{n}|{l}", s) for n in NF.NEW for l in BC.LVL for s in range(3)], classic=[(f"{n}|{l}", s) for n, l, s in L.GRID])
@@ -39,17 +39,18 @@ def data(suite, case, seed):
 OLD = dict(pysr="pysr_old", operon="operon_old")
 import srbench as SB; SUB = set(SB.SUBSET); assert len(SUB) == 54
 def rows():
-    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b == "origin/rand-bench-2"]; assert not any("holdout" in b for b in B); R, F = [], {}
+    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/additive-regress")]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and ("v2new" in f) == (b == "origin/additive-regress"): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
-        if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), **k))
+        if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), md5=hashlib.md5((k.pop("raw", None) or r.get("expr") or r.get("model") or "").encode()).hexdigest()[:12], **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
     for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in F.items()):  # copies on several branches: the latest commit
         for r in Q:
-            v2 = r["method"] == "v2"; s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
-            if v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
+            v2 = r["method"] in ("v2", "v2new"); s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
+            if r["method"] == "v2new" and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r["maxerr"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex")))
+            elif v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
             m = r["method"]
             if m == "pysr" and s in OLDS and "trig" not in b: m = "pysr_old"  # reruns with sin / cos: grid-trig-pysr-a / -b only
             if f.endswith(("_3dec.jsonl", "_bic.jsonl")): assert m in ("gplearn", "sissopp"), (f, m); m += "_old"  # rows replaced by reruns in progress
@@ -80,8 +81,9 @@ def rows():
 NS = {k: getattr(np, k) for k in ("exp", "log", "sqrt", "sin", "cos", "tan", "sinh", "cosh", "tanh", "pi")} | dict(Abs=np.abs, E=np.e, gamma=ss.gamma, asin=np.arcsin, acos=np.arccos, atan=np.arctan, atan2=np.arctan2, re=np.real, im=np.imag, square=np.square, sign=np.sign, zoo=np.nan, nan=np.nan, oo=np.inf, I=np.nan, __builtins__={})
 def formula(e, x0, shift=False, cols=None):  # BMS: its fac(z) = z! was stored as gamma(z), read as gamma(z + 1).  stored sympy string -> function; integers as floats (no integer overflow, 1/2 stays 0.5)
     code = compile(e, "expr", "eval"); return lambda X: np.broadcast_to(np.asarray(eval(code, NS | ({"gamma": lambda a: ss.gamma(a + 1)} if shift else {}) | {cols[j] if x0 == "cols" else f"{x0[0]}{j + int(x0[1])}": z for j, z in enumerate(X.T)}), float), len(X))
-def refit(r, X, y, pts):  # v2: structure -> constants; must reproduce the stored log posterior / maxerr
+def refit(r, X, y, pts):  # v2new: constants are stored and set, not refitted. v2: structure -> constants; must reproduce the stored log posterior / maxerr
     m = G.Model(X, y, r["noise"]); m.Pf = X[:48]; top, T = RD.parse(r["expr"]); st = m.state(top, [(t, None) for t in T]); assert U.key(st) == r["expr"], (r["expr"], U.key(st)); d = {}
+    if "v" in r: assert len(st.v) == len(r["v"]); st.v = np.array(r["v"])
     if r.get("lp") is not None: d["d_lp"] = abs(st.lp - r["lp"]); assert d["d_lp"] < .02, (r["suite"], r["case"], r["seed"], r["expr"], st.lp, r["lp"])
     if r.get("maxerr") is not None:
         Xi, fi = pts[0]
@@ -98,13 +100,14 @@ def job(a):
     fam = BR.sim_rand(k)["meta"]["fam"] if c == "rand_rand" else "law" if s == "random" else None
     for r in list(Q):  # Operon fronts: the fixed rule of operon_pick on this fit's training data
         if r["expr"] == "front":
-            import operon_pick as OP; P = OP.pick(X, y, r["front"]); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["front"][P[q]].get("exact")) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
+            import operon_pick as OP; P = OP.pick(X, y, r["front"]); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["front"][P[q]].get("exact"), md5=hashlib.md5(r["front"][P[q]]["expr"].encode()).hexdigest()[:12]) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
     for r in Q:
-        o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] != "v2")
+        o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact", "md5")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] not in ("v2", "v2new"))
         if cut and r["method"] == "v2" and s == "linreg" and r["exact"]: r["expr"], cut = linreg_key(r["expr"], c, k), False
         if failed or cut: out.append(o | dict(status="fail" if failed else "cut", why=r["status"][:60], in_=1., ex=1. if len(pts) > 1 else None, mae_in=None, mae_ex=None, mse_in=1., mse_ex=1. if len(pts) > 1 else None)); continue
-        f, d = refit(r, X, y, pts) if r["method"] == "v2" else (formula(r["expr"], r["x0"], r["method"] == "bms" and r.get("shift", True), cols), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; S = [((f(Z) - t) ** 2).mean() / ((med - t) ** 2).mean() for Z, t in pts]; S = [v if np.isfinite(v) else 1. for v in S] + [None] * (2 - len(S)); two = len(M) > 1; M += [np.nan] * (2 - len(M)); base = (base * 2)[:2]; bad = [not np.isfinite(m) for m in M]
+        f, d = refit(r, X, y, pts) if r["method"] in ("v2", "v2new") else (formula(r["expr"], r["x0"], r["method"] == "bms" and r.get("shift", True), cols), {}); M = [np.abs(f(Z) - t).mean() for Z, t in pts]; S = [((f(Z) - t) ** 2).mean() / ((med - t) ** 2).mean() for Z, t in pts]; S = [v if np.isfinite(v) else 1. for v in S] + [None] * (2 - len(S)); two = len(M) > 1; M += [np.nan] * (2 - len(M)); base = (base * 2)[:2]; bad = [not np.isfinite(m) for m in M]
         if r.get("r2") is not None and not bad[0]: q = 1 - np.mean((f(pts[0][0]) - pts[0][1]) ** 2) / np.var(pts[0][1]); d["d_r2"] = abs(q - r["r2"]); assert s.startswith("srbench") or d["d_r2"] < 1e-5 * max(1, abs(q)), (s, c, k, r["method"], q, r["r2"])  # the runner's own R2 of the fitted model
+        if r.get("own"): d["d_own"] = max(abs(a - b) / b for a, b in zip([m / q for m, q in zip(M, base)], r["own"]) if b and np.isfinite(a)); assert d["d_own"] < 1e-6, (s, c, k, M, base, r["own"])  # the runner's own errors
         out.append(o | dict(status="ok", nonfinite=[n for n, b in zip(("in", "ex"), bad) if b and (n == "in" or two)], in_=1. if bad[0] else M[0] / base[0], ex=None if not two else 1. if bad[1] else M[1] / base[1], mse_in=S[0], mse_ex=S[1], mae_in=None if bad[0] else M[0], mae_ex=None if bad[1] else M[1]) | d)
     return out
 def tabpfn(want):  # tabpfn_sim.py: predictions scored there on the same points, no equation
@@ -143,6 +146,6 @@ if __name__ == "__main__":
     want = sys.argv[1:] or list(SIZE); assert set(want) <= set(SIZE); sh("git", "fetch", "-q", "origin"); T = collections.defaultdict(list); P = "results/grid_mae.jsonl"
     for r in rows():
         if r["suite"] in want: T[r["suite"], r["case"], r["seed"]].append(r)
-    with multiprocessing.Pool(4) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in o] + tabpfn(want)
+    with multiprocessing.Pool(int(os.environ.get("NPROC", 4))) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in o] + tabpfn(want)
     old = [r for r in map(json.loads, open(P)) if r["suite"] not in want] if os.path.exists(P) else []; R = sorted(old + new, key=lambda r: (list(SIZE).index(r["suite"]), r["method"], r["case"], r["seed"])); assert len({(r["suite"], r["method"], r["case"], r["seed"]) for r in R}) == len(R)
     enc = lambda o: o.item(); open(P, "w").write("".join(json.dumps(r, default=enc) + "\n" for r in R)); open("results/grid_mae_cells.jsonl", "w").write("".join(json.dumps(c, default=enc) + "\n" for c in cells(R))); print(len(new), "runs", collections.Counter(r["status"] for r in new))
