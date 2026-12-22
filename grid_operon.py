@@ -83,7 +83,7 @@ def log_cal(ts, why):
     return F
 def main():
     path = lambda s: f"results/grid_operon_{s}.jsonl"; todo = []
-    for s in SUITES:
+    for s in SUITES[:-1]:  # wide is run elsewhere
         done = {(r["case"], r["seed"]) for r in map(json.loads, open(path(s)))} if os.path.exists(path(s)) else set(); todo += [(s, c, k) for c, k in GV.jobs(s) if (c, k) not in done]
     print(len(todo), "fits to do", flush=True); L = threading.Lock()
     with ThreadPool(4) as P: F = log_cal(P.map(cal, range(4), chunksize=1), "start"); last = time.time()
