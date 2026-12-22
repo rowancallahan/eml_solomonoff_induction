@@ -205,14 +205,14 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 
 | suite | method | rows | default pick | length rule | front | v2 at 120 s |
 |---|---|---|---|---|---|---|
-| autofe | pysr | 17 of 21 | 9 | 12 | 15 | 13 |
+| autofe | pysr | 21 of 21 | 13 | 15 | 19 | 16 |
 | classic | pysr | 123 of 240 | 66 | 77 | 78 | 100 |
 | fair_term | pysr | 56 of 120 | 11 | 13 | 13 | 8 |
 | nguyen | pysr | 36 of 36 | 22 | 25 | 33 | 10 |
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| wide | pysr | 13 of 108 | 8 | 6 | 11 | 12 |
+| wide | pysr | 50 of 108 | 38 | 36 | 45 | 47 |
 
 - The length rule is not always better: on wide it loses 2 rows that the default gets right. So "already exact, no front" must not be counted as exact for `pysr_pick`.
 - PySR's stored loss is Float32. Long members such as sin(4.5e10 / x^2) fit its rounding errors, and their loss is not reproducible in exact arithmetic. `pysr_pick` therefore recomputes the mse in double precision; on the squared-loss rows checked (81 in classic, nguyen and wide) this changes no pick.
@@ -235,14 +235,14 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 
 | suite (n) | v2 | v2_new | pysr | pysr_pick | operon | bms | sissopp | gplearn |
 |---|---|---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 4 / 4 | 162 / 5 / 3 | 139 / 0 / 8 | none yet | 146 / 2 / 6 of 186 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
+| new_forms (210) | 162 / 4 / 4 | 162 / 5 / 3 | 139 / 0 / 8 | none yet | 152 / 2 / 6 of 196 | 118 / 0 / 3 of 194 | 37 / 0 / 39 | 23 / 0 / 14 |
 | fair_term (120) | 47 / 2 / 0 | 47 / 2 / 0 | 57 / 0 / 0 | 13 / 1 / 0 of 56 | 54 / 1 / 5 | 43 / 0 / 2 | 16 / 2 / 8 | 0 / 0 / 0 |
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 24 / 0 / 11 | none yet | none yet | 29 / 0 / 4 | 13 / 0 / 2 | 2 / 0 / 6 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 3 / 0 / 0 | none yet |
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
-| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 12 / 0 / 2 of 17 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
+| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 11 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
-| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 6 / 1 / 5 of 13 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
+| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 75 / 3 / 13 | 36 / 1 / 9 of 50 | none yet | 84 / 0 / 4 | 25 / 0 / 25 | 50 / 0 / 0 |
 | classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 176 / 0 / 2 | 77 / 0 / 0 of 123 | 59 / 2 / 0 of 67 | 167 / 5 / 3 | none yet | none yet |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
@@ -250,9 +250,9 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 | method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
-| pysr_600 | 41 / 4 / 1 | 39 | 23 / 1 / 0 of 33 | 21 |
+| pysr_600 | 41 / 4 / 1 | 39 | 28 / 2 / 0 of 48 | 25 |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 | 20 | 7 / 1 / 0 of 11 | 8 |
+| bms_600 | 28 / 4 / 2 | 20 | 10 / 2 / 0 of 17 | 10 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -267,7 +267,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
-**Incomplete columns that could change a row:** new_forms operon: 146 of 186, v2 on the same cases 142; classic operon: 59 of 67, v2 on the same cases 61.
+**Incomplete columns that could change a row:** new_forms operon: 152 of 196, v2 on the same cases 148; new_forms bms: 118 of 194, v2 on the same cases 146; classic operon: 59 of 67, v2 on the same cases 61.
 
 
 ## Host speed
