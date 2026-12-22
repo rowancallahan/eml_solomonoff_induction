@@ -28,15 +28,14 @@ with open(f"{ROOT}/results/nb_score.jsonl", "w") as out:
         for t, R in RD.truths(D["terms"], D["meta"]["fam"]):
             R = tuple(sorted(map(RD.G.canon, R), key=repr)); er, v, _ = RD.exact(M2, t, R)
             if er <= 1e-6: truths.append((t, R, v))
-        assert truths, s
         for nz in ("poisson", "negbin"):
             m = infer.Model(X, y, nz); m.Pf = X[:48]; med = np.median(y)
             row[nz] = {a: dict(lp=lp(m, fits[s, a]["top"], fits[s, a]["trees"], fits[s, a]["v"]), err=err(m, fits[s, a]["top"], fits[s, a]["trees"], fits[s, a]["v"], D, med)) for a in ("base", "G")}
-            T = max(((lp(m, t, R, v), t, R, v) for t, R, v in truths), key=lambda c: c[0]); row[nz]["truth"] = dict(lp=T[0])
-        out.write(json.dumps(row) + "\n"); out.flush(); print(s, row["family"], {nz: {a: round(c["lp"], 1) for a, c in row[nz].items()} for nz in ("poisson", "negbin")}, flush=True)
+            row[nz]["truth"] = dict(lp=max((lp(m, t, R, v) for t, R, v in truths), default=None))  # None: no encoding of the truth fits the noiseless target
+        out.write(json.dumps(row) + "\n"); out.flush(); print(s, row["family"], {nz: {a: c["lp"] and round(c["lp"], 1) for a, c in row[nz].items()} for nz in ("poisson", "negbin")}, flush=True)
 R = [json.loads(l) for l in open(f"{ROOT}/results/nb_score.jsonl")]
-print("\n| draws | n | likelihood | truth above both answers | truth above G | truth above base | G above base | err of the higher-scored answer |\n|" + "---|" * 8)
+print("\n| draws | n (truth encodable) | likelihood | truth above both answers | truth above G | truth above base | G above base | err of the higher-scored answer |\n|" + "---|" * 8)
 for nm, T in (("all", R), ("negative binomial", [r for r in R if r["family"] != "poisson"]), ("true Poisson", [r for r in R if r["family"] == "poisson"])):
     for nz in ("poisson", "negbin"):
-        C = [r[nz] for r in T]
-        print(f"| {nm} | {len(T)} | {nz} | {sum(c['truth']['lp'] > max(c['base']['lp'], c['G']['lp']) + .01 for c in C)} | {sum(c['truth']['lp'] > c['G']['lp'] + .01 for c in C)} | {sum(c['truth']['lp'] > c['base']['lp'] + .01 for c in C)} | {sum(c['G']['lp'] > c['base']['lp'] + 1 for c in C)} | {np.mean([max((c['base'], c['G']), key=lambda a: a['lp'])['err'] for c in C]):.4f} |")
+        C = [r[nz] for r in T]; E = [c for c in C if c['truth']['lp'] is not None]
+        print(f"| {nm} | {len(T)} ({len(E)}) | {nz} | {sum(c['truth']['lp'] > max(c['base']['lp'], c['G']['lp']) + .01 for c in E)} | {sum(c['truth']['lp'] > c['G']['lp'] + .01 for c in E)} | {sum(c['truth']['lp'] > c['base']['lp'] + .01 for c in E)} | {sum(c['G']['lp'] > c['base']['lp'] + 1 for c in C)} | {np.mean([max((c['base'], c['G']), key=lambda a: a['lp'])['err'] for c in C]):.4f} |")
