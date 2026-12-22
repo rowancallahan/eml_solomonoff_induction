@@ -126,15 +126,15 @@ Requested by the coordinating session after the first version. Rule and code: `a
 
 | suite (n) | v2 strict / lenient, no time limit | **v2 strict at 120 s (compare this one)** | PySR | BMS | Operon | next best |
 |---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (35): 24 / 26 | SISSO++ 37 / 76 |
+| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (57): 39 / 42 | SISSO++ 37 / 76 |
 | fair_term (120) | 47 / 47 | 47 | **57 / 57** | 43 / 45 | rerun pending | SISSO++ 16 / 24 |
 | random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | rerun pending | susieR 17 / 18 |
 | nguyen (36) | 10 / 10 | 10 | none yet | 12 / 12 | 11 / 13 | SISSO++ 3 / 3 |
 | odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | **16 / 16** | gplearn 4 / 4 |
 | autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | 13 / 18 | SISSO++ 2 / 15 |
 | poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | partial (6): 1 / 1 | susieR 5 / 6 |
-| wide (108) | 96 / 97 | 96 | partial (62): 49 / 56 | 84 / 88 | none yet | log-linear susieR / boom 62 / 62 |
-| classic (240) | 209 / 213 | 209 | partial (123): 116 / 116 | partial (98): 70 / 72 | none yet | log-linear susieR / boom 48 / 57 |
+| wide (108) | 96 / 97 | 96 | partial (95): 67 / 79 | 84 / 88 | none yet | log-linear susieR / boom 62 / 62 |
+| classic (240) | 209 / 213 | 209 | partial (124): 117 / 117 | partial (98): 70 / 72 | none yet | log-linear susieR / boom 48 / 57 |
 
 - **nguyen: the order depends on the rule.** BMS 12 / 12, Operon 11 / 13, v2 10 / 10; Operon has the truth on all 36 fronts.
 - **nguyen changes most.** Of v2's 19 stored successes 10 are the true formula, of BMS's 29 only 12. SINDy has 33 close fits and no true formula. The statement above that v2 trails clearly on nguyen holds for close fits, not for recovery.
@@ -193,12 +193,14 @@ Strict 13, lenient 18. All 5 differences carry junk; no closeness limit makes th
 ## Partial columns, same cases only
 | suite | package | cases | package strict | v2 at 120 s on the same cases | package front |
 |---|---|---|---|---|---|
-| classic | pysr | 123 | 116 | 115 | 116 |
+| classic | pysr | 124 | 117 | 116 | 117 |
 | classic | bms | 98 | 70 | 89 | - |
-| wide | pysr | 62 | 49 | 60 | 58 |
+| wide | pysr | 95 | 67 | 84 | 82 |
 | new_forms | bms | 194 | 118 | 146 | - |
-| new_forms | operon | 35 | 24 | 34 | 31 |
+| new_forms | operon | 57 | 39 | 45 | 51 |
 | poisson | operon | 6 | 1 | 3 | 3 |
+
+**Storage loss in the Operon files.** Constants are printed with 17 fixed decimals, so a tiny one (1e-18 in front of exp(41)) is cut to 0 or a few digits. Such front members cannot be scored and are skipped (`front_unscored`): 2 members in 1 of the stored rows so far, and that row is still strict. New runs should print with %.17g.
 
 ## Files and refresh
 `results/audit_rows.jsonl`: every judged row (linreg and srbench not included). `audit_cells.py refresh` fetches, judges only new or changed rows and rewrites both files. It takes a rescaled file once complete, the `_raw120` one until then.

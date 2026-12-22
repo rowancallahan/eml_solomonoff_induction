@@ -2,7 +2,7 @@
 pick(X, y, front) -> dict(mdl = index of the pick (headline), length = index under N log mse + length log N (side column), sd, mdls).   front: regressor.pareto_front_, or stored rows [{"expr", "length", "mse"}, ..]
 X, y = the training data of the fit.  expr = get_model_string(tree, 17).  Why no refit is needed: with objectives r2, length the noise sd ("uncertainty") only enters the MDL report, not the search or the optimizer.
 sd is floored at 1e-6 sd(y) (noise-free data; Operon computes in float32).  python operon_pick.py [K N] = test (shard K of N): tree and text input against fresh fits with uncertainty=[sd]."""
-import sys, json, itertools, numpy as np, pyoperon as op
+import sys, re, json, itertools, numpy as np, pyoperon as op
 
 def problem(X, y):
     ds = op.Dataset(np.asfortranarray(np.column_stack((X, y)))); P = op.Problem(ds); t = max(ds.Variables, key=lambda v: v.Index); P.TrainingRange = op.Range(0, ds.Rows); P.TestRange = op.Range(ds.Rows - 1, ds.Rows)
@@ -20,13 +20,14 @@ def parse(s, names):  # two printed forms come back with extra nodes, which woul
 
 def pick(X, y, front):
     X, y = np.asarray(X, float), np.asarray(y, float); n = len(y); ds, P, names = problem(X, y); dt = op.DispatchTable(); rng = op.RandomGenerator(np.uint64(0)); assert front and len(X) == n
-    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []
+    mse = np.array([m["mse"] if "mse" in m else m["mean_squared_error"] for m in front]); sd = float(max(np.sqrt(np.nanmin(mse)), 1e-6 * y.std())); E = op.MinimumDescriptionLengthEvaluator(P, dt, "gauss"); E.Sigma = [sd]; mdls = []; lost = 0
     for m, e2 in zip(front, mse):
         T = m["tree"] if "tree" in m else parse(m["expr"], names); f = np.asarray(op.Evaluate(dt, T, ds, P.TrainingRange), float); I = op.Individual(); I.Genotype = T
+        if "expr" in m and "tree" not in m and re.search(r"\b0\.0000000\d*", m["expr"]) and not abs(np.mean((f - y) ** 2) - e2) < 1e-3 * e2 + 1e-9 * y.var(): mdls.append(np.inf); lost += 1; continue  # constant cut by the fixed-decimal print: cannot be scored
         assert not np.isfinite(e2) or abs(np.mean((f - y) ** 2) - e2) < 1e-3 * e2 + 1e-9 * y.var(), ("formula does not reproduce its stored mse: wrong training data or string", np.mean((f - y) ** 2), e2)
         mdls.append(float(E(rng, I)[0]))
     bic = n * np.log(np.maximum(mse, 1e-300)) + np.log(n) * np.array([m["length"] for m in front]); inf = lambda v: np.where(np.isfinite(v), v, np.inf)
-    return dict(mdl=int(np.argmin(inf(np.array(mdls)))), length=int(np.argmin(inf(bic))), sd=sd, mdls=mdls)
+    return dict(mdl=int(np.argmin(inf(np.array(mdls)))), length=int(np.argmin(inf(bic))), sd=sd, mdls=mdls, lost=lost)
 
 def test():
     import warnings; warnings.filterwarnings("ignore"); import rand_like as L, bench_rand as BR; from pyoperon.sklearn import SymbolicRegressor

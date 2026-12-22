@@ -89,7 +89,7 @@ def one(m, s, c, k, r, w):
     if out["status"] != "ok" or not x: return out | no
     X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; x = f"exp({x})" if "poisson" in m else x; out["stored"] = None
-    if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]))
+    if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) >= cut and not m.endswith("_pick"): return out | dict(strict=False, lenient=None, close=None)
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
