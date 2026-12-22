@@ -16,7 +16,7 @@ if os.environ.get("HOLDOUT_CHECK"):
     _b = subprocess.run(["git", "show", "origin/holdout:data/holdout/manifest.json"], capture_output=True, check=True).stdout
     assert hashlib.sha256(_b).hexdigest().startswith("f88a9b1d"); _H = json.loads(_b)["datasets"]; HNAME, HSEED = {d["name"] for d in _H} | {d["truth"] for d in _H}, {d["seed"] for d in _H}; del _b, _H
 VAL = "--val" in sys.argv  # DEV seeds 0..899,999; with --val exactly the VAL ranges, nothing else
-def seed_ok(seed, gen): return seed in range(900_000, 900_000 + dict(rand=200, classic=100)[gen]) if VAL else 0 <= seed < 900_000
+def seed_ok(seed, gen): return seed in dict(rand=range(901_000, 901_200), classic=range(902_000, 902_100))[gen] if VAL else 0 <= seed < 900_000
 assert not HNAME & set(BC.T), "classic law in holdout"
 
 def odd(rng, p):  # one odd term: (kind, f(X), string)

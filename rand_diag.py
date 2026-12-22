@@ -4,7 +4,7 @@ class: criterion (MAP with its rationals freed refits the noiseless f to 1e-6) |
 fit = lev + d/2 log(1 + N) (goodness of fit), d = collapsed reals: lev = fit - parameter cost, so a likelihood miss with d_fit > 0 is decided by the parameter cost, not by the fit."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
-import sys, re, json, numpy as np
+import sys, re, json, itertools, numpy as np
 from fractions import Fraction
 import graph_eml as G, bench_rand as BR, rand_like as L
 from bench_unified import shard, key
@@ -21,6 +21,7 @@ LAW = {  # classic law -> encodings [(top, roots)] of its form with every consta
  "Michaelis": [(0, [inv(sh(a))]), (0, [div(a, sh(a))])], "Monod": [(0, [inv(sh(a))]), (0, [div(a, sh(a))])], "Hill n=2": [(0, [inv(sh(sq(a)))])], "Hill n=3": [(0, [inv(sh(cu(a)))])], "logistic": [(0, [inv(sh(ex(sc(a))))])], "Gompertz": [(1, [ex(sc(a))]), (0, [ex(sc(ex(sc(a))))])],
  "allometric": [(1, [ln(a)]), (0, [ex(sc(ln(a)))])], "Arrhenius": [(1, [inv(a)]), (0, [ex(sc(inv(a)))])], "Q10": [(1, [a]), (0, [ex(sc(a))])], "half-life": [(1, [q, ln(a)]), (0, [mul(ex(sc(q)), a)])], "competitive": [(0, [inv(sh(div(sh(b), a)))]), (0, [inv(sh(div(a, sh(b))))])],
  "Lineweaver": [(0, [inv(a)])], "Haldane": [(0, [inv(sh(add(inv(a), sc(a))))]), (1, [ln(sh(add(inv(a), sc(a))))])], "Henderson": [(0, [ln(div(a, b))])], "Nernst": [(0, [mul(ln(q), a)]), (1, [ln(ln(q)), ln(a)])], "Bateman": [(0, [ex(sc(a)), ex(sc(a))]), (0, [sub(ex(sc(a)), ex(sc(a)))])]}
+import new_forms; LAW |= {n: v[2] for n, v in new_forms.NEW.items()}
 assert all(sum(n.startswith(k) for k in LAW) == 1 for n in L.BC.T)
 PW = {1: lambda t: t, 2: sq, 3: cu, .5: sr, -1: inv, -2: lambda t: inv(sq(t)), -.5: lambda t: inv(sr(t))}
 def term(s):  # one term string of bench_rand -> [(top, roots)] (coefficient dropped, constants free)
@@ -57,8 +58,9 @@ def parse(k):  # inverse of bench_unified.key
     return int(top), T
 def exact(M2, top, trees, th=None):  # refit to the noiseless f from several starts -> (max rel error, v)
     best = (np.inf, None, False)
-    for k in range(12 if th is None and any(map(G.nth, trees)) else 1):
-        t0 = th if th is not None else [c for i, e in enumerate(trees) for c in M2.init(e, k + 4 * trees[:i].count(e))]; v = M2.fit(top, trees, np.array(t0, float), tol=1e-15)[1]
+    S = [(k,) * len(trees) for k in range(12)] + (list(itertools.product(range(16), repeat=2)) if len(trees) == 2 else [(k,) for k in range(12, 48)]); S = S if th is None and any(map(G.nth, trees)) else [(0,) * len(trees)]
+    for ks in S:
+        t0 = th if th is not None else [c for i, e in enumerate(trees) for c in M2.init(e, ks[i] + 4 * trees[:i].count(e))]; v = M2.fit(top, trees, np.array(t0, float), tol=1e-15)[1]
         if v is None: continue
         K = len(trees); sc = np.abs(v[1:1 + K]) * M2.design(trees, v[1 + K:])[:, 1:].std(0) / np.std(np.log(M2.y) if top else M2.y)
         mu = M2.design(trees, v[1 + len(trees):]) @ v[:1 + len(trees)]; mu = np.exp(mu) if top else mu; er = np.abs(mu - M2.y).max() / np.abs(M2.y).max(); best = min(best, (er, v, K > 0 and sc.min() < 1e-6), key=lambda r: r[0])

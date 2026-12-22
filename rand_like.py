@@ -3,6 +3,8 @@ usage: python rand_like.py CELL INDEX (one row on stdout).  Same v2 call (bench_
  orig_rand  INDEX = seed 50000..50119: the rand_classic draw of that seed with the constants (and the amplitude) left at their classic values; all other random choices identical
  jit_classic INDEX 0..239 = (law, lvl, seed) of the classic suite, constants jittered as in rand_classic (same constants at both noise levels)
  inner_classic INDEX 0..77 = (law, lvl, seed) of the 13 laws with a constant that a + b root cannot absorb: EVERY inner constant times exp(U(-.7, .7)), also the small ints that bench_rand.jitter skips (Monod K, Hill K, Haldane Ki, ...)
+ new_forms INDEX 0..239 = (form, lvl, seed): new_forms.NEW under the classic conditions
+ fair_term INDEX 0..119 = (law, seed): law + b x1 with sd(b x1) = sd(law) over the box, noise sd = 5% of the LAW's own rms (same x and noise draws as the classic suite, whose rows are the "without the term" arm)
  one_* INDEX 0..39 = law; classic data (original constants, 5% noise, seed 0, N = 300) with one condition changed"""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"  # before numpy
@@ -26,6 +28,12 @@ def cell(c, i):
     if c == "jit_classic":
         name, lvl, seed = GRID[i]; g = BR.jitter(BC.T[name][1], np.random.default_rng([seed, i // 6, 77])); f = lambda X: g(*X.T); d = len(BC.T[name][2])
         return *box_data(f, BC.T[name][2], RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=d, N=300, terms=[name]), seed
+    if c == "new_forms":
+        import new_forms as NF; name, lvl, seed = list(itertools.product(NF.NEW, BC.LVL, (0, 1, 2)))[i]; f, box, _ = NF.NEW[name]
+        return *box_data(lambda X: f(*X.T), box, RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=len(box), N=300, terms=[name]), seed
+    if c == "fair_term":
+        name, seed = list(itertools.product(BC.T, (0, 1, 2)))[i]; _, f, box = BC.T[name]; lo, hi = np.array(box, float).T; Z = np.random.default_rng(12345).uniform(lo, hi, (20000, len(box))); b = f(*Z.T).std() / Z[:, 0].std()
+        X, y, Xt, ft = BC.data(name, .05, seed); return X, y + b * X[:, 0], Xt, ft + b * Xt[:, 0], "normal", dict(law=name, lvl=.05, seed=seed, p=len(box), N=300, terms=[name, "x1"], b=b), seed
     if c == "inner_classic":
         name, k, lvl, seed = IGRID[i]; h, c0 = INNER[k]; box = BC.T[name][2]; assert np.allclose(h(np.array(box, float)[:, 1:], c0), BC.T[name][1](*np.array(box, float)[:, 1:]))
         cs = np.array(c0) * np.exp(np.random.default_rng([seed, i // 6, 78]).uniform(-.7, .7, len(c0))); return *box_data(lambda X: h(X.T, cs), box, RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=len(box), N=300, terms=[name], constants=cs.round(3).tolist()), seed
