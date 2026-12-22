@@ -73,13 +73,16 @@ def one(pkg, suite, case, seed, i):
     loc = {f"X{j + 1}": v for j, v in enumerate(B.SYM(D["X"].shape[1]))}; P = [sp.sympify(m["expr"], locals=loc) for m in out["front"]]
     print(json.dumps(out | dict(front_exact=out["exact"] or any(q.free_symbols and check(suite, D, q)[0] for q in P))))
 
+def is_empty(name, model):  # srbench: no column of the problem appears in the model
+    import srbench as S; return not any(re.search(rf"\b{v}\b", model) for v in S.load(name, 0, 0)[6])
+
 def go(job):
     pkg, suite, case, seed, i = job; budget = int(os.environ["BUDGET"]); srb = suite.startswith("srbench")
     cmd = [sys.executable, "grid_run.py", "srb", pkg, case, "0" if suite == "srbench0" else "0.01"] if srb else [sys.executable, "grid_run.py", "one", pkg, suite, case, str(seed), str(i)]
     p = subprocess.run(["timeout", str(3 * budget + 900), *cmd], capture_output=True, text=True); lines = p.stdout.strip().splitlines()
     row = dict(suite=suite, case=case, seed=seed, method=pkg, budget=budget, secs=None, exact=False, maxerr=None, expr="", status="ok")
     if srb and p.returncode == 0:
-        r = json.loads(lines[-1]); row |= dict(secs=r["secs"], exact=bool(r["solved"]), expr=r["model"], status="ok" if any(v in r["model"] for v in ("X", "x")) else "empty", solved_clean=bool(r["solved_clean"]), check_timeout=r["solved"] is None, r2_test=r["r2_test"])
+        r = json.loads(lines[-1]); row |= dict(secs=r["secs"], exact=bool(r["solved"]), expr=r["model"], status="empty" if r["empty"] else "ok", solved_clean=bool(r["solved_clean"]), check_timeout=r["solved"] is None, r2_test=r["r2_test"])
     elif lines: row |= json.loads(lines[-1])
     if p.returncode:
         timeout = p.returncode in (-signal.SIGALRM, 128 + signal.SIGALRM, 124) or "budget exceeded" in p.stderr
@@ -103,7 +106,7 @@ def full_precision():  # str(program) rounds constants to 3 decimals: rebuild it
 if __name__ == "__main__":
     if sys.argv[1] in ("one", "srb") and ("gplearn" in sys.argv): full_precision()
     if sys.argv[1] == "srb":  # srbench.one unchanged, gplearn printed at full precision
-        import srbench as S; print(json.dumps(S.one(sys.argv[2], sys.argv[3], 0, float(sys.argv[4])))); sys.exit()
+        import srbench as S; r = S.one(sys.argv[2], sys.argv[3], 0, float(sys.argv[4])); print(json.dumps(r | dict(empty=is_empty(sys.argv[3], r["model"])))); sys.exit()
     if sys.argv[1] == "one": one(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6])); sys.exit()
     pkg, suite = sys.argv[1:3]; assert pkg in ("operon", "gplearn") and suite in SIZE
     os.environ["BUDGET"] = "600" if suite.startswith("srbench") else "120"
