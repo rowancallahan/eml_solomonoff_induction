@@ -37,7 +37,7 @@ def _lib(Xb, shape, vs, level, cap, t_end):
     return list(keep.values()), rep, P[fp]
 class Model(model.Model):
     exp = True  # propose the exp output
-    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); s.cache, s.rep, s.t_end, s.max_gb, s.extra = {}, {}, INF, 8, []  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
+    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); s.cache, s.rep, s.t_end, s.budget, s.max_gb, s.extra = {}, {}, INF, INF, 8, []  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
     def state(s, top, items):
         """model.score, cached (passed constants unused)."""
         trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
@@ -46,7 +46,12 @@ class Model(model.Model):
             s.cache[k] = s.score(top, trees) if ok else State(top, trees, -INF, s.lprior(top, trees), None)
         return s.cache.get(k) or State(top, trees, -INF, s.lprior(top, trees), None)
     def finite(s, S=None):  # the scored equations (or those of S) that are finite on the box of the training inputs. The posterior is conditioned on that: the sampler visits the wider space; answer, logZ, mass and averages use only this set
-        lo, hi = s.X.min(0), s.X.max(0); return [st for st in (s.cache.values() if S is None else S) if st.lp > -INF and all(finite(e, lo, hi, th) for e, th in st.items())]
+        lo, hi, t = s.X.min(0), s.X.max(0), s.late(); C, ok = [st for st in (s.cache.values() if S is None else S) if st.lp > -INF], set()
+        for st in sorted(C, key=lambda x: -x.lp):  # best first; past the deadline: 100 cells per tree, and the rest is left out as soon as one is proven
+            if (over := time.time() > t) and ok: break
+            if all(finite(e, lo, hi, th, 100 if over else 2000) for e, th in st.items()): ok.add(id(st))
+        return [st for st in C if id(st) in ok]
+    def late(s): return max(s.t_end, time.time() + .02 * s.budget)  # end of a step after the search: the time that is left, at least 2% of the budget
     def adopt(s, st):  # a state found by peel: its class representatives, scored from the fixed starts and from the constants found, the better optimum counts
         x = s.state(st.top, [(e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e), th) for e, th in st.items()])
         if st.lp > x.lp + 1e-9 and x.trees == st.trees:  # the value counted is that of a refit from these constants (a fit that stopped early can hide a rank-deficient optimum)
@@ -493,7 +498,7 @@ class Linear(Model):
 def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, **kw):
     """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
     holds the roots peel found, then peel once more. budget: wall-clock seconds. linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
-    m = (Linear if linear_only else Model)(X, y, noise); m.t_end, m.max_gb = time.time() + budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
+    m = (Linear if linear_only else Model)(X, y, noise); m.t_end, m.budget, m.max_gb = time.time() + budget, budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
     tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big or linear_only else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
     def go(st): st, tab = peel(m, st); [m.adopt(x) for x in sorted(tab.values(), key=lp)[-NTOP:] if np.isfinite(x.lp)]; return m.adopt(st)
     t0 = time.time(); st = b if linear_only else go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
