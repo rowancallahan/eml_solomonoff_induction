@@ -20,8 +20,11 @@ def pysr(X, y, seed):
     loc = {f"x{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))} | dict(square=lambda a: a ** 2); return [sp.sympify(e, locals=loc) for e in [m.get_best()["equation"], *m.equations_["equation"]]]
 def operon(X, y, seed):
     from pyoperon.sklearn import SymbolicRegressor
-    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=LIMITS[0], generations=LIMITS[1], max_time=BUDGET, n_threads=1, random_state=seed).fit(X, y)
-    RAW.clear(); RAW.update(expr=o.get_model_string(o.model_, 17), stats=o.stats_); return [sp.sympify(RAW["expr"], locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))})]
+    crit = "bayesian_information_criterion"  # the MDL default assumes noise sd 1
+    o = SymbolicRegressor(model_selection_criterion=crit, allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=LIMITS[0], generations=LIMITS[1], max_time=BUDGET, n_threads=1, random_state=seed).fit(X, y)
+    F = [dict(expr=o.get_model_string(m["tree"], 17), length=m["length"], mse=float(m["mean_squared_error"])) for m in o.pareto_front_]; best = o.get_model_string(o.model_, 17)
+    assert best == F[min(range(len(F)), key=lambda i: o.pareto_front_[i][crit])]["expr"], "selection is not BIC"; RAW.clear(); RAW.update(expr=best, stats=o.stats_, front=F)
+    return [sp.sympify(e, locals={f"X{j + 1}": s for j, s in enumerate(SYM(X.shape[1]))}) for e in [best, *(m["expr"] for m in F)]]
 def bms(X, y, seed):  # bitbucket.org/rguimera/machine-scientist in BMS_DIR; prior file: smallest nv >= p (39 beyond that), then the largest np <= 10
     import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors
     p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min((a[0] for a in A if a[0] >= p), default=39); pr = max((a for a in A if a[0] == nv and (a[1] <= 10 or p > 39)), key=lambda a: a[1]); n = min(pr[1], 10)

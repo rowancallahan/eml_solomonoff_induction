@@ -13,7 +13,7 @@ def one(method, case, seed, F):
     D = draw(case, seed); np.seterr(all="ignore"); RB.BUDGET = round(600 * F); RB.LIMITS[:] = 10 ** 12, 10 ** 9
     t = time.time(); E = getattr(RB, method)(D["X"], D["y"], seed); raw = time.time() - t; Q = [RB.score(e, D) for e in E]; ok = [bool(q[0] and q[2] <= RB.nroots(D)) for q in Q]
     print("ROW " + json.dumps(dict(suite="random", case=case, seed=seed, fam=D["meta"]["fam"], method=method, budget=600, budget_raw=RB.BUDGET, secs=round(raw / F, 1), secs_raw=round(raw, 1), host_factor=round(F, 3),
-                                   exact=ok[0], **(dict(front_exact=any(ok)) if method == "pysr" else {}), maxerr=Q[0][1], n_terms=Q[0][2], **RB.RAW, truth=D["truth"])))
+                                   exact=ok[0], front_exact=any(ok), maxerr=Q[0][1], n_terms=Q[0][2], **RB.RAW, truth=D["truth"])))
 def run(args): return subprocess.run([sys.executable, *args], capture_output=True, text=True)
 def cal(P):
     def t_(_): t = time.time(); p = run(["rand_like.py", "fair_term", "109"]); assert p.returncode == 0, p.stderr[-2000:]; return (time.time() - t) / 20.3
