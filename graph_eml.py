@@ -14,9 +14,9 @@ from collections import Counter
 from math import log, lgamma, comb
 from types import SimpleNamespace as NS
 from fractions import Fraction
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, minimize
 from scipy.special import xlogy, gammaln, logsumexp
-from linear import lsub
+from linear import lsub, fit as linear_fit
 np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
@@ -388,7 +388,7 @@ def run(X, y, noise="normal", chains=4, betas=(1., .4), sweeps=40, steps=None, s
 
 LIN, M_STOP, T_BF = -.5, 10, 3.  # shallow grammar level; stop after M sweeps of agreement; expand when a deeper state beats the shallow MAP by T nats (BF ~ 20), fixed once
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
-def fast(X, y, noise="normal", chains=4, seed=0, **kw):
+def search(X, y, noise="normal", chains=4, seed=0, **kw):
     """(1) shallow chains (leaves + pair products), early stop; (2) exact check: shallow MAP + each of the 30 best deeper pool roots, its top flip, product roots grown by x_j;
     (3) a deeper state better by T_BF nats -> full run on the same model (early stop, even chains warm-started there). -> model (m.expanded, m.deep_mass), traces"""
     m, tr = run(X, y, noise, chains, betas=(1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, level=LIN); b = max(m.cache.values(), key=lambda s: s.lp)
@@ -403,3 +403,29 @@ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     m.deep_mass, m.expanded, m.sweeps_shallow, m.sweeps = float(np.exp(lp(dp) - np.logaddexp(lp(sh), lp(dp)))), max([s.lp for s in dp] or [-INF]) > b.lp + T_BF, m.sweeps, 0
     if not m.expanded: return m, tr
     return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
+
+def beyond(m, f):
+    """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both. Roots: the shallow library over the inputs (p > 12: over S)
+    with refined constants, and the 100 pairwise products over ALL inputs that correlate best with the residual; also the exp top."""
+    X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 else S; r = m.y - f["a"] - X @ f["beta"]
+    E = [(e, th) for e, th, _, _ in (library(X, vs, 2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0, 48 if p <= 2 else 16)[0] if vs else []) if e[0] != "x"]
+    Z = (X[:200] - X[:200].mean(0)).astype(np.float32); C = (Z.T @ (Z * r[:200, None].astype(np.float32))) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-30); C[np.tril_indices(p)] = 0; top = min(100, p * (p - 1) // 2)
+    E += [(canon(("mul", ("x", int(i // p)), ("x", int(i % p)))), ()) for i in (np.argpartition(-C.ravel(), top - 1)[:top] if top else [])]
+    cost = lambda e: LN2 * (1 + bits([e], p)) + nth(e) / 2 * log(N); g = lambda e, th: float(np.nan_to_num(L.gain(f["h"], S, ev(e, X, iter(th))[None])[0], nan=-INF, posinf=-INF)) - cost(e)
+    n = 2 ** 22 // N + 1; G = np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th in E[i:i + n]])), nan=-INF, posinf=-INF) - [cost(e) for e, _ in E[i:i + n]] for i in range(0, len(E), n)])[1:]
+    best = {}
+    for i in np.argsort(-G): best.setdefault(E[i][0], i)
+    b = max([-INF] + [G[i] if not nth(e) else -minimize(lambda t: -max(g(e, t), -1e9), E[i][1], method="Nelder-Mead", options=dict(maxfev=80)).fun for e, i in list(best.items())[:30]])
+    up = m.state(1, [(("x", j), ()) for j in S]).lp - m.state(0, [(("x", j), ()) for j in S]).lp if (m.y > 0).mean() > .5 and S else -INF; return max(b, up)
+def fast(X, y, noise="normal", chains=4, seed=0, **kw):
+    """normal noise: the linear object first (linear.py). If no non-linear root beats it by T_BF nats, stop: the answer is linear. Else the graph search, and the class with more evidence answers.
+    -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None"""
+    if noise != "normal": m, tr = search(X, y, noise, chains, seed, **kw); m.linear = m.beta = None; return m, tr
+    f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in np.flatnonzero(f["pip"] > .5)]
+    if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, **kw)
+    else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
+    nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
+    m.beta = (f["a"], f["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
+def predict(m, X):  # the answer at new inputs
+    if m.beta: return m.beta[0] + X @ m.beta[1]
+    b = max(m.cache.values(), key=lambda s: s.lp); K = len(b.trees); eta = m.design(b.trees, b.v[1 + K:], X) @ b.v[:1 + K]; return np.exp(eta) if b.top else eta
