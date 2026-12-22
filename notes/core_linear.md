@@ -182,6 +182,23 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - Prior mass at most 1.024 before their constant 1.115, so below 1 with it. Fast scores exact for linear, mixed and crossing moves.
 - Correction: next to another root the q code (ee94280) charges ONE linear term log(2p / (p + 1)) nats more than v2 (0 at p = 1, .69 for large p), not the same price. 6e17296 keeps v2's price up to the constant -.11.
 
+## Frozen test of the two candidates in the merged code: both FAILED (branch synthesis, notes/synthesis.md part 3)
+344 fresh draws, marks fixed beforehand, all marks had to hold. A = merged code without a prior change; B = A + all-inputs state (54e92d5); C = B + size prior for the linear part (8081ba6, reviewed here as 6e17296).
+
+| squared error against A; right | B | C |
+|---|---|---|
+| many + dense (72) | -19%; 0 -> 16, pass | -21%; 0 -> 17, pass |
+| few terms (48) | +.7%; 35 -> 34, pass | -27%; 35 -> 37, pass |
+| nearly linear laws (48) | +4.1%; 28 -> 28, fail | +14.7%; 28 -> 28, fail |
+| classic (60) | -.1%; 17 -> 17, pass | +5.5%; 17 -> 17, fail |
+| random + wide (80) | 0%; 45 -> 44, pass | +8.6%; 45 -> 44, fail |
+| linear + one non-linear root (36) | -14%; 13 -> 13, pass | -65%; 13 -> 11, fail |
+| all (344, no mark) | -14%; 138 -> 152 | -17%; 138 -> 154 |
+
+- B fails on one draw with p = 1, where the all-inputs state and the ordinary equation are the same function with two scores. My review did not check for that.
+- C fails broadly: cheaper linear terms replace ln x by x where both fit. My 36 mixed development sets had no ln root, so they could not show it.
+- The linear gain is confirmed on fresh seeds, the harm on nearly linear laws too. Neither prior is adopted.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
