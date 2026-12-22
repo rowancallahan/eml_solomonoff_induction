@@ -198,8 +198,10 @@ Rows `results/speed/anytime/noanswer31_ref120.jsonl`. Scores relative to the tra
 Longest run 116.6 reference seconds; peak RSS 6.0 GB (rand 104). One answer is not finite in range: rand 98, a ln of a negative argument inside the training box (scores 1; MSE ex 18).
 
 Non-finite predictions. Classic "centripetal m v^2/r|0.01" seed 0: MAP cos(exp(inv((-1 + ln(x3))))) + mul(div(sq(x2), x3), x1) (lognormal); the junk term has a pole at x3 = e inside the box,
-exp overflows next to it, cos(inf) = nan at 2 of 2000 in-range points. Fix in `bench_unified.pred` (0 lines): a root that is not finite at a point adds nothing there. After: 0 non-finite, relative MSE in 5e-5, ex 1e-5.
-Tried and not adopted yet (`speed_patches/boxprobe.patch`): no weight for a formula that is not finite on 256 uniform points of the training box. It does not catch this case (a thin pole: 2 of 2000 points); untested on rand 98.
+exp overflows next to it, cos(inf) = nan at 2 of 2000 in-range points.
+Losers: (a) nan_to_num in `bench_unified.pred` (725b073): taken out again on the coordinator's word; it silently predicts with another formula than the reported one and rivals' non-finite predictions count as 1.
+(b) no weight for a formula not finite on 256 uniform points of the box: does not catch a thin pole (2 of 2000 points).
+In test: interval arithmetic over the graph on the box of the training inputs (`tools_speed/boxcheck.py`): argument of ln / sqrt > 0, no zero in a denominator, exp argument < 700. It flags the centripetal MAP (inv).
 
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
