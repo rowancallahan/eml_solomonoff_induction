@@ -58,9 +58,9 @@ All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% int
 | suite (runs) | exact: combined | PySR default | Operon (MDL) | BMS |
 |---|---|---|---|---|
 | random (102) | 54 | 32 | 31 | 32 |
-| fair_term (120) | 66 | 58 | 58 | 25 of 44 |
+| fair_term (120) | 66 | 58 | 58 | 39 of 76 |
 | new_forms (210) | 169 | 148 | 165 | 146 |
-| classic (240) | 213 | 177 | 191 | BMSC |
+| classic (240) | 213 | 177 | 191 | 171 |
 | wide (108) | 101 | 88 | 66 | 85 |
 | autofe (21) | 18 | 15 | 18 | 9 |
 | odd (16) | 15 | 9 | 16 | 11 |
