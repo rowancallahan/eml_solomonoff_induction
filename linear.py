@@ -2,7 +2,7 @@
   S: subset of the inputs, k = |S|. Every graph has exactly one linear part, so no token: k ~ Geometric(r) with r ~ U(0, 1) integrated out,
      P(k) = 1 / ((k + 1) (k + 2)) (renormalised to k <= p), then which subset, 1 / C(p, k). A fixed r = 1/2 costs 28 nats at k = 40, against 7.
   b ~ N(0, tau s2 I) on the standardised inputs Z, tau on the grid TAU (tau = 1: unit information; a fixed tau or g = N expects a signal / noise ratio that grows with k, which buries the truth at large k).
-  u: optional dense background of many small effects, u ~ N(0, lam s2 I), integrated out: one switch (1 bit) and one variance on a grid of signal / noise ratios RHO.
+  u: optional dense background of many small effects, u ~ N(0, lam s2 I), integrated out: one switch with P(on) = P(k = p) = 1 / (p + 1)^2 (a weight on every input IS size p) and one variance on a grid of signal / noise ratios RHO.
   a, b, u, s2 are collapsed: with V = I + lam Z Z', everything is the lam = 0 formula on V^-1/2 (X, y), minus 1/2 log|V|.
 Inference: sequential Monte Carlo over k. Answer: the ONE equation = the MAP state of the whole model (best); second column, "averaged": the posterior mean.
 Sources: BSLMM (Zhou, Carbonetto, Stephens 2013), SMC on binary spaces (Schaefer, Chopin 2011), informed proposals (Zanella 2020)."""
@@ -17,8 +17,8 @@ class Linear:
     def __init__(s, X, y):
         s.N, s.p = N, p = X.shape; s.seen = {}; s.mu, s.sd, s.ym = X.mean(0), X.std(0), y.mean(); s.sd = np.where(s.sd > 0, s.sd, 1.); Z, yc = (X - s.mu) / s.sd, y - s.ym
         d, Q = np.linalg.eigh(Z @ Z.T); ok = d > 1e-9 * d[-1]; d, Q = d[ok], Q[:, ok]; A, t = Q.T @ Z, Q.T @ yc; e0 = max(yc @ yc - t @ t, 0.); s.Q, s.d, s.t, s.yc = Q, d, t, yc; s.lam = np.r_[0., np.array(RHO) * (N - 1) / d.sum()]
-        s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
-        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + LN2 * (-1 if l == 0 else -1 - np.log2(len(RHO))), {}))
+        q = np.exp(lsub(p, p)); s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
+        for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + (np.log1p(-q) if l == 0 else np.log(q / len(RHO))), {}))
         s.gc = s.c + np.array([[l[4]] for l in s.L]); s.pk = np.r_[lsub(np.arange(p + 1.), p), -np.inf]
     def rows(s, l, S):  # Gram rows B'B[:, S], cached
         B, *_, G = s.L[l]
