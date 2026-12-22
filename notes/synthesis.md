@@ -86,3 +86,22 @@ The budget was longer than stated: the host factor was timed with the code of 39
 ## Peel fix e4542bd (improve all three starting answers; proposals on up to 1000 rows; lognormal working data): development test
 110 fresh development draws (750,100+), against f258d6a, both with the deadline bug fixed (`results/synth_dev6_*.jsonl`): right 52 -> 55 (+5 -2), MSE .086 -> .068 (-20%, 90% interval 3-41%), beyond the range .178 -> .146, size 15.2 -> 12.5, mean time +15%. Many inputs: identical answers in score. Nested: right 8 -> 10, but MSE .0010 -> .0013 and .008 -> .012 beyond.
 Three quarters of the drop in error come from 7 count data sets that are over-dispersed (negative binomial, fitted as Poisson); in 5 of them the new answer has the lower score, so that part is luck, not search. Without these 7: MSE .062 -> .057 (-8%), nearly all from one draw (751111). 60 long products (755,000+, before the bug fix): right 20 -> 30 (+13 -3).
+
+# Part 3: two prior candidates for linear equations, frozen test: BOTH FAILED their marks
+`bench_final.py` (groups, seeds 761,000-768,035 and marks committed before the first run), 344 draws, 7 hosts, no row read before all were in, 0 failed runs. A = search-additive 7c38c2b; B = A + every input at once as one extra state (54e92d5, same run as A); C = B + a size prior for the linear part of every equation (8081ba6, own run). Full tables: `results/final_report.txt`.
+
+| mark, against A | B | C |
+|---|---|---|
+| 1 many + dense: MSE -10% | -19% pass | -21% pass |
+| 2 few: MSE +2% at most, right -1 | +.7%, 35 -> 34 pass | -27%, 35 -> 37 pass |
+| 3 near (non-linear, almost linear): +2%, right -1 | **+4.1%**, 28 -> 28 fail | **+14.7%**, 28 -> 28 fail |
+| 4 classic: +2%, right -1 | -.1%, 17 -> 17 pass | **+5.5%**, 17 -> 17 fail |
+| 5 random + wide: +2%, right -2 | 0%, 45 -> 44 pass | **+8.6%**, 45 -> 44 fail |
+| 6 mixed: +2%, right -1 | -14%, 13 -> 13 pass | -65%, **13 -> 11** fail |
+| all 344 (no mark) | right 138 -> 152, MSE -14% | right 138 -> 154, MSE -17% |
+
+What decided it (read after the verdict; it does not change it):
+- **B fails on one draw of 48** (764040, one input): there "every input at once" and the equation with x1 are the same equation, scored twice, and the shrunken copy won by 1 nat. The group's error is tiny (.0003), so one draw moves it by 4%. This is a flaw of the candidate, not of the test: one equation has to have one score. Its real cost elsewhere: with 5 linear terms + one non-linear one, the all-inputs answer replaced better equations (MSE .019 -> .025).
+- 766011 counts as lost only by my scoring rule (outside the linear groups an all-inputs answer never counts as right): the truth is linear in all 3 inputs, and the answer was the all-inputs state.
+- **C fails broadly**: cheaper plain terms replace a non-linear root by a line where both fit (ln x -> x: 764003, 764027, 765034) which fails marks 3 and 4. The rise in the random group (mark 5) comes from over-dispersed counts fitted as Poisson (three draws: 766005, 766018, 766020), where scores mean little. Mark 6 fails on two lost equations (768018, 768022). It gains where terms are many: few +2 right, 10 linear terms + one root MSE .175 -> .039.
+- **p > N, linear (70 draws): B changes nothing, C -5.5%.** The gain on dense truths is entirely at p <= N (16 of 21 right there, 0 of 11 at p > N).
