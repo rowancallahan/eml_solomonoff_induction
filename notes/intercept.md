@@ -32,3 +32,21 @@ extrapolation 5.80e-3 -> 5.85e-3 (one run, below).
   through seed 20004. At least half of the superfluous intercepts gone: 93 of 93. By the rule as fixed, the trial does not pass.
 - Why the two losses are not removable inside this rule: the threshold is t^2 = log(1 + N), |t| about 2.3 at N = 200 and 2.6 at N = 1000; a true intercept that small is dropped by any
   Bayes factor with a unit-information prior. Not tuned after seeing this.
+
+## The same test, unchanged, on stored SRBench answers (measurement, no search; icept_srb.py, results/icept_srb.jsonl, results/icept_srb_report.txt)
+The stored structure is refitted on the training data by this branch's model, then Model.icept. check = bench_unified.check (our strict grade: refit to the noiseless target to 1e-6);
+solved = srbench.solved (official, 3 decimals). SRBench is development data here.
+| stored answers | official solved, free -> test | our check | intercept reported | rows |
+|---|---|---|---|---|
+| combined d0c08b9, 120 s, noise 0 | 31 -> 31 | 31 -> 31 | 54 -> 21 | 54 |
+| combined d0c08b9, 120 s, noise 1% | 11 -> 18 (8 gained, 1 lost) | 28 -> 28 | 54 -> 23 | 54 |
+| f258d6a, 600 s, noise 1% | 14 -> 25 (12 gained, 1 lost) | 36 -> 36 | 51 -> 11 | 51 of 54 (3 structures not refitted by this model) |
+The one official loss in both 1% files is strogatz_lv2: the check stays right; without the intercept the coefficients print as -0.999685 and 1.99928, and the 3-decimal rule fails on the second.
+Errors, rows where the intercept was dropped (median, relative to the median predictor; ratio = median of free / test per row):
+- combined 1% (31 rows): MSE in range 8.71e-7 -> 8.55e-7 (ratio 1.11, better / worse 23 / 8), MAE .00136 -> .00114 (1.04, 24 / 7); extrapolation MSE 5.43e-7 -> 3.88e-7 (1.00, 19 / 12), MAE 7.2e-4 -> 6.5e-4 (1.00, 19 / 12).
+- f258d6a 1% (40 rows): MSE in range 7.49e-7 -> 6.19e-7 (1.30, 33 / 7), MAE .00101 -> .00068 (1.33, 32 / 8); extrapolation MSE 5.35e-7 -> 3.20e-7 (1.49, 29 / 11), MAE 7.0e-4 -> 5.8e-4 (1.19, 31 / 9).
+- noise 0 (33 rows): everything at 1e-30; no change.
+Official failures that remain with the right structure (check) after the test, 12 in each 1% file:
+- combined 1%: 6 through near-integer exponents (II_10_9, II_34_29b, I_24_6, I_32_5, I_6_2b, test_5), 6 through other constants (II_38_14, barmag2, lv1, glider2, lv2, vdp1).
+- f258d6a 1%: 1 through exponents (test_5), 11 through other constants (III_14_14, II_38_14, I_12_11, I_44_4, barmag2, lv1, glider2, lv2, predprey2, shearflow2, vdp1). I_44_4 is -1.00002*T*kb*n*log(V1/V2): an official-check artefact, not a constant.
+The rest are wrong structures: 26 (combined 1%) and 15 (f258d6a).

@@ -1,0 +1,14 @@
+"""python icept_srb_report.py -> per stored file: our check, SRBench's official solved, errors, with and without the intercept test; what the remaining official failures with the right structure fail on."""
+import json, re, collections as C, numpy as np
+R = [json.loads(l) for l in open("results/icept_srb.jsonl")]; med = lambda v: float(np.median(v)) if len(v) else float("nan")
+for f in sorted({r["file"] for r in R}):
+    Q = [r for r in R if r["file"] == f]; ok = [r for r in Q if r["status"] == "ok"]; el = [r for r in ok if not r["top"] and r["rule_noise"] != "poisson"]; n = lambda a, k, q=ok: sum(bool(r[a][k]) for r in q)
+    print(f"\n## {f}: {len(Q)} rows, {dict(C.Counter(r['status'] for r in Q))}; refit reproduces the stored fit {sum(r['repro'] for r in ok)}/{len(ok)}; stored official solved {sum(bool(r['stored_solved']) for r in Q)}; eligible (additive output) {len(el)}")
+    print(f"official solved {n('free', 'solved')} -> {n('test', 'solved')} | solved_clean {n('free', 'solved_clean')} -> {n('test', 'solved_clean')} | our check {n('free', 'check')} -> {n('test', 'check')} | intercept reported {n('free', 'icept')} -> {n('test', 'icept')}")
+    for name, q in (("all ok", ok), ("intercept dropped", [r for r in ok if not r["test"]["icept"]]), ("  dropped, fitted normal", [r for r in ok if not r["test"]["icept"] and r["rule_noise"] == "normal"]), ("  dropped, fitted lognormal", [r for r in ok if not r["test"]["icept"] and r["rule_noise"] == "lognormal"])):
+        print(f"  {name:28s} n {len(q):2d}", *[f"{k} {med([r['free'][k] for r in q]):.3g} -> {med([r['test'][k] for r in q]):.3g} (ratio {med([r['free'][k] / max(r['test'][k], 1e-300) for r in q]):.2f}, better/worse {sum(r['test'][k] < r['free'][k] for r in q)}/{sum(r['test'][k] > r['free'][k] for r in q)})" for k in ("mse_in", "mae_in", "mse_ex", "mae_ex")])
+    print("  check lost:", [(r["problem"], r["free"]["model"][:60]) for r in ok if r["free"]["check"] and not r["test"]["check"]], "| solved lost:", [r["problem"] for r in ok if r["free"]["solved"] and not r["test"]["solved"]])
+    left = [r for r in ok if r["test"]["check"] and not r["test"]["solved"]]; why = lambda r: "intercept kept" if r["test"]["icept"] and not r["top"] and abs(r["test"]["a"]) > 0 and "exp" not in r["truth"] and r["rule_noise"] != "poisson" and False else "exponent" if re.search(r"\*\*\(?-?\d+\.\d+", r["test"]["model"]) else "other constant"
+    print(f"  right structure (check) but official failure after the test: {len(left)}:", dict(C.Counter(why(r) + (" + intercept still reported" if r["test"]["icept"] and not r["top"] else "") + (" (exp output)" if r["top"] else "") for r in left)))
+    for r in left: print("     ", r["problem"], "|", r["test"]["model"][:95], "| truth", r["truth"][:50])
+    print("  wrong structure (check fails):", len([r for r in ok if not r["test"]["check"]]), "| not refitted:", [r["problem"] for r in Q if r["status"] != "ok"])
