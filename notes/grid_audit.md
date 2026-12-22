@@ -829,13 +829,15 @@ In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to t
 ## Operators
 v2 has + - * / square cube sqrt inverse exp log sin cos.
 
+Corrected on 22 December, 19:05 UTC: until then this table described the first runs, before the reruns. For the current cells:
+
 | package | missing | where |
 |---|---|---|
-| PySR | sin, cos | old classic, wide, autofe, odd, ode, single, poisson; present on new_forms, fair_term, random, nguyen, srbench |
-| Operon | sin, cos | old classic, wide, autofe, odd, ode, single; present elsewhere |
+| PySR, Operon | none | all current cells are from the reruns with sin and cos; the runs without them are history |
 | BMS | none (it also has tan, sinh, cosh, tanh, powers, factorial) | all suites |
-| gplearn | none; exp is missing on the old nguyen rows only | |
-| SISSO++ | sin, cos, cube | all suites; both exist in the package, cube is reachable as a product |
+| gplearn | none | |
+| SISSO++ | cube (reachable as a product) | sin and cos are in all 12 suites: all 1,069 rows come from `sisso_dims.py` (every row has its per-dimension output, which `sisso_ref.py` does not write). No cell rests on `sisso_ref.py` |
+| SISSO++, large p | smaller feature space, by size: one operator level (rung 1) on linreg 50, poisson 12, random 43 rows; raw inputs only (rung 0) on linreg 10 rows | all other rows rung 2 |
 | SINDy | sqrt, quotients | fixed library: cubic polynomials, sin, cos, exp, log, 1/x |
 | autofeat | sin, cos | all suites; this is its default list |
 
