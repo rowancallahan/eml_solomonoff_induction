@@ -52,6 +52,8 @@ class Model(model.Model):
             ok = all(nth(e) or not s.rep or s.rep.get(fkey(ev(e, s.Pf, None)), e) == e for e in trees)  # one tree per affine class: a constant-free root equal (up to a + b *) to a cheaper library tree is not a state
             s.cache[k] = s.score(top, trees) if ok else State(top, trees, -INF, s.lprior(top, trees), None)
         return s.cache.get(k) or State(top, trees, -INF, 0., None)
+    def finite(s, S=None):  # the scored equations (or those of S) that are finite on the box of the training inputs. The posterior is conditioned on that: the sampler visits the wider space; answer, logZ, mass and averages use only this set
+        lo, hi = s.X.min(0), s.X.max(0); return [st for st in (s.cache.values() if S is None else S) if st.lp > -INF and all(box(e, lo, hi, iter(th)) is not None for e, th in st.items())]
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
         while True:

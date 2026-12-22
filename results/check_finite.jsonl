@@ -1,0 +1,12 @@
+{"suite": "boxcheck", "trees": 6878, "accepted": 4328}
+{"suite": "finitecheck", "grid": "autofe", "rows": 21, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "classic", "rows": 240, "rejected": 4, "exact_rejected": 2, "which": [["Planck nu^3/(exp(nu/T) - 1)|0.01", 2, false, 3.401789300330088e-06, 3.5264517362335993e-06, "inv((c + add(cube(x1), x2))) + mul(cube(x1), inv((c + exp(div(x1, x2)))))"], ["centripetal m v^2/r|0.01", 0, false, 6.779921228439712e-06, 2.2606215907183997e-06, "div(mul(sq(x2), x1), x3) + inv((c + x2))"], ["competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01", 0, true, 3.990153906020057e-06, 9.49632617374479e-06, "div(x1, (c + add(add(c*x1, x2), x1)))"], ["competitive inhib. 2 S/(0.5(1 + I/0.3) + S)|0.01", 2, true, 3.2992452019326206e-06, 0.0001656016887908673, "div(x1, (c + add(add(c*x1, x2), x1)))"]]}
+{"suite": "finitecheck", "grid": "fair_term", "rows": 120, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "linreg", "rows": 60, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "new_forms", "rows": 210, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "nguyen", "rows": 36, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "odd", "rows": 16, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "poisson", "rows": 48, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "random", "rows": 102, "rejected": 0, "exact_rejected": 0, "which": []}
+{"suite": "finitecheck", "grid": "real", "rows": 28, "rejected": 1, "exact_rejected": 0, "which": [["pmlb_1201_BNG_breastTumor", 0, false, 0.9309271173589228, 0.9543331155516258, "inv((c + x5))"]]}
+{"suite": "finitecheck", "grid": "wide", "rows": 108, "rejected": 0, "exact_rejected": 0, "which": []}

@@ -200,7 +200,7 @@ def dbcheck(steps=400000, data=0):
 
 def job(a):
     mode, name, lvl, seed = a; X, y, Xg, fg = BC.data(name, lvl, seed); t = time.time()
-    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES, sweeps=int(os.environ.get("SWEEPS", 300 if mode == "bench" else 40))); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); secs = time.time() - t
+    m, tr = G.run(X, y, "normal", seed=seed, mv=MOVES if mode == "bench" else G.MOVES, sweeps=int(os.environ.get("SWEEPS", 300 if mode == "bench" else 40))); b = max(m.finite(), key=lambda s: s.lp); st = m.polish(b); st = st if m.finite([st]) else b; secs = time.time() - t
     rec = recovered(m, st, Xg, fg); base = dict(mode=mode, target=name, lvl=lvl, seed=seed, recovered=rec, map=key(st), map_lp=round(st.lp, 2), n_scored=len(m.cache), acc=m.acc, secs=round(secs, 1))
     if name not in TRUTH: return base
     tru = m.polish(truth(m, name)); sc = {}
