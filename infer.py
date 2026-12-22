@@ -1,7 +1,7 @@
 """Search for the posterior of model.py. Graphs are scored only by Model.score (through `state`, cached); its work, res and design also serve the fast scores. The rest here builds proposals and starts: it can be replaced without changing the model.
 Inference: peel (every node is a sparse regression given the rest) finds states and fills the pool; MH on the exact target (fast scores only build proposals): informed add / delete / swap over the pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() puts them together. notes/synthesis.md, notes/graph_v2.md."""
-import numpy as np, time, model; from scipy.linalg.lapack import dpotrf; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
+import numpy as np, time, model; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
 def sample(rng, w):
     assert not np.isnan(w).any() and np.isfinite(w).any(), w
@@ -317,8 +317,9 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient 
     e, b1 = T[0]
     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
     return (("sh", e, float(a / b1)) if a else e), b1
-def ginv(M):  # inverse of a small Gram matrix; the pseudo-inverse where it is not safely positive definite (Cholesky fails or a pivot is below 1e-5 of the largest diagonal entry's root)
-    c, info = dpotrf(M, lower=1); return np.linalg.inv(M) if info == 0 and c.diagonal().min() ** 2 > 1e-10 * M.diagonal().max() else np.linalg.pinv(M)
+def ginv(M):  # np.linalg.pinv(M) of a small Gram matrix, the same operations without its wrapper (1 x 1: the reciprocal, 0 for 0)
+    if len(M) == 1: x = M[0, 0]; assert x >= 0; return np.array([[1 / x if x > 0 else 0.]])
+    u, d, vt = np.linalg.svd(M, full_matrices=False); big = d > 1e-15 * d.max(); d = np.divide(1, d, where=big, out=d); d[~big] = 0; return vt.T @ (d[:, None] * u.T)
 def rows(W, C):  # (W * C).sum(1) for few columns, column by column: the same sums in the same order, without the slow reduction over a short axis
     b = W[:, 0] * C[:, 0]
     for j in range(1, W.shape[1]): b += W[:, j] * C[:, j]
