@@ -246,7 +246,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 1 / 0 / 11 | 4 / 0 / 0 |
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 2 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
-| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 101 / 0 / 0 | 75 / 3 / 13 | 70 / 4 / 20 | 56 / 1 / 30 | 84 / 0 / 4 | 53 / 4 / 3 | 50 / 0 / 1 |
+| wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 101 / 0 / 0 | 75 / 3 / 13 | 70 / 4 / 20 | 56 / 1 / 30 | 85 / 0 / 7 | 53 / 4 / 3 | 50 / 0 / 1 |
 | classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 213 / 3 / 4 | 175 / 0 / 2 | 186 / 0 / 0 | 160 / 3 / 4 of 205 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
@@ -317,7 +317,6 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
 | random | pysr_pick | 31 | 30 |
-| wide | bms | 84 | 83 |
 | wide | operon | 56 | 54 |
 
 ## Is a lead real?
@@ -549,13 +548,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=1000 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
-| wide | combined | bms | ahead (18:1, p 0.047) | level (-0.00037 [-0.00099, 9e-06]) | level (-0.011 [-0.029, 0.00019]) |
+| wide | combined | bms | ahead (17:1, p 0.047) | level (-0.00037 [-0.00099, 9e-06]) | level (-0.011 [-0.029, 0.00019]) |
 | wide | combined | operon | ahead (45:0, p 3e-05) | ahead (-0.0058 [-0.017, -1.1e-05]) | ahead (-0.023 [-0.045, -0.0061]) |
 | wide | combined | pysr | ahead (27:1, p 0.0012) | ahead (-0.003 [-0.0074, -7.3e-05]) | level (-0.0012 [-0.0043, 0.00096]) |
 | wide | combined | pysr_pick | ahead (33:2, p 0.00043) | ahead (-0.00086 [-0.0022, -3e-06]) | ahead (-0.013 [-0.033, -0.00094]) |
 | wide | combined | sissopp | ahead (48:0, p 0.0019) | ahead (-0.0031 [-0.0071, -6e-05]) | ahead (-0.09 [-0.22, -0.00099]) |
 | wide | combined | v2_new | level (7:2, p 0.38) | ahead (-0.0012 [-0.0035, -7e-06]) | ahead (-0.0065 [-0.017, -4e-06]) |
-| wide | v2_new | bms | level (15:3, p 0.14) | level (0.00085 [-0.00039, 0.003]) | level (-0.004 [-0.012, 0.00078]) |
+| wide | v2_new | bms | level (14:3, p 0.16) | level (0.00085 [-0.00039, 0.003]) | level (-0.004 [-0.012, 0.00078]) |
 | wide | v2_new | operon | ahead (42:2, p 3e-05) | level (-0.0046 [-0.014, 9.6e-05]) | level (-0.017 [-0.041, 0.0026]) |
 | wide | v2_new | pysr | ahead (25:4, p 0.0044) | ahead (-0.0018 [-0.0044, -6e-05]) | level (0.0054 [-0.0028, 0.017]) |
 | wide | v2_new | pysr_pick | ahead (31:5, p 0.0013) | level (0.00037 [-0.00032, 0.0014]) | level (-0.0066 [-0.029, 0.0094]) |
