@@ -89,7 +89,13 @@ write("results/missing_runs.csv", "suite case seed method".split(), MISS)
 
 real = sh("git", "ls-tree", "--name-only", "origin/grid-mae", "results/grid_mae_real.jsonl").strip()
 R = J("grid-mae", "grid_mae_real.jsonl") if real else []
-write("results/all_runs_real.csv", COLS[:5] + ["split"] + COLS[5:], R)
+def real_row(x):
+    side = dict(**{"in": "in"}, ex="ex")[x["split"]]; e = x.get("equation") or ""; st = x["status"]; m = x["method"]
+    why = "noise sd assumed 1" if m == "operon" and "bic" not in str(x).lower() else "final pick pending" if m == "operon" else "crashed" if st.startswith("crash") else "equation cut" if len(e) in (300, 400) else ""
+    return {"suite": "real", "case": x["dataset"], "seed": x.get("seed", 0), "method": m, "budget_class": "standard" if float(x["budget"]) < 600 else "600 s", "split": side, f"rel_mae_{side}": x.get("score"), f"mae_{side}": x.get("mae"),
+            "secs": x.get("secs"), "budget": x["budget"], "host_factor": x.get("host_factor"), "status": st[:80], "use": why, "source": "grid-mae:results/grid_mae_real.jsonl", "equation": e}
+RR = [real_row(x) for x in R]; key = lambda r: (r["case"], r["seed"], r["method"], r["budget_class"], r["split"]); assert len({key(r) for r in RR}) == len(RR)
+write("results/all_runs_real.csv", COLS[:5] + ["split"] + COLS[5:], sorted(RR, key=key))
 
 have = collections.Counter((r["method"], r["suite"]) for r in ROWS if (r["suite"], r["case"], r["seed"], r["method"]) in good and r["budget_class"] == "standard" and (r["case"], r["seed"]) in GRID.get(r["suite"], ()))
 table = ["| method | " + " | ".join(f"{s} ({n})" for s, n in SIZE.items()) + " |", "|" + "---|" * (len(SIZE) + 1)] + \

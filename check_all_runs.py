@@ -3,11 +3,11 @@ usage: python check_all_runs.py  (uses the data generators of origin/grid-mae; v
 import os, csv, sys, json, random, subprocess, tempfile, numpy as np
 repo = os.getcwd()
 d = tempfile.mkdtemp(); subprocess.run(f"git archive origin/grid-mae | tar -x -C {d}", shell=True, check=True); sys.path.insert(0, d)
-import grid_mae as G
+os.chdir(d); import grid_mae as G; os.chdir(repo)
 os.chdir(d); import data_papers; os.chdir(repo)  # reads data/papers/ relative to the source tree
-R = [r for r in csv.DictReader(open("results/all_runs.csv")) if not r["use"] and r["mae_in"]]
+R = [r for r in csv.DictReader(open("results/all_runs.csv")) if not r["use"] and r["mae_in"] and not r["suite"].startswith("srbench")]  # srbench rows need the downloaded PMLB files: not checked here
 for r in random.Random(0).sample(R, 200):
-    suite, case, seed = r["suite"], r["case"], int(r["seed"]); X, y, pts = G.data(suite, case, seed)
+    suite, case, seed = r["suite"], r["case"], int(r["seed"]); os.chdir(d); X, y, pts = G.data(suite, case, seed); os.chdir(repo)  # some generators read files of the source tree
     if r["method"] == "v2":
         branch, f = r["source"].split(":")
         raw = [x for x in map(json.loads, G.sh("git", "show", f"origin/{branch}:{f}").splitlines()) if (x["suite"], x["case"].split("|")[0] if suite == "random" else x["case"], int(x["seed"])) == (suite, case, seed)]
