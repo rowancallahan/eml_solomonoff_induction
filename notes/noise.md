@@ -65,3 +65,14 @@ My base is 40/60 at SNR 10 (results/noise_autofe_base.jsonl); the report runner 
 (truth, p, N, SNR, seed) have different true variable sets in the two files (e.g. lin+x1x2 p5 N1000 SNR2 s0: `x2, x4, x5` there, `x1, x3` here), so noise_bench.py's simulator draws differently
 from the one behind v2_autofe200. On the matched labels the fits disagree in both directions (at least 15 cells, 8 against me, 7 for me). Not a difference of check or time cap.
 All comparisons in this note (base vs variants) use the same draws, so they are paired. Brier / ECE here are on mass_fam (merged structure mass).
+
+## SRBench-54 at 1% noise, plain model (speed 0de6748, no snapping), 600 reference-host seconds, 8 GB
+results/srb54_noise1_0de6748.jsonl (runner srb600.py; host factor 3.05 for the first 3 rows, 2.68 after the restart; all 54 rows ok).
+| | of 54 | Feynman (40) | Strogatz (14) |
+|---|---|---|---|
+| solved = strict check and r2_clean > .9999 | 10 | 7 | 3 |
+| struct = MAP structure refits the noiseless target to 1e-6 with all coefficients free | 31 | 23 | 8 |
+| accurate, r2_clean > .999 | 47 | | |
+Median 69 reference s; 3 fits at the 600 s cap. 21 problems have the exact structure but fail the strict check only through unrounded constants
+(e.g. `-0.999378*A_vec*q*rho_c_0/m - 0.0112103`, `12.5669*B*mom/h - 0.0192`): the same pattern as at 120 s, so more time does not close the strict gap; it is a formatting gap (see SNAP=1 above).
+SNAP=1's strict count was not taken from these fits (0de6748 has no snap step).
