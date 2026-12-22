@@ -9,8 +9,7 @@ operon: linreg, srbench0, srbench1: old: default pick, no front
 bms: fair_term, random: old: 120 s of a 1.69x slower host
 bms: nguyen: old: 120 s of a slower host
 bms: odd, autofe, wide: old: 120 s, host speed unknown
-sissopp: new_forms, nguyen, odd, autofe, poisson, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
-sissopp: wide: 48/108
+sissopp: new_forms, nguyen, odd, autofe, poisson, wide, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: new_forms: 103 equations cut
 sindy: fair_term: 67 equations cut
 sindy: random: 68 equations cut

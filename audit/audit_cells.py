@@ -96,7 +96,8 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
     have = {(m, s): w for m, D in SRC.items() for s, b in D.items() if (w := pick(m, s, b))}
     if len(show("bl-grid", "grid_bms_random120")) == N["random"]: have["bms", "random"] = "bl-grid:grid_bms_random120"  # rerun at the scaled budget, once complete
     for m in ("sindy", "gplearn", "autofeat", "sissopp"):  # an unfinished rerun never replaces a complete old column
-        if (m, "classic") in have and len({(r["case"], r["seed"]) for r in show(*have[m, "classic"].split(":"))}) < N["classic"]: del have[m, "classic"]
+        for s in ("classic", "wide", "odd", "autofe") if m in OLD else ("classic",):
+            if (m, s) in have and len({(r["case"], r["seed"]) for r in show(*have[m, s].split(":"))}) < N[s]: del have[m, s]
     for (m, s), w in have.items():
         for r in {(r["method"], r["case"], r["seed"]): r for r in sorted(show(*w.split(":")), key=lambda r: bool(r.get("front")))}.values():  # a repeated key: the row with the front
             yield r["method"], s, r["case"], r["seed"], r, w
