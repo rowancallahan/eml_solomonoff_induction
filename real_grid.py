@@ -8,7 +8,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
 import sys, re, json, time, subprocess, collections, numpy as np
 from multiprocessing.pool import ThreadPool
-RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new", "combined"); names = lambda: __import__("real_mae").names()
+RUNS, OUT, ANY = os.environ.get("RUNS", "results/real_runs.jsonl"), "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new", "combined"); names = lambda: __import__("real_mae").names()
 NS = lambda: __import__("grid_mae").NS | dict(pow2=np.square, pow3=lambda a: a ** 3, fac=lambda a: __import__("scipy.special").special.gamma(a + 1), square=np.square)
 def value(eq, X): return np.broadcast_to(np.asarray(eval(eq, NS() | {f"x{j + 1}": z for j, z in enumerate(X.T)}), float), len(X))
 def lineq(a, c): return " + ".join([repr(float(a))] + [f"{float(v)!r}*x{j + 1}" for j, v in enumerate(c) if v != 0])
@@ -94,13 +94,14 @@ def rows():  # mse / mse of the median from the stored R2 and the split's own y
     def put(r, m, b, s, status, src):
         for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], mse=None if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0], score_mse=1. if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0] / V[r["dataset"]][c][1], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
     for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
-        s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, "operon_bic" if r["method"] == "operon" else r["method"], 120, s, "timeout" if r["late"] else r["status"], "real_mae")
+        s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, dict(operon="operon_bic_unscaled", pysr="pysr_unscaled", bms="bms_unscaled", gplearn="gplearn_unscaled").get(r["method"], r["method"]), 120, s, "timeout" if r["late"] else r["status"], "real_mae")
     for r in map(json.loads, open(RUNS)):  # stored rows of the combined version: its own errors must come out
         if "own" in r: assert r["status"] == "ok" and np.allclose([r["in"]["score"], r["ex"]["score"]], r["own"][:2], rtol=1e-5), (r["dataset"], r["own"], r["in"]["score"], r["ex"]["score"])
     for r in [r for f in FILES() for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
             if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
+    for k in [k for k in out if k[1].endswith("_unscaled") and (k[0], k[1][:-9], *k[2:]) in out]: del out[k]  # a rerun at 120 reference seconds replaces the old row
     open(OUT, "w").write("".join(json.dumps(r) + "\n" for r in out.values())); print(len(out), "rows", sorted(collections.Counter((k[1], k[2]) for k in out).items()))
 def table():
     D = collections.defaultdict(dict); N = names()
@@ -119,7 +120,7 @@ def paired(a="v2", B=4000):  # v2 minus method on the sets both have (scores cap
             for f in ("score", "score_mse"):
                 for c in ("in", "ex"): d = np.array([min(1, D[a, b, c, n][f]) - min(1, D[m, b, c, n][f]) for n in N]); lo, hi = np.quantile(d[I].mean(1), (.05, .95)); C.append(f"{d.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]")
             print(f"| {b} | {m} | {len(N)} | " + " | ".join(C) + " |")
-EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600"}  # 600 s fits run by other sessions with this script, read from their branches
+EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600", "grid-pysr-b": "real_pysr120", "bl-grid": "real_bms120"}  # fits run by other sessions with this script, read from their branches
 def pull():
     subprocess.run(["git", "fetch", "-q", "origin"], check=True)
     for b, F in EXT.items():
@@ -143,7 +144,7 @@ def causes(a="v2"):
     """Why v2 trails the best method, one line per set, in-range score at 600 s (PySR, BMS, Operon: 600 s if there, else 120 s). d = .02 is a tie. Rules, first match:
     timeout: the fit failed | level: within d of the best | linear part collapsed: a linear method is better by > d and v2 uses fewer inputs than boom selects | missed structure: another equation is better by > d
     | no short equation: no equation is better by > d, only TabPFN or gradient boosting"""
-    D = {}; [D.setdefault((r["dataset"], r["method"]), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "bms", "operon", "operon_bic"), ("tabpfn", "gbm"); C = collections.Counter()
+    D = {}; [D.setdefault((r["dataset"], r["method"].replace("_unscaled", "")), r) for r in sorted((r for r in map(json.loads, open(OUT)) if r["split"] == "in"), key=lambda r: -r["budget"])]; d = .02; LIN, EQ, BB = ("ridge", "lasso", "boom", "susier"), ("pysr", "bms", "operon", "operon_bic"), ("tabpfn", "gbm"); C = collections.Counter()
     used = lambda r: len(set(re.findall(r"x\d+", r["equation"]))); print(f"\n### Why {a} trails, per data set (in-range, 600 s; rules in `real_grid.py causes`)\n\n| dataset | {a} | best | best equation | inputs: {a} / boom / all | cause | any formula <= 20 nodes | within 5% of TabPFN | <= 40 nodes | within 5% |\n|---|---|---|---|---|---|---|---|---|---|")
     B, B2 = short(), short(40); near = lambda q, n: 'yes' if q[n][0] <= 1.05 * D[n, 'tabpfn']['score'] else 'no'
     for n in names():

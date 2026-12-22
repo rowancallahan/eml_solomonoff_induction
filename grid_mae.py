@@ -40,15 +40,16 @@ OWN = dict(v2new="origin/additive-regress", combined="origin/search-additive")  
 OLD = dict(pysr="pysr_old", operon="operon_old")
 import srbench as SB; SUB = set(SB.SUBSET); assert len(SUB) == 54
 def rows():
-    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", *OWN.values())]; assert not any("holdout" in b for b in B); R, F = [], {}
+    B = [b for b in sh("git", "for-each-ref", "refs/remotes/origin", "--format=%(refname:short)").split() if b.startswith("origin/grid-") or b in ("origin/rand-bench-2", "origin/bl-grid", *OWN.values())]; assert not any("holdout" in b for b in B); R, F = [], {}
     for b in B:
         for f in sh("git", "ls-tree", "-r", "--name-only", b, "results/").split():
-            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic", "_nofront"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and next((OWN[m] for m in OWN if m in f), None) == (b if b in OWN.values() else None): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
+            if f.startswith("results/grid_") and f.endswith(tuple(f"_{s}{t}.jsonl" for s in SIZE for t in ("", "_raw120", "_mdl1", "_3dec", "_bic", "_nofront", "120"))) and not f.startswith(("results/grid_cand", "results/grid_v2pair")) and next((OWN[m] for m in OWN if m in f), None) == (b if b in OWN.values() else None): r = J(b, f[8:]); F.setdefault(f[8:], []).append((int(sh("git", "log", "-1", "--format=%ct", b, "--", f)), len(r), b, r))
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), md5=hashlib.md5((k.pop("raw", None) or r.get("expr") or r.get("model") or "").encode()).hexdigest()[:12], **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
     for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in sorted(F.items(), key=lambda t: "_nofront" not in t[0])):  # copies on several branches: the latest commit. _nofront = first pass, read first so that reruns replace it
         for r in Q:
+            if "target" in r and "case" not in r: r |= dict(case=f"{r['target']}|{r['noise']}", exact=r["recovered"])  # classic gplearn on bl-grid
             v2 = r["method"] in ("v2", *OWN); s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
             if r["method"] in OWN and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r["maxerr"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex")))
             elif v2 and r["status"] == "ok": q = lp.get((s, c, r["seed"]), {}); assert not q or q["rule_key"][:300] == key[:300]; k = dict(noise=r["rule_noise"], lp=q.get("rule_lp"), maxerr=r["maxerr"] if not q else None)
@@ -58,7 +59,10 @@ def rows():
             if m == "bms": k = dict(shift=not (r.get("fac_fixed") or (f, c, r["seed"]) in {("grid_bms_random.jsonl", "rand_rand", q) for q in (23, 31, 128)}))  # those rows already store gamma(z + 1)
             f = f.replace("_nofront", "")  # the same runs, split over two files
             if m in ("pysr", "pysr_poisson") and r.get("front"): add(r, f, s, c, r["seed"], m + "_pick", "pick", None, front=r["front"], default=(r["expr"], r["exact"]))  # second pick on the same fit: pysr_pick.py
-            if m == "operon" and "front" in r:  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick, in newer files the MDL pick with the BIC pick beside it
+            if "bic_pick" in r: r = r | dict(expr_bic=r["bic_pick"]["expr"], exact_bic=r["bic_pick"]["exact"])  # wide
+            if m == "operon" and "front" in r and "pick_mdl" not in r and "expr_bic" not in r: assert r.get("criterion", r.get("select")) in ("bayesian_information_criterion", "bic"), (f, r.get("criterion"))  # expr is the BIC pick
+            if m == "operon" and "pick_mdl" in r: add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"], raw="", default=(None, r["exact"]), idx=(r["pick_mdl"], r["pick_len"]), exact_len=r["exact_len"], dropped=r["dropped"]); m = "operon_bic"; r = r | dict(exact=r["exact_bic"])  # expr = the BIC pick
+            elif m == "operon" and "front" in r:  # one stored front -> operon, operon_length (operon_pick); expr = the BIC pick, in newer files the MDL pick with the BIC pick beside it
                 add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"], raw="", default=(r["expr"], r["exact"]) if "expr_bic" in r else None); m = "operon_bic"
                 if "expr_bic" in r: r = r | dict(expr=r["expr_bic"], exact=r["exact_bic"])
             elif m == "operon": m = "operon_old"  # no front: old selection rule
@@ -76,10 +80,12 @@ def rows():
             if r["method"] == "v2b" and r["noise"] == 0 and r["seed"] == 0 and r["problem"] in SUB and (f != "srb_run" or r["problem"] not in done and r["solved"]): add(r, "srb v2 600 s", "srbench0", r["problem"], 0, "v2_fbadc8b", r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
             m = {"v2b": "v2", "operon": "operon_old"}.get(r["method"], r["method"])
             if r["method"] not in ("v2", "macro") and r["seed"] == 0 and r["problem"] in SUB: add(r, f"{f} {r['budget']:.0f} s", {0.: "srbench0", .01: "srbench1"}[r["noise"]], r["problem"], 0, "v2_fbadc8b" if m == "v2" else m, r.get("model"), bool(r["solved"]), x0="cols", status="timeout" if "error" in r else "ok", r2=r.get("r2_clean"))
+    for r in J("origin/bl-bms", "fm_bms_classic.jsonl"):  # the 40 classic BMS runs (5% noise, seed 0) that grid-bms-a did not repeat: 120 s, not scaled
+        if r["noise"] == .05 and r["seed"] == 0: add(r, "grid_bms_classic.jsonl", "classic", f"{r['target']}|{r['noise']}", 0, "bms", r["expr"], r["recovered"], 400, r2=r.get("r2"))
     C = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r in R: C[r["suite"], r["method"]][r["src"]][r["case"], r["seed"]] = r  # reruns are appended to the same file: the last row wins
     out = []
-    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
+    for (s, m), src in C.items(): best = max(src, key=lambda f: (len(src[f]), f.startswith("grid_"), "random120" in f, "v2 600 s" in f, "120 s" in f)); assert len(src[best]) <= SIZE[s], (s, m, best); out += src[best].values()
     return out
 
 # ---------------------------------------------------------------- score
@@ -105,7 +111,10 @@ def job(a):
     fam = BR.sim_rand(k)["meta"]["fam"] if c == "rand_rand" else "law" if s == "random" else None
     for r in list(Q):  # Operon fronts: the fixed rule of operon_pick on this fit's training data
         if r["expr"] == "front":
-            import operon_pick as OP; P = OP.pick(X, y, r["front"]); assert not r["default"] or r["front"][P["mdl"]]["expr"] == r["default"][0], (s, c, k); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["default"][1] if q == "mdl" and r["default"] else r["front"][P[q]].get("exact"), md5=hashlib.md5(r["front"][P[q]]["expr"].encode()).hexdigest()[:12]) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
+            import operon_pick as OP
+            if r.get("dropped"):  # as the runner (grid_pick.py on bl-grid): members whose printed constants no longer give the fitted model
+                import pyoperon as op; ds, Pr, names = OP.problem(X, y); ok = lambda m: abs(np.mean((np.asarray(op.Evaluate(op.DispatchTable(), OP.parse(m["expr"], names), ds, Pr.TrainingRange), float) - y) ** 2) - m["mse"]) < 1e-3 * m["mse"] + 1e-9 * y.var(); F = [m for m in r["front"] if ok(m)]; assert len(F) == len(r["front"]) - r["dropped"]; r["front"] = F
+            P = OP.pick(X, y, r["front"]); assert not r["default"] or (P["mdl"], P["length"]) == r["idx"] if "idx" in r else not r["default"] or r["front"][P["mdl"]]["expr"] == r["default"][0], (s, c, k, P["mdl"], P["length"], r.get("idx")); Q.remove(r); Q += [r | dict(method=m, expr=r["front"][P[q]]["expr"].replace("^", "**").replace("X", "x"), exact=r["default"][1] if q == "mdl" and r["default"] else r.get("exact_len", r["front"][P[q]].get("exact")), md5=hashlib.md5(r["front"][P[q]]["expr"].encode()).hexdigest()[:12]) for m, q in (("operon", "mdl"), ("operon_length", "length"))]
         if r["expr"] == "pick": import pysr_pick as PP; e = r["front"][PP.pick(X, y, r["front"], "poisson" in r["method"])]["expr"]; r |= dict(expr=e, exact=bool(r["default"][1]) if e == r["default"][0] else None, md5=hashlib.md5(e.encode()).hexdigest()[:12])
     for r in Q:
         o = {q: r[q] for q in ("suite", "case", "seed", "method", "src", "budget", "secs", "exact", "md5")} | dict(fam=fam); failed = r["status"].startswith(FAIL); cut = not failed and (len(r["expr"]) >= r["cap"] or not r["expr"] and r["method"] not in ("v2", *OWN))
