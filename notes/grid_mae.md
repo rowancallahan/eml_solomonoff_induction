@@ -144,9 +144,9 @@ combined at 120 s minus the other at 120 s, MAE, [90% interval over datasets], a
 
 **Time.** v2new gains almost nothing from 600 s. BMS gains most.
 
-**Why v2new trails the best method** (in-range, 600 s, rules in `real_grid.py causes`): see the counts at the end of `notes/real_mae_tables.md`. They change when a package column is added.
+**Why combined trails the best method** (in-range, rules in `real_grid.py causes`; packages at 600 s, combined at 120 s): another method has a better equation 11 sets, no equation is better, only TabPFN or boosting, 7, level 7, a linear method with more inputs is better 3. The first number grew when SINDy and autofeat were added.
 
-**Do short formulas reach TabPFN?** The same table counts the sets where any stored formula with at most 20 (40) nodes is within 5% of TabPFN in-range. It takes the best on the test rows, so it shows existence and favours the formulas.
+**Do short formulas reach TabPFN?** Within 5% of its in-range error: 11 of 28 sets with at most 20 nodes, 13 with at most 40. This takes the best on the test rows out of all stored formulas and fronts, so it shows existence and favours the formulas.
 
 **Limits**
 - PySR's 120 s fits ran in warmed-up workers: Julia's compile time is not charged. At 600 s it is.
