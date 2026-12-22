@@ -11,7 +11,7 @@ import graph_eml as G
 def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
 def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
-def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
+def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = np.nan_to_num(G.Model.design(None, st.trees, v[1 + K:], X), nan=0., posinf=0., neginf=0.) @ v[:1 + K]; return np.exp(eta) if st.top else eta  # a root that is not finite at a point adds nothing there
 
 def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
