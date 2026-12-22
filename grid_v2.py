@@ -30,7 +30,7 @@ def one(s, c, k):
         X, y, noise, Xg, fg, tol = data(s, c, k); t = time.time(); _, r = U.fit(X, y, noise, seed=k); secs = time.time() - t; st, nz = r["st"], r["noise"]
         if s == "nguyen": err = np.abs(U.pred(st, Xg) - fg).max() / np.abs(fg).max(); ok = err < tol
         else: ok, info = U.check(r, Xg, fg, tol); err = info["maxerr"] if info else None
-    U.emit(dict(secs=round(secs, 1), exact=bool(ok), maxerr=None if err is None or not np.isfinite(err) else float(err), expr=BS.equation(st, X.shape[1])[:400], status="ok", key=U.key(st)[:400], rule_noise=nz))
+    U.emit(dict(secs=round(secs, 1), exact=bool(ok), maxerr=None if err is None or not np.isfinite(err) else float(err), expr=BS.equation(st, X.shape[1]), status="ok", key=U.key(st), rule_noise=nz))
 def go(a):
     s, c, k = a; t = time.time(); p = subprocess.run(["bash", "-c", f'ulimit -v 4500000; exec timeout {CAP} "$@"', "_", sys.executable, "grid_v2.py", "one", s, c, str(k)], capture_output=True, text=True)
     res = json.loads(p.stdout) if p.returncode == 0 else dict(secs=round(time.time() - t, 1), exact=False, maxerr=None, expr="", status="timeout" if p.returncode == 124 else "oom" if "MemoryError" in p.stderr else "crash: " + p.stderr[-200:])
