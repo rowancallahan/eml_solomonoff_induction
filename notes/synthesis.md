@@ -57,3 +57,25 @@ What it took, both consequences of the principle:
 4. The two halves add: a cheaper repeated shape makes g with 3 equal terms (norm in 3D) both cheaper and easier to find.
 
 Limits: sin / cos of a sum and ln with unknown scale cannot be undone (periodic; the scale is not absorbed); they are only in the list of simple functions, on a grid. A pole inside the box breaks the data pilot.
+
+# Part 2: the move in infer.py, and its frozen test
+Frozen at f258d6a, against 39e780c. 200 unseen draws (seeds 770,000+), both versions back to back on the same host, .92 x 120 reference seconds, 3 GB, 4 hosts; nobody read a row before all 400 were in. `python frozen_report.py` gives the full table.
+
+| group | n | right | MSE in range | MSE extrapolation | size |
+|---|---|---|---|---|---|
+| classic laws | 60 | 24 -> 21 (+0 -3) | .183 -> .134 | .286 -> .287 | 15.0 -> 12.8 |
+| random equations | 60 | 19 -> 23 (+5 -1) | .272 -> .242 | .287 -> .256 | 35.4 -> 22.4 |
+| p >= 100, N <= 200 | 60 | 37 -> 42 (+5 -0) | .142 -> .063 | .191 -> .083 | 4.9 -> 5.2 |
+| nested sums | 20 | 2 -> 4 (+2 -0) | .0045 -> .0014 | .0134 -> .0058 | 16.5 -> 12.1 |
+| **all** | 200 | **82 -> 90 (+12 -4)** | **.180 -> .132 (-27%, 90% interval 17-37%)** | **.230 -> .188 (-18%, 6-30%)** | 18.2 -> 13.3 |
+
+**The marks (MSE down 5%, right not down by more than 2; p > N not worse) are met.** Absolute error: -20% in range, -13% beyond it. Median time 9 -> 17 s. Failed runs: 1 -> 0.
+
+Against it:
+- Classic laws lose 3 and gain 0; extrapolation there does not improve. Of the 4 losses in all, 2 are search misses (the old answer has the higher score: 770036 by 4.3 nats, 770026 by 1.1, where the new search stopped after 16 s against 121 s) and 2 have the higher score with the new answer (770021 by 36 nats: a junk root that fits a few points and gives extrapolation error 1; 771037 by .3).
+- With p >= 100 the gain is in laws among irrelevant inputs (2 -> 4 right, MSE .40 -> .10). Linear truths are unchanged (14 of 15), pairs +1.
+- infer.py 308 -> 472 lines (model.py unchanged, 116): the old screens went, the move is longer than they were.
+
+SRBench, 54 problems, 1% noise, 600 s (measurement only; the old rows are of speed 0de6748, from another host, so not paired): strict 10 -> 14, right structure 31 -> 36 (+8 -3), mean MSE .0018 -> .0002.
+
+For the owner (model, not search): a dispersion parameter for counts; a fit that stops at its iteration limit can give a finite score to a state that is rank-deficient in the limit.
