@@ -49,7 +49,7 @@ ftol 1e-6 (xtol, gtol 1e-9) on top: 0.9 / 3.1 / 2.4 / 2.0 s but worse > .01 nats
 - The 12 timeouts are p >= 50 or Poisson fits. p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path (K up to 80) is 56 of 94 s of LM time; Poisson: every fit is LM
   (~130 Jacobians per fit). Neither is fixed here (see future work).
 
-## 4. Final code = combo + deepmem (`speed`, 499 lines: graph_eml.py 401 + bench_unified.py 98)
+## 4. Final code = combo (`speed`, 499 lines: graph_eml.py 401 + bench_unified.py 98)
 1. `fit`: the Jacobian evaluates one tree per free constant (was: every free-constant tree per constant); f and jac share the design at a point;
    LM runs in 4 chunks of 10 (len(v) + 1) evaluations and a chunk that ends rank-deficient ends the fit. Same optimum definition, same Laplace charge, same 4 starts.
 2. `library` memoised on X (lru_cache, 4 entries): the lognormal model of a data set reuses the normal model's pool.
@@ -57,8 +57,7 @@ ftol 1e-6 (xtol, gtol 1e-9) on top: 0.9 / 3.1 / 2.4 / 2.0 s but worse > .01 nats
    For N <= 300 nothing changes (sanity: 80 / 80 identical MAPs; classic N = 300: 235 / 240 identical MAPs, the 5 others from LM round-off).
 4. `budget=` seconds in `graph_eml.fast` and `bench_unified.fit` (default: none). Checked once per sweep; a pool build is not interrupted
    (overrun seen: up to 15 s at budget 105). With a budget the result depends on the machine; without it nothing changes.
-5. deepmem: the deep move's `grow()` memo is bounded by size (min(300, 3e4 / len(T0)) entries). At p = 100 one entry is 14.1 MB, so 300 entries were 4.1 GB:
-   the 40 MemoryError rows of rand-bench at fbadc8b (notes/rand_bench_handover.md). A pure cache: no result changes, p <= 10 keeps 300 entries.
+5. (withdrawn) deepmem. The deep move is fbadc8b's code again; see §6b.
 
 ## 5. Results against fbadc8b and 473bdb0 (same machine, 4 processes, 1 thread each)
 SRBench, the 54 problems of notes/srbench.md, noise 0, seed 0, hard cap 120 s (+5), rows `results/speed/srb54_*.jsonl`:
@@ -116,10 +115,34 @@ Verdict per part:
 - own-tree jac + shared design: no measurable change of results, small gain. Keep.
 - library memo: 2 lines, results identical by construction, 5 -> 3 capped. Keep.
 - budget argument: 0 lines, off by default. Keep.
-- deep memo bound: 0 lines, pure cache. Keep (p >= 50 check below).
+- deep memo bound: withdrawn, it made memory worse (§6b).
 - LM chunks: the main gain (9 -> 3 capped) and the only part that costs recovery (30 -> 25 of 35 chain-seed runs; SRBench 54 total still 18 -> 25 solved because 15 more problems finish).
   It trades exact recovery on hard-mixing problems for finishing at all. Not a free win: the owner's rule (recovery must not get worse) is broken on predprey1 / predprey2.
 - 300-row screen: ~15 % time at 120 s (median 116 -> 99 s), counts 4 / 7 / 6 without vs 3 / 6 / 5 with; it changes the pool for N > 300 (one odd-suite loss). Earns its line only under a tight budget.
+
+## 6b. p >= 50 on fresh DEV draws (24 seeds of 1000-1064 with p >= 50, 300 s, 4.5 GB address space, 4 processes)
+Rows `results/speed/p50/`.
+
+| code | finished | timeout | MemoryError | rule strict | rule numeric |
+|---|---|---|---|---|---|
+| fbadc8b | 17 | 6 | 1 | 11 | 12 |
+| speed with the gm bound min(300, 3e4 / len(T0)) (pushed as 9cc5312) | 14 | 3 | 7 | 9 | 9 |
+
+14 / 14 common MAPs identical, their time 922 -> 637 s. Three draws only fbadc8b finished (1004, 1008, 1064). So the bound was a loser:
+clearing `gm` more often does not free memory, because each cached deep `table` (lru_cache 256) keeps its context arrays alive (~800 MB per table at p = 100; RSS 4.3 GB with 5 tables).
+The MemoryError is in fbadc8b too (same place: deep -> table -> add -> dfast); a faster fit just reaches the deep move inside 300 s more often.
+
+Retries on the 8 draws that crashed or were lost (1000 1002 1004 1008 1032 1054 1063 1064):
+
+| variant | MemoryError | finished | note |
+|---|---|---|---|
+| table cache 16 + gm bound | 6 of 8 | | loser |
+| tables keep context trees only + table cache 8 + gm bound 1e5 / len(T0) (`speed_patches/deepmem2_trees_only.patch`, 0 lines) | 0 of 8 | 1 of 8 at 4 processes (1064) | RSS flat at 2.7-2.8 GB; 1004 takes 154 s vs 99 s (2 processes), same MAP; times out where fbadc8b finishes 1004 and 1008 |
+| fbadc8b's deep code inside speed (= committed) | 2 of 6 run (1000, 1008) | 2 of 6 (1002, 1004 in 202 s vs 208 s) | 1002 is a timeout at fbadc8b |
+| committed + library cache 1 instead of 4 | 0 of 2 (1000, 1008) | 0 of 2 (timeouts) | undecided |
+
+Verdict: no variant is better than fbadc8b on both memory and time at p = 100. Committed: fbadc8b's deep code unchanged. The trees-only patch is a trade
+(no MemoryError, ~1.5x slower deep move at p = 100) and is left out. p >= 50 memory is an open problem of the deep move, not solved here. Runs at this edge vary with machine load.
 
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
