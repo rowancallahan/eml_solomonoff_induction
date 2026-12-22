@@ -9,12 +9,13 @@ import sys, json, time, zlib, itertools, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
 import grid_v2new as V
 ROOT, W = V.ROOT, os.environ["WT"]
+SCRIPT = os.path.abspath(__file__)
 OUT, ARMS = f"{ROOT}/results/nb_ab.jsonl", dict(base=f"{W}/base_fix", negbin=f"{W}/nb")
 
 def one(arm, case, B):
     sys.path[0] = ARMS[arm]; sys.path.append(f"{W}/v2")  # bench_poisson lives only in the v2 tree; every other module comes from the arm
     import resource, bench_unified as U, bench_rand as BR, graph_eml as G
-    assert all(m.__file__.startswith(ARMS[arm] + "/") for m in (U, BR, G))
+    import model; assert all(m.__file__.startswith(ARMS[arm] + "/") for m in (U, BR, G, model)) and (arm != "negbin" or hasattr(model, "lint") == ARMS[arm].endswith("/nb2"))
     kind, *k = case.split("|")
     if kind == "draw":
         seed = int(k[0]); D = BR.sim_rand(seed); fam = D["meta"]["noise_family"]; assert BR.FIT[fam] == "poisson"
@@ -41,7 +42,7 @@ def cases():
 
 def go(arm, case, F):
     B = .92 * 120 * F
-    r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, os.path.abspath(__file__), "one", arm, case, str(B)], cwd=ARMS[arm], capture_output=True, text=True)
+    r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, SCRIPT, "one", arm, case, str(B)], cwd=ARMS[arm], capture_output=True, text=True)
     r = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else dict(family=None, status=f"exit {r.returncode}: {r.stderr[-300:]}", right=False, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., secs=B)
     open(OUT, "a").write(json.dumps(r | dict(case=case, arm=arm, F=round(F, 3), secs=round(r["secs"] / F, 1))) + "\n"); return r["status"][:60]
 

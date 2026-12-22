@@ -5,7 +5,7 @@ the 48 runs of bench_poisson (seen before) -> reported only.
 MARKS, fixed before any paired fit: on the 40 true-Poisson draws right down by at most 1 AND err (MSE, in and ex averaged, capped) up at most 3%;  on the 40 negative binomial draws err at least 20% lower."""
 import sys, os, json, itertools, numpy as np
 import nb_ab as A
-SEEDS, A.OUT = f"{A.ROOT}/results/nb2_seeds.json", f"{A.ROOT}/results/nb2_ab.jsonl"; A.ARMS["negbin"] = f"{A.W}/nb2"
+SEEDS, A.OUT = f"{A.ROOT}/results/nb2_seeds.json", f"{A.ROOT}/results/nb2_ab.jsonl"; A.ARMS["negbin"], A.SCRIPT = f"{A.W}/nb2", os.path.abspath(__file__)
 
 def seeds():
     sys.path.append(A.ARMS["base"]); import bench_rand as BR; q = dict(poisson=[], nb=[])
@@ -41,5 +41,6 @@ def report():
 
 A.cases_nb = A.cases
 if __name__ == "__main__":
-    if sys.argv[1] == "list": json.dump(seeds(), open(SEEDS, "w")); print(open(SEEDS).read())
+    if sys.argv[1] == "one": A.one(sys.argv[2], sys.argv[3], float(sys.argv[4]))
+    elif sys.argv[1] == "list": json.dump(seeds(), open(SEEDS, "w")); print(open(SEEDS).read())
     else: globals()[sys.argv[1]]()
