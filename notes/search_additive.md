@@ -181,7 +181,16 @@ Both false alarms are nested sums, 2 of the 20 draws of that group: an input tha
 - The 20 frozen draws: 20 of 20 with the formula, lp and noise model of f258d6a (`results/check_merge20.jsonl`), 773018 included. sanity: 80/80, same formulas and lp.
 
 ## Grid driver (`grid_all.py`, not started)
-Suites of `grid_combined.py` + SRBench at both noise levels + core_poly 720,108-720,215, split over hosts by `k/n`, resumable. Usage is in the file. `breadth` stops at an assert: its seeds are 960,000-960,095, and seeds >= 900,000 are off limits.
-- Tested with 428519e: setup from nothing (77 s), one job of each suite (all finished), sharding and resuming. 1,205 jobs.
-- Time on 7 hosts at host factor 1.5: 20 min at 17 s per run, 55 min at 49 s. 49 s is the mean of the 13 test jobs; the median was 30 s. On the 11 that d0c08b9 also ran, this version took 1.6 times as long in total.
-- Exact SRBench runs can count as unsolved: `sqrt(Bx^2 m^2 + By^2 m^2 + Bz^2 m^2)` against `m sqrt(Bx^2 + By^2 + Bz^2)` fails the check, which does not know m > 0 (feynman_III_10_19, R2 = 1).
+Suites of `grid_combined.py` + SRBench at both noise levels + core_poly 720,108-720,215 + breadth (96 sets) + p = 1000 (20 sets, always 600 s), split over hosts by `k/n`, resumable. 1,321 jobs. Usage is in the file.
+- Seeds >= 900,000 stop at an assert; the only exception is breadth's 960,000-960,199. The benchmark branches are pinned to commits, so every host has the same data code.
+- Tested with 428519e: setup from nothing, one job of each suite (all finished), sharding and resuming. The p = 1000 job gives the lp and MSE of speed's f258d6a row, and its data match the stored checksums.
+- Time on 7 hosts at host factor 1.5: 22 min at 17 s per run, 60 min at 49 s. 49 s is the mean of the first 13 test jobs; the median was 30 s. On the 11 that d0c08b9 also ran, this version took 1.6 times as long in total.
+
+## Correct formulas the SRBench check rejects (check left as it is)
+Clean data, R2 = 1, equal to the truth when the variables are positive (they are in the data; the check does not know it):
+| problem | answer | truth | where |
+|---|---|---|---|
+| feynman_III_10_19 | `sqrt(Bx^2 m^2 + By^2 m^2 + Bz^2 m^2)` | `m sqrt(Bx^2 + By^2 + Bz^2)` | 428519e, 120 s. Passes when m stands outside the root (d0c08b9) |
+| feynman_test_5 | `6.283 d^1.5 / (G^.5 (m1 + m2)^.5)` | `2 pi d^1.5 / sqrt(G (m1 + m2))` | d0c08b9, 120 s and 600 s |
+
+Three d0c08b9 answers (III_10_19, I_30_3, shearflow2) fail the raw check only through constants like 1e-16 or powers like 1.0, and pass after float hygiene (`solved_clean`). The opposite error: feynman_test_1 passes wrongly (speed's notes, section 9d).
