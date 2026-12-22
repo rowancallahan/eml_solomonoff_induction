@@ -6,3 +6,23 @@
 {"suite": "wide", "case": "x^2|abs", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**2", "status": "ok"}
 {"suite": "wide", "case": "x^3|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
 {"suite": "wide", "case": "x^3|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "x^3|rel", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "x^3|abs", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "x^3|abs", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "x^3|abs", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "x1**3", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|rel", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|abs", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|abs", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "sqrt(x)|abs", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 1.0, "maxerr": null, "expr": "sqrt(x1)", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 0.9999995570883019, "maxerr": 0.0, "expr": "2.001389243511*x1**1.49893386938635", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 0.9999992282403128, "maxerr": 0.0, "expr": "2.00066889854405*x1**1.50012638906681", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|rel", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.1, "r2": 0.9999968699245732, "maxerr": 0.0, "expr": "1.99714405468635*x1**1.50064702857527", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|abs", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.2, "r2": 0.9999996805992032, "maxerr": 0.0, "expr": "2.00176864151618*x1**1.49888933919458", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|abs", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.4, "r2": 0.9999996354170576, "maxerr": 0.0, "expr": "2.00037133057074*x1**1.50013738963482", "status": "ok"}
+{"suite": "wide", "case": "Kepler 2 a^1.5|abs", "seed": 2, "method": "bms", "budget": 210, "exact": true, "secs": 210.3, "r2": 0.9999980517796208, "maxerr": 0.0, "expr": "1.99724684573405*x1**1.50082719789484", "status": "ok"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 0, "method": "bms", "budget": 210, "exact": true, "secs": 210.4, "r2": 0.9999991827512659, "maxerr": 0.0, "expr": "2.99773546299358*exp(-1.99778310542836/x1)", "status": "ok"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 1, "method": "bms", "budget": 210, "exact": true, "secs": 210.5, "r2": 0.999997795204622, "maxerr": 0.0, "expr": "3.00280714813103*exp(-2.00174448127471/x1)", "status": "ok"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|rel", "seed": 2, "method": "bms", "budget": 210, "exact": false, "secs": 210.3, "r2": 0.9999907343149402, "maxerr": 1.0157796375118815e-05, "expr": "(1.00019380061245 - 0.00035295743556274/x1)**5661.5258298097", "status": "ok"}
+{"suite": "wide", "case": "Arrhenius 3 exp(-2/T)|abs", "seed": 0, "method": "bms", "budget": 210, "exact": false, "secs": 210.5, "r2": 0.9999403583186636, "maxerr": 0.004485149254424689, "expr": "2.31214041352787 - 2.99599409384744*0.635807791972043**x1", "status": "ok"}
