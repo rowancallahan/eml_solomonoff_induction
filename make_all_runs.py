@@ -2,7 +2,7 @@
 Key: (suite, case, seed, method, budget_class). `use` empty = good row; a timeout / oom / nonpositive is a good row (a real result of the method), a crash is not.
 `budget` is what the runner recorded (v2 ran with 300 s in the `standard` class, packages with 120 s).
 Errors (mae, rel_mae = mae / mae of the median(y_train) constant) are joined from origin/grid-mae results/grid_mae.jsonl; blank where that file has not scored this very run."""
-import os, re, sys, statistics, csv, json, glob, tempfile, functools, subprocess, collections
+import os, re, sys, hashlib, statistics, csv, json, glob, tempfile, functools, subprocess, collections
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True).stdout
@@ -30,7 +30,10 @@ for f in sorted(HAVE):
         assert own, (f, pat, HAVE[f]); copies = {b: sh("git", "show", f"origin/{b}:results/{f}") for b in own}
         FILES.append((max(own, key=lambda b: len(copies[b])), f))
 
-MAE = {(r["suite"], r["case"], r["seed"], r["method"], r["src"]): r for r in J("grid-mae", "grid_mae.jsonl")}
+# errors are joined on the equation text: grid_mae's md5 = first 12 hex digits of the md5 of the runner's stored expr / model (Operon: of the chosen front member)
+md5 = lambda t: hashlib.md5((t or "").encode()).hexdigest()[:12]
+GM = J("grid-mae", "grid_mae.jsonl"); MAE = {(r["suite"], r["case"], r["seed"], r["method"], r["md5"], r["src"]): r for r in GM if r["method"] != "tabpfn"}  # tabpfn has no equation; not a CSV method
+ANY = {k[:5]: r for k, r in MAE.items() if r["status"] == "ok" and r["md5"] != md5("") and not k[3].startswith("v2")}  # same equation from another copy (not v2: its refit depends on the file's noise)
 DROP = ("N05", "N06", "N11", "N18", "N26")
 SIZE = dict(classic=240, wide=108, autofe=21, linreg=60, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench_clean=54, srbench_noise1=54)
 METHODS = "v2 pysr operon bms sissopp gplearn sindy autofeat boom susier_Lp lasso".split()
@@ -53,14 +56,10 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
     if suite == "random": case = case.split("|")[0]  # some runners append the noise family
     budget = raw.get("budget"); b = float(budget or 0)
     cls = "no-memory-limit" if budget_file == "nomem" else "1800 s" if b >= 1800 else "600 s" if b >= 600 else "standard"
-    q = MAE.get((suite, case, seed, method, mae_src)); q = q if q and q["secs"] == raw.get("secs") else {}
-    ok = q.get("status") == "ok"
     r = dict(suite=suite, case=case, seed=seed, method=method, exact="" if exact is None else int(str(exact) == "True"),
-             rel_mae_in=q.get("in_", ""), rel_mae_ex=q.get("ex", ""), mae_in=q.get("mae_in") if ok else None, mae_ex=q.get("mae_ex") if ok else None,
+             rel_mae_in="", rel_mae_ex="", rel_mse_in="", rel_mse_ex="", mae_in=None, mae_ex=None, md5=md5(raw.get("expr") or raw.get("model")), key=(suite, case, seed, method), mae_src=mae_src,
              secs=raw.get("secs"), budget=budget, host_factor=raw.get("host_factor"), status=str(status or "ok")[:80], source=src, equation=equation or "", front=front, budget_class=cls)
     r["front_exact"] = "" if raw.get("front_exact") is None else int(str(raw["front_exact"]) == "True")
-    for k in ("in", "ex"):  # grid_mae's mse_* is already MSE / MSE of the training median (1 for a failed run)
-        r[f"rel_mse_{k}"] = q.get(f"mse_{k}")
     r["suite"] = dict(srbench0="srbench_clean", srbench1="srbench_noise1").get(suite, suite)
     r["use"] = use(r); RUNS.append((prio, r))
 
@@ -69,7 +68,7 @@ def pick_front(x):  # the last row added: replace the file's formula by operon_p
     if r["case"] != x["case"].split("|")[0] and x["suite"] == "random": return
     if str(r["status"]).startswith(("crash", "timeout", "oom")): return
     X, y, _ = data(r["suite"], r["case"], r["seed"]); q = x["front"][OP.pick(X, y, x["front"])["mdl"]]; e = formula_of(q)
-    r.update(equation=e, exact="" if q.get("exact") is None else int(str(q["exact"]) == "True"), front=False, picked=True); r["use"] = use(r)
+    r.update(equation=e, md5=md5(q["expr"]), exact="" if q.get("exact") is None else int(str(q["exact"]) == "True"), front=False, picked=True); r["use"] = use(r)
 for b, f in FILES:
     X_ = J(b, f)
     if f.startswith("grid_pysr_"):  # a rerun with a stored front replaces the older row of the same run (both can be in the file)
@@ -102,7 +101,13 @@ for _, r in RUNS:
     a = AUD.get((r["method"], r["suite"], r["case"], r["seed"], src))
     if not a or a["secs"] != r["secs"]: continue
     for k in ("right", "nearly", "right_form", "close"): r[f"audit_{k}"] = "" if a.get(k) is None else int(a[k])  # right / nearly / right_form are disjoint; '' = not judged
-# the error join matches on file and run time only, and a rerun can share both: keep joined errors only if this row's own formula gives that MAE (v2 rows: structure only; srbench: data not here)
+for _, r in RUNS:  # join the errors (rows made on this branch already carry their own)
+    if r["source"].startswith("report:"): continue
+    k = (*r["key"], r["md5"]); q = MAE.get((*k, r["mae_src"])) or ANY.get(k)
+    if not q: continue
+    ok = q["status"] == "ok"  # mse_* is already MSE / MSE of the training median (1 for a failed run)
+    r.update(rel_mae_in=q["in_"], rel_mae_ex=q["ex"], rel_mse_in=q.get("mse_in"), rel_mse_ex=q.get("mse_ex"), mae_in=q["mae_in"] if ok else None, mae_ex=q["mae_ex"] if ok else None)
+# check of the join: keep errors only if this row's own formula gives that MAE (v2 rows: structure only; srbench: data not here)
 STALE = []
 for _, r in RUNS:
     if r["mae_in"] is None or r["method"].startswith("v2") or r["suite"].startswith("srbench") or r["source"].startswith("report:"): continue
