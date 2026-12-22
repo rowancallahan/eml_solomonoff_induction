@@ -3,7 +3,7 @@ Data, noise, settings and check: srbench.py (branch srbench, m_pysr and solved).
 import os, sys, json, subprocess, multiprocessing.pool
 os.environ["BUDGET"] = "194"  # 120 s x host factor 1.62
 import numpy as np, sympy as sp, srbench as S, pysr_pick as PP
-BUDGET, NOISES = 194, (0.0, 0.01)
+BUDGET, NOISES = 194, (0.0,)  # the 1% level is run by another session
 
 def job(name, noise):
     r = S.one("pysr", name, 0, noise); X, y, Xt, yt, ft, truth, s = S.load(name, noise, 0); front = r["info"]["front"]
