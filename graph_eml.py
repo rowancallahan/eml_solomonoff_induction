@@ -450,7 +450,7 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, **kw):
     t0 = time.time(); f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in f["support"]]
     if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, budget - (time.time() - t0), **kw)
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
-    nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
+    nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["logZ"] -= LN2 * (1 + np.log2(1.25)); f["odds"] = f["logZ"] - (logsumexp(nl) if nl else -INF)  # no other shape, top 0
     m.beta = (f["a"], f["beta"]) if f["beyond"] <= T_BF or f["odds"] > 0 else None; return m, tr
 def predict(m, X):  # the answer at new inputs
     if m.beta: return m.beta[0] + X @ m.beta[1]
