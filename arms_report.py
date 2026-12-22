@@ -12,6 +12,7 @@ def table(K, title):
         e, m, r = V["err"], V["mae"], V["recovered"]; b = e[B].mean(1); q = np.percentile(b[:, i] / b[:, i - 1] - 1, [5, 95]); g, l = (sum((r[:, x] > r[:, y])) for x, y in ((i, i - 1), (i - 1, i))); d = e[:, i] - e[:, i - 1]
         print(f"- {A[i]} vs {A[i - 1]}: err {e[:, i].mean() / e[:, i - 1].mean() - 1:+.1%} [{q[0]:+.1%}, {q[1]:+.1%}]; lower on {(d < -.001).sum()}, higher on {(d > .001).sum()} (by > .001); mae {m[:, i].mean() / m[:, i - 1].mean() - 1:+.1%}; recovery +{g} -{l}")
 K = sorted(D, key=str); table(K, "all")
+for a in A: c90 = [x for d in D.values() for x in d[a].get("covered90") or []]; print(f"\n90% intervals, {a}: {np.mean(c90) if c90 else np.nan:.3f} of {len(c90)} constants covered (recovered runs)")
 for f in sorted({d[A[0]].get("fam") or k[0] for k, d in D.items()}): table([k for k in K if (D[k][A[0]].get("fam") or k[0]) == f], f)
 P = [k for k in K if k[0] == "rand"]
 if P: table([k for k in P if D[k][A[0]].get("p", 0) <= 13], "random, p <= 13"); table([k for k in P if D[k][A[0]].get("p", 99) > 13], "random, p >= 50")
