@@ -5,7 +5,7 @@ sindy: autofe: 21 equations cut
 sindy: wide: 38 equations cut
 sindy: classic: 2 equations cut
 sindy: linreg: 30/60
-sindy: srbench1: 41/54
+sindy: srbench1: 48/54
 autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
 autofeat: wide: 28 equations cut

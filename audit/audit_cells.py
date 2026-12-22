@@ -173,6 +173,8 @@ def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus 
     if "results/srb54_noise1_0de6748.jsonl" in has("noise"):  # history: the version of v2_new at 600 s, 1% noise
         for r in show("noise", "srb54_noise1_0de6748"): yield "v2_new_600", "srbench1", r["problem"], 0, r | dict(model=r["equation"], expr=r["equation"], exact=r["strict"], solved=r["strict"]), "noise:srb54_noise1_0de6748"
 def one(m, s, c, k, r, w):
+    if m.startswith("operon") and r.get("front") and not r.get("expr"): r = r | dict(expr=r["front"][0]["expr"])  # the runner adopted our pick and dropped expr; the pick below comes from the front
+    assert not (r.get("front") and r.get("status", "ok") == "ok" and not r.get("expr") and not m.endswith("_pick")), (m, s, c, k, "a front but no equation")
     print(m, s, c, k, file=sys.stderr, flush=True) if os.environ.get("V") else None
     out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg("v2" if m in ("v2_new", "combined") else m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
     if LR: out |= dict(strict=out["stored"], lenient=out["stored"])

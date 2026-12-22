@@ -58,7 +58,7 @@ def main():
     for s in N:
         if s == "wide" or f"grid_combined_{s}.jsonl" in seen: M[s, "combined"] = {(r["case"], r["seed"]): one_(r) for r in G(f"origin/{dict(wide='noise').get(s, 'search-additive')}:results/grid_combined_{s}.jsonl") if "ModuleNotFoundError" not in r["status"]}
     for (s, b), Q in list(M.items()):
-        if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N: continue
+        if b in ("v2", "combined", "v2new", "v2_fbadc8b") or b.endswith("_old") or s not in N or all(r["status"] in ("timeout", "fail") for r in Q.values()): continue
         for a in ("combined", "v2_new", "v2") if b != "v2_new" else ("combined",):
             A = M.get((s, a), {})
             if len(A) == len(Q) == N[s] and set(A) == set(Q) and not (a == "v2_new" and s == "linreg"):

@@ -320,6 +320,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 - **Operon, rerun with fronts and the fair pick (`grid_operon_srbench`, 54 + 54): the most right answers of all methods on both levels, 40 clean and 40 at 1%.** Combined against it, strict: clean 33 against 40 (5:12, p .14, level), 1% 28 against 40 (2:14, p .004, BEHIND). Official: clean 31 against 20 (13:2, p .007, ahead), 1% 11 against 9 (5:3, p .73, level). Operon against PySR default: strict 5:2 (level) and 11:1 (p .006, ahead); official 0:16 and 0:17 (behind).
 - The old Operon runs (25 and 22) had the default pick, no front, and no raised limit on generations. The official check was run here on our pick, which differs from the runner's pick in 59 of 108 rows (runner's pick: 14 and 7). The truth is on the front in 40 and 40 rows and our pick finds it every time; the 40 equations at 1% were read one by one. Seven checks gave no verdict and count as unsolved.
+- Errors against Operon (combined minus Operon): clean in range BEHIND (+0.0013 [0.0003, 0.0026], both tiny), clean extrapolation level (+0.056 [-0.018, 0.134]), 1% level on both (+0.0009 and +0.050 [-0.006, 0.112]). The runner's own official check of the fair pick (57812a3) agrees with the 20 and 9 on every row.
 - Operon keeps small leftover constants and imprecise constants as combined does; hence its low official count.
 - Official = the run-time `solved` count, because the rivals' official counts are run-time counts too; a cleaned count (33 / 9) exists for combined only.
 - The verdict at 1% depends on the grade. 19 combined rows are right and not official: they keep a small leftover constant (-0.011) or exponents such as 1.0007, which our strict grade accepts after a refit and the official check rejects. PySR has 4 such rows. The equations as printed are not the exact law.
@@ -591,7 +592,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=200 | v2_new | sissopp | ahead (12:0, p 0.00049) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
 | random:p>=50,N=1000 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
 | srbench0 | combined | bms | ahead (12:2, p 0.013) | ahead (-0.042 [-0.071, -0.018]) | level (-0.11 [-0.23, 0.0039]) |
-| srbench0 | combined | operon | level (5:12, p 0.14) | - | - |
+| srbench0 | combined | operon | level (5:12, p 0.14) | behind (0.0013 [0.00028, 0.0026]) | level (0.056 [-0.018, 0.13]) |
 | srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
 | srbench0 | combined | pysr_pick | level (6:9, p 0.61) | level (0.001 [-4.6e-05, 0.0024]) | level (0.041 [-0.039, 0.13]) |
 | srbench0 | combined | sissopp | ahead (20:0, p 0) | - | - |
@@ -602,7 +603,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | combined_600 | pysr_600 | level (5:12, p 0.14) | - | - |
 | srbench1 | combined | bms | ahead (8:1, p 0.039) | ahead (-0.037 [-0.062, -0.017]) | ahead (-0.13 [-0.25, -0.025]) |
-| srbench1 | combined | operon | behind (2:14, p 0.0042) | - | - |
+| srbench1 | combined | operon | behind (2:14, p 0.0042) | level (0.00088 [-0.00036, 0.0024]) | level (0.05 [-0.0056, 0.11]) |
 | srbench1 | combined | pysr | level (5:7, p 0.77) | level (0.00056 [-0.00064, 0.0021]) | level (0.022 [-0.035, 0.088]) |
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |
 | srbench1 | combined | sissopp | ahead (20:1, p 2e-05) | - | - |
