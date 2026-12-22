@@ -45,6 +45,7 @@ def one(seed, B):
     import graph_eml as G, bench_unified as U; assert G.__file__.startswith(sys.path[0]), G.__file__; D = data(seed); X, y, two = D["X"], D["y"], D["y"].min() > 0 and D["noise"] != "poisson"; med, t0, R = np.median(y), time.time(), {}
     for n in [D["noise"]] + [{"normal": "lognormal", "lognormal": "normal"}[D["noise"]]] * bool(two): R[n] = U.fit1(X, y, n, seed=seed, max_gb=3, budget=B / 2 if two and not R else B - (time.time() - t0))  # as bench_unified.fit
     secs = time.time() - t0
+    assert "normal" not in R or "dense" in R["normal"]["m"].cache, "the all-inputs state is missing"
     for ans in ["full"] + ["nodense"] * any("dense" in r["m"].cache for r in R.values()):
         C = {n: r["m"].finite([x for k, x in r["m"].cache.items() if ans == "full" or k != "dense"]) for n, r in R.items()}; n = max(C, key=lambda n: np.logaddexp.reduce([x.lp for x in C[n]])); b = max(C[n], key=lambda x: x.lp); all_in = b is R[n]["m"].cache.get("dense"); st = b if all_in else R[n]["m"].polish(b); st = st if R[n]["m"].finite([st]) else b; out = {}  # selection as in bench_unified.fit1
         for z, Z, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
