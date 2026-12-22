@@ -1,0 +1,22 @@
+| method | rows | right inputs and product (now) | and constants near (other suites' grade) | no equation stored | and separate coefficients |
+|---|---|---|---|---|---|
+| combined | 60 | 51 | 51 | 0 | 51 |
+| v2 | 60 | 51 | 51 | 0 | 51 |
+| v2_new | 60 | 51 | 51 | 0 | 51 |
+| boom | 60 | 29 | 29 | 0 | 29 |
+| susier_Lp | 60 | 26 | 24 | 2 | 26 |
+| pysr_pick | 60 | 24 | 23 | 0 | 6 |
+| ss | 40 | 19 | 0 | 19 | 19 |
+| susie | 60 | 19 | 0 | 19 | 19 |
+| susie_pairs | 34 | 19 | 0 | 19 | 19 |
+| operon | 60 | 18 | 18 | 0 | 18 |
+| pysr | 60 | 15 | 4 | 0 | 0 |
+| sissopp | 60 | 14 | 9 | 0 | 0 |
+| susier | 60 | 12 | 0 | 12 | 12 |
+| susier_pairs | 60 | 10 | 0 | 10 | 10 |
+| sindy | 35 | 4 | 4 | 0 | 4 |
+| autofeat | 60 | 2 | 2 | 0 | 2 |
+| bms | 60 | 0 | 0 | 0 | 0 |
+| gplearn | 60 | 0 | 0 | 0 | 0 |
+| lasso | 60 | 0 | 0 | 0 | 0 |
+| lasso_x | 60 | 0 | 0 | 0 | 0 |

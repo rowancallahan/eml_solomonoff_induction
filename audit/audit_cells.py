@@ -31,7 +31,7 @@ N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
     f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b) and any(r.get("status") != "timeout" for r in show(b, f));  # a file of time-outs only (SISSO++ linreg, rung 2) waits for its rerun
-    raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
+    raw = next((f + x for x in ("_rung2", "_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
     return f"{b}:{f}" if n >= N[s] - 40 * ((m, s) == ("bms", "classic")) or new and not raw else f"{b}:{raw}" if raw else None
 show = lambda b, f: [r if r.get("suite") != "classic" or "case" in r else dict(r, case=f"{r['target']}|{r['noise']}") for r in map(json.loads, subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines())]
 
@@ -230,6 +230,7 @@ def final(r):  # judged row -> the three columns
     return r | dict(right=s, nearly=near, right_form=False if s or near else None if l is None else bool(l))
 def setup(s, m, src):  # "final", or why the column still needs a rerun
     S = src.split(" + "); has_ = lambda *a: any(x in w for w in S for x in a)
+    if m == "sissopp" and has_("_rung2"): return "old: rung 2, rerun with the size-based rung"
     if m == "sissopp" and has_("_bic", "blgrid", "bl_ref_classic"): return "old: BIC pick, no sin/cos"
     if m == "gplearn" and (has_("_3dec", "classic_gplearn", "blgrid", "srb_run", "fm_linreg")): return "old: constants stored with 3 decimals"
     if has_("_raw120"): return "old: 120 s of a slower host"

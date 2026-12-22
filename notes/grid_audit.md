@@ -342,6 +342,24 @@ Scripts `audit/frozen_check.py` (datasets rebuilt, every stored structure refitt
 - One base draw (771017) crashed and counts as error 1; without it the result is the same.
 - SRBench 1% noise, 600 s: strict 36, official 14 (`results/audit_frozen_srb.jsonl`). Strict: PySR 31 (9:4, p 0.27), BMS 28 (11:3, p 0.057), the plain version 31 (8:3, p 0.23): level. Official: PySR 27 (2:15, p 0.002, BEHIND), BMS 22 (3:11, p 0.057, level, just), plain version 10 (5:1, level). Added later: Operon with the fair pick has 41 right (2:7, p 0.18, level) and 9 official (7:2, p 0.18, level); so f258d6a does not have the highest strict count.
 
+## linreg: what "right" means there
+The linreg count is support only, for every method: exactly the true inputs and the true product. Two stricter readings (`audit/linreg_near.py`, `audit/linreg_near.txt`, `audit/linreg_ties.py`, `results/audit_linreg_ties.jsonl`):
+
+| method (of 60) | support, as in the grid | grade of the other suites (constants near) | separate coefficients |
+|---|---|---|---|
+| combined, v2 | 51 | 51 | 51 |
+| boom | 29 | 29 | 29 |
+| susieR (L = p/10) | 26 | 24, 2 without equation | 26 |
+| pysr_pick | 24 | 23 | 6 |
+| Operon | 18 | 18 | 18 |
+| PySR default | 15 | 4 | 0 |
+| SISSO++ | 14 | 9 | 0 |
+| autofeat | 2 | 2 | 2 |
+
+- Separate coefficients: every number in the raw equation is refitted to the noiseless truth; an input printed without a number keeps coefficient 1. sympy expands `1.44*(x27 + x31)` into two terms, so the grade of the other suites does not see ties; it rejects them only when the shared value is not near the truth. Ties can therefore pass on every suite, not only here.
+- The order of the methods changes (Operon passes pysr_pick), first place does not.
+- SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
+
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
 - **The main count has no guard.** The grade was declared final before this was seen, every flip hits a rival, and no conclusion depends on it.
@@ -358,7 +376,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
-| random (90 of 102) | operon_600 | 19 | 18 |
+| random (98 of 102) | operon_600 | 21 | 20 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
 
@@ -408,13 +426,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | linreg | combined | operon | ahead (34:1, p 0) | ahead (-0.092 [-0.17, -0.01]) | ahead (-0.19 [-0.3, -0.08]) |
 | linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.27, -0.077]) | ahead (-0.23 [-0.35, -0.12]) |
 | linreg | combined | pysr_pick | ahead (31:4, p 0) | ahead (-0.13 [-0.21, -0.038]) | ahead (-0.22 [-0.34, -0.11]) |
-| linreg | combined | sissopp | ahead (51:0, p 0) | - | - |
+| linreg | combined | sissopp | ahead (37:0, p 0) | - | - |
 | linreg | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
 | linreg | v2_new | bms | ahead (51:0, p 0) | - | - |
 | linreg | v2_new | operon | ahead (34:1, p 0) | - | - |
 | linreg | v2_new | pysr | ahead (38:2, p 0) | - | - |
 | linreg | v2_new | pysr_pick | ahead (31:4, p 0) | - | - |
-| linreg | v2_new | sissopp | ahead (51:0, p 0) | - | - |
+| linreg | v2_new | sissopp | ahead (37:0, p 0) | - | - |
 | new_forms | combined | bms | level (46:20, p 0.14) | ahead (-0.0075 [-0.016, -0.0013]) | level (-0.049 [-0.13, 0.033]) |
 | new_forms | combined | operon | level (25:24, p 1) | level (0.0002 [-1.1e-05, 0.00056]) | level (0.021 [-0.018, 0.087]) |
 | new_forms | combined | pysr | level (46:20, p 0.14) | level (-0.00034 [-0.00075, 0.0001]) | level (-0.013 [-0.094, 0.075]) |
