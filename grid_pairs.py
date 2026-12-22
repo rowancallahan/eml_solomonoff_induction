@@ -14,3 +14,5 @@ for (s,m) in sorted(D):
         sm=np.array([np.nansum(d[g==i]) for i in G]); n=np.array([np.isfinite(d[g==i]).sum() for i in G]); I=rng.integers(len(G),size=(4000,len(G))); b=sm[I].sum(1)/n[I].sum(1); o.append(f"{np.nanmean(d):+.3f} [{np.quantile(b,.05):+.3f}, {np.quantile(b,.95):+.3f}]")
         if c in("in_","ex"): t=np.maximum(1e-3,.1*np.fmax(x,y)); W.append(f"{(d<-t).sum()}/{(d>t).sum()}")
     print(f"| {m} | {s} | {len(K)} | "+" | ".join(o)+" | "+", ".join(W)+" |")
+    if any("late_errors" in r for r in D[s,a].values()):  # footnote: the late rows with their real errors
+        F=lambda q,k,c: (D[s,q][k].get("late_errors") or D[s,q][k])[c]; v=[np.nanmean([min(1,F(a,k,c))-min(1,F(m,k,c)) for k in K if D[s,m][k][c] is not None]) for c in("in_","ex","mse_in","mse_ex")]; print(f"| {m} (*) | {s} | {len(K)} | "+" | ".join(f"{x:+.3f}" for x in v)+" | late rows with their real errors |")

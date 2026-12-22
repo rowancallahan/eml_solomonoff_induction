@@ -149,6 +149,8 @@ def job(a):
 def tabpfn(want):  # tabpfn_sim.py: predictions scored there on the same points, no equation
     return [{k: v for k, v in r.items() if k in ("suite", "case", "seed", "method", "budget", "secs", "in_", "ex", "mae_in", "mae_ex", "mse_in", "mse_ex")} | dict(src="tabpfn_sim.jsonl", exact=None, status="ok" if r["status"] == "ok" else "fail", why=r["status"], fam=BR.sim_rand(r["seed"])["meta"]["fam"] if r["case"] == "rand_rand" else "law" if r["suite"] == "random" else None) for r in map(json.loads, open("results/tabpfn_sim.jsonl")) if r["suite"] in want]
 def late(R): return [r | dict(method="v2_120", exact=False, status="fail", in_=1., mse_in=1., ex=None if r["ex"] is None else 1., mse_ex=None if r["ex"] is None else 1.) if r["secs"] > 120 else r | dict(method="v2_120") for r in R if r["method"] == "v2"]  # v2 at the 120 s of the others
+def over(r):  # declared rule for our own rows: true time > 121 reference s = error 1. The real errors stay in `late_errors` (footnote of the tables)
+    E = ("in_", "ex", "mse_in", "mse_ex"); return r if r["method"] not in OWN or r["status"] != "ok" or r["secs"] <= 121 else r | dict(status="fail", why=f"late {r['secs']} s", exact=False, late_errors={k: r[k] for k in E}) | {k: None if r[k] is None else 1. for k in E}
 def cells(R):
     C = collections.defaultdict(list); out = []
     for r in R + late(R):
@@ -176,12 +178,13 @@ def table():
         print(f"\n### {name}"); show("Exact recovery", suites, lambda s, m: "?" if D[s, m, 'in']['exact'] is None else f"{D[s, m, 'in']['exact']}/{D[s, m, 'in']['n']}"); show("In-range: median (% of runs < .01 / % > 1)", suites, lambda s, m: cell(D[s, m, "in"])); show("Extrapolation: median (% < .01 / % > 1)", suites, lambda s, m: cell(D[s, m, "ex"]))
         show("Mean squared error / that of the median, in-range median / extrapolation median (capped means)", suites, lambda s, m: f"{g(D[s, m, 'in']['mse_median'])} / {g(D[s, m, 'ex']['mse_median'])} ({D[s, m, 'in']['mse_capped_mean']:.2f} / {D[s, m, 'ex']['mse_capped_mean']:.2f})")
         show("Capped mean, in-range / extrapolation; failed runs", suites, lambda s, m: f"{D[s, m, 'in']['capped_mean']:.2f} / {D[s, m, 'ex']['capped_mean']:.2f}; {D[s, m, 'in']['n_fail']}/{D[s, m, 'ex']['n_fail']}"); show("Same runs, in-range: v2 better / worse", suites, versus("in_")); show("Same runs, extrapolation: v2 better / worse", suites, versus("ex"))
+    print("\nLate rows of our method, counted as error 1 (true time > 121 s); real errors MAE in / ex, MSE in / ex:", "; ".join(f"{r['method']} {r['suite']} {r['case']} seed {r['seed']}, {r['secs']} s: " + " / ".join("-" if v is None else g(v) for v in r["late_errors"].values()) for r in R if "late_errors" in r) or "none")
     print("\nSources:", "; ".join(f"{s} {m}: {D[s, m, 'in']['src']}" + (f" {D[s, m, 'in']['budget']} s" if D[s, m, 'in']['budget'] else "") for s, m, c in D if c == "in" and ":" not in s))
 if __name__ == "__main__":
     if sys.argv[1:] == ["table"]: table(); sys.exit()
     want = sys.argv[1:] or list(SIZE); assert set(want) <= set(SIZE); sh("git", "fetch", "-q", "origin"); T = collections.defaultdict(list); P = "results/grid_mae.jsonl"
     for r in rows():
         if r["suite"] in want: T[r["suite"], r["case"], r["seed"]].append(r)
-    with multiprocessing.Pool(int(os.environ.get("NPROC", 4))) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in o] + tabpfn(want)
+    with multiprocessing.Pool(int(os.environ.get("NPROC", 4))) as pool: new = [r for o in pool.imap_unordered(job, sorted(T.items(), key=lambda t: t[0]), chunksize=4) for r in map(over, o)] + tabpfn(want)
     old = [r for r in map(json.loads, open(P)) if r["suite"] not in want] if os.path.exists(P) else []; R = sorted(old + new, key=lambda r: (list(SIZE).index(r["suite"]), r["method"], r["case"], r["seed"])); assert len({(r["suite"], r["method"], r["case"], r["seed"]) for r in R}) == len(R)
     enc = lambda o: o.item(); open(P, "w").write("".join(json.dumps(r, default=enc) + "\n" for r in R)); open("results/grid_mae_cells.jsonl", "w").write("".join(json.dumps(c, default=enc) + "\n" for c in cells(R))); print(len(new), "runs", collections.Counter(r["status"] for r in new))
