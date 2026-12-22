@@ -469,4 +469,6 @@ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
     if m.expanded and time.time() < m.t_end:
         T = sorted((x for x in m.cache.values() if np.isfinite(x.lp)), key=lp)[-NTOP:]; m.extra = [z for x in T for z in x.items()]
         tr = run(m, chains, seed=seed, stop=M_STOP, warm=st, vs=sorted(set().union(*[xv(e) for x in T[-3:] for e in x.trees])) if big else None, **kw); m.trace += [best().lp]; m.trace += [go(best()).lp]
-    sh = [x for x in m.cache.values() if np.isfinite(x.lp)]; dp = [x.lp for x in sh if x.top or not all(map(shallow, x.trees))]; m.deep_mass = float(np.exp(logsumexp(dp) - logsumexp([x.lp for x in sh]))) if dp else 0.; return m, tr
+    sh = [x for x in m.cache.values() if np.isfinite(x.lp)]; dp = [x.lp for x in sh if x.top or not all(map(shallow, x.trees))]; m.deep_mass = float(np.exp(logsumexp(dp) - logsumexp([x.lp for x in sh]))) if dp else 0.
+    if noise == "normal": m.cache["dense"] = m.dense()
+    return m, tr
