@@ -1,0 +1,64 @@
+autofe 120 s | best by right ['v2'] | best by right + nearly ['operon'] | changed pairs: ['operon 13:13 pysr -> 18:16', 'operon 13:16 v2 -> 18:16', 'pysr 13:16 v2 -> 16:16'] | all methods: 15 strict reversals
+classic 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: none | all methods: 0 strict reversals
+fair_term 120 s | best by right ['pysr'] | best by right + nearly ['operon'] | changed pairs: ['operon 54:57 pysr -> 60:57'] | all methods: 1 strict reversals
+linreg_interaction 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: none | all methods: 0 strict reversals
+linreg_no_interaction 120 s | best by right ['boom', 'v2'] | best by right + nearly ['boom', 'v2'] | changed pairs: none | all methods: 0 strict reversals
+new_forms 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: none | all methods: 7 strict reversals
+nguyen 120 s | best by right ['pysr_pick'] | best by right + nearly ['pysr', 'pysr_pick'] | changed pairs: ['bms 12:11 operon -> 12:15', 'pysr 22:25 pysr_pick -> 25:25'] | all methods: 1 strict reversals
+odd 120 s | best by right ['operon'] | best by right + nearly ['operon'] | changed pairs: none | all methods: 4 strict reversals
+poisson 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: ['pysr 0:0 pysr_poisson -> 5:0'] | all methods: 1 strict reversals
+random 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: ['bms 29:24 pysr -> 33:35'] | all methods: 6 strict reversals
+srbench0 120 s | best by right ['operon'] | best by right + nearly ['bms'] | changed pairs: ['bms 23:25 operon -> 27:26'] | all methods: 13 strict reversals
+srbench0 600 s | best by right ['pysr_600'] | best by right + nearly ['pysr_600'] | changed pairs: none | all methods: 0 strict reversals
+srbench1 120 s | best by right ['operon'] | best by right + nearly ['bms'] | changed pairs: ['bms 21:22 operon -> 24:23', 'bms 21:21 v2 -> 24:22'] | all methods: 16 strict reversals
+wide 120 s | best by right ['v2'] | best by right + nearly ['v2'] | changed pairs: ['bms 84:75 pysr -> 88:91'] | all methods: 4 strict reversals
+
+nearly rows 670 methods 21
+
+1. boom_log, new_forms, N02 braking distance|0.05, seed 0; by form; error in range 24%, extrapolation 1.8e+02%; nodes 5 (truth 6)
+   truth    0.62*x1**2 + 1.7
+   returned 2.47707000964746*x1**0.844406341358321
+
+2. susier_pairs_log, classic, ideal gas n R T/V|0.01, seed 1; by form; error in range 0.32%, extrapolation 2.9%; nodes 22 (truth 8)
+   truth    8.314*x1*x2/x3
+   returned 8.53069080068575*x1**0.980240426739418*x2**0.977756035451794*exp(0.0171477413850983*log(x1)*log(x2))/x3**1.00116290603386
+
+3. sissopp, autofe, lin+ln, seed 0; by form; error in range 0.67%, extrapolation 10%; nodes 28 (truth 16)
+   truth    2*x1 - 1.5*x2 + x3 + 2*log(x3) + 1
+   returned -0.2366458711029083*sqrt(x1) + 2.111344007765694*x1 - 1.503291298593951*x2 + 1.216105418343485*x3 + 1.503291298593951*log(x3) + 1.141902714746964 - 0.2366458711029083/x3
+
+4. operon_600, srbench0, feynman_test_12, seed 0; by values; error in range 0.076%, extrapolation 0.12%; nodes 13 (truth 38)
+   truth    x1*(-x1*x2**3*x4/(x2**2 - x4**2)**2 + 4*pi*x3*x4*x5)/(4*pi*x2**2*x5)
+   returned 1.00010763416373*x1*x3*x4/x2**2 - 0.011724
+
+5. pysr_600, srbench0, feynman_test_12, seed 0; by values; error in range 0.00031%, extrapolation 0.00087%; nodes 35 (truth 38)
+   truth    x1*(-x1*x2**3*x4/(x2**2 - x4**2)**2 + 4*pi*x3*x4*x5)/(4*pi*x2**2*x5)
+   returned -0.024285609*x1**2/((-x2 + x4)**2*(x5 - 0.16108662*x5/(-x2/x4 + 0.07176763))) + x1*x3*x4/x2**2
+
+6. lasso, classic, potential m g h|0.05, seed 1; by form; error in range 1.2%, extrapolation 1.4%; nodes 11 (truth 5)
+   truth    9.81*x1*x2
+   returned 9.80649102307807*x1*x2 + 0.212611628931155*x1 - 0.513305563904699
+
+7. operon, nguyen, nguyen2, seed 2; by values; error in range 0.14%, extrapolation 0.43%; nodes 18 (truth 10)
+   truth    x1**4 + x1**3 + x1**2 + x1
+   returned 0.99993526935577393*(-916.2164306640625*x1 - 918.44677734375)*(-0.18828308582305908*x1 + sin(0.187193363904953*x1)) + 0.00019092655566055
+
+8. lasso_log, random, rand_rand|45, seed 45; by form; error in range 3.3%, extrapolation 15%; nodes 14 (truth 4)
+   truth    1.5517*x6**3
+   returned 1.55988376754302*x6**2.97260777913766*exp(-0.00438970937014028*log(x37)*log(x44))
+
+9. boom, random, rand_rand|144, seed 144; by form; error in range 2%, extrapolation 18%; nodes 13 (truth 9)
+   truth    2.8049*x1 + 2.1988*x3 + 1.5356
+   returned 2.84044076494748*x1 + 0.0185464310637735*x2 + 2.23223380566464*x3 + 1.41557907452191
+
+10. autofeat, random, rand_rand, seed 79; by form; error in range 0.23%, extrapolation 1.8%; nodes 43 (truth 5)
+   truth    1.8004*x6 - 1.073
+   returned 0.00114835883891897*sqrt(x10)*x6 + 0.00222063730111461*sqrt(x2)*x6 + 1.79198380999678*x6 + 0.00510568527196773*log(x5)*log(x7) - 1.06995868772875 + 0.00517008178753858*log(x6)/x4 + 0.000319745937881582*x6**3/x3
+
+11. susier_Lp, random, rand_rand|100, seed 100; by values; error in range 0.95%, extrapolation 0.92%; nodes 9 (truth 14)
+   truth    0.34463*x1/(x1 + 1.0753) + 2.907*x5 + 1.0929
+   returned 0.0339684142812348*x1 + 2.90997421589413*x5 + 1.22069357403117
+
+12. bms, wide, I.34.8 q v B/p|rel, seed 0; by form; error in range 0.92%, extrapolation 13%; nodes 17 (truth 8)
+   truth    x1*x2*x3/x4
+   returned (1.01335464911265*x1*x2*x3/x4)**(0.993446433855747*0.996166306510084**cos(x1))

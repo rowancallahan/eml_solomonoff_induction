@@ -220,6 +220,44 @@ Only rows with a stored front. **These are not a random sample** (whatever ran a
 ## Files and refresh
 `results/audit_rows.jsonl`: every judged row (linreg and srbench not included). `audit_cells.py refresh` fetches, judges only new or changed rows and rewrites both files. It takes a rescaled file once complete, the `_raw120` one until then.
 
+## Grades: right and nearly right
+The owner's definition, fixed before any outcome was seen, the same code for every method (`audit/audit_cells.py`, `audit/truths.py`).
+- **right** = the strict rule. **nearly** = not right, and either the lenient rule holds ("form"), or the RMS error is below 1% of the truth's sd on both the in-range and the extrapolation points, with at most 2x the truth's nodes ("values").
+- The truth is each suite's own function called on symbols; all 372 distinct truths reproduce the held-out values to 1e-9. One node count for truth and model.
+- One addition: constants that are numerically zero (removing them changes the values by less than 1e-6) are dropped first. Without it, PySR's Float32 leftovers on noise-free SRBench (x1 x2 (-cos x3 - 1.3e-8)) would not be right.
+
+Right / right + nearly, v2 at 120 s:
+
+| suite (n) | v2 | pysr | pysr_pick | operon | bms | sissopp | gplearn |
+|---|---|---|---|---|---|---|---|
+| new_forms (210) | 162 / 170 | 139 / 147 | none yet | 97 / 104 of 128 | 118 / 121 of 194 | 37 / 76 | 23 / 37 |
+| fair_term (120) | 47 / 49 | 57 / 57 | 13 / 14 of 56 | 54 / 60 | 43 / 45 | 16 / 26 | 0 / 0 |
+| random (102) | 40 / 40 | 24 / 35 | none yet | none yet | 29 / 33 | 2 / 16 | 2 / 8 |
+| nguyen (36) | 10 / 10 | 22 / 25 | 25 / 25 | 11 / 15 | 12 / 12 | 3 / 3 | none yet |
+| odd (16) | 11 / 11 | 9 / 9 | none yet | 16 / 16 | 11 / 11 | 1 / 12 | 4 / 4 |
+| autofe (21) | 16 / 16 | 13 / 16 | none yet | 13 / 18 | 10 / 10 | 2 / 15 | 0 / 2 |
+| poisson (48) | 19 / 19 | 0 / 5 | 4 / 4 of 22 | 17 / 18 | 11 / 12 | 1 / 5 | 0 / 1 |
+| wide (108) | 96 / 97 | 75 / 91 | 6 / 12 of 13 | none yet | 84 / 88 | 25 / 50 | 50 / 50 |
+| classic (240) | 209 / 215 | 146 / 146 of 188 | 37 / 37 of 64 | 25 / 25 of 25 | 70 / 73 of 98 | none yet | none yet |
+
+SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
+
+| method | clean: right / right + nearly | official | 1% noise: right / right + nearly | official |
+|---|---|---|---|---|
+| v2_600 | 33 / 37 | 33 | none yet | - |
+| pysr_600 | 41 / 46 | 39 | 23 / 24 of 33 | 21 |
+| operon_600 | 27 / 28 | 14 | none yet | - |
+| bms_600 | 28 / 34 | 20 | 7 / 8 of 11 | 8 |
+| v2 | 18 / 20 | 19 | 21 / 22 | 7 |
+| operon | 25 / 26 | 14 | 22 / 23 | 7 |
+| bms | 23 / 27 | 19 | 21 / 24 | 17 |
+| sissopp | 13 / 16 | - | 9 / 14 | - |
+| gplearn | 7 / 7 | 6 | 6 / 6 | 5 |
+
+- **"nearly" by form is too generous.** Of 670 nearly rows 627 come from the form route, and 297 of those are more than 10% off in range or in extrapolation, 134 more than 100%. The lenient rule lets every constant move any distance, so 2.48 x^0.84 counts for 0.62 x^2 + 1.7. Only 43 rows come from the values route. Requiring the values condition alone would match the words "practically the same function".
+- **The official SRBench check misses correct answers**, because it rounds constants to 3 decimals: BMS's 0.0795775 x1/(x2 x3) for x1/(4 pi x2 x3) fails. Operon loses 11 (clean) and 15 (1% noise) right answers this way, v2 0 and 14. It also accepts two wrong ones.
+- Order changes and 12 random nearly rows: `audit/nearly_report.txt`.
+
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.
 - Corrected: v2 on classic, wide, linreg, poisson, odd, nguyen, autofe; the sin/cos reruns of PySR and Operon.

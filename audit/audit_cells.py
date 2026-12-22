@@ -4,6 +4,12 @@ A fitted formula = a + sum b_k term_k(x; c).  All constants (a, b_k, c; a missin
  junk    a term or an inner constant that has no effect after the refit
  near    the FITTED formula is the truth up to estimation error: every constant moves by <= 5%, or  N mean((fit - f)^2 at the training inputs) <= 10 k mean((y - f)^2), k = number of constants (expected value 1 x k for a least-squares fit)
  lenient = match          strict = match, no junk, near
+Grades (the owner's definition, fixed before any outcome was seen):
+ right   = strict
+ nearly  = not right, and either lenient holds, or RMS error / sd(truth) < 1% on BOTH the in-range and the extrapolation points of grid_mae.data() with at most 2x the truth's nodes (truths.nodes on both).
+           by: "form" (lenient) or "values".  null: the stored text was cut, or no text was stored.  No extrapolation points (some srbench problems): the values route is not available.
+Before grading, constants that are numerically zero are dropped (dust).
+srbench: right / nearly as everywhere, on the noise-free truth; official = the SRBench check as stored by its runner.  Methods with _600 had 600 s.
 linreg: exactly the true inputs, product included, for both.  nguyen: the same rule; close_fit = max |fit - f| < 1% of max |f| (the old count).
 v2 rows without stored constants (new_forms, fair_term, random): the stored structure is refit to the training data under its stored noise family first."""
 import os
@@ -12,7 +18,7 @@ import sys, json, re, types, subprocess, collections, functools, hashlib, multip
 import numpy as np, sympy as sp
 from scipy.optimize import least_squares
 np.seterr(all="ignore"); TOL, BIG = 1e-6, 1e3
-GRID = "classic wide autofe odd poisson nguyen new_forms fair_term random".split()
+GRID = "classic wide autofe odd poisson nguyen new_forms fair_term random srbench0 srbench1".split(); SR = ("srbench0", "srbench1")
 SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once it is complete, else its _raw120 version, else the partial rescaled one
  "v2": dict(classic="grid-v2-classic", wide="grid-v2-wide", poisson="grid-v2-wide") | {s: "rand-bench-2" for s in ("autofe", "odd", "nguyen", "new_forms", "fair_term", "random")},
  "pysr": dict(classic="grid-trig-pysr-a", new_forms="grid-pysr-a", fair_term="grid-pysr-b", random="grid-pysr-b") | {s: "grid-trig-pysr-b" for s in ("wide", "autofe", "odd", "poisson", "nguyen")},
@@ -20,17 +26,28 @@ SRC = {  # method -> suite -> branch:file; pick() takes the rescaled file once i
  "bms": dict(classic="grid-bms-a", poisson="grid-bms-a", nguyen="grid-bms-b", new_forms="grid-bms-b", fair_term="grid-bms-c", random="grid-bms-c"),
  "gplearn": {s: "grid-operon-gplearn" for s in ("new_forms", "fair_term", "poisson", "random")}} | {m: {s: "grid-sisso-sindy-autofeat" for s in GRID} for m in ("sissopp", "sindy", "autofeat")} | {m: {s: "grid-linear" for s in GRID} for m in ("boom", "susier", "lasso")}
 OLD = {m: "bl-grid" for m in ("bms", "gplearn", "sissopp")}  # bl-grid rows for the suites without a newer file
-N = dict(classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102)
+N = dict(linreg=60, classic=240, wide=108, autofe=21, odd=16, poisson=48, nguyen=36, new_forms=210, fair_term=120, random=102, srbench0=54, srbench1=54)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); has = functools.cache(lambda b: set(subprocess.run(["git", "ls-tree", "--name-only", f"origin/{b}", "results/"], capture_output=True, text=True, check=True).stdout.split()))
 def pick(m, s, b):
-    f = f"grid_{m}_{s}"; new, raw = (f"results/{x}.jsonl" in has(b) for x in (f, f + "_raw120")); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
-    return f"{b}:{f}" if n == N[s] or new and not raw else f"{b}:{f}_raw120" if raw else None
+    f = f"grid_{m}_{s}"; new = f"results/{f}.jsonl" in has(b); raw = next((f + x for x in ("_raw120", "_bic", "_3dec") if f"results/{f}{x}.jsonl" in has(b)), None); n = len({(r["case"], r["seed"]) for r in show(b, f)}) if new else 0; assert n <= N[s], (m, s, n)
+    return f"{b}:{f}" if n == N[s] or new and not raw else f"{b}:{raw}" if raw else None
 show = lambda b, f: [json.loads(l) for l in subprocess.run(["git", "show", f"origin/{b}:results/{f}.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()]
 
 @functools.lru_cache(maxsize=4)
+def points(s, c, k):  # training data, [(in-range X, f), (extrapolation X, f) or None]
+    import grid_mae as GM; return GM.data(s, c.split("|")[0] if s == "random" else c, k)
+def dust(e, xs, X):  # drop constants that are numerically zero: |c| < 1e-4 and setting c = 0 changes the formula by < 1e-6 of its largest value (Float32 leftovers on noise-free data); every method alike
+    F = lambda e: np.broadcast_to(np.asarray(sp.lambdify(xs, e, ["numpy", "scipy"])(*X.T), float), len(X)); f = F(e)
+    for a in sorted((a for a in e.atoms(sp.Float) if abs(a) < 1e-4), key=abs): q = e.xreplace({a: sp.Integer(0)}); e = q if q.free_symbols and not q.has(sp.zoo, sp.nan, sp.I) and np.abs(F(q) - f).max() < 1e-6 * np.abs(f).max() else e
+    return e
+def grade(e, xs, s, c, k):  # -> sizes, relative RMS errors, "values" route
+    import truths as T; X, y, pts = points(s, c, k); t = T.sym(s, c, k, X.shape[1]); g = sp.lambdify(xs, e, ["numpy", "scipy"]); q = [None if p is None else float(np.nan_to_num(np.sqrt(np.mean(np.abs(np.asarray(g(*p[0].T)) - p[1]) ** 2)) / p[1].std(), nan=1e9, posinf=1e9)) for p in pts]; n, nt = T.nodes(e), T.nodes(t)
+    return dict(nodes=n, nodes_truth=nt, rms_in=q[0], rms_ex=q[1], values=bool(q[1] is not None and max(q) < .01 and n <= 2 * nt), truth=str(t.xreplace({a: sp.Float(a, 5) for a in t.atoms(sp.Float)}))[:300])
+@functools.lru_cache(maxsize=4)
 def data(s, c, k):  # -> X, y, Xc, fc
-    import lin_grid as LG, bl_grid as B
+    import lin_grid as LG, bl_grid as B, grid_mae as GM
     if s in ("autofe", "odd"): return B.data(s, c, k)[:4]
+    if s in (*SR, "linreg"): X, y, P = points(s, c, k); return X, y, *P[0]
     X, y, D = LG.data(s, f"{c.split('|')[0]}|{k}" if s == "random" else c, k); return X, y, D["Xt"], np.asarray(D["ft"], float)
 
 def judge(e, xs, X, y, f, Xc, fc):  # f: noiseless truth at the training inputs
@@ -80,23 +97,47 @@ def rows():  # method, suite, case, seed, stored verdict, secs, expression or No
         for r in {(r["method"], r["case"], r["seed"]): r for r in sorted(show(*w.split(":")), key=lambda r: bool(r.get("front")))}.values():  # a repeated key: the row with the front
             yield r["method"], s, r["case"], r["seed"], r, w
             if m == "pysr" and (r.get("front") or "front" in r and r["exact"]): yield r["method"] + "_pick", s, r["case"], r["seed"], r, w  # same fit, pysr_pick.py on the stored front; front null + exact: the default pick is ASSUMED to be the length pick too
+    yield from linrows(); yield from srbrows()
     for i in range(4):
         for r in show("bl-grid", f"blgrid_{i}"):
             if r["method"] in OLD and r["suite"] in N and (r["method"], r["suite"]) not in have: yield r["method"], r["suite"], r["case"], r["seed"], r | dict(status="ok"), "bl-grid:blgrid"
+def linrows():  # one row per method, case, seed: earlier sources win, failed reruns only fill gaps
+    L = {}; bad = ("oom", "timeout")
+    def P(b, f, ok=lambda r: True): [L.setdefault((r["method"], linreg(r["method"], r)[1], r["seed"]), (r, f"{b}:{f}")) for r in show(b, f) if ok(r)]
+    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg"); P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in bad)
+    [P(*w.split(":")) for m in ("sissopp", "sindy", "autofeat") if (w := pick(m, "linreg", "grid-sisso-sindy-autofeat"))]; [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso")); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in bad)
+    for (m, c, k), (r, w) in L.items(): yield m, "linreg", c, k, r, w
+def srbrows():  # seed 0 on the 54 problems; v2 at 600 s = its 600 s runs, plus the runs already solved at 120 s (they were not repeated)
+    import srbench as S; L = {}; done = set(); ok = lambda r: r["problem"] in S.SUBSET and r["seed"] == 0 and r["method"] in ("v2b", "operon", "bms", "gplearn", "pysr"); assert len(S.SUBSET) == 54
+    for f in ("srb_run600", "srb_run601", "srb_pysr600", "srb_pysr600_n001", "srb_bms600_n001", "srb_run"):
+        for r in filter(ok, show("srbench", f)):
+            m = r["method"].replace("v2b", "v2"); s = {0.: "srbench0", .01: "srbench1"}[r["noise"]]; m2 = m + "_600" * (r["budget"] > 120); q = dict(r, expr=r.get("model"), exact=r["solved"], status="error" if "error" in r else "ok"); L.setdefault((m2, s, r["problem"]), (q, f"srbench:{f}"))
+            if m == "v2" and f == "srb_run" and s == "srbench0" and r["solved"]: L.setdefault(("v2_600", s, r["problem"]), (q, f"srbench:{f}"))
+    for (m, s, c), (r, w) in L.items(): yield m, s, c, 0, r, w
 def one(m, s, c, k, r, w):
     print(m, s, c, k, file=sys.stderr, flush=True) if os.environ.get("V") else None
-    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False); x = r.get("expr") or ""
-    if out["status"] != "ok" or not x: return out | no
+    out = dict(method=m, suite=s, case=c, seed=k, stored=bool(linreg(m, r)[0] if s == "linreg" else r["exact"]), secs=r.get("secs"), src=w, status=r.get("status", "ok").split(":")[0]); no = dict(strict=False, lenient=False, close=False, nearly=False); LR = s == "linreg"; x = r.get("expr") or ""
+    if LR: out |= dict(strict=out["stored"], lenient=out["stored"])
+    if s in SR and "solved" in r: out["official"] = bool(r["solved"])
+    if LR and not x and out["status"] in ("ok", "empty"): return out | dict(nearly=False if out["stored"] else None)
+    if out["status"] != "ok" or not x: return out | (no if not LR else dict(nearly=False))
     X, y, Xc, fc = data(s, c, k); cut = {"bl-grid": 300}.get(w.split(":")[0], 2000 if m == "gplearn" else 10 ** 9 if w.startswith("grid-bms-c") else 400)
     if m.endswith("_pick") and not r["front"]: out["assumed"] = True
     elif m.endswith("_pick"): import pysr_pick as PP; f = r["front"][PP.pick(X, y, r["front"], "poisson" in m)]; x = f.get("equation") or f["expr"]; out["stored"] = None
-    if m == "operon": import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
+    if m == "operon" and r.get("front"): import operon_pick as OP; q = OP.pick(X, y, r["front"]); f = r["front"]; x = f[q["mdl"]]["expr"].replace("^", "**"); out |= dict(stored=f[q["mdl"]].get("exact"), front=bool(r["front_exact"]), front_unscored=q["lost"])
     elif m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
-    elif len(x) >= cut and not m.endswith("_pick"): return out | dict(strict=False, lenient=None, close=None)
+    elif len(x) == cut and not m.endswith("_pick"): return out | (dict(nearly=False if out["stored"] else None) if LR else dict(strict=False, lenient=None, close=None, nearly=None))  # text cut at the cap
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
-    p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True})); e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2))
-    if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | no
-    q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); return out | q | dict(strict=q["match"] and not q["junk"] and q["near"], lenient=q["match"] if not q.get("skipped") else None, expr=str(e)[:200])
+    shift = m.startswith("bms") and not (r.get("fac_fixed") or (s, c.split("|")[0], k) in {("random", "rand_rand", q) for q in (23, 31, 128)})  # BMS: z! was stored as gamma(z)
+    p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True}))
+    cols = {}
+    if s in SR and "model" in r: import srbench as S; cols = dict(zip(map(str, S.load(c, 0, 0)[6]), xs))
+    e = sp.sympify(x, locals={f"x{j + 1}": v for j, v in enumerate(xs)} | {f"X{j + (m == 'operon')}": v for j, v in enumerate(xs)} | dict(square=lambda a: a ** 2) | ({"gamma": lambda a: sp.gamma(a + 1)} if shift else {}) | cols)
+    if not e.free_symbols or e.has(sp.zoo, sp.nan, sp.I): return out | (no if not LR else dict(nearly=False))
+    e = dust(e, xs, Xc)
+    if LR: q = grade(e, xs, s, c, k); return out | q | dict(nearly=not out["strict"] and q["values"], by="values" if not out["strict"] and q["values"] else None, expr=str(e)[:300])
+    q = judge(e, xs, X, y, truth(s, c, k, X), Xc, fc); strict = bool(q["match"] and not q["junk"] and q["near"]); lenient = q["match"] if not q.get("skipped") else None; h = grade(e, xs, s, c, k)
+    return out | q | h | dict(strict=strict, lenient=lenient, nearly=False if strict else True if lenient or h["values"] else None if lenient is None and h["nodes"] <= 2 * h["nodes_truth"] else False, by=None if strict else "form" if lenient else "values" if h["values"] else None, expr=str(e)[:300])
 def truth(s, c, k, X):  # noiseless f at the training inputs: the truth is a function of x, so a dense refit is not needed: rebuild it from the generators
     import bench_classic as BC, new_forms as NF, bench_wide as BW, bench_odd as BO, bench_poisson as BP, bench_autofe as BA, data_papers as DP, bench_rand as BR
     if s == "classic": return BC.f_of(c.split("|")[0], X)
@@ -105,6 +146,7 @@ def truth(s, c, k, X):  # noiseless f at the training inputs: the truth is a fun
     if s == "poisson": t = BP.T[c.split("|")[0]]; return t[2](X, t[3])
     if s == "new_forms": return NF.NEW[c.split("|")[0]][0](*X.T)
     if s == "nguyen": return DP.gen(c)[1]
+    if s in SR: import truths as T; return np.broadcast_to(np.asarray(sp.lambdify(sp.symbols(f"x1:{X.shape[1] + 1}", real=True), T.sym(s, c, k, X.shape[1]), "numpy")(*X.T), float), len(X))
     if s == "fair_term": lo, hi = np.array(BC.T[c][2], float).T; Z = np.random.default_rng(12345).uniform(lo, hi, (20000, len(lo))); return BC.f_of(c, X) + BC.f_of(c, Z).std() / Z[:, 0].std() * X[:, 0]
     if s == "autofe": return BA.TR[c][0](X)
     return rand_truth(c.split("|")[0], k)
@@ -119,24 +161,17 @@ def cells(R):
     C = collections.defaultdict(list); out = []; HOST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "host_factor.json")))
     import rand_base as RB; FAM = {(r["suite"], r["seed"]): r["fam"] for r in RB.subset()}; assert collections.Counter(FAM.values()) == dict.fromkeys(RB.FAMS, 17)
     for r in R:
-        C[r["suite"], r["method"]].append(r)
+        C[r["suite"] if r["suite"] != "linreg" else "linreg_interaction" if "int" in r["case"] else "linreg_no_interaction", r["method"]].append(r)
         if r["suite"] == "random": C["random_" + FAM[r["case"].split("|")[0], r["seed"]], r["method"]].append(r)
     for (s, m), q in sorted(C.items()):
-        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = q[0]["src"]; y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src, HOST.get(src.split(":")[0])); b, f = src.split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m == "v2" else None
-        out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, exact_strict=y("strict"), exact_lenient=y("lenient"), lenient_unknown=sum(r.get("lenient") is None for r in q), stored_exact=y("stored"), front_exact=y("front") if any("front" in r for r in q) else None,
-                        close_fit=y("close") if s == "nguyen" else None, exact_strict_120s=lim("strict"), exact_lenient_120s=lim("lenient"), close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=sum(bool(r.get("assumed")) for r in q) if m.endswith("_pick") else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w))
-    L = collections.defaultdict(list); P = lambda b, f, ok=lambda r: True: [L[r["method"]].append((*linreg(r["method"], r), r["seed"], f"{b}:{f}", r.get("secs") or 0)) for r in show(b, f) if ok(r)]
-    P("grid-v2-wide", "grid_v2_linreg"); P("grid-bms-a", "grid_bms_linreg"); P("grid-pysr-a", "grid_pysr_linreg"); P("grid-linear", "grid_boom_linreg"); P("grid-linear", "grid_lasso_linreg"); P("grid-linear", "grid_susier_linreg", lambda r: r["status"] not in ("oom", "timeout")); [P("grid-sisso-sindy-autofeat", f"grid_{m}_linreg") for m in ("sissopp", "sindy", "autofeat")]; [P("bl-ref", f"bl_ref_linreg_{x}") for x in "abc"]; P("bl-ref", "fm_linreg", lambda r: r["method"] in ("operon", "gplearn", "bms", "ss", "susie", "susie_pairs", "lasso"))
-    P("grid-linear", "grid_susier_linreg", lambda r: r["status"] in ("oom", "timeout"))  # failed reruns only fill gaps
-    for m, q in sorted(L.items()):
-        q = list({(c, sd): (ok, c, sd, f, t) for ok, c, sd, f, t in q[::-1]}.values())
-        for part, t in (("no_interaction", [x for x in q if "int" not in x[1]]), ("interaction", [x for x in q if "int" in x[1]])):
-            if t: k = sum(x[0] for x in t); out.append(dict(suite="linreg_" + part, method=m, n=len(t), n_full=30, complete=len(t) == 30, exact_strict=k, exact_lenient=k, exact_strict_120s=sum(x[0] and x[4] <= 121 for x in t) if m == "v2" else None, source=" + ".join(sorted({x[3] for x in t})), **(HOST.get(t[0][3], HOST.get(t[0][3].split(":")[0])) | (dict(host="measured, budget scaled") if m == "pysr" else {})), can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss")))
+        assert len({(r["case"], r["seed"]) for r in q}) == len(q), (s, m); src = " + ".join(sorted({r["src"] for r in q}));  y = lambda k: sum(bool(r.get(k)) for r in q); w = HOST.get(src.split(" + ")[0], HOST.get(src.split(":")[0], dict(host="not measured", host_known=False, host_factor=None))); b, f = src.split(" + ")[0].split(":"); w = w | dict(host="measured, budget scaled") if f != "blgrid" and f"results/{f}_raw120.jsonl" in has(b) else w; full = 30 if s.startswith("linreg") else N.get(s, 17); lim = lambda k: sum(bool(r.get(k)) and (r["secs"] or 0) <= 121 for r in q) if m == "v2" else None
+        out.append(dict(suite=s, method=m, n=len(q), n_full=full, complete=len(q) == full, right=y("strict"), nearly=y("nearly"), right_or_nearly=y("strict") + y("nearly"), nearly_by_values=sum(r.get("by") == "values" for r in q), nearly_unknown=sum(r["nearly"] is None for r in q), right_120s=lim("strict"), right_or_nearly_120s=lim("strict") + lim("nearly") if m == "v2" else None, official=y("official") if any("official" in r for r in q) else None, exact_strict=y("strict"), exact_lenient=y("lenient"), lenient_unknown=sum(r.get("lenient") is None for r in q), stored_exact=y("stored"), front_exact=y("front") if any("front" in r for r in q) else None,
+                        close_fit=y("close") if s == "nguyen" else None, exact_strict_120s=lim("strict"), exact_lenient_120s=lim("lenient"), close_fit_120s=lim("close") if s == "nguyen" else None, pick_assumed=sum(bool(r.get("assumed")) for r in q) if m.endswith("_pick") else None, failed=sum(r["status"] not in ("ok", "empty", "constant", "nonpositive") for r in q), source=src, **w) | (dict(can_express_product=m not in ("boom", "susier", "susier_Lp", "susie", "ss")) if s.startswith("linreg") else {}))
     return out
 def group(rs): return [dict(id=i, **one(*r)) for i, r in rs]
 def refresh():
     subprocess.run(["git", "fetch", "-q", "origin"], check=True); P = f"{ROOT}/results/audit_rows.jsonl"; old = {r["id"]: r for f in (P, f"{P}.part") if os.path.exists(f) for r in map(json.loads, open(f))}
-    R = {hashlib.md5(json.dumps([m, s, c, k, r]).encode()).hexdigest()[:12]: (m, s, c, k, r, w) for m, s, c, k, r, w in rows()}; G = collections.defaultdict(list); [G[r[1], r[2], r[3]].append((i, r)) for i, r in R.items() if i not in old]
+    R = {hashlib.md5(json.dumps(["grades1", m, s, c, k, r]).encode()).hexdigest()[:12]: (m, s, c, k, r, w) for m, s, c, k, r, w in rows()}; G = collections.defaultdict(list); [G[r[1], r[2], r[3]].append((i, r)) for i, r in R.items() if i not in old]
     print(len(R), "rows,", sum(map(len, G.values())), "to judge", file=sys.stderr, flush=True)
     with multiprocessing.Pool(4) as p, open(f"{P}.part", "a") as o:
         for q in p.imap_unordered(group, G.values()):
