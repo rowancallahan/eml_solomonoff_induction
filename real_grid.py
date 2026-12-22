@@ -1,14 +1,14 @@
 """Real-data grid (28 DEVELOPMENT sets, splits of run_real.py). usage: python real_grid.py run METHOD[@BUDGET] ..   (4 processes, resumable) -> results/real_runs.jsonl, one row per fit with equation and front
        python real_grid.py rows -> results/grid_mae_real.jsonl, one row per dataset, method, budget (600 / 120), split      python real_grid.py table
 Budget in reference-host seconds: raw = budget * factor, factor = median time of four fair_term runs over their reference times (grid_v2.REF), measured at each start. Memory cap 12 GB. Score = MAE on the measured y / MAE of median(y_train); a failed fit scores 1.
-Untimed methods (v2, linear, trees, TabPFN) run once, up to 600 s; their 120 s row is the same fit if it took <= 120 s, else a failure. PySR, BMS, Operon and v2_speed use their whole budget, one fit per budget.
+Untimed methods (v2, linear, trees, TabPFN) run once, up to 600 s; their 120 s row is the same fit if it took <= 120 s, else a failure. PySR, BMS, Operon and v2new use their whole budget, one fit per budget.
 Operon: headline pick operon_pick (MDL at the estimated noise sd), side columns operon_bic, operon_length. eq_err = largest |stored equation - model prediction| on the test rows / MAE of the median."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
 import sys, re, json, time, subprocess, collections, numpy as np
 from multiprocessing.pool import ThreadPool
-RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2_speed"); names = lambda: __import__("real_mae").names()
+RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new"); names = lambda: __import__("real_mae").names()
 NS = lambda: __import__("grid_mae").NS | dict(pow2=np.square, pow3=lambda a: a ** 3, fac=lambda a: __import__("scipy.special").special.gamma(a + 1), square=np.square)
 def value(eq, X): return np.broadcast_to(np.asarray(eval(eq, NS() | {f"x{j + 1}": z for j, z in enumerate(X.T)}), float), len(X))
 def lineq(a, c): return " + ".join([repr(float(a))] + [f"{float(v)!r}*x{j + 1}" for j, v in enumerate(c) if v != 0])
@@ -30,7 +30,19 @@ def tabpfn(X, y, B):
 def v2(X, y, B, **k):
     import types, bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); g, r = U.fit(X, y, "normal", **k); st = r["st"]; K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
     e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), rule_noise=r["noise"], K=K, lp=float(st.lp))
-def v2_speed(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=B)
+def v2new(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=.92 * B)  # margin as in tools_speed/real_any.py
+def syms(X): import sympy as sp, baselines_fm as F; S = sp.symbols(f"x1:{X.shape[1] + 1}", **({"positive": True} if X.min() > 0 else {"real": True})); F.SYM = lambda p: S; return S
+def sindy(X, y, B):  # polynomials to degree 3, sin, cos, exp, log, 1/x; threshold by BIC (bench_classic.run_sindy)
+    import bench_classic as BC; BC.refit_sympy = lambda *a: False; e = re.sub(r"\bx(\d+)", lambda m: f"x{int(m[1]) + 1}", BC.run_sindy(X, y, None, None)["expr"]); return (lambda Z: value(e, Z)), nnodes(e), e, {}
+def autofeat(X, y, B):  # feateng_steps 2, on timeout or memory 1, then 0 (go)
+    import autofeat as A, functools, sympy as sp, baselines_fm as F; syms(X); k = int(os.environ["AF_STEPS"]); A.AutoFeatRegressor = functools.partial(A.AutoFeatRegressor, feateng_steps=k); e, p = F.m_autofeat(X, y); e = sp.sstr(e, full_prec=True); return p, nnodes(e), e, dict(steps=k)
+def sissopp(X, y, B):  # sisso_dims.py: rung 2, dimension 1..3 by 5-fold CV, one-standard-error rule. Cap on the main fit; CV timed apart (secs_cv)
+    import tempfile; d = tempfile.mkdtemp(); np.save(d + "/X.npy", X); np.save(d + "/y.npy", y); T = []
+    def w(mode, cap):
+        t = time.time(); p = subprocess.run(["timeout", str(round(cap)), os.path.expanduser("~/miniconda/envs/sisso/bin/python"), "sisso_dims.py", d + "/X.npy", d + "/y.npy", mode], capture_output=True, text=True); T.append(time.time() - t)
+        if p.returncode: print(p.stderr[-400:], file=sys.stderr); sys.exit(p.returncode)
+        return json.loads([l for l in p.stdout.splitlines() if l.startswith("OUT ")][-1][4:])
+    D = w("fit", B); M = np.nan_to_num(np.array(w("cv", 5 * B), float), nan=np.inf); m = M.mean(0); i = m.argmin(); k = int(np.argmax(m <= m[i] + M[:, i].std(ddof=1) / 5 ** .5)); e = D[k]["expr"]; return (lambda Z: value(e, Z)), nnodes(e), e, dict(dim=k + 1, dims=D, secs_fit=T[0], secs_cv=T[1])
 def gplearn(X, y, B): import real_mae as M; f, n, s = M.gplearn(X, y); return f, n, "", dict(program=s)
 def pysr(X, y, B):
     from pysr import PySRRegressor; m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=B, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False, temp_equation_file=True, input_stream="devnull")
@@ -45,7 +57,7 @@ def operon(X, y, B):
     F = o.pareto_front_; S = lambda m: o.get_model_string(m["tree"], 17); eq = lambda m: S(m).replace("^", "**").replace("X", "x"); k = operon_pick.pick(X, y, F); b = [S(m) for m in F].index(S(dict(tree=o.model_))); f = lambda m: lambda Z: np.asarray(o.evaluate_model(m["tree"], Z), float)
     alt = {n: (f(F[i]), F[i]["length"], eq(F[i])) for n, i in (("operon_bic", b), ("operon_length", k["length"]))}; return f(F[k["mdl"]]), F[k["mdl"]]["length"], eq(F[k["mdl"]]), dict(sd=k["sd"], front=[dict(expr=S(m), length=m["length"], mse=float(m["mean_squared_error"]), mdl=v) for m, v in zip(F, k["mdls"])], alt=alt)
 def one(name, m, B):
-    if m == "v2_speed": sys.path.insert(0, os.environ["SPEED_DIR"])  # before any other import of graph_eml
+    if m == "v2new": sys.path.insert(0, os.environ["SPEED_DIR"])  # before any other import of graph_eml
     import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); t = time.time(); f, size, eq, extra = globals()[m](X[tr], y[tr], float(B)); secs = time.time() - t; alt = extra.pop("alt", {})
     def score(f, size, eq):
         out = dict(size=size, equation=eq)
@@ -54,14 +66,21 @@ def one(name, m, B):
             out[c] = dict(ok=ok, mae=float(mae) if ok else None, mae_median=float(base), score=float(mae / base) if ok else 1., r2=R.r2(y[i], q) if ok else None, eq_err=float(e.max() / base) if ok else None)
         return out
     main_, side = score(f, size, eq), {k: score(*v) for k, v in alt.items()}; total = time.time() - t  # TabPFN does its work in predict: its time is fit + predict
-    print("\n" + json.dumps(dict(secs_raw=round(total if m == "tabpfn" else secs, 1), secs_total=round(total, 1), p=X.shape[1], main=int(j), n_train=len(tr), n_in=len(te), n_ex=len(ex), **main_, **extra, alt=side), default=float))
+    print("\n" + json.dumps(dict(rss_mb=__import__("resource").getrusage(0).ru_maxrss // 1024, secs_raw=round(total if m == "tabpfn" else extra.get("secs_fit", secs), 1), secs_total=round(total, 1), p=X.shape[1], main=int(j), n_train=len(tr), n_in=len(te), n_ex=len(ex), **main_, **extra, alt=side), default=float))
+PY = lambda m: os.environ["VENV"] + "/bin/python" if m in ("sindy", "autofeat") else sys.executable  # pysindy, autofeat: own environment
 def go(a):
-    n, m, b, F = a; B = round(b * F); t = time.time(); lim = "" if m in ("pysr", "tabpfn") else "ulimit -v 12000000; "; p = subprocess.run(["bash", "-c", f'{lim}exec timeout {B + (300 if m in ANY else 30)} "$@"', "_", sys.executable, "real_grid.py", "one", n, m, str(B)], capture_output=True, text=True)
+    for k in "210" if a[1] == "autofeat" else "0":
+        r = go1(a, k)
+        if r["status"] not in ("timeout", "oom"): break
+    return r
+def go1(a, k):
+    n, m, b, F = a; B = round(b * F); t = time.time(); lim = "" if m in ("pysr", "tabpfn") else "ulimit -v 12000000; "; p = subprocess.run(["bash", "-c", f'{lim}exec timeout {6 * B + 60 if m == "sissopp" else B + (300 if m in ANY else 30)} "$@"', "_", PY(m), "real_grid.py", "one", n, m, str(B)], capture_output=True, text=True, env=os.environ | dict(AF_STEPS=k))
     r = dict(status="ok") | json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else dict(secs_raw=round(time.time() - t, 1), status="timeout" if p.returncode == 124 else "oom" if "MemoryError" in p.stderr or p.returncode in (-9, 137) else "crash", err=p.stderr[-400:]); return dict(dataset=n, method=m, budget=b, host_factor=round(F, 3), secs=round(r["secs_raw"] / F, 1)) | r
+def WIDE(): import data_papers as D; return {n for n in names() if D.load(n)[0].shape[1] >= 9}  # v2new may use 8 GB per fit: SETS=wide NPROC=2, SETS=narrow NPROC=4
 def cal(i): import grid_v2 as V; t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", str(i)], capture_output=True, check=True); return (time.time() - t) / V.REF[i]
 def run(*M):
-    import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names()]
-    with ThreadPool(4) as P, open(RUNS, "a") as f:
+    import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names() if os.environ.get("SETS", n) in (n, "wide" if n in WIDE() else "narrow")]
+    with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(RUNS, "a") as f:
         fs = P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
         for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
 def rows():  # mse / mse of the median from the stored R2 and the split's own y
