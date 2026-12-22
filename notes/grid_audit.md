@@ -361,6 +361,13 @@ The linreg count is support only, for every method: exactly the true inputs and 
 - By separate coefficients Operon passes pysr_pick; first place is the same in every reading.
 - SISSO++ on random is being rerun with the size-based rung; its earlier complete file (13 of 102) stays until then and is marked old.
 
+## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
+`audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:
+- B fails mark 3 only: near, error in range +4.07% (limit +2%); beyond -2.71%. One draw of 48 causes it (764040, 0.0018 -> 0.0024). Mark 2 passes exactly at its limit (right -1).
+- C fails marks 3 (+14.7% in range, +34.1% beyond), 4 (+5.5%), 5 (+8.6%) and 6 (right -2, limit -1; its error is 65% lower). Mark 3 comes from 2 draws of 48.
+- Order: marks 1-5 committed 13:31 and 13:36, mark 6 with its group 13:48 (bdb6d0b), arm C replaced 14:00 with the marks unchanged; first start 15:06, discarded after a crash; first rows pushed 15:23. The seven files equal their first complete push. Commits cannot show that nobody read a row early.
+- After the start one script fault was repaired (91a5f78, 15:15: count data stopped before the fit); those draws were run again. Groups, seeds and marks did not change.
+
 ## Grades kept from earlier runs
 Grades are stored and reused; three rows (Operon, random, 600 s) had kept a grade from a faulty first run, one of them wrong. After the fix all 21,236 graded rows were graded again from their sources with the present code (`audit/regrade.py`): no row differs in right, nearly or right form.
 
