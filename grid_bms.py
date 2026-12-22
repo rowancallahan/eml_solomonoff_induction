@@ -11,8 +11,8 @@ FACTOR = 1.75  # this host: results/grid_host_grid-bms-a.jsonl; classic and pois
 limits = lambda suite: (120, 180) if suite == "linreg" else (round(120 * FACTOR), round(180 * FACTOR))  # fit budget, hard kill
 assert os.path.isfile(F.BMS_DIR + "/bms.py") and F.LIN_BUDGET == 120
 
-def keys(suite):  # cells without existing BMS rows
-    if suite == "classic": return [(f"{n}|{l}", s) for s in range(3) for l in BC.LVL for n in BC.T if (l, s) != (.05, 0)]
+def keys(suite):  # classic: all 240; linreg: the cells without existing BMS rows
+    if suite == "classic": return [(f"{n}|{l}", s) for s in range(3) for l in BC.LVL for n in BC.T]
     if suite == "linreg": return [(g, s) for g in L.REGIMES if L.REGIMES[g]["p"] >= 1000 for s in range(5)]
     import bl_grid; return bl_grid.keys(suite)  # poisson, odd, autofe, wide
 
