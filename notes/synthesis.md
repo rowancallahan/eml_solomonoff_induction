@@ -22,7 +22,7 @@ At a node with value g and mu = rest + C(g):
 | exp top (v2) | model + proposal | laws found through it fall 44 -> 10 once b x1 is added; the others 58 -> 37 | the exp top is the *only* operation v2 undoes, and only for the whole y |
 | deep move: contexts on a grid around a subtree | proposal | relativistic 0 -> 4 of 6, Planck 1-3 of 6 | enumerates blindly what a regression at that node ranks at once |
 | `res` (pair products against the residual, p > 12) | proposal | needed for interactions without main effects | regression of the residual, additive context |
-| logprod, flip, final image check (search c5) | proposal | +9 on its own 17 runs; new_forms 163 -> 167, fair_term 47 -> 46 | hand-made jumps between contexts; do not generalise |
+| logprod, flip, final image check (search c5) | proposal | +10 on its own 17 runs; new_forms 163 -> 167, fair_term 47 -> 46 | hand-made jumps between contexts; do not generalise |
 | linear part as one subset; dense term; scale of b (core-linear) | prior | truths with 10+ terms no longer lose to "constant"; error / best baseline 1.34 -> 0.95 | ~9 nats per term is the shape price paid k times for one shape |
 | shape once, then copies, then inputs (one-framework) | prior | contains the linear case exactly; tests running | the same statement for every shape |
 | mixtures, learned and cheaper op prices (prior-mix) | prior | 52-54 against 53 of 120 | rival and truth use the same symbols: a generic price cannot separate them |
