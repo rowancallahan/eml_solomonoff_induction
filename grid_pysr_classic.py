@@ -1,5 +1,6 @@
 """PySR (rand_base.pysr unchanged, with sin and cos) on the 240 classic-suite runs, 120 reference-host seconds per fit, scored by rand_base.score.
 usage: python grid_pysr_classic.py check | run   (4 single-threaded workers, resumable) -> results/grid_pysr_classic.jsonl
+front = model.equations_ (expr, loss, complexity); exact / expr = PySR's default "best" pick.
 host_factor = wall time of `rand_like.py fair_term 109` with 4 busy processes / 20.3 s; redone at start and hourly."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "PYTHON_JULIACALL_THREADS", "JULIA_NUM_GC_THREADS"): os.environ[v] = "1"
@@ -65,21 +66,30 @@ def check():
         assert not RB.score(parse(e.replace("x2", "square(x2)"), 2), D)[0], e
     print("check ok: 240 truths accepted,", len(WRONG) + 2, "wrong expressions rejected", flush=True)
 
+def capture():  # rand_base.pysr returns expressions only: keep the fitted model for its front
+    import pysr; R, orig = pysr.PySRRegressor, pysr.PySRRegressor.fit
+    def f(self, *a, **k): R.last = self; return orig(self, *a, **k)
+    R.fit = f
+def front():
+    import pysr; Q = pysr.PySRRegressor.last.equations_
+    return [dict(expr=e, loss=float(l), complexity=int(c)) for e, l, c in zip(Q["equation"], Q["loss"], Q["complexity"])]
 def warm():
+    capture()
     rng = np.random.default_rng(os.getpid()); X = rng.uniform(1, 2, (300, 2)); RB.BUDGET = 20; RB.pysr(X, np.sin(X[:, 0]) * X[:, 1], 0)
 def busy(secs): X = np.random.default_rng(1).uniform(1, 2, (300, 3)); RB.BUDGET = secs; RB.pysr(X, np.random.default_rng(2).standard_normal(300), 1)
 def cal():
     time.sleep(3); t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], capture_output=True, check=True); return (time.time() - t) / REF
 def fit(name, lvl, seed, F):
-    X, y, D = problem(name, lvl, seed); RB.BUDGET = BUDGET * F; t = time.time(); E = RB.pysr(X, y, seed); raw = time.time() - t
+    X, y, D = problem(name, lvl, seed); RB.BUDGET = BUDGET * F; t = time.time(); E = RB.pysr(X, y, seed); raw = time.time() - t; P = front(); assert len(E) == len(P) + 1
     np.seterr(all="ignore"); Q = [RB.score(e, D) for e in E]
     return dict(suite="classic", case=f"{name}|{lvl}", seed=seed, method="pysr", budget=BUDGET, trig=name in TRIG, secs_raw=round(raw, 1), host_factor=round(F, 3), secs=round(raw / F, 1),
-                exact=Q[0][0], front_exact=any(q[0] for q in Q), maxerr=Q[0][1], expr=str(E[0]), truth=TRUTH[name])
+                exact=Q[0][0], front_exact=any(q[0] for q in Q), maxerr=Q[0][1], expr=str(E[0]), truth=TRUTH[name], front=P)
 TRIG = [n for n, e in TRUTH.items() if "sin(" in e or "cos(" in e]; assert len(TRIG) == 5
 
 def run():
-    done = {(r["case"], r["seed"]) for r in map(json.loads, open(PATH))} if os.path.exists(PATH) else set()
-    todo = [(c.split("|")[0], float(c.split("|")[1]), k) for c, k in GV.jobs("classic") if (c, k) not in done]; print("todo", len(todo), flush=True)
+    done = {(r["case"], r["seed"]): "front" in r for r in map(json.loads, open(PATH))} if os.path.exists(PATH) else {}
+    J = [j for j in GV.jobs("classic") if not done.get(j)]; J.sort(key=lambda j: j in done)  # missing rows first, then reruns of rows without a front
+    todo = [(c.split("|")[0], float(c.split("|")[1]), k) for c, k in J]; assert all(l > 0 for _, l, _ in todo); print("todo", len(todo), flush=True)
     with mp.get_context("spawn").Pool(4, initializer=warm) as P, open(PATH, "a") as f:
         b = [P.apply_async(busy, (90,)) for _ in range(3)]; F = P.apply_async(cal).get(); [a.get() for a in b]
         last, live, c = time.time(), [], None; print("host factor", round(F, 3), time.ctime(), flush=True)
@@ -90,6 +100,10 @@ def run():
             time.sleep(1)
             if c and c.ready(): F, c = c.get(), None; print("host factor", round(F, 3), time.ctime(), flush=True)
             for a in [a for a in live if a.ready()]: f.write(json.dumps(a.get(), default=lambda o: o.item()) + "\n"); f.flush(); live.remove(a)
-    print("finished", time.ctime())
+    tidy(); print("finished", time.ctime())
+def tidy():  # one row per run, with a front; superseded rows go to *_nofront.jsonl
+    R = [json.loads(l) for l in open(PATH)]; new = {(r["case"], r["seed"]): r for r in R if "front" in r}; assert len(new) == 240
+    open(PATH.replace(".jsonl", "_nofront.jsonl"), "w").writelines(json.dumps(r) + "\n" for r in R if "front" not in r)
+    open(PATH, "w").writelines(json.dumps(new[j]) + "\n" for j in GV.jobs("classic"))
 
 if __name__ == "__main__": dict(check=check, run=run)[sys.argv[1]]()
