@@ -199,6 +199,67 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - C fails broadly: cheaper linear terms replace ln x by x where both fit. My 36 mixed development sets had no ln root, so they could not show it.
 - The linear gain is confirmed on fresh seeds, the harm on nearly linear laws too. Neither prior is adopted.
 
+## linear_only=True (patch, not merged)
+`linear_only.patch` against search-additive f67451a, infer.py only; `check_linear_only.py` runs where it is applied. `infer.fast(X, y, linear_only=True)`: normal noise, linear equations only. Prior: size k ~ 1 / ((k + 1)(k + 2)) on 0..p, then a uniform subset, so it sums to 1. k < p: g = N as in the model. k = p is always scored as the all-inputs state (ridge evidence, scale at most unit information), so no equation has two scores (the flaw of arm B). Search: stage 1 of the existing one (greedy path, informed add / delete / swap), no peel, no new sampler.
+- Option off: every scored state, constant and chain bit-identical on 13 data sets (all groups, three noise models).
+- Option on: MAP = enumeration for p <= 9, fast scores = exact, evidence = direct computation; deadlines of 0, .05 and .5 s give a finite answer that carries its prior. Other noise models are refused by an assertion.
+
+132 development sets:
+
+| group | method | MSE / v2 [95%] | exact | +/- v2 | extra terms (sparse answers) | empty | all inputs |
+|---|---|---|---|---|---|---|---|
+| few, p <= N (16) | L | 1.144 [0.97, 1.50] | 14 | +0 -2 | 0.14 | 0 | 2 |
+| few, p <= N (16) | v2 | 1.000 [1.00, 1.00] | 16 | +0 -0 | 0.00 | 0 | 0 |
+| few, p <= N (16) | susie | 1.020 [0.97, 1.09] | 16 | +0 -0 | 0.00 | 0 | 0 |
+| few, p <= N (16) | lasso | 2.955 [1.85, 5.13] | 2 | +0 -14 | 7.56 | 0 | 0 |
+| few, p > N (60) | L | 0.863 [0.63, 1.07] | 40 | +3 -1 | 0.22 | 7 | 0 |
+| few, p > N (60) | v2 | 1.000 [1.00, 1.00] | 38 | +0 -0 | 0.17 | 11 | 0 |
+| few, p > N (60) | susie | 1.227 [0.88, 1.76] | 34 | +0 -4 | 0.15 | 10 | 0 |
+| few, p > N (60) | lasso | 3.236 [2.07, 5.72] | 0 | +0 -38 | 21.23 | 3 | 0 |
+| 10+, p <= N (10) | L | 0.594 [0.39, 0.89] | 2 | +0 -0 | 3.50 | 0 | 6 |
+| 10+, p <= N (10) | v2 | 1.000 [1.00, 1.00] | 2 | +0 -0 | 2.40 | 1 | 0 |
+| 10+, p <= N (10) | susie | 1.524 [0.71, 5.28] | 0 | +0 -2 | 1.20 | 1 | 0 |
+| 10+, p <= N (10) | lasso | 0.624 [0.35, 1.21] | 0 | +0 -2 | 33.50 | 0 | 0 |
+| 10+, p > N (32) | L | 0.542 [0.30, 0.88] | 3 | +3 -0 | 0.55 | 21 | 3 |
+| 10+, p > N (32) | v2 | 1.000 [1.00, 1.00] | 0 | +0 -0 | 0.06 | 27 | 0 |
+| 10+, p > N (32) | susie | 0.855 [0.77, 1.03] | 0 | +0 -0 | 0.06 | 23 | 0 |
+| 10+, p > N (32) | lasso | 0.579 [0.43, 0.76] | 0 | +0 -0 | 32.75 | 3 | 0 |
+| dense truth (14) | L | 0.398 [0.19, 0.77] | 8 | +8 -0 | 0.00 | 6 | 8 |
+| dense truth (14) | v2 | 1.000 [1.00, 1.00] | 0 | +0 -0 | 0.00 | 12 | 0 |
+| dense truth (14) | susie | 0.666 [0.57, 0.78] | 0 | +0 -0 | 0.00 | 11 | 0 |
+| dense truth (14) | lasso | 0.469 [0.26, 0.78] | 3 | +3 -0 | 0.00 | 0 | 0 |
+| all (132) | L | 0.714 [0.56, 0.87] | 67 | +14 -3 | 0.40 | 34 | 19 |
+| all (132) | v2 | 1.000 [1.00, 1.00] | 56 | +0 -0 | 0.27 | 51 | 0 |
+| all (132) | susie | 1.048 [0.87, 1.27] | 50 | +0 -6 | 0.17 | 45 | 0 |
+| all (132) | lasso | 1.516 [1.16, 2.18] | 5 | +3 -54 | 21.05 | 6 | 0 |
+
+Linear groups of the frozen test (already seen; error relative to the training median, capped at 1):
+
+| group | method | MSE in (median rule = 1) | change against v2, 90% | MSE beyond | MAE in | exact | extra | empty | all inputs |
+|---|---|---|---|---|---|---|---|---|---|
+| few (48) | L | 0.1067 | -26.6% [-48%, -8%] | 0.1058 | 0.2099 | 37 | 0.04 | 3 | 0 |
+| few (48) | v2 | 0.1454 | +0.0% [+0%, +0%] | 0.1487 | 0.2451 | 35 | 0.00 | 3 | 0 |
+| few (48) | susie | 0.1159 | -20.3% [-48%, +18%] | 0.1148 | 0.2262 | 33 | 0.04 | 2 | 0 |
+| few (48) | lasso | 0.1166 | -19.8% [-39%, +24%] | 0.1148 | 0.2843 | 2 | 13.35 | 0 | 0 |
+| many (40) | L | 0.7030 | -9.0% [-14%, -5%] | 0.7059 | 0.7841 | 1 | 0.22 | 16 | 3 |
+| many (40) | v2 | 0.7726 | +0.0% [+0%, +0%] | 0.7790 | 0.8366 | 0 | 0.15 | 22 | 0 |
+| many (40) | susie | 0.7106 | -8.0% [-13%, -1%] | 0.7149 | 0.8239 | 0 | 0.03 | 19 | 0 |
+| many (40) | lasso | 0.5374 | -30.4% [-37%, -24%] | 0.5376 | 0.6979 | 0 | 27.32 | 5 | 0 |
+| dense (32) | L | 0.6018 | -33.8% [-45%, -23%] | 0.6094 | 0.7204 | 16 | 0.00 | 13 | 16 |
+| dense (32) | v2 | 0.9093 | +0.0% [+0%, +0%] | 0.9189 | 0.9488 | 0 | 0.00 | 24 | 0 |
+| dense (32) | susie | 0.7106 | -21.9% [-27%, -17%] | 0.7125 | 0.8313 | 0 | 0.00 | 25 | 0 |
+| dense (32) | lasso | 0.6046 | -33.5% [-43%, -25%] | 0.6116 | 0.7335 | 4 | 0.00 | 2 | 0 |
+| all (120) | L | 0.4375 | -21.6% [-28%, -16%] | 0.4401 | 0.5375 | 54 | 0.10 | 32 | 19 |
+| all (120) | v2 | 0.5582 | +0.0% [+0%, +0%] | 0.5642 | 0.6299 | 35 | 0.05 | 49 | 0 |
+| all (120) | susie | 0.4727 | -15.3% [-20%, -10%] | 0.4742 | 0.5868 | 33 | 0.03 | 46 | 0 |
+| all (120) | lasso | 0.3870 | -30.7% [-36%, -25%] | 0.3882 | 0.5420 | 6 | 14.45 | 7 | 0 |
+
+- **Better than v2 and susieR on both benchmarks, but lasso has lower squared error on the frozen groups** (.387 against .438), all of it from 10-40 terms (.537 against .703). Lasso finds the exact equation in 6 of 120 (linear_only 54) and adds 14 false terms on average.
+- Few terms, p <= N: 14 of 16 exact, v2 and susieR 16.
+- Best sparse score against the SMC of linear.py: equal on 120 of 132, better on 10 (3 of them by less than 1), worse on 2 (700291 by 8.5 nats, no effect; 700621 by 6.3, a miss). No sampler added.
+- **Limit: low noise with very few inputs.** The all-inputs state then beats the true sparse equation: p = 3, two true inputs, noise sd .05: 4 of 12; with a near-copy among the inputs 12 of 12, also at p = 6. Not seen at p = 6 or 20 with independent inputs. This follows from the prior as specified; not tuned.
+- Median .9 s, slowest 8.2 s of CPU time on this host.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|

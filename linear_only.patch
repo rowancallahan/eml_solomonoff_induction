@@ -1,0 +1,57 @@
+--- a/infer.py
++++ b/infer.py
+@@ -36,6 +36,7 @@
+     rep = {k: l[0] for k, l in keep.items() if not l[1]}
+     return list(keep.values()), rep, P[fp]
+ class Model(model.Model):
++    exp = True  # propose the exp output
+     def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); s.cache, s.rep, s.t_end, s.max_gb, s.extra = {}, {}, INF, 8, []  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
+     def state(s, top, items):
+         """model.score, cached (passed constants unused)."""
+@@ -73,7 +74,7 @@
+         if L is None or time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
+         ents, rep, s.Pf = L; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+         new = {canon(e): th for e, th in s.extra}; ents = [l for l in ents if l[0] not in new] + [(e, th, None, bits([e], p)) for e, th in new.items()]
+-        s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
++        s.tops, s.W, s.T = ((0, 1) if s.exp and (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
+         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
+         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
+         [space(t) for t in s.tops]
+@@ -466,15 +467,31 @@
+ 
+ LIN, M_STOP, T_BF, NTOP = -.5, 10, 3., 30  # shallow grammar level; stop after M sweeps of agreement; run the full chains when a deeper state beats the shallow MAP by T nats (BF ~ 20); best peel states kept
+ def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
+-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
++class Linear(Model):
++    """linear_only: y = a + X_S b + e, normal noise. Prior: k = |S| ~ 1 / ((k + 1)(k + 2)) on 0..p, then which k inputs, uniformly; it sums to 1. k < p: score as in model.py (g = N).
++    k = p, every input: b ~ N(0, lam s2 I) on the standardised inputs, lam averaged over 6 signal / noise ratios, at most 1 (unit information); this also fits p >= N. One equation, one score."""
++    exp = False
++    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); assert noise == "normal"; k = 0, tuple(sorted((("x", j) for j in range(s.p)), key=repr)); s.cache[k] = s.score(*k)
++    def size(s, k): return np.where((k >= 0) & (k <= s.p), log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1.) + gammaln(k + 1.) + gammaln(np.maximum(s.p - k, 0) + 1.), -INF)
++    def lprior(s, top, trees): assert not top and all(e[0] == "x" for e in trees); return float(s.size(np.int64(len(trees))))
++    def fit(s, top, trees, th0, tol=1e-9):
++        if len(set(trees)) < s.p or len(trees) > s.p: return super().fit(top, trees, th0, tol)
++        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); q = Q.T @ (s.y - s.y.mean())
++        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz)
++        b = Z.T @ (Q @ (np.exp(l - logsumexp(l)) @ (lam * w) * q)) / sd; return float(s.c0 + logsumexp(l) - log(6)), np.r_[s.y.mean() - mu @ b, b], None
++    def nbr(s, st, beta):  # the fast scores, their price per root replaced by the size prior
++        nb, cur, E, kp = super().nbr(st, beta); K, c = len(st.trees), s.bE[0]; assert np.ptp(s.bE) == 0
++        h = lambda dK: s.size(K + dK) - gammaln(K + dK + 1.) + LN2 * (K + dK + dK * c) if K + dK >= 0 else 0.
++        return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
++def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, **kw):
+     """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
+-    holds the roots peel found, then peel once more. budget: wall-clock seconds. -> model, traces"""
+-    m = Model(X, y, noise); m.t_end, m.max_gb = time.time() + budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
+-    tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
++    holds the roots peel found, then peel once more. budget: wall-clock seconds. linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
++    m = (Linear if linear_only else Model)(X, y, noise); m.t_end, m.max_gb = time.time() + budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
++    tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big or linear_only else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
+     def go(st): st, tab = peel(m, st); [m.adopt(x) for x in sorted(tab.values(), key=lp)[-NTOP:] if np.isfinite(x.lp)]; return m.adopt(st)
+-    t0 = time.time(); st = go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
++    t0 = time.time(); st = b if linear_only else go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
+     if m.expanded and time.time() < m.t_end:
+         T = sorted((x for x in m.cache.values() if np.isfinite(x.lp)), key=lp)[-NTOP:]; m.extra = [z for x in T for z in x.items()]
+         tr = run(m, chains, seed=seed, stop=M_STOP, warm=st, vs=sorted(set().union(*[xv(e) for x in T[-3:] for e in x.trees])) if big else None, **kw); m.trace += [best().lp]; m.trace += [go(best()).lp]
+-    assert all(abs(x.lpr - m.lprior(*k)) < 1e-9 and (x.top, x.trees) == k for k, x in m.cache.items()), "a scored state without its prior"  # answer, logZ and mass are taken from these
++    assert all((x.lpr == (q := m.lprior(*k)) or abs(x.lpr - q) < 1e-9) and (x.top, x.trees) == k for k, x in m.cache.items()), "a scored state without its prior"  # answer, logZ and mass are taken from these
+     sh = [x for x in m.cache.values() if np.isfinite(x.lp)]; dp = [x.lp for x in sh if x.top or not all(map(shallow, x.trees))]; m.deep_mass = float(np.exp(logsumexp(dp) - logsumexp([x.lp for x in sh]))) if dp else 0.; return m, tr
