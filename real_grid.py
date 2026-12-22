@@ -1,0 +1,84 @@
+"""Real-data grid (28 DEVELOPMENT sets, splits of run_real.py). usage: python real_grid.py run METHOD[@BUDGET] ..   (4 processes, resumable) -> results/real_runs.jsonl, one row per fit with equation and front
+       python real_grid.py rows -> results/grid_mae_real.jsonl, one row per dataset, method, budget (600 / 120), split      python real_grid.py table
+Budget in reference-host seconds: raw = budget * factor, factor = median time of four fair_term runs over their reference times (grid_v2.REF), measured at each start. Memory cap 12 GB. Score = MAE on the measured y / MAE of median(y_train); a failed fit scores 1.
+Untimed methods (v2, linear, trees, TabPFN) run once, up to 600 s; their 120 s row is the same fit if it took <= 120 s, else a failure. PySR, BMS, Operon and v2_speed use their whole budget, one fit per budget.
+Operon: headline pick operon_pick (MDL at the estimated noise sd), side columns operon_bic, operon_length. eq_err = largest |stored equation - model prediction| on the test rows / MAE of the median."""
+import os
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
+os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
+import sys, re, json, time, subprocess, collections, numpy as np
+from multiprocessing.pool import ThreadPool
+RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2_speed"); names = lambda: __import__("real_mae").names()
+NS = lambda: __import__("grid_mae").NS | dict(pow2=np.square, pow3=lambda a: a ** 3, fac=lambda a: __import__("scipy.special").special.gamma(a + 1), square=np.square)
+def value(eq, X): return np.broadcast_to(np.asarray(eval(eq, NS() | {f"x{j + 1}": z for j, z in enumerate(X.T)}), float), len(X))
+def lineq(a, c): return " + ".join([repr(float(a))] + [f"{float(v)!r}*x{j + 1}" for j, v in enumerate(c) if v != 0])
+def linear(a, c): return (lambda Z: a + Z @ c), int((c != 0).sum()) + 1, lineq(a, c), {}
+# adapters: (X, y, budget in raw seconds) -> predict, size, equation in x1.., extra fields
+def sk(est):
+    def f(X, y, B): mu, sd = X.mean(0), X.std(0); sd = np.where(sd > 0, sd, 1); m = est().fit((X - mu) / sd, y); return linear(float(m.intercept_ - (m.coef_ / sd) @ mu), m.coef_ / sd)
+    return f
+def ridge(*a): from sklearn.linear_model import RidgeCV; return sk(lambda: RidgeCV(alphas=np.logspace(-3, 3, 13)))(*a)
+def lasso(*a): from sklearn.linear_model import LassoCV; return sk(lambda: LassoCV(cv=5, random_state=0))(*a)
+def rpkg(m):
+    def f(X, y, B): import bl_ref; S, b = bl_ref.fit(m, X, y); c = np.zeros(X.shape[1]); c[S] = b; return linear(float(np.mean(y - X @ c)), c)
+    return f
+boom, susier = rpkg("boom"), rpkg("susier")
+def ss(X, y, B): import baselines_fm as F; c = F.spike_slab(X, y, 0)[0]; return linear(float(np.mean(y - X @ c)), c)
+def gbm(X, y, B): import run_real as R; return *R.gbm(X, y)[:2], "", {}
+def tabpfn(X, y, B):
+    import torch; from tabpfn import TabPFNRegressor; from tabpfn.constants import ModelVersion; torch.set_num_threads(1); return TabPFNRegressor.create_default_for_version(ModelVersion.V2, device="cpu", ignore_pretraining_limits=True, random_state=0).fit(X, y).predict, None, "", {}
+def v2(X, y, B, **k):
+    import types, bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); g, r = U.fit(X, y, "normal", **k); st = r["st"]; K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
+    e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), rule_noise=r["noise"], K=K, lp=float(st.lp))
+def v2_speed(X, y, B): sys.path.insert(0, os.environ["SPEED_DIR"]); import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=B)
+def gplearn(X, y, B): import real_mae as M; f, n, s = M.gplearn(X, y); return f, n, "", dict(program=s)
+def pysr(X, y, B):
+    from pysr import PySRRegressor; m = PySRRegressor(binary_operators=["+", "-", "*", "/"], unary_operators=["exp", "log", "sqrt", "square", "sin", "cos"], maxsize=30, niterations=10 ** 6, timeout_in_seconds=B, parallelism="serial", deterministic=True, random_state=0, verbosity=0, progress=False, temp_equation_file=True, input_stream="devnull")
+    m.fit(X, y, variable_names=[f"x{j + 1}" for j in range(X.shape[1])]); b = m.get_best(); return m.predict, int(b["complexity"]), str(b["equation"]), dict(front=[dict(expr=str(r.equation), length=int(r.complexity), mse=float(r.loss)) for r in m.equations_.itertuples()])
+def bms(X, y, B):  # prior file: smallest nv >= p, largest np <= 10 (none: smallest np)
+    import pandas as pd; d = os.environ["BMS_DIR"]; sys.path += [d, d + "/Prior"]; from bms import BMS, available_priors; p = X.shape[1]; c = [f"x{j + 1}" for j in range(p)]; A = available_priors(d + "/Prior"); nv = min(a[0] for a in A if a[0] >= p); A = [a for a in A if a[0] == nv]; pr = max([a for a in A if a[1] <= 10] or [min(A, key=lambda a: a[1])], key=lambda a: a[1])
+    b = BMS(pd.DataFrame(X, columns=c), pd.Series(y), variables=c, npar=min(pr[1], 10), prior_par=pr[3], seed=0, quiet=True); b.sample(max_time=B, quiet=True); t = b.mdl_model; P = list(t.par_values.values())[0]
+    return (lambda Z: np.asarray(t.predict(pd.DataFrame(Z, columns=c)), float)), int(t.size), re.sub(r"_a\d+_", lambda m: f"({float(P[m[0]])!r})", t.pr(show_pow=True)), {}
+def operon(X, y, B):
+    from pyoperon.sklearn import SymbolicRegressor; import operon_pick
+    o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10, max_evaluations=10 ** 9, generations=10 ** 6, max_time=int(B), n_threads=1, random_state=0, model_selection_criterion="bayesian_information_criterion").fit(X, y)
+    F = o.pareto_front_; S = lambda m: o.get_model_string(m["tree"], 17); eq = lambda m: S(m).replace("^", "**").replace("X", "x"); k = operon_pick.pick(X, y, F); b = [S(m) for m in F].index(S(dict(tree=o.model_))); f = lambda m: lambda Z: np.asarray(o.evaluate_model(m["tree"], Z), float)
+    alt = {n: (f(F[i]), F[i]["length"], eq(F[i])) for n, i in (("operon_bic", b), ("operon_length", k["length"]))}; return f(F[k["mdl"]]), F[k["mdl"]]["length"], eq(F[k["mdl"]]), dict(sd=k["sd"], front=[dict(expr=S(m), length=m["length"], mse=float(m["mean_squared_error"]), mdl=v) for m, v in zip(F, k["mdls"])], alt=alt)
+def one(name, m, B):
+    import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); t = time.time(); f, size, eq, extra = globals()[m](X[tr], y[tr], float(B)); secs = time.time() - t; alt = extra.pop("alt", {})
+    def score(f, size, eq):
+        out = dict(size=size, equation=eq)
+        for c, i in (("in", te), ("ex", ex)):
+            q = np.broadcast_to(np.asarray(f(X[i]), float), len(i)); base = np.abs(y[i] - np.median(y[tr])).mean(); assert base > 0; ok = bool(np.isfinite(q).all()); e = np.abs(value(eq, X[i]) - q) if eq else np.zeros(1); mae = np.abs(q - y[i]).mean()
+            out[c] = dict(ok=ok, mae=float(mae) if ok else None, mae_median=float(base), score=float(mae / base) if ok else 1., r2=R.r2(y[i], q) if ok else None, eq_err=float(e.max() / base) if ok else None)
+        return out
+    print("\n" + json.dumps(dict(secs_raw=round(secs, 1), p=X.shape[1], main=int(j), n_train=len(tr), n_in=len(te), n_ex=len(ex), **score(f, size, eq), **extra, alt={k: score(*v) for k, v in alt.items()}), default=float))
+def go(a):
+    n, m, b, F = a; B = round(b * F); t = time.time(); lim = "" if m in ("pysr", "tabpfn") else "ulimit -v 12000000; "; p = subprocess.run(["bash", "-c", f'{lim}exec timeout {B + (300 if m in ANY else 30)} "$@"', "_", sys.executable, "real_grid.py", "one", n, m, str(B)], capture_output=True, text=True)
+    r = dict(status="ok") | json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else dict(secs_raw=round(time.time() - t, 1), status="timeout" if p.returncode == 124 else "oom" if "MemoryError" in p.stderr or p.returncode in (-9, 137) else "crash", err=p.stderr[-400:]); return dict(dataset=n, method=m, budget=b, host_factor=round(F, 3), secs=round(r["secs_raw"] / F, 1)) | r
+def cal(i): import grid_v2 as V; t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", str(i)], capture_output=True, check=True); return (time.time() - t) / V.REF[i]
+def run(*M):
+    import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names()]
+    with ThreadPool(4) as P, open(RUNS, "a") as f:
+        fs = P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
+        for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
+def rows():
+    out = {}
+    def put(r, m, b, s, status, src):
+        for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
+    for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
+        s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, "operon_bic" if r["method"] == "operon" else r["method"], 120, s, "timeout" if r["late"] else r["status"], "real_mae")
+    for r in map(json.loads, open(RUNS)):
+        for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
+            st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
+            if r["method"] == "operon" and r["status"] != "ok": [put(r, k, b, {}, st, "real_runs") for k in ("operon_bic", "operon_length")]
+    open(OUT, "w").write("".join(json.dumps(r) + "\n" for r in out.values())); print(len(out), "rows", sorted(collections.Counter((k[1], k[2]) for k in out).items()))
+def table():
+    D = collections.defaultdict(dict); N = names()
+    for r in map(json.loads, open(OUT)): D[r["method"], r["budget"], r["split"]][r["dataset"]] = r
+    for b in (600, 120):
+        ms = sorted({m for m, q, _ in D if q == b}, key=lambda m: np.mean([min(1, r["score"]) for r in D[m, b, "in"].values()])); print(f"\n### {b} s (development data)\n\n| method | sets | in-range: average | median | extrapolation: average | median | failed | v2 better / worse in-range | extrapolation |\n|---|---|---|---|---|---|---|---|---|")
+        for m in ms:
+            A, E = D[m, b, "in"], D[m, b, "ex"]; s = lambda Q: np.array([r["score"] for r in Q.values()]); vs = lambda c: "" if m == "v2" or ("v2", b, c) not in D else "{} / {}".format(*[sum(g * (D["v2", b, c][n]["score"] - r["score"]) > .02 for n, r in D[m, b, c].items()) for g in (-1, 1)]); print(f"| {m} | {len(A)} | {np.minimum(s(A), 1).mean():.3f} | {np.median(s(A)):.3f} | {np.minimum(s(E), 1).mean():.3f} | {np.median(s(E)):.3f} | {sum(r['status'] not in ('ok', 'nonfinite') for r in A.values())} | {vs('in')} | {vs('ex')} |")
+        for c in ("in", "ex"): print(f"\n{'In-range' if c == 'in' else 'Extrapolation'}, score per dataset ({b} s)\n\n| dataset | " + " | ".join(ms) + " |\n|---|" + "---|" * len(ms)); [print(f"| {n} | " + " | ".join("" if n not in D[m, b, c] else f"{D[m, b, c][n]['score']:.3g}" + ("" if D[m, b, c][n]["status"] == "ok" else " " + D[m, b, c][n]["status"]) for m in ms) + " |") for n in N]
+if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

@@ -23,9 +23,14 @@ Definitions, written and committed before any error was computed. Later changes 
 
 **Real data** (fixed before the run): the 28 datasets, splits and settings of `run_real.py` on paper-benchmarks (columns: in-range test rows; the upper 30% of the main input). Error against the measured y, so 0 is not reachable. 120 s per method; v2 has no budget setting, so it runs up to 900 s and a second line counts every fit over 120 s as failed. These 28 are development data.
 
-**Change during the real-data run**, before any Operon row existed: Operon's final formula is picked by BIC, not by training MSE as in `run_real.py`.
+**Source rules** (set by the coordinating session, replacing "the source with the most runs" where they apply)
+- Of several copies of a grid file, the latest commit counts.
+- `operon`: only rows that store their Pareto front, final pick by `operon_pick.py` (description length at the noise sd estimated from the best front member, no truth used). Side columns from the same front: `operon_bic`, `operon_length`. `operon_old`: rows without a front, picked at a fixed noise sd of 1; do not read them as Operon's result.
+- `pysr` on classic, wide, autofe, odd, poisson and nguyen: only the reruns with sin / cos (grid-trig-pysr-a, -b). `pysr_old`: the earlier rows.
+- BMS's `gamma(z)` is shifted to gamma(z + 1) once, on evaluation; rows that already store the corrected form are not shifted.
+- SRBench (54 problems, seed 0, clean and 1% noise): the suite's test split without noise; extrapolation by the same rule, on the range of the sampled inputs. v2 there is an older code version, printed at 6 digits, and is named `v2_fbadc8b`.
 
-**Operon cells of the ten suites are provisional.** Those runs used pyoperon's default pick, a description length that assumes a noise sd of 1 (checked in its source: `uncertainty` defaults to [1]). For targets of order 1 that favours formulas that are too simple. The runs are being redone elsewhere; until then read "v2 better than Operon" as unproven.
+**Real data, second run** (`real_grid.py`): main budget 600 s, second view 120 s, both in seconds of the reference host (this host is 2.21 times slower), 12 GB. v2 has no budget setting and runs once; a fit over the budget is a failure. The first run (120 s of raw time, `src` = real_mae) is shown until its rows are replaced.
 
 **Status of the suites.** All of them are development data. The sealed holdout is not read; seeds >= 900,000 are refused by an assert.
 
@@ -38,6 +43,7 @@ Definitions, written and committed before any error was computed. Later changes 
 - Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
 ## Results on the ten suites (state of the grid branches 2026-12-22, about 06:10 UTC)
+Written before the source rules above. Current numbers are in the tables. What changed since: Operon with the fixed pick recovers 16 of 16 on odd (v2 15) and 18 of 21 on autofe (v2 18), with errors level with v2; the reruns of PySR lift it to 15 of 21 on autofe and 89 of the first 96 on classic.
 All tables: `notes/grid_mae_tables.md`. Below: v2 minus package in capped mean error on the same runs, 90% interval resampling the suite's truths (random: draws). Negative = v2 better, **bold** = v2 worse with the interval above 0.
 
 | suite, package (runs) | in-range, v2 300 s | extrapolation, v2 300 s | in-range, v2 120 s | extrapolation, v2 120 s |
