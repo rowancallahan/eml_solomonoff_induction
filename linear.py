@@ -1,5 +1,6 @@
 """The linear part of a graph as ONE object: y = a + X_S b + Z u + e,  e ~ N(0, s2 I).   Exact posterior over (S, lam, tau) for the linear graphs.
-  S: subset of the inputs, k = |S|. Every graph has exactly one linear part, so no token: k ~ Geometric(1/2), as for the other roots, then which subset, 1 / C(p, k).
+  S: subset of the inputs, k = |S|. Every graph has exactly one linear part, so no token: k ~ Geometric(r) with r ~ U(0, 1) integrated out,
+     P(k) = 1 / ((k + 1) (k + 2)) (renormalised to k <= p), then which subset, 1 / C(p, k). A fixed r = 1/2 costs 28 nats at k = 40, against 7.
   b ~ N(0, tau s2 I) on the standardised inputs Z, tau on the grid TAU (tau = 1: unit information; a fixed tau or g = N expects a signal / noise ratio that grows with k, which buries the truth at large k).
   u: optional dense background of many small effects, u ~ N(0, lam s2 I), integrated out: one switch (1 bit) and one variance on a grid of signal / noise ratios RHO.
   a, b, u, s2 are collapsed: with V = I + lam Z Z', everything is the lam = 0 formula on V^-1/2 (X, y), minus 1/2 log|V|.
@@ -11,7 +12,7 @@ from scipy.special import gammaln
 LN2, RHO, TAU = np.log(2), (.1, .3, 1., 3., 10., 30.), np.array([.01, .03, .1, .3, 1., 3., 10., 30.])
 def logsumexp(x, axis=None):  # scipy.special.logsumexp without its overhead
     x = np.asarray(x); m = np.max(x, axis, keepdims=True); r = m + np.log(np.sum(np.exp(x - np.where(np.isfinite(m), m, 0.)), axis, keepdims=True)); return r.item() if axis is None else np.squeeze(r, axis)
-def lsub(k, p): return -LN2 * (k + 1.) - gammaln(p + 1) + gammaln(k + 1) + gammaln(p - k + 1)  # log prior of one subset of size k; sums to <= 1 over all 2^p
+def lsub(k, p): return np.log(p + 2) - np.log(p + 1) - np.log((k + 1.) * (k + 2.)) - gammaln(p + 1) + gammaln(k + 1) + gammaln(p - k + 1)  # log prior of one subset of size k; sums to 1 over all 2^p
 class Linear:
     def __init__(s, X, y):
         s.N, s.p = N, p = X.shape; s.seen = {}; s.mu, s.sd, s.ym = X.mean(0), X.std(0), y.mean(); s.sd = np.where(s.sd > 0, s.sd, 1.); Z, yc = (X - s.mu) / s.sd, y - s.ym
@@ -58,7 +59,7 @@ def grow(m, rng, P, R, drop=30.):
     """Sequential Monte Carlo over k = |S|, so no barrier in k has to be crossed. Each guide scale h has P particles S ~ p(S, h | y, k): R informed swaps, then one more input j with probability prop. to
     p(S + j, h | y), resampling by the sum of these; Z_{k+1, h} / Z_{k, h} by the bridge from both sizes. The scale is fixed along a path: a wrong S sits at a tiny tau or on the dense term, where swaps are blind.
     Then all samples of size k are reweighted to the full target (every scale): w(S) = sum_h p(S, h | y) / sum_g n_g p(S, g | y) / Z_{k, g}. -> log Z_k, mean beta and inclusion per k"""
-    K = min(m.N // 3, 100, m.p); L = np.arange(P); q0 = m.post([]); lz, Bk, Ik = [], [], []; zg = {g: q0[g] for g in GUIDES}; top = dict(zg); Ps, up = {g: [[] for _ in L] for g in GUIDES}, {}
+    K = min(m.N // 3, 100, m.p); L = np.arange(P); q0 = m.post([]); lz, Bk, Ik, out = [], [], [], []; zg = {g: q0[g] for g in GUIDES}; top = dict(zg); Ps, up = {g: [[] for _ in L] for g in GUIDES}, {}
     for k in range(K + 1):
         X = []
         for g in list(Ps):
@@ -72,18 +73,32 @@ def grow(m, rng, P, R, drop=30.):
             if k < m.p: lw = logsumexp(last, 1); an = np.searchsorted(np.cumsum(np.exp(lw - logsumexp(lw))), (L + rng.random()) / P).clip(0, P - 1); Ps[g] = [Ps[g][a] + [int(np.searchsorted(np.cumsum(np.exp(last[a] - lw[a])), rng.random()).clip(0, m.p - 1))] for a in an]
         q = np.array([m.post(S) for S in X]); n = len(X) / len(Ps); D = np.array([m.post(S) for S in {tuple(sorted(S)) for S in X}]); zg |= {g: max(zg[g], logsumexp(D[:, g[0], g[1]])) for g in Ps}  # Z_{k, g} >= the mass seen
         w = logsumexp(q, (1, 2)) - logsumexp([np.log(n) + q[:, g[0], g[1]] - zg[g] for g in Ps], 0); lz.append(logsumexp(w)); w = np.exp(w - lz[-1]); b, inc = np.zeros(m.p), np.zeros(m.p)
-        for i in np.flatnonzero(w > 1e-3 * w.max()): h = np.unravel_index(rng.choice(q[i].size, p=np.exp(q[i] - logsumexp(q[i])).ravel()), q[i].shape); b += w[i] * m.coef(h, X[i]); inc[X[i]] += w[i]
+        for i in np.flatnonzero(w > 1e-3 * w.max()): h = np.unravel_index(rng.choice(q[i].size, p=np.exp(q[i] - logsumexp(q[i])).ravel()), q[i].shape); b += w[i] * m.coef(h, X[i]); inc[X[i]] += w[i]; out.append((lz[-1] + np.log(w[i]), tuple(int(v) for v in h), X[i]))
         Bk.append(b); Ik.append(inc); top = {g: max(top[g], zg[g]) for g in Ps}; Ps = {g: x for g, x in Ps.items() if zg[g] > top[g] - drop and (zg[g] > max(lz) - drop or zg[g] > top[g] - 5)}  # a path ends when it is far below its own maximum, or falling and negligible
         if not Ps: break
-    return np.array(lz), np.array(Bk), np.array(Ik)
-def fit(X, y, seed=0, P=2, R=2, tol=.05, work=2.6e4):
-    """Pairs of independent runs, effort P x R doubled until the pair's predictions agree to tol x noise sd (or P R p reaches `work`); all runs are pooled with weights P R Z.
-    -> dict(a, beta: posterior mean equation; pip; S, h, lp: MAP; pk = p(k | y); logZ; gap)"""
-    m = Linear(X, y); Z = (X - m.mu) / m.sd; runs, w, e = [], [], []
-    while True:
-        for r in range(2): lz, b, i = grow(m, np.random.default_rng((seed, len(runs))), P, R); q = np.exp(lz - logsumexp(lz)); runs.append((q @ b, q @ i, np.pad(q, (0, m.p + 1 - len(q))))); w.append(logsumexp(lz) + np.log(P * R)); e.append(P * R)
-        v = np.exp(np.array(w) - logsumexp(w)); beta, pip, pk = (sum(a * x[c] for a, x in zip(v, runs)) for c in range(3)); res = y - m.ym - Z @ beta; F = Z @ (runs[-1][0] - runs[-2][0]) / 2; gap = np.sqrt(F @ F / max(res @ res, 1e-12))
-        if gap < tol or 2 * P * R * max(m.p, 1000) > work: break
-        P, R = (2 * P, R) if P <= 4 * R else (P, 2 * R)
-    S, q = max(m.seen.items(), key=lambda t: t[1].max()); b = beta / m.sd
-    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip, S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logsumexp(w) - np.log(sum(e)), effort=(P, R, len(runs)), gap=gap, m=m)
+    return np.array(lz), np.array(Bk), np.array(Ik), out
+def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add / delete / swap (Barker weights), the scale redrawn every 5 steps -> last state, (mean beta, inclusion, p(k))
+    b, inc, pk, p = np.zeros(m.p), np.zeros(m.p), np.zeros(m.p + 1), m.p; wt = lambda h, S: (lambda n, lp: (w := -np.logaddexp(0, lp - n), logsumexp(w), lp))(*m.nbr(h, S)); cur = wt(h, S)
+    for t in range(T):
+        if t % 5 == 0: q = m.post(S); g = divmod(int(rng.choice(q.size, p=np.exp(q - logsumexp(q)).ravel())), len(TAU)); cur = cur if g == h else wt(g, S); h = g
+        w, z, lp = cur; k = len(S); i = min(int(np.searchsorted(np.cumsum(np.exp(w - z)), rng.random())), len(w) - 1); j, o = (i, None) if i < p else (None, i - p) if i < p + k else ((i - p - k) % p, (i - p - k) // p)
+        V = [x for a, x in enumerate(S) if a != o] + ([j] if j is not None else []); n = len(V)
+        if np.isfinite(w[i]) and n < m.N - 3:
+            new = wt(h, V); back = p + n - 1 if o is None else S[o] if j is None else p + n + (n - 1) * p + S[o]
+            if np.log(rng.random()) < new[2] - lp + new[0][back] - new[1] - w[i] + z: S, cur = V, new
+        b += m.coef(h, S) / T; inc[S] += 1 / T; pk[len(S)] += 1 / T
+    return h, S, (b, inc, pk)
+def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=6e6):
+    """Two independent SMC runs, pooled with weights Z. If their predictions differ by more than tol x noise sd: M chains started from the pooled weighted samples, T steps at a time, until the means of
+    the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip; S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
+    m = Linear(X, y); Z = (X - m.mu) / m.sd; rng = np.random.default_rng((seed, 2)); runs = [grow(m, np.random.default_rng((seed, r)), P, R) for r in range(2)]; w = np.array([logsumexp(r[0]) for r in runs]); logZ, steps = logsumexp(w) - np.log(2), 0
+    q = [np.exp(r[0] - logsumexp(r[0])) for r in runs]; E = [(a @ r[1], a @ r[2], np.pad(a, (0, m.p + 1 - len(a)))) for a, r in zip(q, runs)]; w = np.exp(w - logsumexp(w))
+    def summary(E, w, F): res = y - m.ym - Z @ sum(a * e[0] for a, e in zip(w, E)); d = Z @ F / 2; return np.sqrt(d @ d / max(res @ res, 1e-12))
+    gap = summary(E, w, E[0][0] - E[1][0])
+    if gap > tol:
+        out = [o for r in runs for o in r[3]]; v = np.array([o[0] for o in out]); at = np.searchsorted(np.cumsum(np.exp(v - logsumexp(v))), (np.arange(M) + rng.random()) / M).clip(0, len(v) - 1); C = [[*out[a][1:], 0.] for a in at]
+        while gap > tol and M * (steps + T) * max(m.p, 1000) <= work:
+            for c in C: h, S, new = chain(m, rng, *c[:2], T); c[:] = [h, S, [(steps * a + T * b) / (steps + T) for a, b in zip(c[2] or [0., 0., 0.], new)]]
+            steps += T; E, w = [c[2] for c in C], np.ones(M) / M; gap = summary(E, w, np.mean([e[0] for e in E[::2]], 0) - np.mean([e[0] for e in E[1::2]], 0))
+    beta, pip, pk = (sum(a * e[c] for a, e in zip(w, E)) for c in range(3)); (S, q), b = max(m.seen.items(), key=lambda t: t[1].max()), beta / m.sd
+    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip, S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, m=m)

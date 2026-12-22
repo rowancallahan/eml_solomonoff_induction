@@ -405,18 +405,20 @@ def search(X, y, noise="normal", chains=4, seed=0, **kw):
     return run(X, y, noise, chains, seed=seed, stop=M_STOP, warm=max(dp, key=lambda s: s.lp), m=m, **kw)  # same model: its cache (every scored state) and library are kept
 
 def beyond(m, f):
-    """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both. Roots: the shallow library over the inputs (p > 12: over S)
-    with refined constants, and the 100 pairwise products over ALL inputs that correlate best with the residual; also the exp top."""
-    X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 else S; r = m.y - f["a"] - X @ f["beta"]
-    E = [(e, th) for e, th, _, _ in (library(X, vs, 2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0, 48 if p <= 2 else 16)[0] if vs else []) if e[0] != "x"]
+    """Best log posterior ratio of (the MAP linear graph + one non-linear root) : (the MAP linear graph), same evidence and code for both; returns the first one found above T_BF. Roots: the 100 pairwise
+    products over ALL inputs that correlate best with the residual, the exp top, then the shallow library over the inputs (p > 12: over S), level by level, with refined constants."""
+    X, L, S, N, p = m.X, f["m"], list(f["S"]), m.N, m.p; vs = list(range(p)) if p <= 12 else S; r = m.y - f["a"] - X @ f["beta"]; n = 2 ** 22 // N + 1; lv = lambda s: s.lp
+    g = lambda E: np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th, _, _ in E[i:i + n]])), nan=-INF, posinf=-INF) for i in range(0, len(E), n)])[1:] - np.array([LN2 * (1 + b) + len(th) / 2 * log(N) for _, th, _, b in E])
     Z = (X[:200] - X[:200].mean(0)).astype(np.float32); C = (Z.T @ (Z * r[:200, None].astype(np.float32))) ** 2 / ((Z * Z).T @ (Z * Z) + 1e-30); C[np.tril_indices(p)] = 0; top = min(100, p * (p - 1) // 2)
-    E += [(canon(("mul", ("x", int(i // p)), ("x", int(i % p)))), ()) for i in (np.argpartition(-C.ravel(), top - 1)[:top] if top else [])]
-    cost = lambda e: LN2 * (1 + bits([e], p)) + nth(e) / 2 * log(N); g = lambda e, th: float(np.nan_to_num(L.gain(f["h"], S, ev(e, X, iter(th))[None])[0], nan=-INF, posinf=-INF)) - cost(e)
-    n = 2 ** 22 // N + 1; G = np.concatenate([[-INF]] + [np.nan_to_num(L.gain(f["h"], S, np.array([ev(e, X, iter(th)) for e, th in E[i:i + n]])), nan=-INF, posinf=-INF) - [cost(e) for e, _ in E[i:i + n]] for i in range(0, len(E), n)])[1:]
-    best = {}
-    for i in np.argsort(-G): best.setdefault(E[i][0], i)
-    b = max([-INF] + [G[i] if not nth(e) else -minimize(lambda t: -max(g(e, t), -1e9), E[i][1], method="Nelder-Mead", options=dict(maxfev=80)).fun for e, i in list(best.items())[:30]])
-    up = m.state(1, [(("x", j), ()) for j in S]).lp - m.state(0, [(("x", j), ()) for j in S]).lp if (m.y > 0).mean() > .5 and S else -INF; return max(b, up)
+    P = [canon(("mul", ("x", int(i // p)), ("x", int(i % p)))) for i in (np.argpartition(-C.ravel(), top - 1)[:top] if top else [])]; best = max([-INF, *g([(e, (), None, bits([e], p)) for e in P])])
+    if best <= T_BF and S and (m.y > 0).mean() > .5: best = max(best, lv(m.state(1, [(("x", j), ()) for j in S])) - lv(m.state(0, [(("x", j), ()) for j in S])))
+    for level in range(1 + (len(vs) <= 12) + (len(vs) <= 4) if vs else 0):
+        if best > T_BF: break
+        E = [l for l in library(X, vs, level, 48 if p <= 2 else 16)[0] if l[0][0] != "x"]; G, tree = g(E), {}
+        for i in np.argsort(-G): tree.setdefault(E[i][0], i)
+        for i in list(tree.values())[:30]: best = max(best, G[i])
+        for i in [i for i in list(tree.values())[:30] if E[i][1]] if best <= T_BF else []: best = max(best, -minimize(lambda t: min(1e9, -g([(E[i][0], t, None, E[i][3])])[0]), E[i][1], method="Nelder-Mead", options=dict(maxfev=80)).fun)
+    return best
 def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """normal noise: the linear object first (linear.py). If no non-linear root beats it by T_BF nats, stop: the answer is linear. Else the graph search, and the class with more evidence answers.
     -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None"""

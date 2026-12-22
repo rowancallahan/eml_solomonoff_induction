@@ -51,11 +51,11 @@ def graph(X, y, Xt):
     if lin: b = f["beta"] * (f["pip"] > .5)
     else: b[[e[1] for e in st.trees if e[0] == "x"]] = [c for e, c in zip(st.trees, st.v[1:]) if e[0] == "x"]
     K = len(st.trees); eta = G.Model.design(None, st.trees, st.v[1 + K:], Xt) @ st.v[:1 + K]; pred = m.beta[0] + Xt @ m.beta[1] if lin else np.exp(eta) if st.top else eta; ex = dict(nonlinear=0 if lin else st.top + sum(e[0] != "x" for e in st.trees), expanded=bool(m.expanded), key="linear" if lin else ("exp: " if st.top else "") + " + ".join(map(G.show, st.trees)), v=[] if lin else [float(f"{c:.4g}") for c in st.v], lp=round(st.lp, 2))
-    if f: ex |= dict(h=f["h"], logZ=round(f["logZ"], 2), gap=round(f["gap"], 3), effort=f["effort"], beyond=round(f["beyond"], 1), odds=round(min(f["odds"], 1e9), 1), k=float(f["pk"] @ np.arange(X.shape[1] + 1)), intercept=f["a"])
+    if f: ex |= dict(h=f["h"], logZ=round(f["logZ"], 2), gap=round(f["gap"], 3), steps=f["steps"], beyond=round(f["beyond"], 1), odds=round(min(f["odds"], 1e9), 1), k=float(f["pk"] @ np.arange(X.shape[1] + 1)), intercept=f["a"])
     return dict(graph=(pred, b, time.time() - t)), ex
 def lin(X, y, Xt):  # the linear object alone (linear.py): the averaged equation, and the MAP equation
     import linear as L; t = time.time(); f = L.fit(X, y); t = time.time() - t; m = f["m"]; u = m.coef(f["h"], list(f["S"])) / m.sd; b = np.zeros(m.p); b[list(f["S"])] = u[list(f["S"])]
-    return dict(avg=(f["a"] + Xt @ f["beta"], f["beta"] * (f["pip"] > .5), t), map=(m.ym + (Xt - m.mu) @ u, b, t)), dict(h=f["h"], lp=round(f["lp"], 2), logZ=round(f["logZ"], 2), gap=round(f["gap"], 3), effort=f["effort"], k=float(f["pk"] @ np.arange(m.p + 1)))
+    return dict(avg=(f["a"] + Xt @ f["beta"], f["beta"] * (f["pip"] > .5), t), map=(m.ym + (Xt - m.mu) @ u, b, t)), dict(h=f["h"], lp=round(f["lp"], 2), logZ=round(f["logZ"], 2), gap=round(f["gap"], 3), steps=f["steps"], k=float(f["pk"] @ np.arange(m.p + 1)))
 if __name__ == "__main__":
     if sys.argv[1] == "list": [print(n, 700_000 + 10 * i + s) for i, n in enumerate(CELLS) for s in range(5)]; sys.exit()
     n, seed, meth = sys.argv[2], int(sys.argv[3]), sys.argv[4]; c = CELLS[n]; X, y, Xt, yt, ft, beta = sim(c, seed); signal.alarm(int(600 * FAC) if meth != "base" else 0)
