@@ -1,0 +1,2 @@
+{"suite": "fair_term", "case": "gravity G m1 m2/r^2", "seed": 0, "method": "pysr", "budget": 120, "secs": 120.8, "exact": true, "maxerr": 2.605397090072995e-16, "expr": "x1*(6.629546*x2/x3**2 + 16.259275)", "status": "ok", "front_exact": true, "truth": "gravity G m1 m2/r^2 + x1"}
+{"suite": "fair_term", "case": "gravity G m1 m2/r^2", "seed": 1, "method": "pysr", "budget": 120, "secs": 120.9, "exact": true, "maxerr": 2.655554061958979e-16, "expr": "x1*(6.683834*x2/x3**2 + 16.19989)", "status": "ok", "front_exact": true, "truth": "gravity G m1 m2/r^2 + x1"}
