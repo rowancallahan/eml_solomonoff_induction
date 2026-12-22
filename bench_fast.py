@@ -26,7 +26,7 @@ def fullcheck(names=None, seeds=(0,)):
     added_mass = posterior mass of the states only the full run scored, among all states either run scored (added_deep_mass: those with a non-shallow root)."""
     import bench_linreg as BL
     for name, seed in shard(itertools.product(names or list(BL.REGIMES), seeds)):
-        X, y, *_ = BL.sim(seed=seed, **BL.REGIMES[name]); t = time.time(); mf, _ = G.fast(X, y, chains=2, seed=seed); tf = time.time() - t; m2, _ = G.run(X, y, chains=2, seed=seed)
+        X, y, *_ = BL.sim(seed=seed, **BL.REGIMES[name]); t = time.time(); mf, _ = G.fast(X, y, chains=2, seed=seed); tf = time.time() - t; m2 = G.Model(X, y); G.run(m2, 2, seed=seed)
         lz = lambda C: logsumexp([s.lp for s in C if np.isfinite(s.lp)]); bf, b2 = (max(m.cache.values(), key=lambda s: s.lp) for m in (mf, m2)); new = [s for k, s in m2.cache.items() if k not in mf.cache]
         emit(dict(suite="fullcheck", regime=name, seed=seed, fast_key=key(bf)[:200], full_key=key(b2)[:200], same_map=key(bf) == key(b2), full_minus_fast_lp=round(b2.lp - bf.lp, 2),
                   added_mass=float(np.exp(lz(new) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if new else 0., added_deep_mass=float(np.exp(lz(dn) - np.logaddexp(lz(mf.cache.values()), lz(new)))) if (dn := [s for s in new if not all(map(G.shallow, s.trees))]) else 0., deep_mass_estimate=mf.deep_mass, fast_secs=round(tf, 1), full_secs=round(time.time() - t - tf, 1)))

@@ -23,7 +23,7 @@ def mixcheck(sweeps=1500, chains=8):
     rng = np.random.default_rng(0); Xl = rng.standard_normal((60, 3)); P = {"linear p=3, weak signal": (Xl, 1 + .35 * Xl[:, 0] + .25 * Xl[:, 1] + rng.standard_normal(60))}
     X, y, _, _ = BC.data("Michaelis-Menten 2 S/(0.5 + S)", .05, 0, n=40); P["Michaelis-Menten, N=40, 5% noise"] = (X, y)
     for name, (X, y) in P.items():
-        m, tr = G.run(X, y, chains=chains, betas=(1.,), sweeps=sweeps, steps=5); h = [s for t in tr for s in t[sweeps // 5:]]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
+        m = G.Model(X, y); tr = G.run(m, chains, (1.,), sweeps, 5); h = [s for t in tr for s in t[sweeps // 5:]]; lp = np.array([s.lp for s in m.cache.values()]); Z = logsumexp(lp[np.isfinite(lp)])
         top = sorted(m.cache.values(), key=lambda s: -s.lp)[:6]; fr = [h.count(s) / len(h) for s in top]; ms = [float(np.exp(s.lp - Z)) for s in top]; per = [[t[sweeps // 5:].count(s) / (sweeps - sweeps // 5) for s in top[:2]] for t in tr]
         sh = float(np.max(np.abs(np.array(fr) / sum(fr) - np.array(ms) / sum(ms))))  # shares among the 6: mass is normalised over scored structures only, visits also go to others
         emit(dict(suite="mixcheck", problem=name, states=[key(s) for s in top], visit=np.round(fr, 3).tolist(), mass=np.round(ms, 3).tolist(), max_abs_diff=round(max(abs(a - b) for a, b in zip(fr, ms)), 3),
@@ -87,9 +87,17 @@ def kraft():
     emit(dict(suite="kraft", rational_sum=R, constant_sum=const, node_sum=node, top_sum=top, lp_first=la, lp_other_order_and_starts=lb)); assert la == lb, (la, lb)
 
 def pathcheck():
-    """Regression: p > 12 with an empty greedy path in stage 2 (max(state, *[]) iterated the State and raised TypeError). Same MAP as with the path."""
-    rng = np.random.default_rng(0); X = rng.standard_normal((60, 13)); y = 1 + 2 * X[:, 0] - X[:, 3] + .3 * rng.standard_normal(60); g0 = G.Model.greedy; best = lambda m: key(max(m.cache.values(), key=lambda s: s.lp))
-    a = best(G.run(X, y, chains=2, sweeps=10)[0]); G.Model.greedy = lambda s, k: g0(s, k) if len(s.pt) == 13 else []; b = best(G.run(X, y, chains=2, sweeps=10)[0]); G.Model.greedy = g0
-    emit(dict(suite="pathcheck", with_path=a, empty_stage2_path=b)); assert a == b == "x1 + x4", (a, b)
+    """p > 12 with an empty greedy path: same MAP as with the path."""
+    rng = np.random.default_rng(0); X = rng.standard_normal((60, 13)); y = 1 + 2 * X[:, 0] - X[:, 3] + .3 * rng.standard_normal(60); g0 = G.Model.greedy; R = []
+    for g in (g0, lambda s, k: []): G.Model.greedy = g; m = G.Model(X, y); G.run(m, 2, sweeps=10, mv=dict(informed=1.), level=-1, vs=()); R.append(key(max(m.cache.values(), key=lambda s: s.lp)))
+    G.Model.greedy = g0; emit(dict(suite="pathcheck", keys=R)); assert R == ["x1 + x4"] * 2, R
+
+def peelcheck():
+    """The best state peel returns is scored as model.py scores it (evidence at the optimum found, never above what a refit from its own constants gives), on 6 development draws."""
+    import bench_synth as S
+    for s in (750000, 751000, 752001, 752005, 752006, 753008):
+        D = S.data(s); m = G.Model(D["X"], D["y"], D["noise"]); m.build(vs=(), level=-1); st, tab = G.peel(m, m.state(0, [])); K = len(st.trees); l = m.fit(st.top, st.trees, st.v[1 + K:])[0]; assert abs(l - st.lev) < 1e-3 and abs(m.lprior(st.top, st.trees) - st.lpr) < 1e-9, (s, l, st.lev)
+        for q in range(5): e = [x for x in tab.values() if np.isfinite(x.lp)][-1 - q]; assert abs(m.fit(e.top, e.trees, e.v[1 + len(e.trees):])[0] - e.lev) < 1e-2, s
+    emit(dict(suite="peelcheck", draws=6))
 
 if __name__ == "__main__": globals()[sys.argv[1]]()
