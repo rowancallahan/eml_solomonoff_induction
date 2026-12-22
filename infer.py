@@ -318,7 +318,7 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient 
     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
     return (("sh", e, float(a / b1)) if a else e), b1
 def ginv(M):  # np.linalg.pinv(M) of a small Gram matrix, the same operations without its wrapper (1 x 1: the reciprocal, 0 for 0)
-    if len(M) == 1 and 1e-140 < M[0, 0] < 1e140: return 1 / M  # (outside this range LAPACK rescales the matrix and rounds differently)
+    if len(M) == 1 and 1e-100 < M[0, 0] < 1e100: return 1 / M  # (outside this range LAPACK rescales the matrix and rounds differently)
     u, d, vt = np.linalg.svd(M, full_matrices=False); big = d > 1e-15 * d.max(); d = np.divide(1, d, where=big, out=d); d[~big] = 0; return vt.T @ (d[:, None] * u.T)
 def rows(W, C):  # (W * C).sum(1) for few columns, column by column: the same sums in the same order, without the slow reduction over a short axis
     b = W[:, 0] * C[:, 0]
