@@ -145,7 +145,7 @@ The answer, logZ and mass now use `Model.finite()`: the scored graphs that are f
 | Planck 1% seed 2 | no / no | truth + a root with a pole | truth + `exp(c (x1 + x2))` |
 | BNG breastTumor (real) | - | `inv(c + x5)` | `sin(c x5)`, same error |
 
-- classic seed 0 rerun: 80 runs, 71 -> 72 exact, only the three rejected answers above changed.
+- classic seed 0 rerun: 80 runs, 72 -> 73 exact, only the three rejected answers above changed.
 - **It can reject a correct formula.** The interval of `c x1 + x1` treats the two x1 as independent, so `x1/(c + c x1 + x2 + x1)` is rejected though its denominator has no zero in the box. Here an equal-scoring encoding was available both times; that is not guaranteed.
 - Not checked: runs whose stored answer is accepted but whose noise model could change through logZ, outside classic seed 0 and sanity.
 - The sampler still visits the wider space, so `mixcheck` tests that space. `deep_mass` (a search statistic) still counts all scored graphs.
