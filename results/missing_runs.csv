@@ -1343,51 +1343,39 @@ classic,x^2 + y^2|0.05,2,bms
 classic,x^2 + y^2|0.05,2,gplearn
 classic,x^2 + y^2|0.05,2,sindy
 classic,x^2 + y^2|0.05,2,autofeat
-wide,Arrhenius 3 exp(-2/T)|abs,0,pysr
 wide,Arrhenius 3 exp(-2/T)|abs,0,operon
 wide,Arrhenius 3 exp(-2/T)|abs,0,sindy
 wide,Arrhenius 3 exp(-2/T)|abs,0,autofeat
-wide,Arrhenius 3 exp(-2/T)|abs,1,pysr
 wide,Arrhenius 3 exp(-2/T)|abs,1,operon
 wide,Arrhenius 3 exp(-2/T)|abs,1,sindy
 wide,Arrhenius 3 exp(-2/T)|abs,1,autofeat
-wide,Arrhenius 3 exp(-2/T)|abs,2,pysr
 wide,Arrhenius 3 exp(-2/T)|abs,2,operon
 wide,Arrhenius 3 exp(-2/T)|abs,2,sindy
 wide,Arrhenius 3 exp(-2/T)|abs,2,autofeat
-wide,Arrhenius 3 exp(-2/T)|rel,0,pysr
 wide,Arrhenius 3 exp(-2/T)|rel,0,operon
 wide,Arrhenius 3 exp(-2/T)|rel,0,sindy
 wide,Arrhenius 3 exp(-2/T)|rel,0,autofeat
-wide,Arrhenius 3 exp(-2/T)|rel,1,pysr
 wide,Arrhenius 3 exp(-2/T)|rel,1,operon
 wide,Arrhenius 3 exp(-2/T)|rel,1,sindy
 wide,Arrhenius 3 exp(-2/T)|rel,1,autofeat
-wide,Arrhenius 3 exp(-2/T)|rel,2,pysr
 wide,Arrhenius 3 exp(-2/T)|rel,2,operon
 wide,Arrhenius 3 exp(-2/T)|rel,2,sindy
 wide,Arrhenius 3 exp(-2/T)|rel,2,autofeat
-wide,Gaussian exp(-x^2/2)|abs,0,pysr
 wide,Gaussian exp(-x^2/2)|abs,0,operon
 wide,Gaussian exp(-x^2/2)|abs,0,sindy
 wide,Gaussian exp(-x^2/2)|abs,0,autofeat
-wide,Gaussian exp(-x^2/2)|abs,1,pysr
 wide,Gaussian exp(-x^2/2)|abs,1,operon
 wide,Gaussian exp(-x^2/2)|abs,1,sindy
 wide,Gaussian exp(-x^2/2)|abs,1,autofeat
-wide,Gaussian exp(-x^2/2)|abs,2,pysr
 wide,Gaussian exp(-x^2/2)|abs,2,operon
 wide,Gaussian exp(-x^2/2)|abs,2,sindy
 wide,Gaussian exp(-x^2/2)|abs,2,autofeat
-wide,Gaussian exp(-x^2/2)|rel,0,pysr
 wide,Gaussian exp(-x^2/2)|rel,0,operon
 wide,Gaussian exp(-x^2/2)|rel,0,sindy
 wide,Gaussian exp(-x^2/2)|rel,0,autofeat
-wide,Gaussian exp(-x^2/2)|rel,1,pysr
 wide,Gaussian exp(-x^2/2)|rel,1,operon
 wide,Gaussian exp(-x^2/2)|rel,1,sindy
 wide,Gaussian exp(-x^2/2)|rel,1,autofeat
-wide,Gaussian exp(-x^2/2)|rel,2,pysr
 wide,Gaussian exp(-x^2/2)|rel,2,operon
 wide,Gaussian exp(-x^2/2)|rel,2,sindy
 wide,Gaussian exp(-x^2/2)|rel,2,autofeat
@@ -1499,11 +1487,9 @@ wide,I.6.2 normal(th; sig)|abs,2,pysr
 wide,I.6.2 normal(th; sig)|abs,2,operon
 wide,I.6.2 normal(th; sig)|abs,2,sindy
 wide,I.6.2 normal(th; sig)|abs,2,autofeat
-wide,I.6.2 normal(th; sig)|rel,0,pysr
 wide,I.6.2 normal(th; sig)|rel,0,operon
 wide,I.6.2 normal(th; sig)|rel,0,sindy
 wide,I.6.2 normal(th; sig)|rel,0,autofeat
-wide,I.6.2 normal(th; sig)|rel,1,pysr
 wide,I.6.2 normal(th; sig)|rel,1,operon
 wide,I.6.2 normal(th; sig)|rel,1,sindy
 wide,I.6.2 normal(th; sig)|rel,1,autofeat
@@ -1511,27 +1497,21 @@ wide,I.6.2 normal(th; sig)|rel,2,pysr
 wide,I.6.2 normal(th; sig)|rel,2,operon
 wide,I.6.2 normal(th; sig)|rel,2,sindy
 wide,I.6.2 normal(th; sig)|rel,2,autofeat
-wide,KE m v^2/2|abs,0,pysr
 wide,KE m v^2/2|abs,0,operon
 wide,KE m v^2/2|abs,0,sindy
 wide,KE m v^2/2|abs,0,autofeat
-wide,KE m v^2/2|abs,1,pysr
 wide,KE m v^2/2|abs,1,operon
 wide,KE m v^2/2|abs,1,sindy
 wide,KE m v^2/2|abs,1,autofeat
-wide,KE m v^2/2|abs,2,pysr
 wide,KE m v^2/2|abs,2,operon
 wide,KE m v^2/2|abs,2,sindy
 wide,KE m v^2/2|abs,2,autofeat
-wide,KE m v^2/2|rel,0,pysr
 wide,KE m v^2/2|rel,0,operon
 wide,KE m v^2/2|rel,0,sindy
 wide,KE m v^2/2|rel,0,autofeat
-wide,KE m v^2/2|rel,1,pysr
 wide,KE m v^2/2|rel,1,operon
 wide,KE m v^2/2|rel,1,sindy
 wide,KE m v^2/2|rel,1,autofeat
-wide,KE m v^2/2|rel,2,pysr
 wide,KE m v^2/2|rel,2,operon
 wide,KE m v^2/2|rel,2,sindy
 wide,KE m v^2/2|rel,2,autofeat
@@ -1560,26 +1540,21 @@ wide,KE+PE m v^2/2 + m g h|rel,2,pysr
 wide,KE+PE m v^2/2 + m g h|rel,2,operon
 wide,KE+PE m v^2/2 + m g h|rel,2,sindy
 wide,KE+PE m v^2/2 + m g h|rel,2,autofeat
-wide,Kepler 2 a^1.5|abs,0,pysr
 wide,Kepler 2 a^1.5|abs,0,operon
 wide,Kepler 2 a^1.5|abs,0,sindy
 wide,Kepler 2 a^1.5|abs,0,autofeat
-wide,Kepler 2 a^1.5|abs,1,pysr
 wide,Kepler 2 a^1.5|abs,1,operon
 wide,Kepler 2 a^1.5|abs,1,sindy
 wide,Kepler 2 a^1.5|abs,1,autofeat
-wide,Kepler 2 a^1.5|abs,2,pysr
 wide,Kepler 2 a^1.5|abs,2,operon
 wide,Kepler 2 a^1.5|abs,2,sindy
 wide,Kepler 2 a^1.5|abs,2,autofeat
 wide,Kepler 2 a^1.5|rel,0,operon
 wide,Kepler 2 a^1.5|rel,0,sindy
 wide,Kepler 2 a^1.5|rel,0,autofeat
-wide,Kepler 2 a^1.5|rel,1,pysr
 wide,Kepler 2 a^1.5|rel,1,operon
 wide,Kepler 2 a^1.5|rel,1,sindy
 wide,Kepler 2 a^1.5|rel,1,autofeat
-wide,Kepler 2 a^1.5|rel,2,pysr
 wide,Kepler 2 a^1.5|rel,2,operon
 wide,Kepler 2 a^1.5|rel,2,sindy
 wide,Kepler 2 a^1.5|rel,2,autofeat
@@ -1633,27 +1608,21 @@ wide,ideal gas P V/T|rel,2,pysr
 wide,ideal gas P V/T|rel,2,operon
 wide,ideal gas P V/T|rel,2,sindy
 wide,ideal gas P V/T|rel,2,autofeat
-wide,sin(x)|abs,0,pysr
 wide,sin(x)|abs,0,operon
 wide,sin(x)|abs,0,sindy
 wide,sin(x)|abs,0,autofeat
-wide,sin(x)|abs,1,pysr
 wide,sin(x)|abs,1,operon
 wide,sin(x)|abs,1,sindy
 wide,sin(x)|abs,1,autofeat
-wide,sin(x)|abs,2,pysr
 wide,sin(x)|abs,2,operon
 wide,sin(x)|abs,2,sindy
 wide,sin(x)|abs,2,autofeat
-wide,sin(x)|rel,0,pysr
 wide,sin(x)|rel,0,operon
 wide,sin(x)|rel,0,sindy
 wide,sin(x)|rel,0,autofeat
-wide,sin(x)|rel,1,pysr
 wide,sin(x)|rel,1,operon
 wide,sin(x)|rel,1,sindy
 wide,sin(x)|rel,1,autofeat
-wide,sin(x)|rel,2,pysr
 wide,sin(x)|rel,2,operon
 wide,sin(x)|rel,2,sindy
 wide,sin(x)|rel,2,autofeat
@@ -1675,51 +1644,39 @@ wide,sqrt(x)|rel,1,autofeat
 wide,sqrt(x)|rel,2,operon
 wide,sqrt(x)|rel,2,sindy
 wide,sqrt(x)|rel,2,autofeat
-wide,x*y|abs,0,pysr
 wide,x*y|abs,0,operon
 wide,x*y|abs,0,sindy
 wide,x*y|abs,0,autofeat
-wide,x*y|abs,1,pysr
 wide,x*y|abs,1,operon
 wide,x*y|abs,1,sindy
 wide,x*y|abs,1,autofeat
-wide,x*y|abs,2,pysr
 wide,x*y|abs,2,operon
 wide,x*y|abs,2,sindy
 wide,x*y|abs,2,autofeat
-wide,x*y|rel,0,pysr
 wide,x*y|rel,0,operon
 wide,x*y|rel,0,sindy
 wide,x*y|rel,0,autofeat
-wide,x*y|rel,1,pysr
 wide,x*y|rel,1,operon
 wide,x*y|rel,1,sindy
 wide,x*y|rel,1,autofeat
-wide,x*y|rel,2,pysr
 wide,x*y|rel,2,operon
 wide,x*y|rel,2,sindy
 wide,x*y|rel,2,autofeat
-wide,x/y|abs,0,pysr
 wide,x/y|abs,0,operon
 wide,x/y|abs,0,sindy
 wide,x/y|abs,0,autofeat
-wide,x/y|abs,1,pysr
 wide,x/y|abs,1,operon
 wide,x/y|abs,1,sindy
 wide,x/y|abs,1,autofeat
-wide,x/y|abs,2,pysr
 wide,x/y|abs,2,operon
 wide,x/y|abs,2,sindy
 wide,x/y|abs,2,autofeat
-wide,x/y|rel,0,pysr
 wide,x/y|rel,0,operon
 wide,x/y|rel,0,sindy
 wide,x/y|rel,0,autofeat
-wide,x/y|rel,1,pysr
 wide,x/y|rel,1,operon
 wide,x/y|rel,1,sindy
 wide,x/y|rel,1,autofeat
-wide,x/y|rel,2,pysr
 wide,x/y|rel,2,operon
 wide,x/y|rel,2,sindy
 wide,x/y|rel,2,autofeat
@@ -2312,148 +2269,100 @@ nguyen,nguyen9,2,bms
 nguyen,nguyen9,2,autofeat
 new_forms,N01 log wind profile|0.01,0,pysr
 new_forms,N01 log wind profile|0.01,0,operon
-new_forms,N01 log wind profile|0.01,0,bms
 new_forms,N01 log wind profile|0.01,1,pysr
 new_forms,N01 log wind profile|0.01,1,operon
-new_forms,N01 log wind profile|0.01,1,bms
 new_forms,N01 log wind profile|0.01,2,pysr
 new_forms,N01 log wind profile|0.01,2,operon
-new_forms,N01 log wind profile|0.01,2,bms
 new_forms,N01 log wind profile|0.05,0,pysr
 new_forms,N01 log wind profile|0.05,0,operon
-new_forms,N01 log wind profile|0.05,0,bms
 new_forms,N01 log wind profile|0.05,1,pysr
 new_forms,N01 log wind profile|0.05,1,operon
-new_forms,N01 log wind profile|0.05,1,bms
 new_forms,N01 log wind profile|0.05,2,pysr
 new_forms,N01 log wind profile|0.05,2,operon
-new_forms,N01 log wind profile|0.05,2,bms
 new_forms,N02 braking distance|0.01,0,pysr
 new_forms,N02 braking distance|0.01,0,operon
-new_forms,N02 braking distance|0.01,0,bms
 new_forms,N02 braking distance|0.01,1,pysr
 new_forms,N02 braking distance|0.01,1,operon
-new_forms,N02 braking distance|0.01,1,bms
 new_forms,N02 braking distance|0.01,2,pysr
 new_forms,N02 braking distance|0.01,2,operon
-new_forms,N02 braking distance|0.01,2,bms
 new_forms,N02 braking distance|0.05,0,pysr
 new_forms,N02 braking distance|0.05,0,operon
-new_forms,N02 braking distance|0.05,0,bms
 new_forms,N02 braking distance|0.05,1,pysr
 new_forms,N02 braking distance|0.05,1,operon
-new_forms,N02 braking distance|0.05,1,bms
 new_forms,N02 braking distance|0.05,2,pysr
 new_forms,N02 braking distance|0.05,2,operon
-new_forms,N02 braking distance|0.05,2,bms
 new_forms,N03 cos x + offset|0.01,0,pysr
 new_forms,N03 cos x + offset|0.01,0,operon
-new_forms,N03 cos x + offset|0.01,0,bms
 new_forms,N03 cos x + offset|0.01,1,pysr
 new_forms,N03 cos x + offset|0.01,1,operon
-new_forms,N03 cos x + offset|0.01,1,bms
 new_forms,N03 cos x + offset|0.01,2,pysr
 new_forms,N03 cos x + offset|0.01,2,operon
-new_forms,N03 cos x + offset|0.01,2,bms
 new_forms,N03 cos x + offset|0.05,0,pysr
 new_forms,N03 cos x + offset|0.05,0,operon
-new_forms,N03 cos x + offset|0.05,0,bms
 new_forms,N03 cos x + offset|0.05,1,pysr
 new_forms,N03 cos x + offset|0.05,1,operon
-new_forms,N03 cos x + offset|0.05,1,bms
 new_forms,N03 cos x + offset|0.05,2,pysr
 new_forms,N03 cos x + offset|0.05,2,operon
-new_forms,N03 cos x + offset|0.05,2,bms
 new_forms,N04 stretched exponential|0.01,0,pysr
 new_forms,N04 stretched exponential|0.01,0,operon
-new_forms,N04 stretched exponential|0.01,0,bms
 new_forms,N04 stretched exponential|0.01,1,pysr
 new_forms,N04 stretched exponential|0.01,1,operon
-new_forms,N04 stretched exponential|0.01,1,bms
 new_forms,N04 stretched exponential|0.01,2,pysr
 new_forms,N04 stretched exponential|0.01,2,operon
-new_forms,N04 stretched exponential|0.01,2,bms
 new_forms,N04 stretched exponential|0.05,0,pysr
 new_forms,N04 stretched exponential|0.05,0,operon
-new_forms,N04 stretched exponential|0.05,0,bms
 new_forms,N04 stretched exponential|0.05,1,pysr
 new_forms,N04 stretched exponential|0.05,1,operon
-new_forms,N04 stretched exponential|0.05,1,bms
 new_forms,N04 stretched exponential|0.05,2,pysr
 new_forms,N04 stretched exponential|0.05,2,operon
-new_forms,N04 stretched exponential|0.05,2,bms
 new_forms,N07 Weber-Fechner|0.01,0,pysr
 new_forms,N07 Weber-Fechner|0.01,0,operon
-new_forms,N07 Weber-Fechner|0.01,0,bms
 new_forms,N07 Weber-Fechner|0.01,1,pysr
 new_forms,N07 Weber-Fechner|0.01,1,operon
-new_forms,N07 Weber-Fechner|0.01,1,bms
 new_forms,N07 Weber-Fechner|0.01,2,pysr
 new_forms,N07 Weber-Fechner|0.01,2,operon
-new_forms,N07 Weber-Fechner|0.01,2,bms
 new_forms,N07 Weber-Fechner|0.05,0,pysr
 new_forms,N07 Weber-Fechner|0.05,0,operon
-new_forms,N07 Weber-Fechner|0.05,0,bms
 new_forms,N07 Weber-Fechner|0.05,1,pysr
 new_forms,N07 Weber-Fechner|0.05,1,operon
-new_forms,N07 Weber-Fechner|0.05,1,bms
 new_forms,N07 Weber-Fechner|0.05,2,pysr
 new_forms,N07 Weber-Fechner|0.05,2,operon
-new_forms,N07 Weber-Fechner|0.05,2,bms
 new_forms,N08 sine wave|0.01,0,pysr
 new_forms,N08 sine wave|0.01,0,operon
-new_forms,N08 sine wave|0.01,0,bms
 new_forms,N08 sine wave|0.01,1,pysr
 new_forms,N08 sine wave|0.01,1,operon
-new_forms,N08 sine wave|0.01,1,bms
 new_forms,N08 sine wave|0.01,2,pysr
 new_forms,N08 sine wave|0.01,2,operon
-new_forms,N08 sine wave|0.01,2,bms
 new_forms,N08 sine wave|0.05,0,pysr
 new_forms,N08 sine wave|0.05,0,operon
-new_forms,N08 sine wave|0.05,0,bms
 new_forms,N08 sine wave|0.05,1,pysr
 new_forms,N08 sine wave|0.05,1,operon
-new_forms,N08 sine wave|0.05,1,bms
 new_forms,N08 sine wave|0.05,2,pysr
 new_forms,N08 sine wave|0.05,2,operon
-new_forms,N08 sine wave|0.05,2,bms
 new_forms,N09 hyperbola|0.01,0,pysr
 new_forms,N09 hyperbola|0.01,0,operon
-new_forms,N09 hyperbola|0.01,0,bms
 new_forms,N09 hyperbola|0.01,1,pysr
 new_forms,N09 hyperbola|0.01,1,operon
-new_forms,N09 hyperbola|0.01,1,bms
 new_forms,N09 hyperbola|0.01,2,pysr
 new_forms,N09 hyperbola|0.01,2,operon
-new_forms,N09 hyperbola|0.01,2,bms
 new_forms,N09 hyperbola|0.05,0,pysr
 new_forms,N09 hyperbola|0.05,0,operon
-new_forms,N09 hyperbola|0.05,0,bms
 new_forms,N09 hyperbola|0.05,1,pysr
 new_forms,N09 hyperbola|0.05,1,operon
-new_forms,N09 hyperbola|0.05,1,bms
 new_forms,N09 hyperbola|0.05,2,pysr
 new_forms,N09 hyperbola|0.05,2,operon
-new_forms,N09 hyperbola|0.05,2,bms
 new_forms,N10 Gaussian peak|0.01,0,pysr
 new_forms,N10 Gaussian peak|0.01,0,operon
-new_forms,N10 Gaussian peak|0.01,0,bms
 new_forms,N10 Gaussian peak|0.01,1,pysr
 new_forms,N10 Gaussian peak|0.01,1,operon
-new_forms,N10 Gaussian peak|0.01,1,bms
 new_forms,N10 Gaussian peak|0.01,2,pysr
 new_forms,N10 Gaussian peak|0.01,2,operon
-new_forms,N10 Gaussian peak|0.01,2,bms
 new_forms,N10 Gaussian peak|0.05,0,pysr
 new_forms,N10 Gaussian peak|0.05,0,operon
-new_forms,N10 Gaussian peak|0.05,0,bms
 new_forms,N10 Gaussian peak|0.05,1,pysr
 new_forms,N10 Gaussian peak|0.05,1,operon
-new_forms,N10 Gaussian peak|0.05,1,bms
 new_forms,N10 Gaussian peak|0.05,2,pysr
 new_forms,N10 Gaussian peak|0.05,2,operon
-new_forms,N10 Gaussian peak|0.05,2,bms
 new_forms,N12 chirp|0.01,0,pysr
 new_forms,N12 chirp|0.01,0,operon
 new_forms,N12 chirp|0.01,0,bms
