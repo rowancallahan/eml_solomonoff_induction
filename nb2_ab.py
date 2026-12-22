@@ -1,6 +1,6 @@
 """Last round, DEVELOPMENT data: plain Poisson (f258d6a + deadline fix) against the two count families (+ notes/patches/negbin_family.patch; noise "negbin" = search both, keep higher logZ).
 usage: WT=dir python nb2_ab.py list | run | report.  WT/nb2 = the patched tree.  Everything else (budget, scoring, pairing) as nb_ab.py.  Rows: results/nb2_ab.jsonl.
-Cases, stated before any fit (results/nb2_seeds.json): the first 40 true-Poisson and the first 40 negative binomial (nb2, nb10) sim_rand seeds from 3400 -> the verdict;
+Cases, stated before any fit (results/nb2_seeds.json): the first 40 true-Poisson and the first 40 negative binomial (nb2, nb10) sim_rand seeds from 3400 that nb_ab.py has not fitted -> the verdict;
 the 48 runs of bench_poisson (seen before) -> reported only.
 MARKS, fixed before any paired fit: on the 40 true-Poisson draws right down by at most 1 AND err (MSE, in and ex averaged, capped) up at most 3%;  on the 40 negative binomial draws err at least 20% lower."""
 import sys, os, json, itertools, numpy as np
@@ -9,7 +9,10 @@ SEEDS, A.OUT = f"{A.ROOT}/results/nb2_seeds.json", f"{A.ROOT}/results/nb2_ab.jso
 
 def seeds():
     sys.path.append(A.ARMS["base"]); import bench_rand as BR; q = dict(poisson=[], nb=[])
+    seen = {int(json.loads(l)["case"].split("|")[1]) for l in open(f"{A.ROOT}/results/nb_ab.jsonl") if l.startswith('{"family') and '"draw|' in l}
+    assert len(seen) == 40, len(seen)
     for s in itertools.count(3400):
+        if s in seen: continue  # fitted in the first negbin test (nb_ab.py, seeds from 3300): not fresh
         f = BR.sim_rand(s)["meta"]["noise_family"]; k = "poisson" if f == "poisson" else "nb" if f in ("nb2", "nb10") else None
         if k and len(q[k]) < 40: q[k].append(s)
         if min(map(len, q.values())) == 40: return q
