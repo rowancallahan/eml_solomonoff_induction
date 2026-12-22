@@ -124,17 +124,17 @@ Requested by the coordinating session after the first version. Rule and code: `a
 - nguyen uses the same rule; `close_fit` keeps the old count (error under 1%). linreg: the full truth, product included, for both columns.
 - The per-additive-term limit on random is gone from both rules; strict already rejects extra terms.
 
-| suite (n) | v2 strict / lenient | v2 strict at 120 s | PySR | BMS | Operon | next best |
+| suite (n) | v2 strict / lenient, no time limit | **v2 strict at 120 s (compare this one)** | PySR | BMS | Operon | next best |
 |---|---|---|---|---|---|---|
-| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | rerun pending | SISSO++ 37 / 76 |
+| new_forms (210) | 162 / 168 | 162 | 139 / 147 | partial (194): 118 / 121 | partial (16): 12 / 13 | SISSO++ 37 / 76 |
 | fair_term (120) | 47 / 47 | 47 | **57 / 57** | 43 / 45 | rerun pending | SISSO++ 16 / 24 |
 | random (102) | 42 / 42 | 40 | 24 / 35 | 29 / 33 | rerun pending | susieR 17 / 18 |
-| nguyen (36) | 10 / 10 | 10 | rerun pending | **12 / 12** | rerun pending | SISSO++ 3 / 3 |
+| nguyen (36) | 10 / 10 | 10 | rerun pending | **12 / 12** | partial (13): 1 / 2 | SISSO++ 3 / 3 |
 | odd (16) | 15 / 15 | 11 | 9 / 9 | 11 / 11 | **16 / 16** | gplearn 4 / 4 |
-| autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | partial (8): 8 / 8 | SISSO++ 2 / 15 |
-| poisson (48) | 19 / 19 | 19 | partial | 11 / 12 | none yet | susieR 5 / 6 |
-| wide (108) | 96 / 97 | 96 | rerun pending | 84 / 88 | rerun pending | log-linear susieR / boom 62 / 62 |
-| classic (240) | 209 / 213 | 209 | partial | partial | rerun pending | log-linear susieR / boom 48 / 57 |
+| autofe (21) | 18 / 18 | 16 | 13 / 16 | 10 / 10 | 13 / 18 | SISSO++ 2 / 15 |
+| poisson (48) | 19 / 19 | 19 | 0 / 5 | 11 / 12 | none yet | susieR 5 / 6 |
+| wide (108) | 96 / 97 | 96 | partial (19): 16 / 19 | 84 / 88 | rerun pending | log-linear susieR / boom 62 / 62 |
+| classic (240) | 209 / 213 | 209 | partial (96): 89 / 89 | partial (98): 70 / 72 | rerun pending | log-linear susieR / boom 48 / 57 |
 
 - **nguyen changes most.** Of v2's 19 stored successes 10 are the true formula, of BMS's 29 only 12. SINDy has 33 close fits and no true formula. The statement above that v2 trails clearly on nguyen holds for close fits, not for recovery.
 - **v2 also had one false success:** N15 at 5% noise, seed 1, carries an extra 0.0005 cos(x1) that v2's own check accepts.
@@ -150,7 +150,28 @@ linreg, exact truth:
 | no interaction | 29/30 | 29/30 | 26/30 | 5/20 | 10/19 | 12/30 |
 | interaction | 22/30 | 0/30, cannot express it | 0/30, cannot express it | 5/20 | 9/15 | 6/30 |
 
-Lasso on x: 0/30 and 0/30. A lasso with products has not been run on linreg.
+Lasso with products (new rows): 0/30 and 0/30. SISSO++ 0/60 is 60 timeouts, not a search result.
+
+## Random by family (17 draws each, strict/lenient)
+| method | law | sparse_lin | lin_odd | mult_log | periodic | rational | sum |
+|---|---|---|---|---|---|---|---|
+| v2 | 8/8 | 15/15 | 0/0 | 9/9 | 9/9 | 1/1 | 42/42 |
+| bms | 5/6 | 10/11 | 0/0 | 13/15 | 0/0 | 1/1 | 29/33 |
+| pysr | 4/7 | 9/10 | 1/1 | 7/12 | 3/5 | 0/0 | 24/35 |
+| susier_Lp | 0/0 | 16/17 | 0/0 | 1/1 | 0/0 | 0/0 | 17/18 |
+| susier_Lp_log | 1/1 | 0/2 | 0/0 | 12/14 | 0/0 | 0/0 | 13/17 |
+| boom | 0/0 | 12/16 | 0/0 | 0/1 | 0/0 | 0/0 | 12/17 |
+| boom_log | 1/1 | 0/2 | 0/0 | 11/14 | 0/0 | 0/0 | 12/17 |
+| gplearn | 0/2 | 0/3 | 0/0 | 2/3 | 0/0 | 0/0 | 2/8 |
+| sissopp | 0/6 | 1/6 | 1/1 | 0/3 | 0/0 | 0/0 | 2/16 |
+
+v2 at 120 s: 7 / 15 / 0 / 8 / 9 / 1 = 40. SINDy, autofeat and lasso have no strict success.
+- **v2's lead over BMS on random comes from the periodic family** (9 against 0; the BMS rows are real misses, 3-71% off, all at the time limit). On the other five together v2 has 31 at 120 s and BMS 29, and BMS ran on a 1.69x slower host without correction.
+- BMS leads on mult_log, susieR (linear) on sparse_lin. lin_odd and rational: at most 1 of 17 for any method.
+- With 17 draws per family, differences of 1-3 mean nothing.
+
+## Files and refresh
+`results/audit_rows.jsonl`: every judged row (linreg and srbench not included). `audit_cells.py refresh` fetches, judges only new or changed rows and rewrites both files. It takes a rescaled file once complete, the `_raw120` one until then.
 
 ## Host speed
 In every cell (`host`, `host_known`, `host_factor`). Factor = time relative to the reference host.
@@ -176,5 +197,5 @@ PySR and Operon have no cube or inverse node, but reach both with * and /.
 ## Final pick of the other packages
 - **PySR:** the default "best" is right here. On 16 dev cases (45 s) best 5, accuracy 0, score 0, and 5 on the front. Small sample.
 - **BMS:** the model with the minimum description length, as its authors propose.
-- **SISSO++:** the package does not choose the dimension; we use BIC. Its authors, as far as I recall, use cross-validation (not checked against a source). Lenient counts far above strict ones (76 vs 37 on new_forms) show our choice keeps extra terms, so this is worth testing.
+- **SISSO++: BIC is the wrong rule.** 23 laws, fresh draws (seed 50), each without and with sin/cos (45 fits); most laws were chosen because the BIC version had recovered them in the grid, which favours BIC. In 28 fits some dimension is the exact truth. Picked by BIC 7, 5-fold CV minimum 21, CV with the one-standard-error rule 28; where the truth needs two terms (9): 2, 6, 9. BIC charges for coefficients but not for the search over thousands of features. The package has no selection rule (its wrapper predicts with the largest dimension, default 1) and its default operators include sin and cos. The SISSO++ paper (arXiv 2305.01242) states CV for the number of residuals, not for the dimension; the package docs could not be reached. Every stored SISSO++ row needs a rerun. Data: `results/audit_sisso_dim.jsonl`.
 - **gplearn:** the fittest program of the last generation with its default parsimony; that is the package default.
