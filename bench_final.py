@@ -1,16 +1,17 @@
-"""Frozen test: BASE against CAND (= BASE + the candidate for linear truths; prior change, not approved). Groups, seeds and marks fixed before the first run; report below.
+"""Frozen test, three arms (B and C: prior changes, not approved). Groups, seeds and marks fixed before the first run; report below.
+  A  the merged version      B  A + every input at once as one extra state (Model.dense)      C  B + the size prior for linear equations (Model.llin): P(linear) = .4, size k ~ 1 / ((k + 1)(k + 2)), then which k
   few    761,000+ (48)  linear, 1-5 terms              many  762,000+ (40)  linear, 10-40 terms            dense 763,000+ (32)  linear, every input counts
          p in (20, 100, 500, 1000) (dense: 20-200), N in (50, 100, 200), inputs independent or AR(.7), SNR = var f / var noise in (1, 3, 10)
   near   764,000+ (48)  nearly linear laws: one smooth function of 1-2 of p = 1-5 inputs on a narrow range U(1, 1 + w), w in (.3, .6, 1), N in (100, 300, 1000), SNR in (100, 400, 2500)
   classic 765,000+ (60) and rand 766,000+ (40): bench_rand.rand_classic, sim_rand        wide 767,000+ (40): bench_synth.wide (products, single functions, laws among 100-1000 inputs; linear kind too)
-MARKS (all must hold; squared error relative to the training median, capped at 1, no answer = 1; mean over the group)
+MARKS for B and for C, each against A (all must hold; squared error relative to the training median, capped at 1, no answer = 1; mean over the group)
   1 many + dense: squared error in range at least 10% lower          2 few: squared error at most 2% higher, right not down by more than 1
   3 near: squared error in range and beyond at most 2% higher, right not down by more than 1
   4 classic: squared error at most 2% higher, right not down by more than 1        5 rand + wide: squared error at most 2% higher, right not down by more than 2
 Reported, no mark: p > N, absolute error, extrapolation, size, time, share of dense answers, wins and losses, 90% intervals.
 Right: linear groups: the roots are exactly the true inputs; the others: refit to the noiseless target within 1e-6 (bench_unified.check) and not the all-inputs answer.
-If CAND = BASE + one state in the cache (key "dense"), one run gives both answers and nothing else differs; else both arms run back to back on the same host. Rows hold the whole structure and all constants at full precision.
-usage: python bench_final.py run BASE_DIR CAND_DIR k/n [HOST_FACTOR]  (4 processes, resumes, prints status only; push results/final_k.jsonl as "unread") | report"""
+A and B: one run (B only adds a state to the scored ones, key "dense" in the cache), so nothing else differs; C: a second run, back to back on the same host. Rows hold the whole structure and all constants at full precision.
+usage: python bench_final.py run B_DIR C_DIR k/n [HOST_FACTOR]  (4 processes, resumes, prints status only; push results/final_k.jsonl as "unread") | report"""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, numpy as np, bench_synth as S
@@ -48,24 +49,26 @@ def one(seed, B):
 def draw1(d, s, B, f, extra):
     r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, os.path.abspath(__file__), "one", d, str(s), str(B)], capture_output=True, text=True); L = [json.loads(l) for l in r.stdout.splitlines()] if r.returncode == 0 else [dict(seed=s, ans="full", group=next(g for g in reversed(OFF) if s >= OFF[g]), status=f"exit {r.returncode}: {r.stderr[-2000:]}", right=False, all_inputs=False, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., secs=B, size=0)]
     open(f, "a").write("".join(json.dumps(l | extra) + "\n" for l in L)); return L[0]["status"][:7]
-def run(base, cand, part, F=None):
-    base, cand = map(os.path.abspath, (base, cand)); k, n = map(int, part.split("/")); f = f"{HERE}/results/final_{k}.jsonl"; one_run = "def dense(" in open(cand + "/model.py").read(); code = {a: subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True).strip() for a, d in (("base", base), ("cand", cand))}
-    assert not any(subprocess.check_output(["git", "-C", d, "status", "--porcelain", "-uno"], text=True) for d in (base, cand)); J = [OFF[g] + i for g in SIZE for i in range(SIZE[g])][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
-    ref = lambda _: (time.time(), subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=base, check=True, capture_output=True), time.time())
+def run(b, c, part, F=None):
+    D = dict(B=os.path.abspath(b), C=os.path.abspath(c)); k, n = map(int, part.split("/")); f = f"{HERE}/results/final_{k}.jsonl"; code = {a: subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True).strip() for a, d in D.items()}; assert [("def dense(" in t, "def llin(" in t) for d in D.values() for t in [open(d + "/model.py").read()]] == [(True, False), (True, True)]
+    assert not any(subprocess.check_output(["git", "-C", d, "status", "--porcelain", "-uno"], text=True) for d in D.values()); J = [OFF[g] + i for g in SIZE for i in range(SIZE[g])][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
+    ref = lambda _: (time.time(), subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=D["B"], check=True, capture_output=True), time.time())
     with ThreadPool(4) as P:
-        F = float(F or np.median([b - a for a, _, b in P.map(ref, range(4), chunksize=1)]) / 20.3); B = .92 * 120 * F; print("host factor", round(F, 3), len(J), "draws; one run for both answers:", one_run, flush=True)
-        go = lambda s: (s, [draw1(d, s, B, f, dict(arm=a, F=F, code=code[a])) for a, d in ((("cand", cand),) if one_run else (("base", base), ("cand", cand))[::1 if s // n % 2 else -1]) if (s, a) not in done])
+        F = float(F or np.median([b - a for a, _, b in P.map(ref, range(4), chunksize=1)]) / 20.3); B = .92 * 120 * F; print("host factor", round(F, 3), len(J), "draws", flush=True)
+        go = lambda s: (s, [draw1(d, s, B, f, dict(arm=a, F=F, code=code[a])) for a, d in list(D.items())[::1 if s // n % 2 else -1] if (s, a) not in done])
         for s in P.imap_unordered(go, J, chunksize=1): print(*s, flush=True)
 def report():
-    import glob; R = [json.loads(l) for f in sorted(glob.glob(f"{HERE}/results/final_[0-9].jsonl")) for l in open(f)]; one_run = not any(r["arm"] == "base" for r in R); B = {r["seed"]: r for r in R if r["arm"] == "cand" and r["ans"] == "full"}
-    A = {r["seed"]: r for r in R if r["arm"] == "base"} if not one_run else {**B, **{r["seed"]: r for r in R if r["ans"] == "nodense"}}; T = [OFF[g] + i for g in SIZE for i in range(SIZE[g])]; assert sorted(A) == sorted(B) == sorted(T), (len(A), len(B), len(T)); print("one run for both:", one_run, "| failed, base:", sum(A[s]["status"] != "ok" for s in T), "cand:", sum(B[s]["status"] != "ok" for s in T))
-    v = lambda X, U, k: np.array([X[s][k] for s in U], float); G = {g: [s for s in T if A[s]["group"] == g] for g in SIZE}; lin = G["few"] + G["many"] + G["dense"]; G |= {"many + dense": G["many"] + G["dense"], "rand + wide": G["rand"] + G["wide"], "linear, p > N": [s for s in lin if A[s].get("p", 0) > A[s].get("N", 0)], "all": T}; rng = np.random.default_rng(0)
-    print("| group | n | right | +, - | MSE in | change, 90% interval | MSE ex | MAE in | MAE ex | size | all-inputs answers | median s |\n|" + "---|" * 12)
+    import glob; R = [json.loads(l) for f in sorted(glob.glob(f"{HERE}/results/final_[0-9].jsonl")) for l in open(f)]; T = [OFF[g] + i for g in SIZE for i in range(SIZE[g])]; X = {a: {r["seed"]: r for r in R if r["arm"] == a and r["ans"] == "full"} for a in "BC"}; X["A"] = X["B"] | {r["seed"]: r for r in R if r["arm"] == "B" and r["ans"] == "nodense"}
+    assert all(sorted(x) == T for x in X.values()), {a: len(x) for a, x in X.items()}; assert all(X["B"][s]["F"] == X["C"][s]["F"] for s in T); print("failed", {a: sum(x[s]["status"] != "ok" for s in T) for a, x in sorted(X.items())}); [compare(a, b, X[a], X[b], T) for a, b in ("AB", "AC", "BC")]
+def compare(a, b, A, B, T):
+    v = lambda X, U, k: np.array([X[s][k] for s in U], float); G = {g: [OFF[g] + i for i in range(SIZE[g])] for g in SIZE}; size = {s: data(s)["X"].shape for s in G["few"] + G["many"] + G["dense"]}; G |= {"many + dense": G["many"] + G["dense"], "rand + wide": G["rand"] + G["wide"], "linear, p > N": [s for s, (N, p) in size.items() if p > N], "all": T}; rng = np.random.default_rng(0)
+    print(f"\n{a} -> {b}\n| group | n | right | +, - | MSE in | change, 90% interval | MSE ex | MAE in | MAE ex | size | all-inputs answers | median s |\n|" + "---|" * 12)
     for g, U in G.items():
-        d = lambda k, f=".4f": f"{v(A, U, k).mean():{f}} -> {v(B, U, k).mean():{f}}"; a, b, r = v(A, U, "mse_in"), v(B, U, "mse_in"), v(B, U, "right") - v(A, U, "right"); i = rng.integers(0, len(U), (10000, len(U))); q = b[i].mean(1) / a[i].mean(1) - 1; sec = lambda X: np.median([X[s]["secs"] / X[s]["F"] for s in U])
-        print(f"| {g} | {len(U)} | {v(A, U, 'right').sum():.0f} -> {v(B, U, 'right').sum():.0f} | +{(r > 0).sum()} -{(r < 0).sum()} | {d('mse_in')} | {b.mean() / a.mean() - 1:+.1%} [{np.quantile(q, .05):+.1%}, {np.quantile(q, .95):+.1%}] | {d('mse_ex')} | {d('mae_in')} | {d('mae_ex')} | {d('size', '.1f')} | {v(B, U, 'all_inputs').sum():.0f} | {sec(A):.0f} -> {sec(B):.0f} |")
+        d = lambda k, f=".4f": f"{v(A, U, k).mean():{f}} -> {v(B, U, k).mean():{f}}"; x, y, r = v(A, U, "mse_in"), v(B, U, "mse_in"), v(B, U, "right") - v(A, U, "right"); i = rng.integers(0, len(U), (10000, len(U))); q = y[i].mean(1) / x[i].mean(1) - 1; sec = lambda X: np.median([X[s]["secs"] / X[s]["F"] for s in U])
+        print(f"| {g} | {len(U)} | {v(A, U, 'right').sum():.0f} -> {v(B, U, 'right').sum():.0f} | +{(r > 0).sum()} -{(r < 0).sum()} | {d('mse_in')} | {y.mean() / x.mean() - 1:+.1%} [{np.quantile(q, .05):+.1%}, {np.quantile(q, .95):+.1%}] | {d('mse_ex')} | {d('mae_in')} | {d('mae_ex')} | {d('size', '.1f')} | {v(B, U, 'all_inputs').sum():.0f} | {sec(A):.0f} -> {sec(B):.0f} |")
     q = lambda g, k="mse_in": v(B, G[g], k).mean() / v(A, G[g], k).mean(); d = lambda g: v(B, G[g], "right").sum() - v(A, G[g], "right").sum()
-    M = {"1 many + dense": q("many + dense") <= .9, "2 few": q("few") <= 1.02 and d("few") >= -1, "3 near": q("near") <= 1.02 and q("near", "mse_ex") <= 1.02 and d("near") >= -1, "4 classic": q("classic") <= 1.02 and d("classic") >= -1, "5 rand + wide": q("rand + wide") <= 1.02 and d("rand + wide") >= -2}; print("MARKS", M, "PASSED" if all(M.values()) else "FAILED")
+    M = {"1 many + dense": q("many + dense") <= .9, "2 few": q("few") <= 1.02 and d("few") >= -1, "3 near": q("near") <= 1.02 and q("near", "mse_ex") <= 1.02 and d("near") >= -1, "4 classic": q("classic") <= 1.02 and d("classic") >= -1, "5 rand + wide": q("rand + wide") <= 1.02 and d("rand + wide") >= -2}
+    if a == "A": print("MARKS", b, {k: bool(x) for k, x in M.items()}, "PASSED" if all(M.values()) else "FAILED")
 if __name__ == "__main__":
     if sys.argv[1] == "one": sys.path.insert(0, sys.argv[2]); one(int(sys.argv[3]), float(sys.argv[4]))
     else: globals()[sys.argv[1]](*sys.argv[2:])
