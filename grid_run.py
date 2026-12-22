@@ -64,7 +64,7 @@ def one(pkg, suite, case, seed, i):
     D = data(suite, case, seed, i); F = float(os.environ.get("HOST_FACTOR", 1)); raw = round(int(os.environ["BUDGET"]) * F); signal.alarm(raw + 10); t = time.time()
     if pkg == "operon": e, o = operon(D["X"], D["y"], i if suite in ("new_forms", "fair_term") else seed, raw)
     else: e = G.m_gplearn(D["X"], D["y"])[0]
-    secs = time.time() - t; signal.alarm(0); out = dict(secs=round(secs / F, 1), expr=str(e)[:2000], status="ok" if e.free_symbols else "empty")
+    secs = time.time() - t; signal.alarm(0); out = dict(secs=round(secs / F, 1), expr=str(e), status="ok" if e.free_symbols else "empty")
     if pkg == "gplearn": print(json.dumps(out), flush=True); ok, err = check(suite, D, e); print(json.dumps(out | dict(exact=ok and out["status"] == "ok", maxerr=err))); return
     out |= dict(secs_raw=round(secs, 1), host_factor=round(F, 3), front=[dict(expr=g17(o, m["tree"]), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m[CRIT]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_])
     print(json.dumps(out), flush=True)  # kept if a check below fails
@@ -79,7 +79,7 @@ def go(job):
     p = subprocess.run(["timeout", str(3 * budget + 900), *cmd], capture_output=True, text=True); lines = p.stdout.strip().splitlines()
     row = dict(suite=suite, case=case, seed=seed, method=pkg, budget=budget, secs=None, exact=False, maxerr=None, expr="", status="ok")
     if srb and p.returncode == 0:
-        r = json.loads(lines[-1]); row |= dict(secs=r["secs"], exact=bool(r["solved"]), expr=r["model"][:2000], status="ok" if any(v in r["model"] for v in ("X", "x")) else "empty", solved_clean=bool(r["solved_clean"]), check_timeout=r["solved"] is None, r2_test=r["r2_test"])
+        r = json.loads(lines[-1]); row |= dict(secs=r["secs"], exact=bool(r["solved"]), expr=r["model"], status="ok" if any(v in r["model"] for v in ("X", "x")) else "empty", solved_clean=bool(r["solved_clean"]), check_timeout=r["solved"] is None, r2_test=r["r2_test"])
     elif lines: row |= json.loads(lines[-1])
     if p.returncode:
         timeout = p.returncode in (-signal.SIGALRM, 128 + signal.SIGALRM, 124) or "budget exceeded" in p.stderr
