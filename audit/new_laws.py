@@ -3,7 +3,7 @@ law    random unary-binary tree, uniform over shapes with 2-5 operators; unary e
 data   y = law + b x1 + noise: N = 300, inputs uniform on (.5, 5); sd(b x1) = sd(law) on the box; noise sd = 5% of the law's rms (as in fair_term); extrapolation: all inputs on (5, 7.5)
 draw(seed) tries trees until one passes `reason`, which sees only the noiseless law.  build(seeds) also skips a law that repeats an earlier one of the block, so always build the whole block.
 usage: python new_laws.py known  (rewrites new_laws_known.json; in the grid-linear checkout) | debug  (860,000-860,049: distributions) | save FILE  (the real block; needs FINAL_MODEL_APPROVED=yes)"""
-import sys, os, json, re, hashlib, itertools, collections, functools, numpy as np, sympy as sp
+import sys, os, json, re, hashlib, itertools, collections, functools, multiprocessing, numpy as np, sympy as sp
 from scipy.optimize import least_squares
 H = os.path.dirname(os.path.abspath(__file__)); DEBUG, FINAL = range(860_000, 860_050), range(850_000, 850_360); SALT = 20261222; LO, HI, HE, N = .5, 5., 7.5, 300
 UN = dict(exp=np.exp, log=np.log, sqrt=np.sqrt, square=np.square, sin=np.sin, cos=np.cos); BI = {"+": np.add, "-": np.subtract, "*": np.multiply, "/": np.divide}; INV = {("exp", "log"), ("log", "exp"), ("sqrt", "square"), ("square", "sqrt")}
@@ -17,7 +17,7 @@ def sub(t): yield t; yield from (s for a in t[1:] for s in sub(a)) if isinstance
 def value(t, X): return X[:, t] if isinstance(t, int) else np.full(len(X), t) if isinstance(t, float) else (UN | BI)[t[0]](*[value(a, X) for a in t[1:]])
 def text(t): return f"x{t + 1}" if isinstance(t, int) else repr(t) if isinstance(t, float) else f"{t[0]}({text(t[1])})" if len(t) == 2 else f"({text(t[1])} {t[0]} {text(t[2])})"
 depth = lambda t: 1 + max(map(depth, t[1:])) if isinstance(t, tuple) else 0
-def sym(s): return sp.sympify(s, locals={f"x{j}": sp.Symbol(f"x{j}", positive=True) for j in range(1, 11)} | dict(square=lambda a: a ** 2))
+def sym(s): return sp.sympify(s, locals={f"x{j}": sp.Symbol(f"x{j}", positive=True) for j in range(1, 251)} | dict(square=lambda a: a ** 2))
 C = sp.Symbol("c", positive=True)
 def bare(e):  # constants removed: coefficients dropped, an additive or other constant -> c; integer and half powers stay
     if e.is_number: return C
@@ -41,19 +41,23 @@ def template(e):  # every number except a power or a leading -1 -> a free consta
         return q.func(*[a if a == -1 else go(a) for a in q.args]) if q.args else q
     start = []; return go(e), P, start
 @functools.cache
-def known(p):  # laws of classic, new_forms, nguyen, srbench with p inputs: keys and functions of (constants, inputs)
+def known(p):  # laws of all suites with p inputs: keys and functions of (constants, inputs)
     K = [sym(s) for s in json.load(open(f"{H}/new_laws_known.json"))]; K = [e for e in K if len(e.free_symbols) == p]; out = []
     for e in K: q, P, s = template(e); out.append((sp.lambdify([P, sorted(e.free_symbols, key=str)], q, "numpy"), np.array(s), str(e)))
     return {key(e) for e in K}, out
-def refits(X, f):  # some known law equals f after refitting its constants and an outer a + b *
-    i = np.random.default_rng(0).integers(0, len(X), 150); X, f = X[i], f[i]; f = (f - f.mean()) / f.std(); p = X.shape[1]
-    for g, s, name in known(p)[1]:
-        for q in itertools.permutations(range(p)):
-            def res(k):
-                v = np.broadcast_to(g(k, X[:, q].T), f.shape).astype(float); v = v - v.mean(); d = v @ v; r = f - v * (f @ v / d) if np.isfinite(d) and d > 1e-20 else f; return np.where(np.isfinite(r), r, 1e3)
-            for s0 in (s, np.ones(len(s)), *np.exp(np.random.default_rng(1).normal(0, 1, (4, len(s))))) if len(s) else (s,):
-                with np.errstate(all="ignore"): r = least_squares(res, s0, max_nfev=200, ftol=1e-14, xtol=1e-14, gtol=1e-14, x_scale="jac").fun if len(s) and np.isfinite(res(s0)).all() else res(s0)
-                if np.abs(r).max() < 1e-6: return name
+def refit(a):  # known law number n equals f after refitting its constants and an outer a + b *, for some order of the inputs
+    n, X, f = a; p = X.shape[1]; g, s, _ = known(p)[1][n]
+    for q in itertools.permutations(range(p)):
+        def res(k):
+            v = np.broadcast_to(g(k, X[:, q].T), f.shape).astype(float); v = v - v.mean(); d = v @ v; r = f - v * (f @ v / d) if np.isfinite(d) and d > 1e-20 else f; return np.where(np.isfinite(r), r, 1e3)
+        for s0 in (s, np.ones(len(s)), *np.exp(np.random.default_rng(1).normal(0, 1, (4, len(s))))) if len(s) else (s,):
+            with np.errstate(all="ignore"): r = least_squares(res, s0, max_nfev=200, ftol=1e-14, xtol=1e-14, gtol=1e-14, x_scale="jac").fun if len(s) and np.isfinite(res(s0)).all() else res(s0)
+            if np.abs(r).max() < 1e-6: return True
+    return False
+def refits(X, f):  # name of the first known law that equals f; 4 processes, the answer does not depend on them
+    i = np.random.default_rng(0).integers(0, len(X), 150); X, f = X[i], f[i]; f = (f - f.mean()) / f.std(); K = known(X.shape[1])[1]
+    with multiprocessing.Pool(4) as q: hit = q.map(refit, [(n, X, f) for n in range(len(K))], chunksize=1)
+    return next((K[n][2] for n in range(len(K)) if hit[n]), None)
 def reason(t, p, X, Xe):  # why a law is refused, or None.  X, Xe: 20,000 points of the box / the extrapolation range, corners included
     S = list(sub(t)); ops = [s for s in S if isinstance(s, tuple)]
     if {s for s in S if isinstance(s, int)} != set(range(p)): return "input not used"
@@ -76,7 +80,8 @@ def reason(t, p, X, Xe):  # why a law is refused, or None.  X, Xe: 20,000 points
     e = sym(text(t))
     if len(e.free_symbols) != p or uses_sym(e) < uses(t) - 1e-9: return "redundant"
     if any(q.free_symbols and (q / sp.Symbol("x1", positive=True)).is_number for q in sp.Add.make_args(e)): return "own term in x1"  # would merge with b x1
-    if key(e) in known(p)[0] or refits(X, f): return "known law"
+    b = float(f"{sd / X[:, 0].std():.6g}"); full = e + b * sp.Symbol("x1", positive=True); g = f + b * X[:, 0]  # what the methods see: law + b x1
+    if key(e) in known(p)[0] or key(full) in known(p)[0] or refits(X, f) or refits(X, g): return "known law"
 def draw(seed, seen=frozenset(), count=None):
     assert seed in DEBUG or seed in FINAL and os.environ.get("FINAL_MODEL_APPROVED") == "yes", "sealed until the owner has approved the final model"
     rng = np.random.default_rng([seed, SALT]); P, k = int(rng.integers(1, 5)), int(rng.integers(2, 6)); corners = lambda a, b: np.array(list(itertools.product((a, b), repeat=P)), float)
@@ -104,9 +109,12 @@ def test():
     k = lambda s: key(sym(s)); assert k("2*x1*x2 + 3") == k("x2*x1") and k("exp(-1.5*x2)*x1") == k("4*x2*exp(-x1)") and k("log(x1 + 2.0)") != k("log(x1)") and k("x1**2") != k("x1**3")
     X = np.random.default_rng(0).uniform(.5, 5, (500, 3)); assert refits(X, 7 + 2 * X[:, 0] * X[:, 2] / X[:, 1] ** 2) and refits(X[:, :1], 3 * X[:, 0] ** 2 / (2.5 + X[:, 0] ** 2)) and refits(X[:, :1], (2.36 + X[:, 0]) * (.382 + X[:, 0])) and not refits(X[:, :1], np.sin(np.exp(X[:, 0] / 4)) * X[:, 0])
 if __name__ == "__main__" and sys.argv[1] == "known":
-    import truths as Q, bench_classic as BC, new_forms as NF, srbench as SR, data_papers as DP
-    L = [("classic", c, len(BC.T[c][2])) for c in BC.T] + [("new_forms", c, len(NF.NEW[c][1])) for c in NF.NEW] + [("nguyen", f"nguyen{i}", DP.gen(f"nguyen{i}")[0].shape[1]) for i in range(1, 13)] + [("srbench0", c, SR.load(c, 0, 0)[0].shape[1]) for c in SR.SUBSET]
-    json.dump(sorted({str(Q.sym(s, c, 0, p)) for s, c, p in L}), open(f"{H}/new_laws_known.json", "w"), indent=0); print(len(L), "laws")
+    import subprocess, truths as Q, bench_classic as BC, new_forms as NF, srbench as SR, data_papers as DP, bench_wide as BW, bench_odd as BO, bench_autofe as BA, bench_poisson as BP, rand_base as RB, audit_cells as A
+    P = {(r[1], r[2].split("|")[0]): r[3] for r in A.rows() if r[1] in ("odd", "autofe", "poisson", "wide")}; width = lambda s, c: A.data(s, next(q for q in FULL if q[0] == s and q[1].split("|")[0] == c)[1], P[s, c])[0].shape[1]; FULL = {(r[1], r[2]) for r in A.rows() if r[1] in ("odd", "autofe", "poisson", "wide")}
+    L = [("classic", c, 0, len(BC.T[c][2])) for c in BC.T] + [("new_forms", c, 0, len(NF.NEW[c][1])) for c in NF.NEW] + [("nguyen", f"nguyen{i}", 0, DP.gen(f"nguyen{i}")[0].shape[1]) for i in range(1, 13)] + [("srbench0", c, 0, SR.load(c, 0, 0)[0].shape[1]) for c in sorted(os.listdir(SR.RAW))]
+    L += [(s, c, k, width(s, c)) for (s, c), k in P.items()] + [("random", r["suite"], r["seed"], r["p"]) for r in RB.subset()]; B = [(s, c, sym(str(Q.sym(s, c, k, p)))) for s, c, k, p in L]
+    src = subprocess.run(["git", "show", "origin/breadth:breadth_eqs.py"], capture_output=True, text=True, check=True).stdout; ns = {"U": (.5, 3.)}; exec(src[src.index("EQ = {"):src.index("IDS = ")], ns); B += [("breadth", i, sym(e[1])) for i, e in ns["EQ"].items()]  # formula text only, no data
+    D = {}; [D.setdefault((len(e.free_symbols), key(e)), str(e)) for s, c, e in B if 1 <= len(e.free_symbols) <= 4]; json.dump(sorted(set(D.values())), open(f"{H}/new_laws_known.json", "w"), indent=0); print(len(B), "laws of", dict(collections.Counter(s for s, *_ in B)), "->", len(D), "different forms with at most 4 inputs")
 if __name__ == "__main__" and sys.argv[1] == "debug":
     test(); c = collections.Counter(); B = build(DEBUG, c); M = [D["meta"] for D in B]; n = sum(c.values()); q = lambda k: " ".join(f"{v:.3g}" for v in np.percentile([m[k] for m in M], [0, 10, 25, 50, 75, 90, 100]))
     print(f"{len(B)} laws from {n} trees"); [print(f"  {v / n:6.1%} {k}") for k, v in c.most_common()]; [print(k, dict(sorted(collections.Counter(m[k] for m in M).items()))) for k in ("p", "ops", "depth")]
