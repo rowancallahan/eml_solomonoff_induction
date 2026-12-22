@@ -194,6 +194,17 @@ def redo(pkg, suite, which):  # which = fail (rows that ended in oom / timeout) 
             if o and not (r["exact"] == o["exact"] and (o["maxerr"] is None or r["maxerr"] is not None and np.isclose(r["maxerr"], o["maxerr"], rtol=1e-6, atol=1e-12))):
                 print("DIFFER", pkg, suite, r["case"], r["seed"], o["exact"], o["maxerr"], o["status"], "->", r["exact"], r["maxerr"], r["status"], flush=True)
 
+def classic_autofeat():  # the 200 uncut autofeat rows of fm_classic.jsonl (origin/bl-ref) are carried over, the 40 cut ones rerun
+    old = {(f"{r['target']}|{r['noise']}", r["seed"]): r for r in map(json.loads, subprocess.check_output(["git", "show", "origin/bl-ref:results/fm_classic.jsonl"], text=True).splitlines()) if r["method"] == "autofeat"}
+    assert set(old) == set(keys("classic")); cut = [k for k, r in old.items() if len(r["expr"]) == 400]; assert len(cut) == 40
+    with multiprocessing.pool.ThreadPool(4) as P: new = dict(zip(cut, P.map(lambda k: job("autofeat", "classic", *k), cut)))
+    for k, o in old.items():
+        if k in new: print(*k, "DIFFER" if new[k]["exact"] != o["recovered"] else "same", new[k]["status"]); continue
+        X, _, _, Xh, fh = data("classic", *k); set_syms(X); e = parse(o["expr"])
+        new[k] = dict(suite="classic", case=k[0], seed=k[1], method="autofeat", budget=120, secs=round(o["secs"], 2), exact=o["recovered"], maxerr=maxerr(e, Xh, fh), heldout=heldout(e, Xh, fh), expr=o["expr"], setting=2, status="ok", source="fm_classic (origin/bl-ref); secs from that host")
+    with open(path("autofeat", "classic"), "w") as f: f.writelines(json.dumps(new[k]) + "\n" for k in keys("classic"))
+    report("autofeat", "classic")
+
 def backfill(pkg, suite):  # held-out error (and the new_forms fields) for rows that were not rerun
     out = path(pkg, suite); R = load(out); K = {}
     for r in R:
