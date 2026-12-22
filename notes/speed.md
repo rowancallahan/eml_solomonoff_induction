@@ -262,6 +262,32 @@ no failure, no non-finite answer, at most 529 MB, every run stops on its own wit
 | x4 - x8 + 2 x12 sin(2 x20) | 200 | yes | 0.004 | 0.064 | 62 | mul(cos((c + c*x20)), x12) + x4 + x8 |
 Scores of the truth against the answer (N = 200): x12 x20 case: truth -445.57 < answer -444.02 (x4 is not worth its prior at p = 1000); exp case: truth -465.72 < answer -464.89; x12^2 case: truth -363.57 > answer -371.44, so that one is the search stopping early.
 
+Truth against answer for all 20 sets, same model, no search (`tools_speed/p1000_truth.py`; "prior" = the answer scores higher than the truth, so it is not learnable with this prior at this N and noise):
+| truth | N | verdict | truth - answer (nats) | true inputs found | false inputs |
+|---|---|---|---|---|---|
+| 1 + x4 - x8 + 2 x12 x20 | 100 | prior | -8.5 | 3 of 4 | 0 |
+| 1 + x4 - x8 + 2 x12 x20 | 200 | prior | -1.6 | 3 of 4 | 0 |
+| x4 + x8 - x30 + 3 x12 / x20 | 100 | search | +4.9 | 2 of 5 | 0 |
+| x4 + x8 - x30 + 3 x12 / x20 | 200 | search | +32.1 | 2 of 5 | 0 |
+| 1 + x4 - x8 + 1.5 exp(.8 x12) | 100 | prior | -17.6 | 1 of 3 | 0 |
+| 1 + x4 - x8 + 1.5 exp(.8 x12) | 200 | prior | -0.8 | 1 of 3 | 0 |
+| x4 - x8 + 4 sqrt(x12) | 100 | search | +0.6 | 3 of 3 | 0 |
+| x4 - x8 + 4 sqrt(x12) | 200 | search | +2.0 | 3 of 3 | 0 |
+| x4 + x8 + 2 sin(2 x12) | 100 | search | +7.8 | 1 of 3 | 0 |
+| x4 + x8 + 2 sin(2 x12) | 200 | found | -0.0 | 3 of 3 | 0 |
+| x4 - x8 + x12 x20 x33 | 100 | prior | -9.8 | 3 of 5 | 0 |
+| x4 - x8 + x12 x20 x33 | 200 | search | +19.6 | 3 of 5 | 0 |
+| 1 + x4 + 6 x12 / (1 + x20) | 100 | search | +5.1 | 3 of 3 | 0 |
+| 1 + x4 + 6 x12 / (1 + x20) | 200 | search | +13.6 | 3 of 3 | 0 |
+| x4 - x8 + x30 + 5 exp(-x12) | 100 | prior | -2.3 | 4 of 4 | 0 |
+| x4 - x8 + x30 + 5 exp(-x12) | 200 | search | +2.3 | 4 of 4 | 0 |
+| x4 - x8 + x12^2 | 100 | prior | -3.0 | 2 of 3 | 0 |
+| x4 - x8 + x12^2 | 200 | search | +7.9 | 3 of 3 | 0 |
+| x4 - x8 + 2 x12 sin(2 x20) | 100 | search | +6.6 | 1 of 4 | 0 |
+| x4 - x8 + 2 x12 sin(2 x20) | 200 | found | +5.8 | 4 of 4 | 0 |
+N = 100: 5 search, 5 prior; true inputs found 23 of 37. N = 200: 2 found, 6 search, 2 prior; 29 of 37. False inputs: 0 in all 20 answers.
+Data for other methods: `import p1000; X, y, Xt, yt, ft, truth = p1000.data(k, n)` (k 0-9, n 100 | 200); checksums `results/speed/bigp/p1000_data.sha256` (the arrays are 350 MB, so they are not stored).
+
 ## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
 
 Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.
