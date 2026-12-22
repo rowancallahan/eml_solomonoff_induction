@@ -37,6 +37,23 @@ def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's
     if o in ("sc", "sh"): c = float(e[2]) if len(e) > 2 else next(th); v = ev(e[1], X, th); return c * v if o == "sc" else c + v
     if o in U: return U[o](ev(e[1], X, th))
     a = ev(e[1], X, th); return B[o](a, ev(e[2], X, th))
+def box(e, lo, hi, th):  # interval of a tree over the box [lo, hi] of the inputs, None if it is not finite somewhere on it (ln / sqrt of <= 0, a zero in a denominator, exp overflow); conservative: x - x is not 0
+    if e[0] in ("x", "1"): return (lo[e[1]], hi[e[1]]) if e[0] == "x" else (1., 1.)
+    o = e[0]; k = (next(th) if free(e) else float(e[2])) if o in ("sc", "sh") else 0; A = [box(c, lo, hi, th) for c in kids(e)]; pr = lambda a, b, c, d: (min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d))
+    if None in A: return None
+    (a, b), (c, d) = A[0], A[-1]; sn = lambda a, b: (-1. if np.ceil((a + np.pi / 2) / (2 * np.pi)) <= np.floor((b + np.pi / 2) / (2 * np.pi)) else min(np.sin(a), np.sin(b)), 1. if np.ceil((a - np.pi / 2) / (2 * np.pi)) <= np.floor((b - np.pi / 2) / (2 * np.pi)) else max(np.sin(a), np.sin(b)))
+    if o == "ln" and a <= 0 or o == "sqrt" and a < 0 or o == "inv" and a <= 0 <= b or o in ("div", "eml") and (c <= 0 <= d if o == "div" else c <= 0) or o in ("exp", "eml") and b > 700 or not np.isfinite([a, b, c, d]).all(): return None
+    return dict(sq=lambda: (0. if a <= 0 <= b else min(a * a, b * b), max(a * a, b * b)), cube=lambda: (a ** 3, b ** 3), sqrt=lambda: (a ** .5, b ** .5), inv=lambda: (1 / b, 1 / a), neg=lambda: (-b, -a), exp=lambda: (np.exp(a), np.exp(b)), ln=lambda: (np.log(a), np.log(b)),
+                sin=lambda: sn(a, b), cos=lambda: sn(a + np.pi / 2, b + np.pi / 2), sc=lambda: (min(k * a, k * b), max(k * a, k * b)), sh=lambda: (k + a, k + b), add=lambda: (a + c, b + d), sub=lambda: (a - d, b - c), mul=lambda: pr(a, b, c, d), div=lambda: pr(a, b, 1 / d, 1 / c),
+                eml=lambda: (np.exp(a) - np.log(d), np.exp(b) - np.log(c)))[o]()
+def finite(e, lo, hi, th, cap=2000):  # is the tree proven finite on the whole box? Where the interval test fails (it takes two copies of an input as independent), halve the box along one used input and test both halves;
+    u = sorted({sub(e, q)[1] for q in nodes(e) if sub(e, q)[0] == "x"}); todo, n = [(np.array(lo, float), np.array(hi, float), 0)], 0  # true only if every cell passes; a pole always sits in a failing cell (they are closed), so it runs into the depth limit or the cap
+    while todo:
+        l, h, d = todo.pop(); n += 1
+        if box(e, l, h, iter(th)) is not None: continue
+        if not u or d >= 12 * len(u) or n + len(todo) + 2 > cap: return False
+        j = max(u, key=lambda j: (h[j] - l[j]) / (hi[j] - lo[j] + 1e-300)); a, b = h.copy(), l.copy(); a[j] = b[j] = (l[j] + h[j]) / 2; todo += [(l, a, d + 1), (b, h, d + 1)]
+    return True
 def show(e, th=None):
     if e[0] in ("x", "1"): return f"x{e[1] + 1}" if e[0] == "x" else "1"
     if e[0] in ("sc", "sh"): c = str(e[2]) if len(e) > 2 else "c" if th is None else f"{next(th):.4g}"; return f"{c}{'*' if e[0] == 'sc' else ' + '}{show(e[1], th)}" if e[0] == "sc" else f"({c} + {show(e[1], th)})"

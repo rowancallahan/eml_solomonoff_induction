@@ -1,0 +1,48 @@
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 10, "exact": false, "lp": 213.84, "secs": 80.1, "key": "cube(div(x1, exp(x2))) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 10, "exact": false, "lp": 143.48, "secs": 80.0, "key": "exp(sub(x1, x2)) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + sub(x1, x2) + x2"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 10, "exact": false, "lp": 151.29, "secs": 80.1, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, (c + x1))) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 10, "exact": false, "lp": 218.24, "secs": 80.1, "key": "ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2)) + x1 + x2"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 10, "exact": false, "lp": 234.93, "secs": 70.1, "key": "ln(x1) + mul(add(ln(x1), sin(c*x1)), sq(x1)) + sin((c + c*x1)) + sqrt(x1)"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 10, "exact": false, "lp": 314.77, "secs": 78.8, "key": "ln((c + sq(x1))) + mul(add(cos(c*x1), ln(x1)), cube(x1)) + sin(sub(1, sq(x1)))"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 10, "exact": false, "lp": 327.58, "secs": 80.0, "key": "div(cos(c*x1), exp(x1)) + exp(cos(c*x1)) + sin(sq(c*x1))"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 10, "exact": false, "lp": 261.03, "secs": 80.2, "key": "mul(cos(c*x1), sqrt(x1)) + sin(c*sq(x1))"}
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 11, "exact": true, "lp": 261.49, "secs": 80.1, "key": "sin(add(c*x1, c*x2))"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 11, "exact": false, "lp": 225.36, "secs": 80.1, "key": "(-1 + sin(c*add(c*x2, x1))) + sin(add(c*x1, x2)) + sq(x2)"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 11, "exact": false, "lp": 146.25, "secs": 80.1, "key": "div(x1, x2) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 11, "exact": false, "lp": 146.25, "secs": 80.1, "key": "div(x1, x2) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 11, "exact": false, "lp": 245.11, "secs": 56.1, "key": "cos(c*x1) + cos(x1) + exp(cos(x1)) + exp(c*cos(x1)) + exp(x1)"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 11, "exact": true, "lp": 284.02, "secs": 64.7, "key": "sin(c*sq(x1))"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 11, "exact": false, "lp": 318.99, "secs": 66.3, "key": "cos(x1) + exp(sq(x1)) + inv((c + cube(x1))) + ln(cos(cos(x1))) + sq(cube(x1))"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 11, "exact": false, "lp": 317.72, "secs": 80.0, "key": "cos(cos(cos(x1))) + cos(c*x1) + exp(x1) + mul(exp(x1), sin(c*x1)) + x1"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 12, "exact": false, "lp": 156.8, "secs": 72.4, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 12, "exact": false, "lp": 210.01, "secs": 80.0, "key": "div(x2, x1) + ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2)) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 12, "exact": false, "lp": 211.52, "secs": 80.3, "key": "add(c*x2, x1) + ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2))"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 12, "exact": false, "lp": 143.48, "secs": 80.1, "key": "exp(sub(x1, x2)) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 12, "exact": false, "lp": 316.68, "secs": 70.3, "key": "add(c*x1, sin(c*x1)) + ln((c + sq(x1))) + mul(cos(c*x1), x1)"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 12, "exact": false, "lp": 241.21, "secs": 62.7, "key": "cos(c*x1) + cos(x1) + mul(sin(c*x1), x1) + sin((c + cos(x1))) + x1"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 12, "exact": false, "lp": 316.46, "secs": 77.6, "key": "exp(x1) + mul(exp(x1), sin(c*x1)) + mul(sin(c*x1), x1) + sin(exp(c*x1)) + x1"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 12, "exact": false, "lp": 247.15, "secs": 80.1, "key": "ln(sin(c*x1)) + mul(cos(c*x1), x1) + sin(c*sq(x1))"}
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 13, "exact": false, "lp": 218.24, "secs": 80.0, "key": "ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2)) + x1 + x2"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 13, "exact": false, "lp": 151.29, "secs": 80.1, "key": "sin(add(c*(c + x2), x1)) + sin(add(c*x1, x2)) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 13, "exact": false, "lp": 210.01, "secs": 80.0, "key": "div(x2, x1) + ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2)) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 13, "exact": false, "lp": 156.8, "secs": 77.0, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 13, "exact": true, "lp": 362.04, "secs": 57.1, "key": "cos((c + sq(c*x1)))"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 13, "exact": false, "lp": 315.04, "secs": 80.6, "key": "cos(c*x1) + cos(c*x1) + cos(sq(x1)) + exp(x1) + mul(cos(c*x1), sq(x1))"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 13, "exact": false, "lp": 268.09, "secs": 80.0, "key": "sin(exp(neg(x1))) + sin(c*sq(x1))"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 13, "exact": false, "lp": 244.26, "secs": 80.1, "key": "cos(x1) + cube(x1) + exp(sq(x1)) + mul(exp(x1), sin(c*x1)) + sq(x1)"}
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 14, "exact": false, "lp": 217.99, "secs": 80.0, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + sq(sub(x1, x2)) + x1 + x2"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 14, "exact": false, "lp": 150.75, "secs": 69.2, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + sub(x1, x2) + x2"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 14, "exact": false, "lp": 235.78, "secs": 80.2, "key": "ln((c + sin(add(c*x1, c*x2)))) + ln((c + x1))"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 14, "exact": false, "lp": 143.14, "secs": 79.0, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + sq(sub(x1, x2)) + sub(x1, x2) + x2"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 14, "exact": false, "lp": 312.55, "secs": 48.1, "key": "cos(x1) + cube(x1) + mul(cube(x1), sin(c*cos(c*x1))) + x1"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 14, "exact": false, "lp": 315.55, "secs": 80.2, "key": "div(cos(c*x1), exp(x1)) + exp(cos(c*x1)) + exp(x1) + sin(exp(c*x1)) + x1"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 14, "exact": true, "lp": 284.02, "secs": 80.1, "key": "sin(c*sq(x1))"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 14, "exact": false, "lp": 242.28, "secs": 73.2, "key": "cos(x1) + exp(x1) + inv(exp(x1)) + sin(exp(c*x1)) + sin(sq(x1)) + x1"}
+{"code": "spd", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 15, "exact": false, "lp": 211.09, "secs": 80.1, "key": "add(c*x1, x2) + sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + sq(sub(x1, x2))"}
+{"code": "new", "case": "N27 travelling wave|0.01", "data_seed": 0, "chain_seed": 15, "exact": false, "lp": 204.78, "secs": 80.0, "key": "add(c*x2, sq(sqrt(x1))) + ln((c + sin(add(c*x2, x1)))) + sin(add(c*x1, x2))"}
+{"code": "spd", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 15, "exact": false, "lp": 156.8, "secs": 80.0, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "new", "case": "N27 travelling wave|0.05", "data_seed": 2, "chain_seed": 15, "exact": false, "lp": 156.8, "secs": 80.0, "key": "sin(add(c*x1, x2)) + sin(add(c*x2, x1)) + x1 + x2"}
+{"code": "spd", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 15, "exact": false, "lp": 327.73, "secs": 80.1, "key": "exp(c*x1) + exp(x1) + inv((c + sin(c*x1))) + sq(x1)"}
+{"code": "new", "case": "N12 chirp|0.01", "data_seed": 1, "chain_seed": 15, "exact": false, "lp": 313.83, "secs": 70.8, "key": "ln((c + sq(x1))) + ln(x1) + mul(add(ln(x1), sin(c*x1)), sq(x1)) + sin(c*x1)"}
+{"code": "new", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 15, "exact": false, "lp": 239.11, "secs": 54.2, "key": "cos(c*x1) + cos(sq(x1)) + cos(x1) + exp(x1) + mul(sin(c*x1), x1)"}
+{"code": "spd", "case": "N12 chirp|0.05", "data_seed": 1, "chain_seed": 15, "exact": false, "lp": 266.67, "secs": 69.4, "key": "mul(cos(x1), sqrt(x1)) + sin(c*sq(x1))"}
