@@ -12,19 +12,21 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - **Split by law:** each host runs all five methods on its own laws. Host factor before and after each shard; if they differ by more than 20%, the shard is rerun for all methods, before any grading.
 - **Files:** hosts get X and y only (`audit/new_law_run.py export`) with sha256 per data set. The generator's file also holds the noiseless targets and the truths; it stays in the grader's container and is not pushed in any form before all methods are complete. If it is lost, it is drawn again and must give the published hashes.
 - **Grading:** `audit/new_law_run.py grade`, once, only when all 5 x 360 rows are there; it refuses an incomplete set, mixed code versions and a drifting host.
+- **Same equation:** every row carries the training error of the package's own prediction; the printed equation must reproduce it (1%), otherwise grading stops until the cause is settled, for any method alike.
+- **SISSO++:** main fit and cross-validation both count towards the time. **Memory:** 8 GB resident per process tree, every method.
 - **Overlap:** the list of 416 known laws ends this morning; laws used in development since then are not in it. No law is removed after the draw; overlaps by form are counted and reported.
 - **Dry run:** `data_new_laws/dry.npz`, 8 old fair_term data sets in the same format. No method runs on the debug block.
 
 | frozen before the draw | hash |
 |---|---|
-| ours | pending |
+| ours | a331ec8e55416e81169177b7ee5ca248ddc38194, branch search-additive; model.py 223c3c20892c515e, infer.py 04326360eb2dd39d, graph_eml.py 9deecc6118885a7a, bench_unified.py 5c36ddb8ea530d35, bench_suites.py 8d68c6e85a908044 (sha256 checked) |
 | PySR | pending |
 | Operon | pending |
-| BMS | pending |
+| BMS, clone 315b2d05af40 | pending (3 or 8 constants with 3 inputs: audit/bms_np8.py) |
 | SISSO++ 1.2.6 | bd3128217ec2, branch grid-sisso-sindy-autofeat (notes/sisso_frozen.md) |
 | driver, dry run clean | pending |
 | audit/new_laws.py, new_laws_known.json | 58fcd2685e86d5e2, 55bca91c4e33dc16 |
-| audit/new_law_run.py | d2bb6f41bbd87c49 (its test passes; reading PySR's and Operon's fronts still to be checked on the dry-run rows) |
+| audit/new_law_run.py | pending (its test runs again after the last change; fronts to be checked on the dry-run rows) |
 
 **The draw starts only when no line says pending.**
 

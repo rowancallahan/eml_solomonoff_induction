@@ -1,6 +1,6 @@
 """New-law test: files for the hosts, grading, comparison.  Rules: notes/new_law_test_plan.md.  Committed before the draw.
 usage, in the grid-linear checkout (numpy 2.5.5): export BLOCK OUT (X and y only, with hashes) | dry OUT (old fair_term data in the same format) | grade BLOCK ROWS.jsonl.. | test (debug block's truths, no method)
-A row: seed, method (ours pysr operon bms sissopp), status, secs (reference seconds, search + report, without start-up), host, shard, host_factor, host_factor_after, code, expr (inputs x1.., full precision; pysr and operon: the package's own default pick) and for pysr, operon: front (expr + complexity, loss | length, mse)"""
+A row: seed, method (ours pysr operon bms sissopp), status, secs (reference seconds, search + report, without start-up), host, shard, host_factor, host_factor_after, code, expr (inputs x1.., full precision; pysr and operon: the package's own default pick) mse_train (training error of the package's OWN prediction), and for pysr, operon: front (expr + complexity, loss | length, mse)"""
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
 import json, hashlib, collections, multiprocessing, numpy as np, sympy as sp, new_laws as NL, leads as L
 METHODS = ("ours", "pysr", "operon", "bms", "sissopp"); ARMS = ("ours", "pysr", "pysr_pick", "operon_default", "operon", "bms", "sissopp"); LIMIT = 125.; FLIPS = 100_000
@@ -14,6 +14,9 @@ def expr(m, r, X, y):  # the arm's equation
     if m == "pysr_pick": import pysr_pick as PP; return r["front"][PP.pick(X, y, r["front"])]["expr"]
     import operon_pick as OP; i = OP.pick(X, y, r["front"], sd=1. if m == "operon_default" else None)["mdl"]; return r["front"][i]["expr"]
 def parse(x, m, xs): return sp.sympify(x.replace("^", "**"), locals={v.name: v for v in xs} | {v.name.upper(): v for v in xs} | dict(square=lambda a: a ** 2))
+def reproduces(r, D):  # the printed equation gives the package's own training error; Float32 packages: 1%
+    xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", positive=True); y = D["y"]
+    with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify(xs, parse(r["expr"], r["method"], xs), ["numpy", "scipy"])(*D["X"].T)), y.shape); return bool(np.isrealobj(v) and abs(np.mean((v - y) ** 2) - r["mse_train"]) < .01 * r["mse_train"] + 1e-9 * y.var())
 def errors(e, xs, D):  # relative squared and absolute error against the noiseless law, capped at 1; not finite = 1
     g = sp.lambdify(xs, e, ["numpy", "scipy"]); o = {}
     for c, X, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
@@ -46,6 +49,7 @@ def grade(block, files):
     for r in (json.loads(l) for f in files for l in open(f)): assert (k := (r["method"], r["seed"])) not in R, k; R[k] = r
     assert set(R) == {(m, s) for m in METHODS for s in B}, "not complete: nothing is graded"; assert all(len({r["code"] for (m, _), r in R.items() if m == q}) == 1 for q in METHODS)
     bad = {(r["host"], r["shard"]) for r in R.values() if abs(r["host_factor_after"] / r["host_factor"] - 1) > .2}; assert not bad, ("rerun these shards for all methods", bad)
+    off = [(m, s) for (m, s), r in R.items() if r["status"] == "ok" and not reproduces(r, B[s])]; assert not off, ("printed equation is not the package's own prediction: settle these before any grading", off)
     J = [(a, R[a.split("_")[0], s], B[s]) for a in ARMS for s in B]
     with multiprocessing.Pool(4) as P: Q = P.map(one, J, chunksize=4)
     open(f"{L.H}/results/new_law_grades.jsonl", "w").write("".join(json.dumps(q) + "\n" for q in Q)); return compare(Q)
@@ -53,6 +57,7 @@ def test():
     B = NL.build(NL.DEBUG[:16]); law = lambda D: D["truth"].rsplit(" + ", 1)[0]; J = lambda x, **k: [one(("ours", dict(seed=D["meta"]["seed"], status="ok", secs=10., expr=x(D)) | k, D)) for D in B]
     T, W, F, G = J(lambda D: str(NL.sym(D["truth"]))), J(lambda D: str(NL.sym(law(D)))), J(lambda D: "x1", secs=126.), J(lambda D: "x1", status="crash"); print("truth", sum(q["right"] for q in T), max(q["mse_in"] for q in T), "| law alone", sum(q["right"] for q in W), min(q["mse_in"] for q in W))
     assert all(q["right"] and q["mse_in"] < 1e-12 and q["mse_ex"] < 1e-12 for q in T) and not any(q["right"] for q in W) and min(q["mse_in"] for q in W) > .05 and all(q["failed"] and q["mse_in"] == q["mae_ex"] == 1 and not q["right"] for q in F + G)
+    D = B[0]; m = float(np.var(D["y"])); r = dict(method="ours", expr=repr(float(D["y"].mean())), mse_train=m); assert reproduces(r, D) and not reproduces(r | dict(mse_train=1.02 * m), D)
     assert flips([1.] * 6) > .02 and flips([.1] * 30) < .001 and flips([.1, -.1] * 10) > .9; Z = [dict(q, arm=a) for a, v in zip(ARMS, (T, T, W, W, W, F, G)) for q in v]; C = compare(Z); assert C["mse_in", "pysr"] == "level" and C["mse_in", "pysr_pick"] == C["right", "operon"] == "ahead"; print("test ok")
 if __name__ == "__main__":
     c, *a = sys.argv[1:]
