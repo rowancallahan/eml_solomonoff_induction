@@ -1,0 +1,48 @@
+--- a/linear.py
++++ b/linear.py
+@@ -17,33 +17,38 @@
+     def __init__(s, X, y):
+         s.N, s.p = N, p = X.shape; s.seen = {}; s.mu, s.sd, s.ym = X.mean(0), X.std(0), y.mean(); s.sd = np.where(s.sd > 0, s.sd, 1.); Z, yc = (X - s.mu) / s.sd, y - s.ym
+         d, Q = np.linalg.eigh(Z @ Z.T); ok = d > 1e-9 * d[-1]; d, Q = d[ok], Q[:, ok]; A, t = Q.T @ Z, Q.T @ yc; e0 = max(yc @ yc - t @ t, 0.); s.Q, s.d, s.t, s.yc = Q, d, t, yc; s.lam = np.r_[0., np.array(RHO) * (N - 1) / d.sum()]
+-        q = np.exp(lsub(p, p)); s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
++        q = np.exp(lsub(p, p)); s.sh = N / (N + 1); s.c = gammaln((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi) - np.log(N) / 2 - np.log(len(TAU)); s.L = []
+         for l in s.lam: w = 1 / np.sqrt(1 + l * d); B, r = A * w[:, None], t * w; s.L.append((B, B.T @ r, (B * B).sum(0), r @ r + e0, np.log(w).sum() + (np.log1p(-q) if l == 0 else np.log(q / len(RHO))), {}))
+         s.gc = s.c + np.array([[l[4]] for l in s.L]); s.pk = np.r_[lsub(np.arange(p + 1.), p), -np.inf]
+     def rows(s, l, S):  # Gram rows B'B[:, S], cached
+         B, *_, G = s.L[l]
+         for j in S: G[j] = G[j] if j in G else B.T @ B[:, j]
+         return np.array([G[j] for j in S]).reshape(len(S), s.p)
+-    def ev(s, l, t, R, ldA, k): zz, ld = s.L[l][3:5]; return s.c + ld - (s.N - 1) / 2 * np.log(np.maximum(zz - R, 1e-12 * zz)) - (k * np.log(TAU[t]) + ldA) / 2 + s.pk[k]
++    def ev(s, l, t, R, ldA, k):
++        zz, ld = s.L[l][3:5]
++        if l == 0: return s.c + ld - (s.N - 1) / 2 * np.log(np.maximum(zz - s.sh * R, 1e-12 * zz)) - k * np.log1p(s.N) / 2 + s.pk[k]
++        return s.c + ld - (s.N - 1) / 2 * np.log(np.maximum(zz - R, 1e-12 * zz)) - (k * np.log(TAU[t]) + ldA) / 2 + s.pk[k]
+     def grid(s, S):  # exact log posterior of S at every (lam, tau): one batched Cholesky of [[A, xy], [xy', zz]]; its last pivot^2 is zz - R
+         k, a = len(S), len(s.lam); W = np.empty((a, len(TAU), k + 1, k + 1))
+         for l in range(a): BS = s.L[l][0][:, S]; W[l, :, :k, :k] = BS.T @ BS; W[l, :, k, :k] = W[l, :, :k, k] = s.L[l][1][S]; W[l, :, k, k] = s.L[l][3]
+-        W[:, :, range(k), range(k)] += 1 / TAU[:, None]; d = 2 * np.log(np.diagonal(np.linalg.cholesky(W), axis1=2, axis2=3)); return s.gc - (s.N - 1) / 2 * d[..., k] - (k * np.log(TAU) + d[..., :k].sum(-1)) / 2 + s.pk[k]
++        W[1:, :, range(k), range(k)] += 1 / TAU[:, None]; d = 2 * np.log(np.diagonal(np.linalg.cholesky(W[1:]), axis1=2, axis2=3)); q = np.empty((a, len(TAU))); q[1:] = s.gc[1:] - (s.N - 1) / 2 * d[..., k] - (k * np.log(TAU) + d[..., :k].sum(-1)) / 2 + s.pk[k]
++        q[0] = s.ev(0, 0, s.L[0][1][S] @ np.linalg.solve(W[0, 0, :k, :k], s.L[0][1][S]) if k else 0., 0., k); return q
+     def post(s, S): k = tuple(sorted(S)); s.seen[k] = s.seen[k] if k in s.seen else s.grid(list(k)); return s.seen[k]  # grid, cached
+     def proj(s, h, S):  # Gram rows, (G + 1 / tau)^-1, posterior mean of b on S
+-        P = s.rows(h[0], S); A = P[:, S] + np.eye(len(S)) / TAU[h[1]]; return P, A, (Ai := np.linalg.inv(A)), Ai @ s.L[h[0]][1][S]
++        P = s.rows(h[0], S); A = P[:, S] + (np.eye(len(S)) / TAU[h[1]] if h[0] else 0.); return P, A, (Ai := np.linalg.inv(A)), Ai @ s.L[h[0]][1][S]
+     def nbr(s, h, S):  # exact log posterior of every add (p), delete (k), swap (k x p), and of S itself (rank-1 updates of A = G_S + 1 / tau)
+-        P, A, Ai, b = s.proj(h, S); (l, t), k = h, len(S); _, xy, gd, *_ = s.L[l]; R, ldA = xy[S] @ b, np.linalg.slogdet(A)[1]; U = Ai @ P; c = xy - b @ P; d = gd + 1 / TAU[t] - (U * P).sum(0); d[S] = 1.; g = c * c / d; ai = np.diag(Ai)
++        P, A, Ai, b = s.proj(h, S); (l, t), k = h, len(S); _, xy, gd, *_ = s.L[l]; R, ldA = xy[S] @ b, np.linalg.slogdet(A)[1]; U = Ai @ P; c = xy - b @ P; d = gd + (1 / TAU[t] if l else 0.) - (U * P).sum(0); d[S] = 1.; d[d < 1e-9 * gd] = np.inf; g = c * c / d; ai = np.diag(Ai)
+         add = s.ev(l, t, R + g, ldA + np.log(d), k + 1); add[S] = -np.inf
+         if not k: return add, s.ev(l, t, R, ldA, k)
+         q = ai[:, None] * d + U * U; sw = s.ev(l, t, R + g - (b[:, None] - U * (c / d)) ** 2 * d / q, ldA + np.log(q), k); sw[:, S] = -np.inf
+         return np.r_[add, s.ev(l, t, R - b * b / ai, ldA + np.log(ai), k - 1), sw.ravel()], s.ev(l, t, R, ldA, k)
+     def gain(s, h, S, C):  # log evidence gained by one more root for each row of C (raw columns; slab tau on the standardised column), given S and the dense term
+         C = C - C.mean(1, keepdims=True); C = C / np.maximum(C.std(1, keepdims=True), 1e-300); P, A, Ai, b = s.proj(h, S); (l, t), k = h, len(S); a = C @ s.Q; w = a / np.sqrt(1 + s.lam[l] * s.d); PC = w @ s.L[l][0][:, S]
+-        xy = w @ (s.t / np.sqrt(1 + s.lam[l] * s.d)) + C @ s.yc - a @ s.t; d = (w * w).sum(1) + np.maximum(s.N - (a * a).sum(1), 0) + 1 / TAU[t] - ((PC @ Ai) * PC).sum(1); g = (xy - PC @ b) ** 2 / d; zz = s.L[l][3]; rs = zz - s.L[l][1][S] @ b
++        xy = w @ (s.t / np.sqrt(1 + s.lam[l] * s.d)) + C @ s.yc - a @ s.t; d = (w * w).sum(1) + np.maximum(s.N - (a * a).sum(1), 0) + (1 / TAU[t] if l else 0.) - ((PC @ Ai) * PC).sum(1); g = (xy - PC @ b) ** 2 / d; zz = s.L[l][3]; rs = zz - (1. if l else s.sh) * (s.L[l][1][S] @ b)
++        if l == 0: return -(s.N - 1) / 2 * np.log1p(-np.minimum(s.sh * g / rs, 1 - 1e-12)) - np.log1p(s.N) / 2
+         return -(s.N - 1) / 2 * np.log1p(-np.minimum(g / rs, 1 - 1e-12)) - np.log(TAU[t] * d) / 2
+     def coef(s, h, S):  # posterior mean of the standardised coefficients: b on S, plus u
+-        B, xy = s.L[h[0]][:2]; BS = B[:, S]; b = np.linalg.solve(BS.T @ BS + np.eye(len(S)) / TAU[h[1]], xy[S]); u = s.lam[h[0]] * (xy - B.T @ (BS @ b)) if h[0] else np.zeros(s.p); u[S] += b; return u
++        B, xy = s.L[h[0]][:2]; BS = B[:, S]; b = np.linalg.solve(BS.T @ BS + np.eye(len(S)) / TAU[h[1]], xy[S]) if h[0] else s.sh * np.linalg.solve(BS.T @ BS, xy[S]); u = s.lam[h[0]] * (xy - B.T @ (BS @ b)) if h[0] else np.zeros(s.p); u[S] += b; return u
+ def swap(m, rng, h, S, cur):  # informed Metropolis-Hastings swap at fixed k and scale h (Barker weights of the exact ratios); cur = (all neighbour scores, lp, swap weights, their log sum)
+     if not S or not np.isfinite(cur[3]): return S, cur
+     w, z = cur[2:]; i = min(int(np.searchsorted(np.cumsum(np.exp(w - z)), rng.random())), len(w) - 1); j, o = i % m.p, i // m.p; T = [x for x in S if x != S[o]] + [j]

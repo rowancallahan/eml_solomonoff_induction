@@ -61,6 +61,57 @@ v2 (0de6748), 1 bit (93ed91d, the code on this branch) and q = dense as size p (
 
 Both pass. The first mark has little power at 114 runs: over blocks 1 and 2 the 1-bit version gained 13 and lost 38 exact answers against v2 (p .0006). q against 1 bit: s <= 5 error .978 [.94, 1.00], exact 5 gained and 0 lost; s >= 10 1.117 [1.03, 1.23]; dense 1.086 [1.00, 1.19]; empty in 41 of 90 runs with s >= 10 instead of 10. So q is better for few terms, 1 bit for many. Open, the owner's decision.
 
+### Block 2 in squared error (repeat of the same runs; absolute errors identical)
+Squared error was the owner's first criterion, but the marks above were fixed and read on absolute error. Read afterwards on squared error, 1 bit misses the 3% mark for few terms and q passes:
+
+| squared error | 1 bit | q | v2 |
+|---|---|---|---|
+| ratio to v2, s <= 5 (limit 1.03) | 1.060 [.86, 1.25] | 1.017 [.84, 1.17] | 1 |
+| ratio to v2, s >= 10 + dense (limit .90) | .465 [.34, .63] | .584 [.43, .74] | 1 |
+| all cells, against the best baseline | .916 | .988 | 1.237 |
+| cells within 5% / 10% of the best baseline, of 69 | 41 / 43 | 35 / 37 | 31 / 34 |
+| the same for the averaged equation | 43 / 54 | 40 / 45 | |
+
+Inclusion probabilities, stated against true share (block 2): good for s <= 5 (.5-.7: .60 / .60 for 1 bit, .58 / .67 for q; above .99: 1.00 / 1.00), too confident for s >= 10 (.7-.9: .79 / .61 and .80 / .61).
+
+## Variant: sparse subsets with g = N, a scale grid only for the all-inputs part (development, not on this branch)
+Patch on ee94280: `results/core_linear_gn.patch`. A sparse linear equation then has the same score as the same graph (checked to 1e-6), so the scale mismatch between linear and non-linear answers is gone for sparse equations. 132 development sets, seeds 0-1:
+
+| group (sets) | arm | MSE / v2 [95%] | MAE / v2 | exact | gained / lost against v2 | extra terms, sparse answers | missed | dense | empty |
+|---|---|---|---|---|---|---|---|---|---|
+| few terms (s <= 5) (76) | v2 | 1.000 [1.00, 1.00] | 1.000 | 54 | 0 / 0 | 0.13 | 0.96 | 0% | 11 |
+| few terms (s <= 5) (76) | q | 0.959 [0.74, 1.20] | 0.978 | 53 | 3 / 4 | 0.22 | 0.74 | 0% | 7 |
+| few terms (s <= 5) (76) | gn | 0.907 [0.71, 1.08] | 0.955 | 54 | 3 / 3 | 0.20 | 0.74 | 0% | 7 |
+| few, p <= N (16) | v2 | 1.000 [1.00, 1.00] | 1.000 | 16 | 0 / 0 | 0.00 | 0.00 | 0% | 0 |
+| few, p <= N (16) | q | 1.132 [0.96, 1.51] | 1.063 | 14 | 0 / 2 | 0.12 | 0.00 | 0% | 0 |
+| few, p <= N (16) | gn | 1.131 [0.95, 1.54] | 1.063 | 14 | 0 / 2 | 0.12 | 0.00 | 0% | 0 |
+| few, p > N (60) | v2 | 1.000 [1.00, 1.00] | 1.000 | 38 | 0 / 0 | 0.17 | 1.22 | 0% | 11 |
+| few, p > N (60) | q | 0.918 [0.67, 1.21] | 0.956 | 39 | 3 / 2 | 0.25 | 0.93 | 0% | 7 |
+| few, p > N (60) | gn | 0.855 [0.63, 1.05] | 0.928 | 40 | 3 / 1 | 0.22 | 0.93 | 0% | 7 |
+| 10+ terms, p <= N (10) | v2 | 1.000 [1.00, 1.00] | 1.000 | 2 | 0 / 0 | 2.40 | 16.90 | 0% | 1 |
+| 10+ terms, p <= N (10) | q | 0.614 [0.43, 0.86] | 0.778 | 2 | 0 / 0 | 3.00 | 11.60 | 50% | 0 |
+| 10+ terms, p <= N (10) | gn | 0.601 [0.37, 0.92] | 0.774 | 2 | 0 / 0 | 0.33 | 6.00 | 70% | 0 |
+| 10+ terms, p > N (32) | v2 | 1.000 [1.00, 1.00] | 1.000 | 0 | 0 / 0 | 0.06 | 21.34 | 0% | 27 |
+| 10+ terms, p > N (32) | q | 0.568 [0.32, 0.89] | 0.754 | 3 | 3 / 0 | 0.52 | 19.10 | 9% | 22 |
+| 10+ terms, p > N (32) | gn | 0.543 [0.28, 0.90] | 0.740 | 3 | 3 / 0 | 0.32 | 19.36 | 12% | 21 |
+| dense, p <= N (12) | v2 | 1.000 [1.00, 1.00] | 1.000 | 0 | 0 / 0 | 0.00 | 56.08 | 0% | 10 |
+| dense, p <= N (12) | q | 0.338 [0.16, 0.68] | 0.579 | 8 | 8 / 0 | 0.00 | 33.75 | 33% | 4 |
+| dense, p <= N (12) | gn | 0.341 [0.15, 0.71] | 0.582 | 8 | 8 / 0 | 0.00 | 67.50 | 67% | 4 |
+| dense, p > N (2) | v2 | 1.000 [1.00, 1.00] | 1.000 | 0 | 0 / 0 | 0.00 | 100.00 | 0% | 2 |
+| dense, p > N (2) | q | 1.000 [1.00, 1.00] | 1.000 | 0 | 0 / 0 | 0.00 | 100.00 | 0% | 2 |
+| dense, p > N (2) | gn | 1.000 [1.00, 1.00] | 1.000 | 0 | 0 / 0 | 0.00 | 100.00 | 0% | 2 |
+| 10+ terms and dense (56) | v2 | 1.000 [1.00, 1.00] | 1.000 | 2 | 0 / 0 | 0.46 | 30.80 | 0% | 40 |
+| 10+ terms and dense (56) | q | 0.526 [0.35, 0.72] | 0.724 | 13 | 11 / 0 | 0.68 | 24.59 | 21% | 28 |
+| 10+ terms and dense (56) | gn | 0.512 [0.33, 0.71] | 0.716 | 13 | 11 / 0 | 0.27 | 27.84 | 34% | 27 |
+| SNR >= 10 (2) | v2 | 1.000 [1.00, 1.00] | 1.000 | 2 | 0 / 0 | 0.00 | 0.00 | 0% | 0 |
+| SNR >= 10 (2) | q | 1.030 [0.97, 1.08] | 1.014 | 2 | 0 / 0 | 0.00 | 0.00 | 0% | 0 |
+| SNR >= 10 (2) | gn | 1.159 [0.92, 1.37] | 1.068 | 2 | 0 / 0 | 0.00 | 0.00 | 0% | 0 |
+| all (132) | v2 | 1.000 [1.00, 1.00] | 1.000 | 56 | 0 / 0 | 0.27 | 13.62 | 0% | 51 |
+| all (132) | q | 0.743 [0.58, 0.90] | 0.861 | 66 | 14 / 4 | 0.39 | 9.48 | 9% | 35 |
+| all (132) | gn | 0.711 [0.57, 0.86] | 0.845 | 67 | 14 / 3 | 0.22 | 9.61 | 14% | 34 |
+
+Against q: squared error .957 [.88, 1.01], exact +1 / -0. With one all-inputs state instead of a dense switch on every subset (the smaller form), 130 of 132 answers are the same; the other two are near-copies (n1000 p1000 s40), one 2% and one 33% worse.
+
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
 |---|---|---|---|---|---|---|---|
@@ -92,6 +143,7 @@ Same limits for all (real sets 200 s, the others 243 s per task including the ba
 - v2's extrapolation score on yacht is the fallback 1.000, because its prediction is not finite there.
 
 ## Limits
+- **The finiteness condition does not repair seed 710242.** The answer has ln(2.898 + x265), finite on the training range (minimum -2.90) and not finite at 3 test points below it (-3.07, -3.05, -2.98). The condition covers the training range only. After adding it, classic seed 0 is unchanged (72 / 71, all 80 answers the same).
 - **Open: two scale rules.** The linear part averages over slab scales tau in TAU (g = N tau), non-linear graphs use g = N. At low noise the same equation scores very differently (nguyen7 "x1": 88.9 as a graph, 175.8 in the linear part, found on another branch), a head start of tens of nats for linear answers. Not to be merged into a non-linear search before one rule holds for both. Classic seed 0 is not affected (no linear answers). Real sets: 14 linear answers, v2 (stored, older version) is non-linear in 11 of them; in range v2 is more than 3% better in 3 of these (abalone, auto_mpg, BNG_breastTumor), worse in 3 (SWD, ERA, no2).
 - Non-linear graphs still use g = N and have no dense term, so a law plus many small linear effects is not covered. Lognormal and Poisson noise skip the linear object.
 - The size prior was chosen among 7 by reweighting development runs. Geometric(1/2) was slightly better with few terms and much worse with many (n = 200, p = 1000, s = 20, AR .9: .57 against .33 for the one used; lasso .35).

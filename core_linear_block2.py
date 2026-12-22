@@ -1,6 +1,6 @@
-"""Block 2 decision test: marks fixed beforehand. usage: b2rep.py DIR"""
+"""Block 2 decision test: marks fixed beforehand. usage: core_linear_block2.py DIR mse|mae"""
 import json,sys,numpy as np; from scipy.stats import binomtest
-D=sys.argv[1]; rd=lambda f:{r["seed"]:r for r in map(json.loads,open(D+"/"+f+".jsonl"))}; A={a:rd(a) for a in ("one","q","v2","base")}; ids=[int(l.split()[1]) for l in open(D+"/ids")]; full="--part" not in sys.argv
+D=sys.argv[1]; Q_=sys.argv[2]; rd=lambda f:{r["seed"]:r for r in map(json.loads,open(D+"/"+f+".jsonl"))}; A={a:rd(a) for a in ("one","q","v2","base")}; ids=[int(l.split()[1]) for l in open(D+"/ids")]; full="--part" not in sys.argv
 print("missing",{a:[s for s in ids if s not in r] for a,r in A.items()}); I0=[s for s in ids if all(s in r for r in A.values())]; assert not full or len(I0)>200
 c=lambda s:A["base"][s]["cell"]; g=lambda c,k:int(("_"+c).split("_"+k)[1].split("_")[0]); BL=["ols","ridge","lasso","enet","lasso_ols","susie"]; few=lambda c:0<g(c,"s")<=5; dn=lambda c:g(c,"s")==g(c,"p")>5
 G={"s <= 5":few,"s <= 5, p > n":lambda c:few(c) and g(c,"p")>g(c,"n"),"s <= 5, p <= n":lambda c:few(c) and g(c,"p")<=g(c,"n"),"s >= 10, not dense":lambda c:g(c,"s")>=10 and not dn(c),"dense truths":dn,"s >= 10 + dense":lambda c:g(c,"s")>=10,"near-copies":lambda c:"xdup" in c,"AR .9":lambda c:"xar.9" in c,"no signal":lambda c:g(c,"s")==0,"all":lambda c:True}
@@ -9,7 +9,7 @@ rng=np.random.default_rng(0); print("| group (runs) | method | error | error / v
 for n,f in G.items():
     I=[s for s in I0 if f(c(s))]; C={}; [C.setdefault(c(s),[]).append(s) for s in I]; K=list(C)
     for m,(h,d) in M.items():
-        mae=lambda h,J:np.mean([h(s)["mae"] for s in J]); e=np.exp(np.mean([np.log(mae(h,J)/min(mae(lambda s:A["base"][s][b],J) for b in BL if b in A["base"][J[0]])) for J in C.values()])); r=lambda J:np.log(mae(h,J)/mae(M["v2"][0],J)); q=np.exp(np.mean([r(J) for J in C.values()]))
+        mae=lambda h,J:np.mean([h(s)[Q_] for s in J]); e=np.exp(np.mean([np.log(mae(h,J)/min(mae(lambda s:A["base"][s][b],J) for b in BL if b in A["base"][J[0]])) for J in C.values()])); r=lambda J:np.log(mae(h,J)/mae(M["v2"][0],J)); q=np.exp(np.mean([r(J) for J in C.values()]))
         bs=np.exp(np.percentile([np.mean([r(rng.choice(C[k],len(C[k]))) for k in rng.choice(K,len(K))]) for _ in range(1000)],[2.5,97.5])); x=[bool(h(s)["exact"]) and d is not None for s in I]; v=[bool(A["v2"][s]["graph"]["exact"]) for s in I]; w,l=sum(a and not b for a,b in zip(x,v)),sum(b and not a for a,b in zip(x,v)); pv=binomtest(w,w+l).pvalue if w+l else 1.
         sp=[s for s in I if d and not d(s)]; E[n,m]=(q,w,l,pv,sum(x),sum(v)); print(f"| {n} ({len(I)}) | {m} | {e:.3f} | {q:.3f} [{bs[0]:.2f}, {bs[1]:.2f}] | {sum(x) if d else '-'} | {f'{w}, {l}, {pv:.3f}' if d else '-'} | {np.mean([h(s)['fp'] for s in sp]) if sp else float('nan'):.2f} | {np.mean([bool(d(s)) for s in I]) if d else 1:.0%} | {sum(h(s)['tp']+h(s)['fp']==0 for s in sp)} |")
 for m in ("1 bit","q"):
