@@ -70,5 +70,5 @@ Repeated-shape suites, 40 data sets each, seeds 780,000-780,039; linear answers 
 | noiseless (outside the mark) | 20 | .0134 | .0119 | -.0015 [-.0037, -.0001] | .041 | .027 | 12 | 12 | +3 / -3 | .09 / .64 |
 - Right: pass (104 >= 96; 12 against 4 is p = .08 two-sided, so not established either). Mse: fail (.0727 > .0714). The rule needs both. The interval is wide on both sides: the test shows neither that Bg is worse nor that it is as good.
 - What moves the mean are a few random draws near the cap, both ways (781,026 for Bg; 781,043, 781,050 for A). 781,043: Bg returns an equation with a pole inside the input range (uncapped mse 3.6e5).
-- Gains in right equations: sums of ln / Hill terms (+6 / -0), polynomials (+2 / -0). No gain on sums of products (+0 / -1): all five largest losses there are linear answers, the one-extra-term check again.
+- Gains in right equations: sums of ln / Hill terms (+6 / -0), polynomials (+2 / -0). No gain on sums of products (+0 / -1): 6 of the 22 answers there are linear; in 3 of them speed is clearly better (781,162, 781,165, 781,169), in 2 it is clearly worse. Not traced; the one-extra-term check is the first suspect.
 - Bg uses more terms (extra roots 2.82 against 2.40).
