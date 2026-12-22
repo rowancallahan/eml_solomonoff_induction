@@ -381,6 +381,15 @@ Totals over the 26: found now 12, an equivalent form 1 (found*), nearly 1, searc
 
 Check of that observation (coordinator: c65240f stores a state with prior 0 in adopt() after the deadline): the answer's stored price, recovered as the truth's lprior minus the stored difference, is exactly 0 in 4 of the 26 runs, all at the full budget: test_18 clean, bacres2 clean (counted found), III.14.14 at 1 %, barmag1 at 1 %. So three of the six "prior" verdicts are this bug, not the prior; I.39.22 is not (stored price -50.6). The 15 runs that reached the budget (100 reference s or more) are to be rerun once the fix is pushed; the search misses do not depend on it (their answers carry a price).
 
+Rerun of all 26 with the fix (c65240f + the one line of 1f2ca96: the placeholder returned past the deadline carries its prior; `results/speed/srb_operon_only_merged_c65240f_pricefix.jsonl`). 20 of 26 answers are unchanged. Corrected split:
+| | found | equivalent form | nearly | search | prior |
+|---|---|---|---|---|---|
+| clean (12) | 6 | 0 | 0 | 4 | 2 |
+| 1 % noise (14) | 4 | 2 | 1 | 5 | 2 |
+Changed: test_18 clean prior -> search (+83.3: evidence +41.4, price +41.9; right first root, wrong second, r2 .99974); bacres2 clean found -> prior (-0.8: `cube(inv(x1)) + div(x2, x1)`, r2 .99999; its first-pass win was by the missing price); III.14.14 at 1 % prior -> equivalent form (the law as x1 exp((x3 / x5) / (x4 / x2)) + x1, same evidence, r2 1.00000); barmag1 at 1 % prior -> search (+30.1: evidence +16.9, price +13.2); I.39.22 at 1 % stays prior but closer (-3.4: evidence -22.5, price +19.1; lognormal chosen, answer `mul(mul(add(div(x1, x3), c*exp(div(x3, x4))), x2), x4)`).
+Search misses now 9: the six with a sin / cos factor in one product or ratio (unchanged: I.50.26 x 2, shearflow1 x 2, I.30.3, test_1), barmag1 (sin x and sin(x - y)), test_18 clean, predprey1 at 1 %. Prior misses now 4: bacres1, bacres2 x 2 (the truth x y / (c + x^2) is 8.9 nats dearer than y / (c + x) and fits only .6 to 1.4 nats better on this range), I.39.22. The price observation above was the bug: no answer carries a price of 0 any more.
+(The paragraph below was written on the first pass; with the fix the counts are 6 of 13 for the main cause, unchanged, and 3 of 13 for price.)
+
 One cause for most: of the 13 still missed, 6 are the search not reaching a single product / ratio that contains a trigonometric factor (gaps of 100-1300 nats, so it is not a close call and not the prior); the second cause, 5 of 13, is the price of the true form against a cheaper near-equivalent.
 
 ## 7. Future work (measured, not done)
