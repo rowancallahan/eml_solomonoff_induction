@@ -379,7 +379,7 @@ The declared pick takes the noise sd from the best front member. That member ove
 | srbench0 | 33 | 40 (5:12, p 0.14, level) | 26 (13:6, p 0.17, level) | level |
 | srbench1 | 28 | 40 (2:14, p 0.0042, behind) | 22 (11:5, p 0.21, level) | behind |
 
-The default pick is better on wide, random and linreg (on linreg's 20 rows with N = 50: 5 against 0), worse or much worse elsewhere. No verdict of `combined` changes. The rule covers the right answers; errors of the default pick are not scored yet.
+The default pick is better on wide, random and linreg (on linreg's 20 rows with N = 50: 5 against 0), worse or much worse elsewhere. No suite verdict of `combined` changes, in right answers or in errors; two subgroups of random do (sparse_lin, and p >= 50 with N = 50): ahead of the declared pick only, so "level". The rule covers right answers and both errors.
 
 ## Rule for the next column, fixed before its run
 Decided by the coordinating session, committed here before the first row exists:
@@ -479,7 +479,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | linreg | combined | operon | ahead (34:1, p 0) | ahead (-0.092 [-0.17, -0.01]) | ahead (-0.19 [-0.3, -0.08]) |
 | linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.27, -0.077]) | ahead (-0.23 [-0.35, -0.12]) |
 | linreg | combined | pysr_pick | ahead (31:4, p 0) | ahead (-0.13 [-0.21, -0.038]) | ahead (-0.22 [-0.34, -0.11]) |
-| linreg | combined | sissopp | ahead (37:0, p 0) | - | - |
+| linreg | combined | sissopp | ahead (37:0, p 0) | ahead (-0.3 [-0.4, -0.21]) | ahead (-0.43 [-0.54, -0.32]) |
 | linreg | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
 | linreg | v2_new | bms | ahead (51:0, p 0) | - | - |
 | linreg | v2_new | operon | ahead (34:1, p 0) | - | - |
@@ -523,13 +523,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | poisson | combined | operon | level (7:4, p 0.66) | ahead (-0.047 [-0.073, -0.017]) | level (-0.14 [-0.41, 0.08]) |
 | poisson | combined | pysr | ahead (20:0, p 0.016) | ahead (-0.3 [-0.32, -0.27]) | ahead (-0.26 [-0.51, -0.034]) |
 | poisson | combined | pysr_pick | ahead (13:0, p 0.016) | level (-0.019 [-0.043, 0.0061]) | level (-0.12 [-0.38, 0.13]) |
-| poisson | combined | sissopp | ahead (18:0, p 0.016) | ahead (-0.22 [-0.5, -0.027]) | ahead (-0.27 [-0.44, -0.11]) |
+| poisson | combined | sissopp | ahead (18:0, p 0.016) | ahead (-0.037 [-0.06, -0.015]) | level (-0.15 [-0.36, 0.036]) |
 | poisson | combined | v2_new | level (1:0, p 1) | level (-0.0057 [-0.016, 0]) | level (-0.02 [-0.06, 0]) |
 | poisson | v2_new | bms | level (10:1, p 0.12) | ahead (-0.034 [-0.053, -0.011]) | level (-0.091 [-0.27, 0.11]) |
 | poisson | v2_new | operon | level (7:5, p 0.84) | ahead (-0.041 [-0.072, -0.001]) | level (-0.12 [-0.41, 0.13]) |
 | poisson | v2_new | pysr | ahead (19:0, p 0.031) | ahead (-0.29 [-0.32, -0.26]) | level (-0.24 [-0.5, 0.019]) |
 | poisson | v2_new | pysr_pick | ahead (12:0, p 0.031) | level (-0.014 [-0.041, 0.015]) | level (-0.1 [-0.38, 0.18]) |
-| poisson | v2_new | sissopp | ahead (17:0, p 0.031) | ahead (-0.22 [-0.48, -0.027]) | ahead (-0.25 [-0.44, -0.084]) |
+| poisson | v2_new | sissopp | ahead (17:0, p 0.031) | ahead (-0.031 [-0.059, -0.0025]) | level (-0.13 [-0.36, 0.09]) |
 | random | combined | bms | ahead (29:7, p 0.00031) | ahead (-0.075 [-0.12, -0.04]) | ahead (-0.15 [-0.23, -0.081]) |
 | random:law | combined | bms | level (4:1, p 0.38) | ahead (-0.01 [-0.019, -0.0029]) | level (-0.026 [-0.19, 0.15]) |
 | random:lin_odd | combined | bms | level (3:0, p 0.25) | ahead (-0.14 [-0.22, -0.071]) | ahead (-0.3 [-0.48, -0.13]) |
@@ -548,7 +548,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:mult_log | combined | operon | ahead (10:0, p 0.0019) | level (-0.078 [-0.21, 0.0079]) | level (0.014 [-0.16, 0.19]) |
 | random:periodic | combined | operon | level (7:1, p 0.07) | level (-0.0056 [-0.013, 0.00023]) | level (-0.05 [-0.21, 0.072]) |
 | random:rational | combined | operon | level (2:0, p 0.5) | level (-0.00052 [-0.0015, 0.00018]) | level (-0.0041 [-0.014, 0.0043]) |
-| random:sparse_lin | combined | operon | level (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
+| random:sparse_lin | combined | operon | level (7:0, p 0.016) | level (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
 | random:linear | combined | operon | level (8:2, p 0.11) | level (-0.0046 [-0.018, 0.012]) | ahead (-0.093 [-0.19, -0.016]) |
 | random:p>=50 | combined | operon | ahead (14:1, p 0.00098) | ahead (-0.037 [-0.092, -0.0024]) | level (-0.046 [-0.14, 0.042]) |
 | random:p>=50,N=50 | combined | operon | level (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
@@ -578,18 +578,18 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | combined | pysr_pick | level (4:0, p 0.12) | level (-0.001 [-0.024, 0.03]) | ahead (-0.13 [-0.33, -0.0096]) |
 | random:p>=50,N=200 | combined | pysr_pick | ahead (10:0, p 0.0019) | ahead (-0.026 [-0.049, -0.0077]) | ahead (-0.24 [-0.43, -0.068]) |
 | random:p>=50,N=1000 | combined | pysr_pick | level (2:0, p 0.5) | ahead (-0.025 [-0.072, -0.00021]) | level (0.035 [-0.0029, 0.11]) |
-| random | combined | sissopp | ahead (39:3, p 0) | ahead (-0.42 [-0.52, -0.33]) | ahead (-0.44 [-0.54, -0.35]) |
+| random | combined | sissopp | ahead (39:3, p 0) | ahead (-0.011 [-0.022, -0.0027]) | ahead (-0.078 [-0.13, -0.025]) |
 | random:law | combined | sissopp | level (6:2, p 0.29) | level (0.00037 [-0.0044, 0.0058]) | level (0.044 [-0.029, 0.17]) |
-| random:lin_odd | combined | sissopp | level (3:1, p 0.62) | ahead (-0.52 [-0.76, -0.28]) | ahead (-0.61 [-0.84, -0.38]) |
-| random:mult_log | combined | sissopp | ahead (10:0, p 0.0019) | ahead (-0.46 [-0.7, -0.23]) | ahead (-0.38 [-0.61, -0.18]) |
-| random:periodic | combined | sissopp | ahead (11:0, p 0.00098) | ahead (-0.3 [-0.53, -0.12]) | ahead (-0.43 [-0.64, -0.23]) |
-| random:rational | combined | sissopp | level (2:0, p 0.5) | ahead (-0.65 [-0.88, -0.41]) | ahead (-0.65 [-0.88, -0.41]) |
-| random:sparse_lin | combined | sissopp | ahead (7:0, p 0.016) | ahead (-0.59 [-0.82, -0.35]) | ahead (-0.6 [-0.82, -0.37]) |
-| random:linear | combined | sissopp | ahead (10:1, p 0.012) | ahead (-0.55 [-0.73, -0.38]) | ahead (-0.61 [-0.76, -0.45]) |
-| random:p>=50 | combined | sissopp | ahead (19:0, p 0) | ahead (-0.99 [-1, -0.99]) | ahead (-0.95 [-0.99, -0.89]) |
-| random:p>=50,N=50 | combined | sissopp | level (4:0, p 0.12) | ahead (-0.98 [-1, -0.95]) | ahead (-0.87 [-1, -0.65]) |
-| random:p>=50,N=200 | combined | sissopp | ahead (10:0, p 0.0019) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
-| random:p>=50,N=1000 | combined | sissopp | level (5:0, p 0.062) | ahead (-1 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
+| random:lin_odd | combined | sissopp | level (3:1, p 0.62) | level (-0.022 [-0.054, 0.0086]) | ahead (-0.14 [-0.3, -0.0081]) |
+| random:mult_log | combined | sissopp | ahead (10:0, p 0.0019) | level (-0.025 [-0.076, 0.01]) | level (0.02 [-0.1, 0.17]) |
+| random:periodic | combined | sissopp | ahead (11:0, p 0.00098) | ahead (-0.012 [-0.023, -0.0031]) | ahead (-0.32 [-0.51, -0.14]) |
+| random:rational | combined | sissopp | level (2:0, p 0.5) | level (-0.00078 [-0.0021, 6.4e-05]) | level (-0.014 [-0.036, 0.0018]) |
+| random:sparse_lin | combined | sissopp | ahead (7:0, p 0.016) | ahead (-0.0077 [-0.014, -0.0026]) | ahead (-0.062 [-0.12, -0.013]) |
+| random:linear | combined | sissopp | ahead (10:1, p 0.012) | level (-0.015 [-0.031, 3.8e-05]) | ahead (-0.1 [-0.19, -0.031]) |
+| random:p>=50 | combined | sissopp | ahead (19:0, p 0) | ahead (-0.026 [-0.048, -0.008]) | ahead (-0.091 [-0.18, -0.0038]) |
+| random:p>=50,N=50 | combined | sissopp | level (4:0, p 0.12) | level (-0.0076 [-0.034, 0.022]) | level (-0.084 [-0.39, 0.23]) |
+| random:p>=50,N=200 | combined | sissopp | ahead (10:0, p 0.0019) | ahead (-0.041 [-0.086, -0.0088]) | ahead (-0.16 [-0.29, -0.052]) |
+| random:p>=50,N=1000 | combined | sissopp | level (5:0, p 0.062) | ahead (-0.017 [-0.042, -0.0022]) | level (-0.012 [-0.083, 0.082]) |
 | random | combined | v2_new | level (4:0, p 0.12) | level (-0.0074 [-0.03, 0.0084]) | level (0.0085 [-0.019, 0.039]) |
 | random:law | combined | v2_new | level (2:0, p 0.5) | level (-0.00071 [-0.0021, 0.00022]) | level (0.058 [-0.0033, 0.18]) |
 | random:lin_odd | combined | v2_new | level (2:0, p 0.5) | level (-0.043 [-0.18, 0.052]) | level (-0.0061 [-0.16, 0.14]) |
@@ -620,7 +620,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:mult_log | v2_new | operon | ahead (10:0, p 0.0019) | level (-0.078 [-0.21, 0.0073]) | level (0.014 [-0.16, 0.19]) |
 | random:periodic | v2_new | operon | level (7:1, p 0.07) | level (-0.0056 [-0.013, 0.0003]) | level (-0.05 [-0.2, 0.074]) |
 | random:rational | v2_new | operon | level (2:0, p 0.5) | level (-0.00052 [-0.0015, 0.00018]) | level (-0.0041 [-0.014, 0.0043]) |
-| random:sparse_lin | v2_new | operon | level (7:0, p 0.016) | ahead (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
+| random:sparse_lin | v2_new | operon | level (7:0, p 0.016) | level (-0.015 [-0.031, -0.0033]) | ahead (-0.12 [-0.27, -0.013]) |
 | random:linear | v2_new | operon | level (8:4, p 0.39) | level (0.017 [-0.021, 0.082]) | level (-0.09 [-0.21, 0.023]) |
 | random:p>=50 | v2_new | operon | ahead (14:3, p 0.013) | ahead (-0.036 [-0.09, -0.0011]) | level (-0.046 [-0.14, 0.042]) |
 | random:p>=50,N=50 | v2_new | operon | level (6:0, p 0.031) | level (-0.019 [-0.053, 0.017]) | level (-0.11 [-0.43, 0.22]) |
@@ -650,18 +650,18 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | v2_new | pysr_pick | level (4:0, p 0.12) | level (-0.001 [-0.024, 0.03]) | ahead (-0.13 [-0.32, -0.01]) |
 | random:p>=50,N=200 | v2_new | pysr_pick | ahead (10:0, p 0.0019) | ahead (-0.025 [-0.048, -0.0066]) | ahead (-0.24 [-0.43, -0.072]) |
 | random:p>=50,N=1000 | v2_new | pysr_pick | level (2:2, p 1) | level (-0.022 [-0.071, 0.0053]) | level (0.036 [-0.0026, 0.11]) |
-| random | v2_new | sissopp | ahead (36:4, p 0) | ahead (-0.41 [-0.51, -0.31]) | ahead (-0.45 [-0.54, -0.35]) |
+| random | v2_new | sissopp | ahead (36:4, p 0) | level (-0.0037 [-0.02, 0.019]) | ahead (-0.087 [-0.14, -0.037]) |
 | random:law | v2_new | sissopp | level (5:3, p 0.73) | level (0.0011 [-0.0044, 0.0081]) | ahead (-0.014 [-0.03, -0.002]) |
-| random:lin_odd | v2_new | sissopp | level (1:1, p 1) | ahead (-0.48 [-0.76, -0.19]) | ahead (-0.61 [-0.83, -0.38]) |
-| random:mult_log | v2_new | sissopp | ahead (10:0, p 0.0019) | ahead (-0.46 [-0.7, -0.23]) | ahead (-0.38 [-0.61, -0.18]) |
-| random:periodic | v2_new | sissopp | ahead (11:0, p 0.00098) | ahead (-0.3 [-0.53, -0.12]) | ahead (-0.43 [-0.64, -0.23]) |
-| random:rational | v2_new | sissopp | level (2:0, p 0.5) | ahead (-0.65 [-0.88, -0.41]) | ahead (-0.65 [-0.88, -0.41]) |
-| random:sparse_lin | v2_new | sissopp | ahead (7:0, p 0.016) | ahead (-0.59 [-0.82, -0.35]) | ahead (-0.6 [-0.82, -0.37]) |
-| random:linear | v2_new | sissopp | ahead (8:1, p 0.039) | ahead (-0.53 [-0.71, -0.35]) | ahead (-0.6 [-0.76, -0.45]) |
-| random:p>=50 | v2_new | sissopp | ahead (17:0, p 2e-05) | ahead (-0.99 [-1, -0.98]) | ahead (-0.95 [-0.99, -0.89]) |
-| random:p>=50,N=50 | v2_new | sissopp | level (4:0, p 0.12) | ahead (-0.98 [-1, -0.95]) | ahead (-0.87 [-1, -0.65]) |
-| random:p>=50,N=200 | v2_new | sissopp | ahead (10:0, p 0.0019) | ahead (-1 [-1, -0.99]) | ahead (-0.97 [-1, -0.93]) |
-| random:p>=50,N=1000 | v2_new | sissopp | level (3:0, p 0.25) | ahead (-0.99 [-1, -0.99]) | ahead (-0.96 [-1, -0.88]) |
+| random:lin_odd | v2_new | sissopp | level (1:1, p 1) | level (0.021 [-0.058, 0.15]) | ahead (-0.13 [-0.29, -0.0095]) |
+| random:mult_log | v2_new | sissopp | ahead (10:0, p 0.0019) | level (-0.024 [-0.072, 0.01]) | level (0.02 [-0.1, 0.17]) |
+| random:periodic | v2_new | sissopp | ahead (11:0, p 0.00098) | ahead (-0.012 [-0.023, -0.0031]) | ahead (-0.32 [-0.51, -0.14]) |
+| random:rational | v2_new | sissopp | level (2:0, p 0.5) | level (-0.00078 [-0.0021, 7e-05]) | level (-0.014 [-0.035, 0.0019]) |
+| random:sparse_lin | v2_new | sissopp | ahead (7:0, p 0.016) | ahead (-0.0077 [-0.014, -0.0026]) | ahead (-0.062 [-0.12, -0.013]) |
+| random:linear | v2_new | sissopp | ahead (8:1, p 0.039) | level (0.0067 [-0.034, 0.07]) | ahead (-0.097 [-0.18, -0.029]) |
+| random:p>=50 | v2_new | sissopp | ahead (17:0, p 2e-05) | ahead (-0.024 [-0.046, -0.0074]) | ahead (-0.091 [-0.18, -0.0046]) |
+| random:p>=50,N=50 | v2_new | sissopp | level (4:0, p 0.12) | level (-0.0076 [-0.034, 0.022]) | level (-0.084 [-0.38, 0.22]) |
+| random:p>=50,N=200 | v2_new | sissopp | ahead (10:0, p 0.0019) | ahead (-0.04 [-0.084, -0.0079]) | ahead (-0.16 [-0.29, -0.05]) |
+| random:p>=50,N=1000 | v2_new | sissopp | level (3:0, p 0.25) | ahead (-0.015 [-0.034, -0.0022]) | level (-0.012 [-0.081, 0.084]) |
 | srbench0 | combined | bms | ahead (12:2, p 0.013) | ahead (-0.042 [-0.071, -0.018]) | level (-0.11 [-0.23, 0.0039]) |
 | srbench0 | combined | operon | level (5:12, p 0.14) | behind (0.0013 [0.00028, 0.0026]) | level (0.056 [-0.018, 0.13]) |
 | srbench0 | combined | pysr | level (5:9, p 0.42) | level (0.001 [-5.9e-05, 0.0024]) | behind (0.065 [0.0057, 0.14]) |
@@ -677,7 +677,7 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench1 | combined | operon | behind (2:14, p 0.0042) | level (0.00088 [-0.00036, 0.0024]) | level (0.05 [-0.0056, 0.11]) |
 | srbench1 | combined | pysr | level (5:7, p 0.77) | level (0.00056 [-0.00064, 0.0021]) | level (0.022 [-0.035, 0.088]) |
 | srbench1 | combined | pysr_pick | level (5:8, p 0.58) | level (-0.018 [-0.056, 0.0018]) | level (0.017 [-0.046, 0.085]) |
-| srbench1 | combined | sissopp | ahead (14:1, p 0.00098) | - | - |
+| srbench1 | combined | sissopp | ahead (14:1, p 0.00098) | ahead (-0.041 [-0.074, -0.016]) | level (-0.069 [-0.14, 0.0054]) |
 | srbench1 | v2_new_600 | bms_600 | level (7:4, p 0.55) | - | - |
 | srbench1 | v2_new_600 | operon_600 | behind (2:12, p 0.013) | - | - |
 | srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
