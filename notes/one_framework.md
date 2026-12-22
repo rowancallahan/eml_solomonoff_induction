@@ -10,9 +10,21 @@ Arms: A = speed 0de6748, L = core-linear unchanged, B = shape code (one price). 
 - **Reporting:** the MAP subset without its dense part is misleading (B .061 instead of .013); the joint MAP of (subset, dense) is used.
 - **Noise budget** (budget_check.py): right by margin < 0: 7 of 67, 0-10: 3 of 13, 10-100: 11 of 44, 100-300: 23 of 40, > 300: 36 of 57. A version from fitted quantities only was too weak and was removed.
 
+## For the owner: this REPLACES the number prior, for every graph
+Today every coefficient has Zellner's prior with g = N, one fixed scale. The proposal replaces it in every graph, also in those with no linear part; it does not add an option. The new prior is b ~ N(0, tau sigma^2) on standardised columns, tau averaged over a fixed grid.
+- **Why:** with g = N the evidence saturates once N x (residual share of the variance) falls below about 1, so very good fits are hardly told apart; and the linear part already used the other prior, so one equation had two scores.
+- **Correlated columns:** g = N shrinks along the data, so large opposite coefficients on two near copies cost nothing extra and only the number of terms counts; the new prior is the same in every direction, so such pairs are penalised, and a second near copy with a modest coefficient costs less than an independent term.
+- Every stored log score changes; old and new scores must not be compared.
+
+## Fresh test, fixed before any result of Ag / Bg was seen
+- The 100 development sets only decide "goes on or stops" (Ag or Bg at least as good as A in right answers and in mean mse). The mismatch was found on them, so they are not evidence.
+- If an arm passes: at least 100 new sets, seeds from 781,000, the same mixture of suites as the 100; A rerun next to the new arms at the same load, nothing else running; same limit (120 reference seconds, max_gb 3.5).
+- Pass mark: right answers not lower than A AND mean relative squared error (capped at 1, no answer = 1) not higher than A. Intervals are reported, but the mark is on the point values.
+- Reported separately: the high-SNR part = sets where N x (residual variance of the refitted truth / variance of y) < 1, computed from the data and the truth, not from any arm's answer.
+
 ## One scale rule (linear.slab), arms Ag = A + rule, Bg = B + rule + dense term as size k = p (mass 1 / (p + 1)^2, the rest for the few-term sets)
 b ~ N(0, tau s2 I) on standardised roots, tau averaged over the same grid for every graph. Averaging Zellner's g over the grid was close but not equal to the linear part (176.4 against 175.8), so graphs take the linear part's own prior.
 - Same linear equation, same score: asserted in graph_eml.fast and check_shape.py scale (worst difference 1e-10; also = the multivariate t density).
-- Not linear in the mean (exp output, Poisson, plain output with lognormal noise): the same formula on the tangent at the one mode. exp output against numerical integration: within .02 nats in 4 cases (N 50-300). Poisson and lognormal-plain use the same code but were not integrated numerically.
+- Not linear in the mean (exp output, Poisson, plain output with lognormal noise): the same formula on the tangent at the one mode. exp output against numerical integration: within .02 nats in 4 cases (N 50-300). Lognormal noise with plain output, Poisson plain and Poisson exp: within .05 nats in 5 cases (check_shape.py scale).
 - A constant inside a tree still costs 1/2 log(1 + N), at every scale.
 - Families among the 100 development answers of A: linear in the mean 69, inner constants only 18, exp output 8, plain output with lognormal noise 4, Poisson 2 (102 rows, two data sets beyond the 100).
