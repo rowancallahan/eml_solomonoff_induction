@@ -1,4 +1,5 @@
 # Plan: the search of `synthesis` + the model of `one-framework` (Bg)
+**Not carried out: Bg failed its fresh mark.**
 
 Only if both fresh tests pass. Nothing is merged yet. Both branches start from speed 0de6748; one-framework still has one file (`graph_eml.py`), synthesis has the split `model.py` + `infer.py`. So: take synthesis as the base and carry the model over by hand; a `git merge` would conflict on the whole file.
 

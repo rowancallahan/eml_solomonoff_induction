@@ -88,6 +88,9 @@ The budget was longer than stated: the host factor was timed with the code of 39
 Three quarters of the drop in error come from 7 count data sets that are over-dispersed (negative binomial, fitted as Poisson); in 5 of them the new answer has the lower score, so that part is luck, not search. Without these 7: MSE .062 -> .057 (-8%), nearly all from one draw (751111). 60 long products (755,000+, before the bug fix): right 20 -> 30 (+13 -3).
 
 # Part 3: two prior candidates for linear equations, frozen test: BOTH FAILED their marks
+**Status: 54e92d5 (B) and 8081ba6 (C): TESTED, NOT ADOPTED.** Also superseded: 917d6b4, f8b04d6, aad1952, 6e17296 (earlier forms). The default model stays v2 + finiteness (A, 7c38c2b); no further round. The code on this branch is A's again; B and C remain reachable by hash.
+The peel fix e4542bd (part 2) is accepted and merged on search-additive as its own commit.
+
 `bench_final.py` (groups, seeds 761,000-768,035 and marks committed before the first run), 344 draws, 7 hosts, no row read before all were in, 0 failed runs. A = search-additive 7c38c2b; B = A + every input at once as one extra state (54e92d5, same run as A); C = B + a size prior for the linear part of every equation (8081ba6, own run). Full tables: `results/final_report.txt`.
 
 | mark, against A | B | C |

@@ -9,12 +9,12 @@
   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
 Model(X, y, noise).score(top, trees).lp = log p(y | G, noise) + log p(G).  The search over graphs is infer.py."""
 import numpy as np; from math import log, lgamma; from fractions import Fraction
-from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln, logsumexp
+from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln
 np.seterr(all="ignore"); LN2, INF = log(2), np.inf
 BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
-COMM, RANK, RHO = ("add", "mul"), 1e-5, (.1, .3, 1., 3., 10., 30.)
+COMM, RANK = ("add", "mul"), 1e-5
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
@@ -117,19 +117,8 @@ class Model:
         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
-    def dense(s):
-        """Every input at once (normal noise): y = a + Z b + e, b ~ N(0, lam s2 I) on the standardised inputs; a, b, s2 integrated out, lam averaged over a grid of signal / noise ratios, at most 1 (unit information, as g = N: without that limit a linear equation in few inputs would score up to 1,000 nats more here than as a graph). The size prior's mass of k = p, 1 / (p + 1)^2.
-        -> a State with every input as a root and the posterior mean coefficients"""
-        mu, sd = s.X.mean(0), s.X.std(0); sd = np.where(sd > 0, sd, 1.); Z, t = (s.X - mu) / sd, s.y - s.y.mean(); d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); lam = np.minimum(np.array(RHO) * (s.N - 1) / d.sum(), 1.); w = 1 / (1 + lam[:, None] * d); q = Q.T @ t
-        l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz); u = np.exp(l - logsumexp(l)) * lam; b = Z.T @ (Q @ (u @ w * q)) / sd
-        return State(0, tuple(("x", j) for j in range(s.p)), s.c0 + logsumexp(l) - log(len(lam)), -LN2 * (1 + np.log2(1.25)) - 2 * log(s.p + 1) - np.log1p(2 ** -(1 + LZ)), np.r_[s.y.mean() - mu @ b, b])
-    def pk(s, top, n, l):  # log prior of an equation = a linear part with l plain inputs + n non-linear roots, up to the roots' code. n = 0: every input (1 / (p + 1)^2, top 0 only; dense) or a size l ~ 1 / ((l + 1)(l + 2)).
-        # n > 0: a linear part is one more root, l ~ 2 / (l (l + 1)), so that one plain term costs what a leaf root costs in the code. Then which l inputs, uniformly.
-        n, l = np.asarray(n), np.asarray(l); L = np.clip(l, 0, s.p); C = gammaln(s.p + 1) - gammaln(L + 1.) - gammaln(s.p - L + 1.); one = (n > 0) & (L > 0); K = n + one
-        a = np.where(n == 0, log((s.p + 2) / (s.p + 1)) - np.log((L + 1.) * (L + 2.)) - C + (0 if top else np.log1p(-(s.p + 1.) ** -2)), np.where(one, -LN2 * (1 + LZ) + np.log(2 / np.maximum(L * (L + 1.), 1)) - C, 0.))
-        return np.where((l <= s.p) & (n >= 0) & (l >= 0), a + gammaln(K + 1.) - LN2 * (K + 1 + 2 * top + np.log2(1.25)) - np.log1p(2 ** -(1 + LZ)), -INF)  # last term: the sum over all equations is at most 1 + 2^-(1 + LZ)
-    def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat); top: 4/5 and 1/5
-        O = [e for e in trees if e[0] != "x"]; return float(s.pk(top, len(O), len(trees) - len(O))) - sum(lgamma(O.count(e) + 1) for e in set(O)) - LN2 * bits(O, s.p)
+    def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]

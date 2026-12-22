@@ -1,4 +1,4 @@
-"""Frozen test, three arms (B and C: prior changes, not approved). Groups, seeds and marks fixed before the first run; report below.
+"""Frozen test, three arms. RESULT: B and C tested, NOT ADOPTED (notes/synthesis.md, part 3). (B and C: prior changes.) Groups, seeds and marks fixed before the first run; report below.
   A  the merged version      B  A + every input at once as one extra state (Model.dense)      C  B + a size prior for the linear part of every equation (Model.pk): a size, then uniformly which inputs; non-linear roots pay their code
   (C was changed before any run of this test: its first version, aad1952, priced only purely linear equations by size and lost 4 of 31 non-linear roots beside linear terms on 36 development sets)
   few    761,000+ (48)  linear, 1-5 terms              many  762,000+ (40)  linear, 10-40 terms            dense 763,000+ (32)  linear, every input counts
