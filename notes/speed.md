@@ -233,6 +233,25 @@ p > n (`tools_speed/big_p.py`, c1678ad, max_gb 6, `results/speed/bigp/`): no fai
 | 1 + x4 - x8 + 1.5 exp(.8 x12), n 200, p 500 | right terms | .0033 | .065 |
 | same, p 1000 | right terms | .0068 | .090 |
 
+## 9d. SRBench-54 clean at 600 s reference, combined version (search-additive d0c08b9)
+
+Budget .92 x 600 x 1.37 s, 8 GB, 4 at a time; rows with full equations: `results/speed/srb54_combined_d0c08b9_ref600.jsonl`. Solved = symbolic match and r2_clean > .9999.
+v2 31 of 54 (PySR 600 s: 39); both 28; v2 only 3 (III.10.19, I.6.2b, barmag1); PySR only 11. No run without an answer, none non-finite; R2 > .999: 46; median 93 reference s, longest 552, 4 runs over 500 s; peak RSS 2.4 GB.
+PySR solves, v2 does not:
+| problem | v2 after (ref s) | r2 | cause |
+|---|---|---|---|
+| II.6.15b sin cos / r^3 | 459 | .940 | search: K = 14 junk terms, the one product term not found |
+| I.12.11 q (Ef + B v sin) | 276 | .993 | search: K = 21, stops on its own |
+| I.44.4 n kb T ln(V2 / V1) | 181 | .972 | search: has ln(x4 / x5) times single inputs, not the 4-way product |
+| I.50.26 x1 (cos + a cos^2) | 376 | .989 | search: K = 12 |
+| test_18 | 552 | .986 | search, and the only one of these near the time limit |
+| I.24.6 m x^2 (w^2 + w0^2) / 4 | 208 | .99999 | form: log link with sq(x3 / x2) in place of ln(1 + (x3 / x2)^2), close but not equal |
+| I.30.3 sin^2(n t / 2) / sin^2(t / 2) | 299 | 1.000000 | fit is exact up to r2 = 1; (1 - cos(n t)) / (c - cos t) with a free c ~ 1: constant not snapped, symbolic check fails |
+| bacres1, bacres2 x y / (.5 x^2 + 1) | 12, 37 | .99998, .99996 | prior / score: div(x2, c + x1) is shorter and nearly as good on this range; stops in 12-37 s |
+| predprey1 | 58 | .9996 | search: seed-dependent (6 of 10 chain seeds solve it) |
+| shearflow1 cos x cot y | 41 | .9996 | grammar: no tan / cot; needs div(cos, sin) inside a product |
+Only test_18 is limited by time; the others stop on their own with the wrong structure.
+
 ## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
