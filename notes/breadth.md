@@ -72,3 +72,14 @@ Branch `breadth` (from speed 0de6748). This file and `breadth_eqs.py` were commi
 | multiplicative noise (lognormal) | M2_darcy | `x1*x2*x3**2/(2*9.81*x4)` | 4 of 4 | lognormal | White ch. 6: Darcy-Weisbach h = f L v^2 / (2 g D) |
 | multiplicative noise (lognormal) | M3_growth | `x1*exp(0.3*x2)` | 2 of 2 | lognormal | Murray, Mathematical Biology, ch. 1: N = N0 exp(r t) (*r) |
 | multiplicative noise (lognormal) | M4_poiseuille | `pi*x1*x2**4/(8*x3*x4)` | 4 of 4 | lognormal | White ch. 6: Q = pi dp r^4 / (8 mu L) |
+
+## Decisions added before the first fit (coordinator)
+1. Noise family: our method is NOT told it; it uses bench_unified.fit's own choice (Normal vs LogNormal by evidence when y > 0; it never picks Poisson by itself). `v2_told` (told normal / poisson / lognormal)
+   is a side column. PySR gets its Poisson loss on class 11 as in audit_pysr_poisson.py, as a side column (`pysr_pois`) next to the default. On class 12 every method fits y as it is.
+2. Recovery rule: audit/audit_cells.py, audit/audit_common.py, notes/grid_audit.md on origin/grid-audit (014e45d). Three disjoint columns right / nearly / right_form; right is the main number.
+3. Expressibility check first (`python breadth_run.py express`, truth graphs in breadth_truth.py, no search). An equation a method cannot express stays in and counts as a miss.
+   Result for ours: all 48 truths are expressible (refit to the noiseless f, max rel. error < 1e-6): results/breadth_express.jsonl.
+4. Budget: 120 reference-host seconds first for all 96, 600 s later.
+5. Runner: `python breadth_run.py <method> <seconds>`, resumable, rows results/breadth_<method>_<seconds>.jsonl.
+6. Sources are cited from memory, not page-checked: any write-up must say "textbook forms" until someone checks them.
+These results are a measurement, not a development set: the method is not changed on their basis.

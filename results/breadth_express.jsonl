@@ -1,0 +1,48 @@
+{"id": "P1_coulomb", "cls": "products and ratios", "expressible": true, "maxerr": 8.639693058543925e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "P2_ideal_gas", "cls": "products and ratios", "expressible": true, "maxerr": 2.2624731589263616e-15, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "P3_joule", "cls": "products and ratios", "expressible": true, "maxerr": 5.46264919593658e-16, "top": 1, "graph": "ln(x1) + ln(x2)", "roots": 2, "constants": 0}
+{"id": "P4_reynolds", "cls": "products and ratios", "expressible": true, "maxerr": 3.26268421396393e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3) + ln(x4)", "roots": 4, "constants": 0}
+{"id": "Q1_kinematics", "cls": "low polynomials", "expressible": true, "maxerr": 9.78504365403976e-16, "top": 0, "graph": "mul(x1, x2) + mul(x3, sq(x2))", "roots": 2, "constants": 0}
+{"id": "Q2_virial", "cls": "low polynomials", "expressible": true, "maxerr": 2.020425461951501e-16, "top": 0, "graph": "x1 + sq(x1)", "roots": 2, "constants": 0}
+{"id": "Q3_mech_energy", "cls": "low polynomials", "expressible": true, "maxerr": 2.741999742932823e-16, "top": 0, "graph": "mul(x1, sq(x2)) + mul(x1, x3)", "roots": 2, "constants": 0}
+{"id": "Q4_bernoulli", "cls": "low polynomials", "expressible": true, "maxerr": 7.205708017284218e-16, "top": 0, "graph": "x1 + mul(x2, sq(x3)) + mul(x2, x4)", "roots": 3, "constants": 0}
+{"id": "R1_kleiber", "cls": "real exponents", "expressible": true, "maxerr": 7.784881882088684e-16, "top": 1, "graph": "ln(x1)", "roots": 1, "constants": 0}
+{"id": "R2_manning", "cls": "real exponents", "expressible": true, "maxerr": 3.8994494531781616e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "R3_adiabatic", "cls": "real exponents", "expressible": true, "maxerr": 3.3132456742672833e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "R4_cobb_douglas", "cls": "real exponents", "expressible": true, "maxerr": 4.486478840414038e-16, "top": 1, "graph": "ln(x1) + ln(x2)", "roots": 2, "constants": 0}
+{"id": "E1_decay", "cls": "exponentials and logs", "expressible": true, "maxerr": 1.5332659220879325e-16, "top": 1, "graph": "ln(x1) + x2", "roots": 2, "constants": 0}
+{"id": "E2_cooling", "cls": "exponentials and logs", "expressible": true, "maxerr": 0.0, "top": 0, "graph": "x1 + mul(sub(x2, x1), exp(c*x3))", "roots": 2, "constants": 1}
+{"id": "E3_rocket", "cls": "exponentials and logs", "expressible": true, "maxerr": 3.196979227166381e-16, "top": 0, "graph": "mul(x1, ln(div(x2, x3)))", "roots": 1, "constants": 0}
+{"id": "E4_henderson", "cls": "exponentials and logs", "expressible": true, "maxerr": 4.625011518251757e-16, "top": 0, "graph": "x1 + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "S1_shm", "cls": "periodic", "expressible": true, "maxerr": 9.32632690079885e-18, "top": 0, "graph": "mul(x1, cos((c + c*x2)))", "roots": 1, "constants": 2}
+{"id": "S2_range", "cls": "periodic", "expressible": true, "maxerr": 1.7652599119964014e-16, "top": 0, "graph": "mul(sq(x1), sin(c*x2))", "roots": 1, "constants": 1}
+{"id": "S3_damped", "cls": "periodic", "expressible": true, "maxerr": 5.0428187369921015e-18, "top": 0, "graph": "mul(mul(x1, exp(c*x2)), cos(c*x2))", "roots": 1, "constants": 2}
+{"id": "S4_malus", "cls": "periodic", "expressible": true, "maxerr": 3.0170561778474336e-16, "top": 0, "graph": "mul(x1, sq(cos(x2)))", "roots": 1, "constants": 0}
+{"id": "H1_michaelis", "cls": "saturating / rational", "expressible": true, "maxerr": 1.7336106246962425e-16, "top": 0, "graph": "div(mul(x1, x2), (c + x2))", "roots": 1, "constants": 1}
+{"id": "H2_hill", "cls": "saturating / rational", "expressible": true, "maxerr": 1.997251087207389e-17, "top": 0, "graph": "div(mul(x2, sq(x1)), (c + sq(x1)))", "roots": 1, "constants": 1}
+{"id": "H3_parallel", "cls": "saturating / rational", "expressible": true, "maxerr": 1.8264823456601213e-16, "top": 0, "graph": "div(mul(x1, x2), add(x1, x2))", "roots": 1, "constants": 0}
+{"id": "H4_haldane", "cls": "saturating / rational", "expressible": true, "maxerr": 4.673887695152013e-16, "top": 0, "graph": "div(x1, (c + add(x1, c*sq(x1))))", "roots": 1, "constants": 2}
+{"id": "N1_arrhenius", "cls": "nested", "expressible": true, "maxerr": 2.876654417061142e-16, "top": 1, "graph": "ln(x1) + div(x2, x3)", "roots": 2, "constants": 0}
+{"id": "N2_fermi", "cls": "nested", "expressible": true, "maxerr": 8.673617652677962e-19, "top": 0, "graph": "inv((c + exp(div((c + x1), x2))))", "roots": 1, "constants": 2}
+{"id": "N3_antoine", "cls": "nested", "expressible": true, "maxerr": 3.1466936534955744e-15, "top": 1, "graph": "inv((c + x1))", "roots": 1, "constants": 1}
+{"id": "N4_two_level", "cls": "nested", "expressible": true, "maxerr": 7.713518473757267e-18, "top": 0, "graph": "mul(x1, ln((c + exp(neg(div(x2, x1))))))", "roots": 1, "constants": 1}
+{"id": "L1_uptake", "cls": "law plus linear terms", "expressible": true, "maxerr": 2.0639155803281838e-16, "top": 0, "graph": "div(mul(x1, x2), (c + x2)) + x2", "roots": 2, "constants": 1}
+{"id": "L2_van_deemter", "cls": "law plus linear terms", "expressible": true, "maxerr": 5.456167103158967e-16, "top": 0, "graph": "inv(x1) + x1", "roots": 2, "constants": 0}
+{"id": "L3_diode_shunt", "cls": "law plus linear terms", "expressible": true, "maxerr": 3.320157743590995e-16, "top": 0, "graph": "exp(c*x1) + x1", "roots": 2, "constants": 1}
+{"id": "L4_rocket_grav", "cls": "law plus linear terms", "expressible": true, "maxerr": 2.327827940224343e-15, "top": 0, "graph": "mul(x1, ln(div(x2, x3))) + x4", "roots": 2, "constants": 0}
+{"id": "T1_lennard_jones", "cls": "two laws added", "expressible": true, "maxerr": 3.935163170464253e-15, "top": 0, "graph": "mul(x1, inv(sq(sq(cube(x2))))) + mul(x1, inv(sq(cube(x2))))", "roots": 2, "constants": 0}
+{"id": "T2_effective_pot", "cls": "two laws added", "expressible": true, "maxerr": 6.714328595639673e-16, "top": 0, "graph": "sq(div(x1, x2)) + inv(x2)", "roots": 2, "constants": 0}
+{"id": "T3_biexponential", "cls": "two laws added", "expressible": true, "maxerr": 1.2723881790754565e-16, "top": 0, "graph": "exp(c*x1) + exp(c*x1)", "roots": 2, "constants": 2}
+{"id": "T4_buckingham", "cls": "two laws added", "expressible": true, "maxerr": 5.797748018852562e-16, "top": 0, "graph": "exp(c*x1) + inv(sq(cube(x1)))", "roots": 2, "constants": 1}
+{"id": "W1_gravitation", "cls": "50 irrelevant inputs", "expressible": true, "maxerr": 8.016398627438291e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3)", "roots": 3, "constants": 0}
+{"id": "W2_pendulum", "cls": "50 irrelevant inputs", "expressible": true, "maxerr": 4.418258277270904e-16, "top": 1, "graph": "ln(x1) + ln(x2)", "roots": 2, "constants": 0}
+{"id": "W3_beer_lambert", "cls": "50 irrelevant inputs", "expressible": true, "maxerr": 1.5190193756035655e-16, "top": 1, "graph": "ln(x1) + mul(x2, x3)", "roots": 2, "constants": 0}
+{"id": "W4_kinetic", "cls": "50 irrelevant inputs", "expressible": true, "maxerr": 4.008765240403275e-16, "top": 1, "graph": "ln(x1) + ln(x2)", "roots": 2, "constants": 0}
+{"id": "C1_decay_counts", "cls": "counts (Poisson)", "expressible": true, "maxerr": 5.459677860489998e-16, "top": 1, "graph": "x1", "roots": 1, "constants": 0}
+{"id": "C2_inverse_sq", "cls": "counts (Poisson)", "expressible": true, "maxerr": 8.492101681828142e-16, "top": 1, "graph": "ln(x1)", "roots": 1, "constants": 0}
+{"id": "C3_species_area", "cls": "counts (Poisson)", "expressible": true, "maxerr": 7.949494684104429e-16, "top": 1, "graph": "ln(x1)", "roots": 1, "constants": 0}
+{"id": "C4_holling2", "cls": "counts (Poisson)", "expressible": true, "maxerr": 2.267693734353582e-16, "top": 0, "graph": "div(x1, (c + x1))", "roots": 1, "constants": 1}
+{"id": "M1_stokes", "cls": "multiplicative noise (lognormal)", "expressible": true, "maxerr": 3.632394259032466e-16, "top": 1, "graph": "ln(sub(x1, x2)) + ln(x3) + ln(x4)", "roots": 3, "constants": 0}
+{"id": "M2_darcy", "cls": "multiplicative noise (lognormal)", "expressible": true, "maxerr": 7.719310422338163e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3) + ln(x4)", "roots": 4, "constants": 0}
+{"id": "M3_growth", "cls": "multiplicative noise (lognormal)", "expressible": true, "maxerr": 3.913068261944823e-16, "top": 1, "graph": "ln(x1) + x2", "roots": 2, "constants": 0}
+{"id": "M4_poiseuille", "cls": "multiplicative noise (lognormal)", "expressible": true, "maxerr": 3.7135907641007107e-16, "top": 1, "graph": "ln(x1) + ln(x2) + ln(x3) + ln(x4)", "roots": 4, "constants": 0}
