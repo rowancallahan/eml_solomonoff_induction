@@ -1,17 +1,16 @@
-21 of 156 columns open
+19 of 156 columns open
 operon: srbench0, srbench1: old: default pick, no front
-sissopp: autofe, linreg, srbench0, srbench1: old: BIC pick, no sin/cos
+sissopp: linreg, srbench0, srbench1: old: BIC pick, no sin/cos
 sindy: odd: 16 equations cut
 sindy: autofe: 21 equations cut
 sindy: wide: 38 equations cut
 sindy: classic: 2 equations cut
 sindy: linreg: 30/60
-sindy: srbench0: 48/54
 sindy: srbench1: 42 equations cut
 autofeat: odd: 11 equations cut
 autofeat: autofe: 16 equations cut
 autofeat: wide: 28 equations cut
 autofeat: classic: 40 equations cut
-autofeat: srbench0: 37 equations cut
+autofeat: srbench0: 34/54
 autofeat: srbench1: 33 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals

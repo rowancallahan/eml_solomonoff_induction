@@ -214,7 +214,7 @@ Only rows with a stored front; where a suite is incomplete they are not a random
 | odd | pysr | 16 of 16 | 9 | 15 | 15 | 11 |
 | poisson | pysr | 48 of 48 | 0 | 7 | 16 | 19 |
 | poisson | pysr_poisson | 48 of 48 | 0 | 8 | 17 | 19 |
-| random | pysr_600 | 64 of 102 | 18 | 26 | 42 | 32 |
+| random | pysr_600 | 68 of 102 | 18 | 26 | 45 | 35 |
 | random | pysr | 102 of 102 | 25 | 31 | 55 | 40 |
 | srbench0 | pysr | 54 of 54 | 37 | 36 | 0 | 18 |
 | srbench1 | pysr_600 | 54 of 54 | 31 | 31 | 0 | 21 |
@@ -247,7 +247,7 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | random (102) | 40 / 0 / 0 | 50 / 0 / 1 | 54 / 0 / 0 | 25 / 0 / 13 | 31 / 0 / 9 | 25 / 3 / 17 | 32 / 0 / 2 | 13 / 0 / 2 | 2 / 0 / 5 |
 | nguyen (36) | 10 / 0 / 0 | 10 / 0 / 0 | 12 / 0 / 0 | 22 / 0 / 3 | 25 / 0 / 0 | 11 / 2 / 2 | 12 / 0 / 0 | 6 / 0 / 0 | 7 / 0 / 0 |
 | odd (16) | 11 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 9 / 0 / 0 | 15 / 0 / 0 | 16 / 0 / 0 | 11 / 0 / 0 | 6 / 0 / 5 | 4 / 0 / 0 |
-| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 2 | 2 / 0 / 13 | 0 / 0 / 2 |
+| autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 2 | 13 / 0 / 0 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 2 / 0 / 3 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | 101 / 0 / 0 | 75 / 3 / 13 | 70 / 4 / 20 | 56 / 1 / 30 | 85 / 0 / 7 | 53 / 4 / 3 | 50 / 0 / 1 |
 | classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 213 / 3 / 4 | 175 / 0 / 2 | 186 / 0 / 0 | 186 / 3 / 6 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
@@ -342,7 +342,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 | random | bms | 32 | 31 |
 | random | gplearn | 2 | 1 |
 | random | operon | 25 | 23 |
-| random (43 of 102) | operon_600 | 12 | 11 |
+| random (47 of 102) | operon_600 | 12 | 11 |
 | random | pysr_pick | 31 | 30 |
 | wide | operon | 56 | 54 |
 
@@ -359,13 +359,13 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | autofe | combined | operon | level (6:1, p 0.5) | ahead (-0.0027 [-0.0081, -5e-06]) | level (-0.0022 [-0.0052, 0.00027]) |
 | autofe | combined | pysr | level (5:0, p 0.25) | ahead (-0.00067 [-0.0012, -0.00021]) | ahead (-0.0084 [-0.017, -0.0012]) |
 | autofe | combined | pysr_pick | level (3:0, p 1) | level (-0.00098 [-0.003, 1.2e-05]) | level (-0.0055 [-0.017, 0.00071]) |
-| autofe | combined | sissopp | ahead (16:0, p 0.031) | ahead (-0.004 [-0.011, -0.00011]) | level (-0.0055 [-0.017, 0.00051]) |
+| autofe | combined | sissopp | level (5:0, p 0.5) | ahead (-0.004 [-0.011, -0.00011]) | level (-0.0055 [-0.017, 0.00051]) |
 | autofe | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (-4e-06 [-1.1e-05, 0]) |
 | autofe | v2_new | bms | level (8:0, p 0.12) | ahead (-0.00089 [-0.0025, -3.6e-05]) | ahead (-0.01 [-0.027, -0.00054]) |
 | autofe | v2_new | operon | level (6:1, p 0.5) | ahead (-0.0027 [-0.0081, -5e-06]) | level (-0.0022 [-0.0052, 0.00027]) |
 | autofe | v2_new | pysr | level (5:0, p 0.25) | ahead (-0.00067 [-0.0012, -0.00021]) | ahead (-0.0084 [-0.016, -0.0012]) |
 | autofe | v2_new | pysr_pick | level (3:0, p 1) | level (-0.00098 [-0.003, 1.2e-05]) | level (-0.0055 [-0.017, 0.0007]) |
-| autofe | v2_new | sissopp | ahead (16:0, p 0.031) | ahead (-0.004 [-0.011, -0.00012]) | level (-0.0055 [-0.017, 0.00051]) |
+| autofe | v2_new | sissopp | level (5:0, p 0.5) | ahead (-0.004 [-0.011, -0.00012]) | level (-0.0055 [-0.017, 0.00051]) |
 | classic | combined | bms | ahead (54:8, p 0.0013) | ahead (-0.0096 [-0.024, -9.4e-05]) | ahead (-0.024 [-0.054, -0.0019]) |
 | classic | combined | operon | ahead (35:8, p 0.028) | ahead (-3.9e-05 [-7e-05, -1.3e-05]) | ahead (-0.018 [-0.042, -0.0023]) |
 | classic | combined | pysr | ahead (42:4, p 0.00076) | ahead (-0.00095 [-0.0018, -0.00036]) | ahead (-0.033 [-0.075, -0.0045]) |
