@@ -1,7 +1,7 @@
 """Search for the posterior of model.py. Graphs are scored only by Model.score (through `state`, cached); its work, res and design also serve the fast scores. The rest here builds proposals and starts: it can be replaced without changing the model.
 Inference: peel (every node is a sparse regression given the rest) finds states and fills the pool; MH on the exact target (fast scores only build proposals): informed add / delete / swap over the pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() puts them together. notes/synthesis.md, notes/graph_v2.md."""
-import numpy as np, time, model; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
+import numpy as np, time, model; from scipy.linalg.lapack import dpotrf; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
 def sample(rng, w):
     assert not np.isnan(w).any() and np.isfinite(w).any(), w
@@ -317,6 +317,12 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient 
     e, b1 = T[0]
     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
     return (("sh", e, float(a / b1)) if a else e), b1
+def ginv(M):  # inverse of a small Gram matrix; the pseudo-inverse where it is not safely positive definite (Cholesky fails or a pivot is below 1e-5 of the largest diagonal entry's root)
+    c, info = dpotrf(M, lower=1); return np.linalg.inv(M) if info == 0 and c.diagonal().min() ** 2 > 1e-10 * M.diagonal().max() else np.linalg.pinv(M)
+def rows(W, C):  # (W * C).sum(1) for few columns, column by column: the same sums in the same order, without the slow reduction over a short axis
+    b = W[:, 0] * C[:, 0]
+    for j in range(1, W.shape[1]): b += W[:, j] * C[:, j]
+    return b
 class Peel:
     def __init__(s, m, vs, rows=1000, single=False, extra=()):
         s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
@@ -337,10 +343,15 @@ class Peel:
         x = s.V @ (H * H1).T; ff = (H1 * H1).sum(1); fr = H1 @ r; det = d * ff - x * x; g0 = np.where(d > 1e-7 * q, a * a / d, 0); g1 = np.where(det > 1e-7 * q * ff, (a * a * ff - 2 * a * x * fr + d * fr * fr) / det, 0)
         return np.nan_to_num(np.minimum(s.cost(R - g0) + s.L, s.cost(R - g1) + 2 * s.L + 6 * LN2) + LN2 * s.pr[:, None], nan=INF).min(0) + s.fc
     def solve(s, t, sw, F, Q, kmax=6, near=None):  # best subset of {F, F phi_j} given the rest: adds, then swaps -> [(index, b)]; near = such a subset: -> [(extra cost, the subset with one term swapped)], the 2 best swaps per term
-        A = np.r_[F[None], s.V * F] * sw; r = t * sw; n0 = (A * A).sum(1); big = ~(n0 < 1e200); A[big], n0[big] = 0, 0; A = A - (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r); n2, c, R = (A * A).sum(1), A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R
-        def add(S):  # cost of S + the best i
+        A = np.empty((1 + len(s.V), s.n)); A[0] = F; np.multiply(s.V, F, out=A[1:]); A *= sw; r = t * sw; n0 = (A * A).sum(1); big = ~(n0 < 1e200); A[big], n0[big] = 0, 0; q = Q.shape[1] > 0  # (nothing to project out: the same numbers without the two passes)
+        if q: A -= (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r)
+        n2, c, R = (A * A).sum(1) if q else n0, A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low, memo = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R, {}
+        def add(S):  # cost of S + the best i (kept per ordered S: the swaps ask for the same sets again)
+            if (k := tuple(S)) not in memo: memo[k] = add1(S)
+            return memo[k]
+        def add1(S):
             d, u, R0 = n2, c, R
-            if S: [G.setdefault(i, A @ A[i]) for i in S if i not in G]; C = np.array([G[i] for i in S]).T; J = np.linalg.pinv(C[S]); W = C @ J; d, u, R0 = n2 - (W * C).sum(1), c - W @ c[S], R - c[S] @ J @ c[S]
+            if S: [G.setdefault(i, A @ A[i]) for i in S if i not in G]; C = np.array([G[i] for i in S]).T; J = ginv(C[S]); W = C @ J; d, u, R0 = n2 - rows(W, C), c - W @ c[S], R - c[S] @ J @ c[S]
             v = np.where(ok & (d > 1e-7 * n2), s.cost(R0 - u * u / np.maximum(d, 1e-300), low) + pen, INF); v[S] = INF; i = int(np.argmin(v)); return (v[i] + pen[S].sum(), S + [i]) if near is None else [(v[j] + pen[S].sum(), S + [int(j)]) for j in np.argsort(v)[:3]]
         fit = lambda S: list(zip(S, np.linalg.lstsq(A[S].T, r, rcond=None)[0])) if S else []
         if near: S = [i for i, _ in near]; c0 = add(S[:-1])[0][0]; return [(v - c0, fit(S2)) for k in range(len(S)) for v, S2 in add(S[:k] + S[k + 1:]) if np.isfinite(v) and set(S2) != set(S)]
