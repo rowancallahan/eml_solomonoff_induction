@@ -1,0 +1,19 @@
+| suite | grade | final1 | rival | right | wins:losses | p | verdict |
+|---|---|---|---|---|---|---|---|
+| srbench0 | right | 38 | pysr_600 | 40 | 5:7 | 0.774 | level |
+| srbench0 | right | 38 | operon_600 | 41 | 3:6 | 0.508 | level |
+| srbench0 | right | 38 | operon_default_600 | 27 | 14:3 | 0.0127 | ahead |
+| srbench0 | right | 38 | bms_600 | 29 | 12:3 | 0.0352 | ahead |
+| srbench0 | official | 36 | pysr_600 | 39 | 4:7 | 0.549 | level |
+| srbench0 | official | 36 | operon_600 | 20 | 17:1 | 0.00014 | ahead |
+| srbench0 | official | 36 | operon_default_600 | 14 | 22:0 | 0 | ahead |
+| srbench0 | official | 36 | bms_600 | 20 | 18:2 | 0.0004 | ahead |
+| srbench1 | right | 35 | pysr_600 | 31 | 10:6 | 0.455 | level |
+| srbench1 | right | 35 | pysr_600_pick | 31 | 10:6 | 0.455 | level |
+| srbench1 | right | 35 | operon_600 | 41 | 2:8 | 0.109 | level |
+| srbench1 | right | 35 | operon_default_600 | 22 | 15:2 | 0.00235 | ahead |
+| srbench1 | right | 35 | bms_600 | 28 | 11:4 | 0.118 | level |
+| srbench1 | official | 13 | pysr_600 | 27 | 2:16 | 0.00131 | behind |
+| srbench1 | official | 13 | operon_600 | 9 | 6:2 | 0.289 | level |
+| srbench1 | official | 13 | operon_default_600 | 7 | 8:2 | 0.109 | level |
+| srbench1 | official | 13 | bms_600 | 22 | 2:11 | 0.0225 | behind |

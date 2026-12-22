@@ -340,22 +340,21 @@ At 120 s the two "ahead of BMS" by strict grade (12:2 and 8:1) are not safe: aga
 Random at 600 s: all five files (PySR 2, Operon 2, BMS 1) used 600 reference seconds, budget_raw / host_factor = 599-600 on every row.
 
 ## SRBench at 600 s: finished table
-54 problems, one seed. strict / official. Time of each row set: section above; ours had 1.4-1.9 times the rivals' effective time, except v2_600.
+54 problems, one seed. strict / official. Our row is final1 (6aac3e1, column `eq`), 600 WALL seconds on the rivals' host, so the times are now alike (factor stored per row: 1.38 for 43 rows, 1.84 for 65; BMS clean and the first PySR waves ran on an earlier, unmeasured host).
 
 | method | clean | 1% noise |
 |---|---|---|
-| combined (d0c08b9) | 33 / 31 | not run |
-| 0de6748 | - | 31 / 10 |
-| f258d6a | - | 36 / 14 |
-| v2_600 (history) | 33 / 33 | - |
+| **final1** | **38 / 36** | **35 / 13** |
 | Operon, declared pick | 41 / 20 | 41 / 9 |
 | Operon, default pick | 27 / 14 | 22 / 7 |
 | PySR, default pick | 40 / 39 | 31 / 27 |
 | pysr_pick | no fronts stored | 31 / not run |
 | BMS | 29 / 20 | 28 / 22 |
 
-combined against Operon, clean (declared pick): strict 4:12, p .077, level as run, BEHIND within 403 s (p .049) and 288 s (p .012); official 13:2, p .007, ahead as run, level within 288 s. The truth is on Operon's front 41 times on each level and the declared pick finds it every time. Operon's default pick was recomputed with its own evaluator at noise sd 1; on the 108 rows at 120 s, where it is stored, the recomputed pick is the same every time.
-To be replaced: final1 with 600 wall seconds on the same host takes the place of the three rows of ours.
+final1 against (strict; official): clean: PySR 5:7 level; 4:7 level. Operon declared pick 3:6 level; 17:1 ahead, default pick 14:3 ahead; 22:0 ahead. BMS 12:3 ahead (p .035); 18:2 ahead. 1%: PySR 10:6 level; 2:16 BEHIND (p .001). Operon declared pick 2:8 level (p .11); 6:2 level, default 15:2 ahead; 8:2 level. BMS 11:4 level; 2:11 BEHIND (p .023). "Ahead of Operon" (both picks): only official, clean. Full table: audit/srb600.txt.
+History, with 1.4-1.9 times the rivals' effective time: combined 33 / 31 clean; 0de6748 31 / 10 and f258d6a 36 / 14 at 1%; v2_600 33 / 33 clean (rivals' time).
+The truth is on Operon's front 41 times on each level and the declared pick finds it every time. Operon's default pick was recomputed with its own evaluator at noise sd 1; on the 108 rows at 120 s, where it is stored, the recomputed pick is the same every time.
+SRBench's misses were studied during development. Side number `eq_ic` (with the intercept test): clean 38 / 36, 1% 36 / 22; official at 1% level with PySR (2:7, p .18) and BMS (4:4), ahead of both Operon picks (14:1, 16:1). The frozen version has this test on, but is other code (a331ec8e) and was not run here. `eq` graded again from the raw rows: same verdict on all 108.
 
 ## SRBench: overlap with the 40 tuning laws
 5 of 54 problems have the form of one of them: feynman_III_7_38, II_13_23, I_10_7, I_12_5, I_34_27. Right on the other 49, clean, 600 s: `combined` 30, PySR 35 (5:10), BMS 25 (9:4), Operon 24 (12:6). 1% noise: v2_new_600 28, PySR 28 (7:7), BMS 25 (7:4).
