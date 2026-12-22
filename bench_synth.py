@@ -3,7 +3,7 @@
   wide     +2000..2059 p in (100, 500, 1000), N in (50, 100, 200), normal noise, sd(f) / sd(noise) in (2, 5, 10); kind = seed mod 4:
            lin: 1-5 linear terms, x ~ N(0, 1) | pair: 1-3 linear terms + one product (x ~ N(0, 1)) or one ratio (x ~ U(.5, 3)) of two other inputs | one: one u(x_j), u in ln, exp(-x), 1/x, x^2, sqrt, x/(1+x), sin(2x), x ~ U(.5, 3) | law: a classic law + irrelevant inputs U(.5, 3)
   nested   +3000..3019 b h(sum of 2-4 terms c x_j^a, one of them may be a product) + c, h in sqrt, 1/, ln, sq, exp(-.); p = inputs + 0..3 irrelevant, N in (100, 300, 1000), sd ratio in (5, 10, 20), x ~ U(.5, 3)
-usage: python bench_synth.py one ARM_DIR SEED BUDGET | run ARM NAME OFFSET GROUPS N [HOST]   (NAME -> results/synth_NAME.jsonl; budget = .92 x 120 x HOST seconds per draw, 4 processes)
+usage: python bench_synth.py frozen COMMIT k/n | one ARM_DIR SEED BUDGET | run ARM NAME OFFSET GROUPS N [HOST]   (NAME -> results/synth_NAME.jsonl; budget = .92 x 120 x HOST seconds per draw, 4 processes)
 mse / mae: error of the ONE reported equation against the noiseless f, relative to the training median, capped at 1 (no answer = 1); in: the box, ex: beyond it."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
@@ -46,11 +46,21 @@ def one(seed, B):
     ok, info = U.check(d, D["Xt"], D["ft"], 1e-6); right = bool(ok and (D["lim"] is None or len(st.trees) <= D["lim"](st.top))); print(json.dumps(dict(D["meta"], truth=D["truth"], key=U.key(st)[:400], noise=D["noise"], rule_noise=d["noise"], right=right, func=bool(ok), numeric=bool(info and info["maxerr"] < .01), lp=round(float(st.lp), 2), size=sum(len(G.nodes(e)) for e in st.trees) + len(st.trees) + st.top, K=len(st.trees), trace=getattr(d["m"], "trace", None), secs=round(t, 1), status="ok", **out), default=lambda o: o.item()), flush=True)
 def run(arm, name, off, groups, n, F=1.43):
     f = f"{HERE}/results/synth_{name}.jsonl"; done = {json.loads(l)["seed"] for l in open(f)} if os.path.exists(f) else set(); B = .92 * 120 * float(F); J = [int(off) + GR[g][0] + i for i in range(int(n)) for g in groups.split(",") if i < GR[g][1]]
-    def go(s):
-        r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, os.path.abspath(__file__), "one", os.path.abspath(arm), str(s), str(B)], capture_output=True, text=True)
-        return json.loads(r.stdout) if r.returncode == 0 else dict(seed=s, status=f"exit {r.returncode}: {r.stderr[-300:]}", group=next(g for g, (o, _) in reversed(GR.items()) if s % 10000 >= o), right=False, func=False, numeric=False, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., secs=B, size=0, truth="", key="")
+    with ThreadPool(4) as P: [print(s, flush=True) for s in P.imap_unordered(lambda s: (s, draw1(arm, s, B, f, {})), [s for s in J if s not in done])]
+def frozen(new, part, base="39e780c"):  # python bench_synth.py frozen COMMIT k/n: the frozen test on one host, every draw with both arms back to back in the same worker (order alternating); prints no result
+    W = "/tmp/synth_arms"; k, n = map(int, part.split("/")); f = f"{HERE}/results/synth_frozen_{k}.jsonl"; git = lambda *a: subprocess.run(["git", "-C", HERE, *a], check=True, capture_output=True)
+    for a, c in (("base", base), ("new", new)):
+        if not os.path.exists(f"{W}/{a}"): git("worktree", "add", "--detach", f"{W}/{a}", c)
+        assert subprocess.check_output(["git", "-C", f"{W}/{a}", "rev-parse", "HEAD"], text=True).startswith(c) and not subprocess.check_output(["git", "-C", f"{W}/{a}", "status", "--porcelain", "-uno"], text=True)
+    ref = lambda _: (time.time(), subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=f"{W}/base", check=True, capture_output=True), time.time())
+    J = [770000 + o + i for g, (o, c) in GR.items() if g != "long" for i in range(c)]; assert len(J) == 200; J = J[k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
     with ThreadPool(4) as P:
-        for r in P.imap_unordered(go, [s for s in J if s not in done]): open(f, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["group"], r["status"][:200], r["right"], r["secs"], flush=True)
+        F = float(np.median([b - a for a, _, b in P.map(ref, range(4), chunksize=1)])) / 20.3; B = .92 * 120 * F; print("host factor", round(F, 3), len(J), "draws", flush=True)
+        for s, st in P.imap_unordered(lambda s: (s, [draw1(f"{W}/{a}", s, B, f, dict(arm=a, F=round(F, 3))) for a in (("base", "new") if (s // n) % 2 else ("new", "base")) if (s, a) not in done]), J, chunksize=1): print(s, st, flush=True)
+def draw1(arm, s, B, f, extra):
+    r = subprocess.run(["timeout", str(int(1.5 * B) + 60), sys.executable, os.path.abspath(__file__), "one", os.path.abspath(arm), str(s), str(B)], capture_output=True, text=True)
+    r = json.loads(r.stdout) if r.returncode == 0 else dict(seed=s, status=f"exit {r.returncode}: {r.stderr[-300:]}", group=next(g for g, (o, _) in reversed(GR.items()) if s % 10000 >= o), right=False, func=False, numeric=False, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., secs=B, size=0, truth="", key="")
+    open(f, "a").write(json.dumps(r | extra) + "\n"); return "ok" if r["status"] == "ok" else "failed"
 def report(a, b):
     A, B = ({r["seed"]: r for r in map(json.loads, open(f"{HERE}/results/synth_{n}.jsonl"))} for n in (a, b)); S = sorted(A.keys() & B.keys()); m = lambda R, S, k: float(np.mean([R[s][k] for s in S]))
     print(f"| group | n | right {a} / {b} | gained, lost | numeric | MSE in | MSE ex | MAE in | MAE ex | size | median s |\n|" + "---|" * 11)

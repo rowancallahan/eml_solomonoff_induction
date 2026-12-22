@@ -42,7 +42,9 @@ class Model(model.Model):
         return s.cache.get(k) or State(top, trees, -INF, 0., None)
     def adopt(s, st):  # a state found by peel: its class representatives, scored from the fixed starts and from the constants found, the better optimum counts
         x = s.state(st.top, [(e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e), th) for e, th in st.items()])
-        if st.lp > x.lp + 1e-9 and x.trees == st.trees: s.cache[st.top, st.trees] = x = st
+        if st.lp > x.lp + 1e-9 and x.trees == st.trees:  # the value counted is that of a refit from these constants (a fit that stopped early can hide a rank-deficient optimum)
+            l, v, _ = s.fit(st.top, st.trees, st.v[1 + len(st.trees):])
+            if np.isfinite(l) and l > x.lev: s.cache[st.top, st.trees] = x = State(st.top, st.trees, l, x.lpr, v)
         return x
     def polish(s, st):  # greedy on exact scores: replace a free constant by a nearby small rational, or drop its node (then use the class representative)
         rep = lambda e: e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e)
