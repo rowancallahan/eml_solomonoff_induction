@@ -368,6 +368,15 @@ Decided by the coordinating session, committed here before the first row exists:
 
 Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `eq_ic.solved` (side number). Seeds >= 900,000 stay off limits, with one recorded exception given by the coordinating session: grading the new rows of the suite breadth on 960,000-960,095.
 
+**Code of the run final1**: CODE b4f682a (search-additive), driver 77a2a7f. Compared with core-poly's fresh test, `results/fresh_sha256.txt` at 7b32dc4 (16:12:22 UTC, before that test ran according to its commit message; `root/` is the patched checkout, the branch's own infer.py is not used):
+
+| file | sha256 in b4f682a | in the fresh test |
+|---|---|---|
+| infer.py | 444f82f69e2af4a0a6cb7b51de1e40282e7c07ef5d315b198f1144fceec36343 | root/: the same |
+| model.py | 0f9bc5a4b23652e2adcbf5511125ff42b0bd527b67f91777c5e75e88b8877b19 | root/: the same |
+| graph_eml.py | 9deecc6118885a7ab1400403c8d54197f5f6da04a48e0fa5b8a4098da3cbd738 | not listed for root/; the same in new/ |
+| bench_unified.py | b00276befb92819887538661b0c2f894ddc910b30e077adb1d764ae1a824150d | not listed for root/; the same in new/ |
+
 ## Three-arm test (branch synthesis, A merged, B all-inputs state, C + size prior)
 `audit/three_arm_check.py`: 344 draws, 1294 rows, none failed. Every error was computed again from the stored trees and constants on rebuilt data: identical. Marks evaluated from the committed text:
 - B fails mark 3 only: near, error in range +4.07% (limit +2%); beyond -2.71%. One draw of 48 causes it (764040, 0.0018 -> 0.0024). Mark 2 passes exactly at its limit (right -1).
