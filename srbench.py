@@ -105,12 +105,17 @@ def m_pysr(X, y, s):  # same settings as rand_base.py (origin/rand-bench-2): ser
     loc = {f"x{j + 1}": v for j, v in enumerate(s)} | dict(square=lambda a: a ** 2)
     return sp.sympify(m.get_best()["equation"], locals=loc), m.predict
 
-def m_operon_full(X, y, s):  # as m_operon but generations = 1e6, so the whole budget is used (m_operon stops itself at ~200 s)
+OPICK_DIR = os.environ.get("OPICK_DIR", "/tmp/claude-0/s/070401795575/scratchpad/ga")  # operon_pick.py from origin/grid-audit
+def m_operon_full(X, y, s):  # generations = 1e6 (uses the whole budget); whole Pareto front stored (17 digits); final pick = pyoperon MDL at the sd of the best front member (operon_pick.pick)
     from pyoperon.sklearn import SymbolicRegressor
+    sys.path.insert(0, OPICK_DIR); import operon_pick
     o = SymbolicRegressor(allowed_symbols="add,sub,mul,div,exp,log,sqrt,square,sin,cos,constant,variable", objectives=["r2", "length"], max_length=30, optimizer_iterations=10,
                           max_evaluations=10 ** 9, generations=10 ** 6, max_time=int(BUDGET), n_threads=1, random_state=0).fit(X, y)
-    loc = {f"X{j + 1}": v for j, v in enumerate(s)} | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp, sin=sp.sin, cos=sp.cos, square=lambda a: a ** 2)
-    return sp.sympify(o.get_model_string(o.model_, 6).replace("^", "**"), locals=loc), o.predict
+    F = [dict(expr=o.get_model_string(m["tree"], 17), length=int(m["length"]), mse=float(m["mean_squared_error"])) for m in o.pareto_front_]; pk = operon_pick.pick(X, y, o.pareto_front_)
+    INFO.update(front=F, pick_mdl=pk["mdl"], pick_length=pk["length"], sd=pk["sd"])
+    xs = [sp.Symbol(f"X{j + 1}") for j in range(X.shape[1])]; loc = dict(zip([str(v) for v in xs], s)) | dict(sqrt=sp.sqrt, log=sp.log, exp=sp.exp, sin=sp.sin, cos=sp.cos, square=lambda a: a ** 2)
+    e = sp.sympify(F[pk["mdl"]]["expr"].replace("^", "**"), locals=loc); g = sp.lambdify(s, e, "numpy")
+    return e, lambda Xt: np.broadcast_to(np.asarray(g(*Xt.T), float), (len(Xt),))
 
 CODE = dict(v2="graph-v2 origin/fast-path 473bdb0", v2b="graph-v2 fbadc8b")
 METH = dict(pysr=m_pysr, operon_full=m_operon_full, v2b=m_v2b, v2=m_v2, macro=m_macro, operon=m_operon, bms=m_bms, gplearn=m_gplearn)
