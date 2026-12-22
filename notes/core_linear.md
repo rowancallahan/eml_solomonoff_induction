@@ -36,7 +36,7 @@ RESULTS_HERE
 - The deep move's table cache is unchanged, so a non-linear truth at p >= 500 can still run out of memory.
 
 ## Reporting rule, chosen on development seeds before any row of the frozen fresh-seed run was opened
-Pick: **the sparse equation at P > 3/4** as the one equation to show, with the posterior mean kept for prediction. On 134 development runs, against P > 1/2, it has fewer extra terms and more exact supports with few true terms, at equal or lower error.
+Pick: **the sparse equation at P > 3/4** as the one equation to show, with the posterior mean kept for prediction. The reason is parsimony, not error. On 134 development runs with few true terms, against P > 1/2, it has .01 extra terms against .14 and 72% exact against 69%, and pays for it with 4% more error (1.022 against .978 of the best baseline) and .12 more missed terms.
 The posterior mean is not a sparse equation: it has a (mostly tiny) coefficient on all p inputs, and its "extra terms" column counts only the listed support. With many weak terms or a dense truth no sparse equation predicts as well as it does.
 
 | truths | runs | method | MAE / best baseline (cell means, geometric mean) | cells within 10% | noisy y, within 10% | extra terms | missed terms | exact |
