@@ -239,3 +239,12 @@ Results on the 108 seen sets (development), before E was read. `move` is f258d6a
 | F | 68 | 0.0711 | 0.1167 | 72 | 38 |
 
 F against P: +1 (5 / 4), although F was tuned on 14 of these sets. F wins the three quad5 and 720253, and loses 720225, 720267 (late), 720299 and 720302. Host factors 1.29 (first 60 sets) and 1.66 (last 48).
+
+### Arm E and the choice
+E: 69 right against 69 of `units` (4 / 4) and 67 of P (2 / 0); capped mean MSE in range 0.0621, 0.69 [0.45, 0.92] times `units`; ex 0.1062, 0.86 [0.63, 1.15]; median 109 s against 18 s; no extra terms. F is 1 below E. By the rule above E is chosen, and it meets the rule exactly, without a margin. These sets were used to find the fix, so this is no evidence yet. E still loses the three quad5 (720229, 720265, 720319), which `units` gets.
+Host factors: E 0.99 (all 108 sets), the others as above; the comparison is between hosts with scaled budgets.
+
+## Fresh test, final form (16:15 UTC, 2026-12-22, before the first fit on 720,324-720,431)
+Seeds, runner, budget, tables and mark as registered above in 1ca431e. The `move` arm is `root` = search-additive 6aac3e1 + `notes/core_root_fix_on_6aac3e1.patch` (3 lines). 6aac3e1 contains the deadline fix and the change of P; against arm E it differs only in clock checks. `units` = e2aff9e. Checksums: `results/fresh_sha256.txt`.
+Mark: at most 2 fewer right equations and at most 5% higher capped mean MSE in range. One comparison, after all 216 rows are there.
+Three hosts, both arms of a set on the same host: 720,324-720,359, 720,360-720,395, 720,396-720,431 (instead of two).

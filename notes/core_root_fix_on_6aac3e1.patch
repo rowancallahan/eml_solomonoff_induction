@@ -1,0 +1,28 @@
+diff --git a/infer.py b/infer.py
+index a9d5cd5..2909dad 100644
+--- a/infer.py
++++ b/infer.py
+@@ -350,12 +350,12 @@ class Peel:
+             g = inv(u); h = 1e-6 * np.abs(u) + 1e-300; d = (inv(u + h) - g) / h; t, w = np.where(k, g, 0), np.where(k & (d != 0), w / d ** 2, 0)
+             if not np.isfinite(t * t * w).all(): return None
+         return t, np.sqrt(w)
+-    def entry(s, ctx, pilot, base, Z, Q0, kmax=6, it=2):  # pilot: ("data", t, sw) or ("fit", g0, b) -> the best regression at the hole, its cost in the units of y
++    def entry(s, ctx, pilot, base, Z, Q0, kmax=6, it=2, least=()):  # least: the regression used when no term pays; pilot: ("data", t, sw) or ("fit", g0, b) -> the best regression at the hole, its cost in the units of y
+         best, lin = None, all(has(c, "mul", "div") and c[2] == 0 for c in ctx)
+         def lin_at(g, b, sw=s.sw, mu=None): v, d = s.fwd(ctx, g); return s.wy(mu) - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
+         T = (s.y, s.sw, s.fwd(ctx, s.one)[1], Q0) if lin else (pilot[1], pilot[2], s.one, Q0[:, :0]) if pilot[0] == "data" else lin_at(*pilot[1:])
+         for k in range(1 + it if not lin or s.m.noise != "normal" else 1):
+-            if not all(np.isfinite(z).all() for z in T) or not (sol := s.solve(*T, kmax)): break
++            if not all(np.isfinite(z).all() for z in T) or not (sol := s.solve(*T, kmax) or least): break
+             g = np.array([s.one if i == 0 else s.V[i - 1] for i, _ in sol]).T @ [b for _, b in sol]; v, d = s.fwd(ctx, g)
+             if not (np.isfinite(v).all() and np.isfinite(d).all()): break
+             H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; be = np.linalg.lstsq((H * sw).T, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
+@@ -366,7 +366,7 @@ class Peel:
+         P = [u] + [s.y] * bool(rest) + [s.y - s.y.min() + .1 * np.ptp(s.y), s.y - s.y.max() - .1 * np.ptp(s.y)] * bool(icpt and first and o != "ln"); return P if o != "ln" else [(v - v.mean()) / (k * v.std()) for v in P for k in (.4, 1, 2.5, -.4, -1, -2.5)]
+     def rest(s, R, icpt=True): Z = np.array([s.one] * icpt + [s.col(e) for e in R]).reshape(-1, s.n); return Z, np.linalg.qr((Z * s.sw).T)[0]
+     def peel(s, rest=(), icpt=True, depth=3, beam=8, wide=24):  # rest: frozen roots that stay (their coefficients free)
+-        Z, Q0 = s.rest(rest, icpt); seen, out, front = set(), [], [e for e in [s.entry((), None, 0., Z, Q0)] if e]
++        Z, Q0 = s.rest(rest, icpt); seen, out, front = set(), [], [e for e in [s.entry((), None, 0., Z, Q0, least=[(1, 1.)])] if e]  # never empty at the root: contexts grow from it also when no single term pays (x1 * x2 * x3)
+         for d in range(depth + 1):
+             out += front; cand = []
+             if time.time() > s.m.t_end: break
