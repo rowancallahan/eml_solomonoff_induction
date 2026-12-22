@@ -52,7 +52,7 @@ Definitions, written and committed before any error was computed. Later changes 
 - Printed constants are precise enough. Exact rows with a visible error miss a constant (`1.953*log(x1 + x2)` for a true 1.9), mostly gplearn and PySR. The exact criterion frees constants, MAE does not.
 - Real data: lasso, gradient boosting and v2 reproduce every R2 of the earlier run on the same splits (25 v2 fits; the other 3 time out).
 
-## Results on the ten suites (state 2026-12-22, about 14:00 UTC)
+## Results on the ten suites (state 2026-12-22, about 14:55 UTC)
 All cells: `notes/grid_mae_tables.md`. Differences on the same runs with 90% intervals, MAE and MSE: `notes/grid_mae_pairs.md`. Our method is `combined` at 120 s.
 
 | suite (runs) | exact: combined | PySR default | Operon (MDL) | BMS |
@@ -84,7 +84,7 @@ The error results, combined against each package:
 - **PySR is ahead on clean data in extrapolation**: combined +.063 [.001, .131] against the default pick, +.045 [-.025, .121] against `pysr_pick`; it is closer on 16 to 17 runs against 7. In-range +.006 and +.007, not clear.
 - With 1% noise level with both picks (in-range +.002 and -.014, extrapolation +.018 and +.015, no interval excludes 0).
 - Ahead of BMS on both, in-range and in extrapolation.
-- **Operon is ahead on both** (rows of grid-trig-operon 1e4672d, MDL pick from the stored front): clean +.011 [.004, .019] in-range, +.068 [.004, .137] in extrapolation; 1% noise +.008 [.000, .017] and +.065 [.012, .123]. It is closer in-range on 17 and 19 runs, combined on 2 and 5. Exactness of these picks is known here only for the 49 of 108 rows where the runner's own pick is the same; the audit grades the rest.
+- **Operon is ahead on both** (rows of grid-trig-operon 1e4672d, MDL pick from the stored front): clean +.011 [.004, .019] in-range, +.068 [.004, .137] in extrapolation; 1% noise +.008 [.000, .017] and +.065 [.012, .123]. It is closer in-range on 17 and 19 runs, combined on 2 and 5. By SRBench's strict check Operon solves 20 and 9 of 54.
 - Bad runs of combined on clean data: feynman_I_44_4 (extrapolation error 2e6), II_6_15b (not finite), shearflow1, I_12_11.
 
 **What limits these comparisons**
@@ -93,7 +93,7 @@ The error results, combined against each package:
 - Our method is told the noise family on random, poisson, wide and autofe.
 - BMS on linreg: 20 of 60 runs fail on memory (all at p = 1000, 13.8 GB even when run alone) and score 1.
 - TabPFN (seed 0, a reference only; a run over 600 s counts as failed). On random, 86 of 102 draws were run, 5 of them over the cap; 16 are left out to save time, every second one per training-set size from 10,000 cells (rows x inputs) on, chosen by position. On linreg all 6 cases tried hit the cap (100 inputs with 2,000 rows, 500 and 1000 inputs with 50 rows); the 6 with 250 or more inputs and 2,000 rows were not run. That cell says nothing about its accuracy.
-- Cut equations (SINDy, some lasso and autofeat cells) are bounds, not results.
+- Cut equations (lasso on random, odd, poisson, SRBench; autofeat on 40 classic runs) are bounds, not results. SINDy is stored in full since 14:45 UTC; its cells before that were bounds and looked much worse than they are (odd: in-range average 1.0 before, .09 now). SINDy on linreg (18 of 60) is still being rerun.
 - All suites are development data for our method.
 
 ## Results on real data (28 DEVELOPMENT datasets)
