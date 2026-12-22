@@ -123,7 +123,7 @@ class Model:
         f = lambda v: s.res(top, des(v[1 + K:]) @ v[:1 + K])
         def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one evaluation of its own tree per free constant
             c, th = v[:1 + K], v[1 + K:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :1 + K] = g[:, None] * D
-            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; J[:, 1 + K + i] = g * c[1 + k] * (ev(trees[k], s.X, iter(t2)) - D[:, 1 + k]) / hi
+            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, 1 + k].copy(); D[:, 1 + k] = ev(trees[k], s.X, iter(t2)); J[:, 1 + K + i] = g * (D @ c - eta) / hi; D[:, 1 + k] = d
             return J
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
