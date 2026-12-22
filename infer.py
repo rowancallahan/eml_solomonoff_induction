@@ -1,7 +1,7 @@
 """Search for the posterior of model.py. Graphs are scored only by Model.score (through `state`, cached); its work, res and design also serve the fast scores. The rest here builds proposals and starts: it can be replaced without changing the model.
 Inference: peel (every node is a sparse regression given the rest) finds states and fills the pool; MH on the exact target (fast scores only build proposals): informed add / delete / swap over the pool, block moves,
   deep (informed contexts around any subtree), unary / exp wrap, tempering, chains; fast() puts them together. notes/synthesis.md, notes/graph_v2.md."""
-import numpy as np, functools, time, model; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
+import numpy as np, time, model; from collections import Counter; from math import log, lgamma, comb; from types import SimpleNamespace as NS; from fractions import Fraction; from scipy.special import logsumexp; from model import *
 MOVES = dict(informed=.45, block=.25, wrap=.1, deep=.04)
 def sample(rng, w):
     assert not np.isnan(w).any() and np.isfinite(w).any(), w
@@ -21,12 +21,16 @@ def grammar(vs, level):
     return [e for e in dict.fromkeys(map(canon, G)) if nth(e) <= 2]
 def fkey(v):  # fingerprint of a column up to a + b * column (None: constant or not finite)
     f = v - v.mean(); m = f[np.argmax(np.abs(f))]; return np.round(f / m, 7).tobytes() if np.isfinite(v).all() and abs(m) > 1e-9 * (1 + np.abs(v).max()) else None
-def library(X, vs, level, cap): return _lib(X.tobytes(), X.shape, tuple(vs), level, cap)  # memo: the pool depends on X only, so every noise model of one data set shares it
-@functools.lru_cache(maxsize=2)
-def _lib(Xb, shape, vs, level, cap):
+LIB = {}  # the last 2 libraries: they depend on X only, so every noise model of one data set shares them
+def library(X, vs, level, cap, t_end=INF):  # None: not finished by t_end (never kept: an unfinished one would change later runs)
+    k = (X.tobytes(), X.shape, tuple(vs), level, cap); l = LIB.pop(k, None) or _lib(*k, t_end)
+    if l: LIB[k] = l; [LIB.pop(q) for q in list(LIB)[:-2]]
+    return l
+def _lib(Xb, shape, vs, level, cap, t_end):
     """Grammar trees x constant grids, deduped up to a + b * column on 48 points -> [(tree, theta, None, bits)] (no columns: build re-evaluates them), {fingerprint: tree}, points"""
     X = np.frombuffer(Xb).reshape(shape); N, p = shape; P = np.r_[X, np.random.default_rng(0).uniform(X.min(0), X.max(0), (16, p))]; keep = {}; fp = np.r_[:min(N, 32), N:N + 16]
     for b, e in sorted(((bits([e], p), e) for e in grammar(vs, level)), key=lambda t: t[0]):
+        if time.time() > t_end: return None
         for v, th in variants(e, P, None, cap, {}):  # a memo per tree: one shared across trees holds every subtree column (GBs at N >= 1000)
             if (k := fkey(v[fp])) is not None: keep.setdefault(k, (e, th, None, b))
     rep = {k: l[0] for k, l in keep.items() if not l[1]}
@@ -64,9 +68,10 @@ class Model(model.Model):
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
     def build(s, vs=None, level=None, keep=None, T=600):  # s.extra: trees found by peel, always in the pool
-        if time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
-        ents, rep, s.Pf = library(s.X, vs, level, 48 if p <= 2 else 16); s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+        L = library(s.X, vs, level, 48 if p <= 2 else 16, s.t_end if "pt" in s.__dict__ else INF)
+        if L is None or time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
+        ents, rep, s.Pf = L; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
         new = {canon(e): th for e, th in s.extra}; ents = [l for l in ents if l[0] not in new] + [(e, th, None, bits([e], p)) for e, th in new.items()]
         s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
