@@ -13,6 +13,15 @@ def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); retur
 def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
 def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
 
+def post(r, Z, q=.99, n_draw=400):
+    """Full posterior of one fit at the points Z: the cached states holding q of the mass, each with its own fitted constants, weights exp(lp).
+    -> mean, pointwise weighted median, 5% and 95% predictive quantiles (plug-in noise scale per state), number of states. A non-finite state prediction counts as +inf."""
+    m = r["m"]; S = sorted((s for s in m.cache.values() if np.isfinite(s.lp)), key=lambda s: -s.lp); w = np.exp([s.lp - S[0].lp for s in S]); n = int(np.searchsorted(np.cumsum(w) / w.sum(), q)) + 1; S, w = S[:n], w[:n] / w[:n].sum()
+    assert all(s.v is not None for s in S) and abs(w.sum() - 1) < 1e-9; P = np.array([pred(s, Z) for s in S]); P = np.where(np.isfinite(P), P, np.inf); o = np.argsort(P, 0); i = (np.cumsum(w[o], 0) < .5).sum(0).clip(max=n - 1)
+    sd = np.array([np.sqrt(np.mean(m.res(s.top, np.log(pred(s, m.X)) if s.top else pred(s, m.X)) ** 2)) for s in S]); rng = np.random.default_rng(0); k = rng.choice(n, n_draw, p=w); z = rng.standard_normal((n_draw, len(Z)))
+    Y = P[k] + sd[k, None] * z if m.noise == "normal" else P[k] * np.exp(sd[k, None] * z) if m.noise == "lognormal" else rng.poisson(np.clip(np.nan_to_num(P[k], posinf=1e15), 0, 1e15)).astype(float)
+    return w @ P, np.take_along_axis(P, o, 0)[i, np.arange(len(Z))], *np.quantile(Y, [.05, .95], 0), n
+
 def fit1(X, y, noise, **kw):
     t = time.time(); m, tr = G.fast(X, y, noise, **kw); st = m.polish(max(m.cache.values(), key=lambda s: s.lp)); lp = np.array([s.lp for s in m.cache.values()]); lp = lp[np.isfinite(lp)]
     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
