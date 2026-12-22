@@ -101,9 +101,9 @@ class Model:
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def dense(s):
-        """Every input at once (normal noise): y = a + Z b + e, b ~ N(0, lam s2 I) on the standardised inputs; a, b, s2 integrated out, lam averaged over a grid of signal / noise ratios. The size prior's mass of k = p, 1 / (p + 1)^2.
+        """Every input at once (normal noise): y = a + Z b + e, b ~ N(0, lam s2 I) on the standardised inputs; a, b, s2 integrated out, lam averaged over a grid of signal / noise ratios, at most 1 (unit information, as g = N: without that limit a linear equation in few inputs would score up to 1,000 nats more here than as a graph). The size prior's mass of k = p, 1 / (p + 1)^2.
         -> a State with every input as a root and the posterior mean coefficients"""
-        mu, sd = s.X.mean(0), s.X.std(0); sd = np.where(sd > 0, sd, 1.); Z, t = (s.X - mu) / sd, s.y - s.y.mean(); d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); lam = np.array(RHO) * (s.N - 1) / d.sum(); w = 1 / (1 + lam[:, None] * d); q = Q.T @ t
+        mu, sd = s.X.mean(0), s.X.std(0); sd = np.where(sd > 0, sd, 1.); Z, t = (s.X - mu) / sd, s.y - s.y.mean(); d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); lam = np.minimum(np.array(RHO) * (s.N - 1) / d.sum(), 1.); w = 1 / (1 + lam[:, None] * d); q = Q.T @ t
         l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz); u = np.exp(l - logsumexp(l)) * lam; b = Z.T @ (Q @ (u @ w * q)) / sd
         return State(0, tuple(("x", j) for j in range(s.p)), s.c0 + logsumexp(l) - log(len(lam)), -LN2 * (1 + np.log2(1.25)) - 2 * log(s.p + 1), np.r_[s.y.mean() - mu @ b, b])
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
