@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 results/audit_rows.jsonl.part
 results/audit_operon_srb*.part
+results/audit_bms_np8.jsonl.part
