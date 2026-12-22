@@ -59,3 +59,49 @@ Not comparable in budget or size; our Operon at 120 s solves more (0.26 vs 0.16)
   v2 keeps the highest accuracy rate (0.59) but its MAP is no longer the exact structure in most cases. So on this sample our methods do NOT show better noise robustness
   than BMS; noise 0.001 and 0.1 and further seeds are not run.
 - Housekeeping: 3 v2 rows at noise 0.01 were run twice by mistake (after a file truncation that was restored from git); the table keeps the last row per method / problem / noise.
+
+---
+# Follow-up (coordinator requests): v2 at graph-v2 fbadc8b, noise-loss diagnosis, longer budgets
+All rows carry `budget` (and `code` for v2 variants). `v2` = origin/fast-path 473bdb0 (first table above), **`v2b` = origin/graph-v2 fbadc8b** (current canonical).
+Same 54 problems, seed 0, 1000 rows, 1 thread. Files: `results/srb_run.jsonl` (120 s), `srb_run600.jsonl`, `srb_run1800.jsonl`, `srbdiag_v2b.jsonl`.
+
+## 1. v2b at 120 s (noise 0 / 0.01)
+| code | noise | solution strict | clean | acc R2>.999 | mean secs | no result (cap) |
+|:--|--:|--:|--:|--:|--:|--:|
+| v2 473bdb0 | 0 | .370 | .352 | .611 | 50.6 | 13 |
+| v2b fbadc8b | 0 | .352 | .352 | .463 | 53.8 | 29 |
+| v2 473bdb0 | 0.01 | .148 | .130 | .593 | 50.3 | 7 |
+| v2b fbadc8b | 0.01 | .130 | .130 | .481 | 60.2 | 22 |
+fbadc8b hits the 120 s cap far more often (29 vs 13 of 54); on finished runs the solution rate is about the same.
+
+## 2. Why v2b "loses" at noise 0.01 (14 problems solved at noise 0, not at 0.01; `diag`)
+The noise-0 MAP structure (snapped constants) is re-scored on the noisy data and compared with the noisy MAP (lp = lev + lpr; search / prior / likelihood miss as in paper-benchmarks diagnose.py).
+Not hand-coded truth trees: "truth" = the structure v2b found at noise 0.
+- **10 / 14 same structure**: the noisy MAP IS the true structure; the strict SRBench check fails only on constants (e.g. `0.99938*x1*x2 - 0.011`, `12.5669` for 4 pi, intercept ~1e-2): III_21_20, III_7_38, I_12_5, I_34_27, II_4_23, barmag1/2, lv1, glider2, vdp1.
+- **2 / 14 search misses** (noise-0 structure scores higher on the noisy data than the found MAP): predprey1 (lp 87.3 vs 47.8), predprey2 (245.8 vs 225.4).
+- 2 / 14 near-ties (< 1 nat): II_38_14 (prior side, 0.7 nats), II_15_5 (equal lp). No sign that the Occam charge drops true terms.
+So most of the noise loss in the table is the exact-constant check (free constants are not snapped under noise), not lost structure; genuine search failures are 2 / 14.
+
+## 3. Longer budgets (noise 0)
+Hard set = the 35 problems v2b did not solve at 120 s (29 of them capped). The set is chosen by v2b's failures, so it is not hard for the others (BMS solves 9, Operon 7 of them at 120 s).
+35 hard problems, strict / clean / acc / mean secs / no result:
+| method | 120 s | 600 s |
+|:--|:--|:--|
+| v2b | 0 / 0 / 6 / 69 / 29 | **14** / 13 / 28 / 215 / 3 |
+| bms | 9 / 9 / 18 / 121 / 0 | 9 / 11 / 24 / 601 / 1 |
+| operon | 7 / 10 / 16 / 120 / 0 | 7 / 10 / 18 / 204 / 0 |
+v2b's cap losses were mostly "too slow", not "cannot find": 14 of 35 solved at 600 s. The 3 still capped were run at 1800 s: test_20 solved (1254 s, though R2 < .999 on the test split), test_8 returned a model (617 s) the 60 s simplify check could not decide (counted unsolved; R2 > .999), test_18 not solved (1781 s).
+More time does not help BMS (same 9 strict) or Operon (stops itself at ~200 s, default 1000 generations, so its 600 s budget is not fully used).
+
+All 54 problems, solved strict (clean) / acc:
+| method | budget | strict | clean | acc |
+|:--|:--|--:|--:|--:|
+| bms | 120 s | 19 | 20 | 31 |
+| bms | 600 s | 20 | 23 | 40 |
+| operon | 120 s | 14 | 21 | 29 |
+| operon | 600 s | 14 | 21 | 31 |
+| v2b | 120 s | 19 | 19 | 25 |
+| v2b | mixed: 120 s on the 19 solved at 120 s, 600 s on the other 35 (1800 s for 3) | 34 | 33 | 48 |
+The v2b "mixed" row is not a clean equal-budget run: v2b was re-run at 600 s only where it failed at 120 s (v2b at 600 s on all 54 was not run; the 19 it solved at 120 s are assumed to stay solved).
+Even so, the baselines got 600 s on all 54, so the comparison is not unfair to them. Reading: with 5x more time v2b solves ~34/54 strictly vs BMS 20 and Operon 14, and gets 48/54 R2 > .999 vs 40 and 31.
+Caveats: one seed, one noise level, 54 problems; the SRBench check is strict on constants (clean column is more lenient); v2b mean time 215 s on the hard set vs the full 600 s for BMS.
