@@ -167,6 +167,7 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 | all (132) | q (ee94280) | 0.743 [0.58, 0.90] | 66 | 14 / 4 | 0.39 | 35 | 9% |
 
 - Both parts help, about independently (squared error over all cells): the state .871 [.75, .98] under the old prior and .874 [.78, .96] under the new one; the new subset prior .808 [.65, .94] without the state and .810 [.65, .96] with it.
+- f8b04d6 limits the scale of the all-inputs state to lam <= 1. Rerun of the 8 sets with p <= 20 (`results/core_linear_gn_dev_f8b04d6_p20.jsonl`), the only ones the limit can reach: the evidence moves by at most .59 nats, only at p = 5; the same answers. That commit also changes the peel search, which was not rerun on the other 124 sets.
 - Few terms: only the subset prior moves anything (.90 [.71, 1.08], not established): it adds 1-2 false terms in 3 sets, near-ties of .07-.60 nats, and finds the whole truth in 3 sets where v2 stops early.
 
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
