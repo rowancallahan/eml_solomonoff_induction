@@ -17,14 +17,16 @@
          def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
          def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
          [space(t) for t in s.tops]
-@@ -472,15 +473,31 @@
+@@ -472,15 +473,33 @@
  
  LIN, M_STOP, T_BF, NTOP = -.5, 10, 3., 30  # shallow grammar level; stop after M sweeps of agreement; run the full chains when a deeper state beats the shallow MAP by T nats (BF ~ 20); best peel states kept
  def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
 -def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
 +class Linear(Model):
 +    """linear_only: y = a + X_S b + e, normal noise. Prior: k = |S| ~ 1 / ((k + 1)(k + 2)) on 0..p, then which k inputs, uniformly; it sums to 1. k < p: score as in model.py (g = N).
-+    k = p, every input: b ~ N(0, lam s2 I) on the standardised inputs, lam averaged over 6 signal / noise ratios, at most 1 (unit information); this also fits p >= N. One equation, one score."""
++    k = p, every input: b ~ N(0, lam s2 I) on the standardised inputs, lam averaged over 6 signal / noise ratios, at most 1 (unit information); this also fits p >= N. One equation, one score.
++    Limit: at low noise with few inputs (seen at p = 3, noise sd .05; with near-copies among the inputs up to p = 20) the state with every input can beat the true subset, with a much larger error: its prior shrinks a signal along a
++    high-variance direction less than g = N does. g = N for k = p too would cure that, but costs 10% MSE on linear truths, 90% on dense ones (notes of branch core-linear)."""
 +    exp = False
 +    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); assert noise == "normal"; k = 0, tuple(sorted((("x", j) for j in range(s.p)), key=repr)); s.cache[k] = s.score(*k)
 +    def size(s, k): return np.where((k >= 0) & (k <= s.p), log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1.) + gammaln(k + 1.) + gammaln(np.maximum(s.p - k, 0) + 1.), -INF)

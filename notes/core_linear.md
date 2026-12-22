@@ -200,7 +200,7 @@ The variant above keeps the new subset prior 1 / ((k + 1)(k + 2) C(p, k)). The s
 - The linear gain is confirmed on fresh seeds, the harm on nearly linear laws too. Neither prior is adopted.
 
 ## linear_only=True (patch, not merged)
-`linear_only.patch` against search-additive 77a2a7f, infer.py only (+24 / -7 lines); `check_linear_only.py` runs where it is applied. `infer.fast(X, y, linear_only=True)`: normal noise, linear equations only. Prior: size k ~ 1 / ((k + 1)(k + 2)) on 0..p, then a uniform subset, so it sums to 1. k < p: g = N as in the model. k = p is always scored as the all-inputs state (ridge evidence, scale at most unit information), so no equation has two scores (the flaw of arm B). Search: stage 1 of the existing one (greedy path, informed add / delete / swap), no peel, no new sampler.
+`linear_only.patch` against search-additive b4f682a, infer.py only (+26 / -7 lines); `check_linear_only.py` runs where it is applied. `infer.fast(X, y, linear_only=True)`: normal noise, linear equations only. Prior: size k ~ 1 / ((k + 1)(k + 2)) on 0..p, then a uniform subset, so it sums to 1. k < p: g = N as in the model. k = p is always scored as the all-inputs state (ridge evidence, scale at most unit information), so no equation has two scores (the flaw of arm B). Search: stage 1 of the existing one (greedy path, informed add / delete / swap), no peel, no new sampler.
 - Option off: every scored state, constant and chain bit-identical on 13 data sets with f67451a and on 10 with 77a2a7f (normal, lognormal and count data). The tables were made on f67451a; on 77a2a7f all 252 linear_only answers are the same.
 - Option on: MAP = enumeration for p <= 9, fast scores = exact, evidence = direct computation; deadlines of 0, .05 and .5 s give a finite answer that carries its prior. Other noise models are refused by an assertion.
 
@@ -264,6 +264,65 @@ Linear groups of the frozen test (already seen; error relative to the training m
 - Cause: the two priors differ in shape, not in size. In the 12 near-copy and 12 independent cases (p = 3, noise sd .05) the largest scale, lam = 1, holds at least 75% of the all-inputs state. The ridge prior shrinks a signal along a high-variance direction less than g = N does, worth up to 23 nats at low noise. With g = N for the full set too, the truth leads by at least 1.4 nats in all 24.
 - Form 2, the only alternative tried: the full set gets g = N wherever that is defined (p < N - 1, full rank), the ridge state only elsewhere. Adopted only if the low-noise failure goes away and the MSE over the 132 development sets rises by at most 2%; otherwise form 1 stays and the docstring states the limit.
 - Fresh check of the form that remains, with v2, susieR and lasso: core_linear.py `sim`, 60 of the 69 cells (`np.random.default_rng(712).permutation(69)[:60]`), one draw each, seed 712,000 + 10 x cell index. 711,000-711,682 were used by block 2. Reported: exact, MSE, MAE; no mark.
+
+### Outcome: form 2 not adopted, form 1 stays with its limit in the docstring
+Low noise, N = 100, 12 draws per case (exact in form 1 -> form 2; error of the answer in units of the noise variance; the true subset has .02-.04):
+
+| case (two true inputs) | noise sd | exact | error |
+|---|---|---|---|
+| p = 3, independent | .05 | 8 -> 12 | .066 -> .042 |
+| p = 3, independent | .005 | 8 -> 12 | 2.18 -> .042 |
+| p = 3, near-copy | .05 | 0 -> 12 | .28 -> .035 |
+| p = 3, near-copy | .005 | 0 -> 12 | 25.1 -> .035 |
+| p = 6, near-copy | .05 | 0 -> 12 | .30 -> .025 |
+| p = 6, near-copy | .005 | 0 -> 12 | 25.0 -> .025 |
+
+p = 6 independent and p = 20 with 3 true inputs: 12 of 12 in both forms; p = 20 with 10 true inputs and a near-copy: 10 -> 12, error .25 -> .13 at sd .05. At sd .5 and p = 3 form 2 is worse with independent inputs (12 -> 10) and better with a near-copy (4 -> 8).
+
+Form 2 cures the failure but costs 10.5% MSE on the 132 development sets (limit 2%), so it is not adopted:
+
+| group | form 2 / form 1, MSE [95%] | exact 1 -> 2 | empty 1 -> 2 | all inputs 1 -> 2 | changed |
+|---|---|---|---|---|---|
+| dev, all (132) | 1.105 [1.03, 1.22] | 67 -> 61 | 34 -> 34 | 19 -> 8 | 15 |
+| dev, few (76) | 1.002 [1.00, 1.01] | 54 -> 54 | 7 -> 7 | 2 -> 2 | 2 |
+| dev, 10+ (42) | 1.099 [1.00, 1.25] | 5 -> 5 | 21 -> 21 | 9 -> 4 | 5 |
+| dev, dense (14) | 1.900 [1.11, 3.40] | 8 -> 2 | 6 -> 6 | 8 -> 2 | 8 |
+| frozen few (48) | 1.000 [1.00, 1.00] | 37 -> 37 | 3 -> 3 | 0 -> 0 | 0 |
+| frozen many (40) | 1.000 [1.00, 1.00] | 1 -> 1 | 16 -> 16 | 3 -> 3 | 0 |
+| frozen dense (32) | 1.139 [1.04, 1.29] | 16 -> 10 | 13 -> 14 | 16 -> 10 | 10 |
+| frozen dense, p < N - 1 (11) | 2.124 [1.40, 3.25] | 10 -> 4 | 1 -> 2 | 10 -> 4 | 10 |
+| frozen all (120) | 1.051 [1.01, 1.10] | 54 -> 48 | 32 -> 33 | 19 -> 13 | 10 |
+
+### Fresh check of form 1 (60 draws announced above, one per cell; one of them without signal counts only under "all")
+
+| group | method | MSE (median rule = 1) | MAE | MSE / v2, geometric mean [95%] | exact | + / - against linear_only | false terms, sparse answers | empty | all inputs |
+|---|---|---|---|---|---|---|---|---|---|
+| few (s <= 5) (33) | linear_only | 0.1718 | 0.2701 | 1.085 [0.99, 1.23] | 24 | 0 / 0 | 0.25 | 5 | 1 |
+| few (s <= 5) (33) | v2 | 0.1648 | 0.2589 | 1.000 [1.00, 1.00] | 26 | 2 / 0 | 0.06 | 5 | 0 |
+| few (s <= 5) (33) | susie | 0.2439 | 0.3460 | 1.625 [1.14, 2.50] | 22 | 2 / 4 | 0.06 | 8 | 0 |
+| few (s <= 5) (33) | lasso | 0.2021 | 0.3736 | 3.760 [2.65, 5.24] | 1 | 0 / 23 | 17.88 | 1 | 0 |
+| few, p <= N (8) | linear_only | 0.0111 | 0.0945 | 0.966 [0.90, 1.00] | 8 | 0 / 0 | 0.00 | 0 | 1 |
+| few, p <= N (8) | v2 | 0.0113 | 0.0959 | 1.000 [1.00, 1.00] | 8 | 0 / 0 | 0.00 | 0 | 0 |
+| few, p <= N (8) | susie | 0.0527 | 0.1575 | 1.568 [0.92, 4.15] | 7 | 0 / 1 | 0.00 | 0 | 0 |
+| few, p <= N (8) | lasso | 0.0319 | 0.1652 | 3.107 [1.83, 5.36] | 1 | 0 / 7 | 7.38 | 0 | 0 |
+| few, p > N (25) | linear_only | 0.2233 | 0.3263 | 1.126 [1.00, 1.33] | 16 | 0 / 0 | 0.32 | 5 | 0 |
+| few, p > N (25) | v2 | 0.2140 | 0.3110 | 1.000 [1.00, 1.00] | 18 | 2 / 0 | 0.08 | 5 | 0 |
+| few, p > N (25) | susie | 0.3050 | 0.4063 | 1.644 [1.12, 2.57] | 15 | 2 / 3 | 0.08 | 8 | 0 |
+| few, p > N (25) | lasso | 0.2565 | 0.4404 | 3.997 [2.64, 5.93] | 0 | 0 / 16 | 21.24 | 1 | 0 |
+| 10+ terms (19) | linear_only | 0.6052 | 0.7022 | 0.593 [0.36, 0.87] | 3 | 0 / 0 | 1.31 | 9 | 3 |
+| 10+ terms (19) | v2 | 0.7599 | 0.8329 | 1.000 [1.00, 1.00] | 1 | 0 / 2 | 0.84 | 11 | 0 |
+| 10+ terms (19) | susie | 0.6861 | 0.8037 | 1.065 [0.81, 1.71] | 0 | 0 / 3 | 0.53 | 11 | 0 |
+| 10+ terms (19) | lasso | 0.4926 | 0.6568 | 0.648 [0.49, 0.94] | 0 | 0 / 3 | 42.11 | 2 | 0 |
+| dense (7) | linear_only | 0.4467 | 0.6179 | 0.325 [0.18, 0.62] | 5 | 0 / 0 | 0.00 | 2 | 5 |
+| dense (7) | v2 | 0.9892 | 0.9951 | 1.000 [1.00, 1.00] | 0 | 0 / 5 | 0.00 | 7 | 0 |
+| dense (7) | susie | 0.6492 | 0.8016 | 0.639 [0.56, 0.74] | 0 | 0 / 5 | 0.00 | 5 | 0 |
+| dense (7) | lasso | 0.5209 | 0.6810 | 0.407 [0.23, 0.71] | 3 | 0 / 2 | 0.00 | 0 | 0 |
+| all (60) | linear_only | 0.3549 | 0.4597 | 0.777 [0.63, 0.94] | 33 | 0 / 0 | 0.57 | 17 | 9 |
+| all (60) | v2 | 0.4634 | 0.5389 | 1.000 [1.00, 1.00] | 28 | 2 / 7 | 0.30 | 24 | 0 |
+| all (60) | susie | 0.4438 | 0.5550 | 1.271 [1.00, 1.67] | 23 | 2 / 12 | 0.20 | 25 | 0 |
+| all (60) | lasso | 0.3446 | 0.5096 | 1.666 [1.20, 2.33] | 4 | 0 / 29 | 23.35 | 3 | 0 |
+
+Mean MSE of linear_only relative to v2 .77 [.63, .89], susieR .80 [.65, .93], lasso 1.03 [.89, 1.17].
 
 ## 28 real sets (new code with 200 s; stored rows of the others with 600 s)
 | mean / median error, median predictor = 1 | new | v2 | ridge | lasso | susieR | TabPFN | boosting |
