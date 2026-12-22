@@ -4,7 +4,7 @@
   b ~ N(0, tau s2 I) on the standardised inputs Z, tau on the grid TAU (tau = 1: unit information; a fixed tau or g = N expects a signal / noise ratio that grows with k, which buries the truth at large k).
   u: optional dense background of many small effects, u ~ N(0, lam s2 I), integrated out: one switch (1 bit) and one variance on a grid of signal / noise ratios RHO.
   a, b, u, s2 are collapsed: with V = I + lam Z Z', everything is the lam = 0 formula on V^-1/2 (X, y), minus 1/2 log|V|.
-Inference: sequential Monte Carlo over k. Answer: one linear equation a + X beta (posterior mean) and its support {inclusion probability > 1/2}; also the MAP S.
+Inference: sequential Monte Carlo over k. Answer: one linear equation a + X beta (posterior mean) and its support {inclusion probability > 3/4}; also the MAP S.
 Sources: BSLMM (Zhou, Carbonetto, Stephens 2013), SMC on binary spaces (Schaefer, Chopin 2011), informed proposals (Zanella 2020)."""
 import numpy as np
 np.seterr(divide="ignore")  # log 0 = -inf: an impossible move
@@ -72,13 +72,13 @@ def grow(m, rng, P, R, drop=15.):
             up[g] = np.array(ad); last = up[g][np.arange(1, P + 1) * (len(ad) // P) - 1] if k else up[g][[0] * P]
             if k < m.p: lw = logsumexp(last, 1); an = np.searchsorted(np.cumsum(np.exp(lw - logsumexp(lw))), (L + rng.random()) / P).clip(0, P - 1); Ps[g] = [Ps[g][a] + [int(np.searchsorted(np.cumsum(np.exp(last[a] - lw[a])), rng.random()).clip(0, m.p - 1))] for a in an]
         q = np.array([m.post(S) for S in X]); n = len(X) / len(Ps); D = np.array([m.post(S) for S in {tuple(sorted(S)) for S in X}]); zg |= {g: max(zg[g], logsumexp(D[:, g[0], g[1]])) for g in Ps}  # Z_{k, g} >= the mass seen
-        w = logsumexp(q, (1, 2)) - logsumexp([np.log(n) + q[:, g[0], g[1]] - zg[g] for g in Ps], 0); lz.append(logsumexp(w)); w = np.exp(w - lz[-1]); b, inc = np.zeros(m.p), np.zeros(m.p)
-        for i in np.flatnonzero(w > 1e-3 * w.max()): h = np.unravel_index(rng.choice(q[i].size, p=np.exp(q[i] - logsumexp(q[i])).ravel()), q[i].shape); b += w[i] * m.coef(h, X[i]); inc[X[i]] += w[i]; out.append((lz[-1] + np.log(w[i]), tuple(int(v) for v in h), X[i]))
+        w = logsumexp(q, (1, 2)) - logsumexp([np.log(n) + q[:, g[0], g[1]] - zg[g] for g in Ps], 0); lz.append(logsumexp(w)); w = np.exp(w - lz[-1]); b, inc = np.zeros(m.p), np.zeros(m.p + 1)  # inc[p]: the dense term is on
+        for i in np.flatnonzero(w > 1e-3 * w.max()): h = np.unravel_index(rng.choice(q[i].size, p=np.exp(q[i] - logsumexp(q[i])).ravel()), q[i].shape); b += w[i] * m.coef(h, X[i]); inc[slice(m.p) if h[0] and m.p <= K else X[i]] += w[i]; inc[-1] += w[i] * (h[0] > 0); out.append((lz[-1] + np.log(w[i]), tuple(int(v) for v in h), X[i]))
         Bk.append(b); Ik.append(inc); top = {g: max(top[g], zg[g]) for g in Ps}; Ps = {g: x for g, x in Ps.items() if zg[g] > top[g] - drop and (zg[g] > max(lz) - drop or zg[g] > top[g] - 5)}  # a path ends when it is far below its own maximum, or falling and negligible
         if not Ps: break
     return np.array(lz), np.array(Bk), np.array(Ik), out
 def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add / delete / swap (Barker weights), the scale redrawn every 5 steps -> last state, (mean beta, inclusion, p(k))
-    b, inc, pk, p = np.zeros(m.p), np.zeros(m.p), np.zeros(m.p + 1), m.p; wt = lambda h, S: (lambda n, lp: (w := -np.logaddexp(0, lp - n), logsumexp(w), lp))(*m.nbr(h, S)); cur = wt(h, S)
+    b, inc, pk, p = np.zeros(m.p), np.zeros(m.p + 1), np.zeros(m.p + 1), m.p; wt = lambda h, S: (lambda n, lp: (w := -np.logaddexp(0, lp - n), logsumexp(w), lp))(*m.nbr(h, S)); cur = wt(h, S)
     for t in range(T):
         if t % 5 == 0: q = m.post(S); g = divmod(int(rng.choice(q.size, p=np.exp(q - logsumexp(q)).ravel())), len(TAU)); cur = cur if g == h else wt(g, S); h = g
         w, z, lp = cur; k = len(S); i = min(int(np.searchsorted(np.cumsum(np.exp(w - z)), rng.random())), len(w) - 1); j, o = (i, None) if i < p else (None, i - p) if i < p + k else ((i - p - k) % p, (i - p - k) // p)
@@ -86,11 +86,12 @@ def chain(m, rng, h, S, T):  # T steps of informed Metropolis-Hastings over add 
         if np.isfinite(w[i]) and n < m.N - 3:
             new = wt(h, V); back = p + n - 1 if o is None else S[o] if j is None else p + n + (n - 1) * p + S[o]
             if np.log(rng.random()) < new[2] - lp + new[0][back] - new[1] - w[i] + z: S, cur = V, new
-        b += m.coef(h, S) / T; inc[S] += 1 / T; pk[len(S)] += 1 / T
+        b += m.coef(h, S) / T; inc[slice(p) if h[0] and p <= min(m.N // 3, 100) else S] += 1 / T; inc[-1] += (h[0] > 0) / T; pk[len(S)] += 1 / T
     return h, S, (b, inc, pk)
 def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
     """Two independent SMC runs, pooled with weights Z. If their predictions differ by more than tol x noise sd: M chains started from the pooled weighted samples, T steps at a time, until the means of
-    the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip; S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
+    the even and the odd chains agree to tol, or M x steps x p reaches `work`. -> dict(a, beta: posterior mean equation; pip: P(j in S | y), where the dense term counts as S = all inputs if that is a reachable state (p <= K:
+    the same function); dense: P(dense term on | y); support: pip > 3/4 (one false term costs three missed ones); S, h, lp: MAP; pk = p(k | y); logZ; gap; steps)"""
     m = Linear(X, y); Z = (X - m.mu) / m.sd; rng = np.random.default_rng((seed, 2)); runs = [grow(m, np.random.default_rng((seed, r)), P, R) for r in range(2)]; w = np.array([logsumexp(r[0]) for r in runs]); logZ, steps = logsumexp(w) - np.log(2), 0
     q = [np.exp(r[0] - logsumexp(r[0])) for r in runs]; E = [(a @ r[1], a @ r[2], np.pad(a, (0, m.p + 1 - len(a)))) for a, r in zip(q, runs)]; w = np.exp(w - logsumexp(w))
     def summary(E, w, F): res = y - m.ym - Z @ sum(a * e[0] for a, e in zip(w, E)); d = Z @ F / 2; return np.sqrt(d @ d / max(res @ res, 1e-12))
@@ -101,4 +102,4 @@ def fit(X, y, seed=0, P=2, R=2, tol=.05, M=16, T=50, work=1.2e7):
             for c in C: h, S, new = chain(m, rng, *c[:2], T); c[:] = [h, S, [(steps * a + T * b) / (steps + T) for a, b in zip(c[2] or [0., 0., 0.], new)]]
             steps += T; E, w = [c[2] for c in C], np.ones(M) / M; gap = summary(E, w, np.mean([e[0] for e in E[::2]], 0) - np.mean([e[0] for e in E[1::2]], 0))
     beta, pip, pk = (sum(a * e[c] for a, e in zip(w, E)) for c in range(3)); (S, q), b = max(m.seen.items(), key=lambda t: t[1].max()), beta / m.sd
-    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip, S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, m=m)
+    return dict(a=m.ym - m.mu @ b, beta=b, pip=pip[:-1], dense=pip[-1], support=np.flatnonzero(pip[:-1] > .75), S=S, h=divmod(int(np.argmax(q)), len(TAU)), lp=q.max(), pk=pk, logZ=logZ, steps=steps, gap=gap, m=m)

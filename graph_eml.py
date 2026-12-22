@@ -423,7 +423,7 @@ def fast(X, y, noise="normal", chains=4, seed=0, **kw):
     """normal noise: the linear object first (linear.py). If no non-linear root beats it by T_BF nats, stop: the answer is linear. Else the graph search, and the class with more evidence answers.
     -> model, traces. m.linear: the linear fit (None: not run); m.beta = (a, beta): the answer when it is linear, else None"""
     if noise != "normal": m, tr = search(X, y, noise, chains, seed, **kw); m.linear = m.beta = None; return m, tr
-    f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in np.flatnonzero(f["pip"] > .5)]
+    f = linear_fit(X, np.asarray(y, float), seed=seed); m = Model(X, y, noise); f["beyond"] = beyond(m, f); S = [(("x", int(j)), ()) for j in f["support"]]
     if f["beyond"] > T_BF: m, tr = search(X, y, noise, chains, seed, **kw)
     else: tr, m.expanded, m.deep_mass, m.acc, m.sweeps_shallow, m.sweeps = [[m.state(0, S)]] * chains, False, 0., {}, 0, 0
     nl = [s.lp for s in m.cache.values() if np.isfinite(s.lp) and (s.top or any(e[0] != "x" for e in s.trees))]; m.linear = f; f["odds"] = f["logZ"] - LN2 * (1 + np.log2(1.25)) - (logsumexp(nl) if nl else -INF)
