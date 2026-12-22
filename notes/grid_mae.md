@@ -78,13 +78,14 @@ The error results, combined against each package:
 - **random**: ahead of PySR (either pick), Operon and BMS in-range. In extrapolation ahead of PySR and BMS; against Operon -.040 [-.081, .001].
 - **poisson**: ahead of BMS, Operon in-range and the PySR default; against `pysr_pick` -.031 [-.064, .003]. Our method is told that the data are counts, the packages are not.
 - **wide**: ahead of Operon. In-range BMS is closer on 41 runs against 18, but the averages are level.
-- **linreg**: far ahead of PySR and BMS (33 of 60 BMS runs crash, all at p = 500 or 1000; the cause is not stored, an earlier batch at p = 1000 was killed for memory), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
+- **linreg**: far ahead of PySR and BMS (20 of 60 BMS runs fail on memory), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
 
 **What limits these comparisons**
 - Averages are capped at 1 and are moved by few bad runs; the counts of closer runs often point the other way. Both are in the pairs table.
 - Columns ending in `_old` are rows replaced by reruns. `_raw120` sources had 120 s of wall time on slower hosts. The source and budget of each cell are listed at the end of the tables file.
 - Our method is told the noise family on random, poisson, wide and autofe.
-- BMS on linreg: the 25 crashed runs at p = 500 and 1000 are being repeated by their owner, so the cell shows 35 finished runs only.
+- BMS on linreg: 20 of 60 runs fail on memory (all at p = 1000, 13.8 GB even when run alone) and score 1.
+- TabPFN (seed 0, a reference only): on random, 16 of the 102 draws are left out to save time, every second one per training-set size from 10,000 cells (rows x inputs) on, chosen by position. A run over 600 s counts as failed.
 - Cut equations (SINDy, some lasso and autofeat cells) are bounds, not results.
 - All suites are development data for our method.
 

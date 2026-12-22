@@ -67,7 +67,7 @@ def rows():
                 add(r, f, s, c, r["seed"], "operon", "front", None, front=r["front"], raw="", default=(r["expr"], r["exact"]) if "expr_bic" in r else None); m = "operon_bic"
                 if "expr_bic" in r: r = r | dict(expr=r["expr_bic"], exact=r["exact_bic"])
             elif m == "operon": m = "operon_old"  # no front: old selection rule
-            add(r, f, s, c, r["seed"], m, key if v2 else re.sub(r"\bX(\d+)", r"x\1", r["expr"].replace("^", "**")) if m == "operon_bic" else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), x0="cols" if f.startswith("grid_pysr_srbench") else "x1", **k)  # those rows: default pick in the problem's own names, front in x1..
+            add(r, f, s, c, r["seed"], m, key if v2 else re.sub(r"\bX(\d+)", r"x\1", r["expr"].replace("^", "**")) if m == "operon_bic" else r["expr"], r["exact"], 10 ** 9 if f in ("grid_boom_linreg.jsonl", "grid_susier_linreg.jsonl", "grid_lasso_linreg.jsonl") else 400 if v2 or not any(m in f for m in ("bms", "operon", "gplearn")) else 2000 if "bms" not in f else 10 ** 9, status=r.get("status", "ok"), x0="cols" if f.startswith(("grid_pysr_srbench", "grid_gplearn_srbench")) else "x1", **k)  # those rows: gplearn and the default PySR pick in the problem's own names, front in x1..
     for i in range(4):
         for r in J("origin/bl-grid", f"blgrid_{i}.jsonl"):
             if r["method"] != "macro": add(r, "blgrid", r["suite"], r["case"], r["seed"], OLD.get(r["method"], r["method"]), r["expr"], r["exact"], 300, r2=r["r2"])
