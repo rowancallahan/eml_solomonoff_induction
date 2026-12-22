@@ -142,3 +142,21 @@ classes with at least half right (>= 4 of 8): **0 of 12**; right 2 (bounded side
 | multiplicative noise (lognormal) | 0 | 0 | 0 | 0 | - / - | - / - | - (-) |
 
 classes with at least half right (>= 4 of 8): **1 of 12**; right 6 (bounded side count 5), nearly 0, right_form 0 of 8
+
+### bms at 120 s (96 of 96 rows)
+| class | n | right | nearly | right_form | rel. sq. err in / ex (median) | rel. abs. err in / ex | nodes (truth) |
+|---|---|---|---|---|---|---|---|
+| products and ratios | 8 | 8 | 0 | 0 | 1.4e-07 / 3.91e-06 | 0.000281 / 0.00172 | 8 (8.5) |
+| low polynomials | 8 | 8 | 0 | 0 | 6.12e-06 / 4.35e-05 | 0.00221 / 0.00769 | 10 (12) |
+| real exponents | 8 | 8 | 0 | 0 | 6.37e-06 / 0.000211 | 0.00247 / 0.0174 | 9 (10) |
+| exponentials and logs | 8 | 3 | 0 | 0 | 0.000263 / 0.000972 | 0.0126 / 0.0298 | 13.5 (10) |
+| periodic | 8 | 1 | 2 | 1 | 0.000113 / 1.29 | 0.00875 / 1.04 | 12 (9.5) |
+| saturating / rational | 8 | 4 | 1 | 1 | 1.85e-05 / 0.000796 | 0.00376 / 0.0279 | 11.5 (11) |
+| nested | 8 | 2 | 0 | 0 | 7.59e-05 / 0.0109 | 0.00766 / 0.0968 | 11.5 (12) |
+| law plus linear terms | 8 | 2 | 0 | 0 | 0.000589 / 0.0577 | 0.0176 / 0.232 | 13.5 (12.5) |
+| two laws added | 8 | 5 | 0 | 0 | 3.86e-05 / 0.00374 | 0.00593 / 0.0623 | 13 (13) |
+| 50 irrelevant inputs | 8 | 6 | 0 | 0 | 7.52e-06 / 0.000559 | 0.00262 / 0.027 | 9 (9.5) |
+| counts (Poisson) | 8 | 7 | 0 | 0 | 0.000435 / 0.0383 | 0.0217 / 0.214 | 5 (5.5) |
+| multiplicative noise (lognormal) | 8 | 4 | 0 | 2 | 0.000147 / 0.00109 | 0.00696 / 0.0371 | 13 (12.5) |
+
+classes with at least half right (>= 4 of 8): **8 of 12**; right 58 (bounded side count 58), nearly 3, right_form 4 of 96
