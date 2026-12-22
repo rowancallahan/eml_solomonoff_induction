@@ -137,37 +137,31 @@ classic,Doppler f0 c/(c - v)|0.05,2,bms
 classic,Doppler f0 c/(c - v)|0.05,2,gplearn
 classic,Doppler f0 c/(c - v)|0.05,2,sindy
 classic,Doppler f0 c/(c - v)|0.05,2,autofeat
-classic,Gaussian exp(-x^2/2)|0.01,0,pysr
 classic,Gaussian exp(-x^2/2)|0.01,0,operon
 classic,Gaussian exp(-x^2/2)|0.01,0,bms
 classic,Gaussian exp(-x^2/2)|0.01,0,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,0,sindy
 classic,Gaussian exp(-x^2/2)|0.01,0,autofeat
-classic,Gaussian exp(-x^2/2)|0.01,1,pysr
 classic,Gaussian exp(-x^2/2)|0.01,1,operon
 classic,Gaussian exp(-x^2/2)|0.01,1,bms
 classic,Gaussian exp(-x^2/2)|0.01,1,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,1,sindy
 classic,Gaussian exp(-x^2/2)|0.01,1,autofeat
-classic,Gaussian exp(-x^2/2)|0.01,2,pysr
 classic,Gaussian exp(-x^2/2)|0.01,2,operon
 classic,Gaussian exp(-x^2/2)|0.01,2,bms
 classic,Gaussian exp(-x^2/2)|0.01,2,gplearn
 classic,Gaussian exp(-x^2/2)|0.01,2,sindy
 classic,Gaussian exp(-x^2/2)|0.01,2,autofeat
-classic,Gaussian exp(-x^2/2)|0.05,0,pysr
 classic,Gaussian exp(-x^2/2)|0.05,0,operon
 classic,Gaussian exp(-x^2/2)|0.05,0,bms
 classic,Gaussian exp(-x^2/2)|0.05,0,gplearn
 classic,Gaussian exp(-x^2/2)|0.05,0,sindy
 classic,Gaussian exp(-x^2/2)|0.05,0,autofeat
-classic,Gaussian exp(-x^2/2)|0.05,1,pysr
 classic,Gaussian exp(-x^2/2)|0.05,1,operon
 classic,Gaussian exp(-x^2/2)|0.05,1,bms
 classic,Gaussian exp(-x^2/2)|0.05,1,gplearn
 classic,Gaussian exp(-x^2/2)|0.05,1,sindy
 classic,Gaussian exp(-x^2/2)|0.05,1,autofeat
-classic,Gaussian exp(-x^2/2)|0.05,2,pysr
 classic,Gaussian exp(-x^2/2)|0.05,2,operon
 classic,Gaussian exp(-x^2/2)|0.05,2,bms
 classic,Gaussian exp(-x^2/2)|0.05,2,gplearn
@@ -353,7 +347,6 @@ classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,bms
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,gplearn
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,sindy
 classic,Hill n=3 S^3/(1.2^3 + S^3)|0.05,2,autofeat
-classic,I.6.2 normal(th; sig)|0.01,0,pysr
 classic,I.6.2 normal(th; sig)|0.01,0,operon
 classic,I.6.2 normal(th; sig)|0.01,0,bms
 classic,I.6.2 normal(th; sig)|0.01,0,gplearn
@@ -671,37 +664,31 @@ classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,bms
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,gplearn
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,sindy
 classic,Q10 2 * 2.3^((T-20)/10)|0.05,2,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.01,0,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,0,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.01,1,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,1,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.01,2,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.01,2,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.05,0,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.05,0,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.05,0,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.05,0,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.05,0,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.05,0,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.05,1,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,gplearn
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,sindy
 classic,Snell n2 = n1 sin t1/sin t2|0.05,1,autofeat
-classic,Snell n2 = n1 sin t1/sin t2|0.05,2,pysr
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,operon
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,bms
 classic,Snell n2 = n1 sin t1/sin t2|0.05,2,gplearn
@@ -1019,37 +1006,31 @@ classic,half-life N0 2^(-t/tau)|0.05,2,bms
 classic,half-life N0 2^(-t/tau)|0.05,2,gplearn
 classic,half-life N0 2^(-t/tau)|0.05,2,sindy
 classic,half-life N0 2^(-t/tau)|0.05,2,autofeat
-classic,ideal gas n R T/V|0.01,0,pysr
 classic,ideal gas n R T/V|0.01,0,operon
 classic,ideal gas n R T/V|0.01,0,bms
 classic,ideal gas n R T/V|0.01,0,gplearn
 classic,ideal gas n R T/V|0.01,0,sindy
 classic,ideal gas n R T/V|0.01,0,autofeat
-classic,ideal gas n R T/V|0.01,1,pysr
 classic,ideal gas n R T/V|0.01,1,operon
 classic,ideal gas n R T/V|0.01,1,bms
 classic,ideal gas n R T/V|0.01,1,gplearn
 classic,ideal gas n R T/V|0.01,1,sindy
 classic,ideal gas n R T/V|0.01,1,autofeat
-classic,ideal gas n R T/V|0.01,2,pysr
 classic,ideal gas n R T/V|0.01,2,operon
 classic,ideal gas n R T/V|0.01,2,bms
 classic,ideal gas n R T/V|0.01,2,gplearn
 classic,ideal gas n R T/V|0.01,2,sindy
 classic,ideal gas n R T/V|0.01,2,autofeat
-classic,ideal gas n R T/V|0.05,0,pysr
 classic,ideal gas n R T/V|0.05,0,operon
 classic,ideal gas n R T/V|0.05,0,bms
 classic,ideal gas n R T/V|0.05,0,gplearn
 classic,ideal gas n R T/V|0.05,0,sindy
 classic,ideal gas n R T/V|0.05,0,autofeat
-classic,ideal gas n R T/V|0.05,1,pysr
 classic,ideal gas n R T/V|0.05,1,operon
 classic,ideal gas n R T/V|0.05,1,bms
 classic,ideal gas n R T/V|0.05,1,gplearn
 classic,ideal gas n R T/V|0.05,1,sindy
 classic,ideal gas n R T/V|0.05,1,autofeat
-classic,ideal gas n R T/V|0.05,2,pysr
 classic,ideal gas n R T/V|0.05,2,operon
 classic,ideal gas n R T/V|0.05,2,bms
 classic,ideal gas n R T/V|0.05,2,gplearn
@@ -1162,31 +1143,26 @@ classic,pendulum 2pi sqrt(L/g)|0.01,0,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,0,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,0,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,0,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.01,1,pysr
 classic,pendulum 2pi sqrt(L/g)|0.01,1,operon
 classic,pendulum 2pi sqrt(L/g)|0.01,1,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,1,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,1,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,1,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.01,2,pysr
 classic,pendulum 2pi sqrt(L/g)|0.01,2,operon
 classic,pendulum 2pi sqrt(L/g)|0.01,2,bms
 classic,pendulum 2pi sqrt(L/g)|0.01,2,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.01,2,sindy
 classic,pendulum 2pi sqrt(L/g)|0.01,2,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,0,pysr
 classic,pendulum 2pi sqrt(L/g)|0.05,0,operon
 classic,pendulum 2pi sqrt(L/g)|0.05,0,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,0,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,0,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,0,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,1,pysr
 classic,pendulum 2pi sqrt(L/g)|0.05,1,operon
 classic,pendulum 2pi sqrt(L/g)|0.05,1,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,1,gplearn
 classic,pendulum 2pi sqrt(L/g)|0.05,1,sindy
 classic,pendulum 2pi sqrt(L/g)|0.05,1,autofeat
-classic,pendulum 2pi sqrt(L/g)|0.05,2,pysr
 classic,pendulum 2pi sqrt(L/g)|0.05,2,operon
 classic,pendulum 2pi sqrt(L/g)|0.05,2,bms
 classic,pendulum 2pi sqrt(L/g)|0.05,2,gplearn
@@ -1258,37 +1234,31 @@ classic,projectile v^2 sin(2 th)/g|0.05,2,bms
 classic,projectile v^2 sin(2 th)/g|0.05,2,gplearn
 classic,projectile v^2 sin(2 th)/g|0.05,2,sindy
 classic,projectile v^2 sin(2 th)/g|0.05,2,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,0,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,1,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.01,2,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,0,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,gplearn
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,sindy
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,1,autofeat
-classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,pysr
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,operon
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,bms
 classic,relativistic m0/sqrt(1-v^2/c^2)|0.05,2,gplearn
@@ -1631,7 +1601,6 @@ wide,Kepler 2 a^1.5|abs,2,pysr
 wide,Kepler 2 a^1.5|abs,2,operon
 wide,Kepler 2 a^1.5|abs,2,sindy
 wide,Kepler 2 a^1.5|abs,2,autofeat
-wide,Kepler 2 a^1.5|rel,0,pysr
 wide,Kepler 2 a^1.5|rel,0,operon
 wide,Kepler 2 a^1.5|rel,0,sindy
 wide,Kepler 2 a^1.5|rel,0,autofeat
@@ -1717,27 +1686,21 @@ wide,sin(x)|rel,2,pysr
 wide,sin(x)|rel,2,operon
 wide,sin(x)|rel,2,sindy
 wide,sin(x)|rel,2,autofeat
-wide,sqrt(x)|abs,0,pysr
 wide,sqrt(x)|abs,0,operon
 wide,sqrt(x)|abs,0,sindy
 wide,sqrt(x)|abs,0,autofeat
-wide,sqrt(x)|abs,1,pysr
 wide,sqrt(x)|abs,1,operon
 wide,sqrt(x)|abs,1,sindy
 wide,sqrt(x)|abs,1,autofeat
-wide,sqrt(x)|abs,2,pysr
 wide,sqrt(x)|abs,2,operon
 wide,sqrt(x)|abs,2,sindy
 wide,sqrt(x)|abs,2,autofeat
-wide,sqrt(x)|rel,0,pysr
 wide,sqrt(x)|rel,0,operon
 wide,sqrt(x)|rel,0,sindy
 wide,sqrt(x)|rel,0,autofeat
-wide,sqrt(x)|rel,1,pysr
 wide,sqrt(x)|rel,1,operon
 wide,sqrt(x)|rel,1,sindy
 wide,sqrt(x)|rel,1,autofeat
-wide,sqrt(x)|rel,2,pysr
 wide,sqrt(x)|rel,2,operon
 wide,sqrt(x)|rel,2,sindy
 wide,sqrt(x)|rel,2,autofeat
@@ -1789,51 +1752,39 @@ wide,x/y|rel,2,pysr
 wide,x/y|rel,2,operon
 wide,x/y|rel,2,sindy
 wide,x/y|rel,2,autofeat
-wide,x^2|abs,0,pysr
 wide,x^2|abs,0,operon
 wide,x^2|abs,0,sindy
 wide,x^2|abs,0,autofeat
-wide,x^2|abs,1,pysr
 wide,x^2|abs,1,operon
 wide,x^2|abs,1,sindy
 wide,x^2|abs,1,autofeat
-wide,x^2|abs,2,pysr
 wide,x^2|abs,2,operon
 wide,x^2|abs,2,sindy
 wide,x^2|abs,2,autofeat
-wide,x^2|rel,0,pysr
 wide,x^2|rel,0,operon
 wide,x^2|rel,0,sindy
 wide,x^2|rel,0,autofeat
-wide,x^2|rel,1,pysr
 wide,x^2|rel,1,operon
 wide,x^2|rel,1,sindy
 wide,x^2|rel,1,autofeat
-wide,x^2|rel,2,pysr
 wide,x^2|rel,2,operon
 wide,x^2|rel,2,sindy
 wide,x^2|rel,2,autofeat
-wide,x^3|abs,0,pysr
 wide,x^3|abs,0,operon
 wide,x^3|abs,0,sindy
 wide,x^3|abs,0,autofeat
-wide,x^3|abs,1,pysr
 wide,x^3|abs,1,operon
 wide,x^3|abs,1,sindy
 wide,x^3|abs,1,autofeat
-wide,x^3|abs,2,pysr
 wide,x^3|abs,2,operon
 wide,x^3|abs,2,sindy
 wide,x^3|abs,2,autofeat
-wide,x^3|rel,0,pysr
 wide,x^3|rel,0,operon
 wide,x^3|rel,0,sindy
 wide,x^3|rel,0,autofeat
-wide,x^3|rel,1,pysr
 wide,x^3|rel,1,operon
 wide,x^3|rel,1,sindy
 wide,x^3|rel,1,autofeat
-wide,x^3|rel,2,pysr
 wide,x^3|rel,2,operon
 wide,x^3|rel,2,sindy
 wide,x^3|rel,2,autofeat
@@ -1910,603 +1861,341 @@ autofe,single-exp,2,autofeat
 linreg,p100,0,pysr
 linreg,p100,0,operon
 linreg,p100,0,bms
-linreg,p100,0,sissopp
-linreg,p100,0,gplearn
-linreg,p100,0,sindy
-linreg,p100,0,autofeat
 linreg,p100,0,boom
 linreg,p100,0,susier_Lp
 linreg,p100,0,lasso
 linreg,p100,1,pysr
 linreg,p100,1,operon
 linreg,p100,1,bms
-linreg,p100,1,sissopp
-linreg,p100,1,gplearn
-linreg,p100,1,sindy
-linreg,p100,1,autofeat
 linreg,p100,1,boom
 linreg,p100,1,susier_Lp
 linreg,p100,1,lasso
 linreg,p100,2,pysr
 linreg,p100,2,operon
 linreg,p100,2,bms
-linreg,p100,2,sissopp
-linreg,p100,2,gplearn
-linreg,p100,2,sindy
-linreg,p100,2,autofeat
 linreg,p100,2,boom
 linreg,p100,2,susier_Lp
 linreg,p100,2,lasso
 linreg,p100,3,pysr
 linreg,p100,3,operon
 linreg,p100,3,bms
-linreg,p100,3,sissopp
-linreg,p100,3,gplearn
-linreg,p100,3,sindy
-linreg,p100,3,autofeat
 linreg,p100,3,boom
 linreg,p100,3,susier_Lp
-linreg,p100,3,lasso
 linreg,p100,4,pysr
 linreg,p100,4,operon
 linreg,p100,4,bms
-linreg,p100,4,sissopp
-linreg,p100,4,gplearn
-linreg,p100,4,sindy
-linreg,p100,4,autofeat
 linreg,p100,4,boom
 linreg,p100,4,susier_Lp
 linreg,p100,4,lasso
 linreg,p1000,0,pysr
 linreg,p1000,0,operon
 linreg,p1000,0,bms
-linreg,p1000,0,sissopp
-linreg,p1000,0,gplearn
-linreg,p1000,0,sindy
-linreg,p1000,0,autofeat
 linreg,p1000,0,boom
 linreg,p1000,0,susier_Lp
-linreg,p1000,0,lasso
 linreg,p1000,1,pysr
 linreg,p1000,1,operon
 linreg,p1000,1,bms
-linreg,p1000,1,sissopp
-linreg,p1000,1,gplearn
-linreg,p1000,1,sindy
-linreg,p1000,1,autofeat
 linreg,p1000,1,boom
 linreg,p1000,1,susier_Lp
-linreg,p1000,1,lasso
 linreg,p1000,2,pysr
 linreg,p1000,2,operon
 linreg,p1000,2,bms
-linreg,p1000,2,sissopp
 linreg,p1000,2,gplearn
-linreg,p1000,2,sindy
-linreg,p1000,2,autofeat
 linreg,p1000,2,boom
 linreg,p1000,2,susier_Lp
-linreg,p1000,2,lasso
 linreg,p1000,3,pysr
 linreg,p1000,3,operon
 linreg,p1000,3,bms
-linreg,p1000,3,sissopp
-linreg,p1000,3,gplearn
-linreg,p1000,3,sindy
-linreg,p1000,3,autofeat
 linreg,p1000,3,boom
 linreg,p1000,3,susier_Lp
-linreg,p1000,3,lasso
 linreg,p1000,4,pysr
 linreg,p1000,4,operon
 linreg,p1000,4,bms
-linreg,p1000,4,sissopp
-linreg,p1000,4,gplearn
-linreg,p1000,4,sindy
-linreg,p1000,4,autofeat
 linreg,p1000,4,boom
 linreg,p1000,4,susier_Lp
-linreg,p1000,4,lasso
 linreg,p1000_int,0,pysr
 linreg,p1000_int,0,operon
 linreg,p1000_int,0,bms
-linreg,p1000_int,0,sissopp
-linreg,p1000_int,0,gplearn
-linreg,p1000_int,0,sindy
-linreg,p1000_int,0,autofeat
 linreg,p1000_int,0,boom
 linreg,p1000_int,0,susier_Lp
-linreg,p1000_int,0,lasso
 linreg,p1000_int,1,pysr
 linreg,p1000_int,1,operon
 linreg,p1000_int,1,bms
-linreg,p1000_int,1,sissopp
-linreg,p1000_int,1,gplearn
-linreg,p1000_int,1,sindy
-linreg,p1000_int,1,autofeat
 linreg,p1000_int,1,boom
 linreg,p1000_int,1,susier_Lp
-linreg,p1000_int,1,lasso
 linreg,p1000_int,2,pysr
 linreg,p1000_int,2,operon
 linreg,p1000_int,2,bms
-linreg,p1000_int,2,sissopp
-linreg,p1000_int,2,gplearn
-linreg,p1000_int,2,sindy
-linreg,p1000_int,2,autofeat
 linreg,p1000_int,2,boom
 linreg,p1000_int,2,susier_Lp
-linreg,p1000_int,2,lasso
 linreg,p1000_int,3,pysr
 linreg,p1000_int,3,operon
 linreg,p1000_int,3,bms
-linreg,p1000_int,3,sissopp
-linreg,p1000_int,3,gplearn
-linreg,p1000_int,3,sindy
-linreg,p1000_int,3,autofeat
 linreg,p1000_int,3,boom
 linreg,p1000_int,3,susier_Lp
-linreg,p1000_int,3,lasso
 linreg,p1000_int,4,pysr
 linreg,p1000_int,4,operon
 linreg,p1000_int,4,bms
-linreg,p1000_int,4,sissopp
-linreg,p1000_int,4,gplearn
-linreg,p1000_int,4,sindy
-linreg,p1000_int,4,autofeat
 linreg,p1000_int,4,boom
 linreg,p1000_int,4,susier_Lp
-linreg,p1000_int,4,lasso
 linreg,p1000_n50,0,pysr
 linreg,p1000_n50,0,operon
 linreg,p1000_n50,0,bms
-linreg,p1000_n50,0,sissopp
 linreg,p1000_n50,0,gplearn
-linreg,p1000_n50,0,sindy
-linreg,p1000_n50,0,autofeat
 linreg,p1000_n50,0,boom
 linreg,p1000_n50,0,susier_Lp
-linreg,p1000_n50,0,lasso
 linreg,p1000_n50,1,pysr
 linreg,p1000_n50,1,operon
 linreg,p1000_n50,1,bms
-linreg,p1000_n50,1,sissopp
-linreg,p1000_n50,1,gplearn
-linreg,p1000_n50,1,sindy
-linreg,p1000_n50,1,autofeat
 linreg,p1000_n50,1,boom
 linreg,p1000_n50,1,susier_Lp
-linreg,p1000_n50,1,lasso
 linreg,p1000_n50,2,pysr
 linreg,p1000_n50,2,operon
 linreg,p1000_n50,2,bms
-linreg,p1000_n50,2,sissopp
 linreg,p1000_n50,2,gplearn
-linreg,p1000_n50,2,sindy
-linreg,p1000_n50,2,autofeat
 linreg,p1000_n50,2,boom
 linreg,p1000_n50,2,susier_Lp
-linreg,p1000_n50,2,lasso
 linreg,p1000_n50,3,pysr
 linreg,p1000_n50,3,operon
 linreg,p1000_n50,3,bms
-linreg,p1000_n50,3,sissopp
 linreg,p1000_n50,3,gplearn
-linreg,p1000_n50,3,sindy
-linreg,p1000_n50,3,autofeat
 linreg,p1000_n50,3,boom
 linreg,p1000_n50,3,susier_Lp
 linreg,p1000_n50,3,lasso
 linreg,p1000_n50,4,pysr
 linreg,p1000_n50,4,operon
 linreg,p1000_n50,4,bms
-linreg,p1000_n50,4,sissopp
 linreg,p1000_n50,4,gplearn
-linreg,p1000_n50,4,sindy
-linreg,p1000_n50,4,autofeat
 linreg,p1000_n50,4,boom
 linreg,p1000_n50,4,susier_Lp
 linreg,p1000_n50,4,lasso
 linreg,p1000_n50_int,0,pysr
 linreg,p1000_n50_int,0,operon
 linreg,p1000_n50_int,0,bms
-linreg,p1000_n50_int,0,sissopp
 linreg,p1000_n50_int,0,gplearn
-linreg,p1000_n50_int,0,sindy
-linreg,p1000_n50_int,0,autofeat
 linreg,p1000_n50_int,0,boom
 linreg,p1000_n50_int,0,susier_Lp
-linreg,p1000_n50_int,0,lasso
 linreg,p1000_n50_int,1,pysr
 linreg,p1000_n50_int,1,operon
 linreg,p1000_n50_int,1,bms
-linreg,p1000_n50_int,1,sissopp
-linreg,p1000_n50_int,1,gplearn
-linreg,p1000_n50_int,1,sindy
-linreg,p1000_n50_int,1,autofeat
 linreg,p1000_n50_int,1,boom
 linreg,p1000_n50_int,1,susier_Lp
-linreg,p1000_n50_int,1,lasso
 linreg,p1000_n50_int,2,pysr
 linreg,p1000_n50_int,2,operon
 linreg,p1000_n50_int,2,bms
-linreg,p1000_n50_int,2,sissopp
 linreg,p1000_n50_int,2,gplearn
-linreg,p1000_n50_int,2,sindy
-linreg,p1000_n50_int,2,autofeat
 linreg,p1000_n50_int,2,boom
 linreg,p1000_n50_int,2,susier_Lp
-linreg,p1000_n50_int,2,lasso
 linreg,p1000_n50_int,3,pysr
 linreg,p1000_n50_int,3,operon
 linreg,p1000_n50_int,3,bms
-linreg,p1000_n50_int,3,sissopp
-linreg,p1000_n50_int,3,gplearn
-linreg,p1000_n50_int,3,sindy
-linreg,p1000_n50_int,3,autofeat
 linreg,p1000_n50_int,3,boom
 linreg,p1000_n50_int,3,susier_Lp
-linreg,p1000_n50_int,3,lasso
 linreg,p1000_n50_int,4,pysr
 linreg,p1000_n50_int,4,operon
 linreg,p1000_n50_int,4,bms
-linreg,p1000_n50_int,4,sissopp
-linreg,p1000_n50_int,4,gplearn
-linreg,p1000_n50_int,4,sindy
-linreg,p1000_n50_int,4,autofeat
 linreg,p1000_n50_int,4,boom
 linreg,p1000_n50_int,4,susier_Lp
-linreg,p1000_n50_int,4,lasso
 linreg,p100_int,0,pysr
 linreg,p100_int,0,operon
 linreg,p100_int,0,bms
-linreg,p100_int,0,sissopp
-linreg,p100_int,0,gplearn
-linreg,p100_int,0,sindy
-linreg,p100_int,0,autofeat
 linreg,p100_int,0,boom
 linreg,p100_int,0,susier_Lp
 linreg,p100_int,0,lasso
 linreg,p100_int,1,pysr
 linreg,p100_int,1,operon
 linreg,p100_int,1,bms
-linreg,p100_int,1,sissopp
-linreg,p100_int,1,gplearn
-linreg,p100_int,1,sindy
-linreg,p100_int,1,autofeat
 linreg,p100_int,1,boom
 linreg,p100_int,1,susier_Lp
 linreg,p100_int,1,lasso
 linreg,p100_int,2,pysr
 linreg,p100_int,2,operon
 linreg,p100_int,2,bms
-linreg,p100_int,2,sissopp
-linreg,p100_int,2,gplearn
-linreg,p100_int,2,sindy
-linreg,p100_int,2,autofeat
 linreg,p100_int,2,boom
 linreg,p100_int,2,susier_Lp
 linreg,p100_int,2,lasso
 linreg,p100_int,3,pysr
 linreg,p100_int,3,operon
 linreg,p100_int,3,bms
-linreg,p100_int,3,sissopp
-linreg,p100_int,3,gplearn
-linreg,p100_int,3,sindy
-linreg,p100_int,3,autofeat
 linreg,p100_int,3,boom
 linreg,p100_int,3,susier_Lp
 linreg,p100_int,3,lasso
 linreg,p100_int,4,pysr
 linreg,p100_int,4,operon
 linreg,p100_int,4,bms
-linreg,p100_int,4,sissopp
-linreg,p100_int,4,gplearn
-linreg,p100_int,4,sindy
-linreg,p100_int,4,autofeat
 linreg,p100_int,4,boom
 linreg,p100_int,4,susier_Lp
 linreg,p100_int,4,lasso
 linreg,p250,0,pysr
 linreg,p250,0,operon
 linreg,p250,0,bms
-linreg,p250,0,sissopp
-linreg,p250,0,gplearn
-linreg,p250,0,sindy
-linreg,p250,0,autofeat
 linreg,p250,0,boom
 linreg,p250,0,susier_Lp
 linreg,p250,0,lasso
 linreg,p250,1,pysr
 linreg,p250,1,operon
 linreg,p250,1,bms
-linreg,p250,1,sissopp
-linreg,p250,1,gplearn
-linreg,p250,1,sindy
-linreg,p250,1,autofeat
 linreg,p250,1,boom
 linreg,p250,1,susier_Lp
 linreg,p250,1,lasso
 linreg,p250,2,pysr
 linreg,p250,2,operon
 linreg,p250,2,bms
-linreg,p250,2,sissopp
-linreg,p250,2,gplearn
-linreg,p250,2,sindy
-linreg,p250,2,autofeat
 linreg,p250,2,boom
 linreg,p250,2,susier_Lp
 linreg,p250,2,lasso
 linreg,p250,3,pysr
 linreg,p250,3,operon
 linreg,p250,3,bms
-linreg,p250,3,sissopp
-linreg,p250,3,gplearn
-linreg,p250,3,sindy
-linreg,p250,3,autofeat
 linreg,p250,3,boom
 linreg,p250,3,susier_Lp
 linreg,p250,3,lasso
 linreg,p250,4,pysr
 linreg,p250,4,operon
 linreg,p250,4,bms
-linreg,p250,4,sissopp
-linreg,p250,4,gplearn
-linreg,p250,4,sindy
-linreg,p250,4,autofeat
 linreg,p250,4,boom
 linreg,p250,4,susier_Lp
 linreg,p250,4,lasso
 linreg,p250_int,0,pysr
 linreg,p250_int,0,operon
 linreg,p250_int,0,bms
-linreg,p250_int,0,sissopp
-linreg,p250_int,0,gplearn
-linreg,p250_int,0,sindy
-linreg,p250_int,0,autofeat
 linreg,p250_int,0,boom
 linreg,p250_int,0,susier_Lp
 linreg,p250_int,0,lasso
 linreg,p250_int,1,pysr
 linreg,p250_int,1,operon
 linreg,p250_int,1,bms
-linreg,p250_int,1,sissopp
-linreg,p250_int,1,gplearn
-linreg,p250_int,1,sindy
-linreg,p250_int,1,autofeat
 linreg,p250_int,1,boom
 linreg,p250_int,1,susier_Lp
 linreg,p250_int,1,lasso
 linreg,p250_int,2,pysr
 linreg,p250_int,2,operon
 linreg,p250_int,2,bms
-linreg,p250_int,2,sissopp
-linreg,p250_int,2,gplearn
-linreg,p250_int,2,sindy
-linreg,p250_int,2,autofeat
 linreg,p250_int,2,boom
 linreg,p250_int,2,susier_Lp
 linreg,p250_int,2,lasso
 linreg,p250_int,3,pysr
 linreg,p250_int,3,operon
 linreg,p250_int,3,bms
-linreg,p250_int,3,sissopp
-linreg,p250_int,3,gplearn
-linreg,p250_int,3,sindy
-linreg,p250_int,3,autofeat
 linreg,p250_int,3,boom
 linreg,p250_int,3,susier_Lp
 linreg,p250_int,3,lasso
 linreg,p250_int,4,pysr
 linreg,p250_int,4,operon
 linreg,p250_int,4,bms
-linreg,p250_int,4,sissopp
-linreg,p250_int,4,gplearn
-linreg,p250_int,4,sindy
-linreg,p250_int,4,autofeat
 linreg,p250_int,4,boom
 linreg,p250_int,4,susier_Lp
 linreg,p250_int,4,lasso
 linreg,p500,0,pysr
 linreg,p500,0,operon
 linreg,p500,0,bms
-linreg,p500,0,sissopp
-linreg,p500,0,gplearn
-linreg,p500,0,sindy
-linreg,p500,0,autofeat
 linreg,p500,0,boom
 linreg,p500,0,susier_Lp
-linreg,p500,0,lasso
 linreg,p500,1,pysr
 linreg,p500,1,operon
 linreg,p500,1,bms
-linreg,p500,1,sissopp
-linreg,p500,1,gplearn
-linreg,p500,1,sindy
-linreg,p500,1,autofeat
 linreg,p500,1,boom
 linreg,p500,1,susier_Lp
-linreg,p500,1,lasso
 linreg,p500,2,pysr
 linreg,p500,2,operon
 linreg,p500,2,bms
-linreg,p500,2,sissopp
-linreg,p500,2,gplearn
-linreg,p500,2,sindy
-linreg,p500,2,autofeat
 linreg,p500,2,boom
 linreg,p500,2,susier_Lp
-linreg,p500,2,lasso
 linreg,p500,3,pysr
 linreg,p500,3,operon
 linreg,p500,3,bms
-linreg,p500,3,sissopp
-linreg,p500,3,gplearn
-linreg,p500,3,sindy
-linreg,p500,3,autofeat
 linreg,p500,3,boom
 linreg,p500,3,susier_Lp
-linreg,p500,3,lasso
 linreg,p500,4,pysr
 linreg,p500,4,operon
 linreg,p500,4,bms
-linreg,p500,4,sissopp
-linreg,p500,4,gplearn
-linreg,p500,4,sindy
-linreg,p500,4,autofeat
 linreg,p500,4,boom
 linreg,p500,4,susier_Lp
-linreg,p500,4,lasso
 linreg,p500_int,0,pysr
 linreg,p500_int,0,operon
 linreg,p500_int,0,bms
-linreg,p500_int,0,sissopp
-linreg,p500_int,0,gplearn
-linreg,p500_int,0,sindy
-linreg,p500_int,0,autofeat
 linreg,p500_int,0,boom
 linreg,p500_int,0,susier_Lp
-linreg,p500_int,0,lasso
 linreg,p500_int,1,pysr
 linreg,p500_int,1,operon
 linreg,p500_int,1,bms
-linreg,p500_int,1,sissopp
-linreg,p500_int,1,gplearn
-linreg,p500_int,1,sindy
-linreg,p500_int,1,autofeat
 linreg,p500_int,1,boom
 linreg,p500_int,1,susier_Lp
-linreg,p500_int,1,lasso
 linreg,p500_int,2,pysr
 linreg,p500_int,2,operon
 linreg,p500_int,2,bms
-linreg,p500_int,2,sissopp
-linreg,p500_int,2,gplearn
-linreg,p500_int,2,sindy
-linreg,p500_int,2,autofeat
 linreg,p500_int,2,boom
 linreg,p500_int,2,susier_Lp
-linreg,p500_int,2,lasso
 linreg,p500_int,3,pysr
 linreg,p500_int,3,operon
 linreg,p500_int,3,bms
-linreg,p500_int,3,sissopp
-linreg,p500_int,3,gplearn
-linreg,p500_int,3,sindy
-linreg,p500_int,3,autofeat
 linreg,p500_int,3,boom
 linreg,p500_int,3,susier_Lp
-linreg,p500_int,3,lasso
 linreg,p500_int,4,pysr
 linreg,p500_int,4,operon
 linreg,p500_int,4,bms
-linreg,p500_int,4,sissopp
-linreg,p500_int,4,gplearn
-linreg,p500_int,4,sindy
-linreg,p500_int,4,autofeat
 linreg,p500_int,4,boom
 linreg,p500_int,4,susier_Lp
-linreg,p500_int,4,lasso
 linreg,p500_n50,0,pysr
 linreg,p500_n50,0,operon
 linreg,p500_n50,0,bms
-linreg,p500_n50,0,sissopp
-linreg,p500_n50,0,gplearn
-linreg,p500_n50,0,sindy
-linreg,p500_n50,0,autofeat
 linreg,p500_n50,0,boom
 linreg,p500_n50,0,susier_Lp
 linreg,p500_n50,0,lasso
 linreg,p500_n50,1,pysr
 linreg,p500_n50,1,operon
 linreg,p500_n50,1,bms
-linreg,p500_n50,1,sissopp
 linreg,p500_n50,1,gplearn
-linreg,p500_n50,1,sindy
-linreg,p500_n50,1,autofeat
 linreg,p500_n50,1,boom
 linreg,p500_n50,1,susier_Lp
 linreg,p500_n50,1,lasso
 linreg,p500_n50,2,pysr
 linreg,p500_n50,2,operon
 linreg,p500_n50,2,bms
-linreg,p500_n50,2,sissopp
 linreg,p500_n50,2,gplearn
-linreg,p500_n50,2,sindy
-linreg,p500_n50,2,autofeat
 linreg,p500_n50,2,boom
 linreg,p500_n50,2,susier_Lp
 linreg,p500_n50,2,lasso
 linreg,p500_n50,3,pysr
 linreg,p500_n50,3,operon
 linreg,p500_n50,3,bms
-linreg,p500_n50,3,sissopp
-linreg,p500_n50,3,gplearn
-linreg,p500_n50,3,sindy
-linreg,p500_n50,3,autofeat
 linreg,p500_n50,3,boom
 linreg,p500_n50,3,susier_Lp
-linreg,p500_n50,3,lasso
 linreg,p500_n50,4,pysr
 linreg,p500_n50,4,operon
 linreg,p500_n50,4,bms
-linreg,p500_n50,4,sissopp
 linreg,p500_n50,4,gplearn
-linreg,p500_n50,4,sindy
-linreg,p500_n50,4,autofeat
 linreg,p500_n50,4,boom
 linreg,p500_n50,4,susier_Lp
-linreg,p500_n50,4,lasso
 linreg,p500_n50_int,0,pysr
 linreg,p500_n50_int,0,operon
 linreg,p500_n50_int,0,bms
-linreg,p500_n50_int,0,sissopp
 linreg,p500_n50_int,0,gplearn
-linreg,p500_n50_int,0,sindy
-linreg,p500_n50_int,0,autofeat
 linreg,p500_n50_int,0,boom
 linreg,p500_n50_int,0,susier_Lp
-linreg,p500_n50_int,0,lasso
 linreg,p500_n50_int,1,pysr
 linreg,p500_n50_int,1,operon
 linreg,p500_n50_int,1,bms
-linreg,p500_n50_int,1,sissopp
 linreg,p500_n50_int,1,gplearn
-linreg,p500_n50_int,1,sindy
-linreg,p500_n50_int,1,autofeat
 linreg,p500_n50_int,1,boom
 linreg,p500_n50_int,1,susier_Lp
-linreg,p500_n50_int,1,lasso
 linreg,p500_n50_int,2,pysr
 linreg,p500_n50_int,2,operon
 linreg,p500_n50_int,2,bms
-linreg,p500_n50_int,2,sissopp
 linreg,p500_n50_int,2,gplearn
-linreg,p500_n50_int,2,sindy
-linreg,p500_n50_int,2,autofeat
 linreg,p500_n50_int,2,boom
 linreg,p500_n50_int,2,susier_Lp
 linreg,p500_n50_int,2,lasso
 linreg,p500_n50_int,3,pysr
 linreg,p500_n50_int,3,operon
 linreg,p500_n50_int,3,bms
-linreg,p500_n50_int,3,sissopp
-linreg,p500_n50_int,3,gplearn
-linreg,p500_n50_int,3,sindy
-linreg,p500_n50_int,3,autofeat
 linreg,p500_n50_int,3,boom
 linreg,p500_n50_int,3,susier_Lp
-linreg,p500_n50_int,3,lasso
 linreg,p500_n50_int,4,pysr
 linreg,p500_n50_int,4,operon
 linreg,p500_n50_int,4,bms
-linreg,p500_n50_int,4,sissopp
-linreg,p500_n50_int,4,gplearn
-linreg,p500_n50_int,4,sindy
-linreg,p500_n50_int,4,autofeat
 linreg,p500_n50_int,4,boom
 linreg,p500_n50_int,4,susier_Lp
-linreg,p500_n50_int,4,lasso
 odd,3lin+2inter,0,operon
 odd,3lin+2inter,0,sindy
 odd,3lin+2inter,0,autofeat
@@ -2631,37 +2320,31 @@ poisson,exp2|1000,2,bms
 poisson,exp2|1000,2,sissopp
 poisson,exp2|1000,2,sindy
 poisson,exp2|1000,2,autofeat
-poisson,hill2|100,0,pysr
 poisson,hill2|100,0,operon
 poisson,hill2|100,0,bms
 poisson,hill2|100,0,sissopp
 poisson,hill2|100,0,sindy
 poisson,hill2|100,0,autofeat
-poisson,hill2|100,1,pysr
 poisson,hill2|100,1,operon
 poisson,hill2|100,1,bms
 poisson,hill2|100,1,sissopp
 poisson,hill2|100,1,sindy
 poisson,hill2|100,1,autofeat
-poisson,hill2|100,2,pysr
 poisson,hill2|100,2,operon
 poisson,hill2|100,2,bms
 poisson,hill2|100,2,sissopp
 poisson,hill2|100,2,sindy
 poisson,hill2|100,2,autofeat
-poisson,hill2|1000,0,pysr
 poisson,hill2|1000,0,operon
 poisson,hill2|1000,0,bms
 poisson,hill2|1000,0,sissopp
 poisson,hill2|1000,0,sindy
 poisson,hill2|1000,0,autofeat
-poisson,hill2|1000,1,pysr
 poisson,hill2|1000,1,operon
 poisson,hill2|1000,1,bms
 poisson,hill2|1000,1,sissopp
 poisson,hill2|1000,1,sindy
 poisson,hill2|1000,1,autofeat
-poisson,hill2|1000,2,pysr
 poisson,hill2|1000,2,operon
 poisson,hill2|1000,2,bms
 poisson,hill2|1000,2,sissopp
@@ -2697,37 +2380,31 @@ poisson,inter|1000,2,bms
 poisson,inter|1000,2,sissopp
 poisson,inter|1000,2,sindy
 poisson,inter|1000,2,autofeat
-poisson,linoff|100,0,pysr
 poisson,linoff|100,0,operon
 poisson,linoff|100,0,bms
 poisson,linoff|100,0,sissopp
 poisson,linoff|100,0,sindy
 poisson,linoff|100,0,autofeat
-poisson,linoff|100,1,pysr
 poisson,linoff|100,1,operon
 poisson,linoff|100,1,bms
 poisson,linoff|100,1,sissopp
 poisson,linoff|100,1,sindy
 poisson,linoff|100,1,autofeat
-poisson,linoff|100,2,pysr
 poisson,linoff|100,2,operon
 poisson,linoff|100,2,bms
 poisson,linoff|100,2,sissopp
 poisson,linoff|100,2,sindy
 poisson,linoff|100,2,autofeat
-poisson,linoff|1000,0,pysr
 poisson,linoff|1000,0,operon
 poisson,linoff|1000,0,bms
 poisson,linoff|1000,0,sissopp
 poisson,linoff|1000,0,sindy
 poisson,linoff|1000,0,autofeat
-poisson,linoff|1000,1,pysr
 poisson,linoff|1000,1,operon
 poisson,linoff|1000,1,bms
 poisson,linoff|1000,1,sissopp
 poisson,linoff|1000,1,sindy
 poisson,linoff|1000,1,autofeat
-poisson,linoff|1000,2,pysr
 poisson,linoff|1000,2,operon
 poisson,linoff|1000,2,bms
 poisson,linoff|1000,2,sissopp
@@ -2753,94 +2430,80 @@ poisson,mm|1000,0,bms
 poisson,mm|1000,0,sissopp
 poisson,mm|1000,0,sindy
 poisson,mm|1000,0,autofeat
-poisson,mm|1000,1,pysr
 poisson,mm|1000,1,operon
 poisson,mm|1000,1,bms
 poisson,mm|1000,1,sissopp
 poisson,mm|1000,1,sindy
 poisson,mm|1000,1,autofeat
-poisson,mm|1000,2,pysr
 poisson,mm|1000,2,operon
 poisson,mm|1000,2,bms
 poisson,mm|1000,2,sissopp
 poisson,mm|1000,2,sindy
 poisson,mm|1000,2,autofeat
-poisson,sp50a|100,0,pysr
 poisson,sp50a|100,0,operon
 poisson,sp50a|100,0,bms
 poisson,sp50a|100,0,sissopp
 poisson,sp50a|100,0,sindy
 poisson,sp50a|100,0,autofeat
 poisson,sp50a|100,0,lasso
-poisson,sp50a|100,1,pysr
 poisson,sp50a|100,1,operon
 poisson,sp50a|100,1,bms
 poisson,sp50a|100,1,sissopp
 poisson,sp50a|100,1,sindy
 poisson,sp50a|100,1,autofeat
-poisson,sp50a|100,2,pysr
 poisson,sp50a|100,2,operon
 poisson,sp50a|100,2,bms
 poisson,sp50a|100,2,sissopp
 poisson,sp50a|100,2,sindy
 poisson,sp50a|100,2,autofeat
 poisson,sp50a|100,2,lasso
-poisson,sp50a|1000,0,pysr
 poisson,sp50a|1000,0,operon
 poisson,sp50a|1000,0,bms
 poisson,sp50a|1000,0,sissopp
 poisson,sp50a|1000,0,sindy
 poisson,sp50a|1000,0,autofeat
 poisson,sp50a|1000,0,lasso
-poisson,sp50a|1000,1,pysr
 poisson,sp50a|1000,1,operon
 poisson,sp50a|1000,1,bms
 poisson,sp50a|1000,1,sissopp
 poisson,sp50a|1000,1,sindy
 poisson,sp50a|1000,1,autofeat
 poisson,sp50a|1000,1,lasso
-poisson,sp50a|1000,2,pysr
 poisson,sp50a|1000,2,operon
 poisson,sp50a|1000,2,bms
 poisson,sp50a|1000,2,sissopp
 poisson,sp50a|1000,2,sindy
 poisson,sp50a|1000,2,autofeat
 poisson,sp50a|1000,2,lasso
-poisson,sp50b|100,0,pysr
 poisson,sp50b|100,0,operon
 poisson,sp50b|100,0,bms
 poisson,sp50b|100,0,sissopp
 poisson,sp50b|100,0,sindy
 poisson,sp50b|100,0,autofeat
-poisson,sp50b|100,1,pysr
 poisson,sp50b|100,1,operon
 poisson,sp50b|100,1,bms
 poisson,sp50b|100,1,sissopp
 poisson,sp50b|100,1,sindy
 poisson,sp50b|100,1,autofeat
 poisson,sp50b|100,1,lasso
-poisson,sp50b|100,2,pysr
 poisson,sp50b|100,2,operon
 poisson,sp50b|100,2,bms
 poisson,sp50b|100,2,sissopp
 poisson,sp50b|100,2,sindy
 poisson,sp50b|100,2,autofeat
 poisson,sp50b|100,2,lasso
-poisson,sp50b|1000,0,pysr
 poisson,sp50b|1000,0,operon
 poisson,sp50b|1000,0,bms
 poisson,sp50b|1000,0,sissopp
 poisson,sp50b|1000,0,sindy
 poisson,sp50b|1000,0,autofeat
 poisson,sp50b|1000,0,lasso
-poisson,sp50b|1000,1,pysr
 poisson,sp50b|1000,1,operon
 poisson,sp50b|1000,1,bms
 poisson,sp50b|1000,1,sissopp
 poisson,sp50b|1000,1,sindy
 poisson,sp50b|1000,1,autofeat
 poisson,sp50b|1000,1,lasso
-poisson,sp50b|1000,2,pysr
 poisson,sp50b|1000,2,operon
 poisson,sp50b|1000,2,bms
 poisson,sp50b|1000,2,sissopp
@@ -2856,49 +2519,38 @@ nguyen,nguyen1,1,pysr
 nguyen,nguyen1,1,operon
 nguyen,nguyen1,1,bms
 nguyen,nguyen1,1,sissopp
-nguyen,nguyen1,1,gplearn
 nguyen,nguyen1,2,pysr
 nguyen,nguyen1,2,operon
 nguyen,nguyen1,2,bms
 nguyen,nguyen1,2,sissopp
-nguyen,nguyen1,2,gplearn
 nguyen,nguyen10,0,pysr
 nguyen,nguyen10,0,operon
 nguyen,nguyen10,0,bms
-nguyen,nguyen10,0,gplearn
 nguyen,nguyen10,1,pysr
 nguyen,nguyen10,1,operon
 nguyen,nguyen10,1,bms
-nguyen,nguyen10,1,gplearn
 nguyen,nguyen10,2,pysr
 nguyen,nguyen10,2,operon
 nguyen,nguyen10,2,bms
-nguyen,nguyen10,2,gplearn
 nguyen,nguyen11,0,pysr
 nguyen,nguyen11,0,operon
 nguyen,nguyen11,0,bms
-nguyen,nguyen11,0,gplearn
 nguyen,nguyen11,1,pysr
 nguyen,nguyen11,1,operon
 nguyen,nguyen11,1,bms
-nguyen,nguyen11,1,gplearn
 nguyen,nguyen11,2,pysr
 nguyen,nguyen11,2,operon
 nguyen,nguyen11,2,bms
-nguyen,nguyen11,2,gplearn
 nguyen,nguyen11,2,autofeat
 nguyen,nguyen12,0,pysr
 nguyen,nguyen12,0,operon
 nguyen,nguyen12,0,bms
-nguyen,nguyen12,0,gplearn
 nguyen,nguyen12,1,pysr
 nguyen,nguyen12,1,operon
 nguyen,nguyen12,1,bms
-nguyen,nguyen12,1,gplearn
 nguyen,nguyen12,2,pysr
 nguyen,nguyen12,2,operon
 nguyen,nguyen12,2,bms
-nguyen,nguyen12,2,gplearn
 nguyen,nguyen12,2,autofeat
 nguyen,nguyen2,0,pysr
 nguyen,nguyen2,0,operon
@@ -2909,17 +2561,14 @@ nguyen,nguyen2,1,pysr
 nguyen,nguyen2,1,operon
 nguyen,nguyen2,1,bms
 nguyen,nguyen2,1,sissopp
-nguyen,nguyen2,1,gplearn
 nguyen,nguyen2,2,pysr
 nguyen,nguyen2,2,operon
 nguyen,nguyen2,2,bms
 nguyen,nguyen2,2,sissopp
-nguyen,nguyen2,2,gplearn
 nguyen,nguyen3,0,pysr
 nguyen,nguyen3,0,operon
 nguyen,nguyen3,0,bms
 nguyen,nguyen3,0,sissopp
-nguyen,nguyen3,0,gplearn
 nguyen,nguyen3,1,pysr
 nguyen,nguyen3,1,operon
 nguyen,nguyen3,1,bms
@@ -2929,7 +2578,6 @@ nguyen,nguyen3,2,pysr
 nguyen,nguyen3,2,operon
 nguyen,nguyen3,2,bms
 nguyen,nguyen3,2,sissopp
-nguyen,nguyen3,2,gplearn
 nguyen,nguyen4,0,pysr
 nguyen,nguyen4,0,operon
 nguyen,nguyen4,0,bms
@@ -2939,7 +2587,6 @@ nguyen,nguyen4,1,pysr
 nguyen,nguyen4,1,operon
 nguyen,nguyen4,1,bms
 nguyen,nguyen4,1,sissopp
-nguyen,nguyen4,1,gplearn
 nguyen,nguyen4,2,pysr
 nguyen,nguyen4,2,operon
 nguyen,nguyen4,2,bms
@@ -2954,7 +2601,6 @@ nguyen,nguyen5,1,pysr
 nguyen,nguyen5,1,operon
 nguyen,nguyen5,1,bms
 nguyen,nguyen5,1,sissopp
-nguyen,nguyen5,1,gplearn
 nguyen,nguyen5,2,pysr
 nguyen,nguyen5,2,operon
 nguyen,nguyen5,2,bms
@@ -2964,54 +2610,42 @@ nguyen,nguyen6,0,pysr
 nguyen,nguyen6,0,operon
 nguyen,nguyen6,0,bms
 nguyen,nguyen6,0,sissopp
-nguyen,nguyen6,0,gplearn
 nguyen,nguyen6,1,pysr
 nguyen,nguyen6,1,operon
 nguyen,nguyen6,1,bms
 nguyen,nguyen6,1,sissopp
-nguyen,nguyen6,1,gplearn
 nguyen,nguyen6,2,pysr
 nguyen,nguyen6,2,operon
 nguyen,nguyen6,2,bms
 nguyen,nguyen6,2,sissopp
-nguyen,nguyen6,2,gplearn
 nguyen,nguyen7,0,pysr
 nguyen,nguyen7,0,operon
 nguyen,nguyen7,0,bms
-nguyen,nguyen7,0,gplearn
 nguyen,nguyen7,1,pysr
 nguyen,nguyen7,1,operon
 nguyen,nguyen7,1,bms
-nguyen,nguyen7,1,gplearn
 nguyen,nguyen7,2,pysr
 nguyen,nguyen7,2,operon
 nguyen,nguyen7,2,bms
-nguyen,nguyen7,2,gplearn
 nguyen,nguyen8,0,pysr
 nguyen,nguyen8,0,operon
 nguyen,nguyen8,0,bms
-nguyen,nguyen8,0,gplearn
 nguyen,nguyen8,1,pysr
 nguyen,nguyen8,1,operon
 nguyen,nguyen8,1,bms
-nguyen,nguyen8,1,gplearn
 nguyen,nguyen8,2,pysr
 nguyen,nguyen8,2,operon
 nguyen,nguyen8,2,bms
-nguyen,nguyen8,2,gplearn
 nguyen,nguyen9,0,pysr
 nguyen,nguyen9,0,operon
 nguyen,nguyen9,0,bms
-nguyen,nguyen9,0,gplearn
 nguyen,nguyen9,0,autofeat
 nguyen,nguyen9,1,pysr
 nguyen,nguyen9,1,operon
 nguyen,nguyen9,1,bms
-nguyen,nguyen9,1,gplearn
 nguyen,nguyen9,2,pysr
 nguyen,nguyen9,2,operon
 nguyen,nguyen9,2,bms
-nguyen,nguyen9,2,gplearn
 nguyen,nguyen9,2,autofeat
 new_forms,N01 log wind profile|0.01,0,pysr
 new_forms,N01 log wind profile|0.01,0,operon
@@ -4349,7 +3983,6 @@ random,rand_rand,117,pysr
 random,rand_rand,117,operon
 random,rand_rand,117,sindy
 random,rand_rand,117,lasso
-random,rand_rand,118,pysr
 random,rand_rand,118,operon
 random,rand_rand,118,sindy
 random,rand_rand,119,pysr
@@ -4782,7 +4415,6 @@ srbench_clean,strogatz_predprey2,0,autofeat
 srbench_clean,strogatz_predprey2,0,boom
 srbench_clean,strogatz_predprey2,0,susier_Lp
 srbench_clean,strogatz_predprey2,0,lasso
-srbench_clean,strogatz_shearflow1,0,pysr
 srbench_clean,strogatz_shearflow1,0,operon
 srbench_clean,strogatz_shearflow1,0,sissopp
 srbench_clean,strogatz_shearflow1,0,sindy
@@ -4790,7 +4422,6 @@ srbench_clean,strogatz_shearflow1,0,autofeat
 srbench_clean,strogatz_shearflow1,0,boom
 srbench_clean,strogatz_shearflow1,0,susier_Lp
 srbench_clean,strogatz_shearflow1,0,lasso
-srbench_clean,strogatz_shearflow2,0,pysr
 srbench_clean,strogatz_shearflow2,0,operon
 srbench_clean,strogatz_shearflow2,0,sissopp
 srbench_clean,strogatz_shearflow2,0,sindy
@@ -4798,7 +4429,6 @@ srbench_clean,strogatz_shearflow2,0,autofeat
 srbench_clean,strogatz_shearflow2,0,boom
 srbench_clean,strogatz_shearflow2,0,susier_Lp
 srbench_clean,strogatz_shearflow2,0,lasso
-srbench_clean,strogatz_vdp1,0,pysr
 srbench_clean,strogatz_vdp1,0,operon
 srbench_clean,strogatz_vdp1,0,sissopp
 srbench_clean,strogatz_vdp1,0,sindy
@@ -4806,7 +4436,6 @@ srbench_clean,strogatz_vdp1,0,autofeat
 srbench_clean,strogatz_vdp1,0,boom
 srbench_clean,strogatz_vdp1,0,susier_Lp
 srbench_clean,strogatz_vdp1,0,lasso
-srbench_clean,strogatz_vdp2,0,pysr
 srbench_clean,strogatz_vdp2,0,operon
 srbench_clean,strogatz_vdp2,0,sissopp
 srbench_clean,strogatz_vdp2,0,sindy
