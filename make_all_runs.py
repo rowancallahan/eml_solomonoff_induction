@@ -97,13 +97,18 @@ for f in ("bl_ref_classic.jsonl", "bl_ref_classic_sissopp.jsonl"):
     for x in J("bl-ref", f): add(3, f"bl-ref:results/{f}", f, "", "classic", f"{x['target']}|{x['noise']}", x["seed"], x["method"], x, x["expr"], x["recovered"], "ok")
 for f, prio in (("srb_run601", 0), ("srb_run600", 1), ("srb_run", 0), ("srb_run1800", 0), ("srb_pysr600", 0)):
     for x in J("srbench", f + ".jsonl"):
+        if f == "srb_run" and x["method"] == "bms": continue  # wall-time run, replaced by the 120 reference s rerun below
         m = {"v2b": "v2", "v2": "v2_473bdb0"}.get(x["method"], x["method"]); s = {0.0: "srbench_clean", 0.01: "srbench_noise1"}[float(x["noise"])]
         add(prio, f"srbench:results/{f}.jsonl", None, "", s, x["problem"], x["seed"], m, x, x.get("model"), x.get("solved"), "error" if x.get("error") else "ok")
 
+for x in J("grid-bms-a", "srb_bms120ref.jsonl"):  # its gamma(z + 1) is stored as such (fac_fixed: no rewrite)
+    add(0, "grid-bms-a:results/srb_bms120ref.jsonl", "grid_bms_srb120ref.jsonl", "", {0.0: "srbench0", .01: "srbench1"}[float(x["noise"])], x["problem"], x["seed"], "bms", x | dict(fac_fixed=True), x["model"], x["solved"], x.get("status", "ok"))
+for x in J("srbench", "srb_final1_600.jsonl"):
+    add(0, "srbench:results/srb_final1_600.jsonl", None, "", {0.0: "srbench0", .01: "srbench1"}[float(x["noise"])], x["problem"], x["seed"], "final1", x, x["model"], x["solved"], x["status"])
 # judged rows of grid-audit: attached only when the audit judged this very run (same branch:file, same secs). Operon: the audit's pick (operon_pick.py) replaces the file's formula.
 # audit method `x_600` = x at 600 s (the source file tells the runs apart); audit suites srbench0 / 1 carry the CSV's names. v2_new (reruns + copies of v2) is not a CSV method.
 SRB = dict(srbench0="srbench_clean", srbench1="srbench_noise1")
-AUD = {(a["method"].removesuffix("_600"), SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl")}
+AUD = {(a["method"].removesuffix("_600"), SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"]), a["src"]): a for a in J("grid-audit", "audit_rows.jsonl") + J("grid-audit", "audit_srb_final1_600.jsonl")}
 # every other cell: grid-mae's own loader (grid_mae.rows(), the source map behind its errors: bl-grid, baselines, main, *_linreg120, srbench ...), only where no good row exists yet
 J0 = G.J; G.J = lambda ref, f: J0("origin/grid-mae" if ref == "HEAD" else ref, f)
 WHERE = {}
@@ -124,7 +129,7 @@ for r in GM:
 for x in G.rows():
     k = (x["suite"], x["case"], x["seed"], x["method"])
     stem = where(x["src"]).replace(":results/", ":").removesuffix(".jsonl")
-    if x["method"] == "final1" or x["method"] not in METHODS or k in good and (x["method"], SRB.get(x["suite"], x["suite"]), x["case"], x["seed"], stem) not in AUD: continue
+    if x["method"] == "final1" or x["src"] == "grid_bms_srb120ref.jsonl" or x["method"] not in METHODS or k in good and (x["method"], SRB.get(x["suite"], x["suite"]), x["case"], x["seed"], stem) not in AUD: continue
     e, h = x["expr"], x["md5"]
     if e == "front":  # Operon: the pick grid-mae scored, found in the front by its md5 (no training data needed)
         hit = [m for m in x["front"] if md5(m["expr"]) in ERR[x["suite"], x["case"], x["seed"], x["src"]]]
@@ -203,7 +208,7 @@ for _, r in RUNS:
 # final1 is graded in audit_newgrid.jsonl (arm `ours` = eq, `side_ic` = eq_ic; its method field says `combined`, our method family)
 NG = {(a["arm"], SRB.get(a["suite"], a["suite"]), a["case"], int(a["seed"])): a for a in J("grid-audit", "audit_newgrid.jsonl")}
 for _, r in RUNS:
-    if r["method"] != "final1": continue
+    if r["method"] != "final1" or not r["source"].startswith("search-additive:"): continue
     a = NG.get(("ours", r["suite"], r["case"], r["seed"]))
     if a:
         assert a["secs"] == r["secs"], (r["suite"], r["case"], r["seed"], a["secs"], r["secs"])
