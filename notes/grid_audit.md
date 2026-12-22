@@ -247,18 +247,19 @@ Right / nearly / right form; v2 and v2_new at 120 s:
 | autofe (21) | 16 / 0 / 0 | 18 / 0 / 0 | 18 / 0 / 0 | 13 / 0 / 3 | 15 / 0 / 3 | 13 / 0 / 5 | 10 / 0 / 0 | 2 / 0 / 13 | 0 / 0 / 2 |
 | poisson (48) | 19 / 0 / 0 | 19 / 0 / 0 | 20 / 0 / 0 | 0 / 0 / 5 | 7 / 0 / 0 | 17 / 0 / 1 | 10 / 0 / 1 | 1 / 0 / 4 | 0 / 0 / 1 |
 | wide (108) | 96 / 0 / 1 | 96 / 0 / 1 | none yet | 75 / 3 / 13 | 70 / 4 / 20 | none yet | 84 / 0 / 4 | 53 / 4 / 3 | 50 / 0 / 1 |
-| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | none yet | 175 / 0 / 2 | 186 / 0 / 0 | 133 / 3 / 4 of 164 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
+| classic (240) | 209 / 2 / 4 | 209 / 2 / 4 | 117 / 2 / 1 of 132 | 175 / 0 / 2 | 186 / 0 / 0 | 144 / 3 / 4 of 184 | 167 / 5 / 3 | 81 / 0 / 3 | 24 / 0 / 12 |
 
 SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 
 | method | clean: right / nearly / right form | official | 1% noise: right / nearly / right form | official |
 |---|---|---|---|---|
+| combined_600 | 33 / 4 / 0 | 31 | none yet | - |
 | v2_600 | 33 / 4 / 0 | 33 | none yet | - |
 | v2_new_600 | none yet | - | 31 / 3 / 1 | 10 |
 | pysr_600 | 41 / 4 / 1 | 39 | 31 / 3 / 0 | 27 |
 | pysr_600_pick | none yet | - | 31 / 6 / 0 | - |
 | operon_600 | 27 / 1 / 0 | 14 | none yet | - |
-| bms_600 | 28 / 4 / 2 | 20 | 17 / 3 / 1 of 28 | 17 |
+| bms_600 | 28 / 4 / 2 | 20 | 18 / 3 / 1 of 29 | 18 |
 | v2 | 18 / 2 / 0 | 19 | 21 / 1 / 0 | 7 |
 | operon | 25 / 1 / 0 | 14 | 22 / 1 / 0 | 7 |
 | bms | 23 / 4 / 0 | 19 | 21 / 3 / 0 | 17 |
@@ -273,7 +274,7 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - One loss is known: random 50019 was right in v2 without a time limit (228 s).
 - It may use 8 GB; the other packages ran under 3.5 to 4.5 GB.
 
-**Incomplete columns that could change a row:** classic operon: 133 of 164, v2 on the same cases 148.
+**Incomplete columns that could change a row:** classic operon: 144 of 184, v2 on the same cases 166.
 
 
 ## SRBench, 1% noise, 600 s (history: version 0de6748, not `combined`)
@@ -281,6 +282,11 @@ SRBench, 54 problems, seed 0 (`_600` = 600 s, the others 120 s):
 - Our grade: 31 of 54 right, 3 nearly; the same 31 as the runner's "exact structure". PySR, complete: also 31 (7:7). On the 28 problems BMS has: 19 and 17 (3:1). Both level. Operon has no 600 s run at 1% noise.
 - **Official check: 10 for ours, 27 for PySR.** The check allows one free constant, added or multiplied, and wants the rest right to 3 decimals. In at least 14 of our 22 right but officially failed answers there is a small intercept besides the coefficient, so `6.292*x1/(x2*x3) - 0.006` fails where PySR's `6.284*x1/(x2*x3)` passes. Paired: 1:18, p < 0.001; against BMS on its 28 problems 0:12, p < 0.001. That is a real difference in the answer, so show the official count next to ours.
 - Not equal time: ours had 600 reference seconds (1600-1800 s on its slow host); the packages had 600 s on a host whose speed was not measured.
+
+## SRBench, clean, 600 s: `combined`
+- Our grade: 33 of 54 right, 4 nearly; PySR 41 (4:12, p 0.077, level), BMS 28 (9:4) and Operon 27 (12:6), both level. PySR has the most right answers. The old v2 had 33 as well (2:2).
+- Official check: 31, PySR 39 (3:11, p 0.057), BMS 20, Operon 14. **One of our 31 is a fault of the check** (feynman_test_1): it rounds 1/149551 to 0 and takes 0 for a constant ratio, although our formula is `exp(-16.2 sqrt(x7) + 4.46 x7)` where the truth has `1/sin(x7/2)^4`. So 30 is the honest count. Three rows go the other way: the same function as the truth, written differently.
+- Time: ours used at most 92% of 600 reference seconds; the speed of the packages' host was not measured.
 
 ## Right only in a limit: side count
 The refit in the grader can push a constant to an extreme where another formula turns into the truth: `sin(0.1 x)` with a huge factor becomes `x`, `log(cos(c x))` becomes `x^2`. Found by the runner of branch breadth.
@@ -291,7 +297,7 @@ The refit in the grader can push a constant to an extreme where another formula 
 
 | suite | method | right | right with the guard |
 |---|---|---|---|
-| classic (164 of 240) | operon | 133 | 131 |
+| classic (184 of 240) | operon | 144 | 142 |
 | fair_term | operon | 54 | 53 |
 | new_forms | operon | 165 | 160 |
 | nguyen | bms | 12 | 11 |
@@ -324,21 +330,21 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | classic | v2_new | pysr | ahead (40:6, p 0.0022) | level (0.0032 [-0.0015, 0.012]) | ahead (-0.027 [-0.061, -0.0025]) |
 | classic | v2_new | pysr_pick | ahead (29:6, p 0.02) | level (-4.1e-05 [-0.013, 0.012]) | level (-0.017 [-0.045, 0.0029]) |
 | classic | v2_new | sissopp | ahead (131:3, p 0) | level (-0.0054 [-0.022, 0.0084]) | ahead (-0.18 [-0.29, -0.086]) |
-| fair_term | combined | bms | ahead (28:5, p 0.0065) | ahead (-0.0093 [-0.021, -0.00095]) | ahead (-0.07 [-0.14, -0.016]) |
+| fair_term | combined | bms | ahead (28:5, p 0.0065) | - | - |
 | fair_term | combined | operon | level (18:6, p 0.11) | level (1e-06 [-0.00024, 0.00025]) | level (-0.0064 [-0.022, 0.0039]) |
 | fair_term | combined | pysr | level (13:5, p 0.21) | ahead (-0.014 [-0.034, -0.0015]) | ahead (-0.053 [-0.1, -0.016]) |
 | fair_term | combined | pysr_pick | level (13:7, p 0.4) | ahead (-0.0032 [-0.0092, -9.7e-05]) | ahead (-0.033 [-0.066, -0.0089]) |
 | fair_term | combined | sissopp | ahead (55:1, p 0) | ahead (-0.0055 [-0.01, -0.0017]) | ahead (-0.12 [-0.22, -0.036]) |
 | fair_term | combined | v2_new | ahead (19:0, p 0.00049) | level (-0.00023 [-0.00078, 0.00013]) | ahead (-0.036 [-0.087, -0.00096]) |
-| fair_term | v2_new | bms | level (18:14, p 0.7) | ahead (-0.009 [-0.021, -0.00097]) | level (-0.034 [-0.089, 0.015]) |
+| fair_term | v2_new | bms | level (18:14, p 0.7) | - | - |
 | fair_term | v2_new | operon | level (7:14, p 0.35) | level (0.00023 [-0.00012, 0.00074]) | level (0.03 [-0.011, 0.084]) |
 | fair_term | v2_new | pysr | level (8:19, p 0.18) | ahead (-0.014 [-0.034, -0.0014]) | level (-0.017 [-0.077, 0.043]) |
 | fair_term | v2_new | pysr_pick | level (8:21, p 0.12) | ahead (-0.003 [-0.0084, -9.3e-05]) | level (0.0032 [-0.042, 0.053]) |
 | fair_term | v2_new | sissopp | ahead (37:2, p 2e-05) | ahead (-0.0053 [-0.0098, -0.0017]) | ahead (-0.084 [-0.18, -0.0034]) |
 | linreg | combined | bms | ahead (51:0, p 0) | - | - |
 | linreg | combined | operon | ahead (34:1, p 0) | - | - |
-| linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.28, -0.078]) | ahead (-0.23 [-0.35, -0.12]) |
-| linreg | combined | pysr_pick | ahead (31:4, p 0) | - | - |
+| linreg | combined | pysr | ahead (38:2, p 0) | ahead (-0.18 [-0.27, -0.077]) | ahead (-0.23 [-0.35, -0.12]) |
+| linreg | combined | pysr_pick | ahead (31:4, p 0) | ahead (-0.13 [-0.21, -0.038]) | ahead (-0.22 [-0.34, -0.11]) |
 | linreg | combined | sissopp | ahead (51:0, p 0) | - | - |
 | linreg | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
 | linreg | v2_new | bms | ahead (51:0, p 0) | - | - |
@@ -390,18 +396,18 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | poisson | v2_new | pysr | ahead (19:0, p 0.031) | ahead (-0.29 [-0.32, -0.26]) | level (-0.24 [-0.5, 0.019]) |
 | poisson | v2_new | pysr_pick | ahead (12:0, p 0.031) | level (-0.014 [-0.041, 0.015]) | level (-0.1 [-0.38, 0.18]) |
 | poisson | v2_new | sissopp | ahead (18:0, p 0.031) | - | - |
-| random | combined | bms | ahead (29:7, p 0.00031) | ahead (-0.068 [-0.099, -0.041]) | ahead (-0.14 [-0.22, -0.071]) |
-| random:law | combined | bms | level (4:1, p 0.38) | ahead (-0.015 [-0.025, -0.0063]) | level (0.0089 [-0.09, 0.15]) |
-| random:lin_odd | combined | bms | level (3:0, p 0.25) | ahead (-0.19 [-0.29, -0.097]) | ahead (-0.34 [-0.55, -0.16]) |
-| random:mult_log | combined | bms | level (3:3, p 1) | level (-0.021 [-0.08, 0.016]) | level (-0.081 [-0.26, 0.069]) |
-| random:periodic | combined | bms | ahead (11:0, p 0.00098) | ahead (-0.078 [-0.14, -0.024]) | ahead (-0.4 [-0.6, -0.2]) |
-| random:rational | combined | bms | level (2:2, p 1) | ahead (-0.028 [-0.074, -0.0013]) | ahead (-0.027 [-0.073, -0.0012]) |
-| random:sparse_lin | combined | bms | level (6:1, p 0.12) | ahead (-0.081 [-0.18, -0.014]) | level (-0.019 [-0.17, 0.15]) |
-| random:linear | combined | bms | ahead (9:1, p 0.021) | ahead (-0.13 [-0.21, -0.07]) | ahead (-0.18 [-0.32, -0.049]) |
-| random:p>=50 | combined | bms | ahead (17:3, p 0.0026) | ahead (-0.12 [-0.17, -0.07]) | ahead (-0.21 [-0.34, -0.1]) |
-| random:p>=50,N=50 | combined | bms | level (3:1, p 0.62) | ahead (-0.16 [-0.35, -0.02]) | ahead (-0.27 [-0.54, -0.037]) |
-| random:p>=50,N=200 | combined | bms | ahead (10:0, p 0.0019) | ahead (-0.12 [-0.19, -0.06]) | ahead (-0.29 [-0.48, -0.11]) |
-| random:p>=50,N=1000 | combined | bms | level (4:2, p 0.69) | ahead (-0.089 [-0.16, -0.027]) | level (-0.081 [-0.25, 0.062]) |
+| random | combined | bms | ahead (29:7, p 0.00031) | ahead (-0.075 [-0.12, -0.04]) | ahead (-0.15 [-0.23, -0.081]) |
+| random:law | combined | bms | level (4:1, p 0.38) | ahead (-0.01 [-0.019, -0.0029]) | level (-0.026 [-0.19, 0.15]) |
+| random:lin_odd | combined | bms | level (3:0, p 0.25) | ahead (-0.14 [-0.22, -0.071]) | ahead (-0.3 [-0.48, -0.13]) |
+| random:mult_log | combined | bms | level (3:3, p 1) | level (0.0013 [-0.016, 0.02]) | level (-0.063 [-0.23, 0.069]) |
+| random:periodic | combined | bms | ahead (11:0, p 0.00098) | ahead (-0.17 [-0.34, -0.036]) | ahead (-0.47 [-0.67, -0.28]) |
+| random:rational | combined | bms | level (2:2, p 1) | ahead (-0.058 [-0.17, -0.001]) | level (-0.041 [-0.1, 0.0011]) |
+| random:sparse_lin | combined | bms | level (6:1, p 0.12) | ahead (-0.071 [-0.17, -0.0099]) | level (-0.018 [-0.17, 0.15]) |
+| random:linear | combined | bms | ahead (9:1, p 0.021) | ahead (-0.11 [-0.17, -0.052]) | ahead (-0.16 [-0.29, -0.036]) |
+| random:p>=50 | combined | bms | ahead (17:3, p 0.0026) | ahead (-0.13 [-0.2, -0.062]) | ahead (-0.22 [-0.33, -0.11]) |
+| random:p>=50,N=50 | combined | bms | level (3:1, p 0.62) | ahead (-0.14 [-0.33, -0.0032]) | ahead (-0.27 [-0.53, -0.036]) |
+| random:p>=50,N=200 | combined | bms | ahead (10:0, p 0.0019) | ahead (-0.077 [-0.13, -0.034]) | ahead (-0.22 [-0.4, -0.068]) |
+| random:p>=50,N=1000 | combined | bms | level (4:2, p 0.69) | ahead (-0.18 [-0.36, -0.038]) | level (-0.17 [-0.38, 0.014]) |
 | random | combined | operon | ahead (33:4, p 0) | ahead (-0.03 [-0.062, -0.0056]) | level (-0.033 [-0.087, 0.018]) |
 | random:law | combined | operon | level (6:1, p 0.12) | ahead (-0.084 [-0.21, -0.0066]) | level (0.029 [-0.044, 0.14]) |
 | random:lin_odd | combined | operon | level (1:2, p 1) | level (0.0056 [-0.014, 0.035]) | level (-0.062 [-0.2, 0.023]) |
@@ -462,18 +468,18 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | random:p>=50,N=50 | combined | v2_new | level (0:0, p 1) | level (0 [0, 0]) | level (0 [0, 0]) |
 | random:p>=50,N=200 | combined | v2_new | level (0:0, p 1) | level (-0.001 [-0.0028, 0]) | level (0.00056 [-0.0015, 0.0032]) |
 | random:p>=50,N=1000 | combined | v2_new | level (2:0, p 0.5) | level (-0.0025 [-0.0075, 0]) | level (-0.00062 [-0.0018, 0]) |
-| random | v2_new | bms | ahead (26:8, p 0.0029) | ahead (-0.061 [-0.099, -0.025]) | ahead (-0.15 [-0.22, -0.084]) |
-| random:law | v2_new | bms | level (3:2, p 1) | ahead (-0.014 [-0.023, -0.0062]) | ahead (-0.049 [-0.098, -0.0084]) |
-| random:lin_odd | v2_new | bms | level (1:0, p 1) | level (-0.14 [-0.31, 0.04]) | ahead (-0.34 [-0.54, -0.16]) |
-| random:mult_log | v2_new | bms | level (3:3, p 1) | level (-0.021 [-0.08, 0.017]) | level (-0.08 [-0.26, 0.072]) |
-| random:periodic | v2_new | bms | ahead (11:0, p 0.00098) | ahead (-0.078 [-0.14, -0.024]) | ahead (-0.4 [-0.6, -0.2]) |
-| random:rational | v2_new | bms | level (2:2, p 1) | ahead (-0.028 [-0.074, -0.0014]) | ahead (-0.027 [-0.072, -0.0012]) |
-| random:sparse_lin | v2_new | bms | level (6:1, p 0.12) | ahead (-0.081 [-0.18, -0.014]) | level (-0.019 [-0.17, 0.15]) |
-| random:linear | v2_new | bms | level (7:1, p 0.07) | ahead (-0.11 [-0.21, -0.015]) | ahead (-0.18 [-0.32, -0.046]) |
-| random:p>=50 | v2_new | bms | ahead (15:3, p 0.0075) | ahead (-0.12 [-0.17, -0.069]) | ahead (-0.21 [-0.33, -0.1]) |
-| random:p>=50,N=50 | v2_new | bms | level (3:1, p 0.62) | ahead (-0.16 [-0.35, -0.023]) | ahead (-0.27 [-0.53, -0.048]) |
-| random:p>=50,N=200 | v2_new | bms | ahead (10:0, p 0.0019) | ahead (-0.12 [-0.19, -0.057]) | ahead (-0.29 [-0.5, -0.11]) |
-| random:p>=50,N=1000 | v2_new | bms | level (2:2, p 1) | ahead (-0.086 [-0.15, -0.028]) | level (-0.08 [-0.25, 0.065]) |
+| random | v2_new | bms | ahead (26:8, p 0.0029) | ahead (-0.067 [-0.11, -0.025]) | ahead (-0.16 [-0.23, -0.093]) |
+| random:law | v2_new | bms | level (3:2, p 1) | ahead (-0.0095 [-0.018, -0.003]) | ahead (-0.084 [-0.22, -0.0025]) |
+| random:lin_odd | v2_new | bms | level (1:0, p 1) | level (-0.097 [-0.25, 0.076]) | ahead (-0.29 [-0.49, -0.11]) |
+| random:mult_log | v2_new | bms | level (3:3, p 1) | level (0.0016 [-0.015, 0.02]) | level (-0.063 [-0.22, 0.072]) |
+| random:periodic | v2_new | bms | ahead (11:0, p 0.00098) | ahead (-0.17 [-0.33, -0.035]) | ahead (-0.47 [-0.67, -0.27]) |
+| random:rational | v2_new | bms | level (2:2, p 1) | ahead (-0.058 [-0.17, -0.001]) | level (-0.041 [-0.1, 0.0014]) |
+| random:sparse_lin | v2_new | bms | level (6:1, p 0.12) | ahead (-0.071 [-0.17, -0.0099]) | level (-0.018 [-0.17, 0.15]) |
+| random:linear | v2_new | bms | level (7:1, p 0.07) | level (-0.084 [-0.18, 0.0094]) | ahead (-0.15 [-0.29, -0.024]) |
+| random:p>=50 | v2_new | bms | ahead (15:3, p 0.0075) | ahead (-0.12 [-0.2, -0.061]) | ahead (-0.22 [-0.34, -0.11]) |
+| random:p>=50,N=50 | v2_new | bms | level (3:1, p 0.62) | ahead (-0.14 [-0.33, -0.0052]) | ahead (-0.27 [-0.53, -0.046]) |
+| random:p>=50,N=200 | v2_new | bms | ahead (10:0, p 0.0019) | ahead (-0.076 [-0.13, -0.032]) | ahead (-0.22 [-0.4, -0.068]) |
+| random:p>=50,N=1000 | v2_new | bms | level (2:2, p 1) | ahead (-0.18 [-0.36, -0.039]) | level (-0.17 [-0.38, 0.012]) |
 | random | v2_new | operon | ahead (32:7, p 7e-05) | level (-0.022 [-0.057, 0.012]) | level (-0.041 [-0.097, 0.011]) |
 | random:law | v2_new | operon | level (5:2, p 0.45) | ahead (-0.084 [-0.21, -0.0052]) | ahead (-0.029 [-0.063, -0.0023]) |
 | random:lin_odd | v2_new | operon | level (1:4, p 0.38) | level (0.049 [-0.022, 0.17]) | level (-0.056 [-0.24, 0.13]) |
@@ -525,16 +531,25 @@ Limits: with about 60 comparisons a few verdicts are chance. autofe (7 laws), od
 | srbench0 | v2_600 | bms_600 | level (9:4, p 0.27) | - | - |
 | srbench0 | v2_600 | operon_600 | level (12:6, p 0.24) | - | - |
 | srbench0 | v2_600 | pysr_600 | level (3:11, p 0.057) | - | - |
+| srbench0 | combined_600 | bms_600 | level (9:4, p 0.27) | - | - |
+| srbench0 | combined_600 | operon_600 | level (12:6, p 0.24) | - | - |
+| srbench0 | combined_600 | pysr_600 | level (4:12, p 0.077) | - | - |
 | srbench1 | v2_new_600 | pysr_600 | level (7:7, p 1) | - | - |
 | srbench1 | v2_new_600 | pysr_600_pick | level (7:7, p 1) | - | - |
 | wide | v2_new | bms | level (15:3, p 0.14) | level (0.00085 [-0.00039, 0.003]) | level (-0.004 [-0.012, 0.00078]) |
 | wide | v2_new | pysr | ahead (25:4, p 0.0044) | ahead (-0.0018 [-0.0044, -6e-05]) | level (0.0054 [-0.0028, 0.017]) |
 | wide | v2_new | pysr_pick | ahead (31:5, p 0.0013) | level (0.00037 [-0.00032, 0.0014]) | level (-0.0066 [-0.029, 0.0094]) |
-| wide | v2_new | sissopp | ahead (43:0, p 0.0019) | ahead (-0.0021 [-0.005, -5.4e-05]) | ahead (-0.15 [-0.25, -0.073]) |
+| wide | v2_new | sissopp | ahead (43:0, p 0.0019) | level (-0.0018 [-0.0052, 1.9e-05]) | ahead (-0.083 [-0.21, -0.00098]) |
+| real_120s | combined | operon | - | level (-0.0069 [-0.037, 0.034]) | level (-0.054 [-0.16, 0.044]) |
+| real_120s | v2_new | operon | - | level (0.0071 [-0.025, 0.049]) | level (0.019 [-0.089, 0.12]) |
 | real_600s | v2_new | operon | - | level (-0.012 [-0.072, 0.04]) | level (0.053 [-0.08, 0.18]) |
 | real_600s | v2_new | pysr | - | level (-0.054 [-0.11, 0.0025]) | level (0.069 [-0.058, 0.21]) |
 | real_600s | v2_new | pysr_pick | - | level (-0.044 [-0.12, 0.022]) | level (0.088 [-0.037, 0.22]) |
 | real_600s | v2_new | bms | - | level (-0.031 [-0.066, 0.014]) | level (0.11 [-0.0033, 0.23]) |
+| real_120s | combined | pysr | - | ahead (-0.093 [-0.16, -0.029]) | level (-0.035 [-0.12, 0.055]) |
+| real_120s | v2_new | pysr | - | ahead (-0.079 [-0.15, -0.014]) | level (0.038 [-0.085, 0.17]) |
+| real_120s | combined | pysr_pick | - | level (-0.051 [-0.1, 0.0058]) | level (-0.0011 [-0.096, 0.089]) |
+| real_120s | v2_new | pysr_pick | - | level (-0.037 [-0.092, 0.017]) | level (0.072 [-0.059, 0.2]) |
 
 ### Random suite, right answers by part (120 s; in brackets: truth somewhere on the front)
 | part | n | v2 | v2_new | combined | pysr | pysr_pick | operon | bms | sissopp | susier_Lp | susier_pairs | boom | lasso |

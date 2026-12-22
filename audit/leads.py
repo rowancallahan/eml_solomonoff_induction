@@ -8,7 +8,7 @@ v2 and v2_new count at 120 s only (later answers: wrong, error 1).  *_600 method
 usage: python leads.py   (after git fetch)"""
 import json, os, subprocess, collections, numpy as np
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: [json.loads(l) for l in open(f"{H}/results/{f}.jsonl")]; G = lambda ref: [json.loads(l) for l in subprocess.run(["git", "-C", H, "show", ref], capture_output=True, text=True, check=True).stdout.splitlines()]
-ALPHA, B = .05, 10_000; OURS = ("combined", "v2_new", "v2", "v2_600", "v2_new_600"); law = lambda s, c, k: (c, k) if s in ("random", "linreg") else c.split("|")[0]
+ALPHA, B = .05, 10_000; OURS = ("combined", "v2_new", "v2", "v2_600", "v2_new_600", "combined_600"); law = lambda s, c, k: (c, k) if s in ("random", "linreg") else c.split("|")[0]
 def signflip(d):  # exact two-sided p of |sum of +-d_i|
     P = {0: 1.}
     for x in d:
