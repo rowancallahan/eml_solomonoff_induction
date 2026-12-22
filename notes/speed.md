@@ -91,7 +91,37 @@ The odd loss (N = 1000, so the screen reads 300 rows) is a search miss: speed's 
 Where the speed-up is and is not: it is large where fits carry many free constants and N > 300 with two noise models (SRBench: 1.55x on finished problems, cap count 29 -> 14);
 it is small on classic (1.16x), sanity (1.08x) and rand-bench DEV (1.14x on the 27 common draws), where closed-form scores and N <= 300 dominate.
 
-## 6. Future work (measured, not done)
+## 6. Ablation and chain-seed check (after the promote runs; rows `results/speed/ablation/`)
+Leave-one-out on the 12 surrogate problems, hard cap 120 s, no budget argument:
+| variant | capped | median s | R2>.999 | solved | lines |
+|---|---|---|---|---|---|
+| fbadc8b | 12 | 120.0 | 0 | 0 | 500 |
+| speed (all parts) | 3 | 99.0 | 6 | 5 | 499 |
+| speed without LM chunks (own-tree jac kept) | 9 | 120.0 | 3 | 3 | -2 |
+| speed without the library memo | 5 | 114.3 | 5 | 4 | -2 |
+| speed without the 300-row screen | 4 | 116.3 | 7 | 6 | -1 |
+Chain seeds 0-4 on fixed data (SRBench noise 0; no cap; 7 problems that finish in < 90 s), fbadc8b vs speed:
+| problem | solved | runs reaching the best lp seen | mean lp | mean bits | median s |
+|---|---|---|---|---|---|
+| strogatz_predprey1 | 5 -> 2 | 2 -> 1 | 84.60 -> 76.49 | 47.5 -> 51.6 | 62 -> 48 |
+| strogatz_predprey2 | 5 -> 3 | 0 -> 1 | 243.14 -> 238.51 | 43.7 -> 47.3 | 46 -> 39 |
+| strogatz_bacres2 | 0 -> 0 | 2 -> 1 | 166.70 -> 165.57 | 23.5 -> 25.6 | 49 -> 38 |
+| barmag1, glider2, vdp1, feynman_I_12_5 | 5 -> 5 each | 5 -> 5 each | identical | identical | 46 -> 31, 25 -> 18, 39 -> 21, 47 -> 20 |
+| total | 30 / 35 -> 25 / 35 | 24 -> 23 | | | |
+So the predprey1 loss is real, not luck: on the three problems where the chains do not mix, speed recovers less and its MAPs are longer.
+Cause, isolated on predprey1 (5 seeds): own-tree jac alone 4 / 5 solved with fbadc8b's MAPs in seeds 0, 1, 2, 4; LM chunks without the rank abort 2 / 5 with exactly speed's MAPs;
+so it is the LM restart between chunks (it moves 5-19 % of fits to another, usually higher, optimum; the scores of the true structures are unchanged), not the abort, the memo or the rows.
+A restart with a small step bound (leastsq factor 0.1 after the first chunk): 2 / 5, no better: loser.
+Verdict per part:
+- own-tree jac + shared design: no measurable change of results, small gain. Keep.
+- library memo: 2 lines, results identical by construction, 5 -> 3 capped. Keep.
+- budget argument: 0 lines, off by default. Keep.
+- deep memo bound: 0 lines, pure cache. Keep (p >= 50 check below).
+- LM chunks: the main gain (9 -> 3 capped) and the only part that costs recovery (30 -> 25 of 35 chain-seed runs; SRBench 54 total still 18 -> 25 solved because 15 more problems finish).
+  It trades exact recovery on hard-mixing problems for finishing at all. Not a free win: the owner's rule (recovery must not get worse) is broken on predprey1 / predprey2.
+- 300-row screen: ~15 % time at 120 s (median 116 -> 99 s), counts 4 / 7 / 6 without vs 3 / 6 / 5 with; it changes the pool for N > 300 (one odd-suite loss). Earns its line only under a tight budget.
+
+## 7. Future work (measured, not done)
 - p >= 50: MINPACK's own QR over all 1 + K + n parameters on the greedy path is 56 of 94 s of LM time (rand DEV seed 23). Variable projection would cut it to the n constants,
   but as implemented here it changes 1-16 % of scores by > 0.01 nats and loses 34-63 of ~550 fits; it needs a proper treatment of rank-deficient designs first.
 - Poisson / NB data: every fit is LM with ~130 Jacobians; 9 of the 12 DEV timeouts.
