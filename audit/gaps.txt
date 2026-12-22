@@ -1,5 +1,5 @@
 5 of 156 columns open
-sindy: random: 98/102
 sindy: classic: 2 equations cut
+autofeat: random: 60/102
 autofeat: classic: 40 equations cut
 gplearn: srbench0, srbench1: old: constants stored with 3 decimals
