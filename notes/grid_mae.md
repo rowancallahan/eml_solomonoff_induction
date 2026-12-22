@@ -78,7 +78,7 @@ The error results, combined against each package:
 - **random**: ahead of PySR (either pick), Operon and BMS in-range. In extrapolation ahead of PySR and BMS; against Operon -.040 [-.081, .001].
 - **poisson**: ahead of BMS, Operon in-range and the PySR default; against `pysr_pick` -.031 [-.064, .003]. Our method is told that the data are counts, the packages are not.
 - **wide**: ahead of Operon. In-range BMS is closer on 41 runs against 18, but the averages are level.
-- **linreg**: far ahead of PySR and BMS (33 of 60 BMS runs fail on memory or time), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
+- **linreg**: far ahead of PySR and BMS (33 of 60 BMS runs crash, all at p = 500 or 1000; the cause is not stored, an earlier batch at p = 1000 was killed for memory), and ahead of Operon: in-range -.171 [-.331, -.021], extrapolation -.210 [-.371, -.051].
 
 **What limits these comparisons**
 - Averages are capped at 1 and are moved by few bad runs; the counts of closer runs often point the other way. Both are in the pairs table.
