@@ -8,7 +8,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
 import sys, re, json, time, subprocess, collections, numpy as np
 from multiprocessing.pool import ThreadPool
-RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new"); names = lambda: __import__("real_mae").names()
+RUNS, OUT, ANY = "results/real_runs.jsonl", "results/grid_mae_real.jsonl", ("pysr", "bms", "operon", "v2new", "combined"); names = lambda: __import__("real_mae").names()
 NS = lambda: __import__("grid_mae").NS | dict(pow2=np.square, pow3=lambda a: a ** 3, fac=lambda a: __import__("scipy.special").special.gamma(a + 1), square=np.square)
 def value(eq, X): return np.broadcast_to(np.asarray(eval(eq, NS() | {f"x{j + 1}": z for j, z in enumerate(X.T)}), float), len(X))
 def lineq(a, c): return " + ".join([repr(float(a))] + [f"{float(v)!r}*x{j + 1}" for j, v in enumerate(c) if v != 0])
@@ -27,9 +27,14 @@ def ss(X, y, B): import baselines_fm as F; c = F.spike_slab(X, y, 0)[0]; return 
 def gbm(X, y, B): import run_real as R; return *R.gbm(X, y)[:2], "", {}
 def tabpfn(X, y, B):
     import torch; from tabpfn import TabPFNRegressor; from tabpfn.constants import ModelVersion; torch.set_num_threads(1); return TabPFNRegressor.create_default_for_version(ModelVersion.V2, device="cpu", ignore_pretraining_limits=True, random_state=0).fit(X, y).predict, None, "", {}
-def v2(X, y, B, **k):
-    import types, bench_unified as U, bench_suites as BS, graph_eml as G, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); g, r = U.fit(X, y, "normal", **k); st = r["st"]; K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
-    e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), rule_noise=r["noise"], K=K, lp=float(st.lp))
+def graph(st, U, G):  # equation, size and prediction of a fitted graph
+    import types, bench_suites as BS, sympy as sp; BS.sp = types.SimpleNamespace(**vars(sp) | dict(Float=lambda v, _: sp.Float(v, 17))); K = len(st.trees); it = iter([sp.Float(t, 17) for t in st.v[1 + K:]]); p = max([int(m) + 1 for t in st.trees for m in re.findall(r"\('x', (\d+)\)", repr(t))], default=1); xs = sp.symbols(f"x1:{p + 1}", real=True)
+    e = sp.Float(st.v[0], 17) + sum(sp.Float(b, 17) * BS.sym(t, xs, it) for b, t in zip(st.v[1:1 + K], st.trees)); return (lambda Z: U.pred(st, Z)), sum(len(G.nodes(t)) for t in st.trees) + K + st.top, str(sp.exp(e) if st.top else e), dict(key=U.key(st), K=K, lp=float(st.lp))
+def v2(X, y, B, **k): import bench_unified as U, graph_eml as G; g, r = U.fit(X, y, "normal", **k); f, n, e, d = graph(r["st"], U, G); return f, n, e, d | dict(rule_noise=r["noise"])
+def combined(X, y, B):  # no fit: the stored row of the combined version (branch search-additive), its structure and constants
+    import bench_unified as U, graph_eml as G, rand_diag as RD; r, = [r for r in map(json.loads, subprocess.run(["git", "show", "origin/search-additive:results/grid_combined_real.jsonl"], capture_output=True, text=True, check=True).stdout.splitlines()) if r["case"] == os.environ["DATASET"]]
+    assert r["status"] == "ok" and r["budget"] == int(B) == 120; m = G.Model(X, y, r["rule_noise"]); m.Pf = X[:48]; top, T = RD.parse(r["key"]); st = m.state(top, [(t, None) for t in T]); assert U.key(st) == r["key"] and len(st.v) == len(r["constants"]); st.v = np.array(r["constants"]); f, n, e, d = graph(st, U, G)
+    return f, n, e, d | dict(rule_noise=r["rule_noise"], secs=r["secs"], secs_fit=r["secs_raw"], host_factor=r["host_factor"], code=r["code"], own=[r["mae_in"], r["mae_ex"], r["mse_in"], r["mse_ex"]])
 def v2new(X, y, B): import graph_eml as G; assert G.__file__.startswith(os.environ["SPEED_DIR"]); return v2(X, y, B, budget=.92 * B)  # margin as in tools_speed/real_any.py
 def syms(X): import sympy as sp, baselines_fm as F; S = sp.symbols(f"x1:{X.shape[1] + 1}", **({"positive": True} if X.min() > 0 else {"real": True})); F.SYM = lambda p: S; return S
 def sindy(X, y, B):  # polynomials to degree 3, sin, cos, exp, log, 1/x; threshold by BIC (bench_classic.run_sindy)
@@ -58,7 +63,7 @@ def operon(X, y, B):
     alt = {n: (f(F[i]), F[i]["length"], eq(F[i])) for n, i in (("operon_bic", b), ("operon_length", k["length"]))}; return f(F[k["mdl"]]), F[k["mdl"]]["length"], eq(F[k["mdl"]]), dict(sd=k["sd"], front=[dict(expr=S(m), length=m["length"], mse=float(m["mean_squared_error"]), mdl=v) for m, v in zip(F, k["mdls"])], alt=alt)
 def one(name, m, B):
     if m == "v2new": sys.path.insert(0, os.environ["SPEED_DIR"])  # before any other import of graph_eml
-    import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); t = time.time(); f, size, eq, extra = globals()[m](X[tr], y[tr], float(B)); secs = time.time() - t; alt = extra.pop("alt", {})
+    os.environ["DATASET"] = name; import run_real as R, data_papers as D; np.seterr(all="ignore"); X, y, j, tr, te, ex = R.split(*D.load(name)[:2]); t = time.time(); f, size, eq, extra = globals()[m](X[tr], y[tr], float(B)); secs = time.time() - t; alt = extra.pop("alt", {})
     def score(f, size, eq):
         out = dict(size=size, equation=eq)
         for c, i in (("in", te), ("ex", ex)):
@@ -81,7 +86,7 @@ def cal(i): import grid_v2 as V; t = time.time(); subprocess.run([sys.executable
 def run(*M):
     import grid_v2 as V; done = {(r["dataset"], r["method"], r["budget"]) for r in map(json.loads, open(RUNS))} if os.path.exists(RUNS) else set(); jobs = [(n, *(s.split("@") + ["600"])[:2]) for s in M for n in names() if os.environ.get("SETS", n) in (n, "wide" if n in WIDE() else "narrow")]
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(RUNS, "a") as f:
-        fs = P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
+        fs = [float(os.environ["FACTOR"])] if "FACTOR" in os.environ else P.map(cal, V.REF, chunksize=1); F = float(np.median(fs)); print("host factor", round(F, 3), np.round(fs, 2), flush=True)
         for r in P.imap_unordered(go, [(n, m, int(b), F) for n, m, b in jobs if (n, m, int(b)) not in done]): f.write(json.dumps(r) + "\n"); f.flush(); print(r["dataset"], r["method"], r["budget"], r["secs"], r["status"], r.get("err", "")[-200:], flush=True)
 def rows():  # mse / mse of the median from the stored R2 and the split's own y
     import run_real as R, data_papers as DP; out, V = {}, {}
@@ -90,6 +95,8 @@ def rows():  # mse / mse of the median from the stored R2 and the split's own y
         for c in ("in", "ex"): q = s[c] if status == "ok" else dict(ok=False, mae=None, mae_median=None, score=1., r2=None, eq_err=None); out[r["dataset"], m, b, c] = dict(dataset=r["dataset"], method=m, budget=b, split=c, status=status if status != "ok" or q["ok"] else "nonfinite", mae=q["mae"], mae_median=q["mae_median"], score=q["score"], mse=None if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0], score_mse=1. if q["r2"] is None else (1 - q["r2"]) * V[r["dataset"]][c][0] / V[r["dataset"]][c][1], r2=q["r2"], size=s.get("size") if status == "ok" else None, secs=r["secs"], host_factor=r.get("host_factor"), n_train=r.get("n_train"), p=r.get("p"), equation=s.get("equation", "") if status == "ok" else "", eq_err=q["eq_err"], src=src, dev=True)
     for r in map(json.loads, open("results/real_mae.jsonl")):  # first runs: 120 raw seconds, no host correction; replaced below where the new runs exist
         s = {c: dict(ok=r.get("mae_" + c) is not None, mae=r.get("mae_" + c), mae_median=r.get("base_" + c), score=r[k], r2=r.get("r2_" + c), eq_err=None) for c, k in (("in", "in_"), ("ex", "ex"))} | dict(size=r.get("size"), equation=r.get("eq", "")); put(r, "operon_bic" if r["method"] == "operon" else r["method"], 120, s, "timeout" if r["late"] else r["status"], "real_mae")
+    for r in map(json.loads, open(RUNS)):  # stored rows of the combined version: its own errors must come out
+        if "own" in r: assert r["status"] == "ok" and np.allclose([r["in"]["score"], r["ex"]["score"]], r["own"][:2], rtol=1e-5), (r["dataset"], r["own"], r["in"]["score"], r["ex"]["score"])
     for r in [r for f in FILES() for r in map(json.loads, open(f))]:  # the last two: fits of other sessions
         for b in ([r["budget"]] if r["method"] in ANY else [600, 120]):
             st = "timeout" if r["status"] == "ok" and r["method"] not in ANY and r["secs"] > b else r["status"]; put(r, r["method"], b, r, st, "real_runs"); [put(r, k, b, s, st, "real_runs") for k, s in r.get("alt", {}).items()]
