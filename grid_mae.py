@@ -46,7 +46,7 @@ def rows():
     def add(r, src, suite, case, seed, method, expr, exact, cap=10 ** 9, x0="x1", status="ok", **k):
         if suite in SIZE: R.append(dict(suite=suite, case=case, seed=seed, method=method, expr=expr or "", exact=None if exact is None else bool(exact), cap=cap, x0=x0, status=status, src=src, budget=r.get("budget"), secs=r.get("secs"), md5=hashlib.md5((k.pop("raw", None) or r.get("expr") or r.get("model") or "").encode()).hexdigest()[:12], **k))
     lp = {("random", r["suite"], r["seed"]): r for r in J("HEAD", "rand_102_7f6ec0d.jsonl")} | {(r["cell"], *CELL[r["cell"]][r["index"]]): r for r in J("HEAD", "rand_like.jsonl") if r["cell"] in ("fair_term", "new_forms")}
-    for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in F.items()):  # copies on several branches: the latest commit
+    for f, (_, _, b, Q) in ((f, max(v, key=lambda t: t[:2])) for f, v in sorted(F.items(), key=lambda t: "_nofront" not in t[0])):  # copies on several branches: the latest commit. _nofront = first pass, read first so that reruns replace it
         for r in Q:
             v2 = r["method"] in ("v2", "v2new"); s, k = r["suite"], {}; c = r["case"].split("|")[0] if s == "random" else r["case"]; key = r.get("key", r["expr"])  # an empty key is the constant model
             if r["method"] == "v2new" and r["status"] == "ok": k = dict(noise=r["rule_noise"], maxerr=r["maxerr"], v=r["constants"], own=(r["mae_in"], r.get("mae_ex")))
