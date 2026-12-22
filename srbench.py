@@ -90,9 +90,10 @@ def m_v2(X, y, s):  # graph model v2 (origin/fast-path, files copied to V2_DIR, 
     return sp.sympify(U.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)}), lambda Xt: U.pred(st, Xt)
 
 V2B_DIR = os.environ.get("V2B_DIR", "/tmp/claude-0/s/070401795575/scratchpad/v2b")  # origin/graph-v2 fbadc8b: graph_eml.py, bench_unified.py, bench_suites.py
+INFO = {}  # v2b fit diagnostics, copied into the row
 def m_v2b(X, y, s):
     sys.path.insert(0, V2B_DIR); import bench_unified as U, bench_suites as BS
-    _, d = U.fit(X, y, "normal"); st = d["st"]
+    g, d = U.fit(X, y, "normal"); st = d["st"]; INFO.update({k: np.asarray(g[k]).tolist() for k in ("expanded", "deep_mass", "sweeps", "n_scored", "secs")})
     return sp.sympify(BS.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)}), lambda Xt: U.pred(st, Xt)
 
 CODE = dict(v2="graph-v2 origin/fast-path 473bdb0", v2b="graph-v2 fbadc8b")
@@ -104,7 +105,7 @@ def one(method, name, seed, noise):
     signal.signal(signal.SIGALRM, lambda *a: sys.exit("budget exceeded")); signal.alarm(int(BUDGET) + 5)  # same wall-clock cap for every method
     model, pred = METH[method](X, y, s); secs = time.time() - t; signal.alarm(0)
     mu = np.nan_to_num(np.asarray(pred(Xt), float), nan=0, posinf=0, neginf=0)
-    return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, code=CODE.get(method), model=str(model), truth=str(truth),
+    return dict(method=method, problem=name, seed=seed, noise=noise, p=len(s), secs=round(secs, 1), budget=BUDGET, code=CODE.get(method), info=INFO or None, model=str(model), truth=str(truth),
                 r2_test=r2(yt, mu), r2_clean=r2(ft, mu), acc=bool(r2(yt, mu) > .999)) | dict(zip(("solved", "solved_clean"), solved(truth, model)))
 
 def diag(name):  # v2b: the noise-0 MAP structure re-scored on the noisy data vs the noisy MAP; search miss | prior miss | likelihood miss (as paper-benchmarks diagnose.py)
