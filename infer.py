@@ -306,7 +306,7 @@ class Peel:
         x = s.V @ (H * H1).T; ff = (H1 * H1).sum(1); fr = H1 @ r; det = d * ff - x * x; g0 = np.where(d > 1e-7 * q, a * a / d, 0); g1 = np.where(det > 1e-7 * q * ff, (a * a * ff - 2 * a * x * fr + d * fr * fr) / det, 0)
         return np.nan_to_num(np.minimum(s.cost(R - g0) + s.L, s.cost(R - g1) + 2 * s.L + 6 * LN2) + LN2 * s.pr[:, None], nan=INF).min(0) + s.fc
     def solve(s, t, sw, F, Q, kmax=6):  # best subset of {F, F phi_j} given the rest: adds, then swaps -> [(index, b)], residual of the rest
-        A = np.r_[F[None], s.V * F] * sw; r = t * sw; n0 = (A * A).sum(1); A = A - (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r); n2, c, R = (A * A).sum(1), A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, best, low = {}, [], s.cost(R, 1e-9 * R), 1e-9 * R
+        A = np.r_[F[None], s.V * F] * sw; r = t * sw; n0 = (A * A).sum(1); A = A - (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r); n2, c, R = (A * A).sum(1), A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R
         def add(S):  # cost of S + the best i
             d, u, R0 = n2, c, R
             if S: [G.setdefault(i, A @ A[i]) for i in S if i not in G]; C = np.array([G[i] for i in S]).T; J = np.linalg.pinv(C[S]); W = C @ J; d, u, R0 = n2 - (W * C).sum(1), c - W @ c[S], R - c[S] @ J @ c[S]
@@ -316,8 +316,10 @@ class Peel:
             while len(S2) > 1 and i < len(S2):
                 v3, S3 = add(S2[:i] + S2[i + 1:]); i += 1
                 if v3 < v - 1e-6: v, S2, i = v3, S3, 0
-            if not v < best: break
-            S, best = S2, v
+            if v > best + 20: break  # terms that pay only together: the path goes on through sizes that do not pay yet
+            S = S2
+            if v < best: top, best = S, v
+        S = top
         return list(zip(S, np.linalg.lstsq(A[S].T, r, rcond=None)[0])) if S else []
     def fwd(s, ctx, g):  # the context at g, and its derivative
         h = 1e-6 * (np.abs(g) + 1e-3 * np.abs(g).mean() + 1e-12); v = np.array([g, g + h, g - h])
@@ -396,9 +398,10 @@ class Peel:
     def cols(s, e):  # a frozen root and its derivatives in its free constants
         if e not in s.cm: t, th = split(e); h = [1e-6 * (abs(c) + 1e-3) for c in th]; v = ev(t, s.X, iter(th)); s.cm[e] = np.array([v] + [(ev(t, s.X, iter(th[:i] + (th[i] + h[i],) + th[i + 1:])) - v) / h[i] for i in range(len(th))])
         return s.cm[e]
-    def clean(s, st, n=4):  # greedy: drop a root, or replace a node by its child, while the exact score rises (exact fits for the n best guesses)
+    def clean(s, st, n=4):  # greedy: drop a root, replace a node by its child, or free a tied weight (a + b -> a + c b; a root: two roots), while the exact score rises (exact fits for the n best guesses)
+        tied = lambda z: z[0] in ("add", "sub") and z[2][0] != "sc"; edit = lambda z, q: kids(z) + ([(z[0], z[1], C1(z[2], 1.))] if q and tied(z) else [])
         while True:
-            R = [frz(e, iter(th)) for e, th in st.items()]; C = {(st.top, tuple(c)) for c in [R[:k] + R[k + 1:] for k in range(len(R))] + [R[:k] + [sub(e, q, c)] + R[k + 1:] for k, e in enumerate(R) for q in nodes(e) for c in kids(sub(e, q)) if sub(e, q) != ("1",)]}
+            R = [frz(e, iter(th)) for e, th in st.items()]; C = {(st.top, (*R[:k], *new, *R[k + 1:])) for k, e in enumerate(R) for new in [(), *[(sub(e, q, c),) for q in nodes(e) for c in edit(sub(e, q), q)], *([e[1:]] if tied(e) else [])]}
             b = max([s.exact(*c) for c in sorted(C, key=lambda c: (-s.guess(*c), repr(c)))[:n]], key=lambda s: s.lp, default=st)
             if b.lp <= st.lp + 1e-9: return st
             st = b
@@ -420,18 +423,20 @@ def pairs(X, r, p, n=40, chunk=500):  # one pass over all products and ratios of
             A = X[:, c:c + chunk]; m = A.T @ W / N; v = (A * A).T @ (W * W) / N - m * m; g = (A * r[:, None]).T @ W; q = -N / 2 * np.log1p(-np.minimum(g * g / np.maximum(N * v, 1e-6 * N * m * m + 1e-30), .999999))
             k = np.argpartition(-q.ravel(), min(2 * n, q.size - 1))[:2 * n]; out += [(float(q.flat[a]), op, c + int(a // p), int(a % p)) for a in k if c + a // p != a % p]
     return sorted(out, reverse=True)[:2 * n]
-def pick(m, st, big, cap=12):
-    """p > 12: which inputs matter. The same regression with the list {x_j, u(x_j)} for all p inputs: y, its undone forms, and the residual of the current equation; then every pair of inputs against what is left. -> at most cap inputs"""
-    vs = []; Z0, Q0 = big.rest([]); R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; Z, Q = big.rest(R); L = []
-    E = [big.entry((), None, 0., Z, Q, 6), big.entry((), None, 0., Z0, Q0, 6)] + [big.entry(((o,),), ("data", *h), 0., Z0, Q0, 6) for o in GROW[:4] if (h := big.back(((o,),), big.y))]
-    for ctx, e in zip([(), ()] + [((o,),) for o in GROW[:4] if big.back(((o,),), big.y)], E):
-        t, sw = (big.back(ctx, big.y) if ctx else (big.y, big.sw)); C = [big.one] + [big.V[i - 1] for i, _ in (e["sol"] if e else ()) if i] + ([big.col(x) for x in R] if e is E[0] else []); A = np.array(C) * sw; r = t * sw; r = r - A.T @ np.linalg.lstsq(A.T, r, rcond=None)[0]; r = r / (np.linalg.norm(r) + 1e-300)
-        L.append([j for i, _ in (e["sol"] if e else ()) if i for j in sorted(xv(big.E[i - 1]))] + [j for _, _, i, k in pairs(big.X, r, m.p)[:6] for j in (i, k)])
-    L.append([j for e in st.trees for j in sorted(xv(e))])
-    for i in range(max(map(len, L))): vs += [l[i] for l in L if i < len(l)]
-    return sorted(list(dict.fromkeys(vs))[:cap])
+def pick(m, st, big, cap=14):
+    """p > 12: which inputs matter. Forward paths over {x_j, u(x_j)} and all pairs of the p inputs, for y, for its undone forms and for the residual of the current equation; also through steps that do not pay yet -> at most cap inputs"""
+    def path(t, sw, C, steps):
+        V = big.V * sw; o = sw / np.linalg.norm(sw); n2 = (V * V).sum(1) - (V @ o) ** 2; out = []
+        for _ in range(steps):
+            A = np.array(C) * sw; r = t * sw; r = r - A.T @ np.linalg.lstsq(A.T, r, rcond=None)[0]; r = r / (np.linalg.norm(r) + 1e-300); q = -m.N / 2 * np.log1p(-np.minimum((V @ r) ** 2 / np.maximum(n2, 1e-300), .999999)) - LN2 * big.pr
+            P = [(a - LN2 * (bits([("mul", ("x", 0), ("x", 1))], m.p)), (o, ("x", i), ("x", j))) for a, o, i, j in pairs(big.X, r, m.p)[:4]]; T = sorted([(q[i], big.E[i]) for i in np.argsort(-q)[:3]] + P, key=lambda z: -z[0]); C = C + [big.col(T[0][1])]; out += T
+        return out
+    R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; T = path(big.y, big.sw, [big.one], 5) + (path(big.y, big.sw, [big.one] + [big.col(e) for e in R], 5) if R else [])
+    for ctx, Z, h in [((), big.rest([]), None), ((), big.rest(R), None)] + [(((o,),), big.rest([]), h) for o in GROW[:4] if (h := big.back(((o,),), big.y))]:
+        T += path(*h, [big.one], 2) if h else []; e = big.entry(ctx, h and ("data", *h), 0., *Z); T += [(1e6 - k, big.E[i - 1]) for k, (i, _) in enumerate(e["sol"]) if i] if e else []
+    return sorted(list(dict.fromkeys(j for _, e in sorted(T + [(1e5, e) for e in st.trees], key=lambda z: (-z[0], repr(z[1]))) for j in sorted(xv(e))))[:cap])
 def xv(e): return {e[1]} if e[0] == "x" else set().union(*map(xv, kids(e)))
-def peel(m, st, rounds=3):  # -> the best state reached from st, and every state scored on the way
+def peel(m, st, rounds=5):  # -> the best state reached from st, and every state scored on the way
     big, tab = m.p > 12 and Peel(m, range(m.p), single=True), {}
     for r in range(rounds):
         P = Peel(m, pick(m, st, big) if big else range(m.p)); P.tab = tab; new = P.climb(st if r else P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in P.vs]), st))))
