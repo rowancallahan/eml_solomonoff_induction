@@ -151,3 +151,8 @@ Right equations down by 7 net (202 to 195; mark: at most 2). MSE up 1.8% (mark: 
 Reported in this order: capped mean MSE, MAE, right equations, extra terms, length; per form; paired tests.
 The question is answered by `Bg` against `move+group`. Comparing `move+group` with `move` gives what the group code adds to the move. The shape price "does the work" if `Bg` has at most 2 fewer right equations and at most 5% higher capped mean MSE in range than `move+group` (the margins of the swap rule; the coordinating session gave no numbers for this question).
 Development sets used to test the port: 720,011, 720,019, 720,032.
+
+### Change of step 2 at 13:05 UTC, 2026-12-22, before any comparison was read
+The arms `move+group` and `Bg` are dropped: the group code failed its harm check, and Bg failed its own fresh test on another branch, so neither can go in whatever this test shows (decision of the coordinating session). No further fits of them are started. Their finished rows stay in the files and are not reported. The question about the shape price is therefore not answered here.
+What remains: `move` (f258d6a) against `units` on all 108 sets; 720,216-720,275 on this host, 720,276-720,323 on another, both arms of a set on the same host. Mark: `move` has at most 2 fewer right equations and at most 5% higher capped mean MSE in range.
+Until this change the sets ran with four arms next to each other, afterwards with two; always 4 fits in parallel.
