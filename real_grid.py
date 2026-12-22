@@ -84,6 +84,14 @@ def table():
         for m in ms:
             A, E = D[m, b, "in"], D[m, b, "ex"]; s = lambda Q: np.array([r["score"] for r in Q.values()]); vs = lambda c: "" if m == "v2" or ("v2", b, c) not in D else "{} / {}".format(*[sum(g * (D["v2", b, c][n]["score"] - r["score"]) > .02 for n, r in D[m, b, c].items() if n in D["v2", b, c]) for g in (-1, 1)]); print(f"| {m} | {len(A)} | {np.minimum(s(A), 1).mean():.3f} | {np.median(s(A)):.3f} | {np.minimum(s(E), 1).mean():.3f} | {np.median(s(E)):.3f} | {np.mean([min(1, r['score_mse']) for r in A.values()]):.3f} | {np.mean([min(1, r['score_mse']) for r in E.values()]):.3f} | {sum(r['status'] not in ('ok', 'nonfinite') for r in A.values())} | {vs('in')} | {vs('ex')} |")
         for c in ("in", "ex"): print(f"\n{'In-range' if c == 'in' else 'Extrapolation'}, score per dataset ({b} s)\n\n| dataset | " + " | ".join(ms) + " |\n|---|" + "---|" * len(ms)); [print(f"| {n} | " + " | ".join("" if n not in D[m, b, c] else f"{D[m, b, c][n]['score']:.3g}" + ("" if D[m, b, c][n]["status"] == "ok" else " " + D[m, b, c][n]["status"]) for m in ms) + " |") for n in N]
+def paired(B=4000):  # v2 minus method on the sets both have (scores capped at 1), 90% interval resampling data sets
+    D = {(r["method"], r["budget"], r["split"], r["dataset"]): r for r in map(json.loads, open(OUT))}; rng = np.random.default_rng(0); print("\n### v2 minus method, same data sets, capped mean, 90% interval (negative: v2 better)\n\n| budget | method | sets | in-range MAE | extrapolation MAE | in-range MSE | extrapolation MSE |\n|---|---|---|---|---|---|---|")
+    for b in (600, 120):
+        for m in sorted({k[0] for k in D if k[1] == b} - {"v2"}):
+            N = [n for n in names() if (m, b, "in", n) in D and ("v2", b, "in", n) in D]; I = rng.integers(len(N), size=(B, len(N))); C = []
+            for f in ("score", "score_mse"):
+                for c in ("in", "ex"): d = np.array([min(1, D["v2", b, c, n][f]) - min(1, D[m, b, c, n][f]) for n in N]); lo, hi = np.quantile(d[I].mean(1), (.05, .95)); C.append(f"{d.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]")
+            print(f"| {b} | {m} | {len(N)} | " + " | ".join(C) + " |")
 EXT = {"grid-v2-wide": "real_operon600", "grid-linear": "real_pysr600 real_bms600"}  # 600 s fits run by other sessions with this script, read from their branches
 def pull():
     subprocess.run(["git", "fetch", "-q", "origin"], check=True)
