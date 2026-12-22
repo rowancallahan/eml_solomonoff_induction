@@ -28,6 +28,7 @@ def cell(c, i):
     if c == "jit_classic":
         name, lvl, seed = GRID[i]; g = BR.jitter(BC.T[name][1], np.random.default_rng([seed, i // 6, 77])); f = lambda X: g(*X.T); d = len(BC.T[name][2])
         return *box_data(f, BC.T[name][2], RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=d, N=300, terms=[name]), seed
+    if c == "classic": name, lvl, seed = GRID[i]; return *BC.data(name, lvl, seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=len(BC.T[name][2]), N=300, terms=[name]), seed  # the suite itself, for the baselines
     if c == "new_forms":
         import new_forms as NF; name, lvl, seed = list(itertools.product(NF.NEW, BC.LVL, (0, 1, 2)))[i]; f, box, _ = NF.NEW[name]
         return *box_data(lambda X: f(*X.T), box, RMS(lvl), seed=seed), "normal", dict(law=name, lvl=lvl, seed=seed, p=len(box), N=300, terms=[name]), seed

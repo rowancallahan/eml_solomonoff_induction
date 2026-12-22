@@ -58,7 +58,7 @@ def parse(k):  # inverse of bench_unified.key
     return int(top), T
 def exact(M2, top, trees, th=None):  # refit to the noiseless f from several starts -> (max rel error, v)
     best = (np.inf, None, False)
-    S = [(k,) * len(trees) for k in range(12)] + (list(itertools.product(range(16), repeat=2)) if len(trees) == 2 else [(k,) for k in range(12, 48)]); S = S if th is None and any(map(G.nth, trees)) else [(0,) * len(trees)]
+    S = [(k,) * len(trees) for k in range(12)] + (list(itertools.product(range(16), repeat=2)) if len(trees) == 2 else [(k,) * len(trees) for k in range(12, 48)]); S = S if th is None and any(map(G.nth, trees)) else [(0,) * len(trees)]
     for ks in S:
         t0 = th if th is not None else [c for i, e in enumerate(trees) for c in M2.init(e, ks[i] + 4 * trees[:i].count(e))]; v = M2.fit(top, trees, np.array(t0, float), tol=1e-15)[1]
         if v is None: continue

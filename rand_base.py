@@ -1,4 +1,4 @@
-"""Baselines on the draws v2 has rows for. usage: SHARD=k/n python rand_base.py METHOD (pysr | operon | bms) [cell of rand_like, N indices] > OUT.jsonl     (python rand_base.py subset: print the draws)
+"""Baselines on the draws v2 has rows for. usage: SHARD=k/n python rand_base.py METHOD (pysr | operon | bms) [CELL N: indices 0, 3, .. < N of a rand_like cell = its noise seed 0] > OUT.jsonl     (python rand_base.py subset: print the draws)
 Subset: well-specified draws of results/rand_{rand,classic}.jsonl, the first 17 of each function family in seed order (v2 overruns included).  BUDGET s wall per draw, 1 thread.
 Same criterion as v2 (bench_unified.check + the root count): the selected formula, with every float, one coefficient per additive term and an intercept refit to the noiseless f on Xt, matches to 1e-6;
 no refit term ~ 0; sim_rand: no more additive terms than the truth (the fewer of the raw and the expanded formula).  front_strict: any member of the PySR Pareto front passes.
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "subset": print(collections.Counter(r["fam"] for r in S), [(r["suite"], r["seed"]) for r in S]); sys.exit()
     import bench_rand as BR
     from bench_unified import shard, emit
-    if len(sys.argv) > 2: S = [dict(suite=sys.argv[2], seed=i) for i in range(int(sys.argv[3]))]  # a cell of rand_like.py instead of the subset
+    if len(sys.argv) > 2: S = [dict(suite=sys.argv[2], seed=i) for i in range(0, int(sys.argv[3]), 3)]  # a cell of rand_like.py (noise seed 0 of each form) instead of the subset
     done = {(r["method"], r["suite"], r["seed"]) for r in map(json.loads, open("results/rand_base.jsonl"))}  # rows already there are not rerun
     for r in shard([r for r in S if (sys.argv[1], r["suite"], r["seed"]) not in done]):
         D = like(r["suite"], r["seed"]) if len(sys.argv) > 2 else (BR.sim_rand if r["suite"] == "rand_rand" else BR.rand_classic)(r["seed"]); assert D["truth"] == r.get("truth", D["truth"]); t = time.time(); E = globals()[sys.argv[1]](D["X"], D["y"], r["seed"]); secs = time.time() - t; Q = [score(e, D) for e in E]

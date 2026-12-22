@@ -9,7 +9,7 @@ def v2(r):  # strict with the corrected root count; v2 seconds = every fit that 
     ex = r["fam"] == "mult_log" and r["rule_maxerr"] is not None and r["rule_maxerr"] < 1e-6 and r["rule_key"].startswith("exp: ") and r["rule_K"] <= BR.nroots(r["terms"], 1)
     return dict(strict=bool(r["rule_strict"] or ex), numeric=bool(r["rule_numeric"]), secs=(r["secs"] + r["rule_secs"]) if r["rule_noise"] != r["fit_noise"] else r["secs"] * (1 if r["fit_noise"] == "poisson" else 2))
 V = {(r["suite"], r["seed"]): v2(r) for r in S}; M = {"v2": V, "v2 <= 60 s": {k: v if v["secs"] <= 60 else dict(strict=False, numeric=False) for k, v in V.items()}} | dict(M)
-for k, m in M.items(): assert len(m) == len(S), (k, len(m))
+partial = {k: len(m) for k, m in M.items() if len(m) < len(S)}; M = {k: m for k, m in M.items() if k not in partial}; print("incomplete, left out:", partial)
 def table(f):
     print("| " + f + " | n | " + " | ".join(M) + " |\n|" + "---|" * (len(M) + 2)); G = collections.defaultdict(list); [G[str(r[f])].append((r["suite"], r["seed"])) for r in S]
     for g, K in [*sorted(G.items()), ("all", list(V))]: print(f"| {g} | {len(K)} | " + " | ".join(f"{sum(m[k]['strict'] for k in K)} / {sum(m[k]['numeric'] for k in K)}" for m in M.values()) + " |")
