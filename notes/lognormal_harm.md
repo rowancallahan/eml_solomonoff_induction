@@ -20,3 +20,76 @@ detectable terms 438 of 1198 | median N, p 181.5 96.0
 **After the auditor's reading (before any fit):** inner seeds of half A are 844,000 + i, reserved for this, not 10^9 + i, so half A was drawn again; the correction exp(v / 2) in the mark. Test with the true law in place of a fit, 80 rehearsal sets (`logn_run.py check`): error against the mean as printed .0001 / .0005 / .007 / .091 at s = .05 / .1 / .2 / .4, corrected .0000 / .0000 / .0004 / .0014; largest single value .008.
 
 **Restart (nothing graded):** the first start measured a host factor of 4.57 because another job of mine ran beside it, so its fits would have had about 2.5 times the planned time. Stopped after a few fits, rows discarded without grading, started again on the idle host.
+
+## Result (239 fits, none failed; host factor 1.17 before, 1.80 after, so late fits got less time, both arms alike)
+
+- **Both marks met: normal noise only does harm where lognormal noise is true.** Right terms .745 -> .480 (-.265, 80% .221 to .309; sets with a detectable term .727 -> .436); squared error against the mean .193 -> .247 (+.053, .041 to .068).
+- The harm in terms is almost all in half B, multiplicative laws: .790 -> .310. In half A, the family's additive laws, it is +.049 (80% +.006 to +.095), and +.027 (-.020 to +.078) on the sets with a detectable term: open. The error rises in both halves (+.024, +.082).
+- It grows with s in error (+.001, +.011, +.041, +.149 at s = .05, .1, .2, .4); in terms it is large at every s (.18 to .31).
+- As printed, target mean: +.041 on all, +.003 (-.010 to +.016) in half A. The auditor's correction matters there.
+- **The choice by evidence finds the noise:** lognormal chosen in 178 of 200 sets where it is true (100 of 100 in half B), in 1 of 39 where normal is true. On those 39 the choice costs nothing (right terms the same, error the same to three digits).
+- Half B is not only about noise: with normal noise the exp output is still available, but a power law must then be found under the wrong weighting. A stress case by design; how often such data occur in practice is not known from it.
+- With the real sets: +.066 on 31 new ones (a lead), nothing on 19 older ones, clear harm here. **No case for normal noise only.**
+
+239 sets, failed 0
+
+| sets | n | lognormal chosen | measure | now | normal only | harm of normal only | 80% | 95% |
+|---|---|---|---|---|---|---|---|---|
+| lognormal is true | 165 | 147 | right terms, sets with a detectable term | 0.727 | 0.436 | +0.290 | +0.242 to +0.340 | +0.217 to +0.367 |
+| lognormal is true | 200 | 178 | right terms | 0.745 | 0.480 | +0.265 | +0.221 to +0.309 | +0.200 to +0.333 |
+| lognormal is true | 200 | 178 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.193 | 0.247 | +0.053 | +0.041 to +0.068 | +0.035 to +0.078 |
+| lognormal is true | 200 | 178 | as printed: squared error, target mean | 0.205 | 0.247 | +0.041 | +0.029 to +0.057 | +0.022 to +0.066 |
+| lognormal is true | 200 | 178 | as printed: squared error, target median | 0.193 | 0.263 | +0.070 | +0.056 to +0.087 | +0.049 to +0.097 |
+| lognormal is true | 200 | 178 | as printed: absolute error, target mean | 0.292 | 0.338 | +0.046 | +0.035 to +0.059 | +0.029 to +0.067 |
+| lognormal is true | 200 | 178 | as printed: absolute error, target median | 0.273 | 0.352 | +0.078 | +0.067 to +0.092 | +0.062 to +0.100 |
+| lognormal is true | 200 | 178 | extrapolation: squared error against the mean, x exp(v / 2) | 0.303 | 0.461 | +0.158 | +0.130 to +0.188 | +0.117 to +0.205 |
+| - half A, the family's laws | 71 | 53 | right terms, sets with a detectable term | 0.620 | 0.592 | +0.027 | -0.020 to +0.078 | -0.048 to +0.110 |
+| - half A, the family's laws | 100 | 78 | right terms | 0.700 | 0.650 | +0.049 | +0.006 to +0.095 | -0.018 to +0.122 |
+| - half A, the family's laws | 100 | 78 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.365 | 0.390 | +0.024 | +0.012 to +0.037 | +0.006 to +0.045 |
+| - half A, the family's laws | 100 | 78 | as printed: squared error, target mean | 0.386 | 0.390 | +0.003 | -0.010 to +0.016 | -0.017 to +0.024 |
+| - half A, the family's laws | 100 | 78 | as printed: squared error, target median | 0.365 | 0.411 | +0.045 | +0.030 to +0.064 | +0.024 to +0.076 |
+| - half A, the family's laws | 100 | 78 | as printed: absolute error, target mean | 0.510 | 0.509 | -0.000 | -0.012 to +0.010 | -0.018 to +0.016 |
+| - half A, the family's laws | 100 | 78 | as printed: absolute error, target median | 0.489 | 0.528 | +0.039 | +0.028 to +0.051 | +0.023 to +0.059 |
+| - half B, multiplicative laws | 94 | 94 | right terms, sets with a detectable term | 0.809 | 0.319 | +0.489 | +0.423 to +0.555 | +0.388 to +0.590 |
+| - half B, multiplicative laws | 100 | 100 | right terms | 0.790 | 0.310 | +0.480 | +0.416 to +0.544 | +0.384 to +0.578 |
+| - half B, multiplicative laws | 100 | 100 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.020 | 0.104 | +0.082 | +0.062 to +0.109 | +0.053 to +0.126 |
+| - half B, multiplicative laws | 100 | 100 | as printed: squared error, target mean | 0.023 | 0.104 | +0.079 | +0.058 to +0.106 | +0.050 to +0.123 |
+| - half B, multiplicative laws | 100 | 100 | as printed: squared error, target median | 0.020 | 0.115 | +0.093 | +0.071 to +0.122 | +0.061 to +0.140 |
+| - half B, multiplicative laws | 100 | 100 | as printed: absolute error, target mean | 0.074 | 0.167 | +0.092 | +0.075 to +0.114 | +0.067 to +0.128 |
+| - half B, multiplicative laws | 100 | 100 | as printed: absolute error, target median | 0.057 | 0.176 | +0.118 | +0.099 to +0.140 | +0.091 to +0.154 |
+| - s = 0.05 | 48 | 40 | right terms, sets with a detectable term | 0.854 | 0.667 | +0.183 | +0.119 to +0.262 | +0.091 to +0.309 |
+| - s = 0.05 | 48 | 40 | right terms | 0.854 | 0.667 | +0.183 | +0.119 to +0.262 | +0.091 to +0.309 |
+| - s = 0.05 | 48 | 40 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.023 | 0.024 | +0.001 | +0.001 to +0.002 | +0.001 to +0.002 |
+| - s = 0.05 | 48 | 40 | as printed: squared error, target mean | 0.023 | 0.024 | +0.001 | +0.001 to +0.002 | +0.000 to +0.002 |
+| - s = 0.05 | 48 | 40 | as printed: squared error, target median | 0.023 | 0.024 | +0.001 | +0.001 to +0.002 | +0.001 to +0.002 |
+| - s = 0.05 | 48 | 40 | as printed: absolute error, target mean | 0.075 | 0.085 | +0.010 | +0.008 to +0.013 | +0.007 to +0.015 |
+| - s = 0.05 | 48 | 40 | as printed: absolute error, target median | 0.075 | 0.086 | +0.011 | +0.009 to +0.014 | +0.007 to +0.015 |
+| - s = 0.1 | 47 | 38 | right terms, sets with a detectable term | 0.702 | 0.383 | +0.316 | +0.234 to +0.408 | +0.195 to +0.458 |
+| - s = 0.1 | 48 | 39 | right terms | 0.708 | 0.396 | +0.310 | +0.228 to +0.399 | +0.190 to +0.449 |
+| - s = 0.1 | 48 | 39 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.119 | 0.130 | +0.011 | +0.006 to +0.019 | +0.005 to +0.024 |
+| - s = 0.1 | 48 | 39 | as printed: squared error, target mean | 0.120 | 0.130 | +0.010 | +0.005 to +0.017 | +0.003 to +0.023 |
+| - s = 0.1 | 48 | 39 | as printed: squared error, target median | 0.119 | 0.131 | +0.011 | +0.006 to +0.019 | +0.005 to +0.024 |
+| - s = 0.1 | 48 | 39 | as printed: absolute error, target mean | 0.209 | 0.233 | +0.025 | +0.015 to +0.034 | +0.008 to +0.040 |
+| - s = 0.1 | 48 | 39 | as printed: absolute error, target median | 0.202 | 0.237 | +0.034 | +0.026 to +0.043 | +0.023 to +0.049 |
+| - s = 0.2 | 43 | 42 | right terms, sets with a detectable term | 0.721 | 0.419 | +0.303 | +0.187 to +0.417 | +0.124 to +0.476 |
+| - s = 0.2 | 52 | 48 | right terms | 0.750 | 0.500 | +0.249 | +0.154 to +0.347 | +0.101 to +0.400 |
+| - s = 0.2 | 52 | 48 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.228 | 0.273 | +0.041 | +0.024 to +0.072 | +0.018 to +0.097 |
+| - s = 0.2 | 52 | 48 | as printed: squared error, target mean | 0.230 | 0.273 | +0.039 | +0.022 to +0.069 | +0.016 to +0.095 |
+| - s = 0.2 | 52 | 48 | as printed: squared error, target median | 0.227 | 0.281 | +0.050 | +0.033 to +0.080 | +0.027 to +0.105 |
+| - s = 0.2 | 52 | 48 | as printed: absolute error, target mean | 0.329 | 0.378 | +0.048 | +0.036 to +0.062 | +0.030 to +0.071 |
+| - s = 0.2 | 52 | 48 | as printed: absolute error, target median | 0.322 | 0.386 | +0.064 | +0.052 to +0.077 | +0.047 to +0.084 |
+| - s = 0.4 | 27 | 27 | right terms, sets with a detectable term | 0.556 | 0.148 | +0.405 | +0.289 to +0.530 | +0.233 to +0.594 |
+| - s = 0.4 | 52 | 51 | right terms | 0.673 | 0.365 | +0.306 | +0.220 to +0.397 | +0.177 to +0.446 |
+| - s = 0.4 | 52 | 51 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.382 | 0.533 | +0.149 | +0.112 to +0.193 | +0.094 to +0.220 |
+| - s = 0.4 | 52 | 51 | as printed: squared error, target mean | 0.426 | 0.533 | +0.106 | +0.064 to +0.153 | +0.043 to +0.183 |
+| - s = 0.4 | 52 | 51 | as printed: squared error, target median | 0.383 | 0.589 | +0.205 | +0.162 to +0.253 | +0.141 to +0.280 |
+| - s = 0.4 | 52 | 51 | as printed: absolute error, target mean | 0.530 | 0.628 | +0.097 | +0.058 to +0.140 | +0.038 to +0.166 |
+| - s = 0.4 | 52 | 51 | as printed: absolute error, target median | 0.473 | 0.671 | +0.196 | +0.161 to +0.235 | +0.144 to +0.258 |
+| normal is true, y > 0 | 38 | 1 | right terms, sets with a detectable term | 0.711 | 0.711 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | right terms | 0.718 | 0.718 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | MARK: squared error against the mean, lognormal answer x exp(v / 2) | 0.079 | 0.079 | -0.000 | -0.000 to -0.000 | -0.000 to -0.000 |
+| normal is true, y > 0 | 39 | 1 | as printed: squared error, target mean | 0.079 | 0.079 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | as printed: squared error, target median | 0.079 | 0.079 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | as printed: absolute error, target mean | 0.178 | 0.178 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | as printed: absolute error, target median | 0.178 | 0.178 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
+| normal is true, y > 0 | 39 | 1 | extrapolation: squared error against the mean, x exp(v / 2) | 0.364 | 0.363 | -0.001 | -0.003 to -0.000 | -0.005 to -0.000 |

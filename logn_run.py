@@ -36,7 +36,7 @@ def report():
     sys.path.append("audit"); import posterior as P; from multiprocessing import get_context; R = {r["seed"]: r for f in glob.glob("results/logn/*.jsonl") for r in map(json.loads, open(f)) if not f.endswith("graded.json")}; S = seeds(); assert set(R) == set(S), len(set(S) - set(R))
     E = []  # one family per process: the grader binds its generator at import
     for part in ([s for s in S if s in family_logn.BLOCK], [s for s in S if s not in family_logn.BLOCK]):
-        with get_context("spawn").Pool(4) as Q: E += Q.map(grade, [R[s] for s in part], chunksize=2)
+        with get_context("spawn").Pool(int(os.environ.get("NPROC", 4))) as Q: E += Q.map(grade, [R[s] for s in part], chunksize=2)
     json.dump(E, open("results/logn/graded.json", "w")); show = lambda d: (lambda v: f"{v[0]:+.3f} | {v[1]:+.3f} to {v[2]:+.3f} | {v[3]:+.3f} to {v[4]:+.3f}")(np.percentile(P.error(d), [50, 10, 90, 2.5, 97.5])); L = [e for e in E if e["side"] == "lognormal"]
     G = [("lognormal is true", L), ("- half A, the family's laws", [e for e in L if e["half"] == "A"]), ("- half B, multiplicative laws", [e for e in L if e["half"] == "B"])] + [(f"- s = {s}", [e for e in L if e["s"] == s]) for s in family_logn.NS] + [("normal is true, y > 0", [e for e in E if e["side"] == "normal"])]
     print(f"{len(E)} sets, failed {sum(r['status'] != 'ok' for r in R.values())}\n\n| sets | n | lognormal chosen | measure | now | normal only | harm of normal only | 80% | 95% |\n|---|---|---|---|---|---|---|---|---|")
