@@ -7,7 +7,11 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.envi
 import warnings; warnings.filterwarnings("ignore"); os.environ["PYTHONWARNINGS"] = "ignore"
 import sys, json, glob, collections, numpy as np, real_cv as R
 from multiprocessing import Pool
-def rows(): return [r for f in sorted(glob.glob("results/real_cv/*.jsonl")) for r in map(json.loads, open(f))]
+FIRST = ("grid-mae-b", "trig-pysr-b", "trig-operon-b")  # runs of the same fit on two hosts: the first file named here counts (fixed before any was read; grid-mae's speed was the steadier one), other files come before these
+def rows():
+    fs = sorted(glob.glob("results/real_cv/*.jsonl"), key=lambda f: (FIRST.index(b) if (b := os.path.basename(f)[:-6]) in FIRST else -1, f)); D = {}
+    for r in (r for f in fs for r in map(json.loads, open(f))): D.setdefault((r["dataset"], r["split"], r["method"]), r)
+    return list(D.values())
 def cell(a):
     (n, s), L = a; X, y, Z, z = R.split(n, s); b = np.median(y); d2, d1 = np.mean((z - b) ** 2), np.mean(np.abs(z - b)); O = {}
     for r in L:
