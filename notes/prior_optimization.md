@@ -121,3 +121,7 @@ PySR, Operon: stored fronts, member with the smallest N/2 log(mse) + a x size, a
 - Right equations: no setting of any rival exceeds 59 of 100 (spike-and-slab on x, size 20; error .199); ours 60 to 71 over w, 67 today. (68 in the final table: another run, 810043.)
 - PySR best error .232 (size 120), most right 40 (size 30). Lasso .246 / 22.
 - The final table stays as it is (picks declared beforehand); this note belongs beside it.
+
+### Result of the clean test (results/cut_fade.txt; 20 sets with N, N/2, N/4 rows): NOT passed as written, by one set
+Measure 1, answers that differ between w = .05 and .8: 7, 7, 8 of 20 for N/4, N/2, N (was to be not higher at N). Measure 2, mean difference of their errors: .0165, .0109, .0009: falls at both steps, as expected; but one set (810031, noise 1.0) carries most of it, without it .0017, .0019, .0010.
+So the reading written down beforehand as possible applies: a stated belief does not fade in WHICH borderline terms are taken, it fades in what that costs (error .001 apart at full N, both answers right in 17 and 18 of 20). No fault in the code found or needed: the belief moves the odds by a constant.
