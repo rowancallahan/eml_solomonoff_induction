@@ -1,0 +1,73 @@
+# Family test: sparse linear regression, some with a few mild terms
+Defined 23 December, before any run, by the auditor, without opening our prior, search or proposals (known from the audit: our factor screen proposes "power times library function" and was tuned on laws with an added linear term; our version has a linear-only option).
+The owner's order: mainly pure sparse linear, then linear plus a few interactions, low-degree polynomials, ratios and the like; nested formulas matter little. `audit/family.py`, sha256 077d807179da7463.
+
+## Definition
+1. Exact shares in every 20 seeds: **10 linear only (L), 9 linear + 1-3 mild terms (M), 1 with 1-3 mild terms and no linear one (N)**. In 360: 180 / 162 / 18. Reason: the owner's order; N only checks that a linear part is not taken for granted.
+2. Linear terms: 1-8 (uniform); in 1/3 of L and 1/6 of M 10-40 instead, where lasso has beaten us.
+3. Mild terms, never nested: interaction x_i x_j .35, square .15, cube .05, ratio x_i / x_j .15, log x .15, sin(w x) .075, cos(w x) .075 with w in 1-3. Reason: interactions and curvature are the usual extensions; sine is rare in such data.
+4. Half of the inputs of mild terms also act linearly, the others are any input.
+5. p log-uniform 5-1000 (at least twice the linear terms), N log-uniform 50-500 (at least four times), drawn independently: N < p in 161 of the first 360.
+6. Inputs, per data set: half uniform on (.5, 5), half N(0, 1) (then no log, no ratio). Neighbouring columns correlated (AR 1): half 0, a quarter .5, a quarter .8.
+7. Size of a term = sd of its contribution, log-uniform .1-1, random sign: a tenfold spread with small effects.
+8. Intercept: none in 1/4, else uniform within 2 sd of the signal.
+9. Noise sd = .1, .3 or 1 times the signal's sd (R2 .99, .92, .5), a third each.
+10. No data set is rejected or redrawn for any reason.
+
+Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild ones are detectable (below); in 158 data sets all are, in 30 none.
+
+## Ten examples (development seeds)
+```
+810006 L p=402 N=183 rho=0.0 noise=0.1 N(0,1) seen 2/2: 0.6305*x85 + -0.3473*x132
+810064 L p=656 N=79 rho=0.0 noise=0.1 U(.5,5) seen 3/3: -0.5071 + -0.3797*x51 + -0.6276*x480 + 0.4694*x527
+810010 L p=31 N=363 rho=0.8 noise=0.3 N(0,1) seen 12/13: -0.217 + -0.9549*x23 + 0.8512*x30 + -0.1067*x2 + 0.8293*x4 + 0.6781*x20 + -0.3365*x22 + 0.3646*x15 + -0.5914*x5 + 0.3771*x11 + 0.5043*x18 + 0.4126*x31 + -0.4862*x29 + 0.6082*x1
+810068 L p=14 N=75 rho=0.0 noise=0.1 N(0,1) seen 6/6: 1.559 + 0.6093*x7 + 0.1903*x6 + 0.4891*x10 + -0.8887*x1 + 0.478*x9 + 0.2376*x14
+810077 M p=45 N=193 rho=0.8 noise=1.0 U(.5,5) seen 0/6: -0.6639 + -0.4644*x26 + 0.4357*x41 + 0.1842*x18 + -0.02172*x26*x30 + -0.08404*x12*x41 + 0.1438*x26*x41
+810063 M p=818 N=441 rho=0.0 noise=0.1 U(.5,5) seen 3/3: -0.7004 + -0.2003*x96 + -0.2203*x621/x96 + 0.07321*x96*x172
+810051 M p=311 N=97 rho=0.5 noise=1.0 U(.5,5) seen 1/8: 0.1485 + -0.1363*x235 + 0.1549*x209 + 0.2693*x3 + -0.1197*x200 + -0.1262*x304 + 0.5016*x133 + 0.7307*cos(1.15*x209) + 1.079*log(x235)
+810085 M p=23 N=78 rho=0.8 noise=0.3 N(0,1) seen 3/4: 1.641 + -0.1039*x22 + -0.2969*x14 + -0.7607*x11 + -0.2285*cos(1.82*x22)
+810073 M p=205 N=361 rho=0.0 noise=0.3 N(0,1) seen 7/7: 0.1075*x127 + 0.8652*x41 + -0.1107*x39 + -0.2548*x108 + 0.1472*x114 + -0.227*x39*x152 + -0.1136*x114**3
+810059 N p=613 N=146 rho=0.0 noise=0.3 U(.5,5) seen 1/1: 0.3016*x246/x525
+```
+
+## Grades
+- **Main number: relative squared error in range against the noiseless law, capped at 1** (2,000 fresh inputs of the same distribution). Second: extrapolation (uniform inputs on 5-7.5; normal inputs 1.5 times as wide), absolute error.
+- **A term is detectable** if its t value in the least-squares fit of the TRUE terms exceeds sqrt(2 ln M) + 2; M = p for one input, p(p - 1)/2 for two. Reason: sqrt(2 ln M) is what the best of M useless candidates reaches by chance; + 2 gives about 97% power to somebody who knows the form. It uses only the design and the noise, no method.
+- **Right terms** (main count): every detectable term is there and no false one; a true but undetectable term may be there or not. For equations: after refitting the constants, the function is a combination of an intercept and true terms, all detectable ones with a coefficient other than 0.
+- **Right variables** (beside it, the only count for purely linear packages on M and N): all inputs of the detectable terms, no input outside the true terms.
+- **Strict**: exactly the true terms, constants near the truth (the old grade). Expected to be low for everybody.
+- Also reported: detectable terms found, false terms per data set, each by L / M / N, by N < p, and by more than 8 linear terms. With nothing detectable, "right" means: no false term.
+- Test: sign-flip test over data sets as in the new-law test, 100,000 flips, p < .05. PySR and Operon count with both picks.
+
+## Rivals
+- PySR and Operon (default and fair pick each).
+- **Lasso with a term library** (one-SE and minimum rule, least squares on the selected terms), **susieR and spike-and-slab on the same library**. Library, the same for the three: all x; x^2, x^3, and log x where x > 0, for all inputs; products and ratios among the 30 inputs that a lasso on x alone and marginal correlation rank first; sin and cos with w = .5, 1, .. 4. The same three on x alone.
+- Side group, p <= 50 only: BMS and SISSO++. In the grid BMS had 0 of 40 on linear laws and needs more than 13.8 GB at p = 1000.
+- Reference lines, not rivals: least squares on the true terms (the floor), the training mean.
+- 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The packages' settings are frozen with a hash before each test block.
+
+## Choices that could favour somebody
+- **Us:** additive laws of unnested terms are the form of our model; the inputs of mild terms often act linearly too; the owner's list of terms is known to our developers. The detectable grade forgives missed small effects, which helps any method with a strong size penalty, ours included.
+- **Library methods:** every mild term except the exact w of sin / cos is in their library; the 30-input rule can lose an interaction whose inputs have no linear effect.
+- **PySR, Operon:** at a disadvantage with 10-40 terms (size limit 30) and hundreds of inputs. A lead there says little about symbolic search; that is why L, M and N are always shown separately.
+- **Linear packages:** half of the data sets are exactly their model.
+- Avoided this time: the linear term is not tied to x1; it is not of the same size as the law; no data set is dropped for being too easy or too hard; the kind of inputs does not tell whether there are mild terms, except that log and ratio need positive inputs.
+
+## Seeds
+| block | seeds | use |
+|---|---|---|
+| family, development | 810,000-810,999 | open to everybody: `family.draw(seed)` |
+| family, TEST 1 | 820,000-820,359 | sealed |
+| random laws, development | 870,000-870,999 | open: `audit/new_laws_blocks.py dev` |
+| random laws, TEST 1 | 880,000-880,359 | sealed; side test, target: close to PySR and Operon in error |
+
+Checked on every readable branch: no stored row and no script uses 800,000-849,999 or 870,000-899,999. The proposal was 1,000,000 and above; the audit's standing rule is no seed from 900,000 up, because the sealed holdouts are there and cannot be checked for a collision.
+The code refuses test seeds without `FROZEN=<hash>`. That is a lock against accidents, not against intent: nobody but the auditor draws them, and only after a hash is entered below.
+
+## Rule for tests, and the running count
+- One block, one frozen version, one grading. Then the block is development data, and the next test takes 360 new seeds (family: 820,360 onwards; random laws: 880,360 onwards), entered here before the draw.
+- **Every test is entered here before it is drawn and reported whatever comes out.** Any claim names the count: "test k of n since 22 December". A version that passes after n tests is called better only with p < .05 / n.
+
+| no. | date | generator | seeds | frozen version | main result |
+|---|---|---|---|---|---|
+| 1 | 22-23 Dec | random laws + linear term | 850,000-850,359 | a331ec8e | BEHIND PySR and Operon, ahead of BMS and SISSO++ |
