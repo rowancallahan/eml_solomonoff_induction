@@ -11,12 +11,12 @@ def go(a):
     return dict(seed=s, host_factor=round(F, 3), status="ok" if p.returncode == 0 else f"exit {p.returncode}: {p.stderr[-300:]}") | (json.loads(p.stdout.split("ROW ")[1]) if p.returncode == 0 else {})
 def grade(r):
     os.environ["FAMILY"] = "semi_real"; sys.path.append(os.environ["FAMILY_DIR"]); np.seterr(all="ignore"); import semi_real as F, family_grade as G, sympy as sp; D = F.draw(r["seed"]); m = D["meta"]
-    if r["status"] != "ok": return dict(seed=r["seed"], table=m["table"], law=m["law"], arm=m["arm"], right=False, missed=sum(t["seen"] for t in m["terms"]), added=0, neighbour=0, mse=1., failed=True)
+    if r["status"] != "ok": return dict(seed=r["seed"], table=m["table"], law=m["law"], donor=m["donor"], arm=m["arm"], right=False, missed=sum(t["seen"] for t in m["terms"]), added=0, neighbour=0, mse=1., failed=True)
     g = G.grade(r["expr"], D); xs = G.syms(m["p"]); R = np.abs(np.corrcoef(D["X"].T)); true = sorted({j for t in m["terms"] for j in t["inputs"]}); import new_law_run as W; X = D["Xt"][:600]; near = 0
     for t in G.summands(W.parse(r["expr"], "", xs)):
         J = sorted(xs.index(q) for q in t.free_symbols)
         if J and G.match(t, xs, X, m["terms"]) is None: near += not set(J) <= set(true) and all(j in true or np.nanmax(R[j, true]) > .95 for j in J)
-    return dict(seed=r["seed"], table=m["table"], law=m["law"], arm=m["arm"], right=bool(g["right"]), missed=g["detectable"] - g["found"], added=g["false"], neighbour=int(near), mse=g["mse_in"], failed=False, detectable=g["detectable"], fit=r["fit"], noise=m["noise"], cell=m["cell"])
+    return dict(seed=r["seed"], table=m["table"], law=m["law"], donor=m["donor"], arm=m["arm"], right=bool(g["right"]), missed=g["detectable"] - g["found"], added=g["false"], neighbour=int(near), mse=g["mse_in"], failed=False, detectable=g["detectable"], fit=r["fit"], noise=m["noise"], cell=m["cell"])
 def report(*files):
     sys.path.append("audit"); import posterior as P; from multiprocessing import Pool; R = [json.loads(l) for f in files for l in open(f)]
     with Pool(3) as Q: E = Q.map(grade, R, chunksize=2)
@@ -25,6 +25,12 @@ def report(*files):
     d = lambda a, b, k: np.array([np.mean([float(A[a][l][k]) - float(A[b][l][k]) for l in L if A[a][l]["table"] == t]) for t in T]); print("\n| loss (positive = worse than the base arm), unit = table | " + P.HEAD.replace("improvement", "median").replace("the amount", "the amount (.03 right, .01 error)") + " |\n|---|---|---|---|---|---|")
     for a, b in (("shape", "normal"), ("shape_ours", "normal"), ("shape_uneven", "shape")):
         for k, s, m in (("right", -1, .03), ("mse", 1, .01), ("missed", 1, .05), ("added", 1, .05)): z = P.error(s * d(a, b, k)); print(f"| {a} against {b}: {k} | {np.median(z):+.3f} | {np.percentile(z, 2.5):+.3f} to {np.percentile(z, 97.5):+.3f} | {np.percentile(z, 10):+.3f} to {np.percentile(z, 90):+.3f} | {(z > m).mean():.2f} | {'LOSS' if np.median(z) >= m and np.percentile(z, 10) > 0 else 'no loss shown'} |")
+    print("\nPer donor: mean loss (right terms, error) over its laws; described, no mark. Then without the donor whose removal moves the loss most\n| donor | laws | shape - normal: right | error | shape_uneven - shape: right | error |\n|---|---|---|---|---|---|"); dn = {l: A["normal"][l]["donor"] for l in L}; pairs = (("shape", "normal"), ("shape_uneven", "shape"))
+    loss = lambda Q, a, b, k: float(np.mean([(float(A[a][l][k]) - float(A[b][l][k])) * (-1 if k == "right" else 1) for l in Q]))
+    for q in sorted(set(dn.values())): Q = [l for l in L if dn[l] == q]; print(f"| {q} | {len(Q)} | " + " | ".join(f"{loss(Q, a, b, k):+.3f}" for a, b in pairs for k in ("right", "mse")) + " |")
+    for a, b in (*pairs, ("shape_ours", "normal")):
+        for k, sg in (("right", -1), ("mse", 1)):
+            q = max(set(dn.values()), key=lambda q: abs(loss([l for l in L if dn[l] != q], a, b, k) - loss(L, a, b, k))); Q = [l for l in L if dn[l] != q]; d = [np.mean([float(A[a][l][k]) - float(A[b][l][k]) for l in Q if A[a][l]["table"] == t]) * sg for t in T if any(A[a][l]["table"] == t for l in Q)]; z = P.error(d); print(f"{a} against {b}, {k}: without {q} {np.median(z):+.3f}, 80% {np.percentile(z, 10):+.3f} to {np.percentile(z, 90):+.3f}")
 if __name__ == "__main__":
     if sys.argv[1] == "one": one(int(sys.argv[2]), float(sys.argv[3])); sys.exit()
     if sys.argv[1] == "report": report(*sys.argv[2:]); sys.exit()
