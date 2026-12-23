@@ -83,3 +83,11 @@ truth or its detectable part scores above map by > .5 nats (search):   seed cell
 810029    M 293 105  8  1    1.0 1.000 0.508 0.525   0.662  -0.133 -49.516      0       2 0.326
 810005    M 357  63  4  3    0.3 1.000 1.000 0.970   0.071  -6.875  -5.336      0       0 0.882
 810051    M 311  97  6  2    1.0 1.000 1.000 0.997   0.662  -6.250 -51.171      0       0 0.778
+
+## Test of one prior on the number of roots (written 23 December, before any run)
+- **Prior:** P(K) = 1 / ((K + 1)(K + 2)) for K roots, all roots alike, in place of 2^-(K + 1). It is the geometric prior with its rate integrated out over U(0, 1), and sums to 1. Everything else unchanged. Patch: notes/patches/size_prior.patch (prior: model.py; the same term in the fast scores: infer.py). No constant, one variant, no tuning, saved states not consulted.
+- Why not the grammar price (2.16 nats per plain x) as well: cutting it for all roots alike would push the sum above 1, because the reserve it holds is for pointers to earlier subgraphs, which later roots can use.
+- **Expectation:** against the empty equation it charges .41 nats MORE for K = 1 or 2, .22 more for 3, .06 less for 4, 5.5 less for 15, 15 less for 32. So it can help with many terms, and cannot repair the near ties with 1-3 terms (810014, 810029) by itself.
+- **Marks (coordinator), all must hold; 810,100-810,199, ours only, same host, both arms side by side:** squared error lower with p < .05 (sign flips); right terms not lower; false terms per set at most .30; nearly linear laws no worse.
+- "No worse" as in the three-arm test: error in range at most 2% higher, right not down by more than 1; 48 laws with fresh seeds 764,048-764,095.
+- If one mark fails: stop, no second discount.
