@@ -93,3 +93,10 @@ detectable terms 438 of 1198 | median N, p 181.5 96.0
 | normal is true, y > 0 | 39 | 1 | as printed: absolute error, target mean | 0.178 | 0.178 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
 | normal is true, y > 0 | 39 | 1 | as printed: absolute error, target median | 0.178 | 0.178 | +0.000 | +0.000 to +0.000 | +0.000 to +0.000 |
 | normal is true, y > 0 | 39 | 1 | extrapolation: squared error against the mean, x exp(v / 2) | 0.364 | 0.363 | -0.001 | -0.003 to -0.000 | -0.005 to -0.000 |
+
+## Added after the auditor's recount (grid-audit, audit/logn_check.py, notes/family_plan.md)
+
+All grades equal, errors to 3e-16, both marks met. Three points to be quoted together with the overall number:
+1. **The overall harm in terms hides two very different halves.** Multiplicative laws: 79 -> 31 of 100 right. The family's additive laws: 70 -> 65, 80% interval +.4 to +9.6 points.
+2. **The host factor rose by 54% during the run (1.17 to 1.80), above the project's limit of 20%.** Accepted by the auditor because both arms come from the same fit and both halves of the run show the same harm (26.5 and 25.5 points).
+3. Where normal noise is true: 28 of 39 right in both arms, lognormal chosen once.
