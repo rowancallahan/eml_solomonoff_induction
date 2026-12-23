@@ -21,6 +21,9 @@ def rfit(m, X, y):
     subprocess.run([os.environ["RSCRIPT_" + m], "-e", f'N<-{N}; K<-{K}; X<-matrix(readBin("{d}/X","double",N*K),N,K); y<-readBin("{d}/y","double",N); {RC[m]}; writeBin(as.double(c(b,p)),"{d}/o")'], check=True, capture_output=True)
     o = np.fromfile(f"{d}/o"); assert len(o) == 2 * K and np.isfinite(o).all(); b, k = o[:K], o[K:] > .5; return {m + t: ((lambda A, c=c: y.mean() + (A - mu) / sd @ c), dict(size=int((c != 0).sum()))) for t, c in (("", b * k), ("_all", b))}
 C.susier = lambda X, y, B: rfit("susier", X, y); C.boom = lambda X, y, B: rfit("boom", X, y)
+_ours = C.ours
+def ours(X, y, B): r = _ours(X, y, B); r["ours"][1]["rss_gb"] = round(__import__("resource").getrusage(0).ru_maxrss / 2 ** 20, 2); return r  # peak memory of the fit
+C.ours = ours; C.SPLITS = os.environ.get("SPLITS", "f0 f1 f2 f3 f4 e0 e1 e2").split()
 C.data, C.split, C.__file__ = data, split, os.path.abspath(__file__)  # the runner and its workers use these
 def run(M, sets):
     from multiprocessing.pool import ThreadPool
