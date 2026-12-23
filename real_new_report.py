@@ -2,7 +2,8 @@
 Main number: mean over sets of the error capped at 1. ours - other: paired over sets, two-sided sign-flip p. Only sets with all five folds of every method listed."""
 import sys, json, glob, itertools, collections, numpy as np, real_new as N, real_sets as S, real_folds as F
 PARTS = dict(operon=("operon_length", "operon_bic", "operon_mdl"), pysr=("pysr", "pysr_pick"), susier=("susier", "susier_all"), boom=("boom", "boom_all"))
-def rows(): return [r for f in sorted(glob.glob("results/real_new/*.jsonl")) for r in map(json.loads, open(f)) if r["split"][0] == "f"]
+def rows():  # the first file wins (0-*: reruns)
+    D = {}; [D.setdefault((r["dataset"], r["split"], r["method"]), r) for f in sorted(glob.glob("results/real_new/*.jsonl")) for r in map(json.loads, open(f)) if r["split"][0] == "f"]; return list(D.values())
 def main(sets):
     G = collections.defaultdict(dict); Z = collections.defaultdict(list); sec = collections.defaultdict(list); R = rows()
     for r in R:
