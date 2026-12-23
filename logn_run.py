@@ -19,13 +19,19 @@ def run(k="0/1"):
         print("host factor after", round(C.cal(P), 3), flush=True)
 def grade(r):
     logn = r["seed"] in family_logn.BLOCK; os.environ["FAMILY"] = "family_logn" if logn else "family"; np.seterr(all="ignore"); import family_grade as G, new_law_run as W, sympy as sp; D = draw(r["seed"]); M = D["meta"]; xs = G.syms(M["p"]); q = M.get("mean", 1.); o = dict(seed=r["seed"], side="lognormal" if logn else "normal", cell=M["cell"], half=M.get("half", ""), s=M.get("s"), chosen=r["now"]["noise"] if r["status"] == "ok" else "")
+    o["any"] = any(t["seen"] for t in M["terms"])
     for m in ("now", "normal"):
-        if r["status"] != "ok": o |= {f"{m}_right": False} | {f"{m}_{t}_{e}_{b}": 1. for t in ("mean", "median") for e in ("sq", "abs") for b in ("in", "ex")}; continue
-        t = r[m]["expr"]; o[f"{m}_right"] = bool(G.grade(t, D)["right"]); e = W.parse(t, "", xs); J = sorted(xs.index(v) for v in e.free_symbols); g = sp.lambdify([xs[j] for j in J], e, ["numpy", "scipy"])
+        if r["status"] != "ok": o |= {f"{m}_right": False} | {f"{m}_{t}_{e}_{b}": 1. for t in ("mean", "median", "smeared") for e in ("sq", "abs") for b in ("in", "ex")}; continue
+        t = r[m]["expr"]; o[f"{m}_right"] = bool(G.grade(t, D)["right"]); e = W.parse(t, "", xs); J = sorted(xs.index(v) for v in e.free_symbols); g = sp.lambdify([xs[j] for j in J], e, ["numpy", "scipy"]); up = 1.
+        if r[m]["noise"] == "lognormal": w = np.log(D["y"]) - np.log(np.broadcast_to(np.asarray(g(*D["X"][:, J].T), float), M["N"])); assert np.isfinite(w).all(), r["seed"]; up = float(np.exp(w @ w / max(1, M["N"] - 1 - r[m]["K"]) / 2))  # a lognormal answer prints the median; times exp(v / 2), v its own residual variance of log y on the training rows, it aims at the mean
         for b, X, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
             v = np.broadcast_to(np.asarray(g(*X[:, J].T)), f.shape); ok = np.isrealobj(v) and np.isfinite(v).all()
-            for n, z in (("mean", f * q), ("median", f)): o[f"{m}_{n}_sq_{b}"] = min(1., float(((v - z) ** 2).mean() / z.var())) if ok else 1.; o[f"{m}_{n}_abs_{b}"] = min(1., float(np.abs(v - z).mean() / np.abs(z - np.median(z)).mean())) if ok else 1.
+            for n, z, c in (("mean", f * q, 1.), ("median", f, 1.), ("smeared", f * q, up)): o[f"{m}_{n}_sq_{b}"] = min(1., float(((c * v - z) ** 2).mean() / z.var())) if ok else 1.; o[f"{m}_{n}_abs_{b}"] = min(1., float(np.abs(c * v - z).mean() / np.abs(z - np.median(z)).mean())) if ok else 1.
     return o
+def check():  # the true f and the drawn noise in place of a fit: the corrected answer must be near the mean, the printed one is not. Rehearsal seeds only
+    family_logn.BLOCK = range(843_900, 844_000); import collections; C = collections.defaultdict(list)
+    for s in range(843_900, 843_980): D = draw(s); M = D["meta"]; a = dict(expr=D["truth"], noise="lognormal", K=len(M["terms"])); g = grade(dict(seed=s, status="ok", now=a, normal=dict(a, noise="normal"))); C[M["s"]].append([g["now_mean_sq_in"], g["now_smeared_sq_in"], g["now_median_sq_in"]])
+    [print("s", s, "| true f against the mean, as printed %.5f, x exp(v / 2) %.5f | against the median %.1e" % tuple(np.mean(C[s], 0)), "| largest corrected %.4f" % np.max(C[s], 0)[1]) for s in sorted(C)]
 def report():
     sys.path.append("audit"); import posterior as P; from multiprocessing import get_context; R = {r["seed"]: r for f in glob.glob("results/logn/*.jsonl") for r in map(json.loads, open(f)) if not f.endswith("graded.json")}; S = seeds(); assert set(R) == set(S), len(set(S) - set(R))
     E = []  # one family per process: the grader binds its generator at import
@@ -35,6 +41,7 @@ def report():
     G = [("lognormal is true", L), ("- half A, the family's laws", [e for e in L if e["half"] == "A"]), ("- half B, multiplicative laws", [e for e in L if e["half"] == "B"])] + [(f"- s = {s}", [e for e in L if e["s"] == s]) for s in family_logn.NS] + [("normal is true, y > 0", [e for e in E if e["side"] == "normal"])]
     print(f"{len(E)} sets, failed {sum(r['status'] != 'ok' for r in R.values())}\n\n| sets | n | lognormal chosen | measure | now | normal only | harm of normal only | 80% | 95% |\n|---|---|---|---|---|---|---|---|---|")
     for t, Z in G:
-        ms = [("right terms", "right", -1), ("squared error, target mean", "mean_sq_in", 1), ("squared error, target median", "median_sq_in", 1), ("absolute error, target mean", "mean_abs_in", 1), ("absolute error, target median", "median_abs_in", 1)] + ([("squared error, target mean, extrapolation", "mean_sq_ex", 1)] if t[0] != "-" else [])
+        ms = [("right terms", "right", -1), ("MARK: squared error against the mean, lognormal answer x exp(v / 2)", "smeared_sq_in", 1), ("as printed: squared error, target mean", "mean_sq_in", 1), ("as printed: squared error, target median", "median_sq_in", 1), ("as printed: absolute error, target mean", "mean_abs_in", 1), ("as printed: absolute error, target median", "median_abs_in", 1)] + ([("extrapolation: squared error against the mean, x exp(v / 2)", "smeared_sq_ex", 1)] if t[0] != "-" else [])
+        if any(e["any"] for e in Z): z = [e for e in Z if e["any"]]; a, b = (np.array([float(e[f"{m}_right"]) for e in z]) for m in ("now", "normal")); print(f"| {t} | {len(z)} | {sum(e['chosen'] == 'lognormal' for e in z)} | right terms, sets with a detectable term | {a.mean():.3f} | {b.mean():.3f} | {show(a - b)} |")
         for n, k, g in ms: a, b = (np.array([float(e[f"{m}_{k}"]) for e in Z]) for m in ("now", "normal")); print(f"| {t} | {len(Z)} | {sum(e['chosen'] == 'lognormal' for e in Z)} | {n} | {a.mean():.3f} | {b.mean():.3f} | {show(g * (b - a))} |")
 if __name__ == "__main__": one(int(sys.argv[2]), float(sys.argv[3])) if sys.argv[1] == "one" else globals()[sys.argv[1]](*sys.argv[2:])

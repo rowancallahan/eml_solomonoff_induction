@@ -1,4 +1,4 @@
-"""Development block with TRULY lognormal noise: y = f(x) exp(s e), e ~ N(0, 1), f > 0; s from .05, .1, .2, .4. Conditions: notes/family_plan.md on grid-audit, last section. Seeds 843,000-843,199. Same interface as family.py (draw, value), so FAMILY=family_logn family_grade.py grades it. env FAMILY_DIR = the auditor's family.py.
+"""Development block with TRULY lognormal noise: y = f(x) exp(s e), e ~ N(0, 1), f > 0; s from .05, .1, .2, .4. Conditions: notes/family_plan.md on grid-audit, last section. Seeds 843,000-843,199; half A draws from the family's generator with the inner seeds 844,000-844,499 (reserved for this). Same interface as family.py (draw, value), so FAMILY=family_logn family_grade.py grades it. env FAMILY_DIR = the auditor's family.py.
 Even seeds, half A: the family's own law (inputs, terms, effects as family.draw), its constant replaced so that the smallest f over training, test and extrapolation inputs is u sd(f), u log-uniform on .1 to 2.
 Odd seeds, half B: f = C prod x_j^a_j (power law; a_j uniform on .5 to 2, either sign), C prod x_j^(+-1) (product) or C exp(sum b_j x_j) (sd of b_j x_j log-uniform on .1 to 1); 1 to 4 inputs that matter. One term, `value` = the whole product without C.
 f is the MEDIAN of y, f exp(s^2 / 2) its mean: meta["mean"]. Detectable: half A least squares weighted by 1 / f; half B on the log scale, every input of the product above the limit.   usage: python family_logn.py test | stats"""
@@ -10,7 +10,7 @@ def value(t, X):
 def draw(seed):
     assert seed in BLOCK or 843_900 <= seed < 844_000, "843,900-843,999: rehearsal, never counted"; r = np.random.default_rng([seed, SALT]); i = seed // 2; s = float(NS[i // 2 % 4])
     if seed % 2 == 0:
-        q = 10 ** 9 + i; dev, A.DEV = A.DEV, range(q, q + 1); D = A.draw(q); A.DEV = dev  # i runs through the family's 20 cells; its parity is the type, so s changes with i // 2
+        q = 844_000 + (seed - 843_000) // 2; dev, A.DEV = A.DEV, range(q, q + 1); D = A.draw(q); A.DEV = dev  # i runs through the family's 20 cells; its parity is the type, so s changes with i // 2
         M = D["meta"]; T = M["terms"]; g = lambda Z: sum(t["b"] * value(t, Z) for t in T); sd = float(g(D["Xt"]).std()); low = min(g(D[k]).min() for k in ("X", "Xt", "Xe")); c = float(f"{np.exp(r.uniform(np.log(.1), np.log(2))) * sd - low:.6g}")
         f = {k: c + g(D[k]) for k in ("X", "Xt", "Xe")}; W = np.column_stack([np.ones(len(D["X"]))] + [value(t, D["X"]) for t in T]) / f["X"][:, None]; se = s * np.sqrt(np.diag(np.linalg.inv(W.T @ W)))[1:]; X, Xt, Xe, p, N, cell = D["X"], D["Xt"], D["Xe"], M["p"], M["N"], "A" + M["cell"]
         for t, e in zip(T, se): q = p * (p - 1) / 2 if len(t["inputs"]) == 2 else p; t["t"] = round(abs(t["b"]) / float(e), 2); t["seen"] = bool(t["t"] > np.sqrt(2 * np.log(q)) + 2)
