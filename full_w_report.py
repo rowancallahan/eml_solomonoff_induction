@@ -3,6 +3,7 @@ import os, sys; sys.path[:0] = [os.environ["GA"] + "/audit"]
 import numpy as np, pandas as pd, posterior as Q
 d = pd.concat([pd.read_json(f, lines=True) for f in sys.argv[1:]]); assert not d.duplicated(["seed", "arm"]).any(); b, g = (d[d.arm == a].set_index("seed").sort_index() for a in ("now", "half")); assert b.index.equals(g.index); m, FAM = {}, ("dev", "final")
 for n in dict.fromkeys(b.block):
+    assert n != "final" or list(b.index[b.block == n]) == list(range(810_300, 810_500)), "the final block is graded once, complete"
     k = b.block == n; u, v = b[k], g[k]; e, r = Q.error(u.mse_in - v.mse_in, Q.TAU["error"]), Q.rate(v.right, u.right, Q.TAU["rate"]); x = Q.error(u.mse_ex - v.mse_ex, Q.TAU["error"]); t = v.secs.median() / u.secs.median() - 1
     print(f"\n{n}: {k.sum()} sets\n| | now | w = 1/2 | {Q.HEAD} |\n|" + "---|" * 8 + f"\n| error | {u.mse_in.mean():.4f} | {v.mse_in.mean():.4f} | {Q.show(e, 'error', .8)} |\n| extrapolation | {u.mse_ex.mean():.4f} | {v.mse_ex.mean():.4f} | {Q.show(x, 'error', .8)} |\n| right | {u.right.sum()} | {v.right.sum()} | {Q.show(r, 'rate', .8)} |\ngained / lost right: {(v.right & ~u.right.astype(bool)).sum()} / {(~v.right.astype(bool) & u.right).sum()}; median time {t:+.0%}")
     if n in FAM:
