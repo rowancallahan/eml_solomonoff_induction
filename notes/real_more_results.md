@@ -385,3 +385,7 @@ Only the folds of the 64 new sets where our fit chose lognormal, refitted with n
 - Mark: if normal noise has the lower SQUARED error by .01 or more on these sets (median over sets, 80% interval above 0), the choice of noise by evidence costs squared error, and which error the package serves is a decision for the owner. If not, the loss is in the equations.
 - Beside it, no mark: absolute error on the same folds; the share of the squared error that one row per fold makes, and whether that row is predicted too high.
 - The groups were formed after the comparison was seen, so the result is a lead. A change of the noise rule would need fresh sets. The stored rows come from other hosts than the refits.
+
+## All real runs in one file
+
+results/real_runs.csv (`real_csv.py`): 113 sets, 5 folds, 16 methods, 9,040 rows, measured and simulated marked; columns explained at the top of real_csv.py. Made again after every new batch. Our equations are evaluated from their text and give the stored predictions to 1e-6 relative.
