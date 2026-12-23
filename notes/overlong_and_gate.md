@@ -233,7 +233,7 @@ kernelcheck, peelcheck pass; mixcheck passes, largest share difference .004 (.04
 
 - **The loss** (cause found by the session real-data, 2b59b367; confirmed here): in the normal fit of a331ec8 on f0, f3, f4 none of the 60 best states is proven finite; the first provable one is number 141, 501, 515 and was thrown away, so the answer falls to stage 1 (lp about -3480 instead of -3007, -3019, -3005). The lognormal fit saved the answer on this host.
 - **keep alone (scan off) repairs that:** normal fits report the best provable state (-3007, -2985, -3005). It keeps the 30 best states plus the ONE best that passes, not the 30 best that pass; for the answer that is the same, the later chains get fewer good starts.
-- **It does not repair the proof:** these answers lie 90 - 130 nats below the best scored state. With the scan the search takes another way, and in 9 of 10 fits the best 60 states pass or nearly all do (58 - 60); the best one passes in all 10.
+- **It does not repair the proof:** these answers lie 90 - 130 nats below the best scored state. With the scan the search takes another way, and in all 10 fits 58 - 60 of the best 60 states pass, the best one always.
 - **Time:** 98% goes into the first call of the regression move (4 climbs per noise model), about 1 s into the shallow chains. The full chains never start, with 1x or 4x: sweeps [40, 0].
 
 ### Why the proof fails (diag/proof_cap.py, diag/mean_value.py, results/diag/airfoil_proof.txt)
