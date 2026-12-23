@@ -148,6 +148,7 @@ Rows and table by mild-symbolic (7da3032c, results/mild_table_final.txt). The au
 | family, development | 810,000-810,999 | open to everybody: `family.draw(seed)` |
 | family, development, second thousand | 811,000-811,999 | open since 23 December, 08:00 UTC; 811,000-811,499 reserved for the test of a combined search candidate (mild-symbolic) |
 | family, TEST 1 | 820,000-820,359 | sealed |
+| semi-synthetic, confirmation of the near-tie note | 841,000-841,623 | one run, normal arm, 148 laws; rule fixed before at synthesis 4dfa5f7 (near.py f56e1224a93978b4) |
 | semi-synthetic, development | 842,000-842,623 | open: `SEMI_BASE=842000` (semi_real.py on real-data); 156 laws x 4 noise arms |
 | semi-synthetic, sealed | 847,000-847,623 | reserved, use not planned yet |
 | lognormal noise, development | 843,000-843,199 | open, for real-data's check of what fitting normal noise only costs; no sealed partner |
