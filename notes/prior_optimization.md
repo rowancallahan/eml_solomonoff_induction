@@ -1,0 +1,32 @@
+# Optimization of the prior: plan (for the auditor's check; nothing but the present point has been evaluated)
+
+**Start point:** the candidate after the frequency-grid test, whatever its outcome (a331ec8, or a331ec8 + adopted patches). Code: `opt_prior.py`.
+
+**Knobs** (each a proper prior for every value; present value = first point)
+| knob | meaning | range, scale | now | lower price for |
+|---|---|---|---|---|
+| t | K roots: geometric(q), q ~ Beta(1/t, 1/t); t -> 0 is 2^-(K+1), t = 1 is 1/((K+1)(K+2)) | 0 to 1, linear | 0 | many roots |
+| w | prior share of plain inputs among the roots, spread evenly over the p inputs; the grammar without them gets 1 - w | .115 to .9, logit | .115 | plain inputs, against symbols |
+| s | operator bits x s, Kraft sum normalised again | .7 to 1.4, log | 1 | symbols inside a root |
+| c | g = c N in Zellner's prior | 1/16 to 4, log | 1 | every coefficient and constant |
+t, w and c all lower the price of a linear term, so a ridge of equally good settings is likely; that is why the round-value rule below is needed.
+
+**Data:** 810,000-810,199 (L, M, N as drawn; all seen before) and, as a guard, the 205 laws without sin / cos of 850,000-850,359. Every setting on the same sets, paired with the start point. 810,300-810,499 are in no code here, not for timing either. (810,200-810,299 went to the frequency-grid test, so they can't serve as the final block.)
+
+**Objective:** J = improvement in squared error / A + improvement in right answers / .03, means over the 200 family sets; A = the owner's minimum amount for error, max(.01, 10% of the gap between our base and the leader on the same sets), one number fixed from the final rival table before the start.
+**Constraints** (posterior mean): false symbolic terms per L set <= .05; median time <= +10%; laws: error not worse by more than .01, right answers by not more than 3 points.
+
+**Two fidelities**
+- Cheap: the saved states (up to 2,000 per set) ranked again, the first one graded. One point takes milliseconds plus the grading of new first states; so 1,024 Sobol points, not 40. It cannot see states the search never visited; that is worst for prices far below the present ones.
+- Full: the search run under the new prior, all 405 data sets, paired. At most 6 settings.
+- Surrogate: J_full(u) = GP1(u) + GP2(u), Matern 5/2 with a length scale per knob. GP1 is fitted to the cheap values, GP2 to full minus cheap at the full points and at the present point (0 there). Known noise = variance of the paired mean over data sets (Bayesian bootstrap). Constraints: the same two-level model for each quantity.
+- Caveat: the noise is shared between settings, because they use the same sets. The surrogate treats it as independent, so its spread is approximate; the chosen gain is optimistic in any case and only the final block counts.
+
+**Next full point:** largest expected gain over the best posterior mean so far, among points whose constraints hold in posterior mean.
+**Stop:** after 6 full points, or when the largest expected gain is below .25 (a quarter of one minimum amount). About 90 min per full point on one host, 23 min on four.
+
+**Choice:** the point with the best posterior mean of J, not the best observed. All settings within .5 of it count as equal; of those, the one with the fewest knobs changed, then round values nearest to the present prior. If the present prior is among them: result "flat", nothing goes to the final block.
+
+**Final block, once:** the chosen setting against the start point on 810,300-810,499 (200 sets, not looked at by anyone in this project as far as I know). Verdict by posterior.py, 80% interval, tau as for own variants: adoptable if the interval lies above the minimum amount for at least one goal and the other goal is not BEHIND. Reported whatever comes out. Adoption is the owner's decision, since it is a prior.
+
+**To be reported:** number of points, all full points with cheap value beside them, the surrogate at the present point, the four one-dimensional profiles, and L / M / N separately.
