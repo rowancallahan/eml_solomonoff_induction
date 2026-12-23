@@ -42,3 +42,5 @@ Nats overstate: 5 nats should mean .993, the sentence is true in .80. The number
 | sparse family, 200 sets | .177 | .422 | .159 | .149 | | | |
 
 Gain of "both" over the equation on the sparse family: +.028 (95% .019 to .040). "Both" was noticed on the dense block and then run unchanged on the sparse family. A second form, used only if the dense state beats a constant on the residuals, gives .153 and .358: two variants in all. On the 10 pure-noise sets (N) "both" costs .037 -> .055.
+
+"Both" on the 36 real sets with finished folds (`dense_both.py real`): equation .383, dense .469, more evidence .357, both .356, ridge .462. On the 5 wide dense sets: equation .560, both .452, more evidence .373. So a dense answer on the residuals of a fitted equation does not repair wide dense data: there the equation has already taken wrong terms. On sets that are not wide it changes little.
