@@ -145,3 +145,4 @@ Entered 23 December, 06:25 UTC, before the draw; ordered by the coordinating ses
 - Hosts, 08:12 UTC: shards 0-5 and 12-17 search-additive (12-17 moved there from trig-pysr-b, which had not started any of them), 6-11 trig-operon, 18-23 noise. Only the run of the host named here counts.
 - 08:54 UTC, before any equation or error was read: a second PySR run on the 120 laws came in from trig-pysr-b (grid-trig-pysr-b a557aed, results/dev870_pysr.jsonl). DECIDED: the PySR rows inside the 24 shards count, as entered at 08:12; the second run is kept and compared as a side check of how much PySR varies. It sets neither the leader nor the amount.
 - Hosts, 08:54 UTC: shards 16 and 17 move from search-additive to noise, no row of them existed. Now 0-5 and 12-15 search-additive, 6-11 trig-operon, 16-23 noise.
+- Hosts, 09:17 UTC: shard 11 moves from trig-operon to search-additive, no row of it existed; a run of 11 on trig-operon would be void.
