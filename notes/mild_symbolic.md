@@ -105,6 +105,7 @@ Each shard has one host, and only its rows count, even if another host runs the 
 - 05:35 UTC: rest 0 drifted twice on noise (+53%, -30%; both runs kept as .drift on branch noise, 8a8f826, not graded) and moves to grid-pysr-b, whose rows count.
 - 05:36 UTC: swap before either file exists: rest 4 counts from grid-pysr-b, rest 0 from synthesis. All others as above.
 - 05:43 UTC, FINAL: the swap is withdrawn, neither file exists yet. rest 0 counts from grid-pysr-b (running there), rest 4 from synthesis.
+- 06:47 UTC: rest 2 drifted twice on grid-pysr-a (+20.1%, +20.2%; both kept as .drift, 8f681ca, not graded, not opened by me) and moves to the srbench session; its rows count.
 
 ### Result (23 December, 05:52 UTC): FAILED on the error mark, not adopted, no second discount
 | mark | a331ec8 | new prior | |
