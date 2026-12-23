@@ -14,3 +14,5 @@ Purpose: does the re-ranked value hold? Cheap values: family .1774 -> .1506, rig
 5. Median time at most +10%.
 Beside it, no mark: L alone (error; closeness to the linear packages), M, N, N < p, false linear terms on L, extrapolation; the nearly linear laws and the 205 laws from step 1 in the same table; the chosen setting once on the dense block 840,000-840,099 (grid-audit 9d3523c), which opt_run.py does not know yet.
 Whatever comes out is reported. Adoption is the owner's decision.
+
+**Independent of the base (added before any run):** every mark compares w = 1/2 with the present prior on the SAME search version, whichever is adopted when the runs start; no mark uses a stored number of a331ec8. The two limits between the steps are fixed numbers for either base: gain in error on the 200 family sets at least .013, hidden terms not down by more than 3. The re-ranked values quoted above are for a331ec8 and are context only.
