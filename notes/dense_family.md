@@ -51,3 +51,10 @@ Where y > 0 the equation is fitted with normal and with lognormal noise, so the 
 
 **Calibration: unchanged at every threshold** (`python dense_curve.py 2`, results/dense_curve2.json). Only 14 of the 300 synthetic sets have y > 0; refitted with both noise models, normal noise wins in all 14, for the equation and for the dense state, and the leads are the stored ones (largest change .1 nats).
 **What this does not show:** both blocks have additive normal noise only, so no lead on the log scale was ever tested. On the real sets such leads occur (ames, HousePrices, QSAR-10811, nutrimouse, wheat_quality). For them the shares are carried over by argument, not measured: if ln y follows one of our two generators, the log fit of y is the normal fit of ln y with another price for the exp output (1.4 nats).
+
+### Marks for the log scale, written before any such fit (runs only if the owner adopts the patch)
+
+`patches/dense_exp.py`: the same 300 sets, y replaced by exp((y - mean) / sd), 120 reference seconds, both noise models. Development seeds, already seen on the normal scale. The curve is recomputed as before (both blocks weight 1/2).
+1. **Noise model**: lognormal is chosen for the winner (equation or dense state) in at least 95% of the sets.
+2. **Same table**: the share of true sentences above 5, 10 and 20 nats differs from the normal-scale table (.80, .85, .89) by at most .05 each. Paired by set, 80% interval reported.
+Both hold: one table serves both scales. If not: the log scale gets its own table, from these fits; the patch itself is not changed for it. Fewer than 20 sets above a threshold: that threshold is called open.
