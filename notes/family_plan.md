@@ -240,3 +240,10 @@ Both changes checked in the code (real-data 3224a90, 23 December): inner seeds 8
 
 ## Rule for choices among our own versions (owner, 23 December, 16:50 UTC)
 Rule B is in force: 80% interval of the improvement above 0 AND best estimate at least the minimum amount. Not backwards. Sealed tests against rivals keep the strict rule with 95%. Entered in notes/sine_test.md. 811,500-811,699 are used there for the harm check of the sine candidate.
+
+**RESULT of the lognormal block, recounted from the raw rows (real-data ab3babb; `audit/logn_check.py`, own code for errors and correction: every grade equal, errors to 3e-16). Both marks of harm MET: fitting normal noise only costs 26 points of right terms (80% 22 to 31; .745 -> .480) and .053 in squared error (.041 to .068).**
+- The harm comes mainly from multiplicative laws (half B: 79 -> 31 of 100 right). In the family's own additive laws it is small: 70 -> 65 right (+4.9 [+.4, +9.6]), error +.024 (.012 to .037).
+- It appears at small noise too: half B at s = .05 has 24 -> 16 of 24 right.
+- Side 2, normal noise true: 28 of 39 right with and without the choice; lognormal was chosen on 1 of 39. The choice costs nothing measurable there, but 39 sets are few.
+- The host slowed from 1.17 to 1.80 during the run, more than the 20% this project allows for a comparison between methods. Both arms come from the same fit, and the two halves of the run show the same harm (26.5 and 25.5 points), so the verdict stands. The normal-only arm had half the time.
+- A stress case: it says nothing about how often such noise occurs in real data, where the gain from the choice is not settled.
