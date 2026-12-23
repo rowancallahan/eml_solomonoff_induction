@@ -55,9 +55,69 @@ Runner: `semi_run.py`. Rehearsal: 3 fits, 62 to 103 s each under load; estimate 
 
 With 155 laws (KEEP=1) every verdict is the same.
 
-- **Mark for a t noise model: met, narrowly.** Right terms fall by 3.7 of 100 with boosting's residuals (80% +0.1 to +7.8; 95% crosses 0) and by 5.6 with our own (80% +2.3 to +9.5; 95% +0.7 to +12.1). Without the donor fiat-500 the first is +2.5 (-1.1 to +6.3) and would not meet it.
+- **Mark for a t noise model: met narrowly, rests on one donor (fiat-500); on hold.** Right terms fall by 3.7 of 100 with boosting's residuals (80% +0.1 to +7.8; 95% crosses 0) and by 5.6 with our own (80% +2.3 to +9.5; 95% +0.7 to +12.1). Without the donor fiat-500 the first is +2.5 (-1.1 to +6.3) and would not meet it.
 - The prediction error does not suffer from the tails (-.007, -.003): what is lost is terms, not prediction.
 - **Mark for a variance model: met, narrowly**, in right terms (+3.7, 80% +0.3 to +7.5) and in error (+.021, 80% +.004 to +.036). Without ames_housing as a donor the error is +.013 (-.007 to +.026). Arm 4 is harder than real data, since the lognormal fit is hardly ever possible here.
 - Uneven variance adds .12 wrong terms per law (95% +.005 to +.32).
-- Even with normal noise only 63% of the laws have all right terms on real inputs: .46 detectable terms missed and .47 wrong ones added per law. That is a larger loss than the noise shape causes.
+- Even with normal noise only 63% of the 153 laws (3 of 156 removed by the rule on ungradeable terms) have all right terms on real inputs: .46 detectable terms missed and .47 wrong ones added per law. That is a larger loss than the noise shape causes.
 - The mark decides what is worth building, nothing more.
+
+## Why 37% of the laws are not fully right with normal noise (semi_cause.py, results/semi/cause.json; no new fits)
+
+153 of 156 laws; 3 removed in all arms by the rule above (a planted term constant on the grading rows). For each law the best right graph (all detectable planted terms, plus undetectable ones that raise the score) is scored by our own model and compared with the stored answer. 97 laws right, 56 not.
+
+| cause | laws of 56 |
+|---|---|
+| search: the right graph scores higher (> .5 nats) | 4 |
+| evidence: the answer scores as high or higher | 52 |
+| - missed term replaced by another form of the same input | 15 |
+| - missed term replaced by a stand-in, abs(r) > .8 | 10 |
+| - missed term simply absent | 11 |
+| - all detectable terms found, a wrong one added | 16 |
+
+- In all 16 laws of the last line at least one planted term is undetectable and left out; the added term may stand for it (not tested).
+- The right graph is within 3 nats of the answer in 22 of the 52 laws, within 5 in 34, within 10 in 46. Our single equation hides near ties.
+- Share missed by the t-value of a detectable term: below 6: 45%, 6 to 10: 31%, 10 to 20: 11%, above 20: 5%. By the largest correlation with another input: below .5: 8%, .5 to .95: about 18%, above .95: 30%.
+- The two large search failures: Acute_Myeloid_Leukemia (4,251 inputs, 43 terms, 51 nats) and space_ga (a cosine, 60 nats).
+- Wide tables: 46% of the laws right (46 laws), others 71% (107).
+- The evidence contains fit and price together; how much of the 52 is price is not split here, because the rows do not hold the answer's prior.
+
+**Planned, not run**: the same laws on the same tables with every column permuted on its own: margins kept (so log and ratio stay possible), correlation gone. Its loss against arm 1 is the price of correlation. 156 fits, about 1 hour on a host.
+
+### Tables
+
+153 laws, 56 not right: {'model': 43, 'search': 4, 'tie': 9} | score gap of the right ones: [-0.  0.  0.]
+search nats, quartiles [ 0.9  2.8 27.2 53.3 60.4]
+model nats, quartiles [-29.4  -6.8  -4.5  -2.   -0.7]
+
+| kind | detectable | missed | missed in search laws | in model laws | median largest correlation of its inputs: missed | found |
+|---|---|---|---|---|---|---|
+| lin | 370 | 46 (12%) | 14 | 27 | 0.79 | 0.57 |
+| inter | 45 | 6 (13%) | 1 | 4 | 0.75 | 0.68 |
+| square | 14 | 5 (36%) | 0 | 5 | 0.75 | 0.85 |
+| cube | 1 | 1 (100%) | 0 | 1 | 0.03 | nan |
+| ratio | 5 | 3 (60%) | 2 | 1 | 0.88 | 0.61 |
+| log | 9 | 3 (33%) | 0 | 3 | 0.06 | 0.47 |
+| sin | 10 | 3 (30%) | 0 | 3 | 0.70 | 0.35 |
+| cos | 8 | 4 (50%) | 1 | 3 | 0.70 | 0.40 |
+
+| largest correlation of the term's inputs with another input | detectable | missed |
+|---|---|---|
+| 0 to 0.5 | 187 | 8% |
+| 0.5 to 0.8 | 155 | 18% |
+| 0.8 to 0.95 | 63 | 17% |
+| 0.95 to 1.01 | 57 | 30% |
+
+| missed terms | search | tie | model | median t |
+|---|---|---|---|---|
+| nothing, t < 10 | 12 | 1 | 10 | 6.8 |
+| nothing, t >= 10 | 0 | 0 | 7 | 15.7 |
+| same inputs, other form | 3 | 1 | 22 | 7.6 |
+| stand-in, |r| > .8 | 3 | 4 | 8 | 11.9 |
+
+| wrong added terms | search | tie | model |
+|---|---|---|---|
+| extra form of a found input | 0 | 0 | 16 |
+| extra input | 6 | 4 | 11 |
+| for a missed term: same input | 6 | 1 | 16 |
+| for a missed term: |r| > .8 | 3 | 4 | 7 |
