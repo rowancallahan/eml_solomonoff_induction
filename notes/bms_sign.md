@@ -29,3 +29,5 @@ results/bms_reader_corrections.jsonl (originals unchanged). Errors relative to t
 The three gamma rows are already read correctly by both graders (gamma(z + 1)). Effect on suite means (errors capped at 1): linreg, 60 runs: MSE in -.0008, extrapolation -.0048; SRBench without noise at 600 s, 54 runs: MSE in -.013. No right answer changes.
 
 **Proposals, not applied:** adapters read `t.pr(show_pow=False)`; declare inputs positive only if the data are; store BMS's raw text and training error in every row.
+
+**Auditor's decision (03:51 UTC):** the two rows are noted in notes/grid_audit.md (grid-audit), the tables stay as they are. **Before any new BMS run, both adapter fixes are needed** (`show_pow=False`; inputs declared real, not positive, when the data have negative values): the new family has normal inputs in half of its data sets, so the lost abs() would be common there. The adapter in new_law_drive.py is still the frozen one, without the fixes.
