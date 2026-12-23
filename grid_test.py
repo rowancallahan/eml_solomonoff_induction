@@ -1,4 +1,4 @@
-"""The frequency grid when picking inputs for p > 12 (notes/patches/pick_grid.patch) against a331ec8.  GA = checkout of grid-audit (4c52bde or later); BUDGET = wall seconds per fit; NP = fits at a time
+"""The frequency grid when picking inputs for p > 12 (notes/patches/pick_grid.patch) against a331ec8.  GA = checkout of grid-audit (4c52bde or later); BUDGET = wall seconds per fit; NP = fits at a time; STATES = directory for the 2000 best scored states of each fit (one arm only)
 python grid_test.py run BASE_DIR|- GRID_DIR OUT.jsonl K/N BLOCK .. (each set's two fits directly after each other; -: grid only) | report OUT.jsonl .. (rows with arm base / grid).  Marks: notes/mild_symbolic.md, written before the run.
 blocks: tune 810,000-810,199 (p > 12); fresh 810,200-810,299; waves 810,700-810,999, only the sets with p > 12 and a detectable sin / cos term (chosen from the generator, before any fit)."""
 import os, sys, json, subprocess, numpy as np; os.environ["OPENBLAS_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"; GA = os.environ["GA"]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [GA + "/audit", GA]
@@ -8,7 +8,9 @@ def block(b):
     return [s for s, m in M.items() if b == "fresh" or m["p"] > 12 and (b == "tune" or any(t["seen"] and t["kind"] in ("sin", "cos") for t in m["terms"]))]
 def one(code, s):
     sys.path[:0] = [code, HERE]; import bench_unified as U, model, infer; assert model.__file__.startswith(code) and infer.__file__.startswith(code); import decide as DE, family_grade as G; D = F.draw(s); M = D["meta"]
-    r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; e = DE.eq(r["st"], M["p"], D["X"]); return dict(seed=s, secs=round(r["secs"], 1), lp=r["st"].lp, expr=e) | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise")} | G.grade(e, D)
+    r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; e = DE.eq(r["st"], M["p"], D["X"])
+    if "STATES" in os.environ: import pickle; C = sorted(r["m"].finite(), key=lambda c: -c.lp)[:2000]; pickle.dump(dict(seed=s, noise=r["m"].noise, states=[(c.top, c.trees, c.lev, c.lpr, c.v) for c in C]), open(f"{os.environ['STATES']}/{s}.pkl", "wb"))
+    return dict(seed=s, secs=round(r["secs"], 1), lp=r["st"].lp, expr=e) | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise")} | G.grade(e, D)
 def run(base, grid, out, shard, *B):
     from multiprocessing.pool import ThreadPool; k, n = map(int, shard.split("/")); S = [(b, s) for b in B for s in block(b)][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); print(len(S), "sets", flush=True)
     def go(j):
