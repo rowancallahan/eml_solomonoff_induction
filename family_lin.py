@@ -1,6 +1,6 @@
 """Shard frame for the sealed family test around family_lib.py (frozen at c38c6bc, imported unchanged); the calibration and drift rule are family_drive.py's (synthesis).
 usage: bash lin_env.sh; HOST=h $NL/py/bin/python family_lin.py run TAG_qq.npz K/N OUT.jsonl
-K/N = every N-th set of the file, K from 0. Writes OUT.jsonl and OUT_own.npz (with .jsonl cut off); a drifted run writes OUT.jsonl.drift.T and OUT.jsonl.drift.T_own.npz and the shard is repeated. The same command resumes."""
+K/N = every N-th set of the file, K from 0. Writes OUT.jsonl and OUT_own.npz (with .jsonl cut off); a drifted run writes OUT.jsonl.drift.T and OUT_own.drift.T.npz and the shard is repeated. The same command resumes."""
 import os, sys, json, time, hashlib, shutil, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
 import family_lib as L
@@ -25,7 +25,7 @@ def run(block, shard, out):
             J = [(block, s, m, a, F, f"{parts}/{s}_{m}_{a}.npz") for s in S for m, a in L.METHODS if (s, L.arms(m, a)[0]) not in have]; print("host factor", round(F, 3), len(J), "fits", flush=True)
             for rows in P.imap_unordered(L.job, J, chunksize=1):
                 rows = [r | tag for r in rows]; R += rows; open(part, "a").write("".join(json.dumps(r) + "\n" for r in rows)); print(rows[0]["seed"], rows[0]["arm"], rows[0]["status"][:30], rows[0]["secs"], flush=True)
-            G = cal(P); bad = abs(G / F - 1) > .2; dst = f"{out}.drift.{int(time.time())}" if bad else out; own = (dst if bad else out[:-6]) + "_own.npz"
+            G = cal(P); bad = abs(G / F - 1) > .2; T = int(time.time()); dst = f"{out}.drift.{T}" if bad else out; own = out[:-6] + (f"_own.drift.{T}.npz" if bad else "_own.npz")
             assert len(R) == len({(r["seed"], r["arm"]) for r in R}) == len(S) * sum(len(L.arms(m, a)) for m, a in L.METHODS)
             Z = {}
             for s in S:
