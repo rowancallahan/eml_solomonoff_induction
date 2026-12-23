@@ -46,6 +46,7 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - Shard 19: the container restarted during its second run; 9 rows stored, 16 run afterwards at the same factor. It counts if the factor after is within 20% (rule of the plan, confirmed before that factor was known).
 
 - 02:14 UTC: 53 or more of 72 shards, all rows ok. Shards 54 and 64 (srbench), 58 and 68 (trig-operon) handed to faster hosts; only the new host's run counts (synthesis 91bed5b, 02:11; no file of these shards existed then). Full log of repeats, moves and restarts: branch synthesis, notes/new_law_shards.md.
+- 02:25 UTC: 58 of 72 shards, 1,450 rows, all ok. 68 runs on grid-mae, 51 on v2-wide, 48 moved to noise after two drifts. Shard 58: trig-operon may have started it about the minute its hand-over rule was committed; no result was known to anyone, bms-a's run counts, trig-operon's is void and kept.
 - The grader's container restarted at 02:11 UTC; truths file and generator's file match their published sha256.
 
 ## Laws
