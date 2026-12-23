@@ -25,18 +25,19 @@ def match(t, xs, X, T):  # summand -> coefficients on the true terms, or None if
             def res(th): v = at(th); d = v - v.mean(); n = np.sqrt((d ** 2).mean()) + 1e-300; return (v - B @ np.linalg.lstsq(B, v, rcond=None)[0]) / n
             q = least_squares(res, z, bounds=(z - w - 1e-12, z + w + 1e-12), x_scale=np.maximum(np.abs(z), 1e-2), xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=200); v2 = at(q.x); b2, r2 = span(B, v2); b, r = (b2, r2) if r2 < r else (b, r)
     return {i: float(c) * b[1 + j] / s[j] for j, i in enumerate(K) if abs(b[1 + j]) > 1e-6 * np.abs(b[1:]).max()} if r < TOL else None
+def mild(T, got=()): S = [i for i, t in enumerate(T) if t["seen"] and t["kind"] != "lin"]; return dict(mild=len(S), mild_found=len(set(S) & set(got)))  # detectable mild terms; found = right inputs, right form, constants within the limits of room()
 def grade(text, D):  # -> right, variables, found, detectable, false, errors
-    M = D["meta"]; T = M["terms"]; xs = syms(M["p"]); loc = {v.name: v for v in xs}; import new_law_run as R; e = R.parse(text, "", xs); assert e.free_symbols <= set(xs); X = D["Xt"][:600]; sd = float(D["ft"].std()); used, false, coef = set(), 0, collections.defaultdict(float)
+    M = D["meta"]; T = M["terms"]; xs = syms(M["p"]); loc = {v.name: v for v in xs}; import new_law_run as R; e = R.parse(text, "", xs); assert e.free_symbols <= set(xs); X = D["Xt"][:600]; sd = float(D["ft"].std()); used, false, sym, coef = set(), 0, 0, collections.defaultdict(float)
     err = errors(e, xs, D)
     for t in summands(e):
         if not t.free_symbols: continue
         J = sorted(xs.index(q) for q in t.free_symbols)
         with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify([xs[j] for j in J], t, ["numpy", "scipy"])(*X[:, J].T)), len(X))
         if np.isrealobj(v) and np.isfinite(v).all() and v.std() < 1e-6 * sd: continue
-        used |= set(J); m = match(t, xs, X, T); false += m is None
+        used |= set(J); m = match(t, xs, X, T); false += m is None; sym += m is None and not (len(J) == 1 and t.is_polynomial(xs[J[0]]) and sp.degree(t, xs[J[0]]) == 1)
         for i, c in (m or {}).items(): coef[i] += c
     got = {i for i, c in coef.items() if abs(c) * F.value(T[i], X).std() > 1e-6 * sd}; seen = {i for i, t in enumerate(T) if t["seen"]}; need = {j for i in seen for j in T[i]["inputs"]}; real = {j for t in T for j in t["inputs"]}
-    return dict(right=seen <= got and not false, variables=need <= used <= real, strict=got == set(range(len(T))) and not false and all(abs(coef[i] - t["b"]) <= .1 * abs(t["b"]) for i, t in enumerate(T)), found=len(seen & got), detectable=len(seen), extra_true=len(got - seen), false=int(false), n_inputs=len(used)) | err
+    return dict(right=seen <= got and not false, variables=need <= used <= real, strict=got == set(range(len(T))) and not false and all(abs(coef[i] - t["b"]) <= .1 * abs(t["b"]) for i, t in enumerate(T)), found=len(seen & got), detectable=len(seen), extra_true=len(got - seen), false=int(false), false_sym=int(sym), n_inputs=len(used), **mild(T, got)) | err
 def errors(e, xs, D):
     J = sorted(xs.index(q) for q in e.free_symbols); g = sp.lambdify([xs[j] for j in J], e, ["numpy", "scipy"]); o = {}
     for c, X, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
@@ -44,10 +45,10 @@ def errors(e, xs, D):
     return o
 def one(r):
     D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
-    if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
+    if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
     if r.get("own") and "file" in r["own"]: import family_block as FB; r = r | dict(own=FB.own_errors(D, os.path.join(r["dir"], r["own"]["file"]), r["seed"], r["arm"]))  # the errors are computed here, from the returned model
     if r.get("own") and "expr" in r["own"]: import new_law_run as R; xs = syms(M["p"]); e = R.parse(r["own"]["expr"], "", xs); assert e.free_symbols <= set(xs); r = r | dict(own=errors(e, xs, D))
-    if r.get("own"): return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, failed=False) | {k: min(1., float(r["own"][k])) for k in ("mse_in", "mse_ex")}  # prediction pick: errors only
+    if r.get("own"): return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), failed=False) | {k: min(1., float(r["own"][k])) for k in ("mse_in", "mse_ex")}  # prediction pick: errors only
     return o | grade(r["expr"], D) | dict(failed=False)
 def counts(a, V):
     if a.endswith("_own"): return "| - | - | - | - | - |"
@@ -63,17 +64,31 @@ def versus(Q, us):
             if not K: continue
             for m in ("mse_in", "mse_ex", "right"): d = np.array([float(by[us][k][m]) - float(by[a][k][m]) for k in K]); z = np.concatenate([(rng.choice([-1., 1.], (10_000, len(d))) @ d) for _ in range(10)]); c.append((d, (1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z))))
             print(f"| {part} | {a} | {len(K)} | {c[0][0].mean():+.4f} | {c[0][1]:.2g} | {c[1][0].mean():+.4f} | {c[1][1]:.2g} | {'- | -' if a.endswith('_own') else f'{(c[2][0] > 0).sum()} / {(c[2][0] < 0).sum()} | {c[2][1]:.2g}'} |")
+def secondary(Q, us=None):  # declared secondary measures of TEST 1
+    by = collections.defaultdict(dict); rng = np.random.default_rng(0)
+    for q in Q:
+        if not q["arm"].endswith("_own"): by[q["arm"]][q["seed"]] = q
+    sets = dict(a=lambda q: q["cell"] == "M" and q["k"] >= 2 and q["mild"], b=lambda q: q["cell"] == "L"); val = dict(a=lambda q: q["mild_found"] / q["mild"], b=lambda q: float(q["false_sym"]))
+    def test(n, a):
+        if us is None or a == us: return "-"
+        K = [k for k, q in by[a].items() if sets[n](q)]; d = np.array([val[n](by[us][k]) - val[n](by[a][k]) for k in K]); z = np.concatenate([rng.choice([-1., 1.], (10_000, len(d))) @ d for _ in range(10)]); return f"{d.mean():+.3f}, p {(1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z)):.2g}"
+    print("\n(a) M sets with 2 or more linear terms and a detectable mild term; (b) L sets\n| arm | (a) sets | mild terms found | mean share | ours - it | false symbolic per set | (b) sets | false symbolic per set | sets with one | ours - it |\n|" + "---|" * 10)
+    for a in by: A, B = ([q for q in by[a].values() if sets[n](q)] for n in "ab"); print(f"| {a} | {len(A)} | {sum(q['mild_found'] for q in A)} of {sum(q['mild'] for q in A)} | {np.mean([val['a'](q) for q in A]):.2f} | {test('a', a)} | {np.mean([q['false_sym'] for q in A]):.2f} | {len(B)} | {np.mean([q['false_sym'] for q in B]):.2f} | {sum(q['false_sym'] > 0 for q in B)} | {test('b', a)} |") if A and B else None
+def close(Q, us, margin=.02):  # (c)
+    V = collections.defaultdict(dict); [V[q["arm"]].__setitem__(q["seed"], q["mse_in"]) for q in Q if q["cell"] == "L"]; rng = np.random.default_rng(0); print(f"\n(c) L sets, mse_in, ours - it; close = upper end below {margin}\n| arm | sets | difference | 95% interval | |\n|" + "---|" * 5)
+    for a in V:
+        if a != us and "_x" in a: d = np.array([V[us][k] - v for k, v in V[a].items()]); lo, hi = np.percentile(d[rng.integers(0, len(d), (20_000, len(d)))].mean(1), [2.5, 97.5]); print(f"| {a} | {len(d)} | {d.mean():+.4f} | {lo:+.4f} to {hi:+.4f} | {'close' if hi < margin else 'not shown to be close'} |")
 def test():
     out = collections.Counter(); rng = np.random.default_rng(0)
     for s in range(810_000, 810_060):
         D = F.draw(s); M = D["meta"]; T = M["terms"]; tx = lambda q, f=1., h=1.: f"{q['b'] * f!r}*" + ("x{}/x{}".format(*[j + 1 for j in q["inputs"]]) if q["kind"] == "ratio" else F.TXT[q["kind"]].format(*[j + 1 for j in q["inputs"]], w=(q["w"] or 0) * h)); J = lambda Q, *a: " + ".join(["0.123"] + [tx(q, *a) for q in Q])
-        g = grade(D["truth"], D); assert g["right"] and g["variables"] and g["strict"] and not g["false"] and g["mse_in"] < 1e-12 and g["mse_ex"] < 1e-12, (s, g); out["truth"] += 1
+        g = grade(D["truth"], D); assert g["mild_found"] == g["mild"] == sum(t["seen"] and t["kind"] != "lin" for t in T) and not g["false_sym"] and g["right"] and g["variables"] and g["strict"] and not g["false"] and g["mse_in"] < 1e-12 and g["mse_ex"] < 1e-12, (s, g); out["truth"] += 1
         g = grade(J(T, .9, 1.03), D); assert g["right"] and g["variables"], (s, "constants moved", g); out["constants moved"] += 1
         S = [t for t in T if t["seen"]]; g = grade(J(S), D); assert g["right"] and g["variables"] and g["found"] == len(S) and g["strict"] == (len(S) == len(T)), (s, "detectable only", g); out["detectable only"] += 1
         if S: g = grade(J([t for t in T if t is not S[0]]), D); assert not g["right"] and g["found"] == len(S) - 1, (s, "one missing", g); out["one missing"] += 1
         free = [j for j in range(M["p"]) if j not in {i for t in T for i in t["inputs"]}]
-        if free: g = grade(D["truth"] + f" + {float(M['sd'] * .1)!r}*x{int(rng.choice(free)) + 1}", D); assert not g["right"] and not g["variables"] and g["false"] == 1, (s, "false input", g); out["false input"] += 1
-        a = T[0]["inputs"][0] + 1; g = grade(D["truth"] + f" + {float(.1 * D['ft'].std())!r}*exp(0.3*x{a})", D); assert not g["right"] and g["variables"] and g["false"] == 1, (s, "false form", g); out["false form"] += 1
+        if free: g = grade(D["truth"] + f" + {float(M['sd'] * .1)!r}*x{int(rng.choice(free)) + 1}", D); assert not g["right"] and not g["variables"] and g["false"] == 1 and not g["false_sym"], (s, "false input", g); out["false input"] += 1
+        a = T[0]["inputs"][0] + 1; g = grade(D["truth"] + f" + {float(.1 * D['ft'].std())!r}*exp(0.3*x{a})", D); assert not g["right"] and g["variables"] and g["false"] == g["false_sym"] == 1, (s, "false form", g); out["false form"] += 1
     D = F.draw(810_006); g = grade("0.6305*(x85 - 0.55*x132) + 1e-9*x7", D); assert g["right"] and g["found"] == 2, g; 
     D = F.draw(810_064); L = "-0.3797*x51 - 0.6276*x480"
     for x, r in ((" + 0.47*x527", True), (" + 0.45*x527**1.04", True), (" + 0.3*x527**1.3", False), (" + 0.47*log(x527)", False), (" + 0.47*x527 + 0.05*x51*x527", False), ("", False), (" + 1.4*log(exp(0.33*x527))", True), (" + 1/(x527 - 1)", False)): assert grade(L + x, D)["right"] == r, x
@@ -86,4 +101,4 @@ if __name__ == "__main__":
         print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
         for n, f in (("all", lambda q: True), ("L", lambda q: q["cell"] == "L"), ("M", lambda q: q["cell"] == "M"), ("N", lambda q: q["cell"] == "N"), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
             for a in dict.fromkeys(q["arm"] for q in Q): V = [q for q in Q if q["arm"] == a and f(q)]; print(f"| {n} | {a} | {len(V)} {counts(a, V)} {np.mean([q['mse_in'] for q in V]):.4f} | {np.mean([q['mse_ex'] for q in V]):.4f} | {sum(q['failed'] for q in V)} |") if V else None
-        if "--ours" in sys.argv: versus(Q, sys.argv[sys.argv.index("--ours") + 1])
+        us = sys.argv[sys.argv.index("--ours") + 1] if "--ours" in sys.argv else None; secondary(Q, us); us and (close(Q, us), versus(Q, us))
