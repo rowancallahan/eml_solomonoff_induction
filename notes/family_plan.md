@@ -38,12 +38,26 @@ Asked which goal the main family test should measure, the owner answered "Both, 
 2. **Squared error in range** (mse_in; equation and prediction picks).
 - **No verdict by p value.** The owner, the same day: "We want the posterior of how much it's improving, not just the p-value"; the 95% credible interval, "or even like an 80%", should be "improving more than a certain amount". This replaces every p threshold in this file, the ".05 / n" of the running count included. Script: `audit/posterior.py`.
 - **Posterior of the improvement**, paired over data sets. Squared error: Bayesian bootstrap. Right answers: Dirichlet(1/2, 1/2, 1/2) on only ours / only the rival / no difference. Reported for every rival: median improvement, 95% and 80% interval, probability that it exceeds the amount.
-- **Minimum amounts** (the auditor's proposal, open to the owner until the freeze): .01 in squared error, 3 points of 100 in right answers.
+- **Minimum amounts.** Right answers: 3 points of 100. Squared error, set by the owner on 23 December through the coordinating session: an improvement counts from **.01 or 10% of our gap to the leader, whichever is bigger** (their examples: leader 1, ours 2: .1; leader 0, ours .1: .01). Gap = our mean error minus the lowest mean error of any arm on the same data sets, both from the BASE version, fixed before the variant is run; .01 where we lead (`posterior.gap_amount`). This is the amount for changes of our own method; against a rival itself it is .01.
 - **Verdict:** "ahead by the amount" = the whole interval lies above the amount; "ahead, amount open" = above 0 only; "BEHIND" = below 0; "equal" = within +- the amount; else "open". **95% interval in sealed tests, 80% when choosing among our own variants on development data.**
 - Each goal has its own verdict against each rival, side by side in the same table and sentence, also when only one is good. "Ahead" of a package needs all its picks. "Best at naming the terms" or "best at predicting" needs "ahead by the amount" against every rival of the group at that goal.
 - **What a posterior does not repair:** whoever tries many variants and reports the best one still gets too high a number. So the sealed blocks, one use each, and the running count stay; every result names the number of tests so far.
 - Limit, from the script's own check: for very skewed differences (most sets equal, few large) the 95% interval held the truth in 91% of repeated draws of 100 sets, otherwise 94-95%.
 - Right terms against packages that only see x is by construction easy on M and N. So that comparison is shown by L, M and N, and the sentence about hidden terms uses the packages with the library.
+
+## Scaling, the same everywhere
+Every squared error in every table is a ratio per data set, squared error of the method / squared error of a constant **at the same points**, and the constant is the same for every method. So units and origin of y do not matter (`audit/scale_check.py`: y -> 1000 y + 77 changes nothing), and no data set weighs more in a mean because its y is large.
+
+| table | target | constant in the denominator |
+|---|---|---|
+| family, breadth and dense blocks, new laws | noiseless truth at 2,000 fresh points | mean of the truth at these points, i.e. its variance |
+| new real sets, 5 folds | held-out y | mean of the training rows |
+| older 28 real sets | held-out y | was the training median; to be changed to the training mean, then like the line above |
+| the 12 suites of the old grid | noiseless truth (SRBench: held-out points) | training median; closed tables, left as they are |
+
+- Cap: 1 per data set (the constant itself); failed, late or not finite = 1. The uncapped median and the number of sets worse than the constant stand beside it on real data.
+- What still weighs unevenly: hard data sets. A set where everybody has .5 can move a mean more than one where everybody has .002. That is wanted (it counts variance that is explained), but it hides gains on easy sets; those show in the right answers.
+- Intervals assume no normal errors: they come from reweighting the observed differences between data sets (Bayesian bootstrap), so skewed differences stay skewed.
 
 ## Grades
 - **First of the two main numbers, in this list: relative squared error in range against the noiseless law, capped at 1** (2,000 fresh inputs of the same distribution). Second: extrapolation (uniform inputs on 5-7.5; normal inputs 1.5 times as wide), absolute error.

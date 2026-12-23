@@ -1,0 +1,8 @@
+"""The relative errors do not depend on the scale or origin of y: y -> 1000 y + 77 for the data, the truth and the predictions gives the same numbers (family, new laws, real folds).  usage, in the grid-linear checkout: scale_check.py"""
+import copy, numpy as np, sympy as sp, family as F, family_block as FB, family_grade as G, new_law_run as R, real_folds as RF, tempfile, os
+move = lambda v: 1000. * v + 77.
+for s in (810_000, 810_003, 810_006):
+    D = F.draw(s); M = D["meta"]; xs = G.syms(M["p"]); E = copy.copy(D) | {k: move(D[k]) for k in ("y", "ft", "fe")}; e = sp.sympify("0.3*x1 - 0.2*x2 + 0.1", locals={v.name: v for v in xs}); a, b = G.errors(e, xs, D), G.errors(1000 * e + 77, xs, E); assert np.allclose([a[k] for k in a], [b[k] for k in a], rtol=1e-9), (s, a, b); a, b = R.errors(e, xs, D), R.errors(1000 * e + 77, xs, E); assert np.allclose([a[k] for k in a], [b[k] for k in a], rtol=1e-9)
+    p = os.path.join(tempfile.mkdtemp(), "a.npz"); P = {"in": .9 * D["ft"], "ex": .8 * D["fe"]}; np.savez(p, **{f"{s}|a|{k}": v for k, v in P.items()} | {f"{s}|b|{k}": move(v) for k, v in P.items()}); a, b = FB.pred_errors(D, p, s, "a"), FB.pred_errors(E, p, s, "b"); assert np.allclose([a[k] for k in a], [b[k] for k in a], rtol=1e-9)
+y = np.random.default_rng(0).lognormal(size=71); f = RF.folds("riboflavin", 71); P = [y[f == i] * .7 + .1 for i in range(5)]; a, b = RF.error("riboflavin", y, P), RF.error("riboflavin", move(y), [move(v) for v in P]); assert np.isclose(a["rel"], b["rel"], rtol=1e-9)
+print("scale and origin of y do not matter: family, new laws, stored predictions, real folds")
