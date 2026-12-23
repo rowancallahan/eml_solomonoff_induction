@@ -21,3 +21,20 @@ Whatever comes out is reported. Adoption is the owner's decision.
 Check of CAND=2: with the present prior it gives the same 8 of 8 family answers as the unpatched combined candidate (log posterior equal to 13 digits). 2 of the 8 differ in the last digit only.
 
 **Step 1b (added 23 December, before any row of step 1 was seen; agreed by the coordinator):** the same two arms on the combined candidate, family 200 and the 96 nearly linear laws, 592 fits: `CAND=2 bash full_w.sh NAME K 4 near,dev`. Reason: the final block would otherwise be the first test of w = 1/2 with that search. The same two limits decide on step 2, read on the version that wins; if the combined candidate loses its test these rows are not used.
+
+## Result of step 1 (23 December, a331ec8, full search in both arms, results/full_w_step1.txt; 501 sets, 1,002 fits, no failure)
+| | now | w = 1/2 | improvement, 80% interval |
+|---|---|---|---|
+| family 200: error | .1772 | .1498 | +.025 [+.019, +.032] |
+| family 200: right | 135 | 147 | +5.0 points [+2.7, +7.5] (15 gained, 3 lost) |
+| family 200: hidden terms, of 112 | 80 | 79 | |
+| 205 laws: right / extrapolation | 154 / .0128 | 156 / .0152 | equal / equal |
+| 96 nearly linear laws: right | 65 | 60 | -4.0 points [-6.7, -1.8] (0 gained, 5 lost): BEHIND |
+| 96 nearly linear laws: extrapolation | .0472 | .0557 | -.008 [-.013, -.004]: BEHIND |
+Both limits between the steps are met (gain .027 against .013; hidden terms -1 against -3). The re-ranked values hold (.027 against .027 in error, +12 against +9 right). The harm on nearly linear laws is confirmed, a little larger than re-ranked (-5 against -4).
+
+## Result of step 1b (combined candidate, results/full_w_step1b.txt; 296 sets, 592 fits, no failure)
+Family: error .1770 -> .1499 (+.024 [+.018, +.032]), right 136 -> 147 (+4.6 points [+2.4, +7.0]; 14 gained, 3 lost), hidden terms 79 -> 79 of 112. Nearly linear laws: right 65 -> 60 (the same five lost, none gained), extrapolation .0472 -> .0557. Both limits met. The effect of w does not depend on the search version: under w = 1/2 the two versions agree on which answers are right in all 296 sets, under the present prior in 295 (810191).
+Law 764127 (true law scores higher, not found under w = 1/2) is missed by both versions.
+
+**Step 2, hosts (23 December, before the block is run):** three hosts instead of four, runner-8, -9, -10 with K = 0, 1, 2 of N = 3 (67, 67, 66 sets, together exactly 810,300-810,499), about 30 to 40 min, on the search version that wins its test: `FINAL=yes CAND=2 bash full_w.sh NAME K 3 final` (without CAND for a331ec8). The marks are unchanged. The report now refuses an incomplete final block, so it is graded once, with all 200 sets.

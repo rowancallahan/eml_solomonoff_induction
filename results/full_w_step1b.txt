@@ -1,0 +1,22 @@
+
+near: 96 sets
+| | now | w = 1/2 | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|
+| error | 0.0076 | 0.0077 | -0.000 | -0.000 to -0.000 | -0.000 to -0.000 | 0.00 | BEHIND |
+| extrapolation | 0.0472 | 0.0557 | -0.008 | -0.016 to -0.003 | -0.013 to -0.004 | 0.00 | BEHIND |
+| right | 65 | 60 | -4.0 | -8.3 to -0.7 | -6.7 to -1.8 | 0.00 | BEHIND |
+gained / lost right: 0 / 5; median time +2%
+
+dev: 200 sets
+| | now | w = 1/2 | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|
+| error | 0.1770 | 0.1499 | +0.024 | +0.016 to +0.037 | +0.018 to +0.032 | 1.00 | ahead by the amount |
+| extrapolation | 0.3285 | 0.2736 | +0.040 | +0.023 to +0.060 | +0.029 to +0.052 | 1.00 | ahead by the amount |
+| right | 136 | 147 | +4.6 | +1.2 to +8.4 | +2.4 to +7.0 | 0.82 | ahead, amount open |
+gained / lost right: 14 / 3; median time +5%
+hidden mild terms found 79 -> 79 of 112 | false symbolic per L set 0.030 -> 0.000, others 0.16 -> 0.11 | false linear per L set 0.04 -> 0.08
+  L: 100 sets, error 0.1704 -> 0.1318, right 79 -> 86
+  M: 90 sets, error 0.2000 -> 0.1825, right 47 -> 51
+  N: 10 sets, error 0.0365 -> 0.0365, right 10 -> 10
+  N < p: 89 sets, error 0.2593 -> 0.2220, right 59 -> 65
+  noise 1: 65 sets, error 0.4522 -> 0.3872, right 49 -> 53
