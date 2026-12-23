@@ -431,3 +431,15 @@ Step 2: `Peel.solve` keeps its candidate matrix and a scratch between calls and 
 Both are bit-identical on all 107 runs (67 sets). Paired time against step 1: step 2 0.99 (p > 200 0.96, N = 10,000 0.99, products 0.98, rest 1.00); step 3 on top 1.03 (1.01, 1.02, 0.97, 1.06). Under the 10 % rule both go; a spot check of four sets in a separate batch had suggested 15-20 %, which was batch noise.
 Rows: `results/speed/identity/rejected/`, `results/speed/identity/paired/steps123_*.jsonl`.
 At N = 10,000 the exact fits are 34-37 % of the time after step 1 (cProfile), of it the difference Jacobian 18-24 %; the memo of constant-free parts does not reach it, analytic derivatives would change round-off.
+
+### Step 4: the finiteness proof (b847b53) - accepted
+`model.finite` tests all cells of one depth at once (`boxes`: the interval rules of `box` on arrays) in place of one cell at a time. The verdict rule is unchanged and does not depend on the order of the cells: false at a failing cell at depth 12 per input, or at failing cell number f + 1 with 2 f + 3 > cap.
+Verdicts, old against new, on every tree of every scored state of the 67 sets (300 fits each; `tools_speed/finite_old_new.py`, rows `results/speed/identity/finite_old_new_verdicts.jsonl`): 37,244 trees, 0 verdicts differ at cap 2000 (33 not proven) and 0 at cap 100 (35 not proven).
+Time of those proofs: cap 2000: 9.5 s -> 2.4 s in total, of it N28 Breit-Wigner 9.0 -> 0.26 s; everywhere else the proof was already a few hundredths of a second and stays there (cap 100: .9 -> 2.2 s over all 67 sets: the array version costs about .03 s more per set where nothing needs splitting).
+Identity: 107 of 107 runs the same equation, lp difference 0, same number of fits. No measurable change of the run time outside N28 (under the 10 % rule this is the last step).
+Not changed: the cut to 100 cells per tree after the deadline (infer.py `Model.finite`). With the proof this cheap the cut may no longer be needed; lifting it changes answers (N28 seed 2), so it is the owner's call.
+
+### Total against a331ec8 (head = step 1 + step 4)
+Same equation and lp (difference exactly 0) and the same number of fits on all 107 runs of the 67 sets, at fixed steps.
+Time, paired (39 runs, step 1; step 4 adds nothing measurable outside N28): all 0.77 of the base (median of per-run ratios; median 67.2 -> 52.0 s, p90 168.5 -> 119.2 s); p > 200 0.75, N = 10,000 0.82, products 0.70, rest 0.82.
+Where the rest of the time is (after step 1): `Peel.solve` still 50-75 %: one pass over the candidate matrix (candidates x up to 1000 rows) per chosen term for its Gram column, and 5 set-up passes per call; at N = 10,000 the exact fits 34-37 %, of it the difference Jacobian 18-24 %. Neither can be cut further without changing round-off (tried: LU inverse - fails identity) or without gain (tried: buffers, skipped passes, memo of constant-free parts - identical, 0-4 %).
