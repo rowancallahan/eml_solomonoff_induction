@@ -389,3 +389,56 @@ Only the folds of the 64 new sets where our fit chose lognormal, refitted with n
 ## All real runs in one file
 
 results/real_runs.csv (`real_csv.py`): 113 sets, 5 folds, 16 methods, 9,040 rows, measured and simulated marked; columns explained at the top of real_csv.py. Made again after every new batch. Our equations are evaluated from their text and give the stored predictions to 1e-6 relative.
+
+### Result (139 fits, all finished)
+
+139 folds refitted, 31 sets
+
+| error | as now | normal noise in those folds | Operon | PySR | gain of normal | 80% | 95% |
+|---|---|---|---|---|---|---|---|
+| squared | 0.611 | 0.541 | 0.546 | 0.555 | +0.066 | +0.028 to +0.117 | +0.009 to +0.152 |
+| absolute | 0.673 | 0.665 | 0.685 | 0.696 | +0.003 | -0.015 to +0.035 | -0.023 to +0.061 |
+
+largest row's share of a fold's squared error, median (90% point): lognormal 21% (57%), normal 19% (55%); that row predicted too high in 19% of the lognormal folds
+folds that lose more than .01 to Operon: 66 of 139; one row makes at least half of the loss in 36, and there the prediction is too high in 8; share of the worst row, median 53%; folds where removing one row turns the loss into none: 9
+
+| set | folds | squared: now | normal | Operon | absolute: now | normal | Operon |
+|---|---|---|---|---|---|---|---|
+| analcatdata_chlamydia | 5 | 1.05 | 0.117 | 0.123 | 0.999 | 0.387 | 0.365 |
+| SGEMM_GPU_kernel_performance | 5 | 0.584 | 0.101 | 0.112 | 0.518 | 0.403 | 0.432 |
+| ASP-POTASSCO-regression | 5 | 1.42 | 0.737 | 0.804 | 0.969 | 0.912 | 0.966 |
+| baseball-pitcher | 5 | 0.68 | 0.427 | 0.497 | 0.605 | 0.52 | 0.57 |
+| Lisbon-House-Prices | 5 | 0.504 | 0.265 | 156 | 0.443 | 0.446 | 1.73 |
+| 1000-Cameras-Dataset | 5 | 0.738 | 0.523 | 0.505 | 0.905 | 0.973 | 0.982 |
+| diamonds | 5 | 0.191 | 0.0726 | 0.0844 | 0.192 | 0.185 | 0.188 |
+| compare_ac_us_air_conditioners_heat_pumps_2026 | 5 | 0.349 | 0.238 | 0.273 | 0.499 | 0.525 | 0.516 |
+| SoilKsatDB | 5 | 0.828 | 0.734 | 552 | 0.702 | 0.75 | 2.02 |
+| Riga-real-estate-dataset | 5 | 0.25 | 0.188 | 0.19 | 0.308 | 0.299 | 0.298 |
+| munich-rent-index-1999 | 5 | 0.511 | 0.483 | 0.496 | 0.699 | 0.69 | 0.7 |
+| Diabetes(scikit-learn) | 1 | 0.576 | 0.549 | 0.553 | 0.738 | 0.722 | 0.724 |
+| boston | 2 | 0.208 | 0.189 | 0.201 | 0.409 | 0.407 | 0.411 |
+| Allstate_Claims_Severity | 5 | 0.636 | 0.617 | 0.674 | 0.755 | 0.794 | 0.821 |
+| fps_benchmark | 5 | 0.736 | 0.719 | 0.728 | 0.842 | 0.832 | 0.841 |
+| baskball | 2 | 0.718 | 0.703 | 0.625 | 0.84 | 0.84 | 0.797 |
+| employee_salaries | 5 | 0.663 | 0.649 | 0.65 | 0.723 | 0.731 | 0.733 |
+| auto93 | 5 | 0.404 | 0.391 | 0.541 | 0.56 | 0.575 | 0.701 |
+| basildon-house-prices-2025 | 5 | 0.366 | 0.354 | 0.364 | 0.578 | 0.579 | 0.581 |
+| fishcatch | 1 | 0.061 | 0.0584 | 0.0337 | 0.143 | 0.142 | 0.13 |
+| quake | 5 | 1 | 1 | 0.996 | 1.06 | 1.06 | 1.05 |
+| baseball-hitter | 5 | 1.32e+04 | 2.43e+04 | 0.378 | 10.1 | 13.6 | 0.547 |
+| cholesterol | 4 | 1 | 1 | 1.12 | 0.998 | 1 | 1.04 |
+| humans_numeric | 5 | 1.26 | 1 | 5.32 | 1.04 | 1.2 | 1.66 |
+| yprop_4_1 | 5 | 0.972 | 0.972 | 0.983 | 1.04 | 1.05 | 1.06 |
+| Minneapolis-Air-Quality-Survey | 5 | 0.989 | 1.37 | 1.29 | 0.881 | 1.4 | 1.38 |
+| ucs_scm_mt | 4 | 0.0835 | 0.136 | 0.115 | 0.283 | 0.35 | 0.338 |
+| video_transcoding | 5 | 0.0941 | 0.156 | 0.0895 | 0.283 | 0.404 | 0.342 |
+| avocado_sales | 5 | 0.424 | 0.518 | 0.52 | 0.612 | 0.661 | 0.696 |
+| bengaluru_real_estate_price | 5 | 0.67 | 0.887 | 20.2 | 0.613 | 0.725 | 0.888 |
+| CSM | 5 | 0.71 | 1.31 | 0.396 | 0.749 | 0.765 | 0.657 |
+
+- **Mark met: choosing the noise by evidence costs squared error on these sets.** .611 -> .541 with normal noise (+.066, 80% +.028 to +.117, 95% +.009 to +.152); better by more than .01 on 19 of 31 sets, worse on 6.
+- It rests partly on few sets: without the largest gain (chlamydia) +.042 (80% +.012 to +.075), without the two largest (and SGEMM) +.028 (+.001 to +.055), without three +.019 (-.007 to +.044).
+- Absolute error: no clear difference (+.003, 80% -.015 to +.035).
+- With normal noise we are level with Operon on these sets (+.006, 80% -.042 to +.049). On all 64 with normal noise throughout: .557, against Operon +.011 (80% -.016 to +.036), boosting -.008, TabPFN -.094: this removes the deficit to Operon, not the one to TabPFN.
+- One row: the largest row makes 21% of a fold's squared error (median), with normal noise 19%, so the choice of noise does not change that. It is not exp blowing up: the largest row is predicted too LOW in 81% of the lognormal folds. The exception is baseball-hitter (one row far too high, with normal noise too).
+- Limits: the group was formed after the comparison; the refits ran on another host whose factor fell from 1.81 to 1.40, so late refits got up to 29% more work than planned, which favours normal noise. A lead, not a reason to change the rule; that needs fresh sets.

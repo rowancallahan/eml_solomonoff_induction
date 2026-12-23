@@ -3969,6 +3969,11 @@ wheat_quality,measured,older,0,unclear,0,218,9,4,tabpfn,1,ok,4.5538491,1.7650178
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,2,ours,1,ok,375263.19,284.87403,0.923612,0.970474,15,lognormal,exp(5.351347844 + 7.321851324e-07 * (x3 * x10) + -0.0002816550836 * (x4 * x6))
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,3,ours,1,ok,431263.98,262.67693,0.772385,0.952545,12,lognormal,170.5296066 + 0.2589468921 * ((1.065526701 + cos((0.03330794187 * x11))) * x3)
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,4,ours,1,ok,532243.06,342.04424,0.775879,0.866454,10,lognormal,214.6466104 + 4.675405075e-07 * (((x6 - x10))**2 * x3)
+1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,0,ours_normal_noise,0,ok,196645.69,251.09384,0.278054,0.798696,25,normal,"mul(mul(add(exp(sin(c*x11)), c*cos(c*x3)), sq(x10)), x3) + x5"
+1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,1,ours_normal_noise,0,ok,269888.31,299.5571,0.498633,1.07919,23,normal,"mul(mul((c + add(cos(c*x3), c*x11)), sq(x10)), x3) + x5"
+1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,2,ours_normal_noise,0,ok,407370,323.14105,1.00263,1.10084,29,normal,"exp: cos(c*x10) + mul(x2, x6) + sq(x4) + sqrt(x3) + x3"
+1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,3,ours_normal_noise,0,ok,205886.71,286.5487,0.368739,1.03911,33,normal,"mul(mul(mul(add(c*exp(c*x3), sin(c*x11)), x4), x3), sq(x10)) + sin(c*x11) + x3"
+1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,4,ours_normal_noise,0,ok,437792.68,353.60353,0.638194,0.895736,32,normal,exp: cos(c*x3) + sin(c*x11) + sin(c*x10) + sqrt(x3) + x5
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,0,pysr,0,ok,221129.43,251.22768,0.312674,0.799122,8,,sqrt(x3 * sqrt(sqrt(exp(sqrt(x10)))))
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,1,pysr,0,ok,265891.66,320.73661,0.491249,1.1555,12,,square((x4 * square(square(cos(sqrt(x11)) + 0.42196044))) + 18.837366)
 1000-Cameras-Dataset,measured,added,0,unclear,0,1036,11,2,pysr,0,ok,311214.06,319.01125,0.765972,1.08677,13,,((square(x10) * (cos(sqrt(x11)) * 0.00020508886)) * x4) - -384.16013
@@ -4129,6 +4134,11 @@ ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,1,ours,1,ok,102740.4
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,2,ours,1,ok,113866.9,192.29513,1.72236,1.00424,35,lognormal,0.06693137572 + 0.006603522614 * (exp(x7) * (((((((x15 * x4) + (1.47054408 * log(x8))) + (-11.83694431 * (x109 * x129))) + (-4.411270109 * (x34 / x11))) + (5.242243706 * (x114 * x63))))**2)**2)
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,3,ours,1,ok,95848.401,202.94289,1.48388,1.03207,20,lognormal,0.04609426051 + 0.002331694435 * ((((-140.3835151 * (x15 * x3)) + sqrt(x14)) + (-20.07806457 * sin((0.784404483 * x84)))))**2
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,4,ours,1,ok,70942.667,170.64616,1.06692,0.885071,35,lognormal,0.1609888491 + 0.002104526702 * (((((((log(x29) + (0.3776313892 * (x109 * x131))) + (-21.41851863 * (x15 * x3))) + (2.70035809 * cos(x84))) + log(x35)) + (-8.509550542 * exp((-0.06032772035 * x15)))))**2)**2
+ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,0,ours_normal_noise,0,ok,39264.787,163.11179,0.588655,0.864416,37,normal,"cos(c*x88) + ln(x14) + mul(x109, x131) + mul(x15, x4) + sin(c*x1) + sq(x54)"
+ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,1,ours_normal_noise,0,ok,52123.512,182.94871,0.822524,1.01043,39,normal,"cos(c*x88) + div(x114, x104) + div(x42, x110) + ln(x8) + mul(x15, x4) + x37 + x54"
+ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,2,ours_normal_noise,0,ok,53616.154,185.43246,0.811003,0.968396,37,normal,"cos(c*x132) + ln(x14) + mul(x2, x7) + mul(x15, x4) + x120 + x37 + x7"
+ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,3,ours_normal_noise,0,ok,44722.754,162.25022,0.692377,0.82513,42,normal,"mul(cube(x40), mul(x1, x10)) + mul(mul(ln(x10), mul(x4, x31)), sqrt(x131)) + mul(x40, x54) + mul(x63, x87) + x35 + x10"
+ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,4,ours_normal_noise,0,ok,51522.686,173.12608,0.774857,0.897934,44,normal,"div(div(add(cos(x88), c*sqrt(x131)), x129), x59) + mul(exp(c*x4), mul(mul(x24, x31), x131)) + x2 + x35 + x36 + x7"
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,0,pysr,0,ok,52364.203,175.60866,0.785041,0.930643,12,,(sqrt(x29) / exp(x7)) + square(exp(exp(x7 - x122)))
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,1,pysr,0,ok,59027.203,211.29618,0.931466,1.16699,5,,sqrt(x28) - -143.53445
 ASP-POTASSCO-regression,measured,added,0,unclear,1,1500,142,2,pysr,0,ok,56519.361,205.52202,0.854917,1.07331,10,,(cos(4.086057 / (0.7088868 - x15)) - x37) * 322.5364
@@ -4209,6 +4219,11 @@ Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,1,ours,1,ok,4663792,1
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,2,ours,1,ok,4490112.8,1360.8591,0.56126,0.741565,66,lognormal,1499.992189 + 5356.159543 * (x2**2 * x97) + 678.2976548 * x2 + -631.9678838 * x103 + -284.8525942 * x15 + 432.199421 * x18 + 726.0587652 * x184 + 1570.820218 * x190 + 704.8727904 * x24 + 748.1489251 * x25 + 696.0499267 * x26 + 616.3917273 * x47 + 674.0303025 * x55 + 741.7413483 * x64 + 3744.60216 * x67 + 1082.135085 * x98
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,3,ours,1,ok,6559276.2,1558.4512,0.688225,0.772684,34,lognormal,exp(7.583413633 + 1.218970387 * (x2 * x98) + -0.3847053804 * x103 + -0.3155561525 * x15 + 0.3139851382 * x16 + 0.2503407925 * x19 + 0.3314043149 * x24 + 0.3928881201 * x39)
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,4,ours,1,ok,4642317.4,1326.4212,0.523972,0.726051,48,lognormal,1180.179504 + 2825.266072 * (x2 * x97) + -271.9796054 * x15 + 476.6480473 * x16 + 506.1475083 * x19 + 1752.86703 * x188 + 1078.824346 * x24 + 1083.14327 * x38 + 681.5344137 * x64 + 4040.127484 * x67 + 868.841975 * x96 + 977.8414896 * x100
+Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,0,ours_normal_noise,0,ok,9600761.9,1733.8629,0.731279,0.857284,69,normal,"mul(x110, x189) + mul(x6, x90) + x2 + x121 + x16 + x18 + x19 + x184 + x24 + x233 + x64 + x67 + x90 + x93 + x94 + x99"
+Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,1,ours_normal_noise,0,ok,4605539.2,1290.0484,0.519966,0.776814,91,normal,"mul(cube(x7), mul(x196, x51)) + mul(cube(x7), mul(x26, x98)) + mul(cube(x7), mul(x283, x55)) + mul(cube(x7), x212) + x2 + x103 + x120 + x18 + x19 + x190 + x23 + x24 + x237 + x279 + x64 + x67 + x97 + x98"
+Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,2,ours_normal_noise,0,ok,4133402.5,1430.7496,0.516671,0.77965,61,normal,"mul(add(add(mul(x191, x41), mul(x232, x49)), c*x2), x97) + x2 + x103 + x16 + x18 + x19 + x190 + x211 + x24 + x64 + x67 + x98"
+Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,3,ours_normal_noise,0,ok,6697047,1542.0995,0.70268,0.764577,65,normal,"mul(cube(x2), mul(add(x37, x94), x49)) + mul(cube(x2), x98) + mul(x120, x54) + mul(x130, x63) + mul(x134, x276) + x103 + x15 + x237 + x238 + x27 + x67 + x97"
+Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,4,ours_normal_noise,0,ok,4796719.4,1435.1388,0.541399,0.78556,69,normal,"mul(mul(add(add(mul(x189, x41), mul(x231, x49)), c*add(x119, x7)), x2), x96) + x2 + x102 + x129 + x135 + x18 + x210 + x24 + x235 + x47 + x64 + x67 + x97"
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,0,pysr,0,ok,11489398,2035.826,0.875134,1.00659,6,,(exp(x67) + x93) * 2689.2659
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,1,pysr,0,ok,6920418.5,1525.2212,0.781316,0.918425,4,,exp(x98 + 7.6740828)
 Allstate_Claims_Severity,measured,added,0,dense,0,1500,294,2,pysr,0,ok,6178922.8,1744.0304,0.772359,0.950364,4,,exp(x98 + 7.6713805)
@@ -4369,6 +4384,11 @@ CSM,measured,added,0,unclear,0,187,12,1,ours,1,ok,1.4395376e+16,58453796,0.86315
 CSM,measured,added,0,unclear,0,187,12,2,ours,1,ok,2.2672538e+15,32520015,0.563826,0.784391,10,lognormal,-114776.8522 + 0.2534507101 * x4 + 13726.94629 * x5
 CSM,measured,added,0,unclear,0,187,12,3,ours,1,ok,2.7740465e+15,33597082,0.402537,0.626127,6,lognormal,exp(14.89332389 + 0.0009787870005 * x5)
 CSM,measured,added,0,unclear,0,187,12,4,ours,1,ok,5.7485867e+15,48706996,0.715545,0.871592,14,lognormal,-29296558.94 + 0.1429822956 * x4 + 14112.76362 * x5 + 29213651.23 * x6
+CSM,measured,added,0,unclear,0,187,12,0,ours_normal_noise,0,ok,6.6167044e+15,50580439,0.764037,0.692526,30,normal,"exp: cube(x5) + div(x6, x3) + sin(x10) + x2 + x12 + x8"
+CSM,measured,added,0,unclear,0,187,12,1,ours_normal_noise,0,ok,4.371226e+15,38824259,0.262102,0.52405,15,normal,exp: sq(x5) + x2 + x12
+CSM,measured,added,0,unclear,0,187,12,2,ours_normal_noise,0,ok,1.8294461e+15,32085219,0.454951,0.773904,10,normal,exp: x2 + x5
+CSM,measured,added,0,unclear,0,187,12,3,ours_normal_noise,0,ok,5.0842393e+15,45675751,0.737765,0.851229,21,normal,"exp: mul(sq(x5), x2) + mul(sq(x6), x3) + sin(x6)"
+CSM,measured,added,0,unclear,0,187,12,4,ours_normal_noise,0,ok,4.0932494e+16,61670463,5.095,1.10357,18,normal,"exp: sq(mul(x11, x6)) + sq(x5) + x2"
 CSM,measured,added,0,unclear,0,187,12,0,pysr,0,ok,3.8642273e+15,42787370,0.446206,0.585827,16,,square((-1.8641815e6 / ((x5 + -5057.661) / (x2 - sin(sqrt(x12))))) + sqrt(x12))
 CSM,measured,added,0,unclear,0,187,12,1,pysr,0,ok,4.7919557e+15,40009596,0.287329,0.540049,9,,square(x12 + (x2 * square(x5))) * 1.5361357e-8
 CSM,measured,added,0,unclear,0,187,12,2,pysr,0,ok,2.4192074e+15,36669922,0.601614,0.884488,23,,(square((square(x5) * (x2 - sin(sqrt(x12)))) + x12) * 1.5276235e-8) - (x8 / (sin(x9) / square(square(sin(x2)))))
@@ -4449,6 +4469,7 @@ Diabetes(scikit-learn),measured,added,0,dense,0,442,10,1,ours,1,ok,3705.9984,51.
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,2,ours,1,ok,3242.5415,48.194802,0.494223,0.707919,13,normal,152.1403775 + 583.4289122 * x3 + 303.1194339 * x4 + 501.3726323 * x9
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,3,ours,1,ok,3423.5554,47.682603,0.621816,0.746897,7,normal,155.2887782 + 655.130798 * (x3 + x9)
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,4,ours,1,ok,2577.2003,42.321378,0.527297,0.717173,7,normal,153.7535631 + 658.061095 * (x3 + x9)
+Diabetes(scikit-learn),measured,added,0,dense,0,442,10,0,ours_normal_noise,0,ok,3538.7041,47.258365,0.488926,0.65904,14,normal,exp: x3 + x4 + x9
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,0,pysr,0,ok,5038.1879,55.762089,0.696103,0.777629,5,,(x9 * 908.52594) + 146.36046
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,1,pysr,0,ok,4662.7708,55.679696,0.799798,0.853659,5,,(x3 * 991.1397) + 150.95734
 Diabetes(scikit-learn),measured,added,0,dense,0,442,10,2,pysr,0,ok,3959.9029,54.004497,0.603563,0.793256,5,,(x3 * 912.6519) + 153.15546
@@ -4849,6 +4870,11 @@ Lisbon-House-Prices,measured,added,0,unclear,0,246,19,1,ours,1,ok,1.7689547e+11,
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,2,ours,1,ok,2.3379984e+10,107479.15,0.194614,0.409502,20,lognormal,5569.901003 * x2**3 + 1.040513725 * (x3 * x8) + 397936.1753 * x19 + 174834.6312 * x10
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,3,ours,1,ok,4.2617288e+10,108583.48,0.259908,0.353126,25,lognormal,-120357.9979 * x11 + 328485.5786 * x18 + 4143.871556 * x3 + 23.01985581 * x8 + -133751.6926 * x9 + 74719.50631 * x10
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,4,ours,1,ok,1.7733171e+11,133421.15,1.69429,0.592231,29,lognormal,138584.4014 + 0.09067925661 * (sqrt(x3**3) * x8) + -92198.35894 * x11 + 356720.7737 * x18 + -81999.33824 * x9 + 110790.1844 * x10
+Lisbon-House-Prices,measured,added,0,unclear,0,246,19,0,ours_normal_noise,0,ok,5.1220206e+10,136674.45,0.359609,0.459667,31,normal,"mul(cube(x3), x14) + mul(exp(x2), (c + x1)) + mul(x3, x8) + x12 + x10"
+Lisbon-House-Prices,measured,added,0,unclear,0,246,19,1,ours_normal_noise,0,ok,1.0028826e+11,154678.36,0.276345,0.489514,24,normal,exp: ln(x4) + sq(x2) + x1 + x5 + x8
+Lisbon-House-Prices,measured,added,0,unclear,0,246,19,2,ours_normal_noise,0,ok,1.8874574e+10,104971,0.157111,0.399945,36,normal,"exp(x2) + mul(add(cos(mul(x3, x8)), x13), exp(x2)) + mul(x3, x8) + x16 + x19 + x10"
+Lisbon-House-Prices,measured,added,0,unclear,0,246,19,3,ours_normal_noise,0,ok,3.6271394e+10,114418.65,0.221207,0.372103,23,normal,"exp: div(x4, x8) + exp(c*x3) + x9 + x10"
+Lisbon-House-Prices,measured,added,0,unclear,0,246,19,4,ours_normal_noise,0,ok,3.0087494e+10,116722.37,0.287467,0.518108,28,normal,exp: ln(x4) + sq(x2) + x1 + x14 + x5 + x8
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,0,pysr,0,ok,2.947371e+10,110537.53,0.20693,0.371763,15,,(x4 * x8) / ((cos(cos(x9)) / exp(x10)) + (x16 + cos(x14)))
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,1,pysr,0,ok,1.0501973e+11,171789.65,0.289382,0.543667,13,,(((2.1156685 - (x1 - (x2 * 1.3393564))) * 676.1149) + x8) * x3
 Lisbon-House-Prices,measured,added,0,unclear,0,246,19,2,pysr,0,ok,2.259111e+10,112241.74,0.188047,0.427647,21,,((x19 + ((x14 + (x10 - x9)) * 0.4589906)) + 1.3182272) * (x3 * (x8 - (exp(x2) / cos(x3))))
@@ -4929,6 +4955,11 @@ Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,1,ours,1,ok,1401.4
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,2,ours,1,ok,152.14086,3.9772429,0.883154,0.808856,39,lognormal,4.583596794 + 3.470260531 * cos((-9.403719575e-06 * x3)) + -5.83385992 * cos((1.969871483e-06 * x3)) + -1.306531714 * (1 / x3) + 5.82652215 * sin((3.35341502e-06 * x3)) + -0.7894071856 * x5 + 18.0095438 * x6
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,3,ours,1,ok,76.173555,3.281709,0.771177,0.780001,21,lognormal,1.844293657 + 3.016597827 * (((-0.4273003604 + cos((-4.700791415e-06 * x3))))**2)**2 + -0.9148082286 * x5 + 9.751321342 * x6
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,4,ours,1,ok,473.15423,5.6954926,0.984313,0.863119,30,lognormal,5.800852517 + -1.572555351 * (1 / x3) + 39.02519919 * (x11 * x6) + 4.907488554 * sin(((5.180259599e-06 * 0.5495535105) * ((-827543.8726 * cos((1.897328824e-06 * x3))) + x3)))
+Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,0,ours_normal_noise,0,ok,2331.7308,9.3250152,1,1.36097,1,normal,
+Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,1,ours_normal_noise,0,ok,1867.7128,10.283991,1.35757,1.24028,30,normal,"mul(mul(x11, x6), x1) + mul(mul(x11, x6), x2) + mul(x11, x6) + sin(c*x3)"
+Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,2,ours_normal_noise,0,ok,722.40896,7.9093024,4.19347,1.60852,15,normal,"exp: cos(c*x1) + mul(x11, x6)"
+Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,3,ours_normal_noise,0,ok,656.15341,7.4415443,6.64286,1.76872,12,normal,"exp: mul(x11, x6) + x2"
+Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,4,ours_normal_noise,0,ok,541.88371,8.3976067,1.12729,1.27261,11,normal,"exp: mul(cos(c*x1), x6)"
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,0,pysr,0,ok,2308.5545,8.2584157,0.99006,1.2053,7,,exp(exp(square(sin(-36.757973 - x3))))
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,1,pysr,0,ok,1410.5538,8.8314379,1.02528,1.0651,17,,exp((exp(x6) + x11) - (sin(-1.6488271 / exp((0.42856932 - x6) * x2)) - x6))
 Minneapolis-Air-Quality-Survey,measured,added,0,nls,1,1500,12,2,pysr,0,ok,1474.9884,8.7138572,8.56207,1.77215,9,,exp(exp((x6 - 0.1520289) - cos(square(x2))))
@@ -5169,6 +5200,11 @@ Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,1,ours,1,ok,1.329807
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,2,ours,1,ok,9.0397805e+08,13343.671,0.179272,0.272499,20,lognormal,482.0234404 * (((((x19 + x29) + (1.994354981 * cos(x33))) + x24) * x1) * x7) + 6.37860991 * x1
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,3,ours,1,ok,1.0716838e+09,14420.548,0.207622,0.279835,24,lognormal,84.63490531 + 912.4069051 * exp((0.3472617992 * (((((x20 + x25) + x30) + (3.177898888 * log(x1))) + (-16.086665 * x6)) - exp(x34))))
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,4,ours,1,ok,1.1620071e+09,16140.313,0.190929,0.315447,20,lognormal,82.83342595 + 376.1263743 * ((((exp(x7) + (-0.9904312654 * x6)) / cos(x25)) * x1) / (cos(x20) + x34))
+Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,0,ours_normal_noise,0,ok,9.7047768e+08,14217.679,0.151332,0.25881,40,normal,exp: cos(x3) + ln(x1) + x20 + x21 + x25 + x30 + x34 + x35 + x6
+Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,1,ours_normal_noise,0,ok,1.2927922e+09,17474.468,0.214882,0.334822,37,normal,"exp: ln(x1) + mul(x14, x25) + x20 + x25 + x30 + x34 + x35 + x6"
+Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,2,ours_normal_noise,0,ok,8.8379689e+08,14561.556,0.17527,0.29737,41,normal,"mul(mul(add(c*exp(c*x34), sub(sub(add(add(x19, x24), c*cos(c*x3)), x33), cos(add(add(mul(x19, x10), c*cos(c*x1)), x29)))), x1), x7)"
+Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,3,ours_normal_noise,0,ok,9.1617333e+08,14147.348,0.177494,0.274533,35,normal,"exp: cos(x3) + ln(x1) + sin(mul(x20, x3)) + x20 + x25 + x30 + x6"
+Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,4,ours_normal_noise,0,ok,1.3231909e+09,17002.387,0.217413,0.332296,38,normal,exp: cos(x3) + exp(c*x1) + x13 + x20 + x25 + x30 + x34 + x6
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,0,pysr,0,ok,1.3836704e+09,17523.172,0.215763,0.318981,10,,((x7 * x1) * (-2.5895658 - x30)) * -485.1507
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,1,pysr,0,ok,1.5014726e+09,20027.581,0.249567,0.383742,9,,(x30 + 2.9371438) * (x1 * (x7 * 438.88904))
 Riga-real-estate-dataset,measured,added,0,unclear,0,1500,35,2,pysr,0,ok,1.1184858e+09,18855.583,0.221812,0.385061,9,,(x29 + 2.7706041) * ((x1 * x7) / 0.0021480208)
@@ -5329,6 +5365,11 @@ SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,1,ours,1,ok,44993
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,2,ours,1,ok,44241.254,76.500766,0.664568,0.536759,62,lognormal,44.78870831 + 0.01225559733 * ((((((-0.0001056984116 * (x1 * x2)) + ((x1 / x5) - (1.662605176 + ((-1.852532456 * cos((0.09963395305 * x2))) + x4)))) + (0.005454558247 * (x2 * x4))) * x2**2) / (((0.0003324416987 * (x1 * x2)) + x4))**2) * x1) + -7.672176956 * x11 + -15.45095723 * x13 + 0.4895735597 * x3 + 3.636522383 * x5
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,3,ours,1,ok,55307.554,82.182242,0.434273,0.497195,72,lognormal,211.8504777 + -88.981192 * ((log((-0.05874359062 * (-17.93789709 + ((0.00499134159 * x4**2) + ((((x1 / x5) + (5.123471555 * (x4 / x1))) + (-49.07879832 * (x4 / x2))) - (x4 / x5)))))) / ((-0.01313993501 * (x1 * x13)) + x4)) * x2) + -0.4804047316 * x1 + -1.00911523 * x2 + -7.880254871 * x11 + -9.833363611 * x13 + 0.5689263485 * x3 + 2.88725293 * x5
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,4,ours,1,ok,51906.759,82.558231,0.261472,0.3948,71,lognormal,87.28809494 + 0.01769203848 * (x2**2 / log(x1)) + 0.03274847589 * ((((((((x2 / (x5 - sin(x3))) + (4.522267279 * (x4 / x2))) + (0.4769449722 * (x4 - x11))) + (-1.697572263 * (x4 / x5))) + (-5.589485255e-05 * x1**2)))**2 / x4**2) * x1**2) + -1.742342022 * x1 + -1.316902575 * x2 + -15.09279859 * x13 + 2.47229406 * x4 + 1.688277589 * x5
+SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,0,ours_normal_noise,0,ok,11872.924,62.84691,0.153701,0.443664,38,normal,"sq(exp(c*add(add(add(add(add(div(x4, x1), c*add(x13, x14)), c*exp(c*x5)), div(x5, x2)), c*div(x8, x4)), c*x3)))"
+SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,1,ours_normal_noise,0,ok,11723.272,60.306655,0.0721562,0.366526,72,normal,"exp(sq(c*add(add(add(add(add(x13, x14), c*sin(c*add(add(add(add(add(div(x1, x5), c*div(x1, x4)), c*mul(x13, x5)), c*cos(x2)), c*mul(x13, x14)), c*x14))), c*exp(c*x5)), c*add(c*x8, x3)), c*div(x4, x2)))) + x1"
+SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,2,ours_normal_noise,0,ok,12478.159,71.033264,0.18744,0.498397,67,normal,"mul(exp(c*add(add(add(add(add(x13, x14), c*sin(c*x2)), c*x3), c*mul(add(add(add(add(c*mul(x13, x14), x14), c*div(x4, x1)), c*mul(x3, x10)), c*div(x13, x5)), x8)), c*mul(x4, x5))), x1) + x1 + x14"
+SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,3,ours_normal_noise,0,ok,13448.022,66.593237,0.105593,0.402883,90,normal,"exp(c*add(add(add(add(add(add(x13, x14), c*x3), c*mul(x4, x5)), c*x1), c*sin(add(add(add(add(c*x10, x1), x2), c*mul(x4, x5)), c*add(add(add(add(add(mul(x8, x10), c*add(x13, x14)), c*mul(x13, x14)), c*sqrt(x2)), c*mul(x2, x8)), c*cos(x8))))), c*cos(c*x2))) + x1 + x2"
+SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,4,ours_normal_noise,0,ok,14554.379,71.329925,0.0733154,0.341105,92,normal,"inv(exp(c*add(add(add(add(add(add(x4, x5), c*add(x13, x14)), c*add(x3, x8)), c*sin(c*x2)), c*div(x10, x8)), c*sin(c*add(add(add(add(add(div(x1, x4), div(x1, x5)), c*x8), c*x9), c*x2), c*cos(c*x2)))))) + x1 + x2 + x13 + x14 + x8 + x10"
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,0,pysr,0,ok,20770.764,88.074018,0.268887,0.621754,20,,sqrt(x3) * (((x2 / x5) + -1.4387952) / (((x4 - (sqrt(x8) * x14)) - x13) / x1))
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,1,pysr,0,ok,15941.671,80.309449,0.0981203,0.488097,22,,((x2 - x5) / ((x4 - exp(x13)) - log(x8))) * ((-14.234794 + x1) / ((x5 / log(x3)) - x14))
 SGEMM_GPU_kernel_performance,measured,added,0,sparse,0,1500,14,2,pysr,0,ok,20033.164,88.255997,0.300927,0.619238,22,,(x1 / (square(x4 + (x14 + (x13 + -11.379506))) + ((x5 + x5) + (x3 * -0.3896742)))) * x2
@@ -5409,6 +5450,11 @@ SoilKsatDB,measured,added,0,sparse,1,1500,9,1,ours,1,ok,317191.86,303.40597,0.70
 SoilKsatDB,measured,added,0,sparse,1,1500,9,2,ours,1,ok,357052.95,273.98259,0.792799,0.701383,34,lognormal,exp(8.017186541 + -0.0009859892313 * (x2 * x6) + -0.001170322023 * (x6 * x8) + -0.01262285937 * x3 + 0.009197305875 * x4 + -3.062852254 * x5 + 0.03121540778 * x8)
 SoilKsatDB,measured,added,0,sparse,1,1500,9,3,ours,1,ok,368229.47,291.3688,0.80224,0.719333,36,lognormal,exp(7.25268754 + -0.0009507862698 * (x2 * x6) + 0.0001366075952 * (x4 * x8) + -0.0009298236953 * (x6 * x8) + -2.203611735 * x5 + 0.02566229146 * x8 + -0.01562565082 * x9)
 SoilKsatDB,measured,added,0,sparse,1,1500,9,4,ours,1,ok,243639.22,259.96655,0.714121,0.61663,30,lognormal,exp(7.208998114 + -0.0002559650909 * (x4 * x6) + -0.001078946188 * (x6 * x8) + -0.02044153125 * x2 + -2.461571531 * x5 + 0.03667578089 * x8)
+SoilKsatDB,measured,added,0,sparse,1,1500,9,0,ours_normal_noise,0,ok,901261.09,380.75125,0.972594,0.78201,33,normal,exp: cos(x1) + cos(x2) + sin(x1) + x2 + x4 + x5 + x8
+SoilKsatDB,measured,added,0,sparse,1,1500,9,1,ours_normal_noise,0,ok,237808.84,316.33969,0.527814,0.723594,22,normal,"exp(c*x8) + mul(cube(x8), sin(c*x1)) + x5"
+SoilKsatDB,measured,added,0,sparse,1,1500,9,2,ours_normal_noise,0,ok,360481.25,334.36749,0.800411,0.855966,32,normal,"sq(add(c*sin(x1), sub(add(exp(c*x8), c*sq(x2)), sq(mul(add(c*sin(add(cos(x7), x2)), x5), x2)))))"
+SoilKsatDB,measured,added,0,sparse,1,1500,9,3,ours_normal_noise,0,ok,258095.02,310.12515,0.562296,0.765639,22,normal,"exp(add(add(c*sin(x1), c*x8), c*sin(x2))) + x5"
+SoilKsatDB,measured,added,0,sparse,1,1500,9,4,ours_normal_noise,0,ok,170984.44,263.30519,0.501166,0.62455,28,normal,"sq(sq(mul((c + sub(add(add(c*x8, sin(c*x1)), c*cos(c*x8)), exp(x5))), x2)))"
 SoilKsatDB,measured,added,0,sparse,1,1500,9,0,pysr,0,ok,853909.94,409.46417,0.921495,0.840982,4,,exp(x8 * 0.07011)
 SoilKsatDB,measured,added,0,sparse,1,1500,9,1,pysr,0,ok,301790.17,359.3318,0.669819,0.821934,4,,exp(x8 / 14.244056)
 SoilKsatDB,measured,added,0,sparse,1,1500,9,2,pysr,0,ok,339544.39,300.29717,0.753923,0.768748,4,,exp(x8 * 0.07026845)
@@ -5729,6 +5775,11 @@ analcatdata_chlamydia,measured,added,0,unclear,0,100,14,1,ours,1,ok,31140385,337
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,2,ours,1,ok,1.5973045e+08,6195.3681,1.11926,1.0253,6,lognormal,1138.117695 + -955.0722713 * x10
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,3,ours,1,ok,6071064.7,1335.5191,0.529558,0.780937,22,lognormal,146.2078558 + 3519.459431 * x1 + 3586.220036 * x2 + 1209.071213 * x12 + 626.0963102 * x14 + -137.470107 * x9
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,4,ours,1,ok,2.8663878e+08,5744.3583,1.06993,1.00357,6,lognormal,723.7107402 + -704.3221167 * x9
+analcatdata_chlamydia,measured,added,0,unclear,0,100,14,0,ours_normal_noise,0,ok,803955.39,508.28625,0.065956,0.54787,34,normal,exp: x1 + x2 + x12 + x13 + x14 + x3 + x4 + x10
+analcatdata_chlamydia,measured,added,0,unclear,0,100,14,1,ours_normal_noise,0,ok,11090442,1436.2707,0.36696,0.454121,30,normal,exp: x1 + x2 + x12 + x13 + x14 + x3 + x10
+analcatdata_chlamydia,measured,added,0,unclear,0,100,14,2,ours_normal_noise,0,ok,10500904,1926.809,0.073582,0.318876,30,normal,exp: x1 + x2 + x12 + x13 + x14 + x3 + x10
+analcatdata_chlamydia,measured,added,0,unclear,0,100,14,3,ours_normal_noise,0,ok,2944060.3,986.60387,0.2568,0.576911,30,normal,exp: x1 + x2 + x12 + x13 + x14 + x3 + x10
+analcatdata_chlamydia,measured,added,0,unclear,0,100,14,4,ours_normal_noise,0,ok,29201716,1936.4319,0.109001,0.338306,34,normal,exp: x1 + x2 + x12 + x13 + x14 + x3 + x4 + x10
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,0,pysr,0,ok,1370709.1,763.79051,0.112452,0.823272,26,,square((x10 + -0.7128737) * ((x1 + sin(x2 - x3)) - -0.22016303)) * ((x12 + (sin(x14) + (x13 * 0.42132935))) * 74831.33)
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,1,pysr,0,ok,9045490.2,1562.3619,0.299296,0.493988,25,,(x2 + square((x1 + 0.22834349) - x3)) * ((log(x12 + 0.16314635) + exp(x13 + exp((x12 + x14) - x10))) * 2491.6155)
 analcatdata_chlamydia,measured,added,0,unclear,0,100,14,2,pysr,0,ok,7.5762771e+08,8812.3982,5.30885,1.4584,30,,square(square((exp(x13 + x1) + (((x3 - x6) - x8) + ((x1 + 1.8849456) * ((x12 * 1.1161081) + (x14 + x2))))) / ((x10 + x9) - 0.38024604)))
@@ -5969,6 +6020,11 @@ auto93,measured,added,1,dense,0,82,26,1,ours,1,ok,16.738648,3.1976205,0.246411,0
 auto93,measured,added,1,dense,0,82,26,2,ours,1,ok,94.46549,5.7111013,0.54749,0.688603,3,lognormal,0.132746303 * x5
 auto93,measured,added,1,dense,0,82,26,3,ours,1,ok,12.984693,2.5934571,0.309906,0.564562,3,lognormal,0.1316074886 * x5
 auto93,measured,added,1,dense,0,82,26,4,ours,1,ok,51.011075,5.1474611,0.564119,0.593795,3,lognormal,0.1264801205 * x5
+auto93,measured,added,1,dense,0,82,26,0,ours_normal_noise,0,ok,32.635901,4.0137355,0.255604,0.488429,5,normal,x5
+auto93,measured,added,1,dense,0,82,26,1,ours_normal_noise,0,ok,14.149079,2.8443159,0.208289,0.438778,5,normal,x5
+auto93,measured,added,1,dense,0,82,26,2,ours_normal_noise,0,ok,93.533518,6.2216992,0.542088,0.750167,5,normal,x5
+auto93,measured,added,1,dense,0,82,26,3,ours_normal_noise,0,ok,15.586903,3.1111097,0.372013,0.677248,5,normal,x5
+auto93,measured,added,1,dense,0,82,26,4,ours_normal_noise,0,ok,41.738893,4.7502763,0.46158,0.547977,5,normal,x5
 auto93,measured,added,1,dense,0,82,26,0,pysr,0,ok,34.426878,4.0021683,0.269631,0.487021,23,,exp((exp(sin(x1)) * x21) + (x18 * ((x22 * 3.0636733) + sin(x5 * -0.19979988)))) - (x5 * -0.11118384)
 auto93,measured,added,1,dense,0,82,26,1,pysr,0,ok,64.219103,4.3878378,0.945373,0.67689,18,,exp(x21 + exp((x22 + ((x18 - x23) * 0.327694)) - x20)) - (x5 * -0.0941643)
 auto93,measured,added,1,dense,0,82,26,2,pysr,0,ok,82.748014,5.4063997,0.479579,0.651864,25,,((1.4361657 - x19) * (((x14 * 0.067915685) - x26) * ((x3 - sin(x15)) - (x20 - sin(x13 - x14))))) + (0.08553948 * x5)
@@ -6049,6 +6105,11 @@ avocado_sales,measured,added,0,sparse,1,1500,12,1,ours,1,ok,0.047289645,0.167577
 avocado_sales,measured,added,0,sparse,1,1500,12,2,ours,1,ok,0.057803934,0.18958993,0.360384,0.57813,67,lognormal,1.198528421 + 0.1369126783 * cos((4.021810637 * ((((x5 / x1) + (3.878819809e-06 * exp(x10))) + (-0.07184019799 * x10)) + x9))) + 0.4831203284 * (x3 / x1) + -0.5033126144 * (x7 / x1) + -2.514420723e-06 * exp(x10) + 0.1944731502 * (1 / x10) + -0.03957482391 * log(x1) + 0.01156835701 * (x9 * x10) + 0.3983174221 * x12 + -23.27042905 * x10
 avocado_sales,measured,added,0,sparse,1,1500,12,3,ours,1,ok,0.087042277,0.21791632,0.54781,0.680429,65,lognormal,1.816341424 + -0.2183585871 * cos(x9) + -0.7953727555 * (x7 / x1) + -0.06369721361 * log(x1) + 0.6302879597 * (cos(x9) * (((x3 / x1) + (-6.340908948e-06 * exp(x10))) * cos(x9))) + 0.03396382674 * (x9 * x10) + -5.811985076e-08 * x1 + 0.3307267667 * x12 + 1.448317814e-07 * x3 + 4.585436123e-07 * x7 + -68.43526577 * x10
 avocado_sales,measured,added,0,sparse,1,1500,12,4,ours,1,ok,0.091909667,0.2170415,0.400587,0.568386,58,lognormal,1.373360165 + -0.2846729407 * cos(x9) + -0.6223916336 * (x7 / x1) + 0.1960946637 * (1 / x10) + -0.03804765093 * log(x1) + 0.7043438893 * (cos(x9) * (((x3 / x1) + (-6.333346007e-06 * exp(x10))) * cos(x9))) + 0.03904892007 * (x9 * x10) + 0.3663235604 * x12 + -78.67153317 * x10
+avocado_sales,measured,added,0,sparse,1,1500,12,0,ours_normal_noise,0,ok,0.054050177,0.18418279,0.491692,0.699611,48,normal,"cos(c*add(add(c*div(x5, x1), x9), c*x10)) + div(x3, x1) + div(x7, x1) + exp(x10) + ln(x1) + x12 + x10"
+avocado_sales,measured,added,0,sparse,1,1500,12,1,ours_normal_noise,0,ok,0.046667381,0.16845867,0.337315,0.564171,52,normal,"cos(c*add(add(c*x10, x9), c*div(x3, x1))) + div(x3, x1) + div(x7, x1) + exp(x10) + ln(x1) + x12 + x9 + x10"
+avocado_sales,measured,added,0,sparse,1,1500,12,2,ours_normal_noise,0,ok,0.058705984,0.192075,0.366008,0.585708,47,normal,"div(x3, x1) + div(x7, x1) + exp(x10) + ln(x1) + mul(mul(cos(x9), div(x3, x1)), x10) + sin(x9) + x12 + x10"
+avocado_sales,measured,added,0,sparse,1,1500,12,3,ours_normal_noise,0,ok,0.16175491,0.28714364,1.01802,0.896587,25,normal,"mul(x12, x7) + mul(x9, x10) + x2 + x12 + x10"
+avocado_sales,measured,added,0,sparse,1,1500,12,4,ours_normal_noise,0,ok,0.091158822,0.22067116,0.397314,0.577892,53,normal,"cos(x9) + div(x7, x1) + ln(x1) + mul(cos(x9), mul(add(div(add(c*sqrt(x2), x3), x1), c*exp(x10)), cos(x9))) + mul(x9, x10) + x12 + x10"
 avocado_sales,measured,added,0,sparse,1,1500,12,0,pysr,0,ok,0.085843367,0.21993545,0.780912,0.835416,9,,(((x3 / x1) + x12) + 1.8553424) * 0.5232951
 avocado_sales,measured,added,0,sparse,1,1500,12,1,pysr,0,ok,0.084654377,0.22283602,0.611887,0.746281,4,,2.162403 - cos(x12)
 avocado_sales,measured,added,0,sparse,1,1500,12,2,pysr,0,ok,0.10100227,0.24630053,0.629708,0.751062,4,,2.1657062 - cos(x12)
@@ -6129,6 +6190,11 @@ baseball-hitter,measured,added,0,unclear,0,263,19,1,ours,1,ok,92260.112,202.1821
 baseball-hitter,measured,added,0,unclear,0,263,19,2,ours,1,ok,25275.405,119.47081,0.199067,0.42374,22,lognormal,exp(-2.240131697 + 142.0963015 * (x7 / x8) + 1.347131687 * log(x9) + 0.007100886328 * x6 + -0.124861725 * x7)
 baseball-hitter,measured,added,0,unclear,0,263,19,3,ours,1,ok,99066.614,211.6177,0.478835,0.610424,21,lognormal,-62.19788783 + 17954.78035 * (1 / x1) + 0.007125513207 * (x2 * x12) + 395.4178909 * sin((0.0004704802766 * x8))
 baseball-hitter,measured,added,0,unclear,0,263,19,4,ours,1,ok,1.3586079e+10,16361.803,53680.6,46.6377,24,lognormal,exp(-1.170825677 + 251.6762958 * (1 / x8) + 1.004341363 * log(x9) + 0.7131416623 * sin((0.2373770995 * x7)) + 0.007561140275 * x6)
+baseball-hitter,measured,added,0,unclear,0,263,19,0,ours_normal_noise,0,ok,72798.01,165.02069,0.515715,0.522561,33,normal,"exp: div(x7, x8) + ln(x11) + x12 + x14 + x7 + x8 + x9"
+baseball-hitter,measured,added,0,unclear,0,263,19,1,ours_normal_noise,0,ok,89453.948,204.58144,0.304207,0.546495,31,normal,"exp: inv(x1) + ln(x9) + mul(x12, x14) + sq(x7) + x3 + x6"
+baseball-hitter,measured,added,0,unclear,0,263,19,2,ours_normal_noise,0,ok,41040.773,147.84238,0.323235,0.524369,25,normal,exp: inv(x1) + ln(x12) + sq(x7) + x2 + x6
+baseball-hitter,measured,added,0,unclear,0,263,19,3,ours_normal_noise,0,not finite,,,,,25,normal,exp: inv(x5) + ln(x12) + sq(x7) + x2 + x6
+baseball-hitter,measured,added,0,unclear,0,263,19,4,ours_normal_noise,0,ok,2.5093306e+10,22163.441,99147.3,63.1748,35,normal,exp: cos(x14) + inv(ln(x9)) + ln(x7) + ln(x9) + x14 + x6 + x7
 baseball-hitter,measured,added,0,unclear,0,263,19,0,pysr,0,ok,78693.923,166.39204,0.557483,0.526903,17,,(sqrt(x4) * ((x12 * cos(75.194565 / (1003.98883 / x7))) * 0.3040611)) + (2252.9595 / x2)
 baseball-hitter,measured,added,0,unclear,0,263,19,1,pysr,0,ok,80266.611,192.23891,0.272964,0.513525,21,,((sqrt(x11 * ((x14 / 3.2327042) + (3.7113738 * x2))) - x2) + ((863.52185 / x2) - square(x7))) / 0.3938031
 baseball-hitter,measured,added,0,unclear,0,263,19,2,pysr,0,ok,49680.961,165.36426,0.391284,0.586516,18,,(((sqrt(x12) - 11.861257) / (38.82399 / x2)) + 14.373114) * (((127.34914 / x2) - x7) + 27.461702)
@@ -6209,6 +6275,11 @@ baseball-pitcher,measured,added,0,dense,0,176,15,1,ours,1,ok,73755.853,176.49208
 baseball-pitcher,measured,added,0,dense,0,176,15,2,ours,1,ok,50980.678,140.12571,0.430691,0.456839,25,lognormal,exp(5.227139167 + -0.1352479578 * (x12 / x5) + 1.439237209 * log((x12 / x5)) + 0.00380096032 * x5 + -0.3098353554 * x10)
 baseball-pitcher,measured,added,0,dense,0,176,15,3,ours,1,ok,123254.61,201.2754,0.801654,0.643848,27,lognormal,382.9891111 + -348.8703299 * cos((0.03312394935 * x8)) + -0.004617362047 * exp((x11 / x5)) + 1518.43621 * (1 / x5) + 0.9197234047 * x11
 baseball-pitcher,measured,added,0,dense,0,176,15,4,ours,1,ok,84299.984,189.14765,0.531588,0.594003,21,lognormal,exp(-2.468294582 + 33.27818665 * (x10 / x12) + -1.750012386 * log((x10 / x12)) + -0.0009261569754 * x12)
+baseball-pitcher,measured,added,0,dense,0,176,15,0,ours_normal_noise,0,ok,69546.542,170.72824,0.397135,0.494964,15,normal,"mul(x7, x8) + x13 + x8"
+baseball-pitcher,measured,added,0,dense,0,176,15,1,ours_normal_noise,0,ok,34889.182,145.50882,0.422712,0.611113,16,normal,exp: sin(ln(x8)) + x11 + x10
+baseball-pitcher,measured,added,0,dense,0,176,15,2,ours_normal_noise,0,ok,31832.998,115.94605,0.268929,0.378009,11,normal,"div(mul(sin(ln(x7)), x8), x10)"
+baseball-pitcher,measured,added,0,dense,0,176,15,3,ours_normal_noise,0,ok,81652.287,175.81177,0.531071,0.562394,19,normal,"mul(cube(x8), exp(c*x7)) + sin(ln(c*x11))"
+baseball-pitcher,measured,added,0,dense,0,176,15,4,ours_normal_noise,0,ok,76032.157,183.34096,0.479452,0.575768,16,normal,exp: sin(ln(x8)) + x7 + x10
 baseball-pitcher,measured,added,0,dense,0,176,15,0,pysr,0,ok,75585.42,180.04381,0.431619,0.521971,27,,(x13 + (x8 * (sin(x7 * -0.55865407) + (sin(x13 * sin(x13 * -0.5586532)) - (-9.16385 - (x7 * -0.38658318)))))) * 1.7244413
 baseball-pitcher,measured,added,0,dense,0,176,15,1,pysr,0,ok,30786.771,135.75362,0.373008,0.570142,25,,sin(x8 / -121.97927) * (((-3060.3425 / log(x10)) + square(x7 - -23.92531)) - (0.83667624 / square(sin(x8 / -9.146092))))
 baseball-pitcher,measured,added,0,dense,0,176,15,2,pysr,0,ok,52226.756,146.43384,0.441218,0.477405,16,,x12 / ((square(x9) / 11253.621) + log(x10 - cos(x9 + sin(square(x10)))))
@@ -6289,6 +6360,11 @@ basildon-house-prices-2025,measured,added,0,dense,0,1337,8,1,ours,1,ok,6.2722369
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,2,ours,1,ok,4.0512732e+09,47429.552,0.262035,0.513142,25,lognormal,514668.6383 + -221240.5556 * x4 + -141298.8829 * x5 + -193476.7156 * x6 + 85242.65829 * x7 + -110210.398 * x8
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,3,ours,1,ok,8.5967309e+09,57463.33,0.442964,0.63344,25,lognormal,515655.9527 + -226621.6706 * x4 + -143335.3189 * x5 + -194980.9827 * x6 + 82054.5788 * x7 + -102172.5459 * x8
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,4,ours,1,ok,3.820849e+09,46908.3,0.248629,0.5088,25,lognormal,514628.7395 + -212144.0387 * x4 + -142173.2096 * x5 + -191746.428 * x6 + 82193.7302 * x7 + -117488.0855 * x8
+basildon-house-prices-2025,measured,added,0,dense,0,1337,8,0,ours_normal_noise,0,ok,8.0790938e+09,56398.151,0.418959,0.615592,26,normal,exp: x2 + x3 + x4 + x5 + x6 + x8
+basildon-house-prices-2025,measured,added,0,dense,0,1337,8,1,ours_normal_noise,0,ok,5.8716222e+09,54888.345,0.3897,0.624599,30,normal,exp: x2 + x3 + x4 + x5 + x6 + x7 + x8
+basildon-house-prices-2025,measured,added,0,dense,0,1337,8,2,ours_normal_noise,0,ok,3.7923452e+09,46098.013,0.245288,0.498736,22,normal,exp: x3 + x4 + x5 + x6 + x8
+basildon-house-prices-2025,measured,added,0,dense,0,1337,8,3,ours_normal_noise,0,ok,8.0689126e+09,56963.928,0.415767,0.627935,30,normal,exp: x2 + x3 + x4 + x5 + x6 + x7 + x8
+basildon-house-prices-2025,measured,added,0,dense,0,1337,8,4,ours_normal_noise,0,ok,4.0968093e+09,48985.647,0.266587,0.531332,22,normal,exp: x3 + x4 + x5 + x6 + x8
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,0,pysr,0,ok,8.5373125e+09,59114.003,0.44272,0.645235,10,,exp((cos(x5 + x6) - x4) - -12.193758)
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,1,pysr,0,ok,6.8653199e+09,60987.291,0.455651,0.694002,9,,527757.1 / (sqrt(x5 + exp(x6)) + x4)
 basildon-house-prices-2025,measured,added,0,dense,0,1337,8,2,pysr,0,ok,5.4057848e+09,55819.604,0.349645,0.603914,9,,527140.06 / (x4 + sqrt(exp(x6) + x5))
@@ -6369,6 +6445,8 @@ baskball,measured,added,0,sparse,0,96,4,1,ours,1,ok,0.0069836244,0.06555304,0.98
 baskball,measured,added,0,sparse,0,96,4,2,ours,1,ok,0.011542083,0.078890303,0.546515,0.717837,5,normal,0.2623758744 + 0.005735752565 * x3
 baskball,measured,added,0,sparse,0,96,4,3,ours,1,ok,0.0059225678,0.065799092,0.601699,0.849598,10,normal,0.338881711 + -0.6622060782 * x1 + 0.007559542725 * x3
 baskball,measured,added,0,sparse,0,96,4,4,ours,1,ok,0.011901655,0.087919207,0.908675,0.862843,5,normal,0.2313978665 + 0.007392594982 * x3
+baskball,measured,added,0,sparse,0,96,4,0,ours_normal_noise,0,ok,0.0075725737,0.06649197,0.781372,0.931195,9,normal,x1 + x3
+baskball,measured,added,0,sparse,0,96,4,1,ours_normal_noise,0,ok,0.0057969406,0.062198543,0.818864,0.889621,9,normal,x1 + x3
 baskball,measured,added,0,sparse,0,96,4,0,pysr,0,ok,0.012741651,0.08231364,1.31474,1.15277,18,,((((sin(sin(exp(0.5700474 / x1)) + x3) / x1) + x3) * 0.008363218) - x1) + 0.36978316
 baskball,measured,added,0,sparse,0,96,4,1,pysr,0,ok,0.0061074924,0.063597016,0.862732,0.909623,14,,(0.09670212 - (x1 / (11.470989 - (-0.19356754 / sin(sqrt(x3)))))) * sqrt(x3)
 baskball,measured,added,0,sparse,0,96,4,2,pysr,0,ok,0.010142187,0.076280529,0.48023,0.69409,13,,(log(x3) - ((3.3075678 - cos(x3 * 0.6237315)) * x1)) * 0.15530616
@@ -6449,6 +6527,11 @@ bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,1,ours,1,ok,6349.8331,
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,2,ours,1,ok,3866.5134,30.880321,0.381301,0.576154,41,lognormal,2137.906543 + -1953.664935 * exp((-0.0001463336639 * x1)) + 16.92043589 * (x2 * x5) + -19.74233902 * sin(x2) + -1.239011376 * x2**2 + -12.72044766 * sqrt(x1) + 0.0176943615 * x1 + 30.15489214 * x4
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,3,ours,1,ok,11550.399,38.84682,0.478077,0.598165,28,lognormal,31.49729404 + -15.43294935 * sin(x2) + 2.823261829e-05 * ((1 / ((1 / x1) + (1.519377496e-08 * x1))))**2 + 27.6103903 * x4 + 46.66719157 * x5
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,4,ours,1,ok,3483.0638,30.571697,0.302963,0.553973,24,lognormal,303.9336513 + -272.5699435 * cos(((0.1075683966 * 0.004064096135) * x1)) + -13.26290843 * (exp(x5) * sin(x2)) + 51.4323089 * x5
+bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,0,ours_normal_noise,0,ok,8734.7714,42.086486,0.787391,0.716616,45,normal,"exp(mul(exp(c*add(add(c*mul(add(add(div(x6, x2), c*x1), c*sin(mul(x1, x3))), x1), sin(mul(x2, x5))), c*sin(x3))), c*ln(x1))) + x5"
+bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,1,ours_normal_noise,0,ok,13874.952,49.870397,1.02599,0.793991,15,normal,"mul(x1, x2) + x2 + x5"
+bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,2,ours_normal_noise,0,ok,27216.18,45.954831,2.68396,0.857408,21,normal,"mul(x1, x2) + mul(x1, x5) + x1 + x5"
+bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,3,ours_normal_noise,0,ok,8125.9042,38.54178,0.336336,0.593468,36,normal,"exp(add(ln(mul(x1, x2)), c*sin(mul(x2, x5)))) + exp(c*add(add(c*sqrt(x1), c*x1), x2)) + x5"
+bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,4,ours_normal_noise,0,ok,4509.9242,37.551931,0.392282,0.680458,39,normal,"exp: cos(x1) + exp(c*x3) + ln(x1) + mul(sq(x3), x1) + sqrt(x1) + x1 + x5"
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,0,pysr,0,ok,8261.9714,47.429075,0.744771,0.807586,16,,(x2 + x5) * (sqrt(x1) - (cos(x2 - x5) * (sqrt(x1) - 36.241936)))
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,1,pysr,0,ok,7132.4628,42.906356,0.527412,0.683116,22,,(exp(sin(log(x1) - 1.3156346)) * (exp(sin(log(x1) - 1.7227796) * exp(sqrt(x3))) + 125.85422)) / cos(x5)
 bengaluru_real_estate_price,measured,added,0,nls,0,1500,6,2,pysr,0,ok,7241.1943,45.721604,0.7141,0.853057,9,,(1.9690257 - sin(x2)) * sqrt(x1 * x2)
@@ -6609,6 +6692,8 @@ boston,measured,added,0,dense,0,506,20,1,ours,1,ok,18.933034,2.8301402,0.219754,
 boston,measured,added,0,dense,0,506,20,2,ours,1,ok,28.197401,2.9460491,0.293721,0.418614,56,lognormal,10.93050196 + -0.01827522727 * (((exp(x5) + (1110.780581 * x14)) * cos((35.39255481 * x4))) / x7**3) + -0.0002736745382 * (x5**3 * (-411.9970237 + ((9.336806706 * (x11 + x9)) + x1))) + 0.2103522124 * x11 + 4.350406077 * x14 + -0.01176217319 * x8 + 0.007955544276 * x10
 boston,measured,added,0,dense,0,506,20,3,ours,1,ok,14.206681,2.3704877,0.146038,0.335086,37,normal,8.026088719 + 0.0002423164924 * (x8**2 / sqrt(x11)) + -0.00173710301 * (x5**2 * x8) + 1.047687293 * x5**2 + -0.1079724116 * x1 + -0.3847010143 * x7 + -0.61115582 * x9
 boston,measured,added,0,dense,0,506,20,4,ours,1,ok,14.168036,2.5410088,0.21955,0.439305,57,lognormal,33.57787823 + -10.30951551 * cos(x5) + -11.59748136 * ((-3.164517661 + (((-5.000231658 * cos((1.807541219 * x7))) + sin((38.69226386 * x4))) + (-1.886204578 * cos(x5)))) / x7**3) + 31.17870135 * (x5 / x9) + 2.309634226 * (x10 / x8) + -7.15987566 * log(x11) + -0.07250377719 * x1
+boston,measured,added,0,dense,0,506,20,2,ours_normal_noise,0,ok,19.593989,2.8687079,0.204103,0.407625,42,normal,"cos(x5) + ln(mul(x11, x7)) + mul(cos(x5), div(x14, x11)) + x1 + x4 + x5 + x8 + x9"
+boston,measured,added,0,dense,0,506,20,4,ours_normal_noise,0,ok,14.466346,2.5514511,0.224173,0.44111,36,normal,"div(sq((c + add(c*sin(c*x8), x11))), x7) + div(sq(sq(x5)), x4) + mul(sq(x5), x9) + x1"
 boston,measured,added,0,dense,0,506,20,0,pysr,0,ok,20.740695,3.5769152,0.262044,0.550544,10,,(square(x5) + 34.984238) / sqrt(log(x7) + x11)
 boston,measured,added,0,dense,0,506,20,1,pysr,0,ok,38.10503,3.5232054,0.442282,0.558361,18,,((48.87997 / x11) / (x7 - x14)) + (230.20013 / ((143.08101 / x5) + (x1 + -12.435021)))
 boston,measured,added,0,dense,0,506,20,2,pysr,0,ok,30.988799,3.4052382,0.322798,0.483862,17,,square(log(x11) - 6.524904) + square(x5 - sqrt((x14 * (396.60623 / x11)) + x9))
@@ -6769,6 +6854,10 @@ cholesterol,measured,added,0,nls,0,297,18,1,ours,1,ok,2149.5155,34.756029,1.005,
 cholesterol,measured,added,0,nls,0,297,18,2,ours,1,ok,3676.8536,41.710084,1,1.00057,1,normal,246.2983193
 cholesterol,measured,added,0,nls,0,297,18,3,ours,1,ok,2802.4798,41.621379,1.03942,0.997425,1,lognormal,240.7042945
 cholesterol,measured,added,0,nls,0,297,18,4,ours,1,ok,2104.1059,38.732762,0.999066,0.998572,1,lognormal,242.5890106
+cholesterol,measured,added,0,nls,0,297,18,0,ours_normal_noise,0,ok,2924.6751,41.794796,1,1.03112,1,normal,
+cholesterol,measured,added,0,nls,0,297,18,1,ours_normal_noise,0,ok,2138.8295,34.733333,1,0.999041,1,normal,
+cholesterol,measured,added,0,nls,0,297,18,3,ours_normal_noise,0,ok,2696.2018,41.156459,1,0.986284,1,normal,
+cholesterol,measured,added,0,nls,0,297,18,4,ours_normal_noise,0,ok,2106.0736,38.625694,1,0.995812,1,normal,
 cholesterol,measured,added,0,nls,0,297,18,0,pysr,0,ok,2791.839,40.430057,0.954581,0.997452,12,,exp((x18 + (x13 - x7)) * (x9 + 1.9171566)) + 242.67175
 cholesterol,measured,added,0,nls,0,297,18,1,pysr,0,ok,2987.6329,40.461486,1.39685,1.1638,13,,square(exp(((x18 + square(sin(x2))) + x13) - x7)) + 234.17813
 cholesterol,measured,added,0,nls,0,297,18,2,pysr,0,ok,2591.6834,39.219398,0.704864,0.940819,13,,exp(((x13 - x7) * (sin(x2) + 3.352424)) + x18) + 239.7462
@@ -6929,6 +7018,11 @@ compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,2,ours,1,ok,393432.07,301.09956,0.322142,0.480912,24,lognormal,434.6813966 + 0.05440155767 * x1 + 384.6360865 * x11 + -481.5631899 * x6 + -352.5415003 * x7 + -526.7790468 * x8
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,3,ours,1,ok,252656.34,286.69931,0.255869,0.466019,31,lognormal,963.8203552 + 3998.135561 * (x11 * x6) + 1.769790419e-06 * x1**2 + -670.8434006 * x6 + -487.6289652 * x7 + -719.2877927 * x8 + 1053.368896 * x10
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,4,ours,1,ok,394353.76,283.40359,0.558371,0.600022,30,lognormal,669.8937434 + 4076.738722 * (x5 * x10) + 0.05488316726 * x1 + -820.9489148 * x5 + -581.0784593 * x6 + -758.4918866 * x7 + 512.2761177 * x9
+compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,0,ours_normal_noise,0,ok,258648.65,351.52763,0.194594,0.450576,19,normal,"mul(x11, x13) + x1 + x11 + x8"
+compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,1,ours_normal_noise,0,ok,236496.3,353.41481,0.216559,0.520723,15,normal,"mul(x11, x6) + x1 + x11"
+compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,2,ours_normal_noise,0,ok,141307.29,272.54941,0.115702,0.435313,15,normal,"mul(x11, x13) + x1 + x11"
+compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,3,ours_normal_noise,0,ok,201094.92,302.83198,0.203652,0.492242,15,normal,"mul(x11, x6) + x1 + x11"
+compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,4,ours_normal_noise,0,ok,431055.63,385.75223,0.610338,0.816714,19,normal,"mul(x5, x10) + x1 + x8 + x10"
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,0,pysr,0,ok,490902.83,453.49055,0.36933,0.581269,20,,(((sqrt(x1) + 186.38371) * (13.0332365 / cos(sin((x1 * x6) * 0.9959139)))) + -3145.8765) / cos(x11)
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,1,pysr,0,ok,310275.62,374.29793,0.284118,0.551492,17,,(15.754822 / cos(x1 * 3.0291383)) + (x1 * (0.052236333 / cos((x6 / 2.9889016) + x11)))
 compare_ac_us_air_conditioners_heat_pumps_2026,measured,added,0,unclear,0,265,13,2,pysr,0,ok,348613.13,352.02762,0.285444,0.562254,6,,(cos(x8) * 0.09296598) * x1
@@ -7009,6 +7103,11 @@ diamonds,measured,added,0,unclear,0,1500,23,1,ours,1,ok,1515856.2,608.09967,0.08
 diamonds,measured,added,0,unclear,0,1500,23,2,ours,1,ok,11656032,788.59897,0.643374,0.260327,51,lognormal,exp(8.843777107 + 1.849212092 * log(x1) + -0.0825782581 * x13 + -0.2009919934 * x14 + -0.3145130786 * x15 + -0.45118423 * x16 + 0.2026290274 * x17 + -0.320811965 * x18 + -0.496495047 * x19 + -0.1313277607 * x20 + -0.1846813042 * x21)
 diamonds,measured,added,0,unclear,0,1500,23,3,ours,1,ok,556252.62,388.53658,0.0410212,0.147579,86,lognormal,6715.509426 + 12.22537595 * (exp((0.8245780194 * ((((-0.3970016796 * sin((0.3812285281 * x2))) + x5) + (-681.8785054 * exp((-1.206059497 * x4)))) + (1389.642121 * exp((-1.430432693 * x5)))))) * (((((((x22 + x23) + (0.7809774941 * (x20 + x21))) + (0.6520236914 * ((0.7624277513 * x19) + x18))) + (-0.3783745699 * (x16 - (2.864804662 * x17)))) + (-0.2505837882 * x15)) + (0.3564931436 * exp((-0.5475668497 * x14)))))**2) + 6235.943101 * x1 + -42.82117882 * x2 + -9.859027497 * x3 + -1185.245107 * x5
 diamonds,measured,added,0,unclear,0,1500,23,4,ours,1,ok,976794.77,496.19326,0.0637975,0.180199,44,lognormal,exp(4.245471578 + -0.807319139 * sin(x6) + -0.1937323309 * x14 + -0.282924036 * x15 + -0.3879081145 * x16 + 0.384601082 * x17 + -0.2453423026 * x19 + 0.276617915 * x22 + 0.2684991979 * x23 + 0.5882898077 * x4)
+diamonds,measured,added,0,unclear,0,1500,23,0,ours_normal_noise,0,ok,505588.01,403.7099,0.0311061,0.144645,109,normal,"exp(c*add(add(add(add(add(add(c*x16, x15), c*mul(x17, x9)), c*x13), c*mul(x1, x14)), add(x18, x19)), c*sqrt(x5))) + mul(add(x17, x22), cos(x1)) + mul(add(x18, x19), cos(x1)) + mul(add(x20, x21), cos(x1)) + mul(cos(x1), x23) + mul(x1, x19) + x17 + x18 + x19 + x20 + x21 + x22 + x23 + x4"
+diamonds,measured,added,0,unclear,0,1500,23,1,ours_normal_noise,0,ok,852737.83,440.80085,0.0487792,0.146923,81,normal,"mul(sin(x1), sq(sq(add(add(add(add(add(add(x22, x23), c*x21), c*sub(x16, c*add(add(add(add(add(sin(c*x1), x20), c*cos(c*x1)), c*x19), c*x15), c*mul(x1, x13)))), c*add(c*x5, x18)), c*cos(x17)), c*add(x14, x15))))) + x1 + x15 + x4"
+diamonds,measured,added,0,unclear,0,1500,23,2,ours_normal_noise,0,ok,3509997.5,994.18575,0.19374,0.328194,61,normal,x1 + x13 + x14 + x15 + x16 + x17 + x18 + x19 + x20 + x3 + x21 + x22 + x23 + x6 + x9
+diamonds,measured,added,0,unclear,0,1500,23,3,ours_normal_noise,0,ok,482528.55,390.44184,0.0355843,0.148302,101,normal,"mul(add(add(add(add(add(add(x18, x19), c*x13), c*add(x20, x21)), x17), c*cos(c*x1)), c*cos(c*x1)), exp(x1)) + mul(sq(sub(add(add(add(add(cos(x14), c*add(x15, x18)), c*sin(c*x5)), c*add(x22, x23)), c*x19), x16)), x1) + x1 + x17 + x18 + x19 + x20 + x21 + x22 + x23"
+diamonds,measured,added,0,unclear,0,1500,23,4,ours_normal_noise,0,ok,511486.95,403.02945,0.0334068,0.146365,98,normal,"mul(sin(x1), sq(add(add(add(add(add(add(x22, x23), c*add(x20, x21)), c*add(add(add(add(cos(c*x5), c*x5), c*sin(c*x2)), c*x13), c*cos(c*x5))), c*add(x15, x16)), c*sub(x14, x18)), c*add(c*x17, x15)))) + x1 + x14 + x15 + x16 + x18 + x19 + x20 + x21"
 diamonds,measured,added,0,unclear,0,1500,23,0,pysr,0,ok,2128817.4,846.95881,0.130975,0.303457,12,,square(square(sin(x4 - x19) + ((x5 + x23) + 1.9384681)))
 diamonds,measured,added,0,unclear,0,1500,23,1,pysr,0,ok,2242476.3,895.40947,0.128277,0.298448,14,,square(square((((x4 + x23) + sin(x4 - x19)) + x22) + 1.8874068))
 diamonds,measured,added,0,unclear,0,1500,23,2,pysr,0,ok,2080615.7,859.81883,0.114843,0.283837,16,,square(square((1.9469919 - (sin(x19 - (x5 - x16)) - x5)) + (x23 + x22)))
@@ -7089,6 +7188,11 @@ employee_salaries,measured,added,0,dense,0,1500,3,1,ours,1,ok,5.6381952e+08,1653
 employee_salaries,measured,added,0,dense,0,1500,3,2,ours,1,ok,5.383047e+08,15727.399,0.626316,0.688713,14,lognormal,exp(10.8956529 + 0.601606567 * sin((0.04832040041 * x1)) + -0.7063751902 * x3)
 employee_salaries,measured,added,0,dense,0,1500,3,3,ours,1,ok,5.4567892e+08,16325.078,0.646903,0.721091,15,lognormal,exp(11.48020372 + -0.0005594009982 * ((-1982.882085 + x1))**2 + -0.6842155326 * x3)
 employee_salaries,measured,added,0,dense,0,1500,3,4,ours,1,ok,5.4624235e+08,15899.256,0.622298,0.682352,17,lognormal,3373244.397 + 1125.50435 * (x1 * x3) + -1646.675607 * x1 + -2292164.495 * x3
+employee_salaries,measured,added,0,dense,0,1500,3,0,ours_normal_noise,0,ok,5.4291916e+08,15378.151,0.71686,0.770555,13,normal,exp: sin(c*x1) + x3
+employee_salaries,measured,added,0,dense,0,1500,3,1,ours_normal_noise,0,ok,5.4114642e+08,16465.236,0.682458,0.774755,13,normal,"exp: add(x1, x3) + inv(x1)"
+employee_salaries,measured,added,0,dense,0,1500,3,2,ours_normal_noise,0,ok,5.2393162e+08,16016.683,0.609593,0.701381,13,normal,exp: sin(c*x1) + x3
+employee_salaries,measured,added,0,dense,0,1500,3,3,ours_normal_noise,0,ok,5.4346195e+08,16633.603,0.644275,0.734719,11,normal,"exp: sub(x3, cos(c*x1))"
+employee_salaries,measured,added,0,dense,0,1500,3,4,ours_normal_noise,0,ok,5.3119291e+08,15922.672,0.605153,0.683357,13,normal,exp: cos(c*x1) + x3
 employee_salaries,measured,added,0,dense,0,1500,3,0,pysr,0,ok,5.4788994e+08,15598.223,0.723423,0.781582,9,,((x1 * -1510.8303) + 3.1042828e6) * cos(x3)
 employee_salaries,measured,added,0,dense,0,1500,3,1,pysr,0,ok,5.4069046e+08,16538.692,0.681883,0.778211,10,,(cos(x3) * (x1 + -2053.1414)) * -1546.5118
 employee_salaries,measured,added,0,dense,0,1500,3,2,pysr,0,ok,5.3132422e+08,16278.177,0.618195,0.712832,9,,cos(x3) * ((x1 * -1540.5549) + 3.1632985e6)
@@ -7169,6 +7273,7 @@ fishcatch,measured,added,0,sparse,0,158,11,1,ours,1,ok,3106.842,32.68735,0.02087
 fishcatch,measured,added,0,sparse,0,158,11,2,ours,1,ok,26560.88,70.315645,0.1864,0.221672,26,normal,exp(1.356838352 + -0.27729441 * sin((0.1289054706 * x3)) + 0.09485428815 * x1 + 0.03128892656 * x4 + 0.04966230982 * x5 + 0.1947841687 * x6)
 fishcatch,measured,added,0,sparse,0,158,11,3,ours,1,ok,2203.7778,32.771413,0.0205119,0.131578,23,normal,exp(-13.11917896 + 5.176318795 * log(x3) + -0.003876079336 * (x3 * x5) + 0.1942667659 * x5 + -0.5577457982 * x10)
 fishcatch,measured,added,0,sparse,0,158,11,4,ours,1,ok,5267.1781,36.273013,0.0331175,0.110583,16,lognormal,exp(-7.793125692 + 2.986744784 * log(x2) + 0.8206792201 * log(x4) + 0.0513500966 * x5)
+fishcatch,measured,added,0,sparse,0,158,11,4,ours_normal_noise,0,ok,3570.2258,34.979496,0.0224479,0.10664,19,normal,exp: ln(x3) + x11 + x4 + x6
 fishcatch,measured,added,0,sparse,0,158,11,0,pysr,0,ok,2214.1436,34.606527,0.0241932,0.159857,21,,square((x3 + (sqrt(x3) * ((-0.65245557 - x10) - sin(log(x5))))) + (cos(x3 - x10) + -6.671023))
 fishcatch,measured,added,0,sparse,0,158,11,1,pysr,0,ok,1377.6238,26.054666,0.00925456,0.0821468,21,,square((((-208.3208 / x4) + (sin(-537.7029 / x4) + x1)) - (x10 * 4.2242765)) - sin(x3 / sin(x4)))
 fishcatch,measured,added,0,sparse,0,158,11,2,pysr,0,ok,4415.5001,46.718804,0.0309872,0.147282,18,,(((x3 - sin(x4 * 0.5466451)) + -23.446045) * ((x10 * -24.649206) + x2)) + 140.57591
@@ -7249,6 +7354,11 @@ fps_benchmark,measured,added,0,sparse,1,1500,58,1,ours,1,ok,1258.2297,28.531362,
 fps_benchmark,measured,added,0,sparse,1,1500,58,2,ours,1,ok,4352.3538,48.576597,0.842751,0.872589,18,lognormal,-2101781.648 * (1 / x18) + 0.0001281477895 * x23 + 25.85403672 * x58 + 0.0231106416 * x10
 fps_benchmark,measured,added,0,sparse,1,1500,58,3,ours,1,ok,2743.6192,40.913475,0.793716,0.895422,24,lognormal,-61.83082087 + -10.94363311 * sin(x19) + 0.0003914419306 * x18 + 0.0001168663227 * x23 + 26.42652729 * x58 + 0.02404697035 * x10
 fps_benchmark,measured,added,0,sparse,1,1500,58,4,ours,1,ok,1180.9905,29.916526,0.554556,0.78262,18,lognormal,-2180523.506 * (1 / x18) + 4.472005869e-06 * x15 + 26.92919007 * x58 + 0.023611178 * x10
+fps_benchmark,measured,added,0,sparse,1,1500,58,0,ours_normal_noise,0,ok,2090.1826,37.432044,0.904021,1.03369,18,normal,inv(x18) + x15 + x58 + x10
+fps_benchmark,measured,added,0,sparse,1,1500,58,1,ours_normal_noise,0,ok,1106.9727,25.827861,0.551156,0.683931,18,normal,inv(x18) + x11 + x58 + x10
+fps_benchmark,measured,added,0,sparse,1,1500,58,2,ours_normal_noise,0,ok,4004.7471,46.608734,0.775444,0.83724,17,normal,x11 + x18 + x58 + x10
+fps_benchmark,measured,added,0,sparse,1,1500,58,3,ours_normal_noise,0,ok,2479.1291,39.768963,0.7172,0.870373,18,normal,inv(x18) + x11 + x58 + x10
+fps_benchmark,measured,added,0,sparse,1,1500,58,4,ours_normal_noise,0,ok,1225.3721,29.236317,0.575396,0.764826,18,normal,inv(x18) + x15 + x58 + x10
 fps_benchmark,measured,added,0,sparse,1,1500,58,0,pysr,0,ok,2153.599,37.995155,0.931449,1.04924,6,,sqrt(x24 * (x58 + 1.5915735))
 fps_benchmark,measured,added,0,sparse,1,1500,58,1,pysr,0,ok,1706.4421,33.84753,0.849628,0.896294,3,,x20 + 65.376625
 fps_benchmark,measured,added,0,sparse,1,1500,58,2,pysr,0,ok,4351.2598,48.676802,0.84254,0.874389,4,,sqrt(0.16523431 * x18)
@@ -7409,6 +7519,11 @@ humans_numeric,measured,added,0,nls,0,75,14,1,ours,1,ok,11.389464,1.9553452,1.24
 humans_numeric,measured,added,0,nls,0,75,14,2,ours,1,ok,7.0546737,1.5628913,1.32341,1.0358,1,lognormal,0.5578133988
 humans_numeric,measured,added,0,nls,0,75,14,3,ours,1,ok,3.6389089,1.2598287,0.999082,0.993304,1,lognormal,0.6903802095
 humans_numeric,measured,added,0,nls,0,75,14,4,ours,1,ok,8.9172206,1.8326463,1.39648,1.08564,1,lognormal,0.515147062
+humans_numeric,measured,added,0,nls,0,75,14,0,ours_normal_noise,0,ok,2.3110012,1.4215766,1,1.31627,1,normal,
+humans_numeric,measured,added,0,nls,0,75,14,1,ours_normal_noise,0,ok,9.1639896,2.3028822,1,1.20214,1,normal,
+humans_numeric,measured,added,0,nls,0,75,14,2,ours_normal_noise,0,ok,5.3306949,1.8214359,1,1.20715,1,normal,
+humans_numeric,measured,added,0,nls,0,75,14,3,ours_normal_noise,0,ok,3.6422516,1.6189036,1,1.27641,1,normal,
+humans_numeric,measured,added,0,nls,0,75,14,4,ours_normal_noise,0,ok,6.3855095,1.8204239,1,1.0784,1,normal,
 humans_numeric,measured,added,0,nls,0,75,14,0,pysr,0,ok,4.9065798,1.8599166,2.12314,1.72213,27,,square(square(cos(square(cos(square(x9))) + x8) - -0.046955273) * (cos((cos(x3 - 0.9791069) + (x6 + x2)) - sin(x10)) + 2.0892274))
 humans_numeric,measured,added,0,nls,0,75,14,1,pysr,0,ok,5.3931128,1.6991145,0.588511,0.886964,17,,exp(sin((x10 + x2) + exp(x11 + 0.9482429)) + sin((x5 - x6) * 1.9469308))
 humans_numeric,measured,added,0,nls,0,75,14,2,pysr,0,ok,15.388359,2.672878,2.88675,1.77144,24,,exp(((x1 * (sin(x5 - ((x4 * -4.0452647) * exp(x11))) - sin(x9 * -1.8311758))) - sin(x8)) * 0.42232525)
@@ -7809,6 +7924,11 @@ munich-rent-index-1999,measured,added,0,dense,0,1500,7,1,ours,1,ok,20063.674,104
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,2,ours,1,ok,24501.996,110.24516,0.520589,0.722022,22,lognormal,125.4607641 + 1.98698044 * (((x4 + x7) - sin((0.03970055612 * x2))) * x1) + 3.639246998 * x1 + 37.22609936 * x3
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,3,ours,1,ok,17334.676,97.599948,0.447596,0.652541,27,lognormal,exp(3.062056459 + 0.6540592396 * log(x1) + -0.2453860903 * sin((0.03971852471 * x2)) + 0.09055759886 * x3 + 0.1782543778 * x4 + 0.3932432151 * x7)
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,4,ours,1,ok,21094.115,105.59757,0.53489,0.683955,29,lognormal,exp(435.0479096 + 0.0001154375351 * x2**2 + 0.167967965 * sqrt(x1) + -0.4460377737 * x2 + 0.09757684763 * x3 + 0.280027474 * x4 + 0.3633921182 * x7)
+munich-rent-index-1999,measured,added,0,dense,0,1500,7,0,ours_normal_noise,0,ok,16863.899,99.950044,0.442594,0.675972,30,normal,exp: sin(c*x2) + sqrt(x1) + x3 + x4 + x6 + x7
+munich-rent-index-1999,measured,added,0,dense,0,1500,7,1,ours_normal_noise,0,ok,19407.241,105.72007,0.561052,0.749896,36,normal,exp: sq(x2) + sqrt(x1) + x2 + x3 + x4 + x5 + x6 + x7
+munich-rent-index-1999,measured,added,0,dense,0,1500,7,2,ours_normal_noise,0,ok,22936.711,108.2789,0.487331,0.709144,30,normal,exp: ln(x1) + sin(c*x2) + x3 + x4 + x6 + x7
+munich-rent-index-1999,measured,added,0,dense,0,1500,7,3,ours_normal_noise,0,ok,15933.676,95.971646,0.411421,0.641654,32,normal,exp: sq(x2) + sqrt(x1) + x2 + x3 + x4 + x6 + x7
+munich-rent-index-1999,measured,added,0,dense,0,1500,7,4,ours_normal_noise,0,ok,20452.464,104.43227,0.518619,0.676408,32,normal,exp: sq(x2) + sqrt(x1) + x2 + x3 + x4 + x6 + x7
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,0,pysr,0,ok,23245.797,116.43275,0.610088,0.787446,8,,(x7 * 164.23477) - (x1 * -4.743087)
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,1,pysr,0,ok,26012.781,128.50094,0.752014,0.911486,5,,x1 * (x7 + 5.8042006)
 munich-rent-index-1999,measured,added,0,dense,0,1500,7,2,pysr,0,ok,26798.528,121.45649,0.569383,0.795447,7,,(x1 * 4.675408) + (x7 * 170.38004)
@@ -8369,6 +8489,11 @@ quake,measured,added,0,nls,0,1500,3,1,ours,1,ok,0.033176313,0.14853299,1.0006,1.
 quake,measured,added,0,nls,0,1500,3,2,ours,1,ok,0.035596838,0.14220234,1.00014,1.03545,1,lognormal,5.973035066
 quake,measured,added,0,nls,0,1500,3,3,ours,1,ok,0.037315058,0.15013805,1.00019,1.0959,1,lognormal,5.972989165
 quake,measured,added,0,nls,0,1500,3,4,ours,1,ok,0.043015599,0.16015088,1.00265,1.02661,1,lognormal,5.969181349
+quake,measured,added,0,nls,0,1500,3,0,ours_normal_noise,0,ok,0.028169896,0.13705167,1,1.11727,1,normal,
+quake,measured,added,0,nls,0,1500,3,1,ours_normal_noise,0,ok,0.033156562,0.14868889,1,1.0278,1,normal,
+quake,measured,added,0,nls,0,1500,3,2,ours_normal_noise,0,ok,0.035591896,0.14239444,1,1.03685,1,normal,
+quake,measured,added,0,nls,0,1500,3,3,ours_normal_noise,0,ok,0.037307917,0.15065,1,1.09964,1,normal,
+quake,measured,added,0,nls,0,1500,3,4,ours_normal_noise,0,ok,0.042901896,0.160315,1,1.02766,1,normal,
 quake,measured,added,0,nls,0,1500,3,0,pysr,0,ok,0.027717007,0.13707289,0.983923,1.11744,10,,(-0.24765103 / ((x2 * -0.76804364) + x3)) + 5.9766884
 quake,measured,added,0,nls,0,1500,3,1,pysr,0,ok,0.033776064,0.14946433,1.01868,1.03316,17,,((0.96573675 - cos(-0.06780491 / ((x1 - 0.061750185) - (cos(x2) / 4.0149875)))) / 3.803366) + 5.977433
 quake,measured,added,0,nls,0,1500,3,2,pysr,0,ok,0.036965842,0.14505369,1.0386,1.05622,8,,(0.33360338 / (x2 + -70.2067)) + 5.981266
@@ -8609,6 +8734,10 @@ ucs_scm_mt,measured,added,0,unclear,0,437,15,1,ours,1,ok,11.997908,2.5919243,0.0
 ucs_scm_mt,measured,added,0,unclear,0,437,15,2,ours,1,ok,21.106317,3.285969,0.120889,0.321856,71,lognormal,20.84521884 + -3.239144721 * cos((0.002740879155 * x3)) + 6.384762409 * cos(x14) + -15.24582756 * (cos((0.9949269002 * x4)) / sqrt(x15)) + -0.09470774918 * (x11 / sqrt(x15)) + -14.08487267 * (x14 / x15) + -0.009770057887 * ((log(x15) + x14) * x8) + 0.003014032485 * x1 + 4.80442793 * x14 + 0.1321405775 * x15 + 0.02090661685 * x7 + -0.06906409642 * x9
 ucs_scm_mt,measured,added,0,unclear,0,437,15,3,ours,1,ok,15.732699,2.9924785,0.0654019,0.257233,71,lognormal,5.810367862 * cos(x14) + 5.344889324e-08 * x7**3 + 0.0001072921809 * (((((21852.51904 * (x15 / x1)) + (x8 - x11)) + (94.14930597 * sin((0.001086984508 * x1)))) * x12) / sqrt(x15)) + -18.77765405 * (x14 / x15) + 3.702052371 * sin((0.002009709758 * x3)) + 0.00544535286 * x1 + 4.892076701 * x14 + 0.1881979948 * x4 + -0.108261244 * x8 + -0.0969608917 * x9
 ucs_scm_mt,measured,added,0,unclear,0,437,15,4,ours,1,ok,15.69035,3.1346201,0.101711,0.323675,73,lognormal,14.75596341 + -2.967783289 * cos((0.002793780266 * x3)) + 5.952498779 * cos(x14) + -14.42798205 * (cos((0.002570523593 * x1)) / sqrt(x15)) + -0.162091097 * (x11 / sqrt(x15)) + -12.61976749 * (x14 / x15) + -0.008860664048 * (sqrt(x15) * x8) + 0.003896285373 * x1 + 3.624307209 * x14 + 0.181688655 * x15 + 0.02922812252 * x7 + -0.04300355748 * x9 + 0.01303074777 * x10
+ucs_scm_mt,measured,added,0,unclear,0,437,15,0,ours_normal_noise,0,ok,13.636302,2.9797268,0.0693079,0.292691,67,normal,"div(mul(add(x4, x10), x7), sqrt(x15)) + div(sin(c*x6), sqrt(x15)) + div(x14, x15) + exp(c*x1) + mul(x13, x14) + sq(x12) + sqrt(x15) + x11 + x13 + x7 + x10"
+ucs_scm_mt,measured,added,0,unclear,0,437,15,2,ours_normal_noise,0,ok,20.184492,3.3063217,0.115609,0.32385,62,normal,"div(sq(x14), x15) + div(x11, x15) + mul(cos(x14), sin(x12)) + mul(cos(x14), x2) + mul(x15, x8) + sin(c*x11) + x1 + x14 + x15 + x7 + x10"
+ucs_scm_mt,measured,added,0,unclear,0,437,15,3,ours_normal_noise,0,ok,67.492547,6.1607586,0.280571,0.529578,25,normal,x1 + x14 + x15 + x7 + x8 + x9
+ucs_scm_mt,measured,added,0,unclear,0,437,15,4,ours_normal_noise,0,ok,15.693253,3.3119242,0.10173,0.341983,64,normal,"div(x11, x15) + div(x10, x11) + mul(div(x11, x15), sq(add(sin(c*x1), x14))) + sin(c*x3) + sq(x1) + sqrt(x14) + x12 + x13 + x14 + x15 + x7"
 ucs_scm_mt,measured,added,0,unclear,0,437,15,0,pysr,0,ok,35.019585,4.6102081,0.177991,0.452849,17,,(x14 + (sin(x1) + 6.1388664)) * ((log(x15) - -0.8727123) + cos(x14 * 15.6905575))
 ucs_scm_mt,measured,added,0,unclear,0,437,15,1,pysr,0,ok,33.171559,4.4940349,0.181276,0.424056,22,,((log(x15 / 0.4790664) * ((log(x7) + x14) + cos(x14))) - (x1 * -0.0025538043)) + (x8 * -0.04151428)
 ucs_scm_mt,measured,added,0,unclear,0,437,15,2,pysr,0,ok,54.046715,5.8193941,0.30956,0.570002,16,,log(square(log(square(x15)))) * ((x14 + log(x1)) + (cos(x14) - cos(x7)))
@@ -8769,6 +8898,11 @@ video_transcoding,measured,added,0,sparse,1,1500,22,1,ours,1,ok,14.320415,1.7875
 video_transcoding,measured,added,0,sparse,1,1500,22,2,ours,1,ok,21.615955,1.9016517,0.0769036,0.235712,88,lognormal,0.1653877232 + 6.95312437e-05 * (((((((x14**2 * x21) + (0.001095801873 * (x13 * x20))) + (24.62813379 * (x14 * x22))) + (0.008973429047 * (x5**2 * x14))) + (121.6413212 * (x14 * x20))) * exp(x22)) * (((((cos((0.00815317973 * x2)) + (-0.0131795983 * x16)) + cos((3.717033371e-06 * x4))) + (-0.5433017646 * cos((8.510495797e-07 * x10)))) + (0.4426916193 * cos(x12))))**2) + 0.002639041652 * x15 + -0.002705862844 * x16 + 0.7698944459 * x20 + 0.7871995991 * x21 + 0.5595950492 * x22 + 1.366319205e-06 * x4
 video_transcoding,measured,added,0,sparse,1,1500,22,3,ours,1,ok,26.698351,2.3714776,0.134144,0.345381,70,lognormal,1.947674834e-07 * ((((((x22 * x5) + (0.3147180316 * (x14 * x21))) + (3.303591617 * exp((2.499908404 * x20)))) + (1.467815253e-05 * (x13 * x20))) * sqrt(x14)) * (((((-57.75924867 * cos((0.007909564858 * x2))) + x16) + (-9235.568357 * (x2 / x4))) + (-39.26601785 * cos((3.507566945e-06 * x13)))))**2) + 0.001037568884 * x2 + 0.852545763 * x20 + 0.7538153855 * x21 + 0.7215730464 * x22 + 9.34160782e-07 * x4
 video_transcoding,measured,added,0,sparse,1,1500,22,4,ours,1,ok,41.363107,2.4528354,0.154717,0.326566,79,lognormal,0.07827558872 + 0.3324355794 * (((((((x20 + x22) + (3.655571022e-07 * (x13 * x20))) + (0.008539263225 * (x14 * x21))) + (0.002982653225 * x5)) + (-89.76243976 * (x22 / x3))) * sqrt(x14)) * (((((x10 / x12) + (-0.005050370463 * (x14 + x16))) + (51.66949067 * (x16 / x13))) + (211870.0736 * (1 / x12))))**2) + 0.0005365859096 * x15 + 0.3673833712 * x19 + 1.198440517 * x20 + 0.8344837871 * x21 + 0.774224303 * x22 + 1.372330692e-06 * x4
+video_transcoding,measured,added,0,sparse,1,1500,22,0,ours_normal_noise,0,ok,58.412287,3.2886604,0.181738,0.3762,64,normal,"exp(sq(c*add(add(add(add(add(add(x19, x21), c*ln(x4)), c*add(add(ln(x14), c*cos(x9)), c*cos(c*x5))), c*exp(c*x12)), c*sqrt(x13)), c*sub(x20, x21)))) + mul(mul(sq(x15), x19), x3) + x4"
+video_transcoding,measured,added,0,sparse,1,1500,22,1,ours_normal_noise,0,ok,15.859743,2.1971027,0.0571045,0.285899,81,normal,"exp(sq(exp(c*add(add(add(add(add(ln(x13), c*x14), c*add(c*x22, x20)), c*add(add(add(add(exp(c*x15), c*cos(c*x3)), c*cos(c*x4)), c*cos(x11)), c*div(x22, x13))), c*ln(x11)), cos(c*x10))))) + x14 + x16 + x21 + x4"
+video_transcoding,measured,added,0,sparse,1,1500,22,2,ours_normal_noise,0,ok,21.007926,2.5906348,0.0747404,0.321113,57,normal,"exp(c*add(add(add(add(add(add(c*x22, x20), c*sqrt(x15)), c*x14), c*div(x4, x2)), c*exp(c*x13)), c*cos(c*x2))) + x2 + x15 + x21 + x22"
+video_transcoding,measured,added,0,sparse,1,1500,22,3,ours_normal_noise,0,ok,44.535444,3.7109584,0.223765,0.540463,30,normal,exp: x2 + x13 + x15 + x20 + x3 + x22 + x10
+video_transcoding,measured,added,0,sparse,1,1500,22,4,ours_normal_noise,0,ok,69.755984,3.9512359,0.260919,0.526061,26,normal,exp: x13 + x15 + x20 + x21 + x22 + x7
 video_transcoding,measured,added,0,sparse,1,1500,22,0,pysr,0,ok,31.585302,3.0490367,0.0982712,0.348789,18,,((x14 * 4.188397e-5) * sqrt(sqrt((x2 + (x19 * x12)) * x15) * x13)) * exp(x21)
 video_transcoding,measured,added,0,sparse,1,1500,22,1,pysr,0,ok,32.94825,3.5182851,0.118633,0.457818,19,,(((-6.768317 / x14) + exp(x22)) * (x15 * ((x13 * 8.057824e-9) - -0.0293523))) * (x20 + 0.14004399)
 video_transcoding,measured,added,0,sparse,1,1500,22,2,pysr,0,ok,52.625841,4.4461051,0.187228,0.551101,18,,square(exp(x20 + 0.64688766) * (cos(sqrt(sqrt(x16))) + (x22 + cos(cos(x13 / 0.9988997)))))
@@ -9009,6 +9143,11 @@ yprop_4_1,measured,added,0,nls,0,1500,197,1,ours,1,ok,0.000897005,0.022389363,0.
 yprop_4_1,measured,added,0,nls,0,1500,197,2,ours,1,ok,0.00073805979,0.019416295,0.934289,1.01691,9,lognormal,0.8958448557 + 0.03679231778 * x116 + 0.0408943649 * x196
 yprop_4_1,measured,added,0,nls,0,1500,197,3,ours,1,ok,0.00074658542,0.019746894,0.953392,0.987446,5,lognormal,0.8912452661 + 0.05533761172 * x193
 yprop_4_1,measured,added,0,nls,0,1500,197,4,ours,1,ok,0.00085518793,0.021176975,0.956006,1.04259,5,lognormal,0.8924965876 + 0.05327555919 * x194
+yprop_4_1,measured,added,0,nls,0,1500,197,0,ours_normal_noise,0,ok,0.00082177868,0.020750044,1.02272,1.08526,9,normal,x13 + x193
+yprop_4_1,measured,added,0,nls,0,1500,197,1,ours_normal_noise,0,ok,0.00089823104,0.022520631,0.994658,1.09092,5,normal,x194
+yprop_4_1,measured,added,0,nls,0,1500,197,2,ours_normal_noise,0,ok,0.00073736881,0.019514114,0.933414,1.02203,9,normal,x116 + x196
+yprop_4_1,measured,added,0,nls,0,1500,197,3,ours_normal_noise,0,ok,0.00074535144,0.019806721,0.951817,0.990438,5,normal,x193
+yprop_4_1,measured,added,0,nls,0,1500,197,4,ours_normal_noise,0,ok,0.00085450022,0.021287606,0.955238,1.04803,5,normal,x194
 yprop_4_1,measured,added,0,nls,0,1500,197,0,pysr,0,ok,0.00080685675,0.020658958,1.00415,1.0805,5,,(x193 * 0.06643834) + 0.8861733
 yprop_4_1,measured,added,0,nls,0,1500,197,1,pysr,0,ok,0.00089490494,0.02231261,0.990975,1.08084,5,,(x194 * 0.058982544) + 0.8896737
 yprop_4_1,measured,added,0,nls,0,1500,197,2,pysr,0,ok,0.0007830293,0.020157593,0.991215,1.05574,6,,sqrt(sin(exp(x116 * 0.15387753)))
