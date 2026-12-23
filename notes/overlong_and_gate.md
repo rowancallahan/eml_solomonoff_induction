@@ -176,3 +176,25 @@ Candidate = a331ec8 + notes/round2.patch (infer.py 4aa82c5c2ae03f62, model.py af
 Development runs (before the change of rows and clock check, which leaves N = 300 as it is): 28 laws 13 right (0 before), error in range on the 17 overlong ones .028 -> .006; 60 harm laws right 38 -> 39, error .0071 -> .0071, median time 76 -> 70 s; 20 linreg sets N = 50 same answers, 3.7 -> 5.0 s; 30 family sets same answers, no false symbolic term, 9.9 -> 12.6 s. 810005 is not found: `pick` drops x224 before the scan (mild-symbolic has a patch for that).
 Checks: sanity 80/80 with the same equations, kernelcheck, mixcheck, peelcheck pass; 18 deadline runs at most 2.1 s over.
 Driver: diag/fresh_drive.py.
+
+### Verdict on the 120 fresh laws (graded by the auditor, grid-audit 404b9ea): NOT ADOPTED
+2afce91 against a331ec8, same host, law by law:
+
+| mark | result | |
+|---|---|---|
+| right answers, 80% interval above 3 points | 69 -> 75 of 120: +3.9 points [+1.5, +6.6] | missed |
+| squared error in range, 80% interval above .01 | .0271 -> .0135: gain .011 [.005, .020] | missed |
+| overlong equations at most a third | 9 -> 2 | passed |
+| median time at most +10% | 64.0 -> 63.8 s | passed |
+
+Both intervals lie above 0 but not above the amount asked for: probably an improvement, not one of proven useful size. 95 of 120 equations are identical; the gain in error rests on 4 laws (870,016, 870,008, 870,062, 870,108). Right answers: 7 gained, 1 lost (870,040). The candidate holds four changes (speed, best finite state kept, full proof depth, scan), so the effect belongs to the bundle. These 120 laws are open now and decide nothing more.
+
+### How often does a331ec8 lose its best finite state? (diag/finite_loss.py, results/diag/finite_loss.jsonl)
+All states a fit had scored, against the reported one.
+
+| sets | best state has a pole | a better finite state was scored but not reported | mean error, reported -> best finite |
+|---|---|---|---|
+| 28 real | 1 | 1 (ctr23_kin8nm: +87 nats, error .648 -> .482) | .399 -> .393 |
+| 100 family (810,000-099) | 0 | 0 | .181 -> .181 |
+
+So the fault is rare on this kind of data (1 of 128) but large when it strikes; it needs a fit that ends at the deadline or finds many states with poles.
