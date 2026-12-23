@@ -41,6 +41,10 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - For the hosts: `data_new_laws/block.npz` (X and y only), sha256 97b344e8d7bdb40f, one sha256 per data set in `block_sha256.json`.
 - Kept by the grader, not pushed: truths file sha256 5085b237245c3baf58cf0f8be236fec1cad4469683af6829e317cfa738811fdd, generator's file sha256 9c93d1a25bb22acacbf99d7fe051c7b41bec2bc43af5ab873bbc239dccec9aac. Nobody, the grader included, has read a law; only counts were printed.
 
+## Run log (status fields only)
+- 23 December, 00:42 UTC: 18 of 72 shards, 450 rows, all ok. Discarded for drift and run again in full: shard 0 twice on srbench (-33%, -20.4%; moves to host noise), first tries of 4 (-30%), 7 (-27%), 19 (-33%).
+- Shard 19: the container restarted during its second run; 9 rows stored, 16 run afterwards at the same factor. It counts if the factor after is within 20% (rule of the plan, confirmed before that factor was known).
+
 ## Laws
 - **Not `rand_classic`**: it changes only the constants of the same 40 classic laws. **Not `sim_rand`**: its families are the grid's random suite and were used in development.
 - **New generator, `audit/new_laws.py`:** random unary-binary expression trees (uniform over tree shapes, as in Lample & Charton 2020), 2-5 operators from + - * / exp log sqrt square sin cos, 1-4 inputs, constants log-uniform in 0.3-3. Every method has these operators. It must not be built from our prior, nor as power times library tree: that is exactly what the factor screen proposes.
