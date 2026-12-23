@@ -1,4 +1,5 @@
-"""Tempered sequential Monte Carlo from the prior to the posterior of model.py (notes/final_stage.md).  Target at temperature b: prior(G) x evidence(G)^b, b = 0 .. 1, over the graphs that are states, roots of at most CAP nodes.
+"""FAILED its marks (precision, notes/final_stage.md): an experiment, not part of the package.
+Tempered sequential Monte Carlo from the prior to the posterior of model.py (notes/final_stage.md).  Target at temperature b: prior(G) x evidence(G)^b, b = 0 .. 1, over the graphs that are states, roots of at most CAP nodes.
 Gives weighted equations and log Z, the sum of exp(lp) over ALL these graphs, so an equation nobody found has a probability too: exp(lp) / Z.  Search results enter only through the pool of the moves, never as particles."""
 import numpy as np, infer
 from math import log, lgamma

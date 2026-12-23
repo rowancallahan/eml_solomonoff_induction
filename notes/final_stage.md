@@ -1,4 +1,9 @@
-# Final stage: a sampler after the search. Result: mark A failed three times, stopped
+# Final stage: a sampler after the search. BOTH SAMPLERS FAILED THEIR MARKS, not in the package
+
+**Metropolis-Hastings (final_stage.py): failed in three tries. Tempered SMC (smc.py): failed in its one try. Both failed on precision in the hardest of three toy cases (exp top); neither was run on real or family data.
+So the package may claim a "share among the equations found", not a probability.** No rerun with more particles, no further samplers (coordinator, 23 December).
+
+## Metropolis-Hastings
 
 `final_stage.py`: Metropolis-Hastings on the exact target; 90% the moves of infer.py, 10% draws of whole roots from the prior. `final_stage_check.py`: the test. Logs: results/final_stage/. Marks were fixed before the first run.
 

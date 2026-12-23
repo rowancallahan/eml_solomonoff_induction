@@ -1,4 +1,5 @@
-"""Final stage: a plain Metropolis-Hastings run on the exact target of model.py after the search.  import with the package (model.py, infer.py) on sys.path.
+"""FAILED its marks (notes/final_stage.md): an experiment, not part of the package.
+Final stage: a plain Metropolis-Hastings run on the exact target of model.py after the search.  import with the package (model.py, infer.py) on sys.path.
 Search gives starting points and pool trees only.  Every step: with 90% one of the moves of infer.py, with 10% `prior`: add a root drawn from the prior / delete a root / replace one by a draw / switch the top.
 Each move keeps the target by its own ratio, so their mixture does too.  Every graph whose roots have at most CAP nodes can be reached from every other one: delete root by root, switch, add.
 A graph that search never scored has a probability as well: exp(lp) / Z, Z = (sum of exp(lp) over the graphs search found) / (share of the visits spent on them)."""
