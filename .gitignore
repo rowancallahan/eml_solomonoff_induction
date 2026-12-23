@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+data/papers/openml/
+data/papers/pmlb/
+data/papers/uci/
