@@ -1,6 +1,6 @@
 # The new version once on the 103 measured development sets: plan, before any fit
 
-**What runs.** 103 sets x 5 folds = 515 fits, `real_next.py`. Code: branch main-next (combined candidate, w = 1/2) + patches/dense4.patch, which changes neither search nor equation (check_dense4.py). One fit gives the equation, "many small effects" and the odds between them. Rows, folds, budget (120 reference seconds, .92 of it ours) as before; 3 fits side by side instead of 4, for memory; a fit that is not ok stops the run. The hash of the five code files is in every row. Nothing of the sealed half (data/real_split.json) is loaded. One run, no variants.
+**What runs.** 103 sets x 5 folds = 515 fits, `real_next.py`. Code: a331ec8 + notes/main_next.patch of synthesis (combined candidate, w = 1/2; commit and hash follow once its check has passed) + patches/dense4.patch, which changes neither search nor equation (check_dense4.py). One fit gives the equation, "many small effects" and the odds between them. Rows, folds, budget (120 reference seconds, .92 of it ours) as before; 3 fits side by side instead of 4, for memory; a fit that is not ok stops the run. The hash of the five code files is in every row. Nothing of the sealed half (data/real_split.json) is loaded. One run, no variants.
 
 **Against stored rows** (results/real_runs.csv): old equation (a331ec8), old with "more evidence", Operon (operon_mdl), PySR (pysr_pick), TabPFN, boosting, ridge, lasso, spike and slab (boom_all).
 
