@@ -27,3 +27,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Shard 51 (search-additive, not started) is reassigned too. Shard 0: host open, noise has become unsteady.
 - trig-operon's machine restarted about 01:18 UTC during shard 48: 3 rows were finished before, the other 22 run after it at the stored factor (1.21). Rows are stored in the order they finish, so the first 3 rows of the file are the ones before the restart.
 - noise's container restarted about 01:21 UTC during shard 55: the first 4 rows of the file ran before, the other 21 after it at the stored factor (1.096).
+- **Moved:** shard 36 drifted twice on grid-linear (-24%, +31%), goes to pysr-b. Shard 0 goes to bms-a (noise never started it).
