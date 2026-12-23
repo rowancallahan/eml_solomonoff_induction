@@ -4,7 +4,7 @@ A name sim:N:p is random data, 5 true linear terms, to measure memory and time w
 import os, sys, json, tempfile, subprocess, numpy as np, real_cv as C
 MIN = 25
 import real_sets as S
-sys.path.append("audit"); import real_folds as F5
+sys.path.append("audit"); import real_folds as F5; F5.DEV |= {e["name"] for e in S.EXTRA}  # the auditor's fold rule for the added development sets too
 def dev(): return [e["name"] for e in json.load(open("data/real_sets/list.json")) if e["name"] in S.SPLIT[0]]  # wide, middle, small
 def data(n):
     if n[:4] == "sim:": N, p = map(int, n.split(":")[1:]); r = np.random.default_rng(0); X = r.standard_normal((N, p)); return X, X[:, :5].sum(1) + r.standard_normal(N)

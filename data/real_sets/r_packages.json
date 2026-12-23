@@ -88,5 +88,17 @@
   "version": "2.2_3",
   "licence": "GPL (>= 2)",
   "sha256": "9cb03b5238aca7fedf7017b05f67373cd54227235a386d27192c8e6c10cad16a"
+ },
+ "qtl2": {
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/r-qtl2-0.46-r46hfa9885e_1.conda",
+  "version": "0.46",
+  "licence": "GPL-3.0-only",
+  "sha256": "375ab7608b55069c27c925d701f45d38fdb1e452a7f9caa62b9f8679afc3f03f"
+ },
+ "NAM": {
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/r-nam-1.8.0-r46hfa9885e_1.conda",
+  "version": "1.8.0",
+  "licence": "GPL-3.0-only",
+  "sha256": "cd5b6a516169aec5e09d768b033e30e21d28eaf329c584137fa363e56335ed0c"
  }
 }

@@ -49,8 +49,8 @@ Sources checked: the R packages available on conda-forge / bioconda (qtl, qtl2, 
 
 | source: name | target (first documented) | N x p | documented strong inputs |
 |---|---|---|---|
-| qtl 1.74: multitrait | X3.Hydroxypropyl (a glucosinolate, Arabidopsis lines) | 162 x 117 | AOP3, at one place on chromosome IV, makes hydroxyalkyl glucosinolates ([10.1105/tpc.13.3.681](https://doi.org/10.1105/tpc.13.3.681)); one locus controls nearly three quarters of the variation in total aliphatic glucosinolates among ecotypes ([10.1104/pp.126.2.811](https://doi.org/10.1104/pp.126.2.811)) |
-| qtl 1.74: bristle3 | SBmale (sternopleural bristles, Drosophila) | 66 x 29 | two factors on this chromosome ([10.1093/genetics/139.3.1273](https://doi.org/10.1093/genetics/139.3.1273)) |
+| qtl 1.60: multitrait | X3.Hydroxypropyl (a glucosinolate, Arabidopsis lines) | 162 x 117 | AOP3, at one place on chromosome IV, makes hydroxyalkyl glucosinolates ([10.1105/tpc.13.3.681](https://doi.org/10.1105/tpc.13.3.681)); one locus controls nearly three quarters of the variation in total aliphatic glucosinolates among ecotypes ([10.1104/pp.126.2.811](https://doi.org/10.1104/pp.126.2.811)) |
+| qtl 1.60: bristle3 | SBmale (sternopleural bristles, Drosophila) | 66 x 29 | two factors on this chromosome ([10.1093/genetics/139.3.1273](https://doi.org/10.1093/genetics/139.3.1273)) |
 | qtl2 0.46: iron | liver iron, mouse F2 | 284 x 66 | loci on chromosomes 2 and 16 ([10.1002/hep.21233](https://doi.org/10.1002/hep.21233)) |
 | NAM 1.8.0: tpod | share of four-seed pods, soybean | 196 x 376 | the gene Ln regulates seeds per pod ([10.1105/tpc.112.104968](https://doi.org/10.1105/tpc.112.104968), [10.1270/jsbbs.16201](https://doi.org/10.1270/jsbbs.16201)); shown in other crosses, not in this one |
 | caret 7.0-1: BloodBrain | logBBB | 208 x 134 | two inputs, polar surface area and logP, on another set of 55 compounds ([10.1021/js980402t](https://doi.org/10.1021/js980402t)); in this set's own paper trees reach a Q2 of only about .5 ([10.1007/s10822-005-9001-7](https://doi.org/10.1007/s10822-005-9001-7)) |
@@ -58,3 +58,8 @@ Sources checked: the R packages available on conda-forge / bioconda (qtl, qtl2, 
 Weak points: iron and multitrait have missing genotypes, so the cleaning may drop rows or markers, and iron is close to the limit p >= N/5; bristle3 is small; neighbouring markers are strongly correlated, so "the right input" is a region, not one column.
 Left out: bristleX (17 markers for 92 lines: not wide), PAC, liver.toxicity, mice (spls), mice_bmi, grav2: no documented few strong inputs found for the target; spls yeast: p < N/5; listeria: failed cleaning before; the fake.* and mapthis sets: simulated. The HIV drug-resistance data would fit the cell well, but their source is not among those the rule allows.
 multitrait and BloodBrain were in the first pool and not picked; their files had been deleted and would be downloaded again.
+
+### After the overlap check
+
+Allowed, all for development: bristle3, iron, tpod. The auditor's split is unchanged. Folds: the auditor's rule (`real_folds.py`) with the new names. Inputs: genotypes only.
+After cleaning: bristle3 65 x 29, tpod 196 x 376, iron 282 x 30. Iron: 36 of its 66 markers have more than 20% missing, so p < N/5: by the rule above it is not wide and does not enter this cell. It is not run. So the cell gains two candidates, not three; whether they are sparse is for the tag to say.

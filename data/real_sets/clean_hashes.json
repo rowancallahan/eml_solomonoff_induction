@@ -112,5 +112,17 @@
   "p": 9,
   "X": "f25a27bb5d8c7bbc53fe151311daa1ea42ee97c7d4d1ec2f5c4208ddb6de9037",
   "y": "9f54666b04f58dd0c11fe98db586ca2ecbc046440bbe89c600bbaf5e7d502104"
+ },
+ "bristle3": {
+  "n": 65,
+  "p": 29,
+  "X": "ea143c6761d682f23220650b8e8e4f24887a194a4c8f0b2868bf1dce6903b54b",
+  "y": "a04a1928f374ee6beb92b729cc1979847e2dd342b283b6ed2e28d3172ea034f5"
+ },
+ "tpod": {
+  "n": 196,
+  "p": 376,
+  "X": "e0f509caeffd5fb35f0d910cae149e65e21e132f2193ffc47cab2226a12853bf",
+  "y": "109ced99aa9c611da3aeb2753b46b53ec3e3a4fef268eea2902e2228c8e56e10"
  }
 }
