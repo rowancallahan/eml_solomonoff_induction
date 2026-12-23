@@ -1,7 +1,7 @@
 """Grading of the family test; rules: notes/family_plan.md.
 strict: all true terms, nothing false, every coefficient within 10%.  right terms: every detectable true term is in the equation and nothing false; right variables: the same for the inputs; found / false: counted per data set.
 An equation is multiplied out into summands.  A summand is true if, after refitting its inner constants (limits: room), it is a combination of 1 and true terms; summands that contribute less than 1e-6 of the signal's sd are dust.
-usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; a prediction pick has own = {file: npz of family_block.py} or {expr: one equation} (on development sets also {mse_in, mse_ex}, relative to the variance of the noiseless law) instead of expr, is graded on error only and its arm ends in _own; purely linear packages write their equation in x1.. too"""
+usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; a prediction pick has own = {file: npz of family_block.py} or {expr: one equation} or {pred: npz with predictions} (on development sets also {mse_in, mse_ex}, relative to the variance of the noiseless law) instead of expr, is graded on error only and its arm ends in _own; purely linear packages write their equation in x1.. too"""
 import os, sys, json, collections, importlib, multiprocessing, numpy as np, sympy as sp; from scipy.optimize import least_squares
 F = importlib.import_module(os.environ.get("FAMILY", "family"))  # generator to grade against
 LIMIT, TOL = 125., 1e-5
@@ -47,6 +47,7 @@ def one(r):
     D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
     if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
     if r.get("own") and "file" in r["own"]: import family_block as FB; r = r | dict(own=FB.own_errors(D, os.path.join(r["dir"], r["own"]["file"]), r["seed"], r["arm"]))  # the errors are computed here, from the returned model
+    if r.get("own") and "pred" in r["own"]: import family_block as FB; r = r | dict(own=FB.pred_errors(D, os.path.join(r["dir"], r["own"]["pred"]), r["seed"], r["arm"]))
     if r.get("own") and "expr" in r["own"]: import new_law_run as R; xs = syms(M["p"]); e = R.parse(r["own"]["expr"], "", xs); assert e.free_symbols <= set(xs); r = r | dict(own=errors(e, xs, D))
     if r.get("own"): return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), failed=False) | {k: min(1., float(r["own"][k])) for k in ("mse_in", "mse_ex")}  # prediction pick: errors only
     return o | grade(r["expr"], D) | dict(failed=False)

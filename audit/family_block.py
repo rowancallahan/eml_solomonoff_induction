@@ -15,6 +15,11 @@ def own_errors(D, path, seed, arm):
     with np.errstate(all="ignore"):
         for k, X, f in (("mse_in", "Xt", "ft"), ("mse_ex", "Xe", "fe")): e = float(np.mean((predict(Z, D[X]) - D[f]) ** 2) / D[f].var()); o[k] = e if np.isfinite(e) else 1.
     return o
+def pred_errors(D, path, seed, arm):  # methods without equation or coefficients (TabPFN): predictions for Xt and Xe, SEED|ARM|in and |ex
+    o = {}
+    with np.load(path) as f:
+        for k, g in (("in", "ft"), ("ex", "fe")): v = f[f"{seed}|{arm}|{k}"]; assert v.shape == D[g].shape and v.dtype == np.float64 and np.isfinite(v).all(), (seed, arm, k); o[f"mse_{k}"] = float(np.mean((v - D[g]) ** 2) / D[g].var())
+    return o
 def export(first, n, out, tag):
     F = importlib.import_module(os.environ.get("FAMILY", "family")); os.makedirs(out, exist_ok=True); h = {}
     for q in range(0, n, PER):
