@@ -35,3 +35,20 @@ Right equation (one grader for all: structure, constants refitted, so .0794 for 
 - **Groups:** read from the expressions printed in appendix K, by the coordinator for CL, CPE and FTC and here for FCE (q E, B v / E, theta; tables K.7 and K.16). The text of the paper does not state them. Each set of groups can write its law exactly (checked by the grader); equations are put back into the raw inputs before grading.
 - **A second, lenient measure:** relative squared error in range below 1e-4, whatever the form. Reason: in tables K.14 to K.17 the best expression for FCE carries an extra term (.318 sin(..)) and the one for CL with noise too, so the paper's "recovered" is wider than our "right equation". Both are reported for every method.
 - **Seeds:** the coordinator's runs without training used generator seeds 0, 1 and draw seeds 100, 101; ours use others (from 1,000).
+
+## Our arm: result (a331ec8, 240 sets, one fit each, no failure; results/vasst_ours_a331.txt; no VaSST row exists yet, so nothing here compares the methods)
+"Close" = relative squared error in range below 1e-4.
+| block | sets | right equation | close | median seconds |
+|---|---|---|---|---|
+| paper, raw inputs | 90 | 78 | 83 | 125 |
+| paper, grouped inputs | 60 | 60 | 54 | 112 |
+| sparse linear, p <= 12 | 40 | 29 | 3 | 8 |
+| wide, p > N | 10 | 6 | 1 | 5 |
+| nearly linear and other laws | 40 | 31 | 36 | 72 |
+Wrong on the paper block: CPE 8 of 15, sim1 4 of 15 (cos in place of a square, only with noise). CL, FCE, FTC, sim2: 15 of 15 each.
+- **CPE is a search failure:** 3 of 5 noiseless sets end at the time limit (200 s) with a longer expression that carries small extra terms, although the exact law is shorter and fits exactly. With grouped inputs 15 of 15.
+- The expectation written before was wrong twice: CPE was expected right; sim2 and CL with noise were called doubtful and are 15 of 15.
+- CL with noise .2: right form 5 of 5, but close 0 of 5: the noise is larger than the signal.
+- "Close" is strict for the family blocks (noise .1 to 1): a right equation there usually misses it.
+- The family and law blocks are open development sets on which our method was developed; a comparison there favours us. The paper's equations were not used for development on this branch.
+- Seconds: three fits at a time, one thread each.
