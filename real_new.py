@@ -5,13 +5,15 @@ import os, sys, json, tempfile, subprocess, numpy as np, real_cv as C
 MIN = 25
 import real_sets as S
 sys.path.append("audit"); import real_folds as F5; F5.DEV |= {e["name"] for e in S.EXTRA}  # the auditor's fold rule for the added development sets too
+MORE = bool(os.environ.get("MORE"))  # MORE=1: the 64 added sets of real_more_data.py, with its folds (by object where objects repeat) and shares by set
+if MORE: import real_more_data as Q
 def dev(): return [e["name"] for e in json.load(open("data/real_sets/list.json")) if e["name"] in S.SPLIT[0]]  # wide, middle, small
 def data(n):
     if n[:4] == "sim:": N, p = map(int, n.split(":")[1:]); r = np.random.default_rng(0); X = r.standard_normal((N, p)); return X, X[:, :5].sum(1) + r.standard_normal(N)
-    return S.load(n)[:2]
+    return Q.load(n)[:2] if MORE else S.load(n)[:2]
 def split(n, s):  # as real_cv.split, for N from 40
     X, y = data(n); N, k = len(y), int(s[1:])
-    if s[0] == "f": tr = (np.arange(N) % 5 if n[:4] == "sim:" else F5.folds(n, N)) != k
+    if s[0] == "f": tr = (np.arange(N) % 5 if n[:4] == "sim:" else Q.folds(n, Q.load(n)[2], N) if MORE else F5.folds(n, N)) != k
     else:
         c = np.abs(((X - X.mean(0)) / X.std(0)).T @ (y - y.mean())); x = X[:, np.argsort(-c, kind="stable")[k]]; v = np.unique(x); q = np.array([(x <= u).mean() for u in v]); tr = x <= v[np.argmin(np.where(q < 1, abs(q - .7), 9))]
     use = X[tr].std(0) > 0; assert tr.sum() >= MIN and (~tr).sum() >= 3, (n, s, tr.sum()); return X[tr][:, use], y[tr], X[~tr][:, use], y[~tr]
@@ -28,7 +30,7 @@ C.__file__ = os.path.abspath(__file__); OLD = bool(os.environ.get("OLD"))  # OLD
 if not OLD: C.data, C.split = data, split  # the runner and its workers use these
 def run(M, sets):
     from multiprocessing.pool import ThreadPool
-    k = [int(v) for v in sets.split("/")] if "/" in sets else None; N = (C.NAMES if OLD else dev())[k[0]::k[1]] if k else sets.split(); f = f"results/{'real_cv' if OLD else 'real_new'}/{os.environ['HOST']}.jsonl"; os.makedirs("results/real_new", exist_ok=True); done = {(r["dataset"], r["split"], r["method"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
+    k = [int(v) for v in sets.split("/")] if "/" in sets else None; N = Q.share(sets) if k and MORE else (C.NAMES if OLD else dev())[k[0]::k[1]] if k else sets.split(); f = f"results/{'real_cv' if OLD else 'real_new'}/{os.environ['HOST']}.jsonl"; os.makedirs("results/real_new", exist_ok=True); done = {(r["dataset"], r["split"], r["method"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
     p = {n: h["p"] for n, h in json.load(open("data/real_sets/clean_hashes.json")).items()}; J = [(n, s, m) for s in C.SPLITS for n in N for m in M.split() if (n, s, m) not in done and (s[0] == "f" or int(s[1]) < p.get(n, 9))]; assert subprocess.run(["git", "diff", "--quiet", os.environ.get("CODE", "a331ec8"), "--", "model.py", "infer.py", "icept.py", "bench_unified.py", "graph_eml.py"]).returncode == 0
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(f, "a") as o:
         F = C.cal(P); print("host factor", round(F, 3), len(J), "fits", flush=True)

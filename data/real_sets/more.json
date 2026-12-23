@@ -9,7 +9,8 @@
 "target": "drinks",
 "drop": "selector",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0008/dataset_8.pq"
 },
 {
 "src": "openml",
@@ -21,7 +22,8 @@
 "target": "lugs_1991",
 "drop": "",
 "licence": "Public",
-"coll": "smoothing_book"
+"coll": "smoothing_book",
+"url": "https://data.openml.org/datasets/0000/0192/dataset_192.pq"
 },
 {
 "src": "openml",
@@ -33,7 +35,8 @@
 "target": "chol",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0204/dataset_204.pq"
 },
 {
 "src": "openml",
@@ -45,7 +48,8 @@
 "target": "richter",
 "drop": "",
 "licence": "Public",
-"coll": "smoothing_book"
+"coll": "smoothing_book",
+"url": "https://data.openml.org/datasets/0000/0209/dataset_209.pq"
 },
 {
 "src": "openml",
@@ -57,7 +61,8 @@
 "target": "points_per_minute",
 "drop": "",
 "licence": "Public",
-"coll": "smoothing_book"
+"coll": "smoothing_book",
+"url": "https://data.openml.org/datasets/0000/0214/dataset_214.pq"
 },
 {
 "src": "openml",
@@ -69,7 +74,8 @@
 "target": "class",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0232/dataset_232.pq"
 },
 {
 "src": "openml",
@@ -81,7 +87,8 @@
 "target": "ViolentCrimesPerPop",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0315/dataset_315.pq"
 },
 {
 "src": "openml",
@@ -93,7 +100,8 @@
 "target": "oz252",
 "drop": "",
 "licence": "Public",
-"coll": "drug_design"
+"coll": "drug_design",
+"url": "https://data.openml.org/datasets/0000/0416/dataset_416.pq"
 },
 {
 "src": "openml",
@@ -105,7 +113,8 @@
 "target": "oz33",
 "drop": "",
 "licence": "Public",
-"coll": "drug_design"
+"coll": "drug_design",
+"url": "https://data.openml.org/datasets/0000/0434/dataset_434.pq"
 },
 {
 "src": "openml",
@@ -117,7 +126,8 @@
 "target": "events",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0482/dataset_482.pq"
 },
 {
 "src": "openml",
@@ -129,7 +139,8 @@
 "target": "1987_annual_salary_on_opening_day_in_thousands_of_dollars",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0495/dataset_495.pq"
 },
 {
 "src": "openml",
@@ -141,7 +152,8 @@
 "target": "Team_1_wins",
 "drop": "",
 "licence": "Public",
-"coll": "categorical_book"
+"coll": "categorical_book",
+"url": "https://data.openml.org/datasets/0000/0521/dataset_521.pq"
 },
 {
 "src": "openml",
@@ -153,7 +165,8 @@
 "target": "1987_annual_salary_on_opening_day_in_thousands_of_dollars",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0525/dataset_525.pq"
 },
 {
 "src": "openml",
@@ -165,7 +178,8 @@
 "target": "MEDV",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0531/dataset_531.pq"
 },
 {
 "src": "openml",
@@ -177,7 +191,8 @@
 "target": "Count",
 "drop": "",
 "licence": "Public",
-"coll": "categorical_book"
+"coll": "categorical_book",
+"url": "https://data.openml.org/datasets/0000/0535/dataset_535.pq"
 },
 {
 "src": "openml",
@@ -189,7 +204,8 @@
 "target": "Graduation_rate",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0538/dataset_538.pq"
 },
 {
 "src": "openml",
@@ -201,7 +217,8 @@
 "target": "counts_for_sons_current_occupation",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0541/dataset_541.pq"
 },
 {
 "src": "openml",
@@ -213,7 +230,8 @@
 "target": "obs",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0544/dataset_544.pq"
 },
 {
 "src": "openml",
@@ -225,7 +243,8 @@
 "target": "Count",
 "drop": "",
 "licence": "Public",
-"coll": "categorical_book"
+"coll": "categorical_book",
+"url": "https://data.openml.org/datasets/0000/0555/dataset_555.pq"
 },
 {
 "src": "openml",
@@ -237,7 +256,8 @@
 "target": "class",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0569/dataset_569.pq"
 },
 {
 "src": "openml",
@@ -249,7 +269,8 @@
 "target": "NOx",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/0711/dataset_711.pq"
 },
 {
 "src": "openml",
@@ -261,7 +282,8 @@
 "target": "ABS((TotalEstimates-TotalActual)/TotalActual)",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/1058/dataset_1058.pq"
 },
 {
 "src": "openml",
@@ -273,7 +295,8 @@
 "target": "NUMDEFECTS",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/1070/dataset_1070.pq"
 },
 {
 "src": "openml",
@@ -285,7 +308,8 @@
 "target": "MRI_Count",
 "drop": "",
 "licence": "Public",
-"coll": "dasl"
+"coll": "dasl",
+"url": "https://data.openml.org/datasets/0000/1093/dataset_1093.pq"
 },
 {
 "src": "openml",
@@ -297,7 +321,8 @@
 "target": "asst.prof.salary",
 "drop": "",
 "licence": "Public",
-"coll": "dasl"
+"coll": "dasl",
+"url": "https://data.openml.org/datasets/0000/1096/dataset_1096.pq"
 },
 {
 "src": "openml",
@@ -309,7 +334,8 @@
 "target": "EX",
 "drop": "",
 "licence": "Public",
-"coll": "dasl"
+"coll": "dasl",
+"url": "https://data.openml.org/datasets/0000/1098/dataset_1098.pq"
 },
 {
 "src": "openml",
@@ -321,7 +347,8 @@
 "target": "V100",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0000/4544/dataset_4544.pq"
 },
 {
 "src": "openml",
@@ -333,7 +360,8 @@
 "target": "Happiness Score",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/40916/dataset_40916.pq"
 },
 {
 "src": "openml",
@@ -345,7 +373,8 @@
 "target": "class",
 "drop": "",
 "licence": "BSD (from scikit-learn)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/41514/dataset_41514.pq"
 },
 {
 "src": "openml",
@@ -357,7 +386,8 @@
 "target": "runtime",
 "drop": "",
 "licence": "Public",
-"coll": "aslib"
+"coll": "aslib",
+"url": "https://data.openml.org/datasets/0004/41700/dataset_41700.pq"
 },
 {
 "src": "openml",
@@ -369,7 +399,8 @@
 "target": "runtime",
 "drop": "",
 "licence": "Public",
-"coll": "aslib"
+"coll": "aslib",
+"url": "https://data.openml.org/datasets/0004/41704/dataset_41704.pq"
 },
 {
 "src": "openml",
@@ -381,7 +412,8 @@
 "target": "runtime",
 "drop": "",
 "licence": "Public",
-"coll": "aslib"
+"coll": "aslib",
+"url": "https://data.openml.org/datasets/0004/41980/dataset_41980.pq"
 },
 {
 "src": "openml",
@@ -393,7 +425,8 @@
 "target": "current_annual_salary",
 "drop": "",
 "licence": "Public Domain (CC0)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42125/dataset_42125.pq"
 },
 {
 "src": "openml",
@@ -405,7 +438,8 @@
 "target": "average_total_payments",
 "drop": "Average Covered Charges,Average Medicare Payments",
 "licence": "Public Domain (CC0)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42130/dataset_42130.pq"
 },
 {
 "src": "openml",
@@ -417,7 +451,8 @@
 "target": "PM.sub.10..sub..particulate.matter..Hourly.measured.",
 "drop": "",
 "licence": "Open Government Licence (OGL)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42207/dataset_42207.pq"
 },
 {
 "src": "openml",
@@ -429,7 +464,8 @@
 "target": "tip_amount",
 "drop": "total_amount",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://www.openml.org/s3/datasets/0004/42208/dataset_42208.arff"
 },
 {
 "src": "openml",
@@ -441,7 +477,8 @@
 "target": "price",
 "drop": "",
 "licence": "public domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42225/dataset_42225.pq"
 },
 {
 "src": "openml",
@@ -453,7 +490,8 @@
 "target": "ksat_lab",
 "drop": "",
 "licence": "CC_BY-SA",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42332/dataset_42332.pq"
 },
 {
 "src": "openml",
@@ -465,7 +503,8 @@
 "target": "G3",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42351/dataset_42351.pq"
 },
 {
 "src": "openml",
@@ -477,7 +516,8 @@
 "target": "Likes",
 "drop": "",
 "licence": "CC0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42371/dataset_42371.pq"
 },
 {
 "src": "openml",
@@ -489,7 +529,8 @@
 "target": "loss",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/42571/dataset_42571.pq"
 },
 {
 "src": "openml",
@@ -501,7 +542,8 @@
 "target": "Run1",
 "drop": "Run2,Run3,Run4",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43144/dataset_43144.pq"
 },
 {
 "src": "openml",
@@ -513,7 +555,8 @@
 "target": "actual_productivity",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43250/dataset_43250.pq"
 },
 {
 "src": "openml",
@@ -525,7 +568,8 @@
 "target": "metacritic",
 "drop": "",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43359/dataset_43359.pq"
 },
 {
 "src": "openml",
@@ -537,7 +581,8 @@
 "target": "price",
 "drop": "",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43462/dataset_43462.pq"
 },
 {
 "src": "openml",
@@ -549,7 +594,8 @@
 "target": "Price",
 "drop": "",
 "licence": "GNU Lesser General Public License 3.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43660/dataset_43660.pq"
 },
 {
 "src": "openml",
@@ -561,7 +607,8 @@
 "target": "Price",
 "drop": "",
 "licence": "CC BY-SA 3.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43714/dataset_43714.pq"
 },
 {
 "src": "openml",
@@ -573,7 +620,8 @@
 "target": "Results",
 "drop": "",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43747/dataset_43747.pq"
 },
 {
 "src": "openml",
@@ -585,7 +633,8 @@
 "target": "Avg_Rating",
 "drop": "",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43785/dataset_43785.pq"
 },
 {
 "src": "openml",
@@ -597,7 +646,8 @@
 "target": "AveragePrice",
 "drop": "",
 "licence": "public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/43927/dataset_43927.pq"
 },
 {
 "src": "openml",
@@ -609,7 +659,8 @@
 "target": "year",
 "drop": "",
 "licence": "See source",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/44027/dataset_44027.pq"
 },
 {
 "src": "openml",
@@ -621,7 +672,8 @@
 "target": "c_class_flares",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/44966/dataset_44966.pq"
 },
 {
 "src": "openml",
@@ -633,7 +685,8 @@
 "target": "utime",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/44974/dataset_44974.pq"
 },
 {
 "src": "openml",
@@ -645,7 +698,8 @@
 "target": "FPS",
 "drop": "",
 "licence": "CC BY",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/44992/dataset_44992.pq"
 },
 {
 "src": "openml",
@@ -657,7 +711,8 @@
 "target": "whrswk",
 "drop": "",
 "licence": "GPL (>= 2)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/44993/dataset_44993.pq"
 },
 {
 "src": "openml",
@@ -669,7 +724,8 @@
 "target": "height_m",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/45081/dataset_45081.pq"
 },
 {
 "src": "openml",
@@ -681,7 +737,8 @@
 "target": "price",
 "drop": "",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://www.openml.org/s3/datasets/0004/46284/dataset_46284.arff"
 },
 {
 "src": "openml",
@@ -693,7 +750,8 @@
 "target": "23",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46288/dataset_46288.pq"
 },
 {
 "src": "openml",
@@ -705,7 +763,8 @@
 "target": "8",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46295/dataset_46295.pq"
 },
 {
 "src": "openml",
@@ -717,7 +776,8 @@
 "target": "logBCF",
 "drop": "",
 "licence": "UCI and Milano Chemometrics and QSAR Research Group, Milano",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46586/dataset_46586.pq"
 },
 {
 "src": "openml",
@@ -729,7 +789,8 @@
 "target": "platelets",
 "drop": "",
 "licence": "UCI and Krembil Research Institute",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46612/dataset_46612.pq"
 },
 {
 "src": "openml",
@@ -741,7 +802,8 @@
 "target": "Sold_Price",
 "drop": "",
 "licence": "MachineHack",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46669/dataset_46669.pq"
 },
 {
 "src": "openml",
@@ -753,7 +815,8 @@
 "target": "Completion_rate_for_first_time_full_time_target",
 "drop": "",
 "licence": "U.S. Department of Education",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46674/dataset_46674.pq"
 },
 {
 "src": "openml",
@@ -765,7 +828,8 @@
 "target": "rent",
 "drop": "rentsqm",
 "licence": "CC0: Public Domain",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/46772/dataset_46772.pq"
 },
 {
 "src": "openml",
@@ -777,7 +841,8 @@
 "target": "target_label",
 "drop": "",
 "licence": "Public",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/47053/dataset_47053.pq"
 },
 {
 "src": "openml",
@@ -789,7 +854,8 @@
 "target": "price_gbp",
 "drop": "",
 "licence": "CC BY",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/47247/dataset_47247.pq"
 },
 {
 "src": "openml",
@@ -801,7 +867,8 @@
 "target": "paid_per_line_wavg_usd",
 "drop": "other payment columns",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/47287/dataset_47287.pq"
 },
 {
 "src": "openml",
@@ -813,7 +880,8 @@
 "target": "eur_per_ml",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/48209/dataset_48209.pq"
 },
 {
 "src": "openml",
@@ -825,7 +893,8 @@
 "target": "literacy_rate_pct",
 "drop": "",
 "licence": "PBS Open Government Licence (reuse with attribution)",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/48264/dataset_48264.pq"
 },
 {
 "src": "openml",
@@ -837,6 +906,7 @@
 "target": "lowest_price_usd",
 "drop": "",
 "licence": "CC-BY",
-"coll": ""
+"coll": "",
+"url": "https://data.openml.org/datasets/0004/48321/dataset_48321.pq"
 }
 ]
