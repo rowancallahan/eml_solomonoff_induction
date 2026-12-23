@@ -421,3 +421,13 @@ Identity: 104 of 104 runs the same equation, lp difference exactly 0, same numbe
 
 Loser: an LU inverse of the small Gram matrix in place of the pseudo-inverse (e7197a5): faster by about one more point, but 3 of 104 runs gave another equation and 10 another number of fits (round-off moves near ties). Rows in `results/speed/identity/rejected/`. A plain inverse also fails outright on singular sets.
 Not done: a literal updated Cholesky / QR. After this step what is left in `solve` is one pass over the candidate matrix per chosen term (the Gram column) and the set-up passes; a factor update removes neither and changes round-off. Repeated calls with the same (factor, weights, projected space) are only 8-20 % of the calls, so keeping the matrix between calls does not pay.
+
+### Timing protocol, corrected
+Times of separate batches are not comparable to better than about 10 % per run (what else runs on the 4 cores, above all the N = 10,000 sets, moves them). From here on times are paired: the versions run side by side on the same set at the same moment (`tools_speed/identity_paired.sh`, `paired_cmp.py`), 25 sets = 39 runs over the four groups. The identity check itself stays on all 67 sets.
+Paired, base -> step 1 (w_s1 = 4be1f69): all 0.77 (median of the per-run ratios); p > 200 0.75, N = 10,000 0.82, products 0.70, rest 0.82. Median seconds 67.2 -> 52.0, p90 168.5 -> 119.2. (The batch figure 0.73 above is the unpaired one.)
+
+### Step 2 (301b41b) and step 3 (79f2ed1) - dropped, reverted
+Step 2: `Peel.solve` keeps its candidate matrix and a scratch between calls and leaves out passes that multiply by 1. Step 3: an exact fit evaluates the parts of a tree without free constants once.
+Both are bit-identical on all 107 runs (67 sets). Paired time against step 1: step 2 0.99 (p > 200 0.96, N = 10,000 0.99, products 0.98, rest 1.00); step 3 on top 1.03 (1.01, 1.02, 0.97, 1.06). Under the 10 % rule both go; a spot check of four sets in a separate batch had suggested 15-20 %, which was batch noise.
+Rows: `results/speed/identity/rejected/`, `results/speed/identity/paired/steps123_*.jsonl`.
+At N = 10,000 the exact fits are 34-37 % of the time after step 1 (cProfile), of it the difference Jacobian 18-24 %; the memo of constant-free parts does not reach it, analytic derivatives would change round-off.
