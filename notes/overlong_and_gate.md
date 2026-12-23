@@ -165,3 +165,14 @@ Not run: the 30 family sets asked for later, fresh draws. No new seeds touched.
    850356 right False False in 0.00058 0.00085 ex 0.500 0.588 lp 350.8 348.9 secs 29 49 | exp: eml(c*x1, x1) | exp: ln(x1) + sq(x1)
 20 linreg N = 50: 20 pairs | right 12 -> 12 | mse_in 0.2686 -> 0.2686 | median s 3.7 -> 4.0, mean 7.6 -> 8.4 | same answer 20
 ```
+
+## Round 2 (ordered after round 1 had missed its marks; only the fresh draws 870,000-870,119 count)
+Candidate = a331ec8 + notes/round2.patch (infer.py 4aa82c5c2ae03f62, model.py afae3c7d00f2d774). It holds:
+1. The accepted speed commits (branch speed, c7b6973; there bit-identical on 107 of 107 runs).
+2. **Best finite state kept (a fault of the default):** `go` kept only the 30 best states of the regression move. On 850057 all 30 have a pole inside the data range (predictions up to 15,000 where y goes to 13); the best state without one was number 303 (lp -283) and was lost, the run answered x1 + x2 (-639). Now the best state proven finite is always kept. In 41 stored fits of the default the best scored state is not finite in 3, by more than 20 nats in 2 (850005, 850138).
+3. The finiteness proof uses 2,000 cells also after the deadline (then it stops at the first proven state); affordable since the speed commits. This was NOT the cause of 850057, as first reported.
+4. The frequency scan (waves, pursue), now in place of the first pilot instead of beside it, on at most 300 rows, with a clock check (without them: 18 s for one scan with 5 inputs and 1,000 rows, 17 s over the deadline).
+
+Development runs (before the change of rows and clock check, which leaves N = 300 as it is): 28 laws 13 right (0 before), error in range on the 17 overlong ones .028 -> .006; 60 harm laws right 38 -> 39, error .0071 -> .0071, median time 76 -> 70 s; 20 linreg sets N = 50 same answers, 3.7 -> 5.0 s; 30 family sets same answers, no false symbolic term, 9.9 -> 12.6 s. 810005 is not found: `pick` drops x224 before the scan (mild-symbolic has a patch for that).
+Checks: sanity 80/80 with the same equations, kernelcheck, mixcheck, peelcheck pass; 18 deadline runs at most 2.1 s over.
+Driver: diag/fresh_drive.py.
