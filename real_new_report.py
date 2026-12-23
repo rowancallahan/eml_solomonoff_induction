@@ -7,7 +7,7 @@ def rows():  # the first file wins (0-*: reruns)
 def main(sets):
     G = collections.defaultdict(dict); Z = collections.defaultdict(list); sec = collections.defaultdict(list); R = rows()
     for r in R:
-        sec[r["dataset"], r["method"]].append(r["secs_raw"] / r["host_factor"])
+        if "host_factor" in r: sec[r["dataset"], r["method"]].append(r["secs_raw"] / r["host_factor"])
         for m in PARTS.get(r["method"], (r["method"],)):
             G[r["dataset"], m][int(r["split"][1])] = np.array(r["out"][m]["pred"]) if r["status"] == "ok" else None
             if r["status"] == "ok": Z[r["dataset"], m].append(r["out"][m].get("size"))
