@@ -111,6 +111,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "test": test()
     if sys.argv[1] == "grade":
         R = [json.loads(l) | dict(dir=os.path.dirname(os.path.abspath(f))) for f in sys.argv[2:] if f.endswith(".jsonl") for l in open(f)]; assert not any(r["seed"] in F.TEST and "mse_in" in (r.get("own") or {}) for r in R), "in a test the errors are computed here"; assert len({(r["arm"], r["seed"]) for r in R}) == len(R) and ("--test-block" in sys.argv) == any(r["seed"] in F.TEST for r in R)
+        if "--test-block" in sys.argv: assert all({r["seed"] for r in R if r["arm"] == a} == set(F.TEST) for a in {r["arm"] for r in R}), "an arm lacks data sets: nothing is graded"
         with multiprocessing.Pool(4) as P: Q = P.map(one, R, chunksize=2)
         print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
         for n, f in (("all", lambda q: True), *((c, lambda q, c=c: q["cell"] == c) for c in dict.fromkeys(q["cell"] for q in Q)), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
