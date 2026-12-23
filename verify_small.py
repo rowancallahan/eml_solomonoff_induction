@@ -13,13 +13,14 @@ U = dict(sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4); B
 LZ = log2(1 / 2 + 1 / 4 + 1 / 2 + sum(2 ** -b for b in [*U.values(), *B.values(), *FREE.values()]))  # inputs, the constant 1, pointers, operations
 F = dict(sq=lambda a: a * a, inv=lambda a: 1 / a, sqrt=np.sqrt, cube=lambda a: a ** 3, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos, neg=lambda a: -a,
          eml=lambda a, b: np.exp(a) - np.log(b), add=lambda a, b: a + b, mul=lambda a, b: a * b, sub=lambda a, b: a - b, div=lambda a, b: a / b)
-def length(S, p):
+def length(S, p, parent=False):  # parent: a pointer also counts the unfinished operations around it as possible targets (the package does)
     seen = []
     def L(t):
         if t[0] == "x": return LZ + 1 + log2(p)
         if t[0] == "1": return LZ + 2
         if t in seen: return LZ + 1 + log2(len(seen))  # a part that was written before: a pointer to it
-        c = LZ + (U | B)[t[0]] + sum(map(L, t[1:])); seen.append(t); return c
+        if parent: seen.append(t)
+        c = LZ + (U | B)[t[0]] + sum(map(L, t[1:])); seen.extend([] if parent else [t]); return c
     return sum(map(L, S))
 def log_prior(top, S, p): K = len(S); return lgamma(K + 1) - log(2) * (K + 1 + length(S, p) + 2 * top)  # K! orders of a set; K itself costs K + 1 bits
 # --- evidence: a flat, sigma ~ 1 / sigma, b ~ Zellner's g-prior with g = N, all integrated out; relative to the graph without trees
@@ -48,7 +49,8 @@ m = model.Model(X, y); theirs = {g: m.score(*g).lp for g in G}; shift = theirs[0
 ok = [g for g in G if np.isfinite(own[g]) or np.isfinite(theirs[g])]; d = {g: abs(theirs[g] - shift - own[g]) if np.isfinite(own[g]) and np.isfinite(theirs[g]) else np.inf for g in ok}; rank = lambda s: sorted(ok, key=lambda g: -s[g])[:1000]
 print(f"{len(T)} trees, {len(G)} graphs, {len(ok)} with a posterior"); print("| check | result |\n|---|---|")
 for top in (0, 1): e = [d[g] for g in ok if g[0] == top]; print(f"| score, top {top}: graphs / largest difference / above 1e-8 | {len(e)} / {max(e):.1e} / {sum(v > 1e-8 for v in e)} |")
-print(f"| the 1,000 best graphs in the same order | {rank(own) == rank(theirs)} |")
+ptr = {g: abs(theirs[g] - shift - own[g] + log(2) * (length(g[1], 2, True) - length(g[1], 2))) for g in ok if np.isfinite(d[g])}; print(f"| the same with pointers priced as in the package: largest / above 1e-8 | {max(ptr.values()):.1e} / {sum(v > 1e-8 for v in ptr.values())} |")
+print(f"| the 1,000 best graphs in the same order (graphs with equal scores may swap) | {max(abs(own[a] - own[b]) for a, b in zip(rank(own), rank(theirs))) < 1e-8} |")
 P = prob({g: own[g] for g in ok if np.isfinite(own[g])}); best = max(P, key=P.get); f, _ = infer.fast(X, y, seed=0); F1 = max(f.finite(), key=lambda s: s.lp); key = (F1.top, F1.trees)
 print(f"| best graph, enumerated ({P[best]:.3f}) | {best} |\n| the search returns | {key}, score minus the enumerated best {F1.lp - shift - own[best]:+.4f} |")
 # the chains alone: Metropolis steps, no regression move; among the enumerated graphs their visits must have the exact shares
