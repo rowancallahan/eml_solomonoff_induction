@@ -45,3 +45,33 @@ The new hosts may not download Julia, which only PySR needs. So base and candida
 - 21:46 UTC: laws240b 19/35 (pair) drifted twice on sine-6 and goes to runner-7 as well.
 - **20:30 UTC: the draw is complete, 240 laws, none twice, none of the first 120 again.** File hashes: laws240a 1dd9b12bb3b80f2a, laws240b (the other 140) 4209315a000b6be4, both together d54c1581b424198a; truths (kept by the auditor) 550b391d3d77ffaf, full data f2deea876e1d7c39. The first redraw was cut off by a time limit after 90 minutes and done again with `audit/sine_redraw.py`: on three seeds the original function gives the same data bit for bit, and the seeds redrawn up to 870,251 are the same 32 as in the interrupted run. 61 seeds were redrawn (49 repeats, 12 collisions with redrawn laws).
 - laws240b runs in 35 shards of 4 (no idle slot): base and candidate on ten hosts, PySR on synthesis, search-additive and the auditor's host.
+
+## Result (23 December, 22:10 UTC): NOT PASSED, by one mark
+All 130 shards in, none missing or double, one code per version, no speed change over 20% in a counted shard. Amount for the error (.01) committed in 902a499 before the candidate was graded. Not pooled with the first 120 laws. Third and last look at this step.
+
+| 240 new laws | base a331ec8 | candidate | PySR | PySR, length pick |
+|---|---|---|---|---|
+| right | 137 | 155 | 155 | 168 |
+| squared error in range | .0230 | .0114 | .0156 | .0093 |
+| overlong equations | 11 | 4 | 0 | 0 |
+| median s | 74.3 | 66.5 | 120.6 | 120.6 |
+
+| mark | found | needed | |
+|---|---|---|---|
+| 1 right | +6.6 points, 80% interval +4.8 to +8.7 | above 0, estimate at least 3 | met |
+| 2 squared error | .011, 80% interval .007 to .016 | above 0, estimate at least .010 | met, barely above the amount |
+| 3 overlong | 4 | at most 11/3, so 3 | **missed by one equation** |
+| 4 median time | -10% | at most +10% | met |
+
+The mark was written before the draw and is not changed now. So the candidate is not eligible by this test; anything else is the owner's decision and would be an exception to the written rule.
+
+No harm on the 200 mostly linear sets: all five limits met. Right 135 and 135, hidden small terms 85 and 85 of 135, false symbolic terms 20 and 21, squared error .2017 and .1972, median 8.4 and 10.0 s.
+There 195 of 200 equations are identical; one set becomes right (811,579), one wrong (811,683). The lower error there is one set (811,579).
+
+What it rests on:
+- 18 laws right only with the candidate, none only with the base; 175 of 240 equations identical.
+- Only on laws with sin or cos (113): right 55 -> 72, error .0467 -> .0221. On the other 127: 82 -> 83, .0020 -> .0019.
+- The error gain without its 1, 2, 3 largest laws: .0095, .0075, .0059. So mark 2 hangs on single laws; mark 1 does not.
+- Overlong in the candidate: 870183, 870241, 870324, 870336. Three were overlong in the base too, 870324 is new; none of the four is right in either version. (870188, 870307 and 870316 are wrong as well, but under the limit.)
+- Against PySR (side column, no claim): right 0.0 points [-5.9, +5.9]; length pick -5.4 [-11.5, +0.7]; errors open. PySR alone ran on other hosts and with 120 s.
+Files: results/sine240_*, all rows in results/sine_rows/rows.tar.gz.
