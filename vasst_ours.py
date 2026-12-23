@@ -2,7 +2,7 @@
 import os, sys, json, subprocess; os.environ["OPENBLAS_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"
 import vasst_data as V
 def one(code, b, s):
-    sys.path[:0] = [code]; import infer, bench_unified as U, decide as E; assert infer.__file__.startswith(code) and U.__file__.startswith(code); k = s if b == "paper" else int(s); D = V.draw(b, k); r = U.fit(D["X"], D["y"], "normal", budget=200., seed=0, max_gb=8)[1]
+    sys.path[:0] = [code]; import infer, bench_unified as U, decide as E; assert infer.__file__.startswith(code) and U.__file__.startswith(code); k = s if b in ("paper", "grouped") else int(s); D = V.draw(b, k); r = U.fit(D["X"], D["y"], "normal", budget=200., seed=0, max_gb=8)[1]
     return dict(block=b, key=k, method="ours", secs=round(r["secs"], 1), expr=E.eq(r["st"], D["X"].shape[1], D["X"]))
 def run(code, out):
     from multiprocessing.pool import ThreadPool; done = {(r["block"], r["key"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); T = [j for j in V.sets() if j not in done]; print(len(T), "fits", flush=True)

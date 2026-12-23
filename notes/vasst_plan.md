@@ -1,11 +1,11 @@
 # Direct comparison with VaSST (arXiv 2602.23561): plan and marks, committed before any fit
 **State: the VaSST arms are BLOCKED.** Attaching its public repository (github.com/Roy-SR-007/VaSST, commit 5111a6b) was refused by this session's permission check; the owner has to allow it. Everything below that rests on its code is marked (code) and is taken from the coordinator's message, not checked here.
 
-## Data (vasst_data.py), 180 sets
+## Data (vasst_data.py), 240 sets
 | block | sets | what |
 |---|---|---|
 | paper | 90 | its six equations (two simulations, CL, CPE, FCE, FTC), noise sd 0, .1, .2, five seeds; 2,000 rows, 1,800 to train on; RAW inputs |
-| paper, grouped | 90 | the same rows with the inputs grouped as in its code (code) |
+| grouped | 60 | the same rows of the four Feynman laws, inputs grouped as in the paper (GROUPS in vasst_data.py); the simulations have no groups |
 | few | 40 | family sets with at most 12 inputs, the first 40 of 810,000-299 and 810,500-999 |
 | wide | 10 | the first 10 of the same with more inputs than rows |
 | laws | 40 | the first 40 of the 205 laws without sin / cos |
@@ -30,3 +30,8 @@ Right equation (one grader for all: structure, constants refitted, so .0794 for 
 - Reported whatever comes out, also where VaSST is better. No statement about the paper's own claims before the code has been run here.
 
 **Expected, written before any fit:** ours right on sim1, CPE, FCE, FTC and on CL without noise; doubtful on CL with noise and on sim2 (narrow ranges: other forms may fit as well). VaSST with depth 3 can write all six; on wide sets three trees cannot hold more than a few terms, so it should be far behind there; that is a limit of its settings, not of its idea.
+
+## Added 23 December, before any graded row
+- **Groups:** read from the expressions printed in appendix K, by the coordinator for CL, CPE and FTC and here for FCE (q E, B v / E, theta; tables K.7 and K.16). The text of the paper does not state them. Each set of groups can write its law exactly (checked by the grader); equations are put back into the raw inputs before grading.
+- **A second, lenient measure:** relative squared error in range below 1e-4, whatever the form. Reason: in tables K.14 to K.17 the best expression for FCE carries an extra term (.318 sin(..)) and the one for CL with noise too, so the paper's "recovered" is wider than our "right equation". Both are reported for every method.
+- **Seeds:** the coordinator's runs without training used generator seeds 0, 1 and draw seeds 100, 101; ours use others (from 1,000).
