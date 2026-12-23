@@ -127,3 +127,11 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 - Limit: 94% of trees are refused because an input is unused, so laws with 4 inputs have more operators than laws with 1.
 - With version 1, two environments drew the same law in 49 of 50 cases; one borderline "known law" refit went the other way. So the block is drawn **once**, in the pinned environment (numpy 2.5.5, scipy 1.18.1, sympy 1.14.0), and every method reads that file: `FINAL_MODEL_APPROVED=yes python audit/new_laws.py save FILE`.
 - Without that variable the code refuses every seed outside the debug block, and always refuses 900,000 and above. Drawing takes about 75 minutes on 4 cores. (Until 22 December, 20:41 UTC, the real block had not been drawn.) Nobody runs a method on it before the owner has approved the final model.
+
+# Development comparison on 870,000-870,119 (NOT a test)
+Entered 23 December, 06:25 UTC, before the draw; ordered by the coordinating session. Old random-law generator, unchanged (58fcd268), open development seeds, `audit/new_laws_blocks.py dev`.
+- Compared: a331ec8 and a candidate of search-additive (a frequency scan over composite arguments of sin / cos, plus a fix of the finiteness proof after the deadline), frozen by commit before it sees any row; PySR with both picks beside them.
+- **It is the second round of this idea.** The first missed its marks on 28 old laws; the second was allowed after that was known. Only these 120 draws count.
+- Hidden truths although the seeds are open: X and y are handed out with hashes; the truths stay with the auditor until all rows are in. The developers do not draw these 120 seeds themselves.
+- **Marks, candidate against a331ec8, all four needed:** (1) more right answers, exact sign test over laws, p < .05; (2) lower squared error in range (capped at 1, sign flips), p < .05; (3) equations of more than 3 times the truth's size: at most a third of a331ec8's number; (4) median time at most +10%.
+- No claim against PySR follows from this, whatever comes out. Afterwards the 120 laws are ordinary development data. The sealed block 880,000-880,359 is untouched.
