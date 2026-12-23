@@ -1,0 +1,6 @@
+near: 96 sets
+| prior | error in range | loss, 80% interval | extrapolation | loss, 80% interval | right | gained / lost | other answer | mild found | false linear / symbolic per L set | false symbolic, others | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| now .115 | 0.0002 | +0.0000 [-0.0000, +0.0000] | 0.0160 | +0.0000 [-0.0000, +0.0000] | 66 | 0 / 0 | 0 |  | |  | passes; old 2% limit: +0.0%, +0.0% |
+| .5 | 0.0002 | +0.0001 [+0.0000, +0.0002] | 0.0236 | +0.0075 [+0.0034, +0.0118] | 62 | 0 / 4 | 11 |  | |  | FAILS error, FAILS right; old 2% limit: +63.0%, +47.0% |
+| beta:1,1 | 0.0002 | +0.0001 [+0.0000, +0.0002] | 0.0232 | +0.0071 [+0.0030, +0.0114] | 62 | 0 / 4 | 8 |  | |  | FAILS error, FAILS right; old 2% limit: +63.8%, +44.5% |

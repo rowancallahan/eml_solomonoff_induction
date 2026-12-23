@@ -1,0 +1,45 @@
+
+family:L, w = 0.67, 100 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.1292 | 0.1292 | 0.1292 | 0.1292 | 0.1292 | 0.1292 | 0.1292 | 0.1292 | 0.1292 |
+| right | 87 | 87 | 87 | 87 | 87 | 87 | 87 | 87 | 87 |
+| mild found | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+s, all operator prices: gain on the other half: error +0.0000, right answers +0.0 points -> does not matter
+d, sin and cos: gain on the other half: error +0.0000, right answers +0.0 points -> does not matter
+
+family:M, w = 0.67, 90 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.1791 | 0.1888 | 0.1794 | 0.1792 | 0.1793 | 0.1792 | 0.1792 | 0.1792 | 0.1790 |
+| right | 48 | 46 | 47 | 48 | 48 | 47 | 47 | 47 | 49 |
+| mild found | 61 | 59 | 60 | 61 | 61 | 59 | 60 | 60 | 62 |
+s, all operator prices: gain on the other half: error -0.0001, right answers -0.6 points -> does not matter
+d, sin and cos: gain on the other half: error -0.0000, right answers -0.3 points -> does not matter
+
+family:N, w = 0.115, 10 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.0456 | 0.0456 | 0.0456 | 0.0456 | 0.0456 | 0.0456 | 0.0456 | 0.0456 | 0.0456 |
+| right | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| mild found | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+s, all operator prices: gain on the other half: error +0.0000, right answers +0.0 points -> does not matter
+d, sin and cos: gain on the other half: error +0.0000, right answers +0.0 points -> does not matter
+
+laws, w = 0.5, 205 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 |
+| right | 156 | 157 | 156 | 157 | 157 | 156 | 156 | 156 | 156 |
+| mild found | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+s, all operator prices: gain on the other half: error +0.0000, right answers -0.1 points -> does not matter
+d, sin and cos: gain on the other half: error +0.0000, right answers +0.0 points -> does not matter
+
+near, w = 0.115, 96 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 |
+| right | 66 | 64 | 65 | 66 | 63 | 61 | 62 | 66 | 66 |
+| mild found | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+s, all operator prices: gain on the other half: error -0.0000, right answers -0.6 points -> does not matter
+d, sin and cos: gain on the other half: error -0.0000, right answers +0.0 points -> does not matter
