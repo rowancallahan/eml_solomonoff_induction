@@ -1,0 +1,107 @@
+diff --git a/infer.py b/infer.py
+index 3bbb107e..f2645be1 100644
+--- a/infer.py
++++ b/infer.py
+@@ -85,7 +85,7 @@ class Model(model.Model):
+     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
+     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
+         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
+-        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
++        return (s.N - 1 - d) / 2 * np.log1p(model.KC * s.N) - (s.N - 1) / 2 * np.log1p(model.KC * s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+     def build(s, vs=None, level=None, keep=None, T=600):  # s.extra: trees found by peel, always in the pool
+         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
+         L = library(s.X, vs, level, 48 if p <= 2 else 16, s.t_end if "pt" in s.__dict__ else INF)
+@@ -148,7 +148,7 @@ class Model(model.Model):
+         """Fast log scores of every neighbour: add a pool tree (nT), delete a pool root (Kp), swap a pool root for a pool tree (Kp x nT); best grid variant per tree."""
+         t, K = st.top, len(st.trees); n0 = len(st.v) - 1 - K; R, b, ai, U, c, d, _ = s.proj(t, st); g = c * c / d
+         kp = [k for k, e in enumerate(st.trees) if e in s.tix and st.trees.count(e) == 1]; bk, nk = s.bE[s.starts[[s.tix[st.trees[k]] for k in kp]]] if kp else np.zeros(0), np.array([nth(st.trees[k]) for k in kp])
+-        pr = lambda dK, db: gammaln(K + dK + 1) - LN2 * (K + dK + db)
++        pr = lambda dK, db: gammaln(K + dK + 1) + model.lsize(K + dK) - LN2 * db
+         add = beta * s.pre(t, R + g, K + 1 + n0 + s.nE) + pr(1, s.bE)
+         dele = beta * s.pre(t, R - b[kp] ** 2 / ai[kp], K - 1 + n0 - nk) + pr(-1, -bk)
+         sw = beta * s.pre(t, R + g[:, None] - (b[kp] - U[:, kp] * (c / d)[:, None]) ** 2 / (ai[kp] + U[:, kp] ** 2 / d[:, None]), K + n0 + s.nE[:, None] - nk) + pr(0, s.bE[:, None] - bk)
+@@ -161,8 +161,8 @@ class Model(model.Model):
+         m1 = np.maximum.reduceat(e1, s.starts); Tt = np.sort(np.argsort(-m1)[:s.T]); Tt = Tt[np.isfinite(m1[Tt])]; en = np.array([s.starts[j] + np.argmax(e1[s.starts[j]:s.ends[j]]) for j in Tt], int)
+         C = s.W[t].G[np.ix_(en, en)] - U[en] @ PF[en].T; dg, cc = d[en], c[en]; den = np.outer(dg, dg) - C * C
+         Ex = (np.outer(cc * cc, dg) + np.outer(dg, cc * cc) - 2 * np.outer(cc, cc) * C) / den; nb = s.nE[en][:, None] + s.nE[en], s.bE[en][:, None] + s.bE[en]
+-        s2 = beta * s.pre(t, R + Ex, K + 2 + n0 + nb[0]) - LN2 * nb[1] + lgamma(K + 3) - LN2 * (K + 3); s2[~(den > 1e-6 * np.outer(dg, dg)) | np.tri(len(en), dtype=bool)] = -INF
+-        return Tt, en, m1[Tt] + lgamma(K + 2) - LN2 * (K + 2), np.nan_to_num(s2, nan=-INF)
++        s2 = beta * s.pre(t, R + Ex, K + 2 + n0 + nb[0]) - LN2 * nb[1] + lgamma(K + 3) + model.lsize(K + 2); s2[~(den > 1e-6 * np.outer(dg, dg)) | np.tri(len(en), dtype=bool)] = -INF
++        return Tt, en, m1[Tt] + lgamma(K + 2) + model.lsize(K + 1), np.nan_to_num(s2, nan=-INF)
+     def informed(s, ch):  # locally informed add / delete / swap over the pool (Barker weights of the fast scores)
+         st, be = ch.st, ch.beta; nb, cur, E, kp = s.nbr(st, be); lw = -np.logaddexp(0, cur - nb); nT, Kp = len(s.pt), len(kp)
+         if not np.isfinite(lw).any(): return
+@@ -405,9 +405,9 @@ class Peel:
+     def local(s, st):  # every node of the equation, given everything else: pilots = its current value, and the data
+         R, out = [frz(e, iter(th)) for e, th in st.items()], []
+         for k, e in enumerate(R if st.top == 0 else ()):
+-            Z, Q0 = s.rest(R[:k] + R[k + 1:]); b, all_ = st.v[1 + k], bits([split(e)[0]], s.m.p); u = s.y - (st.v[[0] + [1 + j for j in range(len(R)) if j != k]] @ Z)
++            Z, Q0 = s.rest(R[:k] + R[k + 1:]); b, all_ = st.v[1 + k], bits([split(e)[0]], s.m.p, False); u = s.y - (st.v[[0] + [1 + j for j in range(len(R)) if j != k]] @ Z)
+             for q in nodes(e)[1:]:
+-                g, ctx = s.col(sub(e, q)), path(e, q); base = LN2 * (all_ - bits([split(sub(e, q))[0]], s.m.p)); h = s.back(ctx, u / b)
++                g, ctx = s.col(sub(e, q)), path(e, q); base = LN2 * (all_ - bits([split(sub(e, q))[0]], s.m.p, False)); h = s.back(ctx, u / b)
+                 out += [(n["c"], n["sol"], ctx, R[:k] + R[k + 1:]) for pl in [("fit", g, b)] + [("data", *(h or ()))] * bool(h) if (n := s.entry(ctx, pl, base, Z, Q0))]
+         return out
+     def states(s, sol, ctx, rest):  # a solved regression -> candidate (top, frozen roots)
+diff --git a/model.py b/model.py
+index 46dd912e..3a7d5bc4 100644
+--- a/model.py
++++ b/model.py
+@@ -8,29 +8,33 @@
+   Evidence: a, b, sigma collapsed under Zellner's g-prior (g = N) in closed form when the mean is linear (normal + top 0, lognormal + top 1);
+   otherwise Gauss-Newton (LM) from a working-LS start + Laplace with the same unit-information charge: 1/2 log N per b_k and per free constant.
+ Model(X, y, noise).score(top, trees).lp = log p(y | G, noise) + log p(G).  The search over graphs is infer.py."""
+-import numpy as np; from math import log, lgamma; from fractions import Fraction
+-from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln
++import os, json, numpy as np; from math import log, lgamma; from fractions import Fraction
++from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln, betaln
+ np.seterr(all="ignore"); LN2, INF = log(2), np.inf
+ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
++KT, KW, KS, KC = json.loads(os.environ["THETA"])  # experiment: the four knobs of opt_prior.py (t, w, s, c); w = 0: the grammar's own share of plain inputs
++BITS = {o: KS * b for o, b in BITS.items()}
+ U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
+ B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
+ COMM, RANK = ("add", "mul"), 1e-5
+ ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
+ # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
++W0 = 2. ** -(LZ + 1); KW = KW or W0
++lsize = lambda K: -LN2 * (np.asarray(K, float) + 1) if KT < 1e-6 else betaln(1 / KT + 1, np.asarray(K, float) + 1 / KT) - betaln(1 / KT, 1 / KT)  # log P(K roots)
+ rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
+ kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
+ free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
+ def skel(e): return e if e[0] in ("x", "1") else (e[0], *[skel(c) for c in kids(e)])  # structure with every constant freed
+ def nth(e): return free(e) + sum(nth(c) for c in kids(e))
+ def canon(e): return e if e[0] in ("x", "1") else (e[0], *(sorted(a, key=repr) if e[0] in COMM else a)) if (a := [canon(c) if isinstance(c, tuple) else c for c in e[1:]]) else e
+-def bits(trees, p):  # description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
++def bits(trees, p, root=True):  # description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
+     seen = set()
+     def b(e):
+         if e[0] in ("x", "1"): return LZ + (1 + np.log2(p) if e[0] == "x" else 2.)
+         if e in seen: return LZ + 1 + np.log2(len(seen))
+         if not nth(e): seen.add(e)
+         return LZ + BITS[e[0]] + (0 if e[0] not in ("sc", "sh") else CF if len(e) == 2 else CR + rat_bits(e[2])) + sum(b(c) for c in kids(e))
+-    return sum(b(e) for e in trees)
++    return sum(b(e) + root * (np.log2(W0 / KW) if e[0] == "x" else np.log2((1 - W0) / (1 - KW))) for e in trees)  # as a root: a plain input w / p, any other tree its price given that it is no plain input
+ def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
+     o = e[0]
+     if o in ("x", "1"): return X[:, e[1]] if o == "x" else np.ones(len(X))
+@@ -96,8 +100,8 @@ class Model:
+         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
+         return np.where(np.isfinite(r), r, s.big)
+     def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
+-        if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
+-        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
++        if s.noise == "poisson": assert KC == 1; return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
++        return s.c0 + (s.N - 1 - d) / 2 * np.log1p(KC * s.N) - (s.N - 1) / 2 * np.log1p(KC * s.N * rss / s.zz)
+     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
+     def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
+         K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0)[:, 1 - a:]; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+@@ -118,7 +122,7 @@ class Model:
+         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
+         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+-        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
++        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) + float(lsize(K)) - LN2 * (2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
+     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
+         if e not in s.th0:
+             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
