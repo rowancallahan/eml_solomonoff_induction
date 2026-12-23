@@ -9,7 +9,7 @@ TREE = dict(lin=lambda a: x(a), inter=lambda a, b: ("mul", x(a), x(b)), square=l
 def job(r):
     np.seterr(all="ignore"); import semi_real as F, family_grade as G, new_law_run as W, sympy as sp, model as M; D = F.draw(r["seed"]); q = D["meta"]; T = q["terms"]; X = D["Xt"][:600]
     if any(F.value(t, X).std() == 0 for t in T): return None
-    g = G.grade(r["expr"], D); xs = G.syms(q["p"]); got = set(); false = []; R = np.abs(np.corrcoef(D["X"].T))
+    import semi_run; r = r | dict(expr=semi_run.same(r["expr"], D)); g = G.grade(r["expr"], D); xs = G.syms(q["p"]); got = set(); false = []; R = np.abs(np.corrcoef(D["X"].T))
     for t in G.summands(W.parse(r["expr"], "", xs)):
         if t.free_symbols:
             m = G.match(t, xs, X, T); J = sorted(xs.index(s) for s in t.free_symbols); got |= {i for i, c in (m or {}).items() if abs(c) * F.value(T[i], X).std() > 1e-6 * D["ft"].std()}

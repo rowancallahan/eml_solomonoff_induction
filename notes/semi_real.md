@@ -139,3 +139,85 @@ Same laws, same absolute noise, 156 fits (PERMUTE=1); every column permuted on i
 - More terms are detectable without correlation (556 against 475 of 797), which makes "all right" harder. So a second number, fixed now: the share missed among terms detectable in BOTH versions.
 - What stays wrong with permuted columns is due to strength, price and form, and is split by semi_cause.py as before.
 - The normal arm was fitted on two other hosts and this one here, both at 120 reference seconds; search was the reason in only 4 of 56 laws.
+
+## CORRECTION: identical columns (this section replaces the numbers above; written before any row of the permuted run was graded)
+
+Some tables hold two columns that are exact linear copies (sensory, bristle3, Mercedes: abs(r) = 1). No data can tell them apart, but the grader counted the copy as a wrong input. Now a copy of a planted input is written as that input before grading, in all arms (`same` in semi_run.py). 25 of 612 equations hold a copy; 16 change from wrong to right (normal 3, shape 4, shape_ours 5, shape_uneven 4). Errors do not change.
+
+- **The mark for a t noise model is NO LONGER met**: boosting's residuals cost +.029 right terms (80% -.010 to +.071), below 3 of 100 and with 0 inside; our own residuals +.041 (+.007 to +.082). Both were required. It was met narrowly before; now nothing is to be built.
+- Variance model: mark still met, +.039 right terms (80% +.003 to +.080), error +.021 (+.004 to +.036); without the donor ames_housing the error is +.013 (-.007 to +.026).
+- Normal noise: 100 of 153 laws right (65%), 53 not: search 4; evidence 49 = other form of the same input 16, stand-in with abs(r) > .8 6, term absent 11, wrong term added only 16. Right graph within 3 / 5 / 10 nats: 19 / 31 / 43 of 49. Laws right: 48% on wide tables, 73% on the others. Missed when an input has another above .95: 23% (30% before).
+- Price against fit, 48 of the 49 rebuilt: medians fit -.6, price -3.2, sum -3.7. The fit is for the right graph or neutral in 19; in 18 the price alone outweighs a better fit; in 29 the fit is against it, in 9 the price too.
+- w = 1/2, two-graph comparison: the right graph wins in 6 of 48 (now 0), the same six laws as above; in 15 of 48 w = 1/2 moves away from it. Of 98 rebuilt right laws 34 have a different stored graph; it wins in 2 now and in 2 others at w = 1/2.
+- The permuted run is read against these 100 of 153.
+
+612 fits, 153 complete laws on 39 tables
+
+| arm | right | missed | added | neighbour | mse | failed |
+|---|---|---|---|---|---|---|
+| normal | 0.654 | 0.438 | 0.444 | 0.118 | 0.064 | 0.000 |
+| shape | 0.621 | 0.464 | 0.471 | 0.131 | 0.057 | 0.000 |
+| shape_ours | 0.608 | 0.418 | 0.451 | 0.098 | 0.062 | 0.000 |
+| shape_uneven | 0.582 | 0.536 | 0.588 | 0.111 | 0.076 | 0.000 |
+
+| loss (positive = worse than the base arm), unit = table | median | 95% interval | 80% interval | P(more than the amount (.03 right, .01 error)) | verdict |
+|---|---|---|---|---|---|
+| shape against normal: right | +0.029 | -0.030 to +0.095 | -0.010 to +0.071 | 0.49 | no loss shown |
+| shape against normal: mse | -0.007 | -0.024 to +0.001 | -0.017 to -0.001 | 0.00 | no loss shown |
+| shape against normal: missed | +0.018 | -0.082 to +0.131 | -0.045 to +0.086 | 0.26 | no mark |
+| shape against normal: added | +0.019 | -0.073 to +0.127 | -0.040 to +0.086 | 0.27 | no mark |
+| shape_ours against normal: right | +0.041 | -0.011 to +0.108 | +0.007 to +0.082 | 0.65 | LOSS |
+| shape_ours against normal: mse | -0.003 | -0.021 to +0.014 | -0.014 to +0.007 | 0.06 | no loss shown |
+| shape_ours against normal: missed | -0.025 | -0.135 to +0.086 | -0.095 to +0.045 | 0.09 | no mark |
+| shape_ours against normal: added | +0.008 | -0.114 to +0.120 | -0.069 to +0.080 | 0.23 | no mark |
+| shape_uneven against shape: right | +0.039 | -0.016 to +0.105 | +0.003 to +0.080 | 0.62 | LOSS |
+| shape_uneven against shape: mse | +0.021 | -0.008 to +0.046 | +0.004 to +0.036 | 0.81 | LOSS |
+| shape_uneven against shape: missed | +0.075 | -0.034 to +0.180 | +0.006 to +0.142 | 0.68 | no mark |
+| shape_uneven against shape: added | +0.106 | -0.013 to +0.315 | +0.025 to +0.223 | 0.81 | no mark |
+
+
+| kind | detectable | missed | missed in search laws | in model laws | median largest correlation of its inputs: missed | found |
+|---|---|---|---|---|---|---|
+| lin | 370 | 42 (11%) | 13 | 27 | 0.77 | 0.58 |
+| inter | 45 | 6 (13%) | 1 | 4 | 0.75 | 0.68 |
+| square | 14 | 5 (36%) | 0 | 5 | 0.75 | 0.85 |
+| cube | 1 | 1 (100%) | 0 | 1 | 0.03 | nan |
+| ratio | 5 | 3 (60%) | 2 | 1 | 0.88 | 0.61 |
+| log | 9 | 3 (33%) | 0 | 3 | 0.06 | 0.47 |
+| sin | 10 | 3 (30%) | 0 | 3 | 0.70 | 0.35 |
+| cos | 8 | 4 (50%) | 1 | 3 | 0.70 | 0.40 |
+
+| largest correlation of the term's inputs with another input | detectable | missed |
+|---|---|---|
+| 0 to 0.5 | 187 | 8% |
+| 0.5 to 0.8 | 155 | 18% |
+| 0.8 to 0.95 | 63 | 17% |
+| 0.95 to 1.01 | 57 | 23% |
+
+| missed terms | search | tie | model | median t |
+|---|---|---|---|---|
+| nothing, t < 10 | 12 | 1 | 10 | 6.8 |
+| nothing, t >= 10 | 0 | 0 | 7 | 15.7 |
+| same inputs, other form | 3 | 1 | 23 | 7.7 |
+| stand-in, |r| > .8 | 2 | 1 | 7 | 6.5 |
+
+| wrong added terms | search | tie | model |
+|---|---|---|---|
+| extra form of a found input | 0 | 0 | 16 |
+| extra input | 6 | 4 | 12 |
+| for a missed term: same input | 6 | 1 | 17 |
+| for a missed term: |r| > .8 | 2 | 1 | 6 |
+
+## Near ties: what a report could look like (text only, no code; the owner decides)
+
+Rule for the two examples: the first law in seed order of each type within 3 nats whose missed term is a single input and no exact copy. "Odds" compare two graphs only, exp(nats).
+
+**Same input, other form** (842236, fiat-500, 1,050 rows, planted: linear in x2):
+> y = .0475 sqrt(x2) + 1.57e-10 x3^2 - 1.62e-5 x3 x4 - 1.25
+> Inputs x2, x3 and x4 are used. The form in x2 is not settled: sqrt(x2) is preferred to x2 by 3.7 to 1. Read it as "rises with x2", not as a square root.
+
+**Stand-in** (842084, mu284, 198 rows, planted: x2):
+> y = .00494 x1 - .00897 x3 - .372 x9 + 1.90
+> x3 can be exchanged for x2 (correlation .999): the equation with x2 instead is 6.5 times less likely, too little to decide. The data support "x2 or x3", not x3.
+
+In both cases the second graph is the planted one, which a real report would not know; it would list the best graphs found within a fixed number of nats.
