@@ -136,3 +136,6 @@ Pure linear sets: BEHIND in squared error against spike-and-slab on x (.131 v .1
 ## linear_only on the 50 linear sets (linear_arm.py, linear_report.py, results/mild_linear_only.txt); one variant, a331ec8 as it is
 Error .105 against .162 for the default (p 7e-5), .131 spike-and-slab on x (p .006), .113 / .101 lasso on x (level); right 40, default 41, spike-and-slab 42. In 2 sets it keeps every input (252 and 83 false terms); .21 false terms per set in the others.
 The default's deficit is the price per term (ln p + 2.9 against about ln(p / 5)): three sets carry 1.18 of 1.57, and spike-and-slab's equation is .07 to 1.45 nats below ours in all 8 sets where it wins by more than .02. An option for users who know the problem is linear; no gain of the default method.
+
+## Confirmation of linear_only on the 50 linear sets of 810,100-810,199 (written before the run; linear_only and the linear packages have not seen them, our default has)
+Same code, no change. Main comparison: squared error of linear_only's equation against spike-and-slab's equation (x, size 5), sign flips, p < .05 confirms. Beside it: against its own fit, lasso (one-SE, own fit), our default; right terms; number and size of 'keep every input' answers. Reported whatever comes out.
