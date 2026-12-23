@@ -60,3 +60,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Counting: 51 noise (first run, 1.356 -> 1.355, 678150f), so trig-pysr-b's run of 51 stays void for good.
 - Shard 61: first try on v2-wide drifted (2.109 -> 1.653, -22%), repeated there. pysr-b stopped its run of 36, nothing of it pushed. Void files now pushed: 54 srbench, 58 trig-operon (plus one drift file), 51 trig-pysr-b.
 - **03:15 UTC: all 72 shards in, 1,800 rows, all ok, none over 125 s.** Last: 61 on v2-wide, second run (-8%). Exact files with commit and sha256: notes/new_law_files.md. 27 drift files (one of them, 58 on trig-operon, belongs to a void run), 3 void files. Rows unread until the auditor has graded.
+- VOID, pushed after the list was sent: srbench's run of 64 (0d7a424, sha256 55aff9c70a8cbec3, 1.981 -> 1.796); search-additive's run counts (063be7e, 02:39 UTC). notes/new_law_files.md is left as sent. All hosts are finished.
