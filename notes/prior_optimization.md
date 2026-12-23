@@ -40,3 +40,8 @@ Agreed with the auditor on the rounds: the order of the three arms rotates from 
 
 Full runs: `opt_run.py` with notes/patches/prior_knobs.patch (checked: at the present prior the same scores as a331ec8 on 4 family sets, one of them cut by the clock and then equal in the rerun; at two other settings, on toy data, the same scores as opt_prior.py to 1e-13). The nested choice "with or without intercept" keeps g = N for every c.
 Laws (guard): the public file has no noiseless test points, so error and right answers are taken at the 300 given inputs against the published law (its signal / noise ratio reproduces the published one: median ratio .99, .72 to 1.19). In-sample, hence lenient; a guard, not a result.
+
+## Fixed before the first cheap point (23 December, 07:55 UTC)
+- Start point: a331ec8 (the frequency grid did not pass). Its saved states: results/mild_states.jsonl.gz (400 best per family set); the laws' states are being made now, at the present prior only.
+- A = .01. Ours .1817 on 810,000-810,099; leader spike-and-slab library, own fit, .1712. Operon's declared pick (.1838 on 90 sets) would be at .1654 if the 10 missing sets had error 0; so 10% of the gap stays below .01 whatever they bring.
+- opt_prior.py sha256 8371c93e768c1e40475c3183f31fb81abf6aec35860eabb63d67715a5c6a98a8
