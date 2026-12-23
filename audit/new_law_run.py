@@ -17,9 +17,15 @@ def parse(x, m, xs):  # a decimal beyond the double range (|exponent| > 308) is 
     big = {}
     def far(g): big[q := f"far{len(big)}"] = sp.Float(mp.mpf(g[1]) * mp.mpf(10) ** int(g[2])); return q
     x = re.sub(r"(?<![\w.])(\d+\.?\d*)[eE]([-+]?\d{3,})", lambda g: far(g) if abs(int(g[2])) > 308 else g[0], x.replace("^", "**")); return sp.sympify(x, locals={v.name: v for v in xs} | {v.name.upper(): v for v in xs} | dict(square=lambda a: a ** 2) | big)
+REPAIR = {("bms", 850089): ("(x4 + 4.44321971029961)", "(x4 - 4.44321971029961)")}  # the printed sign of one constant is wrong; with the other sign the equation gives BMS's own training error to 15 digits
+def repair(r):
+    if (k := (r["method"], r["seed"])) not in REPAIR: return r
+    a, b = REPAIR[k]; assert r["expr"].count(a) == 1; return r | dict(expr=r["expr"].replace(a, b))
+def float32(r, X):  # Operon computes in Float32; large terms that cancel then shift its error
+    return eval(r["expr"].replace("^", "**"), {"__builtins__": {}}, {q: getattr(np, q) for q in ("exp", "log", "sqrt", "sin", "cos", "square")} | {f"X{j + 1}": X[:, j].astype(np.float32) for j in range(X.shape[1])})
 def reproduces(r, D):  # the printed equation gives the package's own training error; Float32 packages: 1%
     xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", positive=True); y = D["y"]
-    with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify(xs, parse(r["expr"], r["method"], xs), ["numpy", "scipy"])(*D["X"].T)), y.shape); return bool(np.isrealobj(v) and abs(np.mean((v - y) ** 2) - r["mse_train"]) < .01 * r["mse_train"] + 1e-9 * y.var())
+    with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify(xs, parse(r["expr"], r["method"], xs), ["numpy", "scipy"])(*D["X"].T)), y.shape); ok = lambda v: bool(np.isrealobj(v) and abs(np.mean((v - y) ** 2) - r["mse_train"]) < .01 * r["mse_train"] + 1e-9 * y.var()); return ok(v) or r["method"] == "operon" and ok(float32(r, D["X"]))
 def errors(e, xs, D):  # relative squared and absolute error against the noiseless law, capped at 1; not finite = 1
     g = sp.lambdify(xs, e, ["numpy", "scipy"]); o = {}
     for c, X, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
@@ -49,7 +55,7 @@ def compare(Q):
     print("laws no arm has right:", sum(not any(V[m][k]["right"] for m in ARMS) for k in K)); return T
 def grade(block, files):
     B = {D["meta"]["seed"]: D for D in load(block)}; assert all(NL.digest(D) == D["sha256"] for D in B.values()); R = {}
-    for r in (json.loads(l) for f in files for l in open(f)): assert (k := (r["method"], r["seed"])) not in R, k; R[k] = r
+    for r in (json.loads(l) for f in files for l in open(f)): assert (k := (r["method"], r["seed"])) not in R, k; R[k] = repair(r)
     assert set(R) == {(m, s) for m in METHODS for s in B}, "not complete: nothing is graded"; assert all(len({r["code"] for (m, _), r in R.items() if m == q}) == 1 for q in METHODS)
     bad = {(r["host"], r["shard"]) for r in R.values() if abs(r["host_factor_after"] / r["host_factor"] - 1) > .2}; assert not bad, ("rerun these shards for all methods", bad)
     off = [(m, s) for (m, s), r in R.items() if r["status"] == "ok" and not reproduces(r, B[s])]; assert not off, ("printed equation is not the package's own prediction: settle these before any grading", off)
