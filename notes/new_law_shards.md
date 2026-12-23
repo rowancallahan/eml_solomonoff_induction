@@ -21,3 +21,5 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Moved:** shard 0 drifted twice on srbench (-33%, -20.4%), goes to noise.
 - v2-wide's container restarted during the second run of shard 19 (before 00:40 UTC). The 9 rows finished before the restart: 850019 ours, operon, bms, pysr, sissopp; 850091 ours, sissopp, operon, pysr. The other 16 ran after it at the same factor (1.302); factor after 1.278, so the shard counts (rule confirmed by the auditor before the factor was known).
 - trig-pysr-b's container restarted about 00:55 UTC, after shard 46 was measured and before any of its jobs had finished; started afresh.
+- srbench: first try of shard 11 drifted (+22%), the second counts (+15%). synthesis: first try of shard 31 drifted (+25%), repeated.
+- **Reassigned at 01:14 UTC, not started anywhere, only to finish earlier** (no result known): 61 search-additive -> v2-wide, 71 search-additive -> pysr-b, 64 srbench -> bms-a, 63 synthesis -> trig-pysr-b. The old host skips them through an empty placeholder file that is never committed.
