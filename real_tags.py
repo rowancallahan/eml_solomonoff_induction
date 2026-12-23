@@ -24,7 +24,7 @@ def tag(a):
     A, B, c = np.array(A), np.array(B), np.mean(C); z = P.error((A - B) / c); N, p = len(A), D.data(n)[0].shape[1]; hi, lo = float((z > .01).mean()), float((z < .01).mean()); fe, re = A.mean() / c, B.mean() / c
     return dict(set=n, new=new, N=N, p=p, wide=p >= N / 5, few=float(fe), ridge=float(re), k=float(np.mean(k)), d=float(np.median(z)), lo=float(np.percentile(z, 10)), hi=float(np.percentile(z, 90)), p_dense=hi, tag="nls" if min(fe, re) > .95 else "dense" if hi >= .9 else "sparse" if lo >= .9 else "unclear")
 if __name__ == "__main__":
-    import real_new as N, real_cv as C; J = [(n, True) for n in N.dev()] + [(n, False) for n in C.NAMES]
+    import real_new as N, real_cv as C; J = [(n, True) for n in N.dev() + [e["name"] for e in N.S.EXTRA]] + [(n, False) for n in C.NAMES]
     import collections; from multiprocessing import get_context
     with get_context("spawn").Pool(2, maxtasksperchild=1) as P: R = P.map(tag, J, chunksize=1)  # one process per set: real_new and real_cv must not meet in one process
     json.dump(R, open("results/real_tags.json", "w"), indent=0); print("| set | N | p | wide | few inputs (number) | ridge | few - ridge, median [80%] | P(> .01) | tag |\n|---|---|---|---|---|---|---|---|---|")
