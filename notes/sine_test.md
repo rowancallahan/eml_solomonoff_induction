@@ -75,3 +75,15 @@ What it rests on:
 - Overlong in the candidate: 870183, 870241, 870324, 870336. Three were overlong in the base too, 870324 is new; none of the four is right in either version. (870188, 870307 and 870316 are wrong as well, but under the limit.)
 - Against PySR (side column, no claim): right 0.0 points [-5.9, +5.9]; length pick -5.4 [-11.5, +0.7]; errors open. PySR alone ran on other hosts and with 120 s.
 Files: results/sine240_*, all rows in results/sine_rows/rows.tar.gz.
+
+### The four overlong equations: prior or search? (asked by the coordinating session; describes, changes no mark)
+`audit/overlong_score.py`: each equation scored in the candidate's own model, constants refitted, no search. Log posterior in nats:
+
+| law | truth | printed | truth ahead by | shortened: best after dropping one term |
+|---|---|---|---|---|
+| 870183 | 159 | -57 | 216 | -65, within 10 nats |
+| 870241 | 276 | 234 | 42 | 211 |
+| 870324 | 338 | -193 | 531 | -190, higher than the printed one |
+| 870336 | 368 | 243 | 125 | 186 |
+
+**Search, not prior, in all four:** the model prefers the true equation by 42 to 531 nats and did not find it. The prior already charges the long ones 47 to 107 nats, the truths 21 to 30. Shortening by terms gives nothing within 10 nats on two of the four. Limit: only versions with terms dropped one by one were tried; what the search itself had seen was not stored.
