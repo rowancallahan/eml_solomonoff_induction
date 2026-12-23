@@ -7,7 +7,9 @@ def block(b):
     return [t["seed"] for t in json.load(open(LAWS + "_truths.json")) if not {"sin", "cos"} & set(t["kinds"])] if b == "laws" else list(dict(dev=range(810_000, 810_200), final=range(810_300, 810_500))[b])
 def one(code, b, s):
     sys.path[:0] = [code, HERE]; import bench_unified as U, model, infer, family as F, family_grade as G; assert model.__file__.startswith(code) and infer.__file__.startswith(code) and [model.KT, model.KS, model.KC] == [json.loads(os.environ["THETA"])[i] for i in (0, 2, 3)]
-    if b == "laws": z = np.load(LAWS + ".npz"); D = {k: z[f"{s}_{k}"] for k in ("X", "y", "Xt", "ft")}
+    if b == "laws": 
+        import sympy as sp; z = np.load(LAWS + ".npz"); X, y = z[f"{s}_X"], z[f"{s}_y"]; t = next(t for t in json.load(open(LAWS + "_truths.json")) if t["seed"] == s); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
+        f = np.broadcast_to(sp.lambdify(xs, sp.sympify(t["truth"], locals={v.name: v for v in xs}), "numpy")(*X.T), len(X)); assert np.isfinite(f).all() and .6 < f.std() / (y - f).std() / t["snr"] < 1.4, "not the law of these data"; D = dict(X=X, y=y, Xt=X, ft=f)  # the public file has no test points: error at the given inputs, against the noiseless law
     else: D = F.draw(s)
     r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; st = r["st"]; o = dict(seed=s, block=b, secs=round(r["secs"], 1), lp=st.lp, top=st.top, trees=repr(st.trees))
     if "STATES" in os.environ: import pickle; C = sorted(r["m"].finite(), key=lambda c: -c.lp)[:2000]; pickle.dump(dict(seed=s, noise=r["m"].noise, states=[(c.top, c.trees, c.lev, c.lpr, c.v) for c in C]), open(f"{os.environ['STATES']}/{s}.pkl", "wb"))
