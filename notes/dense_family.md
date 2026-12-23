@@ -89,3 +89,11 @@ mark 1: lognormal chosen for the winner in 297 of 300 = 0.990 (>= .95): MET
 | 50 | 22 / 5 | 0.90 [0.84, 0.95] | 21 / 2 | 0.95 [0.91, 0.99] | -0.06 [-0.10, -0.02] |  |  |
 
 lead on the log scale minus normal scale, nats: median +1.38, 10th to 90th percentile -0.0 to +3.9; the winner changes in 10 of 300
+
+## dense4.patch: the wording after the calibration (not merged; dense3.patch stays as checked)
+
+Same computation as dense3.patch, only the text differs: the lower shares of the log scale for both scales, and "predict better here than the best equation" instead of "better explained by", with the reminder that a short law may still be true and how often that happened (61 of 200 simulated sets with one on ln y, 52 of 200 on y). Check: `patches/check_dense4.py`.
+
+Is "predict better" true? Among the sets where the dense state leads, it has the smaller error against the true law in 40 of 61 sparse and 71 of 75 dense sets (log scale), 32 of 52 and 71 of 76 (normal scale); with both blocks weighed 1 : 1 that is 86% and 85%. Above 10 nats: 18 of 22, 48 of 50; 12 of 17, 47 of 49. A tendency, weakest where a short law is true.
+
+`patches/dense_exp.py` now runs three fits side by side and stops at once when a worker is killed (tested), instead of waiting for ever; the rows are counted at the end.
