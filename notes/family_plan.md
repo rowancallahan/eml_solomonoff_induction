@@ -236,3 +236,6 @@ No open block has multiplicative noise: family.py, family_dense.py and new_laws.
 Right terms are also shown for the sets with at least one detectable term (164 of the 200 in the first draw).
 
 Both changes checked in the code (real-data 3224a90, 23 December): inner seeds 844,000 and up, mark on the corrected answer. ACCEPTED before the first counted fit; 438 of 1,198 terms detectable in the new draw.
+
+## Rule for choices among our own versions (owner, 23 December, 16:50 UTC)
+Rule B is in force: 80% interval of the improvement above 0 AND best estimate at least the minimum amount. Not backwards. Sealed tests against rivals keep the strict rule with 95%. Entered in notes/sine_test.md. 811,500-811,699 are used there for the harm check of the sine candidate.

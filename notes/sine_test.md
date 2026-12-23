@@ -1,0 +1,36 @@
+# Last test of the sine step: 240 new laws, and harm on mostly linear data
+Approved by the owner on 23 December, 16:50 UTC (list of five decisions, put to them by the coordinating session; checked there by the auditor). Written before any draw.
+
+## Rule in force from now on for choices among our own versions (owner, 23 December)
+**Rule B: the 80% credible interval of the improvement lies above 0 AND the best estimate (posterior median) reaches the minimum amount**: 3 of 100 right answers; squared error max(.01, 10% of our gap to the leader). Posterior: `audit/posterior.py` with its sceptical prior, as before. Not backwards: 870,000-870,119 stays NOT ADOPTED. Sealed tests against rivals keep the strict rule with the 95% interval.
+
+## What is compared
+- Base: a331ec8. Candidate: a331ec8 + `audit/combined.patch` (search-additive be9cfad8, notes/combined.patch): infer.py cab4aa5ecc41b9ca, model.py afae3c7d00f2d774; applied by the auditor, hashes agree. **Frozen here.** Against the candidate of the first 120 laws (2afce91) it adds: each class is represented by its cheapest tree (also trees outside the grammar, so a raw eml(x, z) can be printed), a cache for the second start, each pair counted once in the scan. The switches in it (EML_OFF) must be unset; the driver stops otherwise.
+- PySR with both picks beside them, on the laws only. No claim against PySR follows.
+- **This is the third look at the sine step** (28 old laws: missed; 870,000-870,119: missed under the rule of that time). It is said wherever the result is reported. The 240 laws stand alone and are not pooled with the 120. It is the last look at this step.
+
+## Data
+- Laws: 870,120-870,359, generator unchanged, no law of the first 120 again. X and y are handed out with hashes; truths stay with the auditor until all rows are in.
+- Harm: family.py, 811,500-811,699 (100 L, 90 M, 10 N), not seen by this candidate (it has seen 810,000-810,099). real-data runs a331ec8 on the sets with y > 0 among them for another question. The truths of these open seeds could be drawn by anybody; nobody does before the grading.
+
+## Marks, all needed for "passed"
+On the 240 laws, candidate against base:
+1. right answers: rule B, amount 3 points;
+2. squared error in range (capped at 1): rule B, amount max(.01, 10% of the base's gap to the leader among base, PySR, PySR's length pick); computed and committed before the candidate's rows are graded;
+3. equations of more than 3 times the truth's size: at most a third of the base's number;
+4. median time at most +10%.
+
+No harm on the 200 family sets (limits of the coordinating session, 1 and 4 made strict by the auditor, 5 added by the auditor):
+1. right terms: the whole 80% interval of the change lies above -3 points;
+2. hidden mild terms: at most 3 of 100 detectable ones fewer (count; interval shown);
+3. false symbolic terms: at most 3 more per 100 sets (count; interval shown);
+4. median time at most +10 s;
+5. squared error: the whole 80% interval of the rise lies below .01.
+
+What the harm check can see: on 810,000-810,099 the candidate changed 3 of 100 equations. With so few changes the interval of mark 1 is about +-1 to 2 points.
+
+"Passed" makes the candidate eligible. Adoption as the default, a merge and any sealed test need the owner's word.
+
+## Runs
+`audit/sine_drive.py` (from 4ddcb5d468174474; changed: the patch, the blocks, no PySR on the family sets, inputs may be negative there, BMS / SISSO++ / Operon taken out), `audit/sine_run.sh`, list of shards `notes/sine_shards.tsv`: only the run of the host named there counts. Laws in 48 shards of 5, family sets in 20 of 10.
+Grading: `audit/sine_grade.py`, committed before any row.
