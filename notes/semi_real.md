@@ -29,6 +29,8 @@ Runner: `semi_run.py`. Rehearsal: 3 fits, 62 to 103 s each under load; estimate 
 
 ## Result (624 fits, all finished; 153 laws on 39 tables counted)
 
+**SUPERSEDED: do not quote any number of this section. Exact copies of an input were graded as wrong; the valid numbers are under CORRECTION below.**
+
 612 fits, 153 complete laws on 39 tables
 
 | arm | right | missed | added | neighbour | mse | failed |
@@ -59,10 +61,12 @@ With 155 laws (KEEP=1) every verdict is the same.
 - The prediction error does not suffer from the tails (-.007, -.003): what is lost is terms, not prediction.
 - **Mark for a variance model: met, narrowly**, in right terms (+3.7, 80% +0.3 to +7.5) and in error (+.021, 80% +.004 to +.036). Without ames_housing as a donor the error is +.013 (-.007 to +.026). Arm 4 is harder than real data, since the lognormal fit is hardly ever possible here.
 - Uneven variance adds .12 wrong terms per law (95% +.005 to +.32).
-- Even with normal noise only 63% of the 153 laws (3 of 156 removed by the rule on ungradeable terms) have all right terms on real inputs: .46 detectable terms missed and .47 wrong ones added per law. That is a larger loss than the noise shape causes.
+- [superseded] Even with normal noise only 63% of the 153 laws (3 of 156 removed by the rule on ungradeable terms) have all right terms on real inputs: .46 detectable terms missed and .47 wrong ones added per law. That is a larger loss than the noise shape causes.
 - The mark decides what is worth building, nothing more.
 
 ## Why 37% of the laws are not fully right with normal noise (semi_cause.py, results/semi/cause.json; no new fits)
+
+**SUPERSEDED: do not quote any number of this section. Exact copies of an input were graded as wrong; the valid numbers are under CORRECTION below.**
 
 153 of 156 laws; 3 removed in all arms by the rule above (a planted term constant on the grading rows). For each law the best right graph (all detectable planted terms, plus undetectable ones that raise the score) is scored by our own model and compared with the stored answer. 97 laws right, 56 not.
 
@@ -76,11 +80,11 @@ With 155 laws (KEEP=1) every verdict is the same.
 | - all detectable terms found, a wrong one added | 16 |
 
 - In all 16 laws of the last line at least one planted term is undetectable and left out; the added term may stand for it (not tested).
-- The right graph is within 3 nats of the answer in 22 of the 52 laws, within 5 in 34, within 10 in 46. Our single equation hides near ties.
-- Share missed by the t-value of a detectable term: below 6: 45%, 6 to 10: 31%, 10 to 20: 11%, above 20: 5%. By the largest correlation with another input: below .5: 8%, .5 to .95: about 18%, above .95: 30%.
+- [superseded] The right graph is within 3 nats of the answer in 22 of the 52 laws, within 5 in 34, within 10 in 46. Our single equation hides near ties.
+- [superseded] Share missed by the t-value of a detectable term: below 6: 45%, 6 to 10: 31%, 10 to 20: 11%, above 20: 5%. By the largest correlation with another input: below .5: 8%, .5 to .95: about 18%, above .95: 30%.
 - The two large search failures: Acute_Myeloid_Leukemia (4,251 inputs, 43 terms, 51 nats) and space_ga (a cosine, 60 nats).
-- Wide tables: 46% of the laws right (46 laws), others 71% (107).
-- The evidence contains fit and price together; how much of the 52 is price is not split here, because the rows do not hold the answer's prior.
+- [superseded] Wide tables: 46% of the laws right (46 laws), others 71% (107).
+- [superseded] The evidence contains fit and price together; how much of the 52 is price is not split here, because the rows do not hold the answer's prior.
 
 **Planned, not run**: the same laws on the same tables with every column permuted on its own: margins kept (so log and ratio stay possible), correlation gone. Its loss against arm 1 is the price of correlation. 156 fits, about 1 hour on a host.
 
@@ -123,6 +127,8 @@ model nats, quartiles [-29.4  -6.8  -4.5  -2.   -0.7]
 | for a missed term: |r| > .8 | 3 | 4 | 7 |
 
 ## Price against fit in the 52 laws, and w = 1/2: comparisons of two stored graphs, not a recovery rate (semi_w.py, results/semi/w.json)
+
+**SUPERSEDED: do not quote any number of this section. Exact copies of an input were graded as wrong; the valid numbers are under CORRECTION below.**
 
 The rows hold equations, not graphs; each graph was rebuilt from its equation and accepted only if it gives the stored score to .02 nats: 55 of the 56 wrong ones, 95 of the 97 right ones. w = prior share of plain inputs among the roots (.115 now). 1/2 makes each plain input 1.47 nats cheaper and each other root .57 dearer.
 
