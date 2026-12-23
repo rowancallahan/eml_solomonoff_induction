@@ -25,7 +25,7 @@
 | kin8nm, 2 family sets, 1 of 4 laws | 0 | |
 | 3 of 4 laws | .1 - .6% | 68 |
 
-With scaled columns (one line) the claimed cost is right except in a handful of cases. **But the answers do not get better:** 4 real sets x 5 folds, 1x, paired: mean error .1720 -> .1739 (airfoil .1075 -> .1039, california .2964 -> .3063, concrete .1410 -> .1407, auto-mpg .1430 -> .1443). Exact scoring repairs most wrong picks. So: a matter of correctness, not a gain.
+With scaled columns (one line) the claimed cost is right except in a handful of cases. **But the answers do not get better:** 4 real sets x 5 folds, 1x, paired: mean error .1720 -> .1738, score higher in 6 fits, lower in 5 (airfoil .1075 -> .1039, california .2964 -> .3063, concrete .1410 -> .1407, auto-mpg .1430 -> .1443). Exact scoring repairs most wrong picks. So: a matter of correctness, not a gain.
 
 It matters for the plan: what is cut off depends on rounding. A faster `solve` can give equal answers on raw-unit data only after the scaling, and the scaling itself changes some answers.
 
