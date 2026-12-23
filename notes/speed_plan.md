@@ -1,0 +1,47 @@
+# Faster regression move: profile and plan (no code changed; combined candidate, infer.py cab4aa5ecc41b9ca)
+
+## Where the time goes (budget 110 s, one thread; results/diag/peel_profile.txt, peel_lines.txt)
+| operation | airfoil f0 (N 1,200, p 5; stopped by the deadline) | family 810090 (N 280, p 9; 12.8 s) | family 810063 (N 441, p 818; stopped by the deadline) |
+|---|---|---|---|
+| `solve`: best subset of 200 - 600 columns | 42%, 5,833 calls of 8.3 ms | 27%, 1,547 of 2.2 ms | 47%, 6,878 of 7.6 ms |
+| `Model.fit`: constants of a whole equation | 31%, 1,376 of 26 ms | 3%, 366 of 1.2 ms | 10%, 2,509 of 4.3 ms |
+| `waves`: scan for sines | 13%, 10 of 1.5 s | **62%**, 4 of 2.0 s | 4%, 10 of .46 s |
+| `guess`: predicted score | 7% | 0% | 1% |
+| `table`: next factor | 2% | 3% | 8% |
+| library and pool of the chains, chains | 1% | 1.5% | 25% |
+
+- Inside `solve`: building the weighted column matrix with its norms takes about a quarter to a third (2.7 / .5 / 2.1 ms). Then 23 - 30 "best further column" steps per call, mostly swaps, .02 - .05 ms each, and one matrix product per new column (.02 - .16 ms).
+- Inside `Model.fit` (airfoil): Jacobians 48%, scipy's own work 36%, residuals 15%. A few fits run into the limit of calls (16 of 976 on airfoil, 61 of 907 on 810063) and take 16% and 54% of the fitting time.
+
+## A fault found on the way: columns of different size (diag/gram_scale.py)
+`solve` inverts the Gram matrix of the chosen columns unscaled, with a cut-off at 1e-15. If column sizes differ by more than about 3e7 (raw units: x1^3 up to 8e12 next to x5 = .01), well determined directions are cut off and the step picks a column that is truly worse. a331ec8 has it too. It touches proposals only, never the score of an equation.
+
+| data | regressions with a truly worse pick (> 1 nat) | largest loss, nats |
+|---|---|---|
+| airfoil f0: combined / a331ec8 | 23% / 22% | 667 / 692 |
+| california housing f0 | 12% | 2,724 |
+| concrete f0 | 10% | 600 |
+| auto-mpg f0 | 5% | 411 |
+| kin8nm, 2 family sets, 1 of 4 laws | 0 | |
+| 3 of 4 laws | .1 - .6% | 68 |
+
+With scaled columns (one line) the claimed cost is right except in a handful of cases. **But the answers do not get better:** 4 real sets x 5 folds, 1x, paired: mean error .1720 -> .1739 (airfoil .1075 -> .1039, california .2964 -> .3063, concrete .1410 -> .1407, auto-mpg .1430 -> .1443). Exact scoring repairs most wrong picks. So: a matter of correctness, not a gain.
+
+It matters for the plan: what is cut off depends on rounding. A faster `solve` can give equal answers on raw-unit data only after the scaling, and the scaling itself changes some answers.
+
+## Plan
+Factor of the part: measured on real inputs of the three cases (diag/peel_micro.py) unless marked "guess". Factor of the whole fit: computed from the shares above, not measured.
+
+| rank | change | factor of the part | whole fit: airfoil / 810090 / 810063 | lines | equal answers? | easy to check? |
+|---|---|---|---|---|---|---|
+| 1 | scan: sum and difference of two frequencies from the same four real products | product 2.1 / 1.8 / 1.8 | 1.05 / 1.3 / 1.02 | +3 | yes up to rounding; the scan only ranks, exact fits follow | yes |
+| 2 | `solve` without the weighted matrix: norms and products straight from the constant columns; needs the scaling | building 2.3 / 2.3 / 2.5 | 1.08 / 1.04 / 1.09 | +4, +1 scaling | only against a version with scaling | yes |
+| 3 | all swaps of a set in one step from one inverse | swaps 2.8 / 1.5 / 2.3 | 1.04 / 1.02 / 1.05 (guess) | +6 | as 2; 395 of 395 choices equal on the two family sets, 265 of 295 on airfoil (the fault above) | fairly |
+| 4 | scan in float32 on top of 1 | product 3.8 / 3.1 / 3.1 in total | +.02 / +.2 / 0 | +1 | ranks may swap in near ties | yes |
+| 5 | derivatives of the constants in one pass instead of one evaluation per constant | Jacobian about 2 (guess) | 1.08 / 1.01 / 1.02 | +20 | nearly; the fit takes slightly other steps | less |
+| 6 | compiled inner loop for `solve` | 3 - 4 (guess) | 1.4 / 1.25 / 1.5 | +60 and a compiler | as 2 | no |
+
+- **Recommended: 1 alone.** Three lines, no new idea, and the only one that clearly helps ordinary, mostly linear data. 2 is worth it only if the scaling is wanted anyway.
+- 1 + 2 + 3 together: about 1.2 / 1.4 / 1.2. No simple change makes this move several times faster; the time is spread over many small steps.
+- Where a fit runs into the deadline (airfoil, 810063), speed buys more search, not a shorter wait. Then "equal answers" can only be tested with a fixed amount of work.
+- Not equal answers, so not listed: a lower limit for the few fits that do not converge (up to 54% of the fitting time), fewer pilots, fewer columns.
