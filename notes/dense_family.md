@@ -101,3 +101,5 @@ Why not "predict better": Among the sets where the dense state leads, it has the
 ## TabPFN on the first 100 sets of the sparse family (`results/tabpfn_dev.{npz,jsonl}`, for the auditor's grader)
 
 60 of the 100 sets 810,000-810,099: only those with fewer than 200 inputs (a cut for time, made before the fits; the other 40 are not failures and must be left out for every method compared). Predictions only, no errors computed here. 60 of 60 ok. **36 of 60 took longer than 120 reference seconds (up to 622; field `late`)**: TabPFN is not at equal time there. Factors 1.80 (41 sets), 1.95 (12), 1.97 (7), in three starts, once 1.14 after the last fits: the seconds are rough.
+
+dense4.patch passed `patches/check_dense4.py`, all six points (sha256 4168bab0...): equations, constants and scores equal to the combined candidate's to the bit for prior odds 1, 1,000 and 0. The check covers three simulated data sets and one Poisson run.
