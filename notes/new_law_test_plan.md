@@ -147,3 +147,26 @@ Entered 23 December, 06:25 UTC, before the draw; ordered by the coordinating ses
 - Hosts, 08:54 UTC: shards 16 and 17 move from search-additive to noise, no row of them existed. Now 0-5 and 12-15 search-additive, 6-11 trig-operon, 16-23 noise.
 - Hosts, 09:17 UTC: shard 11 moves from trig-operon to search-additive, no row of it existed; a run of 11 on trig-operon would be void.
 - 23 December: all 24 shards in (360 rows, all ok; hashes in audit/dev870_files.txt). Shards 16 and 17 noise, 11 search-additive. Base version and PySR graded first: ours 69 right, error .0271; PySR 79 / .0178, length pick 86 / .0172. Minimum amount for the error: .01, fixed here before any row of the candidate was graded. No answer from the owner on the rule: rule A counts, rule B is shown beside it.
+
+### Result on 870,000-870,119 (23 December): NOT ADOPTED under rule A, the rule in force
+| | base a331ec8 | candidate 2afce91 | PySR | PySR, length pick |
+|---|---|---|---|---|
+| right of 120 | 69 | 75 | 79 | 86 |
+| squared error, in range | .0271 | .0135 | .0178 | .0172 |
+| squared error, outside | .187 | .132 | .121 | .123 |
+| overlong | 9 | 2 | 0 | 0 |
+| median s | 64.0 | 63.8 | 120.6 | 120.6 |
+
+| mark | improvement, sceptical (counts) | 80% interval | amount | rule A | rule B (shown only) |
+|---|---|---|---|---|---|
+| right answers, points | +3.9 | +1.5 to +6.6 | 3 | no | yes |
+| squared error | .011 | .005 to .020 | .01 | no | yes, just |
+| overlong at most a third | 9 -> 2 | | | yes | yes |
+| median time at most +10% | -0.3% | | | yes | yes |
+
+- An improvement is likely (both 80% intervals above 0), its size is not settled: P(more than the amount) .69 and .57. Rule B would have passed it. B was written down beforehand but not chosen; choosing it now for THIS block would be choosing after the result.
+- 95 of 120 equations are identical. The gain in error rests on few laws: 870,016 (.58), 870,008 (.55), 870,062 (.27), 870,108 (.21); without the largest the mean gain is .0089, without two .0043, without three .0021. Right answers: 7 gained (870,002 008 021 059 080 082 108), 1 lost (870,040).
+- Candidate against PySR (95%): error level, open (+.003 [-.011, +.027]; length pick +.002 [-.011, +.026]). Right answers: open against the default pick (-3.3 points [-12.0, +5.4]), BEHIND the length pick (-9.0 [-18.1, -0.1]).
+- The second PySR run (grid-trig-pysr-b a557aed) gives the same 79 and 86 right, on the same laws, and the same error to four digits: PySR's result does not hang on the host.
+- The gain belongs to the bundle of four changes, not to any single one. Nothing here says what it does on mostly linear data.
+- Scripts: audit/laws120_grade.py, audit/laws120_side.py; rows: results/dev870_base.jsonl, results/dev870_cand.jsonl. The block is used up: a new decision needs new laws.
