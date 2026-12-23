@@ -24,10 +24,11 @@ C.susier = lambda X, y, B: rfit("susier", X, y); C.boom = lambda X, y, B: rfit("
 _ours = C.ours
 def ours(X, y, B): r = _ours(X, y, B); r["ours"][1]["rss_gb"] = round(__import__("resource").getrusage(0).ru_maxrss / 2 ** 20, 2); return r  # peak memory of the fit
 C.ours = ours; C.SPLITS = os.environ.get("SPLITS", "f0 f1 f2 f3 f4 e0 e1 e2").split()
-C.data, C.split, C.__file__ = data, split, os.path.abspath(__file__)  # the runner and its workers use these
+C.__file__ = os.path.abspath(__file__); OLD = bool(os.environ.get("OLD"))  # OLD=1: the 28 older sets with their own splits, for the methods defined here
+if not OLD: C.data, C.split = data, split  # the runner and its workers use these
 def run(M, sets):
     from multiprocessing.pool import ThreadPool
-    k = [int(v) for v in sets.split("/")] if "/" in sets else None; N = dev()[k[0]::k[1]] if k else sets.split(); f = f"results/real_new/{os.environ['HOST']}.jsonl"; os.makedirs("results/real_new", exist_ok=True); done = {(r["dataset"], r["split"], r["method"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
+    k = [int(v) for v in sets.split("/")] if "/" in sets else None; N = (C.NAMES if OLD else dev())[k[0]::k[1]] if k else sets.split(); f = f"results/{'real_cv' if OLD else 'real_new'}/{os.environ['HOST']}.jsonl"; os.makedirs("results/real_new", exist_ok=True); done = {(r["dataset"], r["split"], r["method"]) for r in map(json.loads, open(f))} if os.path.exists(f) else set()
     p = {n: h["p"] for n, h in json.load(open("data/real_sets/clean_hashes.json")).items()}; J = [(n, s, m) for s in C.SPLITS for n in N for m in M.split() if (n, s, m) not in done and (s[0] == "f" or int(s[1]) < p.get(n, 9))]; assert subprocess.run(["git", "diff", "--quiet", os.environ.get("CODE", "a331ec8"), "--", "model.py", "infer.py", "icept.py", "bench_unified.py", "graph_eml.py"]).returncode == 0
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(f, "a") as o:
         F = C.cal(P); print("host factor", round(F, 3), len(J), "fits", flush=True)
