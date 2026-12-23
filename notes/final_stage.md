@@ -20,7 +20,7 @@ So the package may claim a "share among the equations found", not a probability.
 - Only toy cases (2 inputs, 30 rows). Nothing was run on family sets: marks B-E are open.
 
 ## Wording, whatever comes out of SMC
-**For the docs:** "The percentage beside an equation is its share among the equations the search found: exact scores, divided by their sum. It is not the probability of the equation. Equations that were not found are left out, so the true probability is lower, and by how much is not known."
+**For the docs:** "The percentage beside an equation is its share among the equations the search found: exact scores, divided by their sum. It is not the probability of the equation. Equations that were not found are left out, so the true probability is lower, and by how much is not known. We tried to estimate it with two samplers and offer neither: with 10 inputs the total of one was at least 1.7 times too low while its 8 runs agreed to within about a quarter."
 **For the output (proposal, for the next version; frozen files untouched):** column `share of found` instead of `mass` or `probability`, and under the table: "Shares among the N equations found; equations not found are not counted."
 
 # Plan: tempered SMC from the prior
