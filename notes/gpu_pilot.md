@@ -46,3 +46,8 @@ Arm 1 smaller: 100 starts at once, depth 3, 300 steps. Arm 2: batches of 4,000. 
 **Arm 3 is decided without a GPU: dropped.** It ends by itself after .1 - 3.8 s on one core (p 508 - 927), so a GPU would give the same answers a little sooner. Mean squared error .240 against .213 for arm 4 in 60 s; it scores higher than arm 4 on none of the 10 sets. At 4,251 inputs the scan of all pairs takes 14 s on one core in all (1.1e9 candidates in 3 steps, 1.1 GB; big.txt). The pair scan is not the bottleneck; the choice of a good set of terms is.
 
 Checks of the code (`check`): evidence of 962 constant-free forests equal to Model.score within .001 nats; hardened soft trees have the values of the tensor code. Positive control for arm 1, three laws that are exp-minus-log trees, 45 s: finds 2 of 3 at depth 3; 1/(x1 + x2) is missed by 44 nats. Not tested: CUDA.
+
+## Decisions before the GPU run (coordinator, 23 December)
+- Arm 3 is dropped on the CPU rehearsal. Order on the GPU: check, arm 2, arm 1.
+- "Loses none in total" = finds at least as many of the 20 as arm 4.
+- Arm 4 runs on the CPU host of search-additive with the final 600 s, four laws at a time (four reference jobs at once take 18.7 s each, one alone 18.5 - 18.9 s, so no handicap), through diag/gpu_pilot_arm4.py, which calls one() of the unchanged pilot. Committed ungraded, before any GPU row is seen: results/gpu_pilot/arm4.jsonl.
