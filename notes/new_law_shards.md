@@ -49,3 +49,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Shard 54 counts on search-additive (+10%). trig-operon's void run of 58 is kept as results/newlaw_void_58_trig-operon.jsonl (asked for by the auditor as a side check; it cannot change the result).
 - grid-linear: first try of shard 57 drifted (1.909 -> 1.238, -35%); the host rebooted about 02:25 UTC during the second run: the first 17 rows ran before, the last 8 after it at the stored factor (1.237).
 - Shard 45: first try on v2-wide drifted (1.428 -> 1.975, +38%), repeated there. **Shard 51 goes to search-additive instead of v2-wide** (started nowhere); only search-additive's run counts. Written 02:29 UTC.
+- **Moved again:** shard 45 drifted twice on v2-wide too (+38%, 1.815 -> 2.186 = +20.4%), goes to bms-a.
