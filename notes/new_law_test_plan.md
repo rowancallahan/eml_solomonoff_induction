@@ -22,7 +22,10 @@ Absolute errors give the same picture. 63 laws are right for no arm.
 - All 17 laws where our error exceeds 0.1 contain sin or cos; on 11 of them our search stopped by itself within 10 s of its 120. Of the 13 laws where it stopped that early, 1 is right.
 - The void double runs (shards 51, 54, 58) give the same number right for every arm.
 
-**Limits:** every law has the added linear term, which our factor screen was designed for, and ours still loses. Seeds 850,000-850,359 are used up: any later version needs a new block. Overlap with laws used in development after the list of 416 was not counted. Reading of 3 rows was settled after the data and before any grade (run log).
+**Footnote, overlap with development laws used after the list of 416** (audit/new_law_overlap.py): 9 of the 360 have the form of one, ignoring constants and the order of inputs. Three are the same including the linear term (850060, 850199, 850318), six only without it (850092, 850105, 850114, 850141, 850233, 850240). Without these nine the main number is unchanged (all three "behind"). Counted over 1,138 stored truth texts, seeds 700,000-799,999; 120 of them could not be read, 224 have more inputs than any new law, and some development files (core_linear, joint / snapshot runs) store no truth, so 9 is a lower bound.
+The void run of shard 64 (srbench) agrees as well: with 51, 54, 58 and 64 every arm has the same number right, except Operon's declared pick 13 against 12.
+
+**Limits:** every law has the added linear term, which our factor screen was designed for, and ours still loses. Seeds 850,000-850,359 are used up: any later version needs a new block. Reading of 3 rows was settled after the data and before any grade (run log).
 
 
 ## Amendment of 22 December, before the draw. Where it differs from the text below, this section holds
