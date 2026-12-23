@@ -33,3 +33,6 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Limit of the method for every shard with a restart: the driver keeps the factor from before it, so the time budgets of the later rows follow the old speed; only a difference over 20% at the end leads to a repeat.
 - 71 goes to grid-mae (first free host, 01:44 UTC).
 - pysr-b's container restarted about 01:43 UTC during shard 59: the first 21 rows ran before, the last 4 after it at the stored factor (1.966).
+- First tries over 20%, repeated in full: 55 (noise, +44%, restart in the middle), 29 (search-additive, -47%, restart in the middle; the second try counts), 59 (pysr-b, -23%, restart in the middle).
+- srbench's container restarted about 01:57 UTC during shard 33; its stored rows are kept, the rest runs at the stored factor (2.062).
+- 02:01 UTC, asked for, valid only once the old host confirms: 36 pysr-b -> bms-a, 54 and 64 srbench -> free hosts, 68 trig-operon -> free host.
