@@ -48,3 +48,13 @@ Laws (guard): the public file has no noiseless test points, so error and right a
 
 ## Cheap surface, family sets (08:00 UTC; results/cheap_family.pkl; development, sets seen before; the laws' guard still missing)
 1,024 points + the present prior; 509 states graded. Error .1774 -> .149, right 134 -> 148 of 200, false symbolic terms per L set .03 -> 0, others .20 -> .11 at the best points. w does it: with w alone raised (surrogate), J is 2.1 at .2, 3.8 at 1/3, 4.6 at .5, 4.6 at .6, 4.0 at .9; t, s and c alone stay within +-.4, except c = 1/16 (-5.5). The surface is flat for w from about .45 up. Best point by posterior mean 5.1, so w = .5 alone counts as equal within the .5 rule or is just at its edge (4.57 +- 2.1).
+
+## Hidden mild terms on the cheap surface (results/prior_w_mild.txt), w alone, 200 family sets
+now (.115) -> 1/2: found 79 -> 78 of 112 (1 gained, 2 lost), on M sets with k >= 2 54 -> 54 of 86; < 2% 2 -> 3 of 9, 2-10% 24 -> 24 of 38, > 10% 53 -> 51 of 65. Error .1774 -> .1506 (L .170 -> .132, M .200 -> .183), right 134 -> 143. At .8: found 75.
+
+## Is w the change of arm C (three-arm test, failed on nearly linear laws, +14.7%)?
+Same direction, not the same prior. C priced the linear part by 1/((k+1)(k+2)) / C(p, k): discount about 1.8 nats for the first plain input and growing with their number, symbolic roots unchanged. w = 1/2 gives 1.47 nats per plain input whatever their number, paid for by .57 nats on every symbolic root. For ONE term, x against ln(x), w = 1/2 moves the balance by 2.04 nats, slightly MORE than C. So the nearly linear laws are the critical guard.
+
+## Added after the cheap family surface and before any full run (coordinator's order)
+- Guard 2: 96 nearly linear laws of the three-arm test's generator, 764,048-764,143 (the first 48 were used in prior_test.py, the others are new). Limits as there: error in range at most 2% higher, right answers not down by more than 1 per 48.
+- Full runs: w = 1/2 with t, s, c at their present values, and at most one other point. No finer tuning.

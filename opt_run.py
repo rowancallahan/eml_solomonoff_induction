@@ -1,19 +1,20 @@
 """Full points of the optimization of the prior (notes/prior_optimization.md): every arm on every data set, set by set in turn on the same host, the first arm rotating.  GA = checkout of grid-audit; BUDGET, NP as in grid_test.py; STATES = directory of the scored states (one per arm)
-python opt_run.py DIR OUT.jsonl K/N BLOCKS NAME=t,w,s,c .. ; DIR = start point + notes/patches/prior_knobs.patch; w = 0: the grammar's own share.  BLOCKS (comma): dev 810,000-810,199 | laws (the 205 of 850,000-850,359 without sin / cos) | final 810,300-810,499 (needs FINAL=yes: once, for the chosen setting)"""
+python opt_run.py DIR OUT.jsonl K/N BLOCKS NAME=t,w,s,c .. ; DIR = start point + notes/patches/prior_knobs.patch; w = 0: the grammar's own share.  BLOCKS (comma): dev 810,000-810,199 | laws (the 205 of 850,000-850,359 without sin / cos) | near nearly linear laws 764,048-764,143 (generator of the three-arm test; SYN = checkout of synthesis ad07a8f; the first 48 were used in prior_test.py) | final 810,300-810,499 (needs FINAL=yes: once, for the chosen setting)"""
 import os, sys, json, subprocess, numpy as np; os.environ["OPENBLAS_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"; GA = os.environ["GA"]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [GA + "/audit", GA]
 LAWS = GA + "/data_new_laws/block"
 def block(b):
     assert b != "final" or os.environ.get("FINAL") == "yes", "the final block is run once, at the end"
-    return [t["seed"] for t in json.load(open(LAWS + "_truths.json")) if not {"sin", "cos"} & set(t["kinds"])] if b == "laws" else list(dict(dev=range(810_000, 810_200), final=range(810_300, 810_500))[b])
+    return [t["seed"] for t in json.load(open(LAWS + "_truths.json")) if not {"sin", "cos"} & set(t["kinds"])] if b == "laws" else list(dict(near=range(764_048, 764_144), dev=range(810_000, 810_200), final=range(810_300, 810_500))[b])
 def law(s):
     import sympy as sp; z = np.load(LAWS + ".npz"); X, y = z[f"{s}_X"], z[f"{s}_y"]; t = next(t for t in json.load(open(LAWS + "_truths.json")) if t["seed"] == s); xs = sp.symbols(f"x1:{X.shape[1] + 1}", real=True)
     f = np.broadcast_to(sp.lambdify(xs, sp.sympify(t["truth"], locals={v.name: v for v in xs}), "numpy")(*X.T), len(X)); assert np.isfinite(f).all() and .6 < f.std() / (y - f).std() / t["snr"] < 1.4, "not the law of these data"; return dict(X=X, y=y, Xt=X, ft=f)  # the public file has no test points: error at the given inputs, against the noiseless law
+def near(s): sys.path.append(os.environ["SYN"]); import bench_final as B; assert B.__file__.startswith(os.environ["SYN"]); return B.near(s)
 def one(code, b, s):
     sys.path[:0] = [code, HERE]; import bench_unified as U, model, infer, family as F, family_grade as G; assert model.__file__.startswith(code) and infer.__file__.startswith(code) and [model.KT, model.KS, model.KC] == [json.loads(os.environ["THETA"])[i] for i in (0, 2, 3)]
-    D = law(s) if b == "laws" else F.draw(s)
+    D = law(s) if b == "laws" else near(s) if b == "near" else F.draw(s)
     r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; st = r["st"]; o = dict(seed=s, block=b, secs=round(r["secs"], 1), lp=st.lp, top=st.top, trees=repr(st.trees))
     if "STATES" in os.environ: import pickle; C = sorted(r["m"].finite(), key=lambda c: -c.lp)[:2000]; pickle.dump(dict(seed=s, noise=r["m"].noise, states=[(c.top, c.trees, c.lev, c.lpr, c.v) for c in C]), open(f"{os.environ['STATES']}/{s}.pkl", "wb"))
-    if b == "laws": q = U.pred(st, D["Xt"]); return o | dict(cell="law", mse_in=min(1., float(np.mean((q - D["ft"]) ** 2) / D["ft"].var())) if np.isfinite(q).all() else 1., right=bool(U.check(r, D["Xt"], D["ft"], 1e-6)[0]))
+    if b in ("laws", "near"): q = U.pred(st, D["Xt"]); return o | dict(noise_model=r["noise"]) | dict(cell=b,  mse_in=min(1., float(np.mean((q - D["ft"]) ** 2) / D["ft"].var())) if np.isfinite(q).all() else 1., right=bool(U.check(r, D["Xt"], D["ft"], 1e-6)[0]))
     import decide as DE; e = DE.eq(st, D["meta"]["p"], D["X"]); return o | dict(expr=e) | {k: D["meta"][k] for k in ("cell", "p", "N", "k", "m", "noise")} | G.grade(e, D)
 def run(code, out, shard, blocks, *arms):
     from multiprocessing.pool import ThreadPool; A = [(n, json.dumps(list(map(float, v.split(","))))) for n, v in (a.split("=") for a in arms)]; k, n = map(int, shard.split("/")); S = [(b, s) for b in blocks.split(",") for s in block(b)][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); print(len(S), "sets", A, flush=True)

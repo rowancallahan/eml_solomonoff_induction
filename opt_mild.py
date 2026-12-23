@@ -1,0 +1,13 @@
+"""Saved states ranked again at round values of w: hidden mild terms found, by kind and size (auditor's counts, small_terms.py), error, right, false symbolic terms.   python opt_mild.py w,w,.. DIR ..    GA = checkout of grid-audit"""
+import os, sys, json, glob, pickle; os.environ["OPENBLAS_NUM_THREADS"] = "1"; HERE = os.path.dirname(os.path.abspath(__file__)); GA = os.environ["GA"]; sys.path[:0] = [HERE, GA + "/audit", GA]
+import numpy as np, model, infer, decide as DE, opt_prior as O; assert model.__file__.startswith(HERE); import small_terms as Z, family as F; from multiprocessing import Pool
+W = [0.] + [float(w) for w in sys.argv[1].split(",")]
+def one(f):
+    z = pickle.load(open(f, "rb")); s = z["seed"]; D = F.draw(s); m = infer.Model(D["X"], D["y"], z["noise"]); q = O.Set(z, m.N, m.p, m.c0); I = [q.best((0., w or O.W0, 1., 1.)) for w in W]; g = {i: Z.one(dict(seed=s, arm="", status="ok", secs=0., expr=DE.eq(model.State(*z["states"][i]), m.p, D["X"]))) for i in set(I)}; return [g[i] | dict(w=w, idx=i) for i, w in zip(I, W)]
+if __name__ == "__main__":
+    with Pool(int(os.environ.get("NP", 1))) as P: R = [r for q in P.map(one, sorted(f for d in sys.argv[2:] for f in glob.glob(d + "/*.pkl")), chunksize=2) for r in q]
+    base = {r["seed"]: r for r in R if r["w"] == 0}; kinds = list(dict.fromkeys(Z.KIND.values())); print("| w | error | right | error L / M | right L / M | mild found, all sets | gained / lost | M sets, k >= 2 | " + " | ".join(Z.BIN + tuple(kinds)) + " | false symbolic per L set / other |\n|" + "---|" * (9 + 3 + len(kinds)))
+    for w in W:
+        q = [r for r in R if r["w"] == w]; t = [y for r in q for y in r["terms"]]; b = [y for r in q for y in base[r["seed"]]["terms"]]; c = lambda f, t=t: f"{sum(y['got'] for y in t if f(y))}/{sum(bool(f(y)) for y in t)}"; C = lambda c, k: [r[k] for r in q if r["cell"] == c]; two = [y for r in q if r["cell"] == "M" and r["k"] >= 2 for y in r["terms"]]
+        print(f"| {w or O.W0:.3g} | {np.mean([r['mse_in'] for r in q]):.4f} | {sum(r['right'] for r in q)} | {np.mean(C('L', 'mse_in')):.4f} / {np.mean(C('M', 'mse_in')):.4f} | {sum(C('L', 'right'))} / {sum(C('M', 'right'))} | {c(lambda y: 1)} | {sum(y['got'] and not x['got'] for x, y in zip(b, t))} / {sum(x['got'] and not y['got'] for x, y in zip(b, t))} | {c(lambda y: 1, two)} | " + " | ".join([c(lambda y: y['bin'] == n) for n in Z.BIN] + [c(lambda y: y['kind'] == n) for n in kinds]) + f" | {np.mean(C('L', 'false_sym')):.3f} / {np.mean([r['false_sym'] for r in q if r['cell'] != 'L']):.2f} |")
+        if w == .5: [print("   changed:", r["seed"], r["cell"], "+" if y["got"] else "-", y["text"], y["bin"], "t", y["t"]) for r in q for x, y in zip(base[r["seed"]]["terms"], r["terms"]) if x["got"] != y["got"]]
