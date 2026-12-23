@@ -25,3 +25,11 @@
 - Same field, other study than a listed set: health_insurance (US household survey, like cps_85_wages), qsar_aquatic_toxicity (like fish toxicity), superconduct, MiamiHousing2016 and the other house prices.
 - Hard to say from metadata: yprop_4_1 and mtp are both compound sets of one collection.
 - Some will fail the cleaning (too few distinct values, text only, missing values); they are not replaced.
+
+## After download and cleaning (real_more_data.py, data/real_sets/more_clean.json)
+
+64 of the 70 sets remain: 4 wide, 15 with folds by object. Out: Brainsize (N < 40 complete rows), medical_charges (one input left), year (378 MB, limit 200), solar_flare (8 target values), college_scorecard (2), heart_failure (target is the converter's choice; the study's is death). Two files came from the original ARFF with OpenML's published md5, because the parquet copy is missing (bengaluru) or cut off (nyc-taxi). Per-set columns to drop, targets and object columns: `D`, `T`, `G` in real_more_data.py, fixed from the column names and descriptions, before any fit. Targets differ from OpenML's default for CSM (Gross) and GeographicalOriginalofMusic (V117, latitude).
+
+Inner choices of the rivals (lasso's five folds, early stopping) are not grouped by object, for any method.
+
+Runner: `bash real_more_run.sh K HOST`; three shares by set of about 4.8 h each. Tested from an empty clone, an empty home and an empty Python environment. Julia there is 1.13.4 from conda-forge (the download host of julialang.org is refused), 1.13.5 on the first host; SymbolicRegression is 2.7.2 on both.

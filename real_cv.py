@@ -1,6 +1,6 @@
 """Cross-validated comparison on the 28 real DEVELOPMENT sets. usage: python real_cv.py fetch | run "METHODS" "SETS" (names, or k/n = the k-th of n hosts) -> results/real_cv/HOST.jsonl (env HOST, resumable, 4 processes)
 Rows: the first 1500 of run_real.py. Splits: f0..f4 = five folds; e0..e2 = train on the lower ~70% of one of the 3 inputs most correlated with y, test above it. Every method sees the same rows.
-Timed methods (ours, operon, pysr): 120 reference seconds = 120 F raw, F = median wall of 4 parallel `rand_like.py fair_term 109` / 20.3 s in WT/v2, before and after; ours gets .92 of it. env CAP: wall limit in raw seconds for the untimed ones (TabPFN). Predictions are stored (test, and training for ours), so every error measure and diagnosis is recomputed from them."""
+Timed methods (ours, operon, pysr): 120 reference seconds = 120 F raw, F = median wall of 4 parallel `rand_like.py fair_term 109` / 20.3 s in WT/v2, before and after; ours gets .92 of it. env TIMES: multiple of the budget; env CAP: wall limit in raw seconds for the untimed ones (TabPFN). Predictions are stored (test, and training for ours), so every error measure and diagnosis is recomputed from them."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 os.environ |= dict(JULIA_PKG_SERVER="", JULIA_NUM_THREADS="1", PYTHON_JULIACALL_THREADS="1", TABPFN_DISABLE_TELEMETRY="1")
@@ -43,7 +43,7 @@ def one(n, s, m, B):
     np.seterr(all="ignore"); X, y, Z, z = split(n, s); t = time.time(); A = globals()[m](X, y, B); fit = time.time() - t; P = {k: np.broadcast_to(np.asarray(f(Z), float), len(z)).tolist() for k, (f, _) in A.items()}
     print("ROW " + json.dumps(dict(secs_raw=round(time.time() - t if m == "tabpfn" else fit, 1), n=len(y), p=X.shape[1], out={k: dict(q, pred=P[k]) for k, (_, q) in A.items()}), default=lambda o: o.item()), flush=True)
 def go(a):
-    n, s, m, F = a; B = 120 * F; lim = "ulimit -v 9000000; " if m == "ours" else ""; t = time.time(); p = subprocess.run(["bash", "-c", f'{lim}exec timeout -k 10 {int(os.environ.get("CAP", 1.5 * B + 300))} "$@"', "_", sys.executable, __file__, "one", n, s, m, str(B)], capture_output=True, text=True)
+    n, s, m, F = a; B = 120 * F * float(os.environ.get('TIMES', 1)); lim = "ulimit -v 9000000; " if m == "ours" else ""; t = time.time(); p = subprocess.run(["bash", "-c", f'{lim}exec timeout -k 10 {int(os.environ.get("CAP", 1.5 * B + 300))} "$@"', "_", sys.executable, __file__, "one", n, s, m, str(B)], capture_output=True, text=True)
     r = json.loads([l for l in p.stdout.splitlines() if l[:4] == "ROW "][-1][4:]) if p.returncode == 0 else dict(secs_raw=round(time.time() - t, 1), err=p.stderr[-500:]); return dict(dataset=n, split=s, method=m, host_factor=round(F, 3), status="ok" if p.returncode == 0 else f"exit {p.returncode}") | r
 def cal(P):  # needs the worktree WT/v2 of commit b3ada31
     def run(_): t = time.time(); subprocess.run([sys.executable, "rand_like.py", "fair_term", "109"], cwd=f"{os.environ['WT']}/v2", capture_output=True, check=True); return (time.time() - t) / 20.3
