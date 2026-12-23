@@ -72,7 +72,7 @@ grid-linear cdff84e, 2,400 rows, 6 not ok (susieR with L = 50 on the library, tw
 | *least squares on all true terms* | | | *.029* |
 | *least squares on the detectable true terms* | *100* | *.198* | |
 
-**Settings for the test, by the rule above (lower mean mse_in, here the mean of the equation and the prediction pick, because the rule did not say which):** spike-and-slab size 5 on both; susieR L = 50 on x (.262 v .263 for L = 10, practically equal), L = 10 on the library (.235 v .250, time-outs included); lasso keeps both rules.
+**Settings for the test, by the rule above (lower mean mse_in, here the mean of the equation and the prediction pick, because the rule did not say which):** spike-and-slab size 5 on both; susieR L = 50 on x (.262 v .263 for L = 10, practically equal), L = 10 on the library (.235 v .250, time-outs included); lasso keeps both rules. Committed as grid-linear 75c5dde (14 arms). Plain susieR on the library is dropped: _lin is at least as good in both numbers (right 43 v 28, error .258 v .259), so leaving it out does not help us.
 Host speed drifted by 47% during this run, over the 20% limit. It matters only for time-outs; the three fits concerned were repeated. In a test block such a shard is repeated as a whole.
 
 **What the reference lines mean.** An equation with exactly the detectable terms, the best "right terms" can ask for, has error .198: no better than lasso's own fit and worse than that of spike-and-slab. Shrunken fits also use the many small effects nobody can name. So:
