@@ -92,8 +92,8 @@ lead on the log scale minus normal scale, nats: median +1.38, 10th to 90th perce
 
 ## dense4.patch: the wording after the calibration (not merged; dense3.patch stays as checked)
 
-Same computation as dense3.patch, only the text differs: the lower shares of the log scale for both scales, and "predict better here than the best equation" instead of "better explained by", with the reminder that a short law may still be true and how often that happened (61 of 200 simulated sets with one on ln y, 52 of 200 on y). Check: `patches/check_dense4.py`.
+Same computation as dense3.patch, only the text differs: the lower shares of the log scale for both scales, and "are favoured by the evidence over the best equation" instead of "better explained by", with the reminder that a short law may still be true and how often that happened (61 of 200 simulated sets with one on ln y, 52 of 200 on y). The odds are against the sum over all scored equations, so against the best one they are at least that. Check: `patches/check_dense4.py`.
 
-Is "predict better" true? Among the sets where the dense state leads, it has the smaller error against the true law in 40 of 61 sparse and 71 of 75 dense sets (log scale), 32 of 52 and 71 of 76 (normal scale); with both blocks weighed 1 : 1 that is 86% and 85%. Above 10 nats: 18 of 22, 48 of 50; 12 of 17, 47 of 49. A tendency, weakest where a short law is true.
+Why not "predict better": Among the sets where the dense state leads, it has the smaller error against the true law in 40 of 61 sparse and 71 of 75 dense sets (log scale), 32 of 52 and 71 of 76 (normal scale); with both blocks weighed 1 : 1 that is 86% and 85%. Above 10 nats: 18 of 22, 48 of 50; 12 of 17, 47 of 49. True as a tendency only, weakest where a short law is true; so the line claims what is computed.
 
 `patches/dense_exp.py` now runs three fits side by side and stops at once when a worker is killed (tested), instead of waiting for ever; the rows are counted at the end.
