@@ -88,7 +88,7 @@ def run(block, shard, out):
             part = out + ".part"; R = [json.loads(l) for l in open(part)] if os.path.exists(part) else []; assert all(r["driver"] == drv and r["block"] == blk for r in R), "rows of another version"
             F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [(m, block, s, F) for s in S for m in METHODS if (s, m) not in have]; print("host factor", round(F, 3), len(J), "runs", flush=True)
             for r in P.imap_unordered(lambda j: job(*j), J, chunksize=1):
-                r |= dict(host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
+                r |= dict(file=os.path.basename(block), size={"pysr": 30, "operon": 30, "pysr_big": BIG, "operon_big": BIG}.get(r["method"]), host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
             G = cal(P); R = [r | dict(host_factor_after=G) for r in R]; bad = abs(G / F - 1) > .2; dst = f"{out}.drift.{int(time.time())}" if bad else out
             open(dst, "w").write("".join(json.dumps(r) + "\n" for r in R)); os.remove(part); print("host factor after", round(G, 3), "DRIFT: the whole shard runs again" if bad else "DONE", flush=True)
             if not bad: return
