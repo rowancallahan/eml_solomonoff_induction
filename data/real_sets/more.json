@@ -421,18 +421,6 @@
 },
 {
 "src": "openml",
-"id": 41540,
-"name": "black_friday",
-"version": "1",
-"N": 166821,
-"p": 9,
-"target": "Purchase",
-"drop": "",
-"licence": "GPL-1",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 41700,
 "name": "CPMP-2015-regression",
 "version": "1",
@@ -745,18 +733,6 @@
 },
 {
 "src": "openml",
-"id": 44311,
-"name": "Job_Profitability",
-"version": "1",
-"N": 14480,
-"p": 29,
-"target": "Jobs_Gross_Margin_Percentage",
-"drop": "",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 44966,
 "name": "solar_flare",
 "version": "7",
@@ -825,18 +801,6 @@
 "target": "height_m",
 "drop": "",
 "licence": "CC BY 4.0",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 45718,
-"name": "3D_Estimation_using_RSSI_of_WLAN_dataset",
-"version": "1",
-"N": 5760,
-"p": 7,
-"target": "Receiver_Height",
-"drop": "",
-"licence": "All rights are reserved to AI for Good aiforgood.itu.int",
 "coll": ""
 },
 {
@@ -993,18 +957,6 @@
 "target": "price_doc",
 "drop": "",
 "licence": "Kaggle",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 46928,
-"name": "Food_Delivery_Time",
-"version": "1",
-"N": 45451,
-"p": 9,
-"target": "Time_taken(min)",
-"drop": "",
-"licence": "Database Contents License (DbCL) v1.0",
 "coll": ""
 },
 {

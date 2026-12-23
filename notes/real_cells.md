@@ -10,7 +10,9 @@
 | of them not wide, 18 | .424 | .420 | .381 | .433 | .435 | .508 | .508 |
 | simulated, 10 | .211 | .213 | .249 | .214 | .275 | .467 | .479 |
 
-On measured, not wide data the equation beats ridge by +.082 (+.025..+.152), not by the +.143 of all 28; it is BEHIND boosting, -.043 (-.068..-.019); Operon +.010 (-.010..+.025) and PySR +.012 (-.018..+.036) are open. On the simulated sets it beats boosting by +.038 (+.018..+.058). So statements about "real data" must use the measured sets only.
+On measured, not wide data the equation beats ridge by +.082 (+.025..+.152), not by the +.143 of all 28; it is BEHIND boosting, -.043 (-.068..-.019); Operon +.010 (-.010..+.025) and PySR +.012 (-.018..+.036) are open. On the simulated sets it beats boosting by +.038 (+.018..+.058). Earlier statements that change on the 26 measured sets (18 not wide): the equation against ridge on all sets, +.078 -> +.010, open; against lasso +.087 -> +.018, open; more evidence against boosting, level -> behind at 80%; more evidence against the equation +.035 (+.010..+.072), but only through the wide sets: not wide +.001 (-.008..+.027). No change: joint model against more evidence (+.006, open), Operon open, the two infinite predictions (both on measured sets).
+
+So statements about "real data" must use the measured sets only.
 
 ### 36 sets
 
