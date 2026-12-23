@@ -8,12 +8,14 @@ NL = os.environ.get("NL", "/tmp/newlaw"); os.environ |= dict(JULIA_PKG_SERVER=""
 import sys, json, time, hashlib, signal, subprocess, tempfile, numpy as np
 import threading; from multiprocessing.pool import ThreadPool; LOCK = threading.Lock()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{NL}/drv"; WT = f"{NL}/wt"; REF, BUDGET, KILL, GB = 20.3, 120, 200, 8
+PART = os.environ["PART"]; assert PART in ("pair", "pysr"), "pair = base and candidate, needs no Julia; pysr = PySR alone, on the laws"
 BLOCKS = dict(laws240=range(870_120, 870_360), fam200=range(811_500, 811_700), dry=range(870_000, 870_120)); assert "EML_OFF" not in os.environ, "parts of the candidate would be off"
 CODE = dict(ours="a331ec8e55416e81169177b7ee5ca248ddc38194", pysr="656966a3dd016d9c3fb3ea99d4289abbabe91eae", host="b3ada3167ea2cc996b2cea248d161fef34eec10d")  # host: rand_like.py, the reference job
 PATCHED = {"infer.py": "cab4aa5ecc41b9ca64b3b0139aa37244a9bc2f692022be5168f964f41364913d", "model.py": "afae3c7d00f2d774b3f00b07052e01fa62a9fd90069ea004c7eada615d2bcccb"}; CAND = CODE["ours"] + "+combined:" + PATCHED["infer.py"][:16]
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
 def setup():
     for m, c in CODE.items():
+        if PART == "pair" and m == "pysr": continue
         if not os.path.exists(f"{WT}/{m}"): sh("git", "-C", ROOT, "worktree", "add", "--detach", f"{WT}/{m}", c)
         assert sh("git", "-C", f"{WT}/{m}", "rev-parse", "HEAD").startswith(c) and not sh("git", "-C", f"{WT}/{m}", "status", "--porcelain", "-uno"), m
     d = f"{WT}/cand_" + PATCHED["infer.py"][:8]
@@ -69,14 +71,15 @@ def cal(P):
 PIN = dict(numpy="2.5.3", scipy="1.18.1", sympy="1.14.0", pandas="3.0.5", pysr="2.7.3", juliacall="0.9.36", pyoperon="0.6.2", python="3.13.18")
 def versions():  # equal to PIN, or the driver stops
     import importlib.metadata as M; V = {q: M.version(q) for q in PIN if q != "python"} | dict(python=sys.version.split()[0]); assert V == PIN, V
+    if PART == "pair": return V
     f = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]; a, b = f(f"{ROOT}/new_law_env/julia_Manifest.toml"), f(f"{sys.prefix}/julia_env/Manifest.toml"); assert a == b, ("Julia packages differ from the pinned ones", a, b); return V | dict(julia_manifest=a)
 def run(block, shard, out):
-    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json"))["sets"])); k, n = map(int, shard.split("/")); S = S[k::n]; B = BLOCKS[os.path.basename(block).removesuffix(".npz").rstrip("ab")]; assert S and set(S) <= set(B); more = () if B[0] == 811_500 else (("pysr",),)
+    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json"))["sets"])); k, n = map(int, shard.split("/")); S = S[k::n]; B = BLOCKS[os.path.basename(block).removesuffix(".npz").rstrip("ab")]; assert S and set(S) <= set(B); assert PART == "pair" or B[0] != 811_500
     V, drv, blk = versions(), hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:16], hashlib.sha256(open(block, "rb").read()).hexdigest()[:16]
     with ThreadPool(4) as P:
         while True:
             part = out + ".part"; R = [json.loads(l) for l in open(part)] if os.path.exists(part) else []; assert all(r["driver"] == drv and r["block"] == blk for r in R), "rows of another version"
-            F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [[(m, block, s, F) for m in ms if (s, m) not in have] for s in S for ms in (("ours", "cand") if s % 2 else ("cand", "ours"), *more)]; print("host factor", round(F, 3), sum(map(len, J)), "runs", flush=True)
+            F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [[(m, block, s, F) for m in ms if (s, m) not in have] for s in S for ms in ((("pysr",),) if PART == "pysr" else (("ours", "cand") if s % 2 else ("cand", "ours"),))]; print("host factor", round(F, 3), sum(map(len, J)), "runs", flush=True)
             def pair(js):
                 for j in js: keep(job(*j))
             def keep(r):

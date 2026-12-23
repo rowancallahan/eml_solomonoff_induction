@@ -1,41 +1,41 @@
-# BLOCK K/N HOST   (notes/sine_test.md; only the run of the host named here counts; a shard moves only before its host has started it, or after two drifts).  laws240b follows; then the line END
-fam200 0/20 sine-1
-fam200 1/20 sine-2
-fam200 2/20 sine-3
-fam200 3/20 sine-4
-fam200 4/20 sine-5
-fam200 5/20 sine-6
-fam200 6/20 sine-1
-fam200 7/20 sine-2
-fam200 8/20 sine-3
-fam200 9/20 sine-4
-fam200 10/20 sine-5
-fam200 11/20 sine-6
-fam200 12/20 sine-1
-fam200 13/20 sine-2
-fam200 14/20 sine-3
-fam200 15/20 sine-4
-fam200 16/20 sine-5
-fam200 17/20 sine-6
-fam200 18/20 sine-1
-fam200 19/20 sine-2
-laws240a 0/20 sine-3
-laws240a 1/20 sine-4
-laws240a 2/20 sine-5
-laws240a 3/20 sine-6
-laws240a 4/20 sine-1
-laws240a 5/20 sine-2
-laws240a 6/20 sine-3
-laws240a 7/20 sine-4
-laws240a 8/20 sine-5
-laws240a 9/20 sine-6
-laws240a 10/20 sine-1
-laws240a 11/20 sine-2
-laws240a 12/20 sine-3
-laws240a 13/20 sine-4
-laws240a 14/20 sine-5
-laws240a 15/20 sine-6
-laws240a 16/20 sine-1
-laws240a 17/20 sine-2
-laws240a 18/20 sine-3
-laws240a 19/20 sine-4
+# BLOCK K/N HOST PART   (notes/sine_test.md; only the run of the host named here counts; a shard moves only before its host has started it, or after two drifts).  laws240b and the PySR shards follow; then the line END
+fam200 0/20 sine-1 pair
+fam200 1/20 sine-2 pair
+fam200 2/20 sine-3 pair
+fam200 3/20 sine-4 pair
+fam200 4/20 sine-5 pair
+fam200 5/20 sine-6 pair
+fam200 6/20 sine-1 pair
+fam200 7/20 sine-2 pair
+fam200 8/20 sine-3 pair
+fam200 9/20 sine-4 pair
+fam200 10/20 sine-5 pair
+fam200 11/20 sine-6 pair
+fam200 12/20 sine-1 pair
+fam200 13/20 sine-2 pair
+fam200 14/20 sine-3 pair
+fam200 15/20 sine-4 pair
+fam200 16/20 sine-5 pair
+fam200 17/20 sine-6 pair
+fam200 18/20 sine-1 pair
+fam200 19/20 sine-2 pair
+laws240a 0/20 sine-3 pair
+laws240a 1/20 sine-4 pair
+laws240a 2/20 sine-5 pair
+laws240a 3/20 sine-6 pair
+laws240a 4/20 sine-1 pair
+laws240a 5/20 sine-2 pair
+laws240a 6/20 sine-3 pair
+laws240a 7/20 sine-4 pair
+laws240a 8/20 sine-5 pair
+laws240a 9/20 sine-6 pair
+laws240a 10/20 sine-1 pair
+laws240a 11/20 sine-2 pair
+laws240a 12/20 sine-3 pair
+laws240a 13/20 sine-4 pair
+laws240a 14/20 sine-5 pair
+laws240a 15/20 sine-6 pair
+laws240a 16/20 sine-1 pair
+laws240a 17/20 sine-2 pair
+laws240a 18/20 sine-3 pair
+laws240a 19/20 sine-4 pair
