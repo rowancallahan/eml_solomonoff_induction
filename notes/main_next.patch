@@ -433,6 +433,18 @@ index f080bf9..53b8481 100644
  
  def tab(*files):
      print("| variant | n | capped | median s | R2>.999 | solved | median bits | median lp | states scored |\n|" + "---|" * 9)
+diff --git a/tools_speed/rand_lite.py b/tools_speed/rand_lite.py
+index 342346a..37ac7df 100644
+--- a/tools_speed/rand_lite.py
++++ b/tools_speed/rand_lite.py
+@@ -8,6 +8,6 @@ g, d = fit(D["X"], D["y"], out["fit_noise"], seed=seed)
+ for pre, r in (("", g), ("rule_", d)):
+     ok, info = check(r, D["Xt"], D["ft"], 1e-6); st = r["st"]; strict = ok and (D["meta"]["fam"] == "law" or len(st.trees) <= len(D["terms"]))
+     cov = [bool(c) for c in info["covered90"]] if info else None
+-    out |= {pre + k: v for k, v in dict(strict=strict, numeric=bool(info and info["maxerr"] < .01), maxerr=info and info["maxerr"], key=key(st)[:300], K=len(st.trees), lp=round(st.lp, 2), bits=round(float(BR.np.sum([0]) + __import__("graph_eml").bits(st.trees, D["X"].shape[1])), 1),
++    out |= {pre + k: v for k, v in dict(strict=strict, numeric=bool(info and info["maxerr"] < .01), maxerr=info and info["maxerr"], key=key(st)[:300], K=len(st.trees), lp=round(st.lp, 2), bits=round(float(BR.np.sum([0]) + __import__("graph_eml").bits(st.trees, D["X"].shape[1], r["m"].w)), 1),
+                                         r2_in=BR.r2(pred(st, D["Xt"]), D["ft"]), r2_ex=BR.r2(pred(st, D["Xe"]), D["fe"]), secs=round(r["secs"], 1), expanded=r["expanded"], covered90=cov, mass=round(r["mass"], 4)).items()}
+ emit(out | dict(rule_noise=d["noise"]))
 diff --git a/tools_speed/seeds.py b/tools_speed/seeds.py
 index 46feeb0..d81b19d 100644
 --- a/tools_speed/seeds.py
