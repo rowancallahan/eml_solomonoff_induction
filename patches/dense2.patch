@@ -1,5 +1,5 @@
 diff --git a/bench_unified.py b/bench_unified.py
-index 9788fdd..bbe4df7 100644
+index 9788fdd..d8319ad 100644
 --- a/bench_unified.py
 +++ b/bench_unified.py
 @@ -17,7 +17,8 @@ def fit1(X, y, noise, **kw):
@@ -12,12 +12,13 @@ index 9788fdd..bbe4df7 100644
                  chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
                  expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
  
-@@ -25,7 +26,8 @@ def fit(X, y, noise, **kw):
+@@ -25,7 +26,9 @@ def fit(X, y, noise, **kw):
      """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
      two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
      if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
 -    return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
-+    if noise != "poisson": st = max((q["dense"][0] for q in r.values()), key=lambda s: s.lev); w = max(r, key=lambda n: r[n]["logZ"]); r[w] = r[w] | dict(dense=(st, float(st.lev - r[w]["logZ"])))  # the answer: the best dense state of both noise models against the best graphs of both
++    w = max(r, key=lambda n: r[n]["logZ"])
++    if noise != "poisson": st = max((q["dense"][0] for q in r.values()), key=lambda s: s.lev); r[w] = r[w] | dict(dense=(st, float(st.lev - r[w]["logZ"])))  # the answer: the best dense state of both noise models against the best graphs of both
 +    return r[noise], r[w]
  
  def check(r, Xg, fg, tol):
