@@ -120,6 +120,8 @@ autofeat on classic is closed (47224ce): the 40 cut equations were rerun, 200 ro
 ## BMS: lost sign of a squared negated term, checked on the whole grid (23 December)
 The new-law test found one BMS equation whose sign our adapter had read differently from BMS itself. The same adapters produced the grid, so all 1,257 BMS equations of the grid (120 s and 600 s) were checked against their training data (audit/bms_sign.py): flipping any single sign never halves the training error, while the known faulty row is found at once. **No grid row has the fault.** Side find: in one row (random, rand_rand, seed 163) this audit applied the correction z! = gamma(z + 1) a second time; fixed, the row stays not right.
 
+A second session checked independently, also with BMS's own raw text and R2, with the same result: no lost sign. It found two rows with other reading faults, both against BMS, neither right in any reading (synthesis b70d517, results/bms_reader_corrections.jsonl): linreg p250 seed 3 (abs(x209) stored as x209; squared error in range .812 -> .762, extrapolation 1 -> .713 after the cap) and, at 600 s, SRBench feynman_I_50_26 (a constant of 4.9e-1015 is 0 in double precision; in range 1 -> .300). Not applied in the tables: the first moves BMS's linreg mean by .001 in range and .005 in extrapolation, against a lead of .70; the second by .013 on 54 problems.
+
 ## Before any claim
 1. Rerun Operon everywhere with sin/cos and the full budget; pick with `operon_pick.py`.
 2. Rerun PySR and SISSO++ on classic, wide, single and ode with sin/cos; fix the SISSO++ wrapper.
