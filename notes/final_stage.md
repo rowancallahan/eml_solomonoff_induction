@@ -1,0 +1,38 @@
+# Final stage: a sampler after the search. Result: mark A failed three times, stopped
+
+`final_stage.py`: Metropolis-Hastings on the exact target; 90% the moves of infer.py, 10% draws of whole roots from the prior. `final_stage_check.py`: the test. Logs: results/final_stage/. Marks were fixed before the first run.
+
+| run | steps per case | largest abs(z) of the 12 best (mark 4) | total variation (mark .03) | |
+|---|---|---|---|---|
+| evidence off, prior move alone | 480,000 | 1.5 | .006 | pass |
+| try 1: weak / present / exp top | 80,000 | 2.2 / 2.0 / never visited two graphs | .016 / .039 / .056 | fail |
+| try 2, `eml(x_i, x_j)` allowed | 320,000 | 2.2 / 2.8 / 1.7 | .005 / .028 / .039 | fail (exp top) |
+| try 3, exp top only, other seed | 960,000 | 3.0 | .0311 | fail |
+
+- Try 3: the exact scores are those of the package in all 360 graphs visited. Noise between the 16 chains alone gives a total variation of .011-.031 (5-95%). So .0311 is at the edge of noise; a small bias is not excluded.
+- **Missing mass** (share of visits to graphs that search never scored): weak .01; present .28; exp top .38 / .57 / .63 in the three tries. Within try 3 the chains range from .41 to .84. Much is missing; how much is not known to better than about .1.
+- **The best equation** did not change in the exp case (no better score among 81,064 graphs). Its share did: .74 when the search's states are renormalised, **.27 (error .02)** in the final stage.
+- Only toy cases (2 inputs, 30 rows). Nothing was run on family sets: marks B-E are open.
+
+# Plan: tempered SMC from the prior (nothing run)
+
+**Why.** The weak point above is the missing mass: a ratio of visits from chains that mix slowly. SMC estimates the total Z directly, so missing mass = 1 - (sum of exp(lp) over the graphs search found) / Z, and it needs no visit to any particular graph.
+
+**Algorithm**, about 25 lines on top of final_stage.py:
+1. M particles from the prior: K geometric, top 4/5 : 1/5, roots from `draw`; first weights = prior of model.py / probability of the draw (pointers, repeated trees and order make them differ). Draws above 60 nodes are drawn again: the target is the prior cut at that size.
+2. Target t: prior x evidence^b, b from 0 to 1. The next b is chosen so that the effective sample size stays at 90%.
+3. Reweight, add the log of the mean weight to log Z, resample (systematic).
+4. n steps of the moves of `final_stage.py` at this b for every particle, with their exact ratios. `Chain.mh` has the temperature already.
+5. Output: weighted particles, log Z; any equation, found or not, has probability exp(lp) / Z.
+
+**Differences from arXiv:2512.10849:** its prior over equations is uniform, ours is 2^-bits; its moves are asymmetric and not corrected, ours carry the proposal ratio. As there, the b steps are adaptive, so Z is consistent but not exactly unbiased; a second run with the b steps of the first one fixed removes that.
+**Search's results may enter only through the pool of the moves**, never as particles: that would bias Z.
+
+**Marks, to be fixed before a run**
+- A1, exact Z: only the enumerated graphs are allowed as states. log Z within 4 errors of the exact sum in the three cases, error from 16 independent runs and at most .1; total variation at most .03.
+- A2, whole space: standard deviation of log Z over 16 independent runs at most .2; missing mass from the first and last 8 runs differs by at most .05.
+- B, 20 family sets (810,000-810,019): log Z from 4 independent runs within .5 of each other in at least 16 of 20. If not, SMC is not usable there and we say so.
+- C-E as for the final stage.
+
+**Cost.** One step took 2.3 ms here with 2 inputs. 120 reference seconds are about 80,000 steps: M = 400, 40 temperatures, 5 steps. Family sets with hundreds of inputs will be slower per step; not measured.
+**Main risk.** With hundreds of inputs and 8 or more terms almost no prior particle is near the answer. Everything then depends on the moves at middle temperatures; if they are too few, Z comes out too LOW, and the missing mass too low or even negative, without a warning except the spread between runs. That is what mark B is for.
