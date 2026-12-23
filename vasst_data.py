@@ -17,6 +17,10 @@ def sets():
     import opt_run as R, family as F; M = {s: F.draw(s)["meta"] for s in [*range(810_000, 810_300), *range(810_500, 811_000)]}; few = [s for s in M if M[s]["p"] <= 12][:40]; wide = [s for s in M if M[s]["p"] > M[s]["N"]][:10]; assert len(few) == 40 and len(wide) == 10
     return [("paper", k) for k in PAPER] + [("grouped", k) for k in PAPER if k.split("/")[0] in GROUPS] + [("few", s) for s in few] + [("wide", s) for s in wide] + [("laws", s) for s in R.block("laws")[:40]]
 def draw(b, s): return paper(s) if b == "paper" else grouped(s) if b == "grouped" else law(s) if b == "laws" else family(s)
+def main_terms(b, s, text, cut=.01):  # the equation without the summands that move it by less than 1% of its own spread
+    import sympy as sp, new_law_run as N; D = draw(b, s); xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", **({"real": True} if b in ("few", "wide") else {"positive": True})); T = sp.Add.make_args(sp.expand(N.parse(text, "", xs), log=False, trig=False, power_exp=False, power_base=False))
+    with np.errstate(all="ignore"): v = np.array([np.broadcast_to(np.asarray(sp.lambdify(xs, t, ["numpy", "scipy"])(*D["Xt"].T), float), len(D["Xt"])) for t in T])
+    k = ~(v.std(1) < cut * v.sum(0).std()); return str(sp.Add(*[t if a else float(q.mean()) for t, a, q in zip(T, k, v)]))
 def grade(b, s, text):  # one equation as text in x1.. -> right, errors, length; the same for every method
     if b == "grouped": return grade("paper", s, back(s, text))
     import sympy as sp, new_law_run as N, family_grade as G; D = draw(b, s); xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", **({"real": True} if b in ("few", "wide") else {"positive": True})); e = N.parse(text, "", xs); assert e.free_symbols <= set(xs); n = dict(length=sum(1 for _ in sp.preorder_traversal(e)))
@@ -24,7 +28,11 @@ def grade(b, s, text):  # one equation as text in x1.. -> right, errors, length;
     if b == "paper": v = np.broadcast_to(np.asarray(sp.lambdify(xs, e, ["numpy", "scipy"])(*D["Xh"].T), float), 200); n |= dict(rmse_heldout=float(np.sqrt(np.mean((v - D["yh"]) ** 2))))  # the paper's measure
     return N.errors(e, xs, D) | N.right(e, xs, D) | n
 if __name__ == "__main__":
-    if sys.argv[1] == "list": print(len(sets()), sets())
+    if sys.argv[1] == "dump":  # for a method in another environment; order: replicates first, so that every equation has rows early
+        import json; L = []
+        for i, (b, k) in enumerate(sets()): D = draw(b, k); n = f"{b}_{str(k).replace('/', '_')}"; np.savez(f"{sys.argv[2]}/{n}.npz", **{q: D[q] for q in ("X", "y", "Xt", "ft", "Xe", "fe", "Xh", "yh") if q in D}); L.append(dict(name=n, block=b, key=k, order=(int(k[-1]) if b in ("paper", "grouped") else (i % 10) / 2) + i / 1000))
+        json.dump(L, open(f"{sys.argv[2]}/list.json", "w"))
+    elif sys.argv[1] == "list": print(len(sets()), sets())
     else:  # the grader on known cases: the truth, the truth with .0794 for .0796, a wrong law
         for q, (t, _) in LAWS.items(): k = f"{q}/0.1/0"; r, w = grade("paper", k, t), grade("paper", k, "x1 + x2"); assert r["right"] and r["mse_in"] < 1e-20 and not w["right"], (q, r, w); print(q, "ok, sd of the law", round(float(paper(k)["ft"].std()), 3), "noise .2 is", f"{.2 / paper(k)['ft'].std():.1%}", "of it")
         for q, t in dict(CL="0.0796*x1*x2", CPE="x1*x2/x3 - x1*x2", FCE="x1 + x1*x2*sin(x3)", FTC="x1*x2/x3 - x1/x3").items(): r = grade("grouped", f"{q}/0.1/0", t); assert r["right"] and r["mse_in"] < 1e-5 and not grade("grouped", f"{q}/0.1/0", "x1 + x2")["right"], (q, r)

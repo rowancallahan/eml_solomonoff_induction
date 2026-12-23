@@ -1,5 +1,5 @@
 # Direct comparison with VaSST (arXiv 2602.23561): plan and marks, committed before any fit
-**State: the VaSST arms are BLOCKED.** Attaching its public repository (github.com/Roy-SR-007/VaSST, commit 5111a6b) was refused by this session's permission check; the owner has to allow it. Everything below that rests on its code is marked (code) and is taken from the coordinator's message, not checked here.
+**State: the owner allowed the repository on 23 December; its code is a read-only checkout outside this repository, commit 5111a6b, unchanged.**
 
 ## Data (vasst_data.py), 240 sets
 | block | sets | what |
@@ -52,3 +52,18 @@ Wrong on the paper block: CPE 8 of 15, sim1 4 of 15 (cos in place of a square, o
 - "Close" is strict for the family blocks (noise .1 to 1): a right equation there usually misses it.
 - The family and law blocks are open development sets on which our method was developed; a comparison there favours us. The paper's equations were not used for development on this branch.
 - Seconds: three fits at a time, one thread each.
+
+## The VaSST arms, fixed before any of their rows was graded over the sets (vasst_run.py)
+Checked in its code: H.1's settings are not its class defaults, so they are passed (its operators without `inv`, prior variance 10, 2,000 steps, ...); torch 2.16 on CPU, float32 as in its example.
+| arm | training | draws |
+|---|---|---|
+| paper | 2,000 steps | 5,000 |
+| untrained | 0 | the same 5,000 seeds, same start values |
+| untrained, our time | 0 | until our seconds on the set are used (at least 5,000) |
+- **Our time without training:** its 2,000 steps take about 220 s at 1,800 rows and 160 s at 150 rows x 300 inputs, more than ours on nearly every set (median 125 s on its equations, 8 s on sparse linear). So "the same time" can only be given to its draws; the arm "paper" has MORE time than ours.
+- **Picks:** lmpse (its repository's score, all draws) and rmse (the paper's rule, first 2,000 draws). Both are reported.
+- **Scaled inputs:** its own option standardize_xy, for training too. Untrained on all sets; trained on few, wide, laws. It centres, so product laws cannot come out in their own form; on its own equations the trained arm uses raw inputs, as the paper does. The better of raw and scaled counts, per block, stated.
+- **Errors:** from its own evaluator (float32, safe functions, tanh limit at 1,000 after every node). The printed equation without that limit can be far off (1 against .0044 on one set), so its own evaluator is the favourable choice for it. The text form was checked against it.
+- **A third measure, for all methods, added now:** right equation after dropping summands that move the prediction by less than 1% of its spread (main_terms). Reason: VaSST always returns an intercept and three trees and cannot drop one, so with noise a small extra term is certain and "right equation" alone would be nearly 0 by construction on one-term laws.
+- Seeds 1,000 + index of the set, draws from 101,000.
+- Seen while testing: its published example reproduces (right law on top, RMSE .101). Bound from the settings: AdamW moves a parameter by about the learning rate per step at most, so 2,000 steps x 5e-5 = .1 in a logit at most. The change is recorded per fit (`moved`). What that does to the answers is what "paper" against "untrained" measures; no claim before that.
