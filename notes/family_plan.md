@@ -116,6 +116,7 @@ Driver of PySR, Operon and ours, agreed with its session on 23 December before t
 **Pass mark of the dry run (dev_00, 20 sets), fixed before it:** X and y bit for bit those of the stored rows; our equation identical wherever the search stopped by itself; no failed fit that had not failed before; for PySR and for Operon the median ratio of the training errors, new to stored, between .95 and 1.05. Outside it the cause is found before the freeze; the mark is not moved. Both packages are cut by the clock, so single sets may differ; every ratio beyond 1.5 either way is listed.
 
 **Linear packages: driver READY TO FREEZE, grid-linear c38c6bc22d7d8bc49e54159337baac11e1b1ba4f.** It reads X and y only. Its session reproduced dev_00 (20 sets: 160 equations identical, 120 prediction picks to 7e-15); the auditor repeated that on 810,040-810,043 on another host: 32 of 32 equations identical, 24 prediction picks to 1e-15.
+Shard frame around it: family_lin.py, lin_env.sh, lin_env.lock at grid-linear bcefe73 (family_lib.py byte-identical there); read by the auditor: it picks the sets, measures the host factor, repeats a drifted shard and merges the model files, one per shard. To be frozen with the driver.
 
 ## Breadth block: outside the training recipe
 100 data sets, **seeds 830,000-830,099, sealed**, asked for by the owner through the coordinating session. Same goal (sparse linear, some with mild terms), but with inputs, noise, mild terms and effect sizes the development generator does not have. It answers one question: does a result hold only inside our recipe?
