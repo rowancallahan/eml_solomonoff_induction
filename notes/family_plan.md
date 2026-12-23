@@ -63,6 +63,7 @@ Equation picks only; tests over data sets, sign flips, 100,000. Computed by `fam
 - Every linear package is a rival twice, on x and on the library, each with all its picks. On x they are strong where the truth is linear, on the library where it is not; nobody told them which case they face, and neither is our method told.
 - Limit: all columns have the same prior weight in susieR and spike-and-slab, their usual setting. With thousands of nonlinear columns that costs them linear terms. A lead over them on the library is a lead over that standard use, not over the best possible use.
 - Side group, p <= 50 only: BMS and SISSO++. In the grid BMS had 0 of 40 on linear laws and needs more than 13.8 GB at p = 1000.
+- TabPFN: reference for prediction without an equation, on development sets only, outside the ranking; rows over the time limit are kept and marked. Not planned for the sealed test (its inputs for prediction would be several GB).
 - Reference lines, not rivals: least squares on the true terms (the floor), the training mean.
 - 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The term library is built by the grid-linear session and reviewed by the auditor before use. The packages' settings are frozen with a hash before each test block.
 

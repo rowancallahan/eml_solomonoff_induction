@@ -45,7 +45,8 @@ def errors(e, xs, D):
     return o
 def one(r):
     D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
-    if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
+    if r["status"] != "ok" or r["secs"] > LIMIT and not (r["arm"].startswith("tabpfn") and r.get("late")):  # TabPFN is a reference outside the ranking: late rows are kept and marked
+        return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, false_sym=0, n_inputs=0, **mild(M["terms"]), mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
     if r.get("own") and "file" in r["own"]: import family_block as FB; r = r | dict(own=FB.own_errors(D, os.path.join(r["dir"], r["own"]["file"]), r["seed"], r["arm"]))  # the errors are computed here, from the returned model
     if r.get("own") and "pred" in r["own"]: import family_block as FB; r = r | dict(own=FB.pred_errors(D, os.path.join(r["dir"], r["own"]["pred"]), r["seed"], r["arm"]))
     if r.get("own") and "expr" in r["own"]: import new_law_run as R; xs = syms(M["p"]); e = R.parse(r["own"]["expr"], "", xs); assert e.free_symbols <= set(xs); r = r | dict(own=errors(e, xs, D))
