@@ -58,6 +58,28 @@ Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild one
 - Reference lines, not rivals: least squares on the true terms (the floor), the training mean.
 - 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The term library is built by the grid-linear session and reviewed by the auditor before use. The packages' settings are frozen with a hash before each test block.
 
+## Linear packages on development sets 810,000-810,099, and their settings for the test
+grid-linear cdff84e, 2,400 rows, 6 not ok (susieR with L = 50 on the library, two sets, time). Full table: `audit/family_dev_linear.txt`; reference lines: `audit/family_floor.py`. No row of our method exists yet.
+
+| 100 sets | right terms | mse_in, equation | mse_in, prediction pick |
+|---|---|---|---|
+| spike-and-slab, x, size 5 | 53 | .230 | .205 |
+| spike-and-slab, library, size 5 | 28 | .239 | **.171** |
+| susieR, x, L = 50 | 48 | .295 | .230 |
+| susieR, library, L = 10 | 28, _lin 43 | .259, _lin .258 | .210 |
+| lasso, x | 3 (min), 20 (one-SE) | .243, .204 | .191 |
+| lasso, library | 0, 7 | .275, .212 | .198 |
+| *least squares on all true terms* | | | *.029* |
+| *least squares on the detectable true terms* | *100* | *.198* | |
+
+**Settings for the test, by the rule above (lower mean mse_in, here the mean of the equation and the prediction pick, because the rule did not say which):** spike-and-slab size 5 on both; susieR L = 50 on x (.262 v .263 for L = 10, practically equal), L = 10 on the library (.235 v .250, time-outs included); lasso keeps both rules.
+Host speed drifted by 47% during this run, over the 20% limit. It matters only for time-outs; the three fits concerned were repeated. In a test block such a shard is repeated as a whole.
+
+**What the reference lines mean.** An equation with exactly the detectable terms, the best "right terms" can ask for, has error .198: no better than lasso's own fit and worse than that of spike-and-slab. Shrunken fits also use the many small effects nobody can name. So:
+- the right terms and a low error are two goals here, and a sparse equation can win the first and lose the second;
+- both are reported; "best" without saying at what is not a permitted sentence;
+- the rule stays that a lead in error must hold against the prediction picks as well. In return **our method may enter a prediction pick too** (for example its average over models), declared and frozen before the test, under the same name rule (_own), graded on error only.
+
 ## Choices that could favour somebody
 - **Us:** additive laws of unnested terms are the form of our model; the inputs of mild terms often act linearly too; the owner's list of terms is known to our developers. The detectable grade forgives missed small effects, which helps any method with a strong size penalty, ours included.
 - **Library methods:** every mild term except the exact w of sin / cos is in their library; the 30-input rule can lose an interaction whose inputs have no linear effect.
