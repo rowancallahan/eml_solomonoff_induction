@@ -196,3 +196,4 @@ Ours = a331ec8. Rivals' rows: one host per shard (fetch_rows.sh), picks by mild_
 - Purely linear sets: BEHIND spike-and-slab x (.131 against .162; own fit .112) and lasso x (one-SE .113, own .101) in error; right equations 41 v 42 for spike-and-slab.
 - Mostly linear with mild terms: BEHIND the spike-and-slab library's own fit (.178 v .224); Operon's declared pick (.182) open.
 - Notes: linear_only, our option, is not in the table; it kept every input in 2 of the 50 L sets (252 and 83 false terms).
+- Confirmed by the auditor (08:17 UTC): same grades in all 33 arms, all 800 rival picks identical when made again, no drifted row counted. Footnote: our run on 810043 exists twice with different equations, both cut by the clock at about 111 s; the table uses our one complete run for all sets (right there). With the other run it is 67 right instead of 68, the same error.
