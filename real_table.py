@@ -4,6 +4,7 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, glob, collections, numpy as np; from multiprocessing import get_context; sys.path.append("audit")
 PARTS = dict(operon=("operon_length", "operon_bic", "operon_mdl"), pysr=("pysr", "pysr_pick"), susier=("susier", "susier_all"), boom=("boom", "boom_all"))
+SIM = set("ctr23_grid_stability ctr23_kin8nm ctr23_naval_propulsion_plant ctr23_pumadyn32nh ctr23_energy_efficiency pmlb_631_fri_c1_500_5 pmlb_609_fri_c0_1000_5 pmlb_225_puma8NH pmlb_215_2dplanes pmlb_1201_BNG_breastTumor".split())  # older sets whose rows come from a simulator or a generator: reported apart
 def job(a):
     n, new, R = a; D = __import__("real_new" if new else "real_cv"); from dense_check import dense; A, B = collections.defaultdict(dict), {}; late = 0
     for f in range(5):
@@ -31,7 +32,8 @@ def main(which="all", *only):
     print(f"\n### {len(E)} sets\n"); table(list(E))
     print("\n### Mean error by cell (sets)\n"); cells = [(w, t) for w in (True, False) for t in ("sparse", "dense", "unclear", "nls")]; C = {c: [n for n in E if (T[n]["wide"], T[n]["tag"]) == c] for c in cells}; cells = [c for c in cells if C[c]]
     print("| method | " + " | ".join(f"{'wide' if w else 'not wide'}, {t} ({len(C[w, t])})" for w, t in cells) + " |\n|---|" + "---|" * len(cells)); [print(f"| {m} | " + " | ".join(f"{np.mean([E[n][m] for n in C[c]]):.3f}" for c in cells) + " |") for m in sorted(M, key=lambda m: np.mean([e[m] for e in E.values()]))]
-    print("\n### Gain of the equation (ours) and of more evidence (dense_or) over the others\n\n| sets | ours | other | " + P.HEAD.replace("improvement", "median") + " |\n|---|---|---|---|---|---|---|---|"); parts = [("all", list(E)), ("wide", [n for n in E if T[n]["wide"]]), ("not wide", [n for n in E if not T[n]["wide"]])]
+    print("\n### Gain of the equation (ours) and of more evidence (dense_or) over the others\n\n| sets | ours | other | " + P.HEAD.replace("improvement", "median") + " |\n|---|---|---|---|---|---|---|---|"); parts = [("all", list(E)), ("wide", [n for n in E if T[n]["wide"]]), ("not wide", [n for n in E if not T[n]["wide"]]), ("measured", [n for n in E if n not in SIM]), ("measured, not wide", [n for n in E if n not in SIM and not T[n]["wide"]]), ("simulated", [n for n in E if n in SIM])]
+    print("| - | " + " | ".join(f"{t}: {k} {np.mean([E[n][k] for n in N]):.3f}" for t, N in parts for k in ("ours", "dense_or")) + " |")
     [print(f"| {t} ({len(N)}) | {a} | {b} | " + P.show(P.error([E[n][b] - E[n][a] for n in N]), "error", .8) + " |") for t, N in parts for a in ("ours", "dense_or") for b in ("ridge", "lasso", "gbm", "operon_mdl", "pysr_pick", "tabpfn") if b in M and len(N) >= 5]
     print("\n### Every set (error; dense wins n of 5 folds)\n\n| set | cell | dense wins | " + " | ".join(M) + " |\n|---|---|---|" + "---|" * len(M)); [print(f"| {n} | {'wide, ' if T[n]['wide'] else ''}{T[n]['tag']} | {W[n]} | " + " | ".join(f"{E[n]['_raw'][m]:.3g}" for m in M) + " |") for n in sorted(E, key=lambda n: (not T[n]["wide"], T[n]["tag"], n))]
 if __name__ == "__main__": main(*sys.argv[1:])

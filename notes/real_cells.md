@@ -2,6 +2,16 @@
 
 `real_table.py all`; five folds, common scale. ours: the equation of a331ec8; dense_or: more evidence. Fits of ours, Operon and PySR on several hosts at 120 reference seconds; linear packages and boosting on one host. Leukemia lasso: folds 1-4 rerun with a longer limit (1,040-1,320 s each; they had been cut at 571 s). operon_mdl and pysr_pick are the best of their picks on these same sets, which favours them. TabPFN follows.
 
+**Ten of the 28 older sets are not measurements** (kin8nm, puma8NH, pumadyn32nh, 2dplanes, two fri_c sets, grid_stability, naval_propulsion, energy_efficiency, BNG_breastTumor: simulators or generators). Split, mean error and gain with 95% interval:
+
+| sets | equation | more evidence | boosting | Operon | PySR | ridge | lasso |
+|---|---|---|---|---|---|---|---|
+| measured, 26 | .449 | .412 | .395 | .473 | .489 | .460 | .468 |
+| of them not wide, 18 | .424 | .420 | .381 | .433 | .435 | .508 | .508 |
+| simulated, 10 | .211 | .213 | .249 | .214 | .275 | .467 | .479 |
+
+On measured, not wide data the equation beats ridge by +.082 (+.025..+.152), not by the +.143 of all 28; it is BEHIND boosting, -.043 (-.068..-.019); Operon +.010 (-.010..+.025) and PySR +.012 (-.018..+.036) are open. On the simulated sets it beats boosting by +.038 (+.018..+.058). So statements about "real data" must use the measured sets only.
+
 ### 36 sets
 
 | method | error | sets worse than the mean | gain of ours over it: median | 95% interval | 80% interval | P(more than the amount) | verdict |

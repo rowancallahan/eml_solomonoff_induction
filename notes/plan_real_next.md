@@ -11,10 +11,10 @@ Times are measured on this host: all of ours, Operon and PySR on one set, five f
 - Time: list and checks 1 to 2 hours; 70 sets x 10 min = 12 host hours for the three searches (4 for ours alone), about 1 for the linear packages and boosting. TabPFN: not estimated until the present run ends.
 
 **2. Semi-synthetic sets.** Real inputs, planted law, real noise: truth known.
-- Inputs: the 47 + 2 development tables. Law: drawn by the auditor's family (linear terms + 0 to 3 mild terms), the same size rule for a "detectable" term, inputs drawn among the real columns.
+- Inputs: the measured development tables only (18 older + 19 new + 2 added = 39; the 10 simulated ones cannot stand for real inputs or real noise). Law: drawn by the auditor's family (linear terms + 0 to 3 mild terms), the same size rule for a "detectable" term, inputs drawn among the real columns.
 - Noise: held-out residuals of boosting on ANOTHER development set (donor), each fold scaled to sd 1. Uneven variance is kept: the row whose law value has rank q gets a residual drawn from donor rows whose prediction has rank near q. Donors with fewer than 20 distinct y are left out (rounding, not noise).
 - **Three arms on the same table and law**: normal noise; donor residuals shuffled (shape only); donor residuals by rank (shape and uneven variance); same variance in all. The differences answer the owner's question directly: what does the noise shape cost us in right terms and in error?
-- Weak points: boosting's residuals contain its own lack of fit, so tails and unevenness are probably overstated. Real inputs are correlated, so a neighbour of the right input can be as good; grade "right" and "right up to an input with correlation > .95" separately. 49 tables are the unit, not the draws.
+- Weak points: boosting's residuals contain its own lack of fit, so tails and unevenness are probably overstated. Real inputs are correlated, so a neighbour of the right input can be as good; grade "right" and "right up to an input with correlation > .95" separately. 39 tables are the unit, not the draws.
 - Seeds: one development block, one block sealed by the auditor.
 - Time: 49 tables x 2 laws x 3 arms = 294 fits per method, no folds: 3.5 host hours for ours, 10 with Operon and PySR. The 28 older tables load on every host, so this can be shared.
 
@@ -38,6 +38,8 @@ Times are measured on this host: all of ours, Operon and PySR on one set, five f
 | held-out gain > .05 nats per row from Student t instead of normal | 6 |
 | the same from uneven variance | 3 |
 | the same from both together | 10 |
+
+**Correction: 10 of these 36 are simulated.** On the 26 measured sets: kurtosis > 1 on 15 (boosting 17), uneven spread on 12 with boosting and 3 after our noise choice, gain > .05 from t on 5, uneven variance 3, both 8; median kurtosis 1.33 against .30 on the simulated ones. The reading below is unchanged.
 
 Largest gains: forest_fires 1.59 nats per row, house_16H .53, yacht .48, cellulose .13, riboflavin .13, energy .10. Median over sets: .017.
 - **Reading: tails matter more than uneven variance.** Choosing between normal and lognormal already removes most of the unevenness.
