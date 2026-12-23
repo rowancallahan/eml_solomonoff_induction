@@ -14,3 +14,10 @@ Fixed before the data existed; by measured host speed. Command per host: `new_la
 | v2-wide | 8 19 30 41 52 62 |
 | synthesis | 9 20 31 42 53 63 |
 | grid-mae | 10 21 32 43 |
+
+## Log of the run (status, time and host factor only)
+Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
+- First tries over 20%, repeated in full on the same host, .drift files kept: shard 4 (trig-operon, -30%), 7 (search-additive, -27%), 19 (v2-wide, -33%).
+- **Moved:** shard 0 drifted twice on srbench (-33%, -20.4%), goes to noise.
+- v2-wide's container restarted during the second run of shard 19 (before 00:40 UTC). The 9 rows finished before the restart: 850019 ours, operon, bms, pysr, sissopp; 850091 ours, sissopp, operon, pysr. The other 16 ran after it at the same factor (1.302); factor after 1.278, so the shard counts (rule confirmed by the auditor before the factor was known).
+- trig-pysr-b's container restarted about 00:55 UTC, after shard 46 was measured and before any of its jobs had finished; started afresh.
