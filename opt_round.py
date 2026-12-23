@@ -3,12 +3,13 @@ Beta: w^k_lin (1 - w)^k_sym becomes B(a + k_lin, b + k_sym) / B(a, b); sums to 1
 import os, sys, glob, json, pickle; os.environ["OPENBLAS_NUM_THREADS"] = "1"; HERE = os.path.dirname(os.path.abspath(__file__)); GA = os.environ["GA"]; sys.path[:0] = [HERE, GA + "/audit", GA]
 import numpy as np, model, infer, bench_unified as B, decide as DE, opt_prior as O, opt_run as R, family as F, family_grade as G, posterior as Q; from scipy.special import betaln; from multiprocessing import Pool; assert model.__file__.startswith(HERE)
 def lp(q, v):
+    if v == "1": return q.lp((0., .5, 1., 1.)) + q.K * np.log(2) + np.where(q.K > q.nx, -np.inf, 0.)  # plain inputs only
     if not v.startswith("beta:"): return q.lp((0., float(v) or O.W0, 1., 1.))
     a, b = map(float, v[5:].split(",")); m = q.K - q.nx; return q.lp((0., .5, 1., 1.)) + q.K * np.log(2) + betaln(a + q.nx, b + m) - betaln(a, b)
 def one(a):
     kind, f, V = a; z = pickle.load(open(f, "rb")); s = z["seed"]; D = F.draw(s) if kind == "family" else R.near(s) if kind == "near" else R.law(s); m = infer.Model(D["X"], D["y"], z["noise"]); q = O.Set(z, m.N, m.p, m.c0); I = [int(np.argmax(lp(q, v))) for v in V]; assert I[0] == 0; g = {}
     for i in set(I):
-        st = model.State(*z["states"][i]); o = dict(seed=s, idx=i, kind=kind, eq=" + ".join(model.show(e) for e in st.trees)[:80], K=len(st.trees))
+        st = model.State(*z["states"][i]); o = dict(seed=s, idx=i, kind=kind, N=m.N, linear_state=bool((q.K == q.nx).any()), eq=" + ".join(model.show(e) for e in st.trees)[:80], K=len(st.trees))
         if kind == "family": g[i] = o | {k: D["meta"][k] for k in ("cell", "p", "N", "k", "noise")} | G.grade(DE.eq(st, m.p, D["X"]), D)
         else: g[i] = o | dict(cell=kind, mse_in=R.capped(B.pred(st, D["Xt"]), D["ft"]), mse_ex=R.capped(B.pred(st, D["Xe"]), D["fe"]), right=bool(B.check(dict(st=st, m=m), D["Xt"], D["ft"], 1e-6)[0]))
     return [g[i] | dict(v=v) for i, v in zip(I, V)]

@@ -69,3 +69,10 @@ Both guards (205 laws; 96 nearly linear laws), setting against present prior, pa
 - Right answers: not down by more than 1 per 48 (so 2 of 96; 4 of 205).
 If right answers fail at w = 1/2: 1/4 and 1/3 on the cheap values, with what each buys. The choice between them is the owner's.
 - The laws are graded on 2,000 own points inside the generator's range (.5 to 5) and 2,000 beyond it (5 to 7.5), against the published law without noise. This replaces the in-sample guard described above; changed before any value under another prior. (Commit d981527 has a broken opt_run.py: a half-finished edit of mine; nothing was run with it.)
+
+## Plan: the curve over a stated belief (owner's framing; cheap values only; runs after the guards' values for fixed w)
+- w in .02, .05, .115 (now), .25, .33, .5, .67, .8, .9, .95, .98 and 1 (plain inputs only). Other knobs as now. Scripts: opt_round.py, opt_curve.py.
+- (1) One line per kind of data (L, M, N, 205 laws, nearly linear laws): error, extrapolation, right equations, hidden mild terms found, false symbolic and false linear terms. Reading fixed beforehand: a trade-off exists if the best w differs between kinds by more than the minimum amounts (.01 in error or 3 points in right answers against the best common w). If one w is within these amounts of the best for every kind, there is no curve to show and we say so.
+- (2) Same by N (<= 100, 101-200, > 200) and noise (.1, .3, 1.0), with the share of sets whose answer changes at all. A stated prior must fade: the share of changed answers should fall with N and rise with noise. If not, stop and look for the fault.
+- (3) Cost of a wrong statement: .9 on the 205 laws and on N; .1 on L; against the best value there.
+- Limits: saved states come from a search under the present prior, so both ends of the curve are too flat rather than too steep; at w = 1 a set without a purely linear saved state keeps its first state, and these sets are counted. No default is chosen from these curves.
