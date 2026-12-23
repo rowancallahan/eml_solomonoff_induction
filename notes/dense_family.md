@@ -12,3 +12,33 @@
 | 20 | 10 | 1 | 6 | .173 |
 
 Sets with a detectable mild term where dense wins: 7, with 10 such terms; the graph found none of the 10.
+
+## How often "no sparse law here" is true, by nats
+
+`dense_curve.py`, `figures/dense_curve.png`: 200 sparse sets (810,000-810,199) and 100 dense ones (840,000-840,099), blocks weighted equally. "Wider reading" also counts as true a sparse-family set with more than 8 terms that use at least a quarter of the inputs.
+
+| lead above | true (80%) | wider reading | dense / sparse sets above |
+|---|---|---|---|
+| 0 | .75 (.71-.78) | .79 | 76 / 52 |
+| 3 | .78 | .84 | |
+| 5 | .80 (.76-.84) | .87 | 58 / 29 |
+| 10 | .85 (.81-.89) | .93 | 49 / 17 |
+| 20 | .89 (.85-.93) | .97 | 40 / 10 |
+| 30 | .94 (.89-.97) | 1.00 | 29 / 4 |
+| 50 | .95 (.91-.99) | 1.00 | 21 / 2 |
+
+Nats overstate: 5 nats should mean .993, the sentence is true in .80. The numbers hold for these two generators mixed 1:1, not for real data. The lead says "many small linear effects explain y better than the graphs we found", not "no law exists": a search that missed the graph gives the same lead.
+
+## Error left on the dense block
+
+`dense_left.py`, `dense_both.py`; mean over sets, error capped at 1. "Both": the equation as fitted, then the dense state on its residuals (a stand-in for the joint model of dense_remainder.md; it leaves the equation unchanged).
+
+| | equation | dense | more evidence | both | ridge | lasso | best possible |
+|---|---|---|---|---|---|---|---|
+| all 100 | .597 | .406 | .386 | .350 | .408 | .401 | .239 |
+| D, all inputs small (40) | .732 | .378 | .378 | .398 | .379 | .453 | .344 |
+| X, large terms + dense (30) | .450 | .348 | .317 | .269 | .350 | .267 | .144 |
+| S (30) | .564 | .502 | .465 | .366 | .504 | .466 | .193 |
+| sparse family, 200 sets | .177 | .422 | .159 | .149 | | | |
+
+Gain of "both" over the equation on the sparse family: +.028 (95% .019 to .040). "Both" was noticed on the dense block and then run unchanged on the sparse family. A second form, used only if the dense state beats a constant on the residuals, gives .153 and .358: two variants in all. On the 10 pure-noise sets (N) "both" costs .037 -> .055.

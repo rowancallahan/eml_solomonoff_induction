@@ -1,0 +1,10 @@
+"""figures/dense_curve.png from results/dense_curve.json (dense_curve.py)."""
+import json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+R = json.load(open("results/dense_curve.json"))["above"]; t = np.array([r["t"] for r in R]); T = np.array([r["true"][:3] for r in R]); U = np.array([r["second"][:1] for r in R])[:, 0]
+plt.rcParams |= {"font.family": "DejaVu Sans", "font.size": 10, "text.color": "#191919", "axes.labelcolor": "#666666", "xtick.color": "#666666", "ytick.color": "#666666"}
+f, a = plt.subplots(figsize=(7.4, 4.5), dpi=200); a.fill_between(t, T[:, 1], T[:, 2], color="#257de0", alpha=.14, lw=0); a.plot(t, T[:, 0], color="#257de0", lw=2); a.plot(t, U, color="#257de0", lw=2, ls=(0, (4, 3)))
+a.text(24, .845, "true = the set comes from the dense block", fontsize=9.5, va="top"); a.text(10, 1.008, "also true for sparse-family sets with many terms\n(more than 8, at least a quarter of the inputs)", fontsize=9.5, va="bottom", ha="left")
+for x in (0, 5, 10, 20, 50): r = next(r for r in R if r["t"] == x); a.text(x, .635, f"{r['true'][3]} | {r['true'][4]}", ha="center", fontsize=8.5, color="#666666")
+a.text(0, .655, "sets above this lead: of 100 dense | of 200 sparse", fontsize=8.5, color="#666666", ha="left"); a.set_xlim(-2, 53); a.set_ylim(.62, 1.07); a.set_yticks([.7, .8, .9, 1.]); a.set_yticklabels(["70%", "80%", "90%", "100%"]); a.grid(axis="y", color="#e7e7e7", lw=.8); a.set_axisbelow(True); [a.spines[s].set_visible(False) for s in ("top", "right", "left")]; a.spines["bottom"].set_color("#bbbbbb"); a.tick_params(length=0)
+a.set_xlabel("required lead of the dense hypothesis, nats"); f.suptitle("How often “no sparse law here” is true", x=.075, y=.98, ha="left", fontsize=13, fontweight="bold"); f.text(.075, .895, "By the lead we require before saying it. Synthetic sets, both kinds equally likely. Band: 80% interval.", fontsize=9.5, color="#666666")
+f.subplots_adjust(left=.075, right=.98, top=.87, bottom=.12); f.savefig("figures/dense_curve.png")
