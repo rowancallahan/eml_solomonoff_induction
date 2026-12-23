@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+data_mild/all.npz
+data_mild/rest.npz

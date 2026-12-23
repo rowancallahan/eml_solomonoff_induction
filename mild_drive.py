@@ -12,7 +12,7 @@ NL = os.environ.get("NL", "/tmp/newlaw"); os.environ |= dict(JULIA_PKG_SERVER=""
 import sys, json, time, hashlib, signal, resource, subprocess, tempfile, numpy as np
 from multiprocessing.pool import ThreadPool
 ROOT = os.path.dirname(os.path.abspath(__file__)); WT = f"{NL}/wt"; REF, BUDGET, KILL, GB = 20.3, 120, 200, 8
-METHODS = ("ours", "pysr", "operon", "pysr_big", "operon_big"); BIG = 120
+METHODS = tuple(os.environ.get("METHODS", "ours pysr operon pysr_big operon_big").split()); BIG = 120
 CODE = dict(ours="a331ec8e55416e81169177b7ee5ca248ddc38194", pysr="656966a3dd016d9c3fb3ea99d4289abbabe91eae", operon="7a6c50a83d36558cf1af1452b605bffcb5f5ae1b", bms="0a840d228e24ff02333365697662ccecdfb0c66c",
             sissopp="bd3128217ec2d6048e733c8714ab1e35d4359389", host="b3ada3167ea2cc996b2cea248d161fef34eec10d")  # host: rand_like.py, the reference job
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
