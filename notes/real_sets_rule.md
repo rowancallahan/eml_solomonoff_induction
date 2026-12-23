@@ -33,3 +33,12 @@ Change to the rule: the split into development and TEST is drawn by the auditor,
 
 Split drawn by the auditor (branch grid-audit, 0b18cd5; `data/real_split.json` and `audit/real_folds.py` are its files, unchanged): 19 development, 21 TEST. `real_sets.py` refuses a TEST set unless FROZEN is set, and their local files are deleted. TEST contents seen here before that: N, p, column names and the number of distinct y values, nothing else.
 Row order and cleaned values of the 19 are fixed by `data/real_sets/clean_hashes.json`, checked at every load.
+
+## Addition for the empty cell "wide and sparse" (written before any set was listed or looked at for it)
+
+After tagging, only one wide development set is sparse. Extra candidates, up to 10:
+1. all rules above hold (eligibility, cleaning, caps per field and package), and p >= N/5;
+2. field: genetics or chemistry **with documented few strong inputs**: a publication or the package's documentation, independent of our fits, says that a few named inputs (loci, genes, groups, wavelengths) carry a large part of this target. The sentence and its source are recorded per set;
+3. sources as above; not from LimeSoda, not QSAR-TID, none of the 15 removed sets, no other version of a set on any list;
+4. order when more than 10 qualify: sha256 of "source:name", smallest first.
+The tag (sparse, dense, unclear) is still computed from the data, after the overlap check, and is reported whatever it is. A set stays even if it turns out dense. This cell is chosen for sparsity, so it answers "how do we do where few inputs matter", not "how common is that".
