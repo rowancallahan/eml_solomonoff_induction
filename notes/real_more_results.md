@@ -73,3 +73,162 @@
 | ucs_scm_mt | 437 | 15 |  | 0.286 (6.4) | 0.277 | +0.009 [-0.002, +0.020] | 0.45 | unclear |
 | us_crime | 1500 | 100 |  | 0.369 (8.8) | 0.354 | +0.015 [+0.008, +0.023] | 0.81 | unclear |
 Counter({('not wide', 'unclear'): 23, ('not wide', 'sparse'): 14, ('not wide', 'nls'): 13, ('not wide', 'dense'): 10, ('wide', 'sparse'): 2, ('wide', 'dense'): 2})
+
+## Comparison: the 64 new sets alone
+
+### 64 sets
+
+| method | error | sets worse than the mean | gain of ours over it: median | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|
+| tabpfn | 0.461 | 3 | -0.128 | -0.172 to -0.092 | -0.156 to -0.104 | 0.00 | BEHIND |
+| gbm | 0.549 | 8 | -0.041 | -0.085 to -0.001 | -0.069 to -0.015 | 0.01 | BEHIND |
+| operon_mdl | 0.567 | 12 | -0.022 | -0.075 to +0.021 | -0.054 to +0.006 | 0.07 | open |
+| dense_or | 0.571 | 7 | -0.018 | -0.044 to -0.006 | -0.033 to -0.010 | 0.00 | BEHIND |
+| pysr_pick | 0.581 | 11 | -0.010 | -0.047 to +0.027 | -0.033 to +0.013 | 0.13 | open |
+| operon_length | 0.584 | 11 | -0.006 | -0.059 to +0.037 | -0.038 to +0.022 | 0.24 | open |
+| ours | 0.591 | 9 |  | | | |  |
+| operon_bic | 0.605 | 17 | +0.015 | -0.041 to +0.065 | -0.020 to +0.047 | 0.58 | open |
+| pysr | 0.613 | 8 | +0.022 | -0.018 to +0.062 | -0.003 to +0.048 | 0.73 | open |
+| lasso | 0.618 | 2 | +0.025 | -0.020 to +0.083 | -0.005 to +0.061 | 0.73 | open |
+| dense | 0.619 | 7 | +0.027 | -0.020 to +0.085 | -0.004 to +0.062 | 0.75 | open |
+| ridge | 0.624 | 7 | +0.032 | -0.014 to +0.089 | +0.001 to +0.067 | 0.81 | ahead, amount open |
+| boom_all | 0.632 | 8 | +0.040 | -0.006 to +0.096 | +0.010 to +0.075 | 0.90 | ahead, amount open |
+| linear | 0.637 | 9 | +0.044 | +0.003 to +0.099 | +0.016 to +0.078 | 0.94 | ahead by the amount |
+| susier_all | 0.640 | 7 | +0.048 | +0.005 to +0.103 | +0.019 to +0.082 | 0.96 | ahead by the amount |
+| susier | 0.659 | 8 | +0.065 | +0.022 to +0.126 | +0.036 to +0.103 | 1.00 | ahead by the amount |
+| boom | 0.662 | 9 | +0.069 | +0.027 to +0.130 | +0.040 to +0.106 | 1.00 | ahead by the amount |
+
+### Mean error by cell (sets)
+
+| method | wide, sparse (2) | wide, dense (2) | not wide, sparse (14) | not wide, dense (10) | not wide, unclear (23) | not wide, nls (13) |
+|---|---|---|---|---|---|---|
+| tabpfn | 0.249 | 0.595 | 0.350 | 0.474 | 0.378 | 0.732 |
+| gbm | 0.401 | 0.623 | 0.438 | 0.583 | 0.478 | 0.780 |
+| operon_mdl | 0.526 | 0.771 | 0.428 | 0.522 | 0.507 | 0.834 |
+| dense_or | 0.455 | 0.432 | 0.426 | 0.520 | 0.546 | 0.847 |
+| pysr_pick | 0.531 | 0.787 | 0.430 | 0.557 | 0.517 | 0.849 |
+| operon_length | 0.580 | 0.872 | 0.446 | 0.585 | 0.496 | 0.842 |
+| ours | 0.454 | 0.702 | 0.428 | 0.557 | 0.565 | 0.842 |
+| operon_bic | 0.590 | 0.737 | 0.465 | 0.603 | 0.515 | 0.899 |
+| pysr | 0.533 | 0.704 | 0.487 | 0.609 | 0.557 | 0.850 |
+| lasso | 0.352 | 0.452 | 0.527 | 0.526 | 0.545 | 0.981 |
+| dense | 0.419 | 0.379 | 0.529 | 0.524 | 0.541 | 0.993 |
+| ridge | 0.435 | 0.416 | 0.535 | 0.521 | 0.548 | 0.994 |
+| boom_all | 0.371 | 0.430 | 0.532 | 0.554 | 0.562 | 0.995 |
+| linear | 0.371 | 0.646 | 0.527 | 0.541 | 0.563 | 0.997 |
+| susier_all | 0.383 | 0.534 | 0.532 | 0.594 | 0.560 | 0.989 |
+| susier | 0.383 | 0.703 | 0.536 | 0.600 | 0.591 | 0.991 |
+| boom | 0.373 | 0.706 | 0.542 | 0.572 | 0.608 | 0.996 |
+
+### Gain of the equation (ours) and of more evidence (dense_or) over the others
+
+| sets | ours | other | median | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|
+| - | all: ours 0.591 | all: dense_or 0.571 | measured: ours 0.591 | measured: dense_or 0.571 | measured, wide: ours 0.578 | measured, wide: dense_or 0.443 | measured, not wide: ours 0.592 | measured, not wide: dense_or 0.579 | added, all: ours 0.591 | added, all: dense_or 0.571 | added, not wide: ours 0.592 | added, not wide: dense_or 0.579 | added, folds by object: ours 0.675 | added, folds by object: dense_or 0.663 | added, random folds: ours 0.565 | added, random folds: dense_or 0.542 |
+| added, all (64) | ours | ridge | +0.032 | -0.014 to +0.089 | +0.001 to +0.067 | 0.81 | ahead, amount open |
+| added, all (64) | ours | lasso | +0.025 | -0.020 to +0.083 | -0.005 to +0.061 | 0.73 | open |
+| added, all (64) | ours | gbm | -0.041 | -0.085 to -0.001 | -0.069 to -0.015 | 0.01 | BEHIND |
+| added, all (64) | ours | operon_mdl | -0.022 | -0.075 to +0.021 | -0.054 to +0.006 | 0.07 | open |
+| added, all (64) | ours | pysr_pick | -0.010 | -0.047 to +0.027 | -0.033 to +0.013 | 0.13 | open |
+| added, all (64) | ours | tabpfn | -0.128 | -0.172 to -0.092 | -0.156 to -0.104 | 0.00 | BEHIND |
+| added, all (64) | dense_or | ridge | +0.051 | +0.011 to +0.106 | +0.024 to +0.084 | 0.98 | ahead by the amount |
+| added, all (64) | dense_or | lasso | +0.045 | +0.005 to +0.100 | +0.018 to +0.078 | 0.95 | ahead by the amount |
+| added, all (64) | dense_or | gbm | -0.021 | -0.070 to +0.024 | -0.052 to +0.008 | 0.09 | open |
+| added, all (64) | dense_or | operon_mdl | -0.002 | -0.059 to +0.047 | -0.037 to +0.029 | 0.31 | open |
+| added, all (64) | dense_or | pysr_pick | +0.010 | -0.033 to +0.054 | -0.017 to +0.038 | 0.50 | open |
+| added, all (64) | dense_or | tabpfn | -0.109 | -0.156 to -0.065 | -0.139 to -0.080 | 0.00 | BEHIND |
+| added, not wide (60) | ours | ridge | +0.044 | -0.001 to +0.104 | +0.014 to +0.080 | 0.93 | ahead by the amount |
+| added, not wide (60) | ours | lasso | +0.038 | -0.006 to +0.099 | +0.009 to +0.075 | 0.89 | ahead, amount open |
+| added, not wide (60) | ours | gbm | -0.039 | -0.086 to +0.003 | -0.069 to -0.012 | 0.01 | BEHIND |
+| added, not wide (60) | ours | operon_mdl | -0.028 | -0.084 to +0.017 | -0.062 to +0.002 | 0.05 | open |
+| added, not wide (60) | ours | pysr_pick | -0.016 | -0.055 to +0.023 | -0.041 to +0.008 | 0.08 | open |
+| added, not wide (60) | ours | tabpfn | -0.126 | -0.172 to -0.089 | -0.155 to -0.101 | 0.00 | BEHIND |
+| added, not wide (60) | dense_or | ridge | +0.056 | +0.014 to +0.114 | +0.028 to +0.091 | 0.98 | ahead by the amount |
+| added, not wide (60) | dense_or | lasso | +0.051 | +0.009 to +0.109 | +0.023 to +0.086 | 0.97 | ahead by the amount |
+| added, not wide (60) | dense_or | gbm | -0.027 | -0.077 to +0.019 | -0.059 to +0.003 | 0.06 | open |
+| added, not wide (60) | dense_or | operon_mdl | -0.016 | -0.073 to +0.031 | -0.051 to +0.015 | 0.14 | open |
+| added, not wide (60) | dense_or | pysr_pick | -0.004 | -0.046 to +0.039 | -0.030 to +0.023 | 0.25 | open |
+| added, not wide (60) | dense_or | tabpfn | -0.114 | -0.162 to -0.073 | -0.144 to -0.087 | 0.00 | BEHIND |
+| added, folds by object (15) | ours | ridge | +0.065 | -0.017 to +0.174 | +0.011 to +0.131 | 0.90 | ahead by the amount |
+| added, folds by object (15) | ours | lasso | +0.057 | -0.025 to +0.167 | +0.002 to +0.125 | 0.86 | ahead, amount open |
+| added, folds by object (15) | ours | gbm | -0.036 | -0.146 to +0.033 | -0.103 to +0.012 | 0.11 | open |
+| added, folds by object (15) | ours | operon_mdl | +0.003 | -0.036 to +0.039 | -0.019 to +0.025 | 0.32 | open |
+| added, folds by object (15) | ours | pysr_pick | +0.017 | -0.036 to +0.073 | -0.017 to +0.053 | 0.61 | open |
+| added, folds by object (15) | ours | tabpfn | -0.078 | -0.175 to +0.002 | -0.138 to -0.028 | 0.02 | BEHIND |
+| added, folds by object (15) | dense_or | ridge | +0.076 | +0.010 to +0.180 | +0.030 to +0.139 | 0.97 | ahead by the amount |
+| added, folds by object (15) | dense_or | lasso | +0.068 | +0.001 to +0.174 | +0.021 to +0.132 | 0.95 | ahead by the amount |
+| added, folds by object (15) | dense_or | gbm | -0.024 | -0.153 to +0.076 | -0.103 to +0.038 | 0.24 | open |
+| added, folds by object (15) | dense_or | operon_mdl | +0.015 | -0.031 to +0.060 | -0.013 to +0.044 | 0.60 | open |
+| added, folds by object (15) | dense_or | pysr_pick | +0.029 | -0.043 to +0.112 | -0.017 to +0.079 | 0.70 | open |
+| added, folds by object (15) | dense_or | tabpfn | -0.065 | -0.179 to +0.028 | -0.136 to -0.005 | 0.06 | BEHIND |
+| added, random folds (49) | ours | ridge | +0.020 | -0.032 to +0.089 | -0.014 to +0.062 | 0.64 | open |
+| added, random folds (49) | ours | lasso | +0.014 | -0.036 to +0.084 | -0.019 to +0.056 | 0.56 | open |
+| added, random folds (49) | ours | gbm | -0.041 | -0.090 to +0.005 | -0.072 to -0.012 | 0.02 | BEHIND |
+| added, random folds (49) | ours | operon_mdl | -0.030 | -0.098 to +0.026 | -0.071 to +0.007 | 0.08 | open |
+| added, random folds (49) | ours | pysr_pick | -0.018 | -0.064 to +0.026 | -0.047 to +0.009 | 0.09 | open |
+| added, random folds (49) | ours | tabpfn | -0.142 | -0.192 to -0.105 | -0.173 to -0.117 | 0.00 | BEHIND |
+| added, random folds (49) | dense_or | ridge | +0.042 | -0.003 to +0.108 | +0.012 to +0.081 | 0.91 | ahead by the amount |
+| added, random folds (49) | dense_or | lasso | +0.036 | -0.009 to +0.103 | +0.006 to +0.076 | 0.86 | ahead, amount open |
+| added, random folds (49) | dense_or | gbm | -0.019 | -0.070 to +0.029 | -0.051 to +0.013 | 0.12 | open |
+| added, random folds (49) | dense_or | operon_mdl | -0.008 | -0.080 to +0.055 | -0.052 to +0.033 | 0.29 | open |
+| added, random folds (49) | dense_or | pysr_pick | +0.004 | -0.047 to +0.056 | -0.028 to +0.036 | 0.40 | open |
+| added, random folds (49) | dense_or | tabpfn | -0.121 | -0.174 to -0.074 | -0.154 to -0.091 | 0.00 | BEHIND |
+
+
+**All 103 measured sets** (39 older, 64 added), gain, 95%:
+
+| over | equation | more evidence |
+|---|---|---|
+| ridge | +.026 (-.009 to +.066) | +.046 (+.017 to +.084) |
+| lasso | +.022 (-.011 to +.062) | +.043 (+.013 to +.080) |
+| boosting | -.032 (-.065 to +.004) | -.011 (-.046 to +.026) |
+| Operon | -.005 (-.040 to +.023) | +.015 (-.023 to +.050) |
+| PySR | +.008 (-.018 to +.034) | +.029 (-.002 to +.061) |
+| TabPFN | -.116 (-.147 to -.089) | -.095 (-.129 to -.065) |
+
+- **The lead over Operon and PySR on the 39 older sets (+.021, +.037) did not repeat on the 64 new ones** (-.022, -.010, both open). On all 103 neither is separable from us. The older statement "ahead of Operon and PySR" must not be used any more.
+- Boosting is ahead of the equation on the new sets (-.041, -.085 to -.001). TabPFN is far ahead of everything.
+- More evidence is ahead of ridge and lasso also on new sets (+.051, +.045) and better than the equation (+.018).
+- Drift of the hosts: on runners 5 and 6 the timed methods got up to 29% and 10% less work late in the run than planned; ours, Operon and PySR alike.
+
+## Where the loss is (exploratory: groups formed after the comparison)
+
+Squared and absolute error, gain of the equation, 95%:
+
+| error | sets | ours | operon | pysr | gbm | tabpfn |
+|---|---|---|---|---|---|---|
+| squared | added 64 (64) | 0.591 | -0.022 (-0.075 to +0.021) | -0.010 (-0.047 to +0.027) | -0.041 (-0.085 to -0.001) | -0.128 (-0.172 to -0.092) |
+| squared | added, normal in all folds (33) | 0.571 | +0.015 (-0.023 to +0.057) | +0.031 (-0.009 to +0.085) | +0.010 (-0.045 to +0.065) | -0.092 (-0.139 to -0.048) |
+| squared | added, lognormal in some fold (31) | 0.611 | -0.062 (-0.160 to +0.014) | -0.054 (-0.113 to -0.009) | -0.095 (-0.161 to -0.046) | -0.166 (-0.239 to -0.113) |
+| squared | all measured 103 (103) | 0.548 | -0.005 (-0.040 to +0.023) | +0.008 (-0.018 to +0.034) | -0.032 (-0.066 to +0.004) | -0.116 (-0.147 to -0.089) |
+| absolute | added 64 (64) | 0.677 | +0.016 (-0.021 to +0.049) | +0.031 (+0.008 to +0.062) | +0.003 (-0.026 to +0.031) | -0.088 (-0.118 to -0.066) |
+| absolute | added, normal in all folds (33) | 0.682 | +0.018 (+0.001 to +0.042) | +0.037 (+0.012 to +0.092) | +0.027 (-0.011 to +0.069) | -0.075 (-0.102 to -0.051) |
+| absolute | added, lognormal in some fold (31) | 0.673 | +0.013 (-0.061 to +0.077) | +0.025 (-0.013 to +0.050) | -0.021 (-0.067 to +0.007) | -0.101 (-0.157 to -0.066) |
+| absolute | all measured 103 (103) | 0.654 | +0.016 (-0.008 to +0.037) | +0.034 (+0.018 to +0.054) | -0.000 (-0.024 to +0.028) | -0.086 (-0.107 to -0.069) |
+
+- Where our fit chose normal noise in every fold we are level with Operon or ahead; the loss is in the 31 sets where it chose lognormal noise in at least one fold. In ABSOLUTE error that loss is gone. The lognormal fit minimises error on the log scale; squared error is decided by the few largest y.
+- **Tested and refuted:** that we lose because the lognormal answer is the conditional median. Predicting the mean, mu exp(sigma^2 / 2), does not help: added lognormal sets .611 -> .628 (gain -.015, 80% -.032 to -.004), all measured .548 -> .552 (`real_lognormal.py`, stored fits). Nothing to change there.
+- Not known: whether the normal-noise answer on the same folds would do better (its predictions were not stored). That needs new fits.
+- Single causes seen: analcatdata_chlamydia 1.05 against Operon .12 (100 rows, a table of counts by age, sex and race: products of dummies); baseball-hitter has ONE row predicted far off (fold 4: 53,700, .47 without it), so 1.3e4, capped at 1; Goodreads: the target is 0 for books without ratings, a step in one input that Operon writes as exp(-large x1) and we leave out; SGEMM .58 against .11: products of several tuning factors.
+- The visible fall to the first stage occurs in 1 of the 320 folds here (Minneapolis fold 1).
+
+
+### squared error / training mean
+
+| sets | n | ours | mean | operon | pysr | tabpfn | gbm | ridge | gain of the mean over ours, 80% / 95% | mean against Operon |
+|---|---|---|---|---|---|---|---|---|---|---|
+| older, normal in all folds | 20 | 0.531 | 0.531 | 0.554 | 0.575 | 0.456 | 0.506 | 0.539 |  | +0.021 (+0.002..+0.048 / -0.008..+0.069) |
+| older, lognormal in some fold | 19 | 0.420 | 0.417 | 0.441 | 0.450 | 0.304 | 0.417 | 0.443 | +0.003 (+0.001..+0.006 / +0.000..+0.008) | +0.024 (+0.009..+0.041 / +0.000..+0.052) |
+| added, normal | 33 | 0.571 | 0.571 | 0.587 | 0.605 | 0.479 | 0.582 | 0.641 |  | +0.015 (-0.008..+0.041 / -0.023..+0.057) |
+| added, lognormal | 31 | 0.611 | 0.628 | 0.546 | 0.555 | 0.442 | 0.514 | 0.606 | -0.015 (-0.032..-0.004 / -0.044..+0.000) | -0.079 (-0.143..-0.026 / -0.183..+0.002) |
+| all measured | 103 | 0.548 | 0.552 | 0.542 | 0.556 | 0.431 | 0.516 | 0.574 | -0.004 (-0.009..-0.001 / -0.013..+0.001) | -0.009 (-0.032..+0.010 / -0.047..+0.020) |
+
+### absolute error / training median
+
+| sets | n | ours | mean | operon | pysr | tabpfn | gbm | ridge | gain of the mean over ours, 80% / 95% | mean against Operon |
+|---|---|---|---|---|---|---|---|---|---|---|
+| older, normal in all folds | 20 | 0.686 | 0.686 | 0.698 | 0.719 | 0.616 | 0.658 | 0.700 |  | +0.011 (-0.000..+0.025 / -0.006..+0.033) |
+| older, lognormal in some fold | 19 | 0.541 | 0.543 | 0.560 | 0.586 | 0.448 | 0.562 | 0.627 | -0.002 (-0.005..+0.001 / -0.006..+0.003) | +0.017 (+0.005..+0.030 / -0.002..+0.038) |
+| added, normal | 33 | 0.682 | 0.682 | 0.701 | 0.722 | 0.607 | 0.709 | 0.767 |  | +0.018 (+0.006..+0.033 / +0.001..+0.042) |
+| added, lognormal | 31 | 0.673 | 0.702 | 0.685 | 0.696 | 0.569 | 0.649 | 0.755 | -0.027 (-0.046..-0.016 / -0.058..-0.012) | -0.016 (-0.061..+0.023 / -0.090..+0.048) |
+| all measured | 103 | 0.654 | 0.663 | 0.669 | 0.688 | 0.568 | 0.654 | 0.724 | -0.009 (-0.014..-0.005 / -0.019..-0.004) | +0.007 (-0.008..+0.020 / -0.017..+0.028) |
