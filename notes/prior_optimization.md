@@ -37,3 +37,5 @@ t, w and c all lower the price of a linear term, so a ridge of equally good sett
 3. Reported beside the objective, not part of it: squared error on the L sets of the final block; the chosen setting once on the dense development block 840,000-840,099 (grid-audit 9d3523c).
 Final block 810,300-810,499 confirmed as unused by the auditor.
 Agreed with the auditor on the rounds: the order of the three arms rotates from set to set; time is judged within the round, against that round's start point; the start point's error and right answers are pooled over rounds only where its equations are identical, otherwise the same round's are used.
+
+Full runs: `opt_run.py` with notes/patches/prior_knobs.patch (checked: at the present prior the same scores as a331ec8 on 4 family sets, one of them cut by the clock and then equal in the rerun; at two other settings, on toy data, the same scores as opt_prior.py to 1e-13). The nested choice "with or without intercept" keeps g = N for every c.
