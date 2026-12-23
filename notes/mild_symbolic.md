@@ -152,3 +152,7 @@ In 6 of the 12 price misses the input does carry a symbolic term, of another for
 At 810033 the product alone costs 14.5 nats and pays only together with x142: a one-root-at-a-time move cannot reach it.
 
 Right input flagged as non-linear, wrong form (new columns in `results/mild_small_terms_71.txt`): of our 15 misses, 5 are flagged, 1 product has one of its two inputs flagged, 9 are not flagged. Found or flagged, of 41: ours 31, spike-slab library 33, susieR library 30, lasso library 36, Operon 28, PySR 26. Inputs wrongly flagged per set: ours 0, spike-slab 3.0, susieR 2.3, lasso 17.7, Operon .44, PySR 1.8-2.0. So we are not ahead in telling which inputs are non-linear; we are ahead in not flagging wrong ones.
+
+### Result of the linear_only confirmation (grid-linear fee60da; results/mild_linear_only_2.txt)
+NOT confirmed: linear_only .1389 against .1478 for spike-and-slab's equation, difference -.0089, p .051; the mark was p < .05. Same direction as on the first 50 sets (.105 v .131, p .006), a third of the size. Right 43 v 44. Level with lasso one-SE in error (.137, p .87), far more right equations (43 v 15). Own fit (.126) ahead of spike-and-slab's own (.140), p .03, uncorrected and not the main comparison.
+Our default is behind spike-and-slab's equation again: .179 v .148, p .006 (first 50 sets: .162 v .131, p .013); 88% of the summed deficit is at noise 1.0. Right 38 v 44.
