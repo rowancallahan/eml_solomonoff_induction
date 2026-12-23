@@ -114,3 +114,10 @@ Beta(1, 1) integrated out: family .1466, 142 right, hidden terms 75 of 112 (w = 
 
 ## Second knob given w (results/second_knob.txt; cheap values): it does NOT matter for any kind of data
 s (all operator prices, .5 to 2) and d (sin / cos -2 to +2 bits), chosen on one half and measured on the other: gain in error at most .0000, in right answers between -.6 and 0 points, on L, M, N, the 205 laws and the nearly linear laws. Open: the laws with sin / cos. Limit: saved states from one search; a prior that makes deep terms cheap could lead the search to states that are missing here.
+
+## Figure and the rivals' own curves (figures/stated_belief.png, make_w_figure.py; 100 family sets, development)
+PySR, Operon: stored fronts, member with the smallest N/2 log(mse) + a x size, a = .5 to 15 (rival_curves.py). Lasso 12 penalties, spike-and-slab 6 expected sizes (grid-linear 91c6611 and cdff84e), graded by family_grade.py.
+- Operon's curve is better than both of its picks in the final table: a = 3 gives .159 / 41 right (size 120) and .168 / 36 (size 30) against .187 / 36. Against ours today (.182): improvement of ours -.023 [-.060, +.015], open. The value is stable: chosen on one half, .159 on the other; ours over w .142, ours today .182.
+- Right equations: no setting of any rival exceeds 59 of 100 (spike-and-slab on x, size 20; error .199); ours 60 to 71 over w, 67 today. (68 in the final table: another run, 810043.)
+- PySR best error .232 (size 120), most right 40 (size 30). Lasso .246 / 22.
+- The final table stays as it is (picks declared beforehand); this note belongs beside it.
