@@ -204,6 +204,8 @@ We are behind it by more than the amount on measured sets. It has the lower erro
 
 ## 49 sets (bristle3 and tpod added, both wide; 39 measured) and TabPFN on 41 of them
 
+**Do not quote alone: the lead over Operon and PySR in this section did not repeat on 64 new sets (notes/real_more_results.md).**
+
 Mean error, measured: equation .477, more evidence .455 (37 sets before: .472, .447). Gains, 95% interval:
 
 | measured sets | over | equation | more evidence |
