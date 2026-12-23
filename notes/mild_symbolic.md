@@ -6,3 +6,80 @@ Data: auditor's open family, seeds 810,000-810,099 (audit/family.py). Ours = a33
 - Search variants tried: 4 (wide.py: gap / redraws 15 / 3, 40 / 3, 40 / 12, 1000 / 6). Solved 1 of 22 cases on the old misses; restarts agreed on a wrong state. Not adopted.
 - Detectable terms against the empty equation, nats: a plain x costs ln p + 2.16 (grammar) + .69 (root count), less ln K! for the set. 810005: fit +67.3, coefficients -18.1, ln p -35.3, count -4.2, order +6.6, grammar -23.2 = -6.9.
 - decide.py: the answer changed, not the posterior. Size rule fixed before the 100-set run: smallest projection with |avg - eq|^2 <= .1 V.
+
+## Another answer from the same posterior (100 development sets, 810,000-810,099): no gain overall
+Variants of the answer tried: 4 (projection, median probability model, closest scored state, plain average). Prior and search unchanged. Median probability model was defined after the projection's result.
+- Projection: error .1726 against .1818 (p .48); right terms 48 against 67, false terms .97 against .21 per set. Better on linear sets (-.021, p .003) and at noise 1.0 (-.058, p .0005); these are 2 of 9 overlapping parts, not corrected for that.
+- It takes in roots of improbable states; on 810089 one with a pole just outside the training range (error 1.0 against .12).
+- Median probability model: .2008, worse (p .09). Plain average: .1702 (p .42), no equation; error 1 on 810020 (map .0002), where an improbable exp state explodes just outside the training range.
+- Correction: the first table counted the average as error 1 on 7 sets because one undefined state of negligible weight made it NaN (.2379 before, .1702 after).
+- Search or model: the truth, or its detectable part, scores more than .5 nats above our answer in 2 of 100 sets (810011, 810033), where our error is below .003. In the 15 sets with an excess error over the detectable terms it scores below ours: model.
+Full table:
+| part | n | answer | squared error | against map, p | better / worse by > .01 | abs error | right terms | right vars | found of detectable | false per set | terms, mean / max |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 100 | map | 0.1818 |  |  | 0.2720 | 67 | 78 | 599 of 671 | 0.21 | 6.7 / 35 |
+| all | 100 | proj | 0.1726 | -0.0092, 0.48 | 17 / 5 | 0.2685 | 48 | 76 | 592 of 671 | 0.97 | 7.5 / 36 |
+| all | 100 | half | 0.2008 | +0.0190, 0.087 | 5 / 12 | 0.2958 | 65 | 75 | 595 of 671 | 0.18 | 6.5 / 35 |
+| all | 100 | near | 0.1734 | -0.0085, 0.072 | 7 / 4 | 0.2695 | 38 | 50 | 595 of 671 | 0.68 | 7.1 / 35 |
+| all | 100 | avg | 0.1702 | -0.0117, 0.42 | 22 / 3 | | | | | | |
+| L | 50 | map | 0.1621 |  |  | 0.2426 | 41 | 41 | 333 of 360 | 0.08 | 7.3 / 32 |
+| L | 50 | proj | 0.1407 | -0.0214, 0.0026 | 10 / 1 | 0.2303 | 33 | 40 | 333 of 360 | 0.52 | 8.0 / 32 |
+| L | 50 | half | 0.1663 | +0.0042, 0.52 | 2 / 4 | 0.2498 | 40 | 40 | 331 of 360 | 0.08 | 7.2 / 32 |
+| L | 50 | near | 0.1514 | -0.0107, 0.11 | 5 / 2 | 0.2389 | 26 | 29 | 332 of 360 | 0.50 | 7.7 / 32 |
+| L | 50 | avg | 0.1618 | -0.0003, 1 | 11 / 1 | | | | | | |
+| M | 45 | map | 0.2239 |  |  | 0.3317 | 21 | 32 | 257 of 302 | 0.38 | 6.5 / 35 |
+| M | 45 | proj | 0.2272 | +0.0033, 0.96 | 7 / 4 | 0.3368 | 10 | 31 | 250 of 302 | 1.58 | 7.7 / 36 |
+| M | 45 | half | 0.2614 | +0.0375, 0.13 | 3 / 8 | 0.3759 | 20 | 30 | 255 of 302 | 0.31 | 6.3 / 35 |
+| M | 45 | near | 0.2170 | -0.0069, 0.63 | 2 / 2 | 0.3293 | 10 | 19 | 254 of 302 | 0.89 | 7.0 / 35 |
+| M | 45 | avg | 0.1983 | -0.0256, 0.0009 | 11 / 2 | | | | | | |
+| N | 5 | map | 0.0007 |  |  | 0.0290 | 5 | 5 | 9 of 9 | 0.00 | 1.8 / 3 |
+| N | 5 | proj | 0.0009 | +0.0002, 1 | 0 / 0 | 0.0359 | 5 | 5 | 9 of 9 | 0.00 | 1.8 / 3 |
+| N | 5 | half | 0.0009 | +0.0002, 1 | 0 / 0 | 0.0359 | 5 | 5 | 9 of 9 | 0.00 | 1.8 / 3 |
+| N | 5 | near | 0.0009 | +0.0002, 0.25 | 0 / 0 | 0.0359 | 2 | 2 | 9 of 9 | 0.60 | 2.4 / 4 |
+| N | 5 | avg | 0.0009 | +0.0002, 0.25 | 0 / 0 | | | | | | |
+| N < p | 42 | map | 0.3042 |  |  | 0.3729 | 29 | 31 | 191 of 239 | 0.19 | 5.1 / 32 |
+| N < p | 42 | proj | 0.2723 | -0.0319, 0.0063 | 8 / 2 | 0.3597 | 24 | 29 | 193 of 239 | 0.71 | 5.8 / 32 |
+| N < p | 42 | half | 0.3028 | -0.0014, 0.88 | 3 / 2 | 0.3836 | 30 | 32 | 191 of 239 | 0.14 | 5.0 / 32 |
+| N < p | 42 | near | 0.2896 | -0.0146, 0.19 | 3 / 1 | 0.3687 | 13 | 17 | 192 of 239 | 0.74 | 5.6 / 32 |
+| N < p | 42 | avg | 0.2943 | -0.0099, 0.8 | 11 / 1 | | | | | | |
+| > 8 linear | 27 | map | 0.3131 |  |  | 0.4211 | 16 | 17 | 342 of 388 | 0.19 | 13.9 / 35 |
+| > 8 linear | 27 | proj | 0.2887 | -0.0244, 0.0092 | 8 / 0 | 0.4065 | 9 | 16 | 342 of 388 | 1.00 | 15.0 / 36 |
+| > 8 linear | 27 | half | 0.3263 | +0.0132, 0.069 | 1 / 4 | 0.4315 | 15 | 16 | 340 of 388 | 0.19 | 13.6 / 35 |
+| > 8 linear | 27 | near | 0.3070 | -0.0061, 0.32 | 3 / 1 | 0.4180 | 7 | 9 | 341 of 388 | 0.78 | 14.4 / 35 |
+| > 8 linear | 27 | avg | 0.2791 | -0.0340, 8e-05 | 11 / 0 | | | | | | |
+| noise 0.1 | 26 | map | 0.0370 |  |  | 0.0771 | 20 | 21 | 296 of 335 | 0.15 | 11.6 / 35 |
+| noise 0.1 | 26 | proj | 0.0343 | -0.0027, 0.98 | 1 / 0 | 0.0764 | 16 | 20 | 294 of 335 | 0.92 | 12.3 / 36 |
+| noise 0.1 | 26 | half | 0.0370 | +0.0000, 0.25 | 0 / 0 | 0.0775 | 20 | 21 | 296 of 335 | 0.15 | 11.6 / 35 |
+| noise 0.1 | 26 | near | 0.0370 | -0.0000, 0.97 | 0 / 0 | 0.0774 | 16 | 18 | 296 of 335 | 0.42 | 11.8 / 35 |
+| noise 0.1 | 26 | avg | 0.0329 | -0.0041, 0.1 | 2 / 0 | | | | | | |
+| noise 0.3 | 44 | map | 0.0583 |  |  | 0.1641 | 24 | 33 | 272 of 300 | 0.32 | 7.2 / 23 |
+| noise 0.3 | 44 | proj | 0.0786 | +0.0202, 0.32 | 1 / 2 | 0.1798 | 14 | 31 | 268 of 300 | 1.30 | 8.2 / 28 |
+| noise 0.3 | 44 | half | 0.0855 | +0.0272, 0.052 | 1 / 5 | 0.1985 | 22 | 30 | 268 of 300 | 0.27 | 7.0 / 23 |
+| noise 0.3 | 44 | near | 0.0585 | +0.0002, 0.86 | 0 / 1 | 0.1658 | 12 | 16 | 270 of 300 | 0.86 | 7.7 / 24 |
+| noise 0.3 | 44 | avg | 0.0552 | -0.0031, 5e-05 | 3 / 0 | | | | | | |
+| noise 1.0 | 30 | map | 0.4884 |  |  | 0.5992 | 23 | 24 | 31 of 36 | 0.10 | 1.6 / 6 |
+| noise 1.0 | 30 | proj | 0.4305 | -0.0579, 0.00054 | 15 / 3 | 0.5650 | 18 | 25 | 30 of 36 | 0.53 | 2.3 / 8 |
+| noise 1.0 | 30 | half | 0.5119 | +0.0235, 0.36 | 4 / 7 | 0.6279 | 23 | 24 | 31 of 36 | 0.07 | 1.4 / 5 |
+| noise 1.0 | 30 | near | 0.4600 | -0.0284, 0.067 | 7 / 3 | 0.5879 | 10 | 16 | 29 of 36 | 0.63 | 2.1 / 7 |
+| noise 1.0 | 30 | avg | 0.4577 | -0.0307, 0.54 | 17 / 3 | | | | | | |
+
+mean error: map 0.1818, detectable terms 0.1979, all true terms 0.0293 | excess over the detectable terms > .01: 15 sets, sum 3.23
+truth or its detectable part scores above map by > .5 nats (search):   seed cell   p   N  k  m  noise   map  o_seen  d_true  d_seen
+810011    M 113 489 22  3    0.1 0.001   0.000   0.703   0.703
+810033    M 227 463 31  2    0.1 0.002   0.001  12.122  12.122 | other noise model, not comparable: []
+  seed cell   p   N  k  m  noise   map  proj   avg  o_seen  d_seen  d_true  map_K  proj_K    w0
+810043    M  58 258  8  3    0.3 0.014 0.006 0.007   0.004  -0.326  -0.326     10      12 0.360
+810035    M  16  89  2  2    0.3 0.029 0.028 0.023   0.009  -3.501  -3.501      4       6 0.229
+810085    M  23  78  3  1    0.3 0.053 0.053 0.050   0.036  -5.107  -9.193      2       2 0.856
+810009    M   9  87  2  3    0.3 0.065 0.062 0.060   0.027  -6.530  -6.810      2       3 0.438
+810089    M  38  57  7  1    0.3 0.122 1.000 0.114   0.062  -2.980 -21.168      4       8 0.718
+810025    M 318 189 39  2    0.1 0.125 0.126 0.113   0.021  -6.429 -17.458     17      17 0.373
+810054    L 126 148 35  0    0.3 0.203 0.212 0.196   0.183 -13.430 -80.384     15      15 0.288
+810028    L 126 148 31  0    0.3 0.223 0.209 0.183   0.155 -14.765 -69.152     15      15 0.286
+810014    L  10 116  3  0    1.0 0.258 0.103 0.105   0.146  -1.589  -0.675      1       3 0.348
+810095    M 123 131  7  3    1.0 0.747 0.746 0.713   0.528  -5.204 -67.136      1       1 0.861
+810076    L 666  83 19  0    0.1 0.790 0.717 0.699   0.012 -14.556 -27.097      1       5 0.659
+810023    M 103  84  8  1    1.0 0.890 0.821 0.695   0.714  -5.775 -51.601      2       2 0.410
+810029    M 293 105  8  1    1.0 1.000 0.508 0.525   0.662  -0.133 -49.516      0       2 0.326
+810005    M 357  63  4  3    0.3 1.000 1.000 0.970   0.071  -6.875  -5.336      0       0 0.882
+810051    M 311  97  6  2    1.0 1.000 1.000 0.997   0.662  -6.250 -51.171      0       0 0.778

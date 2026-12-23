@@ -23,9 +23,10 @@ def eq(c, p): return text([(c, None)], [0, 1], p) if c.top else text(c.items(), 
 def one(s):
     D = L.F.draw(s); M = D["meta"]; f, p, T = D["ft"], M["p"], M["terms"]; r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; st, m = r["st"], r["m"]
     C = sorted(m.finite(), key=lambda c: -c.lp)[:400]; w = np.array([c.lp for c in C]); w = np.exp(w - logsumexp(w)); Pt, Px = (np.array([U.pred(c, Z) for c in C]) for Z in (D["Xt"], D["X"])); near = C[int(np.argmin(((Px - w @ Px) ** 2).mean(1)))]
+    ok = np.isfinite(Pt)  # at every point the average is over the states finite there
     pickle.dump(dict(seed=s, noise=m.noise, states=[(c.top, c.trees, c.lev, c.lpr, c.v) for c in C], Pt=Pt.astype(np.float32), Px=Px), open(f"{os.environ['OUT']}/{s}.pkl", "wb"))
     pt, b, mu = project(C, w, m, D["X"], D["Xt"]); same = m.noise == "normal"; a, q = (L.score(L.infer.Model(D["X"], D["y"]), D, t) for t in (T, [t for t in T if t["seen"]]))
-    o = dict(seed=s, cell=M["cell"], p=p, N=M["N"], k=M["k"], m=M["m"], noise=M["noise"], model=m.noise, secs=r["secs"], det=sum(t["seen"] for t in T), avg=min(1., float(np.mean((w @ Pt - f) ** 2) / f.var())), o_true=a[1], o_seen=q[1], lp=st.lp, d_true=a[0] - st.lp if same else None, d_seen=q[0] - st.lp if same else None, w0=float(w[0]))
+    o = dict(seed=s, cell=M["cell"], p=p, N=M["N"], k=M["k"], m=M["m"], noise=M["noise"], model=m.noise, secs=r["secs"], det=sum(t["seen"] for t in T), avg=min(1., float(np.mean((w @ np.where(ok, Pt, 0) / (w @ ok) - f) ** 2) / f.var())), o_true=a[1], o_seen=q[1], lp=st.lp, d_true=a[0] - st.lp if same else None, d_seen=q[0] - st.lp if same else None, w0=float(w[0]))
     for n, e, K in (("map", eq(st, p), len(st.trees)), ("near", eq(near, p), len(near.trees)), ("proj", text(pt, b, p), sum(len(e.trees) if th is None else 1 for e, th in pt))):
         g = L.FG.grade(e, D); o |= {n: g["mse_in"], n + "_ae": g["mae_in"], n + "_roots": K, n + "_K": sum(bool(t.free_symbols) for t in L.FG.summands(sp.sympify(e, locals={f"x{j + 1}": sp.Symbol(f"x{j + 1}", real=True) for j in range(p)}))), n + "_right": g["right"], n + "_vars": g["variables"], n + "_found": g["found"], n + "_false": g["false"], n + "_eq": e if len(e) < 2000 else e[:2000] + " .."}
     assert abs(o["proj"] - min(1., float(np.mean((mu - f) ** 2) / f.var()))) < 1e-6; return o
