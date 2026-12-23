@@ -121,3 +121,21 @@ model nats, quartiles [-29.4  -6.8  -4.5  -2.   -0.7]
 | extra input | 6 | 4 | 11 |
 | for a missed term: same input | 6 | 1 | 16 |
 | for a missed term: |r| > .8 | 3 | 4 | 7 |
+
+## Price against fit in the 52 laws, and w = 1/2: comparisons of two stored graphs, not a recovery rate (semi_w.py, results/semi/w.json)
+
+The rows hold equations, not graphs; each graph was rebuilt from its equation and accepted only if it gives the stored score to .02 nats: 55 of the 56 wrong ones, 95 of the 97 right ones. w = prior share of plain inputs among the roots (.115 now). 1/2 makes each plain input 1.47 nats cheaper and each other root .57 dearer.
+
+Right graph minus our answer, 51 laws (percentiles 10, 25, 50, 75, 90): fit -6.2, -2.3, -.5, 1.2, 3.0; price -9.2, -5.6, -2.9, 0, 3.5; sum -12.4, -6.1, -3.3, -1.0, -.1.
+- The data (fit) are for the right graph or neutral in 22 laws; in 18 the price alone outweighs a better fit. In 29 the fit itself is against the right graph, in 9 of them the price too. Exact ties: 4.
+- At w = 1/2 the right graph beats our answer in 6 of the 51 (now 0): 842236, 842332, 842572, 842040, 842352, 842540. In 15 of the 51 w = 1/2 moves the balance further away from the right graph.
+- Right laws: only 33 of the 95 rebuilt have a different graph stored from another noise arm. Another graph wins in 2 now (842064, 842072, by .6 and .8 nats: small search misses) and in 2 at w = 1/2 (842172, 842576), not the same laws.
+- Limits: a third graph may win at w = 1/2; right laws were tested against few alternatives, so 2 is a lower bound of the losses.
+
+## Columns permuted one by one: reading, written before the run
+
+Same laws, same absolute noise, 156 fits (PERMUTE=1); every column permuted on its own within the fitted and within the held-out rows. The median largest correlation of an input falls from .60 to .08. Compared with the normal arm on the same 153 laws, unit = table.
+- Correlation matters for recovery if right terms rise by at least 3 of 100 (median) with the 80% interval above 0. The share of the 37% that disappears is the share due to correlation.
+- More terms are detectable without correlation (556 against 475 of 797), which makes "all right" harder. So a second number, fixed now: the share missed among terms detectable in BOTH versions.
+- What stays wrong with permuted columns is due to strength, price and form, and is split by semi_cause.py as before.
+- The normal arm was fitted on two other hosts and this one here, both at 120 reference seconds; search was the reason in only 4 of 56 laws.

@@ -9,6 +9,7 @@ from real_table import SIM
 ARMS = ("normal", "shape", "shape_ours", "shape_uneven"); BASE = int(os.environ.get("SEMI_BASE", 0)); SALT = 20261224; DONORS = "results/semi_donors.npz"
 NEW = set(json.load(open("data/real_split.json"))["development"]["wide"]) | {n for g in ("mid", "small") for n in json.load(open("data/real_split.json"))["development"][g]} | {e["name"] for e in json.load(open("data/real_sets/extra.json"))}
 TABLES = sorted(NEW | {t["set"] for t in json.load(open("results/real_tags.json"))} - SIM)
+PERMUTE = bool(os.environ.get("PERMUTE"))
 def table(n):
     if n in NEW: import real_sets as S; return S.load(n)[:2]
     import real_cv as C; return C.data(n)
@@ -43,6 +44,12 @@ def draw(seed):
     m = len(T) - k; assert T
     for t in T: e = float(np.exp(rng.uniform(np.log(.1), 0)) * rng.choice([-1, 1])); t["b"] = float(f"{e / value(t, W).std():.4g}"); t["effect"] = round(e, 3)
     g = lambda Z: sum(t["b"] * value(t, Z) for t in T); s = float(g(W).std()); assert s > 1e-3; noise = float(rng.choice([.1, .3, 1.])); c = float(f"{rng.uniform(-2, 2) * s:.4g}") - float(f"{g(W).mean():.4g}"); D = np.load(DONORS); names = sorted({q.split("|")[0] for q in D.files} - {n}); dn = str(rng.choice(names))
+    if PERMUTE:  # control: the same law and the same absolute noise on columns permuted one by one, within the fitted and within the held-out rows: margins stay, correlation goes. Drawn again if a planted term is constant on the grading rows
+        for k in range(20):
+            r3 = np.random.default_rng([BASE, law, SALT, 99, k]); P1, P2 = (np.column_stack([r3.permutation(q) for q in Z.T]) for Z in (X, Xt))
+            if all(value(t, P1).std() > 0 and value(t, P2[:600]).std() > 0 for t in T) or law in (3, 80, 118): break
+        else: assert 0, (law, "a term is constant in 20 permutations")
+        X, Xt = P1, P2
     f = c + g(X); r2 = np.random.default_rng([BASE, law, arm, SALT]); a = ARMS[arm]; G = D[f"{dn}|{'ours' if a == 'shape_ours' else 'gbm'}"]
     if a == "normal": e = r2.standard_normal(Nt)
     elif a == "shape_uneven": h = max(10, len(G) // 40); q = (np.argsort(np.argsort(f, kind="stable")) + .5) / Nt; e = G[np.clip((q * len(G)).astype(int) + r2.integers(-h, h + 1, Nt), 0, len(G) - 1), 1]

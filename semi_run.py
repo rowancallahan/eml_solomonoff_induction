@@ -1,5 +1,5 @@
 """a331ec8 on semi_real.py, as on the real sets: normal noise, and lognormal where y > 0, the higher evidence answers; 120 reference seconds, max_gb 8. usage: python semi_run.py FIRST N k/n (whole laws: FIRST and N are multiples of 4 from SEMI_BASE) -> results/semi/HOST.jsonl; python semi_run.py report FILES.. -> marks of notes/semi_real.md
-env ONLY / SKIP: names of tables, for hosts that cannot load some; HOST, WT, FAMILY_DIR (family.py, family_grade.py, new_law_run.py of the auditor), SEMI_BASE, NPROC."""
+env ONLY / SKIP: names of tables, for hosts that cannot load some; PERMUTE=1: the control with permuted columns, normal arm only; HOST, WT, FAMILY_DIR (family.py, family_grade.py, new_law_run.py of the auditor), SEMI_BASE, NPROC."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, subprocess, collections, numpy as np; from multiprocessing.pool import ThreadPool
@@ -39,5 +39,5 @@ if __name__ == "__main__":
     a, n = map(int, sys.argv[1:3]); base = int(os.environ["SEMI_BASE"]); sys.path.append(os.environ["FAMILY_DIR"]); import semi_real as F0; only, skip = (os.environ.get(q, "").split() for q in ("ONLY", "SKIP")); assert set(only + skip) <= set(F0.TABLES); take = lambda law: (t := F0.TABLES[law % len(F0.TABLES)]) not in skip and (not only or t in only); assert a % 4 == n % 4 == int(os.environ["SEMI_BASE"]) % 4; k = [int(v) for v in sys.argv[3].split("/")]; os.makedirs("results/semi", exist_ok=True); f = f"results/semi/{os.environ['HOST']}.jsonl"; done = {json.loads(l)["seed"] for l in open(f)} if os.path.exists(f) else set()
     with ThreadPool(int(os.environ.get("NPROC", 4))) as P, open(f, "a") as o:
         F = C.cal(P); print("host factor", round(F, 3), flush=True)
-        for r in P.imap_unordered(go, [(s, F) for s in range(a, a + n) if (s - a) // 4 % k[1] == k[0] and s not in done and take((s - base) // 4)]): o.write(json.dumps(r) + "\n"); o.flush(); print(r["seed"], r.get("arm"), r.get("table"), r.get("secs_raw"), r["status"][:200], flush=True)
+        for r in P.imap_unordered(go, [(s, F) for s in range(a, a + n) if (s - a) // 4 % k[1] == k[0] and s not in done and take((s - base) // 4) and (not F0.PERMUTE or (s - base) % 4 == 0)]): o.write(json.dumps(r) + "\n"); o.flush(); print(r["seed"], r.get("arm"), r.get("table"), r.get("secs_raw"), r["status"][:200], flush=True)
         print("host factor after", round(C.cal(P), 3), flush=True)
