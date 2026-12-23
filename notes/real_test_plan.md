@@ -25,6 +25,10 @@ Decided before the draw:
 
 What this does not protect against: the sets are public and well known. Packages, defaults and people have seen many of them.
 
+Seen of the 21 TEST sets before the split, according to the real-data session: N, p, column names and the number of distinct y values; no y values, plots, summaries or fits. Its copies are deleted and `real_sets.py` refuses them without FROZEN (real-data 04ba9d8). Cleaned X and y of the 19 development sets are hashed there (data/real_sets/clean_hashes.json).
+
+Beside the folds that session runs extrapolation splits on the development half (train below, test above about the 70% point of one input). They are exploratory: not part of the graded test unless entered here before it. On the two QSAR sets the inputs are 0/1, so that split is a shift to an unseen group, not extrapolation.
+
 ## Grading
 - 5-fold cross-validation, one repetition, folds from `audit/real_folds.py`, the same for every method. Everything a method learns from data (scaling, choice of inputs, settings) uses the training folds only. 120 reference seconds and 8 GB per fit, one thread.
 - **Error of a data set = squared error over all held-out rows / squared error of the training means.** 1 = no better than the mean. Main number: the mean over data sets, each capped at 1, as in the other suites. Beside it: the median without a cap, the number of sets worse than the mean, and the size of the equation.
