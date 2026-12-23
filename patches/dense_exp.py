@@ -1,10 +1,10 @@
-"""Calibration of the evidence sentence on the log scale; marks: notes/dense_family.md. Run inside a checkout of a331ec8 with patches/dense2.patch: FAMILY_DIR=.. python dense_exp.py OUT.jsonl k/n HOST_FACTOR (NPROC, default 4; resumable). The 300 sets of the first curve with y replaced by exp((y - mean) / sd), so that ln y follows the same laws with normal noise."""
+"""Calibration of the evidence sentence on the log scale; marks: notes/dense_family.md. Run inside a checkout of a331ec8 with search-additive's notes/combined.patch (be9cfad8) and patches/dense3.patch: FAMILY_DIR=.. [LOG=0] python dense_exp.py OUT.jsonl k/n HOST_FACTOR (NPROC, default 4; resumable). LOG=0: y as drawn, the same code on the normal scale. The 300 sets of the first curve with y replaced by exp((y - mean) / sd), so that ln y follows the same laws with normal noise."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, importlib, numpy as np; from multiprocessing import Pool
 def go(a):
-    s, F = a; np.seterr(all="ignore"); sys.path[:0] = [os.getcwd(), os.environ["FAMILY_DIR"]]; import bench_unified as U; D = importlib.import_module("family" if s < 840_000 else "family_dense").draw(s); y = D["y"]; m, d = y.mean(), y.std(); t = time.time(); _, b = U.fit(D["X"], np.exp((y - m) / d), "normal", budget=.92 * 120 * F); st, nats = b["dense"]
-    e = lambda q: float(np.mean((np.log(np.maximum(U.pred(q, D["Xt"]), 1e-300)) * d + m - D["ft"]) ** 2) / D["ft"].var()); return dict(seed=s, noise=b["noise"], dense_noise=["normal", "lognormal"][st.top], nats=nats, eq=e(b["st"]), dense=e(st), secs=round(time.time() - t, 1), host_factor=F)
+    s, F = a; np.seterr(all="ignore"); sys.path[:0] = [os.getcwd(), os.environ["FAMILY_DIR"]]; import bench_unified as U; D = importlib.import_module("family" if s < 840_000 else "family_dense").draw(s); y = D["y"]; log = os.environ.get("LOG", "1") == "1"; m, d = (y.mean(), y.std()) if log else (0., 1.); t = time.time(); _, b = U.fit(D["X"], np.exp((y - m) / d) if log else y, "normal", budget=.92 * 120 * F); st, nats = b["dense"]
+    e = lambda q: float(np.mean(((np.log(np.maximum(U.pred(q, D["Xt"]), 1e-300)) * d + m if log else U.pred(q, D["Xt"])) - D["ft"]) ** 2) / D["ft"].var()); return dict(seed=s, log=log, noise=b["noise"], dense_noise=["normal", "lognormal"][st.top], nats=nats, eq=e(b["st"]), dense=e(st), secs=round(time.time() - t, 1), host_factor=F)
 if __name__ == "__main__":
     k, n = map(int, sys.argv[2].split("/")); done = {json.loads(l)["seed"] for l in open(sys.argv[1])} if os.path.exists(sys.argv[1]) else set()
     with Pool(int(os.environ.get("NPROC", 4))) as P, open(sys.argv[1], "a") as o:

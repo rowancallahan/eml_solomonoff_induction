@@ -58,3 +58,9 @@ Where y > 0 the equation is fitted with normal and with lognormal noise, so the 
 1. **Noise model**: lognormal is chosen for the winner (equation or dense state) in at least 95% of the sets.
 2. **Same table**: the share of true sentences above 5, 10 and 20 nats differs from the normal-scale table (.80, .85, .89) by at most .05 each. Paired by set, 80% interval reported.
 Both hold: one table serves both scales. If not: the log scale gets its own table, from these fits; the patch itself is not changed for it. Fewer than 20 sets above a threshold: that threshold is called open.
+
+## Third version, on the combined search candidate (`patches/dense3.patch`; not merged)
+
+On a331ec8 + search-additive's notes/combined.patch (be9cfad8). Smaller than version 2: the dense state is computed once, in `fit`; the fit of each noise model is not touched. One number, `fit(.., dense=1.)` = prior odds of "many small effects" against the equations; 0 = off (nothing computed). The result gets `dense` (its state, log posterior odds) and `say`, two lines: the equation, always, and which hypothesis won by what odds. How often such a lead was right is printed for equal prior odds only, because only those were measured. Check: `patches/check_dense3.py`.
+
+**Addition to the marks for the log scale, before any such fit.** The marks above stand. The table they compare with came from the search of a331ec8; the candidate searches better, which can lower the leads by itself. So the same 300 sets are also fitted on the normal scale with the candidate (`LOG=0`), and mark 2 is read against THAT run; against the stored table it is described. If the normal scale itself moves by more than .05 at 5, 10 or 20 nats, the shares printed by `say` are replaced by the candidate's. Order: log scale first, then normal scale.
