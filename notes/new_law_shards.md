@@ -54,3 +54,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Shard 51 goes to noise** (search-additive still on 64, 51 started nowhere); only noise's run counts. Written 02:40 UTC.
 - Counting: 64 search-additive (-7%), 68 grid-mae (+15%).
 - VOID by the rule of 02:11 UTC (their sessions had not read the request to skip): trig-operon's runs of 58 (from 02:11; first try drifted 2.461 -> 3.104, second running at 02:41) and srbench's run of 54 (from 02:30, after the counting run was pushed at 02:24).
+- pysr-b started 36 at 02:50 UTC although noise had delivered it at 02:22 (my messages were read late): void, asked to stop. Counting: 45 bms-a (-12%), 67 grid-linear (+1%), 69 pysr-b (second try).
