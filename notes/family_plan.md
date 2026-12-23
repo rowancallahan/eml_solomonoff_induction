@@ -32,25 +32,38 @@ Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild one
 810059 N p=613 N=146 rho=0.0 noise=0.3 U(.5,5) seen 1/1: 0.3016*x246/x525
 ```
 
+## DECIDED BY THE OWNER, 23 December, before any freeze: two main goals of equal rank
+Asked which goal the main family test should measure, the owner answered "Both, reported equally". This replaces every older sentence here that names squared error in range as the only main number, for TEST 1 and for the breadth block.
+1. **Right terms** (equation picks): number of data sets with every detectable term and no false one.
+2. **Squared error in range** (mse_in; equation and prediction picks).
+- **No verdict by p value.** The owner, the same day: "We want the posterior of how much it's improving, not just the p-value"; the 95% credible interval, "or even like an 80%", should be "improving more than a certain amount". This replaces every p threshold in this file, the ".05 / n" of the running count included. Script: `audit/posterior.py`.
+- **Posterior of the improvement**, paired over data sets. Squared error: Bayesian bootstrap. Right answers: Dirichlet(1/2, 1/2, 1/2) on only ours / only the rival / no difference. Reported for every rival: median improvement, 95% and 80% interval, probability that it exceeds the amount.
+- **Minimum amounts** (the auditor's proposal, open to the owner until the freeze): .01 in squared error, 3 points of 100 in right answers.
+- **Verdict:** "ahead by the amount" = the whole interval lies above the amount; "ahead, amount open" = above 0 only; "BEHIND" = below 0; "equal" = within +- the amount; else "open". **95% interval in sealed tests, 80% when choosing among our own variants on development data.**
+- Each goal has its own verdict against each rival, side by side in the same table and sentence, also when only one is good. "Ahead" of a package needs all its picks. "Best at naming the terms" or "best at predicting" needs "ahead by the amount" against every rival of the group at that goal.
+- **What a posterior does not repair:** whoever tries many variants and reports the best one still gets too high a number. So the sealed blocks, one use each, and the running count stay; every result names the number of tests so far.
+- Limit, from the script's own check: for very skewed differences (most sets equal, few large) the 95% interval held the truth in 91% of repeated draws of 100 sets, otherwise 94-95%.
+- Right terms against packages that only see x is by construction easy on M and N. So that comparison is shown by L, M and N, and the sentence about hidden terms uses the packages with the library.
+
 ## Grades
-- **Main number: relative squared error in range against the noiseless law, capped at 1** (2,000 fresh inputs of the same distribution). Second: extrapolation (uniform inputs on 5-7.5; normal inputs 1.5 times as wide), absolute error.
+- **First of the two main numbers, in this list: relative squared error in range against the noiseless law, capped at 1** (2,000 fresh inputs of the same distribution). Second: extrapolation (uniform inputs on 5-7.5; normal inputs 1.5 times as wide), absolute error.
 - **A term is detectable** if its t value in the least-squares fit of the TRUE terms exceeds sqrt(2 ln M) + 2; M = p for one input, p(p - 1)/2 for two. Reason: sqrt(2 ln M) is what the best of M useless candidates reaches by chance; + 2 gives about 97% power to somebody who knows the form. It uses only the design and the noise, no method.
-- **Right terms** (main count): every detectable term is there and no false one; a true but undetectable term may be there or not. For equations: after refitting the constants, the function is a combination of an intercept and true terms, all detectable ones with a coefficient other than 0.
+- **Right terms** (the other main number): every detectable term is there and no false one; a true but undetectable term may be there or not. For equations: after refitting the constants, the function is a combination of an intercept and true terms, all detectable ones with a coefficient other than 0.
 - **Right variables** (beside it, the only count for purely linear packages on M and N): all inputs of the detectable terms, no input outside the true terms.
 - **Strict**: exactly the true terms, every coefficient within 10%. Expected to be low for everybody.
 - Also reported: detectable terms found, false terms per data set, each by L / M / N, by N < p, and by more than 8 linear terms. With nothing detectable, "right" means: no false term.
 - Inner constants may be refitted only within limits, the same for every method: multipliers by a quarter, exponents by .05, a phase by .5, any other offset by .1. Without limits exp(.3 x) shrinks into a linear term and passes (found by the script's own test).
 - With nothing detectable the training mean counts as right; it is printed as a reference line, so that this share is visible.
 - Script: `audit/family_grade.py`; its test checks 60 data sets with the true law, moved constants, detectable terms only, a missing term, a false input and a false form.
-- Test: sign-flip test over data sets as in the new-law test, 100,000 flips, p < .05. PySR and Operon count with both picks.
+- Comparison: posterior of the improvement, see the decision above. PySR and Operon count with both picks.
 
 ### Secondary measures of TEST 1, declared on 23 December before any freeze (the owner's main case, passed on by the coordinating session)
-Equation picks only; tests over data sets, sign flips, 100,000. Computed by `family_grade.py` with --ours.
+Equation picks only; posterior of the improvement with its 95% interval. Computed by `family_grade.py` with --ours.
 - **(a) Hidden mild terms.** Sets with at least 2 linear terms and at least one detectable mild term (25 of the 100 development sets). Measure: share of the detectable mild terms found, mean over sets. *Found* = the equation, multiplied out, has a summand that is this term after refitting its inner constants within the limits above: right inputs, right form, any coefficient. An equivalent form counts; a stand-in of another form (x^2 for log x) does not.
 - **(b) False symbolic terms on purely linear sets.** Measure: number per set of false summands that are not simply a constant times one input. Beside it: the number of sets with at least one.
-- **How (a) is read:** never alone, because a long equation finds many terms by chance: lasso on the library finds 70% on the development sets, with 72 false symbolic terms per set. So the false symbolic terms on the same sets stand beside it, and "finds more hidden terms" needs a larger share with p < .05 and not more false symbolic terms. A level share with fewer false ones is reported as just that. Packages on x alone find none by construction; a lead over them in (a) is no achievement and is not reported as one.
-- **(c) Close to the linear packages when all is linear.** L sets: difference in mse_in, ours minus each linear package on x, both picks. "Close" = the upper end of the 95% bootstrap interval is below +.02. The margin is the auditor's choice.
-- All three are secondary: they describe, and carry no claim of "best" whatever they show. Main number unchanged: mse_in over all sets, unless the owner decides otherwise before the freeze.
+- **How (a) is read:** never alone, because a long equation finds many terms by chance: lasso on the library finds 70% on the development sets, with 72 false symbolic terms per set. So the false symbolic terms on the same sets stand beside it, and "finds more hidden terms" needs a 95% interval of the difference above 0 and not more false symbolic terms. A level share with fewer false ones is reported as just that. Packages on x alone find none by construction; a lead over them in (a) is no achievement and is not reported as one.
+- **(c) Close to the linear packages when all is linear.** L sets: difference in mse_in, ours minus each linear package on x, both picks. "Close" = the upper end of the 95% credible interval is below +.02. The margin is the auditor's choice.
+- All three are secondary: they describe, and carry no claim of "best" whatever they show. The main numbers are the two decided by the owner.
 
 ## Rivals
 - PySR and Operon (default and fair pick each). **Size limit:** 10-40 terms do not fit into 30 nodes, which is our setting, not their nature. Both also run with one larger limit (100-150, the same for all data sets, never chosen from the truth) on development sets; the setting with the lower mean mse_in over all of them goes into the test and is entered here beforehand.
@@ -123,11 +136,11 @@ Shard frame around it: family_lin.py, lin_env.sh, lin_env.lock at grid-linear bc
 - The definition was written on 23 December, before any method had run on the family's TEST. It is committed **encrypted**: `audit/family_b.py.enc`, sha256 of the plain text fb6c8e8738110e2aa5d7af5a2e8e8c06f4be0f0512f64414e919e56557376a78. Only the auditor and the owner can open it. Nobody working on the method is told more than the coordinator's message says, and there is no development twin. It is published with the result.
 - Known in advance: the shares of L, M and N, the ranges of p and N and the number of terms are those of the family, and a data set may have none or several of the changes. The auditor tested the generator on seeds 839,000-839,099 (true laws; and on 839,000-839,009 the frozen driver of the linear packages, only to see whether it finishes: 140 of 140 fits ok, no error or equation was looked at); these count for nothing.
 - Run once, with the same frozen version, rivals and settings as family TEST 1, graded by the same rules (`FAMILY=family_b family_grade.py`), reported separately as "outside the training recipe", never pooled with TEST 1.
-- **How it is read, fixed now:** main number mse_in against each rival, both picks, p < .05. A lead of TEST 1 that is not "ahead" here is reported as "inside our recipe only"; if we are behind here, that is said in the same sentence as the lead. A lead here without one in TEST 1 is no claim. With 100 data sets only medium or large differences can be shown.
+- **How it is read, fixed now:** both main numbers against each rival, all picks, verdicts by the 95% interval as above. A lead of TEST 1, at either goal, that is not "ahead" here is reported as "inside our recipe only"; if we are behind here, that is said in the same sentence as the lead. A lead here without one in TEST 1 is no claim. With 100 data sets only medium or large differences can be shown.
 
 ## Rule for tests, and the running count
 - One block, one frozen version, one grading. Then the block is development data, and the next test takes 360 new seeds (family: 820,360 onwards; random laws: 880,360 onwards), entered here before the draw.
-- **Every test is entered here before it is drawn and reported whatever comes out.** Any claim names the count: "test k of n since 22 December". A version that passes after n tests is called better only with p < .05 / n.
+- **Every test is entered here before it is drawn and reported whatever comes out.** Any claim names the count: "test k of n since 22 December". The verdict is the one by credible interval above.
 
 | no. | date | generator | seeds | frozen version | main result |
 |---|---|---|---|---|---|

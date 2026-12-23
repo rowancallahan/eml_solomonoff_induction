@@ -33,10 +33,10 @@ Beside the folds that session runs extrapolation splits on the development half 
 - 5-fold cross-validation, one repetition, folds from `audit/real_folds.py`, the same for every method. Everything a method learns from data (scaling, choice of inputs, settings) uses the training folds only. 120 reference seconds and 8 GB per fit, one thread.
 - **Error of a data set = squared error over all held-out rows / squared error of the training means.** 1 = no better than the mean. Main number: the mean over data sets, each capped at 1, as in the other suites. Beside it: the median without a cap, the number of sets worse than the mean, and the size of the equation.
 - A failed, late (over 125 s) or not finite fit counts as the training mean for its fold.
-- **Test:** paired over data sets, sign-flip of the capped differences, two-sided, exact or 100,000 flips. PySR, Operon and the linear packages count with both picks, as in notes/family_plan.md: "ahead" must hold against both.
+- **Comparison** (changed on 23 December by the owner's decision, before any run on TEST; it was a sign-flip test): posterior of the paired improvement over data sets, verdict by the 95% credible interval against a minimum amount of .01, `audit/posterior.py`, as in notes/family_plan.md. PySR, Operon and the linear packages count with both picks, as in notes/family_plan.md: "ahead" must hold against both.
 - **Three groups, never mixed in one ranking:** equation packages (ours, PySR, Operon; BMS and SISSO++ only for p <= 50, as a side group); linear packages (lasso, susieR, spike-and-slab, on x and on the term library); TabPFN as a reference for prediction without an equation. "Best equation" is a statement about the first group only; the errors of the other two stand beside it.
 - Results by group (wide, middle, small) are shown but not tested: 5 to 9 sets each.
-- Power: with 21 sets only a fairly regular lead can reach p < .05. "Level" will be the likely answer and must not be read as "equal".
+- Power: with 21 sets only a fairly regular lead can put the whole interval above the amount. "Open" will be the likely answer and must not be read as "equal".
 - Settings of all methods are chosen on the development half only and hashed before TEST.
 
 ## Rule for the TEST half

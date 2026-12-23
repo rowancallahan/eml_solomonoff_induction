@@ -1,7 +1,7 @@
 """Grading of the family test; rules: notes/family_plan.md.
 strict: all true terms, nothing false, every coefficient within 10%.  right terms: every detectable true term is in the equation and nothing false; right variables: the same for the inputs; found / false: counted per data set.
 An equation is multiplied out into summands.  A summand is true if, after refitting its inner constants (limits: room), it is a combination of 1 and true terms; summands that contribute less than 1e-6 of the signal's sd are dust.
-usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; a prediction pick has own = {file: npz of family_block.py} or {expr: one equation} or {pred: npz with predictions} (on development sets also {mse_in, mse_ex}, relative to the variance of the noiseless law) instead of expr, is graded on error only and its arm ends in _own; purely linear packages write their equation in x1.. too"""
+usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, posterior of the improvement (posterior.py), 95% interval; --development: verdict by the 80% interval    rows as in new_law_run.py; a prediction pick has own = {file: npz of family_block.py} or {expr: one equation} or {pred: npz with predictions} (on development sets also {mse_in, mse_ex}, relative to the variance of the noiseless law) instead of expr, is graded on error only and its arm ends in _own; purely linear packages write their equation in x1.. too"""
 import os, sys, json, collections, importlib, multiprocessing, numpy as np, sympy as sp; from scipy.optimize import least_squares
 F = importlib.import_module(os.environ.get("FAMILY", "family"))  # generator to grade against
 LIMIT, TOL = 125., 1e-5
@@ -56,30 +56,35 @@ def counts(a, V):
     if a.endswith("_own"): return "| - | - | - | - | - |"
     return f"| {sum(q['right'] for q in V)} | {sum(q['variables'] for q in V)} | {sum(q['strict'] for q in V)} | {sum(q['found'] for q in V)} of {sum(q['detectable'] for q in V)} | {np.mean([q['false'] for q in V]):.2f} |"
 def versus(Q, us):
-    by = collections.defaultdict(dict); rng = np.random.default_rng(0)
+    by = collections.defaultdict(dict)
     for q in Q: by[q["arm"]][q["seed"]] = q
-    print("| part | rival | n | mse_in, ours - rival | p | mse_ex | p | right: only ours / only rival | p |\n|" + "---|" * 9)
-    for part in ("all", "L", "M", "N"):
+    import posterior as PO; level = .8 if "--development" in sys.argv else .95
+    for m, kind, name in (("right", "rate", "RIGHT TERMS, improvement in points of 100"), ("mse_in", "error", "SQUARED ERROR IN RANGE, improvement (positive = ours lower)")):  # the two main goals, equal rank
+        print(f"\n{name}; amount {PO.AMOUNT[kind]}, verdict by the {level:.0%} interval\n| rival | {PO.HEAD} |\n|" + "---|" * 6)
         for a in by:
-            if a == us: continue
-            K = sorted(k for k in by[a] if part in ("all", by[a][k]["cell"])); assert set(by[a]) <= set(by[us]), (a, "not the same data sets"); c = []
-            if not K: continue
-            for m in ("mse_in", "mse_ex", "right"): d = np.array([float(by[us][k][m]) - float(by[a][k][m]) for k in K]); z = np.concatenate([(rng.choice([-1., 1.], (10_000, len(d))) @ d) for _ in range(10)]); c.append((d, (1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z))))
-            print(f"| {part} | {a} | {len(K)} | {c[0][0].mean():+.4f} | {c[0][1]:.2g} | {c[1][0].mean():+.4f} | {c[1][1]:.2g} | {'- | -' if a.endswith('_own') else f'{(c[2][0] > 0).sum()} / {(c[2][0] < 0).sum()} | {c[2][1]:.2g}'} |")
+            if a == us or m == "right" and a.endswith("_own"): continue
+            K = sorted(by[a]); assert set(K) <= set(by[us]), (a, "not the same data sets"); A, B = ([by[q][k][m] for k in K] for q in (us, a)); print(f"| {a} | {PO.show(PO.rate(A, B) if m == 'right' else PO.error(np.subtract(B, A)), kind, level)} |")
+    f = lambda z, m=1, d=3: "{:+.{d}f} [{:+.{d}f}, {:+.{d}f}]".format(*(m * np.percentile(z, [50, 2.5, 97.5])), d=d)
+    print("\nBy part, improvement [95% interval]; described, no verdict\n| part | rival | n | squared error in range | extrapolation | right terms, points of 100 |\n|" + "---|" * 6)
+    for part in ("L", "M", "N"):
+        for a in by:
+            K = sorted(k for k in by[a] if by[a][k]["cell"] == part)
+            if a == us or len(K) < 5: continue
+            E = [f(PO.error([by[a][k][m] - by[us][k][m] for k in K])) for m in ("mse_in", "mse_ex")]; print(f"| {part} | {a} | {len(K)} | {E[0]} | {E[1]} | {'-' if a.endswith('_own') else f(PO.rate([by[us][k]['right'] for k in K], [by[a][k]['right'] for k in K]), 100, 0)} |")
 def secondary(Q, us=None):  # declared secondary measures of TEST 1
-    by = collections.defaultdict(dict); rng = np.random.default_rng(0)
+    by = collections.defaultdict(dict)
     for q in Q:
         if not q["arm"].endswith("_own"): by[q["arm"]][q["seed"]] = q
     sets = dict(a=lambda q: q["cell"] == "M" and q["k"] >= 2 and q["mild"], b=lambda q: q["cell"] == "L"); val = dict(a=lambda q: q["mild_found"] / q["mild"], b=lambda q: float(q["false_sym"]))
     def test(n, a):
         if us is None or a == us: return "-"
-        K = [k for k, q in by[a].items() if sets[n](q)]; d = np.array([val[n](by[us][k]) - val[n](by[a][k]) for k in K]); z = np.concatenate([rng.choice([-1., 1.], (10_000, len(d))) @ d for _ in range(10)]); return f"{d.mean():+.3f}, p {(1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z)):.2g}"
+        K = [k for k, q in by[a].items() if sets[n](q)]; d = [val[n](by[us][k]) - val[n](by[a][k]) for k in K]; import posterior as PO; z = PO.error(d); return "{:+.2f} [{:+.2f}, {:+.2f}]".format(*np.percentile(z, [50, 2.5, 97.5]))
     print("\n(a) M sets with 2 or more linear terms and a detectable mild term; (b) L sets\n| arm | (a) sets | mild terms found | mean share | ours - it | false symbolic per set | (b) sets | false symbolic per set | sets with one | ours - it |\n|" + "---|" * 10)
     for a in by: A, B = ([q for q in by[a].values() if sets[n](q)] for n in "ab"); print(f"| {a} | {len(A)} | {sum(q['mild_found'] for q in A)} of {sum(q['mild'] for q in A)} | {np.mean([val['a'](q) for q in A]):.2f} | {test('a', a)} | {np.mean([q['false_sym'] for q in A]):.2f} | {len(B)} | {np.mean([q['false_sym'] for q in B]):.2f} | {sum(q['false_sym'] > 0 for q in B)} | {test('b', a)} |") if A and B else None
 def close(Q, us, margin=.02):  # (c)
-    V = collections.defaultdict(dict); [V[q["arm"]].__setitem__(q["seed"], q["mse_in"]) for q in Q if q["cell"] == "L"]; rng = np.random.default_rng(0); print(f"\n(c) L sets, mse_in, ours - it; close = upper end below {margin}\n| arm | sets | difference | 95% interval | |\n|" + "---|" * 5)
+    V = collections.defaultdict(dict); [V[q["arm"]].__setitem__(q["seed"], q["mse_in"]) for q in Q if q["cell"] == "L"]; print(f"\n(c) L sets, mse_in, ours - it; close = upper end below {margin}\n| arm | sets | difference | 95% interval | |\n|" + "---|" * 5)
     for a in V:
-        if a != us and "_x" in a: d = np.array([V[us][k] - v for k, v in V[a].items()]); lo, hi = np.percentile(d[rng.integers(0, len(d), (20_000, len(d)))].mean(1), [2.5, 97.5]); print(f"| {a} | {len(d)} | {d.mean():+.4f} | {lo:+.4f} to {hi:+.4f} | {'close' if hi < margin else 'not shown to be close'} |")
+        if a != us and "_x" in a: d = np.array([V[us][k] - v for k, v in V[a].items()]); import posterior as PO; lo, hi = np.percentile(PO.error(d), [2.5, 97.5]); print(f"| {a} | {len(d)} | {d.mean():+.4f} | {lo:+.4f} to {hi:+.4f} | {'close' if hi < margin else 'not shown to be close'} |")
 def test():
     out = collections.Counter(); rng = np.random.default_rng(0)
     for s in range(810_000, 810_060):
