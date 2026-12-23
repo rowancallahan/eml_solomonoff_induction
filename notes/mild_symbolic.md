@@ -162,3 +162,10 @@ Ours: 29 of 45 detectable mild terms found (first hundred 26 of 41); false symbo
 The 3 search misses are one set, 810111 (p 97, N 97): sin(2.54 x20), x72^2, sin(2.43 x79); together +8.1 nats, no single one more than +.6, best pair +1.8.
 Cause visible in the code, not tested: for p > 12 `pick` chooses inputs from {x, u(x)}, sin and cos at frequency 1 only (`simple(single=True)`); the frequency grid is used for p <= 12. 810005 (sin(2.67 x224)) has the same pattern. A joint move of a product with its input, or x with a curve in x, does not reach 810111: these inputs have no linear term.
 The first table I made here counted 11 of 45: raw seconds on a busy host without a host factor were read as failures by the grader's time limit. Counts above are without the time rule; 10 of the 100 runs took over 120 raw seconds.
+
+## Frequency grid when picking inputs for p > 12 (written before the runs; variant 1 of 1)
+Change: `simple` gives the grid sin / cos(c x), exp(c x) also to `pick` (notes/patches/pick_grid.patch). For p <= 12 list and order unchanged. No prior change. It replaces the joint move, which could not reach 810111.
+Before any fit: a331ec8's `pick`, from the reported state, drops x224 at 810005 and x20, x79 at 810111; with the grid it keeps them.
+Runs: tune = 810,000-810,199 with p > 12, grid only against the stored rows, a check of harm; fresh = 810,200-810,299, paired; waves = the sets of 810,700-810,999 with p > 12 and a detectable sin / cos, paired. waves is my addition: the known cases are 2 in 200 sets, so 100 sets alone would hold about one.
+Marks, all needed (posterior.py, 80% intervals, its sceptical prior for own variants): on fresh, lower end of the error improvement > -.01, of right answers > -3 points; false symbolic terms per L set <= .05 (mean); median time at most +20%. On fresh + waves, sets with a detectable mild term: share of sets with more terms found minus share with fewer, lower end > 0 (flat prior). waves is enriched, so that share is no rate for the family.
+810,300-810,399 and 810,400-810,699 stay untouched for the optimization of the prior.

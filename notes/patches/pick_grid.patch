@@ -1,0 +1,14 @@
+diff --git a/infer.py b/infer.py
+index 3bbb107..ec9e060 100644
+--- a/infer.py
++++ b/infer.py
+@@ -303,7 +303,8 @@ INV = dict(inv=lambda t: 1 / t, sqrt=lambda t: t * t, sq=np.sqrt, exp=np.log, cu
+ def simple(X, vs, N, single=False, extra=()):  # trees (free constants frozen at grid values), columns, bits
+     p = X.shape[1]; x = [("x", j) for j in vs]; r = np.ptp(X, 0) + 1e-12; pr = [] if single else [(a, b) for a in x for b in x if a != b]
+     E = x + [(u, a) for u in U if u != "neg" for a in x]
+-    if not single: E += [("mul", a, b) for a, b in pr if a < b] + [("div", a, b) for a, b in pr] + [("mul", ("sq", b), a) for a, b in pr] + [(o, a, b) for o in ("add", "sub") for a, b in pr if a < b] + [(u, C1(a, k * np.pi / r[a[1]])) for a in x for u in ("sin", "cos") for k in np.arange(.5, 6.1, .5)] + [("exp", C1(a, s * k / r[a[1]])) for a in x for s in (1, -1) for k in (.5, 1, 2, 4, 8)]
++    if not single: E += [("mul", a, b) for a, b in pr if a < b] + [("div", a, b) for a, b in pr] + [("mul", ("sq", b), a) for a, b in pr] + [(o, a, b) for o in ("add", "sub") for a, b in pr if a < b]
++    E += [(u, C1(a, k * np.pi / r[a[1]])) for a in x for u in ("sin", "cos") for k in np.arange(.5, 6.1, .5)] + [("exp", C1(a, s * k / r[a[1]])) for a in x for s in (1, -1) for k in (.5, 1, 2, 4, 8)]
+     if len(vs) <= 6 and not single: E += [(u, g) for a, b in pr for u in ("ln", "exp", "sin", "cos", "sqrt", "sq") for g in (("div", a, b), *([("mul", a, b)] if a < b else []))]
+     E = list(dict.fromkeys(E + list(extra))); V = np.array([ev(e, X, None) for e in E]); ok = np.isfinite(V).all(1) & (np.ptp(V, 1) > 1e-9 * (1 + np.abs(V).max(1))) & (np.abs(V).max(1) < 1e9)
+     E = [e for e, o in zip(E, ok) if o]; return E, V[ok], np.array([bits([(z := split(e))[0]], p) + len(z[1]) * np.log2(N) / 2 for e in E])
