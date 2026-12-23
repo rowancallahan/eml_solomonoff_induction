@@ -175,3 +175,9 @@ Marks, all needed (posterior.py, 80% intervals, its sceptical prior for own vari
 
 ### Harm check on 810,000-810,199, p > 12 (grid_harm.py, rows from grid-v2-wide 6d1fdd8; not a claim, two of the sets motivated the change)
 Same answer in 185 of 189 sets, all 92 L sets among them. Of the 4 that change, 810005, 810111 (the two it was made for) and 810107 score higher; 810045 scores 1.8 nats LOWER, though its equation is now right: there the search lost a better-scoring state. Error .1825 -> .1773, right 126 -> 128, mild terms found 75 -> 80 of 106, false symbolic terms 16 -> 15. No times: the stored base ran on another host.
+
+### Result of the frequency-grid test: NOT passed (results/grid_report.txt; fresh from noise 0c449b2, waves from here; one variant)
+Marks: error pass, right answers pass, false symbolic terms on L pass (0 per set), median time pass (+8%); MORE HIDDEN TERMS: FAIL. Of 67 sets with a detectable mild term, more were found in 3 and fewer in 1: +2.7 points, 80% interval -.8 to +7.0, "open".
+Fresh, 100 sets: error .1729 -> .1654 (improvement +.006, 80% +.002 to +.013: ahead, amount open), right 69 -> 69, mild terms found 40 -> 42 of 65, false symbolic terms on M and N .26 -> .32 per set. Waves, 28 sets: error .1497 -> .1390 (open), right 11 -> 11, found 33 -> 35 of 53.
+Five sets change by more than .01 in error or in terms found: the score of our answer rises in four (+148, +91, +14, +2 nats) and falls in one (810727, -1.4; error .161 -> .241).
+Not adopted, by the rule written before the run. It is a small effect that this test was too small to settle, not a finding that the change does nothing.

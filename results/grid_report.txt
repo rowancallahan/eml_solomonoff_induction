@@ -1,0 +1,11 @@
+fresh: 100 sets | error 0.1729 -> 0.1654, +0.006 | +0.001 to +0.019 | +0.002 to +0.013 | 0.22 | ahead, amount open | right 69 -> 69, +0.0 | -2.0 to +2.0 | -1.0 to +1.0 | 0.01 | equal | mild found 40 -> 42 of 65 | false symbolic per L set 0.000 -> 0.000 (50), other 0.26 -> 0.32 | median s 15.0 -> 16.2 (+8%), sum 5293 -> 5619
+waves: 28 sets | error 0.1497 -> 0.1390, +0.007 | -0.004 to +0.026 | -0.000 to +0.019 | 0.36 | open | right 11 -> 11, +0.0 | -4.9 to +4.9 | -2.6 to +2.6 | 0.08 | equal | mild found 33 -> 35 of 53 | false symbolic per L set nan -> nan (0), other 0.25 -> 0.25 | median s 101.0 -> 100.5 (-0%), sum 2677 -> 2837
+claim: 67 sets with a detectable mild term, more found in 3, fewer in 1 | +2.7 | -3.2 to +9.8 | -0.8 to +7.0 | 0.46 | open
+marks: {'error': 'pass', 'right': 'pass', 'false_L': 'pass', 'time': 'pass', 'more terms': 'FAIL'} -> not passed
+        block cell    p    N  mild  mse_in  right  mild_found  false_sym       lp  mse_in_grid  right_grid  mild_found_grid  false_sym_grid  lp_grid
+seed                                                                                                                                                
+810245  fresh    M  350   92     2   0.358  False           0          0 -148.526        0.064       False                1               3 -134.752
+810251  fresh    M  574  140     3   0.463  False           1          0 -260.990        0.006       False                2               0 -112.674
+810727  waves    M  630  126     2   0.161  False           1          1 -183.235        0.241       False                0               0 -184.607
+810845  waves    M  422  246     1   0.493  False           0          0 -520.605        0.275       False                0               1 -518.644
+810871  waves    M  147  212     3   0.165  False           0          0 -402.284        0.004       False                3               0 -311.630
