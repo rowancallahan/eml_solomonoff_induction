@@ -31,3 +31,10 @@ A line also appears when the alternative scores HIGHER (the search missed it), a
 **Not covered**: the 8 laws of the two UCI tables.
 
 **Reading.** By the mark fixed beforehand the note is not useful enough to be recommended on the ground that it finds the true term. What it does show is which terms are unsettled.
+
+# Confirmation as a warning (written before the seeds are known)
+
+Question: does a line warn that a term is not settled? One run on fresh laws, then the topic is closed either way. Wording neutral ("Not settled between x2 and sqrt(x2), 2 to 1 for the first."), nothing says which one is true.
+**Fixed now**: near.py with ODDS = 3 (the only other change is the wording), one line per term, at most 3 alternatives; a line on exact copies counts as speaking, and so does an alternative with a higher score. Same generator, normal noise, same 37 tables, combined candidate, 120 reference seconds, 148 laws on new seeds from the auditor. Law numbers as before (0-155 without the UCI tables), laws with a term that is constant on the grading rows leave.
+**Mark, both needed**: it speaks on at least 40% of the laws that are not right (lower end of the 80% Wilson interval over laws >= .40) and on at most 20% of the right ones (upper end <= .20). Reported: median number of lines. With 48 and 97 laws this asks for about 24 and at most 14.
+For comparison, the old laws under this limit: 28 of 48 (80% 49 to 67%) and 11 of 97 (8 to 16%), median 0 lines; the limit was chosen on them, so they do not count.

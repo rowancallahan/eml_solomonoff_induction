@@ -1,9 +1,9 @@
 """Near-tie note: which terms of the reported equation could be exchanged for another at almost the same score.  Output only: nothing of the model, prior, scores or search changes.
 note(m, st) -> [(term, its inputs, [(kind, tree, constants, nats, |r|)])], text(..) -> plain lines.  m = the fitted model of infer.fast, st = the reported state.
 Candidates for a term: every scored equation that differs in this one term; the term with an input exchanged for one correlated above .8; another form of its input(s).  They are ranked by a fast score (one new column, the rest
-of the equation linearised at its fit); the best SHOW + 1 per term get the exact score of model.py.  A candidate counts if it is finite on the data's box and its score is at most ln(20) below the reported one."""
+of the equation linearised at its fit); the best SHOW + 1 per term get the exact score of model.py.  A candidate counts if it is finite on the data's box and its score is at most ln(ODDS) below the reported one."""
 import numpy as np; from collections import Counter; from model import *
-ODDS, RMIN, SHOW, SLACK = 20, .8, 3, (.5, 2)  # SLACK: nats allowed for the error of the fast score, more if the new term has constants
+ODDS, RMIN, SHOW, SLACK = 3, .8, 3, (.5, 2)  # SLACK: nats allowed for the error of the fast score, more if the new term has constants
 inp = lambda e: sorted({sub(e, q)[1] for q in nodes(e) if sub(e, q)[0] == "x"})
 put = lambda e, i, j: ("x", j) if e == ("x", i) else e if e[0] in ("x", "1") else (e[0], *[put(c, i, j) if isinstance(c, tuple) else c for c in e[1:]])
 def forms(J):  # other forms of one input, or of a pair
@@ -35,6 +35,6 @@ def note(m, st):
             if x.lp > base - L and m.finite([x]): A.append(("form" if set(inp(f)) == set(I) else "input", f, next(t for g, t in x.items() if g == f), base - x.lp, r))
         if A: out.append((show(e, iter(th)), I, sorted(A, key=lambda a: a[3])[:SHOW]))
     return out
-def text(N):
-    say = lambda k, f, t, d, r: show(f, iter(t)) + (f" (correlation {r:.3f})" if k == "input" else "") + (", equally likely" if abs(d) < .05 else f", odds {np.exp(d):.2g} to 1 against it" if d > 0 else f", which scores HIGHER, {np.exp(min(-d, np.log(1000))):.2g} to 1{' or more' if d < -np.log(1000) else ''}: the search missed it")
-    return [(f"The form in {' and '.join(f'x{i + 1}' for i in I)} is not settled: instead of {e} also " if A[0][0] == "form" else f"{e} can be exchanged for ") + "; or ".join(say(*a) for a in A) + "." for e, I, A in N] + ["(Odds compare two equations only: the reported one and the one with this single term exchanged, refitted.)"] * bool(N)
+def text(N):  # one line per term, neutral: which of the two is true is not said
+    say = lambda k, f, t, d, r: show(f, iter(t)) + (f" (correlation {r:.3f})" if k == "input" else "") + (", equally likely" if abs(d) < .05 else f", {np.exp(min(abs(d), 7)):.2g} to 1 for the {'first' if d > 0 else 'second'}")
+    return [f"Not settled between {e} and " + "; or ".join(say(*a) for a in A) + "." for e, I, A in N] + ["(Odds compare two equations only: the reported one and the one with this single term exchanged, refitted.)"] * bool(N)

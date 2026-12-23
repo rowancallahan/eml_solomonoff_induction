@@ -26,6 +26,7 @@ def grade(out):
     from multiprocessing import Pool
     with Pool(4) as P: E = [e for e in P.map(job, map(json.loads, open(out)), chunksize=2) if e]
     json.dump(E, open(out.replace(".jsonl", "_graded.json"), "w")); W = [e for e in E if not e["right"]]; R = [e for e in E if e["right"]]; f = lambda Q, k: f"{sum(map(k, Q))} of {len(Q)} = {np.mean(list(map(k, Q))):.0%}" if Q else "-"
+    from scipy.stats import binomtest as B; c = lambda Q: B(sum(e["lines"] > 0 for e in Q), len(Q)).proportion_ci(.8, "wilson"); w, g = c(W), c(R); print(f"WARNING MARK: wrong laws 80% {w.low:.3f} to {w.high:.3f}, right laws {g.low:.3f} to {g.high:.3f}:", "MET" if w.low >= .4 and g.high <= .2 else "NOT MET")
     print(len(E), "laws; wrong", len(W), "right", len(R)); print("names a missed term, of the wrong laws:", f(W, lambda e: bool(e["named"]))); print("  of the wrong laws with a missed term:", f([e for e in W if e["missed"]], lambda e: bool(e["named"])))
     print("speaks, wrong laws:", f(W, lambda e: e["lines"] > 0), "| right laws (needless):", f(R, lambda e: e["lines"] > 0), "| without lines on exact copies only:", f(R, lambda e: e["lines"] > e["copies"])); print("lines per equation: median, mean, 90%, max", *[q([e["lines"] for e in E]) for q in (np.median, np.mean, lambda v: np.percentile(v, 90), max)]); print("seconds: median, 90%, max", *[np.round(np.percentile([e["note_secs"] for e in E], q), 2) for q in (50, 90, 100)])
 if __name__ == "__main__": one(int(sys.argv[2]), float(sys.argv[3])) if sys.argv[1] == "one" else globals()[sys.argv[1]](*sys.argv[2:])
