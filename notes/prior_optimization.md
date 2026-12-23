@@ -76,3 +76,9 @@ If right answers fail at w = 1/2: 1/4 and 1/3 on the cheap values, with what eac
 - (2) Same by N (<= 100, 101-200, > 200) and noise (.1, .3, 1.0), with the share of sets whose answer changes at all. A stated prior must fade: the share of changed answers should fall with N and rise with noise. If not, stop and look for the fault.
 - (3) Cost of a wrong statement: .9 on the 205 laws and on N; .1 on L; against the best value there.
 - Limits: saved states come from a search under the present prior, so both ends of the curve are too flat rather than too steep; at w = 1 a set without a purely linear saved state keeps its first state, and these sets are counted. No default is chosen from these curves.
+
+## Plan, step after the one-dimensional curve: does a second knob matter, given w? (owner's question; written before any value of the curve or the guards)
+- Given w at its best value for that kind of data (from the curve), one second knob at a time: s = scale of all operator prices in .5, .7, 1, 1.4, 2; d = extra price of sin and cos in -2, -1, 0, 1, 2 bits. Each with the Kraft sum normalised again, so every setting stays a proper prior. Script: opt_second.py.
+- Separately for L, M, N, the 205 laws, the nearly linear laws, and the 155 laws with sin / cos among the 360 once their states exist (they don't yet; without them d can hardly be judged, because the 205 have no sin or cos).
+- It matters for a kind of data if the gain is more than .01 in error or 3 points in right answers, where the value is chosen on one half of the sets and the gain measured on the other half, both ways, averaged over 200 random splits. Without that, choosing the best of 5 on the same sets always shows a gain.
+- Not answerable on the family sets alone: they were built from linear and mild terms and never vary depth.
