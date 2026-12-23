@@ -58,3 +58,7 @@ Same direction, not the same prior. C priced the linear part by 1/((k+1)(k+2)) /
 ## Added after the cheap family surface and before any full run (coordinator's order)
 - Guard 2: 96 nearly linear laws of the three-arm test's generator, 764,048-764,143 (the first 48 were used in prior_test.py, the others are new). Limits as there: error in range at most 2% higher, right answers not down by more than 1 per 48.
 - Full runs: w = 1/2 with t, s, c at their present values, and at most one other point. No finer tuning.
+- Approved by the auditor (08:00 UTC; proposed after the cheap family surface, before any full run and before the guards): the second point of a round is the setting the choice rule would pick at that moment. If it has been run already, the next-largest expected gain takes its place. The final choice must have had a full run.
+- To be reported from the full runs beside false symbolic terms: false LINEAR terms on the L sets and results on the N < p sets, because the cheap surface cannot show inputs that only a search under the new prior would add.
+- Open with the owner: whether a choice between own variants needs the whole 80% interval above the amount, or above 0 with the best estimate at least the amount. Until then the strict form counts.
+- Seeds for the combined search candidate: 811,000-811,499 (auditor), family.py sha256 1eaa588adf78919b; no run before the owner's answer.
