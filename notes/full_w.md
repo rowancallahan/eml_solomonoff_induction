@@ -1,4 +1,4 @@
-# Full runs of w = 1/2 (prepared 23 December; start only after the owner's yes)
+# Full runs of w = 1/2 (step 1 started 23 December after the owner's yes; step 2 waits for the coordinator)
 Until now everything about w is re-ranked: one search under the present prior. These runs search under w = 1/2. Both arms in turn on the same host (`full_w.sh`), report `full_w_report.py`. Other knobs as now. Search: a331ec8, or 2afce91 (CAND=1) if it is adopted by then; the same for both arms and all shards.
 
 **Known before the start: w = 1/2 FAILED the committed guard on nearly linear laws (62 against 66 right of 96; extrapolation +.0075). A yes of the owner accepts that cost; these runs measure it properly, they do not repeal it.**
@@ -7,7 +7,7 @@ Until now everything about w is re-ranked: one search under the present prior. T
 Purpose: does the re-ranked value hold? Cheap values: family .1774 -> .1506, right 134 -> 143, hidden terms 79 -> 78; laws 154 -> 156; nearly linear 66 -> 62. If the family gain in error is below half of the cheap one (.013), or the hidden terms fall by more than 3 of 112, step 2 is not run and that is the report.
 
 **Step 2, final block, once: 810,300-810,499, 200 sets, 400 fits.** `FINAL=yes bash full_w.sh NAME K 4 final`. About 100 min of one host, 25 min on four. Marks (posterior.py, 80% intervals, its prior for own variants):
-1. One of the two goals ahead by the minimum amount: lower end of the improvement above .01 in error or above 3 points in right answers. (The owner is deciding on a weaker form, lower end above 0 and best estimate at least the amount; it is printed beside it. The strict form counts until they answer.)
+1. One of the two goals ahead by rule B (in force for own versions; relayed by the coordinator 23 December, written in before any row was graded): lower end of the 80% interval above 0 AND best estimate at least the amount, .01 in error or 3 points in right answers. The strict form (lower end above the amount) is printed beside it.
 2. The other goal not BEHIND (upper end not below 0).
 3. Hidden mild terms found: not down by more than 3 per 100 detectable ones.
 4. False symbolic terms per L set at most .05.
@@ -16,3 +16,6 @@ Beside it, no mark: L alone (error; closeness to the linear packages), M, N, N <
 Whatever comes out is reported. Adoption is the owner's decision.
 
 **Independent of the base (added before any run):** every mark compares w = 1/2 with the present prior on the SAME search version, whichever is adopted when the runs start; no mark uses a stored number of a331ec8. The two limits between the steps are fixed numbers for either base: gain in error on the 200 family sets at least .013, hidden terms not down by more than 3. The re-ranked values quoted above are for a331ec8 and are context only.
+
+**Search versions:** step 1 on a331ec8. CAND=2 = a331ec8 + notes/combined.patch (search-additive be9cfad8) + prior_w.patch, for step 2 if it wins its test. full_w.sh stops if the hash of infer.py + model.py differs.
+Check of CAND=2: with the present prior it gives the same 8 of 8 family answers as the unpatched combined candidate (log posterior equal to 13 digits). 2 of the 8 differ in the last digit only.
