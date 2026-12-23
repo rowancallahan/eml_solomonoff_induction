@@ -24,3 +24,40 @@ Runner: `semi_run.py`. Rehearsal: 3 fits, 62 to 103 s each under load; estimate 
 - Donors are shared (25 donors, 156 laws): the report shows the loss per donor and the result without the donor of the largest influence. No new mark.
 - "Detectable" uses normal theory in every arm: fine for the comparison, but missed terms in arms 2 to 4 are not an absolute rate.
 - A failed fit counts as error 1 and no right term; its table stays in.
+
+**Written after the fits, before any grade was seen.** The report stopped on law 118 (HousePrices): a planted product of two rare 0/1 columns is constant on the held-out rows, so whether it was found cannot be graded. A flaw of the generator: my check for nearly constant inputs looked at single columns, not at products. The same holds for laws 3 (QSAR-TID-10811) and 80 (Mercedes). Rule: a law with a term that is constant on the grading rows leaves all four arms; it looks at the law only, not at the fits. 153 laws remain. Second table with only law 118 left out (env KEEP=1).
+
+## Result (624 fits, all finished; 153 laws on 39 tables counted)
+
+612 fits, 153 complete laws on 39 tables
+
+| arm | right | missed | added | neighbour | mse | failed |
+|---|---|---|---|---|---|---|
+| normal | 0.634 | 0.464 | 0.471 | 0.144 | 0.064 | 0.000 |
+| shape | 0.595 | 0.503 | 0.510 | 0.170 | 0.057 | 0.000 |
+| shape_ours | 0.575 | 0.471 | 0.510 | 0.157 | 0.062 | 0.000 |
+| shape_uneven | 0.556 | 0.582 | 0.641 | 0.163 | 0.076 | 0.000 |
+
+| loss (positive = worse than the base arm), unit = table | median | 95% interval | 80% interval | P(more than the amount (.03 right, .01 error)) | verdict |
+|---|---|---|---|---|---|
+| shape against normal: right | +0.037 | -0.018 to +0.102 | +0.001 to +0.078 | 0.60 | LOSS |
+| shape against normal: mse | -0.007 | -0.024 to +0.001 | -0.017 to -0.001 | 0.00 | no loss shown |
+| shape against normal: missed | +0.033 | -0.046 to +0.141 | -0.020 to +0.098 | 0.35 | no mark |
+| shape against normal: added | +0.035 | -0.049 to +0.144 | -0.020 to +0.102 | 0.38 | no mark |
+| shape_ours against normal: right | +0.056 | +0.007 to +0.121 | +0.023 to +0.095 | 0.84 | LOSS |
+| shape_ours against normal: mse | -0.003 | -0.021 to +0.014 | -0.014 to +0.007 | 0.06 | no loss shown |
+| shape_ours against normal: missed | +0.003 | -0.086 to +0.107 | -0.056 to +0.068 | 0.17 | no mark |
+| shape_ours against normal: added | +0.044 | -0.072 to +0.150 | -0.028 to +0.112 | 0.45 | no mark |
+| shape_uneven against shape: right | +0.037 | -0.014 to +0.100 | +0.003 to +0.075 | 0.60 | LOSS |
+| shape_uneven against shape: mse | +0.021 | -0.008 to +0.046 | +0.004 to +0.036 | 0.81 | LOSS |
+| shape_uneven against shape: missed | +0.080 | -0.023 to +0.176 | +0.016 to +0.141 | 0.73 | no mark |
+| shape_uneven against shape: added | +0.116 | +0.005 to +0.322 | +0.039 to +0.231 | 0.86 | no mark |
+
+With 155 laws (KEEP=1) every verdict is the same.
+
+- **Mark for a t noise model: met, narrowly.** Right terms fall by 3.7 of 100 with boosting's residuals (80% +0.1 to +7.8; 95% crosses 0) and by 5.6 with our own (80% +2.3 to +9.5; 95% +0.7 to +12.1). Without the donor fiat-500 the first is +2.5 (-1.1 to +6.3) and would not meet it.
+- The prediction error does not suffer from the tails (-.007, -.003): what is lost is terms, not prediction.
+- **Mark for a variance model: met, narrowly**, in right terms (+3.7, 80% +0.3 to +7.5) and in error (+.021, 80% +.004 to +.036). Without ames_housing as a donor the error is +.013 (-.007 to +.026). Arm 4 is harder than real data, since the lognormal fit is hardly ever possible here.
+- Uneven variance adds .12 wrong terms per law (95% +.005 to +.32).
+- Even with normal noise only 63% of the laws have all right terms on real inputs: .46 detectable terms missed and .47 wrong ones added per law. That is a larger loss than the noise shape causes.
+- The mark decides what is worth building, nothing more.

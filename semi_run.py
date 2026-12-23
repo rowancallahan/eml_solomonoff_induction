@@ -10,7 +10,8 @@ def go(a):
     s, F = a; p = subprocess.run(["bash", "-c", f'ulimit -v 9000000; exec timeout -k 10 {int(180 * F) + 400} "$@"', "_", sys.executable, "-W", "ignore", __file__, "one", str(s), str(120 * F)], capture_output=True, text=True)
     return dict(seed=s, host_factor=round(F, 3), status="ok" if p.returncode == 0 else f"exit {p.returncode}: {p.stderr[-300:]}") | (json.loads(p.stdout.split("ROW ")[1]) if p.returncode == 0 else {})
 def grade(r):
-    os.environ["FAMILY"] = "semi_real"; sys.path.append(os.environ["FAMILY_DIR"]); np.seterr(all="ignore"); import semi_real as F, family_grade as G, sympy as sp; D = F.draw(r["seed"]); m = D["meta"]
+    os.environ["FAMILY"] = "semi_real"; sys.path.append(os.environ["FAMILY_DIR"]); np.seterr(all="ignore"); import semi_real as F, family_grade as G, sympy as sp; D = F.draw(r["seed"]); m = D["meta"]; flat = [t for t in m["terms"] if F.value(t, D["Xt"][:600]).std() == 0]  # cannot be graded: notes/semi_real.md
+    if flat and not (os.environ.get("KEEP") and m["law"] != 118): return None
     if r["status"] != "ok": return dict(seed=r["seed"], table=m["table"], law=m["law"], donor=m["donor"], arm=m["arm"], right=False, missed=sum(t["seen"] for t in m["terms"]), added=0, neighbour=0, mse=1., failed=True)
     g = G.grade(r["expr"], D); xs = G.syms(m["p"]); R = np.abs(np.corrcoef(D["X"].T)); true = sorted({j for t in m["terms"] for j in t["inputs"]}); import new_law_run as W; X = D["Xt"][:600]; near = 0
     for t in G.summands(W.parse(r["expr"], "", xs)):
@@ -19,8 +20,8 @@ def grade(r):
     return dict(seed=r["seed"], table=m["table"], law=m["law"], donor=m["donor"], arm=m["arm"], right=bool(g["right"]), missed=g["detectable"] - g["found"], added=g["false"], neighbour=int(near), mse=g["mse_in"], failed=False, detectable=g["detectable"], fit=r["fit"], noise=m["noise"], cell=m["cell"])
 def report(*files):
     sys.path.append("audit"); import posterior as P; from multiprocessing import Pool; R = [json.loads(l) for f in files for l in open(f)]
-    with Pool(3) as Q: E = Q.map(grade, R, chunksize=2)
-    json.dump(E, open("results/semi/graded.json", "w")); A = collections.defaultdict(dict); [A[e["arm"]].__setitem__(e["law"], e) for e in E]; arms = ("normal", "shape", "shape_ours", "shape_uneven"); L = sorted(set.intersection(*(set(A[a]) for a in arms))); T = sorted({A["normal"][l]["table"] for l in L}); K = ("right", "missed", "added", "neighbour", "mse", "failed")
+    with Pool(3) as Q: E = [e for e in Q.map(grade, R, chunksize=2) if e]
+    json.dump(E, open(f"results/semi/graded{os.environ.get('KEEP', '')}.json", "w")); A = collections.defaultdict(dict); [A[e["arm"]].__setitem__(e["law"], e) for e in E]; arms = ("normal", "shape", "shape_ours", "shape_uneven"); L = sorted(set.intersection(*(set(A[a]) for a in arms))); T = sorted({A["normal"][l]["table"] for l in L}); K = ("right", "missed", "added", "neighbour", "mse", "failed")
     print(f"{len(E)} fits, {len(L)} complete laws on {len(T)} tables\n\n| arm | " + " | ".join(K) + " |\n|---|" + "---|" * len(K)); [print(f"| {a} | " + " | ".join(f"{np.mean([A[a][l][k] for l in L]):.3f}" for k in K) + " |") for a in arms]
     d = lambda a, b, k: np.array([np.mean([float(A[a][l][k]) - float(A[b][l][k]) for l in L if A[a][l]["table"] == t]) for t in T]); print("\n| loss (positive = worse than the base arm), unit = table | " + P.HEAD.replace("improvement", "median").replace("the amount", "the amount (.03 right, .01 error)") + " |\n|---|---|---|---|---|---|")
     for a, b in (("shape", "normal"), ("shape_ours", "normal"), ("shape_uneven", "shape")):
