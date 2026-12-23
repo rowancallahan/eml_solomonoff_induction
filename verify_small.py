@@ -50,6 +50,7 @@ ok = [g for g in G if np.isfinite(own[g]) or np.isfinite(theirs[g])]; d = {g: ab
 print(f"{len(T)} trees, {len(G)} graphs, {len(ok)} with a posterior"); print("| check | result |\n|---|---|")
 for top in (0, 1): e = [d[g] for g in ok if g[0] == top]; print(f"| score, top {top}: graphs / largest difference / above 1e-8 | {len(e)} / {max(e):.1e} / {sum(v > 1e-8 for v in e)} |")
 ptr = {g: abs(theirs[g] - shift - own[g] + log(2) * (length(g[1], 2, True) - length(g[1], 2))) for g in ok if np.isfinite(d[g])}; print(f"| the same with pointers priced as in the package: largest / above 1e-8 | {max(ptr.values()):.1e} / {sum(v > 1e-8 for v in ptr.values())} |")
+print(f"| prior mass of the enumerated graphs, definition / pointers as in the package | {' / '.join(f'{sum(4 / 5 * np.exp(log_prior(*g, 2) - extra * log(2) * (length(g[1], 2, True) - length(g[1], 2))) for g in G):.9f}' for extra in (0, 1))} |")
 print(f"| the 1,000 best graphs in the same order (graphs with equal scores may swap) | {max(abs(own[a] - own[b]) for a, b in zip(rank(own), rank(theirs))) < 1e-8} |")
 P = prob({g: own[g] for g in ok if np.isfinite(own[g])}); best = max(P, key=P.get); f, _ = infer.fast(X, y, seed=0); F1 = max(f.finite(), key=lambda s: s.lp); key = (F1.top, F1.trees)
 print(f"| best graph, enumerated ({P[best]:.3f}) | {best} |\n| the search returns | {key}, score minus the enumerated best {F1.lp - shift - own[best]:+.4f} |")
