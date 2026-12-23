@@ -82,3 +82,12 @@ If right answers fail at w = 1/2: 1/4 and 1/3 on the cheap values, with what eac
 - Separately for L, M, N, the 205 laws, the nearly linear laws, and the 155 laws with sin / cos among the 360 once their states exist (they don't yet; without them d can hardly be judged, because the 205 have no sin or cos).
 - It matters for a kind of data if the gain is more than .01 in error or 3 points in right answers, where the value is chosen on one half of the sets and the gain measured on the other half, both ways, averaged over 200 random splits. Without that, choosing the best of 5 on the same sets always shows a gain.
 - Not answerable on the family sets alone: they were built from linear and mild terms and never vary depth.
+
+## Guard 2, nearly linear laws (96; 08:46 UTC; results/guard_near.txt; cheap values): w = 1/2 FAILS
+Present prior: 66 right, extrapolation error .0160. Limits: right not down by more than 2, upper end of the 80% interval of the loss < .01 in range and in extrapolation.
+| w | right | loss in range, upper end | loss in extrapolation, 80% interval | verdict |
+|---|---|---|---|---|
+| 1/4 | 64 (0 gained, 2 lost) | .0000 | +.0059 [.0020, .0102] | right passes, extrapolation FAILS narrowly |
+| 1/3 | 63 (-3) | .0002 | +.0065 [.0025, .0108] | both FAIL |
+| 1/2 | 62 (-4) | .0002 | +.0075 [.0034, .0118] | both FAIL |
+At 1/2 11 of 96 answers change; the 4 lost laws are sqrt(x) -> x (3) and sqrt(x2^2 + x4^2) -> x2 + x4 (three of the four have N = 100; results/guard_near.json). No value between is tried: the limits decide, not a search for a w that just passes.
