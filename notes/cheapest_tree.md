@@ -22,4 +22,4 @@ Repeats of the 18 sets that differ (each version: same seed twice, three other s
 
 Time: the median run is 4-8 s longer in the first runs (36 -> 40, 71 -> 78, 78 -> 86 s), with a budget of 170 s; not seen in the repeats (85 s both).
 
-Conclusion: no stored conclusion depends on the fault. The patch makes the search follow the stated model; it is not a gain in accuracy.
+Conclusion: in the sets re-run, the fault changes neither the number of right laws nor the typical score; other stored results were not re-run. The patch makes the search follow the stated model; it is not a gain in accuracy.
