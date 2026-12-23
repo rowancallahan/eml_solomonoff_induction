@@ -234,3 +234,5 @@ No open block has multiplicative noise: family.py, family_dense.py and new_laws.
 1. Inner seeds were 10^9 + i. Nobody uses seeds from 900,000 up (sealed holdouts, collisions cannot be checked): now 844,000 + (seed - 843,000) // 2.
 2. The mark on squared error against the mean compared the lognormal answer AS PRINTED, which is a median. The true median itself has an error of .047 against the mean, averaged over the 200 sets (.0001, .0004, .017, .164 at s = .05, .1, .2, .4), five times the limit for harm: the target would decide. So the lognormal answer is multiplied by exp(v / 2), v = its own residual variance of log y on the training data, before it is compared with the mean. The auditor's condition "as printed" was wrong for this mark; as printed stays in the table beside it.
 Right terms are also shown for the sets with at least one detectable term (164 of the 200 in the first draw).
+
+Both changes checked in the code (real-data 3224a90, 23 December): inner seeds 844,000 and up, mark on the corrected answer. ACCEPTED before the first counted fit; 438 of 1,198 terms detectable in the new draw.
