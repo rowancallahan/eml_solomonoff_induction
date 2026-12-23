@@ -220,3 +220,16 @@ Mean error, measured: equation .477, more evidence .455 (37 sets before: .472, .
 On the two added sets the dense state does not help: bristle3 .257 -> .312, tpod .879 -> .889. The evidence chose it in one fold of each.
 TabPFN is missing on 8 wide sets, so nothing is said about it on wide data (3 sets only). Of the 13 newer sets it is behind the equation on mu284 (.24 against .03) and by .003 on tpod, ahead on 11; the largest gaps are visualizing_soil (.52 against .14) and ames_housing (.47 against .11, our one oversized house).
 Table on the TabPFN sets: `NEED=tabpfn python real_table.py`.
+
+## TabPFN on all 49 sets (all 245 fits finished; replaces the 41-set comparison above)
+
+Mean error .342, equation .423, more evidence .405. Our gain over TabPFN, 95%:
+
+| sets | equation | more evidence |
+|---|---|---|
+| measured 39 | -.094 (-.137 to -.059) | -.071 (-.116 to -.038) |
+| measured, wide 11 | -.130 (-.234 to -.062) | -.049 (-.171 to -.001) |
+| measured, not wide 28 | -.079 (-.123 to -.041) | -.077 (-.123 to -.039) |
+| simulated 10 | -.021 (-.082 to -.001) | -.023 (-.084 to -.002) |
+
+Wide sets: most of the gap that is left with more evidence is nutrimouse (1.03, capped at 1, against .485); mean difference .059 with it, .014 without. More evidence is ahead on Acute_Myeloid_Leukemia (.27 against .32) and pollution (.38 against .45), behind on the other nine. TabPFN sees at most 500 inputs per ensemble member (package default); five of the wide sets have more than 500 inputs (Acute_Myeloid_Leukemia, both QSAR, cellulose, riboflavin), beyond its documented limit.
