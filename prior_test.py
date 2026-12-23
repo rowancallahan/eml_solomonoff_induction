@@ -15,7 +15,7 @@ def one(code, syn, group, s):  # in its own process, with the model of the check
 def run(base, heavy, syn, out):
     from multiprocessing.pool import ThreadPool; done = {(r["group"], r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); J = [(a, d, g, s) for g, S in (("near", NEAR), ("family", FAM)) for s in S for a, d in (("base", base), ("heavy", heavy)) if (g, s, a) not in done]
     def go(j): a, d, g, s = j; p = subprocess.run([sys.executable, os.path.abspath(__file__), "one", d, syn, g, str(s)], capture_output=True, text=True); assert p.returncode == 0, (j, p.stderr[-1500:]); return json.loads(p.stdout.splitlines()[-1]) | dict(arm=a)
-    with ThreadPool(4) as P, open(out, "a") as f:
+    with ThreadPool(int(os.environ.get("NP", 4))) as P, open(out, "a") as f:
         for r in P.imap_unordered(go, J): f.write(json.dumps(r) + "\n"); f.flush()
 def report(out):
     import pandas as pd; d = pd.read_json(out, lines=True); rng = np.random.default_rng(0); flip = lambda x: (1 + sum((np.abs(rng.choice([-1., 1.], (10_000, len(x))) @ x) >= abs(x.sum()) - 1e-12).sum() for _ in range(10))) / 100_001

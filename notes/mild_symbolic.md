@@ -91,3 +91,4 @@ truth or its detectable part scores above map by > .5 nats (search):   seed cell
 - **Marks (coordinator), all must hold; 810,100-810,199, ours only, same host, both arms side by side:** squared error lower with p < .05 (sign flips); right terms not lower; false terms per set at most .30; nearly linear laws no worse.
 - "No worse" as in the three-arm test: error in range at most 2% higher, right not down by more than 1; 48 laws with fresh seeds 764,048-764,095.
 - If one mark fails: stop, no second discount.
+- Run log: at 184 of 296 fits the host killed one fit (810145, new prior) for memory: 4 fits of up to 3.9 GB on 15 GB. Nothing was read. Only the missing fits run on, with 3 processes instead of 4, both arms alike.
