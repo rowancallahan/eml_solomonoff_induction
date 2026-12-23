@@ -1,5 +1,5 @@
 diff --git a/bench_unified.py b/bench_unified.py
-index 9788fdd..ef7a509 100644
+index 9788fdd..efd7548 100644
 --- a/bench_unified.py
 +++ b/bench_unified.py
 @@ -41,7 +41,7 @@ def row(suite, X, y, noise, Xg, fg, tol, extra, post=None, **kw):
@@ -7,7 +7,7 @@ index 9788fdd..ef7a509 100644
      for pre, r in (("", g), ("rule_", d)):
          ok, info = check(r, Xg, fg, tol); st = r["st"]
 -        out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1])), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
-+        out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1], m.w)), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
++        out |= {pre + k: v for k, v in dict(recovered=ok, key=key(st), lp=round(st.lp, 2), K=len(st.trees), bits=round(float(G.bits(st.trees, X.shape[1], r["m"].w)), 1), mass=round(r["mass"], 4), visit=round(r["visit"], 3),
                                              chains_agree=r["chains_agree"], logZ=round(r["logZ"], 2), secs=round(r["secs"], 1), expanded=r["expanded"], deep_mass=r["deep_mass"], sweeps=r["sweeps"]).items()}
          if pre == "": out |= dict(refit=info, chain_best=r["chain_best"], n_scored=r["n_scored"], acc=r["acc"], pool=len(r["m"].pth))
      out["rule_noise"] = d["noise"]; emit(out | (post(g, out) if post else {})); return g, d, out
@@ -45,6 +45,25 @@ index 0000000..2c1b218
 +        [print("  differs:", x["block"], x["seed"], x["trees"], y["trees"], x["lp"], y["lp"]) for (x, y), s in zip(P, same) if not s or abs(x["lp"] - y["lp"]) > 1e-9]
 +    assert not bad
 +if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
+diff --git a/check_split.py b/check_split.py
+index e3f30f1..8eb1142 100644
+--- a/check_split.py
++++ b/check_split.py
+@@ -1,4 +1,4 @@
+-"""model.py scores a graph exactly as the code before the split (graph_eml.py of aaf20d5): 200+ graphs that real runs returned (fair_term, random draws; all three noises, both tops), |d lp| < 1e-6.  usage: python check_split.py"""
++"""model.py with w = W0 (the prior of that time) scores a graph exactly as the code before the split (graph_eml.py of aaf20d5): 200+ graphs that real runs returned (fair_term, random draws; all three noises, both tops), |d lp| < 1e-6.  usage: python check_split.py"""
+ import os
+ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
+ import json, types, subprocess, collections
+@@ -9,7 +9,7 @@ for r in R:
+     for pre, noise in (("", r["fit_noise"]), ("rule_", r["rule_noise"])):
+         i = (r.get("cell", r.get("suite")), r.get("index", r["seed"]), noise, r[pre + "key"])
+         if i in seen or len(r[pre + "key"]) >= 300: continue
+-        seen.add(i); X, y = RD.load(r)[:2]; top, T = RD.parse(r[pre + "key"]); a, b = old.Model(X, y, noise).state(top, [(t, None) for t in T]), M.Model(X, y, noise).score(top, T)
++        seen.add(i); X, y = RD.load(r)[:2]; top, T = RD.parse(r[pre + "key"]); a, b = old.Model(X, y, noise).state(top, [(t, None) for t in T]), M.Model(X, y, noise, M.W0).score(top, T)
+         assert a.trees == b.trees and abs(a.lp - b.lp) < 1e-6 and abs(a.lpr - b.lpr) < 1e-9, (i, a.lp, b.lp); worst = max(worst, abs(a.lp - b.lp)); stored = max(stored, abs(b.lp - r[pre + "lp"])); C[noise, top] += 1
+ assert len(seen) >= 200 and len(C) >= 5, C
+ print(json.dumps(dict(suite="splitcheck", graphs=len(seen), by_noise_top={f"{n} top {t}": k for (n, t), k in C.items()}, max_d_lp=worst, max_d_stored_lp=round(stored, 3))))
 diff --git a/infer.py b/infer.py
 index 3bbb107..3b21978 100644
 --- a/infer.py
@@ -388,6 +407,19 @@ index bbf4a01..ecbcd5e 100644
      U = {n: X.uniform(*np.array(v[1], float).T, (2000, len(v[1]))) for n, v in NEW.items()}; res = lambda M, y: np.abs(M @ np.linalg.lstsq(M, y, rcond=None)[0] - y).max() / np.abs(y).max()
      for n, (f, box, E) in NEW.items():
          M = G.Model(U[n], f(*U[n].T)); assert all(D.exact(M, t, tuple(sorted(map(G.canon, R), key=repr)))[0] < 1e-6 for t, R in E), n
+diff --git a/new_forms_report.py b/new_forms_report.py
+index 2fe5108..309e460 100644
+--- a/new_forms_report.py
++++ b/new_forms_report.py
+@@ -2,7 +2,7 @@
+ import json, collections, numpy as np
+ import new_forms as NF, bench_classic as BC, graph_eml as G, rand_diag as D
+ rd = lambda f: [json.loads(l) for l in open(f"results/{f}.jsonl")]; L, V = rd("rand_like"), rd("v2_classic"); fixed = {(r["target"], r["lvl"], r["seed"]): r["rule_recovered"] for r in V}
+-bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); per = lambda S: collections.Counter(n for n, *_, ok in S if ok)
++bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p, G.SHARE)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); per = lambda S: collections.Counter(n for n, *_, ok in S if ok)
+ rng = np.random.default_rng(0)
+ def ci(c, names): f = np.array([c[n] for n in names]) / 6; b = rng.choice(f, (10000, len(f))).mean(1); return f"{f.mean():.0%} [{np.quantile(b, .025):.0%}, {np.quantile(b, .975):.0%}]"  # bootstrap over forms, not runs
+ new = [(NF_n, r.get("lvl"), r["rule_strict"]) for r in L if r["cell"] == "new_forms" for NF_n in [list(NF.NEW)[r["index"] // 6]]]; new = [(n, BC.LVL[r["index"] % 6 // 3], ok) for (n, _, ok), r in zip(new, [r for r in L if r["cell"] == "new_forms"])]
 diff --git a/speed_bench.py b/speed_bench.py
 index f080bf9..53b8481 100644
 --- a/speed_bench.py
@@ -401,3 +433,13 @@ index f080bf9..53b8481 100644
  
  def tab(*files):
      print("| variant | n | capped | median s | R2>.999 | solved | median bits | median lp | states scored |\n|" + "---|" * 9)
+diff --git a/tools_speed/seeds.py b/tools_speed/seeds.py
+index 46feeb0..d81b19d 100644
+--- a/tools_speed/seeds.py
++++ b/tools_speed/seeds.py
+@@ -5,4 +5,4 @@ code, name, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]); os.chdir(os.envir
+ import srbench as S, sympy as sp, bench_unified as U, bench_suites as BS
+ X, y, Xt, yt, ft, truth, s = S.load(name, 0.0, 0); t = time.time(); _, d = U.fit(X, y, "normal", seed=seed); st = d["st"]
+ model = sp.sympify(BS.equation(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)})
+-print(json.dumps(dict(code=code.split("/")[-1], problem=name, seed=seed, secs=round(time.time() - t, 1), lp=round(st.lp, 2), bits=round(float(U.G.bits(st.trees, X.shape[1])), 1), solved=bool(S.solved(truth, model)[0]), acc=bool(S.r2(yt, U.pred(st, Xt)) > .999), key=U.key(st)[:90])), flush=True)
++print(json.dumps(dict(code=code.split("/")[-1], problem=name, seed=seed, secs=round(time.time() - t, 1), lp=round(st.lp, 2), bits=round(float(U.G.bits(st.trees, X.shape[1], U.G.SHARE)), 1), solved=bool(S.solved(truth, model)[0]), acc=bool(S.r2(yt, U.pred(st, Xt)) > .999), key=U.key(st)[:90])), flush=True)
