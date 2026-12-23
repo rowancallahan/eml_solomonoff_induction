@@ -91,3 +91,6 @@ Present prior: 66 right, extrapolation error .0160. Limits: right not down by mo
 | 1/3 | 63 (-3) | .0002 | +.0065 [.0025, .0108] | both FAIL |
 | 1/2 | 62 (-4) | .0002 | +.0075 [.0034, .0118] | both FAIL |
 At 1/2 11 of 96 answers change; the 4 lost laws are sqrt(x) -> x (3) and sqrt(x2^2 + x4^2) -> x2 + x4 (three of the four have N = 100; results/guard_near.json). No value between is tried: the limits decide, not a search for a w that just passes.
+
+### Runner-up on the nearly linear laws (results/guard_near_runnerup.txt, saved states)
+At w = 1/2 all 4 lost laws have the truth as the SECOND state: shares .36, .13, .12, .11, 0.5 to 2.0 nats behind; the line has .57 to .83. Truth among the first two: 70 of 96 now, 70 at w = 1/2; among the first three 73 and 71. The other 7 changed answers were wrong before as well (truth 4th to 22nd, or not found).

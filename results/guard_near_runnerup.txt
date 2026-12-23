@@ -1,0 +1,19 @@
+near, w = 0.1153: truth first in 66, second in 4, third in 3, 4th-10th in 7, later in 8, not among the first 200 in 8 of 96
+
+| law | N | answer before | answer now (share) | truth: rank (share), nats behind |
+|---|---|---|---|---|
+near, w = 0.5: truth first in 62, second in 8, third in 1, 4th-10th in 5, later in 12, not among the first 200 in 8 of 96
+
+| law | N | answer before | answer now (share) | truth: rank (share), nats behind |
+|---|---|---|---|---|
+| 764052 | 300 | inv(sqrt(x1)) | ln(x1) + x1 (0.22) | inv((c + x1)): 12 (0.018), 2.5 |
+| 764073 | 100 | sqrt(x2) | x2 (0.83) | sqrt(x2): 2 (0.123), 1.9 |
+| 764092 | 1000 | inv(sqrt(x1)) | ln(x1) + x1 (0.28) | inv((c + x1)): 4 (0.191), 0.4 |
+| 764100 | 300 | inv(exp(x1)) | ln(x1) + x1 (0.36) | inv((c + x1)): 10 (0.015), 3.2 |
+| 764103 | 1000 | add(x2, x4) + sqrt(mul(x2, x4)) | sqrt(mul(x2, x4)) + x2 + x4 (0.87) | not found |
+| 764108 | 300 | inv(exp(x2)) | inv(x2) + x2 (0.13) | inv((c + x2)): 11 (0.023), 1.8 |
+| 764121 | 1000 | sqrt(x2) | x2 (0.58) | sqrt(x2): 2 (0.355), 0.5 |
+| 764123 | 100 | ln(x2) | x2 (0.61) | not found |
+| 764129 | 100 | sqrt(x1) | x1 (0.83) | sqrt(x1): 2 (0.109), 2.0 |
+| 764135 | 100 | sqrt(add(sq(x2), sq(x4))) | x2 + x4 (0.57) | sqrt(add(sq(x2), sq(x4))): 2 (0.126), 1.5 |
+| 764140 | 300 | sqrt(inv(x1)) | ln(x1) + x1 (0.13) | inv((c + x1)): 22 (0.011), 2.5 |
