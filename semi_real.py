@@ -17,6 +17,8 @@ def donors():  # held-out residuals of the five folds: rank of the prediction, r
     for n in TABLES: p = subprocess.run([sys.executable, "-W", "ignore", __file__, "donor", n], capture_output=True, text=True, check=True); D |= {f"{n}|{k}": np.array(v) for k, v in json.loads(p.stdout.split("ROW ")[1]).items()}
     np.savez_compressed(DONORS, **D); print(len({k.split("|")[0] for k in D}), "donors of", len(TABLES), "tables")
 def donor(n):
+    y = table(n)[1]
+    if len(y) < 200 or len(np.unique(y)) < 20: print("ROW {}"); return
     from scipy.stats import rankdata; D = __import__("real_new" if n in NEW else "real_cv"); R = [r for r in __import__("real_new_report" if n in NEW else "real_cv_report").rows() if r["dataset"] == n and r["split"][0] == "f" and r["status"] == "ok"]; o = {}
     for m in ("gbm", "ours"):
         Q = [r for r in R if r["method"] == m]; assert len(Q) == 5, (n, m, len(Q)); G = []
@@ -24,7 +26,7 @@ def donor(n):
             X, y, Z, z = D.split(n, r["split"]); p = np.array(r["out"][m]["pred"], float)
             if np.isfinite(p).all(): e = z - p; G.append(np.c_[rankdata(p) / (len(p) + 1), e / e.std()])
         G = np.concatenate(G); G = G[np.argsort(G[:, 0], kind="stable")]; G[:, 1] = (G[:, 1] - G[:, 1].mean()) / G[:, 1].std(); o[m] = G.tolist()
-    print("ROW " + json.dumps(o if min(map(len, o.values())) >= 200 and len(np.unique(table(n)[1])) >= 20 else {}))
+    print("ROW " + json.dumps(o))
 def draw(seed):
     law, arm = divmod(seed - BASE, 4); assert law >= 0; rng = np.random.default_rng([BASE, law, SALT]); n = TABLES[law % len(TABLES)]; X, _ = table(n); X = X[rng.permutation(len(X))]; X = X[:, X[:int(.7 * len(X))].std(0) > 0]; Nt = int(.7 * len(X)); X, Xt = X[:Nt], X[Nt:]; p = X.shape[1]; W = np.r_[X, Xt]
     sd = W.std(0); many = np.array([len(np.unique(c)) >= 10 for c in W.T]); pos = W.min(0) > 0; use = [int(j) for j in rng.permutation(p) if 1 / 50 <= np.mean(W[:, j] != np.median(W[:, j]))]  # an input that is constant on all but 2% of the rows carries no findable term

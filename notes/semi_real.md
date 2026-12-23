@@ -12,3 +12,7 @@
 
 **Mark for a t noise model, fixed now.** It is worth building only if, for arm 2 AND arm 3 against arm 1, the loss is at least 3 of 100 in right terms or .01 in error (median) with the 80% interval above 0. If only arm 2 shows it, it is boosting's lack of fit and nothing is built. The same rule for 4 against 2 decides on a variance model. "10% of our gap to the leader" is not used: no rival is run here.
 With 39 tables the interval of right terms will be about +-5 points, so a loss of 3 can stay open; open means nothing is built.
+
+**After building it, before counted fits.** 25 of the 39 tables can be donors (the others have < 200 rows or < 20 distinct y). Rehearsal draws (base 0, not counted): median excess kurtosis of the noise 0, 3.3, 2.9, 2.7 in arms 1 to 4; about three quarters of the linear and 60% of the curved terms are detectable. y is positive in only 3% of the laws, so the lognormal fit is hardly ever tried here, while on real sets it absorbs much of the uneven variance: arm 4 is therefore a harder case than real data.
+Missed and added terms are described with an amount of .05 terms per law; they carry no mark.
+Runner: `semi_run.py`. Rehearsal: 3 fits, 62 to 103 s each under load; estimate 624 x 80 s / 4 = 3.5 hours.
