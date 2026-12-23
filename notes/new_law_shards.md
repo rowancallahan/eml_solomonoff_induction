@@ -50,3 +50,5 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - grid-linear: first try of shard 57 drifted (1.909 -> 1.238, -35%); the host rebooted about 02:25 UTC during the second run: the first 17 rows ran before, the last 8 after it at the stored factor (1.237).
 - Shard 45: first try on v2-wide drifted (1.428 -> 1.975, +38%), repeated there. **Shard 51 goes to search-additive instead of v2-wide** (started nowhere); only search-additive's run counts. Written 02:29 UTC.
 - **Moved again:** shard 45 drifted twice on v2-wide too (+38%, 1.815 -> 2.186 = +20.4%), goes to bms-a.
+- Counting: 53 synthesis (restart in the middle), 48 noise (+2%), 58 bms-a (-9%), 44 srbench, 57 grid-linear, 63 trig-pysr-b.
+- **Shard 51 goes to noise** (search-additive still on 64, 51 started nowhere); only noise's run counts. Written 02:40 UTC.
