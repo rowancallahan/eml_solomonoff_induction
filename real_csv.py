@@ -1,6 +1,6 @@
 """Every run on the real development sets in one file. usage: python real_csv.py -> results/real_runs.csv (after every new batch of runs; results/real_{cv,new,more}/*.jsonl)
 set, data (measured / simulated), batch (older / added), wide, tag, by_object, N, p (rows and inputs of the set), fold, method, pick (the declared version of a method: 1), status, mse, mae (raw units of y, held-out rows), rel_mse (/ that of the training mean), rel_mae (/ that of the training median), size (tokens, real_more_report.py), noise, equation.
-ours_normal_noise: only the 139 folds of real_normal.py, its equation without the values of the constants (c). A run without a finite prediction has empty errors; tables count it as the training mean. Inputs in equations: x1, x2, .. = the columns that are not constant in the training rows of that fold, in the order of the cleaned set. Our equations are evaluated again and must give the stored predictions."""
+ours_normal_noise: only the folds of real_normal.py (139, added sets, constants printed as c) and real_normal_old.py (84, older sets). A run without a finite prediction has empty errors; tables count it as the training mean. Inputs in equations: x1, x2, .. = the columns that are not constant in the training rows of that fold, in the order of the cleaned set. Our equations are evaluated again and must give the stored predictions."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 from fractions import Fraction
@@ -32,7 +32,7 @@ def job(a):
             if r["split"] != f"f{f}": continue
             if r["status"] != "ok": [add(m, None, r) for m in PARTS.get(r["method"], (r["method"],))]; continue
             for m in PARTS.get(r["method"], (r["method"],)):
-                o = r["out"][m]; q = np.array(o["pred"], float); eq = o.get("eq", ""); m = "ours_normal_noise" if m == "normal" else m; eq, o = (o["key"], o | dict(noise="normal")) if m == "ours_normal_noise" else (eq, o)
+                o = r["out"][m]; q = np.array(o["pred"], float); eq = o.get("eq", ""); m = "ours_normal_noise" if m == "normal" else m; eq, o = (ours(o) if "v" in o else o["key"], o | dict(noise="normal")) if m == "ours_normal_noise" else (eq, o)
                 if m == "ours": eq = ours(o); w = value(ours(o, 17), Z); g = np.isfinite(q); assert np.allclose(w[g], q[g], rtol=1e-6, atol=1e-6 * max(y.std(), 1e-300)), (n, f, eq); lev, h = dense(X, y, Z); win = lev > o["lp"]
                 add(m, q, r, eq, own(o) if m == "ours_normal_noise" else length(eq.replace("**2", " ^ 2")) if eq else o.get("size", ""), o.get("noise", ""))
                 if m == "ours": add("more_evidence", h if win else q, r, "" if win else eq, "" if win else out[-1]["size"], "normal" if win else o["noise"])
@@ -40,8 +40,8 @@ def job(a):
 if __name__ == "__main__":
     import real_more_data as Q; G = []
     for d, new in (("real_cv", 0), ("real_new", 1), ("real_more", 2)):
-        H = collections.defaultdict(dict); first = ("grid-mae-b", "trig-pysr-b", "trig-operon-b"); fs = sorted(glob.glob(f"results/{d}/*.jsonl") + (glob.glob("results/real_normal/*.jsonl") if new == 2 else []), key=lambda f: (first.index(b) if (b := os.path.basename(f)[:-6]) in first else -1, f))
-        [H[r["dataset"]].setdefault((r["split"], r["method"]), r) for f in fs for r in map(json.loads, open(f)) if r["split"][0] == "f"]; G += [(n, new, list(v.values())) for n, v in H.items()]
+        H = collections.defaultdict(dict); first = ("grid-mae-b", "trig-pysr-b", "trig-operon-b"); fs = sorted(glob.glob(f"results/{d}/*.jsonl") + ([f for f in glob.glob("results/real_normal/*.jsonl") if "/old-" not in f] if new == 2 else []), key=lambda f: (first.index(b) if (b := os.path.basename(f)[:-6]) in first else -1, f))
+        [H[r["dataset"]].setdefault((r["split"], r["method"]), r) for f in fs for r in map(json.loads, open(f)) if r["split"][0] == "f"]; [H[r["dataset"]].__setitem__((r["split"], "normal"), r | dict(method="normal")) for f in glob.glob("results/real_normal/old-*.jsonl") for r in map(json.loads, open(f)) if new < 2 and r["dataset"] in H]; G += [(n, new, list(v.values())) for n, v in H.items()]
     with get_context("spawn").Pool(int(os.environ.get("NPROC", 1)), maxtasksperchild=1) as P: E = [r for L in P.imap(job, G, chunksize=1) for r in L]
     tag = {r["set"]: r for f in ("", "_more") for r in json.load(open(f"results/real_tags{f}.json"))}; H = "set data batch wide tag by_object N p fold method pick status mse mae rel_mse rel_mae size noise equation".split(); E.sort(key=lambda r: (r["batch"] != "older", r["set"], r["method"], r["fold"]))
     with open("results/real_runs.csv", "w", newline="") as f:

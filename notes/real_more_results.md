@@ -449,3 +449,44 @@ The 84 folds on 19 older sets where the stored fit chose lognormal. One fit give
 - Mark: normal noise lowers the SQUARED error by .01 or more (median over the 19 sets) with the 80% interval above 0. Beside it: absolute error, and both without the two sets that move most.
 - These are development sets we have looked at often, but not for this question, and not used to form the groups of the test above.
 - Not met: the lead of the new sets is not confirmed. Met: still no change of the rule; the owner decides, after the harm is measured on laws where lognormal noise is true.
+
+### Result on the 39 older measured sets (84 fits on 19 sets, all finished)
+
+84 folds, 19 sets; lognormal chosen again in 84
+
+| error | sets | now | normal | Operon | PySR | stored | gain of normal | 80% | 95% |
+|---|---|---|---|---|---|---|---|---|---|
+| squared | all | 0.421 | 0.430 | 0.441 | 0.450 | 0.420 | -0.007 | -0.034 to +0.012 | -0.054 to +0.023 |
+| squared | without the two that move most (ames_housing, nutrimouse) | 0.384 | 0.384 | | | | +0.000 | -0.012 to +0.012 | -0.020 to +0.020 |
+| absolute | all | 0.542 | 0.551 | 0.560 | 0.586 | 0.541 | -0.009 | -0.018 to -0.001 | -0.024 to +0.004 |
+| absolute | without the two that move most (ctr23_airfoil_self_noise, ctr23_abalone) | 0.545 | 0.552 | | | | -0.007 | -0.013 to -0.002 | -0.017 to +0.001 |
+
+normal better by > .01: 6, worse: 4
+
+| set | folds | squared: now | normal | absolute: now | normal |
+|---|---|---|---|---|---|
+| nutrimouse | 5 | 1.03 | 0.866 | 1.07 | 1.24 |
+| ctr23_abalone | 5 | 0.544 | 0.438 | 0.699 | 0.647 |
+| ctr23_california_housing | 5 | 0.314 | 0.271 | 0.486 | 0.479 |
+| ctr23_concrete_compressive_strength | 4 | 0.141 | 0.121 | 0.345 | 0.328 |
+| QSAR-TID-10811 | 5 | 0.596 | 0.579 | 0.757 | 0.756 |
+| uci_yacht | 5 | 0.0156 | 0.00434 | 0.0932 | 0.062 |
+| uci_auto_mpg | 5 | 0.14 | 0.136 | 0.316 | 0.317 |
+| QSAR-TID-8 | 1 | 0.631 | 0.628 | 0.848 | 0.845 |
+| tecator | 4 | 0.0126 | 0.00972 | 0.0893 | 0.0919 |
+| analcatdata_olympic2000 | 5 | 0.101 | 0.0991 | 0.331 | 0.363 |
+| plasma_retinol | 5 | 1.03 | 1 | 1 | 1.02 |
+| ctr23_white_wine | 2 | 0.716 | 0.718 | 0.916 | 0.914 |
+| Mercedes_Benz_Greener_Manufacturing | 5 | 0.412 | 0.414 | 0.531 | 0.543 |
+| mu284 | 5 | 0.0298 | 0.0344 | 0.117 | 0.13 |
+| HousePrices | 5 | 0.355 | 0.362 | 0.566 | 0.576 |
+| visualizing_soil | 5 | 0.527 | 0.571 | 0.651 | 0.693 |
+| wheat_quality | 5 | 0.857 | 0.905 | 0.896 | 0.946 |
+| ctr23_airfoil_self_noise | 4 | 0.13 | 0.23 | 0.334 | 0.436 |
+| ames_housing | 4 | 0.469 | 0.774 | 0.319 | 0.338 |
+
+- **Mark not met: the lead of the new sets is not confirmed.** Normal noise changes the squared error by -.007 (gain; 80% -.034 to +.012), and by .000 without the two sets that move most. Better by more than .01 on 6 sets, worse on 4.
+- Absolute error is slightly worse with normal noise (-.009, 80% -.018 to -.001), below the amount of .01.
+- Two single causes, both known: ames_housing (.47 -> .77) turns on its one oversized house; airfoil (.13 -> .23) on normal noise falls to the first stage where no kept state is proven finite. Seen after the result, so they do not change the reading.
+- Together: a gain of .066 on 31 new sets, carried by a few large ones, and none on 19 older ones. The two results are not pooled into a verdict here, because the new groups were formed after the comparison and these were not.
+- The lognormal choice itself is stable: the refit chose it again in 84 of 84 folds.
