@@ -247,3 +247,8 @@ Rule B is in force: 80% interval of the improvement above 0 AND best estimate at
 - Side 2, normal noise true: 28 of 39 right with and without the choice; lognormal was chosen on 1 of 39. The choice costs nothing measurable there, but 39 sets are few.
 - The host slowed from 1.17 to 1.80 during the run, more than the 20% this project allows for a comparison between methods. Both arms come from the same fit, and the two halves of the run show the same harm (26.5 and 25.5 points), so the verdict stands. The normal-only arm had half the time.
 - A stress case: it says nothing about how often such noise occurs in real data, where the gain from the choice is not settled.
+
+## Near-tie note as a warning: confirmation on 841,000-841,623 (synthesis 6614895), recounted by the auditor: MARK MET
+Rule and near.py unchanged since before the seeds were given; the 148 announced laws, no other. It speaks on 35 of 59 equations that are not right (59%; 80% Wilson .51 to .67, tables resampled .48 to .70; asked >= .40) and on 9 of 87 right ones (10%; .07 to .15 both ways; asked <= .20). When it speaks, the equation is not right in 35 of 44 cases; when it is silent, it is right in 78 of 102. Four of the 9 right ones contain only exact copies of a column, where the line is correct as it stands.
+Checked: seeds, counts from the raw notes, "right" against the inputs planted (3 exceptions, all exact copies). Not rebuilt: the grades themselves, since the tables are not on this host.
+Limits: new laws in KNOWN tables; silence is no assurance (24 of 102 silent equations are not right); it names the missing term in only 6 of the 59, so it is a warning, not a pointer to the right equation.
