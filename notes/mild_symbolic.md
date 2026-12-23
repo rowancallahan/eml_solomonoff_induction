@@ -188,3 +188,11 @@ Claim, both needed, 80% intervals of posterior.py with its prior for own variant
 No harm: false symbolic terms per L set <= .05 and no more than +.02 against a331ec8; on M and N not more than +.10 per set; median time <= +20%.
 Size of the effect: the frequency grid alone gained .0026 in error and .35 points in right answers per set on 287 sets (100 fresh, 187 earlier ones without the two that motivated it). If the combination does no better, 500 sets pass the right-answer mark in about half of the cases, 1,000 in 86%.
 CONFLICT with the owner's rule: a mean gain of .003 to .0075 can never clear the minimum amount of .01, with any number of sets. Passing these marks therefore means "small gain, no harm", and the owner would have to accept that for a change that removes a special case; otherwise the combination cannot be adopted on family sets.
+
+## FINAL rival table, 810,000-810,099 (development; results/mild_table_final.txt, mild_small_terms_final.txt; rows: results/mild_arms_final.jsonl.gz)
+Ours = a331ec8. Rivals' rows: one host per shard (fetch_rows.sh), picks by mild_arms.py (the auditor's pysr_pick.py, operon_pick.py), size limit 30, `_big` 120. Linear packages: grid-linear cdff84e; `_x` inputs only, `_lib` with a library of curves and products; `_own` = the package's own shrunken or averaged fit, no equation, graded on error only. 95% intervals of posterior.py, flat prior, not corrected for 32 comparisons. Improvement = median of the posterior, so it can differ a little from the difference of the means.
+- Right equations: ours 68 of 100; next spike-and-slab x 53, susieR x 48. Ahead by the amount of every arm.
+- Error, all: ours .182. Level ("open") with Operon's declared pick .187, lasso one-SE x .204 and the own fits, among them the spike-and-slab library's .171, the lowest mean of all. Ahead of the other arms.
+- Purely linear sets: BEHIND spike-and-slab x (.131 against .162; own fit .112) and lasso x (one-SE .113, own .101) in error; right equations 41 v 42 for spike-and-slab.
+- Mostly linear with mild terms: BEHIND the spike-and-slab library's own fit (.178 v .224); Operon's declared pick (.182) open.
+- Notes: linear_only, our option, is not in the table; it kept every input in 2 of the 50 L sets (252 and 83 false terms).
