@@ -159,3 +159,7 @@ combined at 120 s minus the other at 120 s, MAE, [90% interval over datasets], a
 - SINDy, autofeat, SISSO++ and spike-and-slab have no time setting: one fit, failed if over the budget. SINDy's library leaves out columns that are zero everywhere, autofeat gets no input that is constant in training; without this they crash on 3 sets each. autofeat still fails on cpu_activity (infinite features).
 - gplearn has only the old run of 120 s wall time (`gplearn_unscaled`).
 - All 28 sets were used to develop v2, v2new and combined. The packages were not tuned on them.
+
+## Rebuilding every table
+`python grid_mae.py` (all suites, about 4 min on 4 cores; rows of other branches are fetched), then `python grid_mae.py table > notes/grid_mae_tables.md`. Pairs, appended to notes/grid_mae_pairs.md: `python grid_pairs.py A pysr pysr_pick operon operon_default bms gplearn sindy autofeat sissopp tabpfn` for A = `final1 final1_ic combined`, `final1_ic combined`, `combined v2new`. Real data: `real_grid.py pull`, `rows`, then `table`, `paired`, `paired v2new`, `paired final1`, `paired final1_ic`, `paired combined`, `causes final1`, `causes combined`, `causes v2new` into notes/real_mae_tables.md. core_poly: `core_grid.py` (CORE_DIR = checkout of core-poly).
+State at the end of this session: SINDy on poisson has 42 of 48 rows; gplearn on real data is the old unscaled run.
