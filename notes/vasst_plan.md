@@ -1,0 +1,32 @@
+# Direct comparison with VaSST (arXiv 2602.23561): plan and marks, committed before any fit
+**State: the VaSST arms are BLOCKED.** Attaching its public repository (github.com/Roy-SR-007/VaSST, commit 5111a6b) was refused by this session's permission check; the owner has to allow it. Everything below that rests on its code is marked (code) and is taken from the coordinator's message, not checked here.
+
+## Data (vasst_data.py), 180 sets
+| block | sets | what |
+|---|---|---|
+| paper | 90 | its six equations (two simulations, CL, CPE, FCE, FTC), noise sd 0, .1, .2, five seeds; 2,000 rows, 1,800 to train on; RAW inputs |
+| paper, grouped | 90 | the same rows with the inputs grouped as in its code (code) |
+| few | 40 | family sets with at most 12 inputs, the first 40 of 810,000-299 and 810,500-999 |
+| wide | 10 | the first 10 of the same with more inputs than rows |
+| laws | 40 | the first 40 of the 205 laws without sin / cos |
+- Only 7 of 810,000-099 have at most 12 inputs, so the range is wider than asked; 810,300-499 (final block) is left out, not even drawn.
+- The Feynman data are drawn here from the ranges of that database (every input 1 to 5, as I know them; to be compared with the published table), not its files. In the paper the permittivity is a constant; here it is an input, the harder and usual form.
+- Noise in CL: sd .1 and .2 against a law of sd .084, so the noise is larger than the signal. Reported per equation, not only pooled.
+- Errors are measured on 2,000 fresh points against the NOISELESS law, in range and in the next half range above it. The paper reports RMSE on the held-out 10% with noise; that is reported as well.
+
+## Methods
+1. ours, default settings, nothing tuned on these equations (a331ec8; again on the version that is kept).
+2. VaSST as in the paper: K = 3, D = 3, AdamW 5e-5, 2,000 steps, 8 samples, tau 1 to .5 in 1,500, its operators. Draws and ranking: the paper says 2,000 draws and least in-sample RMSE; the coordinator reads 5,000 draws and another score in the code (code). Both picks are reported.
+3. VaSST with our wall time: restarts or more draws until our time on the same set is used up.
+4. VaSST with 0 training steps, the same draws: what the variational part contributes.
+5. PySR, length pick, where stored rows exist.
+Its code unchanged. If it needs scaled inputs, both are run and its better one counts, stated. One process and one thread per fit, three at a time, same host for all.
+
+## Measures and marks
+Right equation (one grader for all: structure, constants refitted, so .0794 for .0796 is right), relative squared and absolute error in range and beyond, length (symbols of the printed equation), seconds.
+- **few, wide, laws:** data sets are independent: posterior of the difference, flat prior, 95% interval, amounts .01 and 3 points (rule for rivals). Each block on its own; with 40 sets only large differences can be shown.
+- **paper blocks:** only six laws, five seeds each: counts per equation and noise, NO interval over the 90 sets, no verdict from them alone.
+- Training against no training: a claim only if it shows on every one of at least three equations and five seeds.
+- Reported whatever comes out, also where VaSST is better. No statement about the paper's own claims before the code has been run here.
+
+**Expected, written before any fit:** ours right on sim1, CPE, FCE, FTC and on CL without noise; doubtful on CL with noise and on sim2 (narrow ranges: other forms may fit as well). VaSST with depth 3 can write all six; on wide sets three trees cannot hold more than a few terms, so it should be far behind there; that is a limit of its settings, not of its idea.
