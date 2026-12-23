@@ -11,3 +11,23 @@ A line also appears when the alternative scores HIGHER (the search missed it), a
 3. Reported without a mark: share of the fully right laws where it speaks (needless), with and without lines on exact copies only; seconds.
 
 **Expected**: mark 1 is near the ceiling. In the stored fits the right equation was within 3 nats in 19 of 49 wrong laws (and in 4 more the search had missed a better one), and 16 of 53 miss no term at all, only hold a wrong one, so nothing can be named there. A failure would therefore not say that the note is wrong, only that single exchanges cover too few errors.
+
+## Result (148 fits, 145 laws graded: 97 right, 48 not; results/near_ties)
+
+| measure | value | mark |
+|---|---|---|
+| names a missed true term, of the wrong laws | 13 of 48 = 27% (95% 17 to 41%) | one third: **NOT MET** |
+| lines per equation, median (mean, 90%, max) | 1 (.8, 2, 4) | at most 2: met |
+| speaks on fully right laws (needless) | 37 of 97 = 38%; 33% without lines on exact copies only | none |
+| seconds per note, median (90%, max) | .02 (.09, 1.4) | none |
+
+- 15 of the 48 wrong laws miss no term, they only hold a wrong one, so nothing can be named there. Of the 33 with a missed term 13 are named (39%). This is a description, not the mark.
+- Of the 64 lines in wrong laws most do not hold the truth: 14 of 63 missed terms are named, and a shown alternative is no more to be believed than the reported term.
+- The note speaks in 83% of the wrong and 38% of the right laws, so a line is some evidence that the equation is not settled. With odds up to 3 to 1 only: 28 of 48 wrong, 11 of 97 right, but then only 7 of 48 wrong laws are named (chosen after the result; it would need fresh laws).
+- In 2 laws (33, 34) an alternative scores higher than the reported equation, by up to 18 to 1: small search misses. The note does not change the answer.
+- The rows are right / wrong in the same laws as the stored a331ec8 fits: the combined candidate gains and loses none of the 145.
+
+**Course of the run.** It stopped after 31 laws on a fault in the wording (alternatives more than 1,000 to 1 better; the choice of lines was not touched) and I saw the grades of 30 of them then. After the first restart leftover fits disturbed the speed measurement; its 3 rows were dropped and run again. Speed factors of the counted rows 1.44 and 1.40.
+**Not covered**: the 8 laws of the two UCI tables.
+
+**Reading.** By the mark fixed beforehand the note is not useful enough to be recommended on the ground that it finds the true term. What it does show is which terms are unsettled.
