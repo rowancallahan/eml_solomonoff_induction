@@ -1,7 +1,7 @@
 """Grading of the family test; rules: notes/family_plan.md.
 strict: all true terms, nothing false, every coefficient within 10%.  right terms: every detectable true term is in the equation and nothing false; right variables: the same for the inputs; found / false: counted per data set.
 An equation is multiplied out into summands.  A summand is true if, after refitting its inner constants (limits: room), it is a combination of 1 and true terms; summands that contribute less than 1e-6 of the signal's sd are dust.
-usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; purely linear packages write their equation in x1.. too"""
+usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; a prediction pick has own = {mse_in, mse_ex} (relative to the variance of the noiseless law) instead of expr, is graded on error only and its arm ends in _own; purely linear packages write their equation in x1.. too"""
 import os, sys, json, collections, multiprocessing, numpy as np, sympy as sp, family as F; from scipy.optimize import least_squares
 LIMIT, TOL = 125., 1e-5
 def syms(p): return sp.symbols(f"x1:{p + 1}", real=True)
@@ -44,7 +44,11 @@ def errors(e, xs, D):
 def one(r):
     D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
     if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
+    if r.get("own"): return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, failed=False) | {k: min(1., float(r["own"][k])) for k in ("mse_in", "mse_ex")}  # prediction pick: errors only
     return o | grade(r["expr"], D) | dict(failed=False)
+def counts(a, V):
+    if a.endswith("_own"): return "| - | - | - | - | - |"
+    return f"| {sum(q['right'] for q in V)} | {sum(q['variables'] for q in V)} | {sum(q['strict'] for q in V)} | {sum(q['found'] for q in V)} of {sum(q['detectable'] for q in V)} | {np.mean([q['false'] for q in V]):.2f} |"
 def versus(Q, us):
     by = collections.defaultdict(dict); rng = np.random.default_rng(0)
     for q in Q: by[q["arm"]][q["seed"]] = q
@@ -55,7 +59,7 @@ def versus(Q, us):
             K = sorted(k for k in by[a] if part in ("all", by[a][k]["cell"])); assert set(by[a]) <= set(by[us]), (a, "not the same data sets"); c = []
             if not K: continue
             for m in ("mse_in", "mse_ex", "right"): d = np.array([float(by[us][k][m]) - float(by[a][k][m]) for k in K]); z = np.concatenate([(rng.choice([-1., 1.], (10_000, len(d))) @ d) for _ in range(10)]); c.append((d, (1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z))))
-            print(f"| {part} | {a} | {len(K)} | {c[0][0].mean():+.4f} | {c[0][1]:.2g} | {c[1][0].mean():+.4f} | {c[1][1]:.2g} | {(c[2][0] > 0).sum()} / {(c[2][0] < 0).sum()} | {c[2][1]:.2g} |")
+            print(f"| {part} | {a} | {len(K)} | {c[0][0].mean():+.4f} | {c[0][1]:.2g} | {c[1][0].mean():+.4f} | {c[1][1]:.2g} | {'- | -' if a.endswith('_own') else f'{(c[2][0] > 0).sum()} / {(c[2][0] < 0).sum()} | {c[2][1]:.2g}'} |")
 def test():
     out = collections.Counter(); rng = np.random.default_rng(0)
     for s in range(810_000, 810_060):
@@ -78,5 +82,5 @@ if __name__ == "__main__":
         with multiprocessing.Pool(4) as P: Q = P.map(one, R, chunksize=2)
         print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
         for n, f in (("all", lambda q: True), ("L", lambda q: q["cell"] == "L"), ("M", lambda q: q["cell"] == "M"), ("N", lambda q: q["cell"] == "N"), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
-            for a in dict.fromkeys(q["arm"] for q in Q): V = [q for q in Q if q["arm"] == a and f(q)]; print(f"| {n} | {a} | {len(V)} | {sum(q['right'] for q in V)} | {sum(q['variables'] for q in V)} | {sum(q['strict'] for q in V)} | {sum(q['found'] for q in V)} of {sum(q['detectable'] for q in V)} | {np.mean([q['false'] for q in V]):.2f} | {np.mean([q['mse_in'] for q in V]):.4f} | {np.mean([q['mse_ex'] for q in V]):.4f} | {sum(q['failed'] for q in V)} |") if V else None
+            for a in dict.fromkeys(q["arm"] for q in Q): V = [q for q in Q if q["arm"] == a and f(q)]; print(f"| {n} | {a} | {len(V)} {counts(a, V)} {np.mean([q['mse_in'] for q in V]):.4f} | {np.mean([q['mse_ex'] for q in V]):.4f} | {sum(q['failed'] for q in V)} |") if V else None
         if "--ours" in sys.argv: versus(Q, sys.argv[sys.argv.index("--ours") + 1])
