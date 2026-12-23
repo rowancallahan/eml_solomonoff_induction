@@ -40,3 +40,18 @@ Question: does a line warn that a term is not settled? One run on fresh laws, th
 For comparison, the old laws under this limit: 28 of 48 (80% 49 to 67%) and 11 of 97 (8 to 16%), median 0 lines; the limit was chosen on them, so they do not count.
 
 **Seeds** (from the auditor, after the text above was pushed): SEMI_BASE = 841,000. The auditor's remarks, added before the run: these are new laws in KNOWN tables, not new tables; four laws share a table, so the Wilson interval is somewhat too narrow: an 80% interval that resamples tables is given beside it, without a mark, and it is said if the mark passes by the Wilson interval only.
+
+## Result of the confirmation: MARK MET (148 fits, 146 laws graded: 87 right, 59 not; results/near_ties/near841.jsonl)
+
+| | speaks | 80% Wilson, laws (the mark) | 80%, tables resampled (described) | asked |
+|---|---|---|---|---|
+| laws not right | 35 of 59 = 59% | 51 to 67% | 48 to 69% | at least 40% |
+| fully right laws | 9 of 87 = 10% | 7 to 15% | 6 to 15% | at most 20% |
+
+It passes by both intervals. Lines per equation: median 0, 90% 1, max 5. Seconds: median .02, max 2.9. 4 of the 9 right laws with a line only have lines on exact copies of an input.
+- **New laws in KNOWN tables**: the 37 tables are those on which the limit was chosen. Nothing is shown about new tables, nor about the family or real y.
+- Where it speaks the equation was not right in 35 of 44 laws (80%); where it is silent it was right in 78 of 102 (76%). Silence is no confirmation: 24 of the 59 wrong equations carry no line.
+- It does NOT point to the truth: a shown alternative is a missed true term in 6 of 59 wrong laws (10%).
+- In 2 laws an exchange scores higher than the reported equation: 47 (cellulose, 1.1 nats) and 83 (ames_housing, 2.4 nats).
+- Laws 2 and 38 cannot be graded (a term constant on the grading rows). No restart, no change after the seeds were known; speed factor 1.38 before and 1.39 after.
+The topic is closed; whether the line goes into the output is the owner's decision.
