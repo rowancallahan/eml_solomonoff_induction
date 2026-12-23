@@ -45,6 +45,7 @@ def errors(e, xs, D):
 def one(r):
     D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
     if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
+    if r.get("own") and "file" in r["own"]: import family_block as FB; r = r | dict(own=FB.own_errors(D, os.path.join(r["dir"], r["own"]["file"]), r["seed"], r["arm"]))  # the errors are computed here, from the returned model
     if r.get("own"): return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, failed=False) | {k: min(1., float(r["own"][k])) for k in ("mse_in", "mse_ex")}  # prediction pick: errors only
     return o | grade(r["expr"], D) | dict(failed=False)
 def counts(a, V):
@@ -79,7 +80,7 @@ def test():
 if __name__ == "__main__":
     if sys.argv[1] == "test": test()
     if sys.argv[1] == "grade":
-        R = [json.loads(l) for f in sys.argv[2:] if f.endswith(".jsonl") for l in open(f)]; assert len({(r["arm"], r["seed"]) for r in R}) == len(R) and ("--test-block" in sys.argv) == any(r["seed"] in F.TEST for r in R)
+        R = [json.loads(l) | dict(dir=os.path.dirname(os.path.abspath(f))) for f in sys.argv[2:] if f.endswith(".jsonl") for l in open(f)]; assert len({(r["arm"], r["seed"]) for r in R}) == len(R) and ("--test-block" in sys.argv) == any(r["seed"] in F.TEST for r in R)
         with multiprocessing.Pool(4) as P: Q = P.map(one, R, chunksize=2)
         print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
         for n, f in (("all", lambda q: True), ("L", lambda q: q["cell"] == "L"), ("M", lambda q: q["cell"] == "M"), ("N", lambda q: q["cell"] == "N"), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):

@@ -98,6 +98,11 @@ Host speed drifted by 47% during this run, over the 20% limit. It matters only f
 Checked on every readable branch: no stored row and no script uses 800,000-849,999 or 870,000-899,999. The proposal was 1,000,000 and above; the audit's standing rule is no seed from 900,000 up, because the sealed holdouts are there and cannot be checked for a collision.
 The code refuses test seeds without `FROZEN=<hash>`. That is a lock against accidents, not against intent: nobody but the auditor draws them, and only after a hash is entered below.
 
+## Who sees what in a sealed test
+- After the freeze and the owner's word the auditor draws the block and hands out X and y only (`audit/family_block.py export`, 20 data sets per file, sha256 of every file committed). Nobody else draws test seeds, and no driver computes an error: it would need the truth.
+- Every driver, ours included, returns the equation as text; a prediction pick returns the whole fitted model as coefficients (or, for ours, as one equation). The auditor computes all errors.
+- Before the freeze every driver runs on exported files of development sets and must reproduce its earlier rows. Checked for the exchange itself: lasso on the library, 6 sets, the same errors as computed by the driver.
+
 ## Breadth block: outside the training recipe
 100 data sets, **seeds 830,000-830,099, sealed**, asked for by the owner through the coordinating session. Same goal (sparse linear, some with mild terms), but with inputs, noise, mild terms and effect sizes the development generator does not have. It answers one question: does a result hold only inside our recipe?
 - The definition was written on 23 December, before any method had run on the family's TEST. It is committed **encrypted**: `audit/family_b.py.enc`, sha256 of the plain text fb6c8e8738110e2aa5d7af5a2e8e8c06f4be0f0512f64414e919e56557376a78. Only the auditor and the owner can open it. Nobody working on the method is told more than the coordinator's message says, and there is no development twin. It is published with the result.
