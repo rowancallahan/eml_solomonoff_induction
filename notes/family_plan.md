@@ -76,6 +76,13 @@ Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild one
 Checked on every readable branch: no stored row and no script uses 800,000-849,999 or 870,000-899,999. The proposal was 1,000,000 and above; the audit's standing rule is no seed from 900,000 up, because the sealed holdouts are there and cannot be checked for a collision.
 The code refuses test seeds without `FROZEN=<hash>`. That is a lock against accidents, not against intent: nobody but the auditor draws them, and only after a hash is entered below.
 
+## Breadth block: outside the training recipe
+100 data sets, **seeds 830,000-830,099, sealed**, asked for by the owner through the coordinating session. Same goal (sparse linear, some with mild terms), but with inputs, noise, mild terms and effect sizes the development generator does not have. It answers one question: does a result hold only inside our recipe?
+- The definition was written on 23 December, before any method had run on the family's TEST. It is committed **encrypted**: `audit/family_b.py.enc`, sha256 of the plain text fb6c8e8738110e2aa5d7af5a2e8e8c06f4be0f0512f64414e919e56557376a78. Only the auditor and the owner can open it. Nobody working on the method is told more than the coordinator's message says, and there is no development twin. It is published with the result.
+- Known in advance: the shares of L, M and N, the ranges of p and N and the number of terms are those of the family, and a data set may have none or several of the changes. The auditor tested the generator on seeds 839,000-839,099 (true laws only, no method was run); these count for nothing.
+- Run once, with the same frozen version, rivals and settings as family TEST 1, graded by the same rules (`FAMILY=family_b family_grade.py`), reported separately as "outside the training recipe", never pooled with TEST 1.
+- **How it is read, fixed now:** main number mse_in against each rival, both picks, p < .05. A lead of TEST 1 that is not "ahead" here is reported as "inside our recipe only"; if we are behind here, that is said in the same sentence as the lead. A lead here without one in TEST 1 is no claim. With 100 data sets only medium or large differences can be shown.
+
 ## Rule for tests, and the running count
 - One block, one frozen version, one grading. Then the block is development data, and the next test takes 360 new seeds (family: 820,360 onwards; random laws: 880,360 onwards), entered here before the draw.
 - **Every test is entered here before it is drawn and reported whatever comes out.** Any claim names the count: "test k of n since 22 December". A version that passes after n tests is called better only with p < .05 / n.
@@ -90,4 +97,5 @@ Prepared, not run (they count from the day a version is entered above; the order
 |---|---|---|---|
 | family TEST 1 | 820,000-820,359 | 23 Dec | this file |
 | random laws TEST 1, side test | 880,000-880,359 | 23 Dec | this file |
+| breadth block, together with family TEST 1 | 830,000-830,099 | 23 Dec | this file |
 | real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |
