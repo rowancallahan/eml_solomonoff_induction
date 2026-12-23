@@ -378,3 +378,10 @@ Nothing is tuned on these results before the owner has seen them.
 |---|---|---|---|---|---|
 | 64 new | 20 | 26 | 16 | 70% | 20% |
 | 39 older | 23 | 29 | 15 | 54% | 10% |
+
+## Refit with normal noise only: plan, written before the run (real_normal.py)
+
+Only the folds of the 64 new sets where our fit chose lognormal, refitted with normal noise at the half budget each noise model gets now (.46 x 120 reference seconds), a331ec8. Nothing else is refitted, nothing tuned.
+- Mark: if normal noise has the lower SQUARED error by .01 or more on these sets (median over sets, 80% interval above 0), the choice of noise by evidence costs squared error, and which error the package serves is a decision for the owner. If not, the loss is in the equations.
+- Beside it, no mark: absolute error on the same folds; the share of the squared error that one row per fold makes, and whether that row is predicted too high.
+- The groups were formed after the comparison was seen, so the result is a lead. A change of the noise rule would need fresh sets. The stored rows come from other hosts than the refits.
