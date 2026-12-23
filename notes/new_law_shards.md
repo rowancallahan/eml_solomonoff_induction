@@ -43,3 +43,5 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Moved:** shard 48 drifted twice on trig-operon (1.21 -> 2.767 across the restart, 2.784 -> 2.163), goes to noise. trig-operon's script then went on to 58 about 02:11 UTC, about when the rule above was committed; that run is void by the rule (asked to stop).
 - Shard 63: first try on trig-pysr-b drifted (1.501 -> 2.355, +57%), repeated there. **Shard 51 goes from trig-pysr-b to v2-wide, same rule as for 54/58/64/68:** only v2-wide's run counts. Written 02:14 UTC, while trig-pysr-b was still on 63.
 - grid-mae's container restarted about 02:14 UTC during the second run of shard 71: the first 11 rows ran before, the other 14 after it at the stored factor (1.378).
+- Shard 71 counts (1.378 -> 1.314, -5%, restart in the middle). synthesis: first try of 53 drifted (-23%), repeated. Shard 0 counts on bms-a (+9%), 36 on noise (-10%).
+- **Shard 68 goes to grid-mae instead of synthesis** (synthesis has not started it; its automatic start is cancelled). Only grid-mae's run counts. Written 02:24 UTC, before the start.
