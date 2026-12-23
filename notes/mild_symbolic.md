@@ -131,4 +131,4 @@ marks: {'error': 'FAIL', 'right': 'pass', 'false': 'pass', 'near': 'pass'} -> FA
 - Our best / second / third state: .492 / .443 / .425 (not tested; sets where we are behind). Best of the three chosen with the truth: .379.
 
 ## Linear packages, 100 development sets (results/mild_table_linear.txt)
-Pure linear sets: BEHIND in squared error against spike-and-slab on x (.131 v .162, p .013; own fit .112, p .0003) and lasso on x (one-SE .113, p .003; own fit .101, p .007); level in right terms (41 v 42 of 50). All sets: ahead of every arm in right terms; in error no arm is significantly ahead, and nine are not separable from us.
+Pure linear sets: BEHIND in squared error against spike-and-slab on x (.131 v .162, p .013; own fit .112, p .0003) and lasso on x (one-SE .113, p .003; own fit .101, p .007); level in right terms (41 v 42 of 50). All sets: ahead of every arm in right terms; in error no arm is significantly ahead, and ten are not separable from us (eight own fits, both one-SE lassos). The message to the coordinator said seven own fits; susie50_lib_own (p .078) was left out.
