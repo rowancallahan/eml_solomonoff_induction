@@ -80,7 +80,7 @@ mean gain -0.042; at or above the amount needed on 0 of 6
 folds with a score higher by more than 3 nats: 8; error lower in 6, median change -0.006
 
 - **By the fixed reading: time does not help the package as it is.** 0 of 6 sets reach the needed gain. The first x 1 run gives the same verdict.
-- **airfoil is not a verdict about time but a fault of ours** (below). Without it, five sets: 0 of 5 reach the amount; closest is california, +.010 of .013 needed.
+- **airfoil is not a verdict about time but of the fall to the first stage when no kept state is proven finite** (below). Without it, five sets: 0 of 5 reach the amount; closest is california, +.010 of .013 needed.
 - protein, no2 and abalone stop by themselves after 250 to 500 s. protein and no2 give the same equations: there time is not the limit at all.
 - house_16H and california still gain score: 8 folds of the 30 rise by more than 3 nats, and the error falls in 6 of them (median -.006). california falls in all three such folds (-.004 to -.023). house_16H falls once (-.100) and rises twice (+.092, +.721); in fold 3 one held-out row (predicted 700,000, true 183,000, inside the training box) makes most of the rise, without it .56 -> .82. By the reading, house_16H is a question of prior or noise.
 
