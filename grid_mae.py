@@ -70,7 +70,7 @@ def rows():
             m = r["method"]
             if m == "pysr" and s in OLDS and "trig" not in b: m = "pysr_old"  # reruns with sin / cos: grid-trig-pysr-a / -b only
             if f.endswith(("_3dec.jsonl", "_bic.jsonl")): assert m in ("gplearn", "sissopp"), (f, m); m += "_old"  # rows replaced by reruns in progress
-            if m == "bms": k = dict(shift=not (r.get("fac_fixed") or (f, c, r["seed"]) in {("grid_bms_random.jsonl", "rand_rand", q) for q in (23, 31, 128)}))  # those rows already store gamma(z + 1)
+            if m == "bms": k = dict(shift=not (r.get("fac_fixed") or f.startswith("grid_bms_random") and c == "rand_rand" and r["seed"] in (23, 31, 128, 163)))  # those rows already store gamma(z + 1)
             f = f.replace("_nofront", "")  # the same runs, split over two files
             if m in ("pysr", "pysr_poisson") and r.get("front"): add(r, f, s, c, r["seed"], m + "_pick", "pick", None, front=r["front"], default=(r["expr"], r["exact"]))  # second pick on the same fit: pysr_pick.py
             if "bic_pick" in r: r = r | dict(expr_bic=r["bic_pick"]["expr"], exact_bic=r["bic_pick"]["exact"])  # wide
