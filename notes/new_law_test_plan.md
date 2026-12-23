@@ -47,6 +47,7 @@ The owner approved the final version, its freeze and one run on these 360 laws (
 
 - 02:14 UTC: 53 or more of 72 shards, all rows ok. Shards 54 and 64 (srbench), 58 and 68 (trig-operon) handed to faster hosts; only the new host's run counts (synthesis 91bed5b, 02:11; no file of these shards existed then). Full log of repeats, moves and restarts: branch synthesis, notes/new_law_shards.md.
 - 02:25 UTC: 58 of 72 shards, 1,450 rows, all ok. 68 runs on grid-mae, 51 on v2-wide, 48 moved to noise after two drifts. Shard 58: trig-operon may have started it about the minute its hand-over rule was committed; no result was known to anyone, bms-a's run counts, trig-operon's is void and kept.
+- 02:53 UTC: 70 of 72 shards count, 1,750 rows, all ok; 51 and 61 are running. Shard 51 exists twice. DECIDED at 02:54, both files unopened: noise's run counts (rule committed 02:39:41 on synthesis, 1726006, before trig-pysr-b's run was pushed at 02:51:46); trig-pysr-b's counts only if noise drifts twice. Void runs (51 trig-pysr-b, 58 trig-operon, 54 srbench, perhaps more) are kept and compared after the main grading as a side check.
 - The grader's container restarted at 02:11 UTC; truths file and generator's file match their published sha256.
 
 ## Laws
