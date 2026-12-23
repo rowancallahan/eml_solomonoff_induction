@@ -92,3 +92,10 @@ truth or its detectable part scores above map by > .5 nats (search):   seed cell
 - "No worse" as in the three-arm test: error in range at most 2% higher, right not down by more than 1; 48 laws with fresh seeds 764,048-764,095.
 - If one mark fails: stop, no second discount.
 - Run log: at 184 of 296 fits the host killed one fit (810145, new prior) for memory: 4 fits of up to 3.9 GB on 15 GB. Nothing was read. Only the missing fits run on, with 3 processes instead of 4, both arms alike.
+
+## Correction: search misses in the family are 4 of 100, not 2, and one costs a lot (subset_check.py)
+The first check compared our answer only with all true terms and with all detectable ones. With the best-scoring subset of the true terms (greedy, a lower bound): above our answer by > .5 nats in 810033 (+12.1), 810005 (+5.5), 810047 (+2.2), 810011 (+.7). On 810005 we return the empty equation (error 1.0); x355 + x224 + x193 + sin(c x224) has .195. The other three cost less than .003 each.
+So the earlier "search is not what costs error" holds for 99 of 100 sets, not for 810005. Best subset overall: error .1729 against ours .1818.
+
+## M sets against Operon (21 of 45, provisional): ours .289, Operon .196
+Four sets make more than the whole difference: 810051, 810005, 810023, 810075. We return the empty equation in three and one true and one false input in the fourth; Operon returns 3 to 5 terms, mostly true inputs. Except on 810005 its terms score below ours (-4.5 to -14.5 nats, false ones left out): price.
