@@ -55,3 +55,10 @@ Median time -2%.
 Weaker than on the development sets (+.025 in error, +5.0 points right). 95% interval includes 0; probability .76 that the gain exceeds .01.
 Looked at after grading, not a test: 156 of 200 sets have the same error, 35 are better, 9 worse. The whole net gain lies in the 52 sets with noise 1 (sum 3.72 of 3.68 over all sets); noise .3 +.66, noise .1 -.69, the latter mostly one set (810447, -.99). On the development sets noise 1 also carried most of it (4.22 of 5.48). By cell the gain is mostly linear data (L .155 -> .124, right 87 -> 91); M has 48 right in both arms; N .045 -> .054 on 10 sets.
 Not covered by this block: nearly linear laws (step 1: 65 -> 60 right, BEHIND). The dense block 840,000-840,099 has not been run.
+
+## Decision (relayed by the coordinator, 23 December about 23:25 UTC)
+The owner said yes to w = 1/2, adjustable, and to the combined candidate as defaults. The synthesis session builds them as branch main-next. Limits that go with it:
+- The final block tested w = 1/2 on a331ec8, not on the combined candidate. For that combination there is only step 1b (296 open development sets) and the argument above. The candidate itself missed one of its four marks (overlong answers 4, allowed 3).
+- Final block: error +.015, 80% [+.005, +.025], 95% [-.001, +.031]; right answers +1.7 points, open; the gain lies in the noisiest sets and mainly on purely linear data. Mostly linear data with mild terms: 48 of 90 right either way; hidden terms 105 -> 102 of 146.
+- Nearly linear laws get worse: 65 -> 60 of 96 right, extrapolation .047 -> .056 (development sets, both versions).
+- This session had recommended keeping the present default for the owner's main case; the decision is the owner's, since it is a stated belief.
