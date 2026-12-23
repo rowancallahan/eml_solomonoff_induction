@@ -71,7 +71,7 @@ def versions():  # equal to PIN, or the driver stops
     import importlib.metadata as M; V = {q: M.version(q) for q in PIN if q != "python"} | dict(python=sys.version.split()[0]); assert V == PIN, V
     f = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]; a, b = f(f"{ROOT}/new_law_env/julia_Manifest.toml"), f(f"{sys.prefix}/julia_env/Manifest.toml"); assert a == b, ("Julia packages differ from the pinned ones", a, b); return V | dict(julia_manifest=a)
 def run(block, shard, out):
-    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json"))["sets"])); k, n = map(int, shard.split("/")); S = S[k::n]; B = BLOCKS[os.path.basename(block).removesuffix(".npz")]; assert S and set(S) <= set(B); more = () if B[0] == 811_500 else (("pysr",),)
+    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json"))["sets"])); k, n = map(int, shard.split("/")); S = S[k::n]; B = BLOCKS[os.path.basename(block).removesuffix(".npz").rstrip("ab")]; assert S and set(S) <= set(B); more = () if B[0] == 811_500 else (("pysr",),)
     V, drv, blk = versions(), hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:16], hashlib.sha256(open(block, "rb").read()).hexdigest()[:16]
     with ThreadPool(4) as P:
         while True:
