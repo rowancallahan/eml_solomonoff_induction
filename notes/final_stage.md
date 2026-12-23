@@ -58,5 +58,20 @@ So the package may claim a "share among the equations found", not a probability.
 - Missing mass, SMC / Metropolis run: present .26 / .28; weak .01 / .01; exp top .57 / .63 (last try). Two different methods agree that much is missing.
 - Best equation, share of found -> exp(lp) / Z: present .54 -> .39; weak .77 -> .76; exp top .74 -> .32 (Metropolis: .27).
 
+**Cost and growth (unmarked; results/final_stage/smc_growth.py, .log; 60 rows, only x1 and x2 matter, 500 particles, 8 runs, all graphs)**
+
+| law | inputs | search: s, scored, ms each | SMC, one run: s, new graphs, ms each | spread of Z | particles for spread .2 | sum of the found / mean Z |
+|---|---|---|---|---|---|---|
+| ln(x1) + x2 | 2 | 2.4, 47, 51 | 36, 1795, 20 | .19 | 460 | .67 |
+| | 5 | 7.3, 98, 74 | 26, 1291, 20 | .08 | 80 | .82 |
+| | 10 | 11.1, 116, 96 | 30, 1775, 17 | .46 | 2,600 | .81 |
+| exp(x1 - x2^2) | 2 | 29.0, 512, 57 | 53, 2421, 22 | .33 | 1,300 | .97 |
+| | 5 | 45.3, 709, 64 | 52, 2530, 21 | .42 | 2,200 | 1.04 |
+| | 10 | 41.7, 1075, 39 | 40, 2349, 17 | .23 | 660 | **1.72** |
+
+- **The spread between runs does not warn.** The sum of the found can't exceed Z, yet it is 1.72 times the mean Z with 10 inputs (all found graphs but one of no weight are states for SMC too: checked). So Z was too low by a factor of at least 1.72 on average, while the spread was a harmless .23. The column "particles for spread .2" (500 x (spread / .2)^2) is therefore at best a lower bound; no growth law can be read from it.
+- One of the 8 runs with 10 inputs on the first law gave a Z lower by exp(-17), and still ended with search's best equation among its particles.
+- A usable check in one direction only: Z below the sum of the found proves a failed run; Z above it proves nothing.
+
 **Cost.** One step took 2.3 ms here with 2 inputs. 120 reference seconds are about 80,000 steps: M = 400, 40 temperatures, 5 steps. Family sets with hundreds of inputs will be slower per step; not measured.
 **Main risk.** With hundreds of inputs and 8 or more terms almost no prior particle is near the answer. Everything then depends on the moves at middle temperatures; if they are too few, Z comes out too LOW, and the missing mass too low or even negative, without a warning except the spread between runs. That is what mark B is for.
