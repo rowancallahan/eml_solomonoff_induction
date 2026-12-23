@@ -1,4 +1,4 @@
-"""Why does a longer run end with a lower score (airfoil)? The best scored states of a fit, which of them pass the finiteness proof, and the smallest value of every argument that must not reach 0. usage: python finite_loss.py f0 normal SECONDS"""
+"""Why does a longer run end with a lower score (airfoil)? The best scored states of a fit, which of them pass the finiteness proof, and the smallest value of every argument that must not reach 0. The box is searched at its corners and edges first: inner points alone miss poles that sit there. usage: python finite_loss.py f0 normal SECONDS"""
 import os, sys, time
 import real_cv as C, infer as G, model as M, numpy as np
 from scipy.stats import qmc; from scipy.optimize import minimize
@@ -18,9 +18,19 @@ def risky(e,th):  # arguments that must not reach 0, with their constants
         if e[0]=="div": out.append(("div",e[2],k[1]))
         return th2
     w(e,iter(th)); return out
-U=lo+(hi-lo)*qmc.Sobol(X.shape[1],seed=0).random_base2(14)
-for e,th in T[0].items():
-    if not M.finite(e,lo,hi,th,2000):
+import itertools
+p=X.shape[1]; assert p<=12; CO=np.array(list(itertools.product(*zip(lo,hi)))); ED=[]  # all corners; every edge at 2,001 points; then inner points, and descents from the lowest points of each kind
+for c in itertools.product((0,1),repeat=p-1):
+    for j in range(p): V=np.insert(np.where(c,np.delete(hi,j),np.delete(lo,j)),j,0.); W=np.tile(V,(2001,1)); W[:,j]=np.linspace(lo[j],hi[j],2001); ED.append(W)
+ED=np.concatenate(ED); IN=lo+(hi-lo)*qmc.Sobol(p,seed=0).random_base2(16)
+for r,s in enumerate(T[:3],1):
+    for e,th in s.items():
+        if M.finite(e,lo,hi,th,2000): continue
+        print("state",r,"%.1f"%s.lp,"not proven:",M.show(e)[:150]); print("   non-finite values of the term: corners",int((~np.isfinite(M.ev(e,CO,iter(th)))).sum()),"of",len(CO),"| edge points",int((~np.isfinite(M.ev(e,ED,iter(th)))).sum()),"| inner points",int((~np.isfinite(M.ev(e,IN,iter(th)))).sum()))
         for o,a,q in risky(e,th):
             if a[0]=="x": continue
-            f=lambda V: M.ev(a,np.atleast_2d(V),iter(q)); v=f(U); sg=np.sign(np.median(v)); best=min(minimize(lambda u: float(sg*f(u)[0]),U[i],bounds=list(zip(lo,hi)),method="L-BFGS-B").fun for i in np.argsort(sg*v)[:15]); print("  ",o,M.show(a)[:110],"smallest value on the box %.4g, typical %.4g"%(best,abs(np.median(v))))
+            f=lambda V: M.ev(a,np.atleast_2d(V),iter(q)); sg=np.sign(np.median(f(IN))); low=[]
+            for U in (CO,ED,IN):
+                v=sg*f(U); v=np.where(np.isfinite(v),v,-np.inf); i=np.argsort(v)[:15]; low+=[v[i[0]]]+[float(minimize(lambda u: float(sg*f(u)[0]),U[k],bounds=list(zip(lo,hi)),method="L-BFGS-B").fun) for k in i if np.isfinite(v[k])]
+                if not np.isfinite(v[i[0]]): break
+            print("     ",o,M.show(a)[:100],"smallest: corners %.4g, all %.4g; sign change (pole or log of <= 0):"%(low[0],np.nanmin(low)),bool(np.nanmin(low)<=0))

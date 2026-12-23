@@ -84,12 +84,15 @@ folds with a score higher by more than 3 nats: 8; error lower in 6, median chang
 - protein, no2 and abalone stop by themselves after 250 to 500 s. protein and no2 give the same equations: there time is not the limit at all.
 - house_16H and california still gain score: 8 folds of the 30 rise by more than 3 nats, and the error falls in 6 of them (median -.006). california falls in all three such folds (-.004 to -.023). house_16H falls once (-.100) and rises twice (+.092, +.721); in fold 3 one held-out row (predicted 700,000, true 183,000, inside the training box) makes most of the rise, without it .56 -> .82. By the reading, house_16H is a question of prior or noise.
 
-### The fault: good equations lost to a proof that is too weak (finite_loss.py; not changed, reported)
+### Good equations not proven finite (finite_loss.py; not changed, reported)
+
+**Corrected after a finding of search-additive: random points do not show that an equation is finite; the box is now searched at its corners and edges first, then by descent.**
 
 The answer may only be an equation proven finite on the box of the training inputs. The proof is interval arithmetic with a limit of 2,000 cells. Only the 30 best states of the peeling are kept and tested; if none passes, the answer falls back to the first stage.
 - airfoil fold 0, normal noise: best state -2,917.8 nats, 30 of 30 not proven; the answer is the first-stage equation, -3,475.8. Fold 3: -2,862.8 against -3,487.9. The lognormal side can hide this when it wins, so it also happens at x 1 (normal noise, folds 0 and 4).
-- The lost equations look finite: no failure on 65,536 points of the box; the smallest value found of the critical denominator in fold 0 is 67 (typical 8,047), of the logarithm's argument in fold 3 .089 (typical 12). That is a numerical minimum, not a proof. 50,000 cells do not prove them either (4 to 13 s per tree).
+- **Fold 4: the proof was RIGHT to reject.** In the best three states the denominator changes sign in the box (smallest value -2.4, -.9, -2.7), so there is a true pole; 65,536 inner points and all 32 corners show no failure.
+- **Folds 0 and 3: not proven, open.** No zero found on the corners, the edges (2,001 points each) or by descent from the lowest points: smallest denominator 67 (fold 0), smallest argument of the logarithm .10 (fold 3; .089 in another run). This is no proof that they are finite. 50,000 cells of the interval proof do not decide them.
 - In fold 0 the peeling had scored 1,644 states; one that passes the proof has -3,007.4, 468 nats better than the answer, but it is number 141. In fold 3 none of the first 564 passes.
-- Folds 1 and 4 show the same pattern in the stored rows and were not reproduced.
+- Fold 1 (x 4, normal noise) shows the same fall in the stored rows and was not reproduced; its reason is open.
 - How often in the 245 stored real fits: the complete fall is visible in at most 2 (kin8nm, folds 0 and 3, not checked). Not visible in the rows, so not counted: partial losses, and losses in the noise model that did not win.
-- Two possible repairs, neither made: keep the 30 best states that PASS the proof, not the 30 best; or a sharper proof (monotone parts, common inputs), which also repairs fold 3.
+- Two possible repairs, neither made: keep the 30 best states that PASS the proof, not the 30 best; or a sharper proof (monotone parts, common inputs), which could decide folds 0 and 3 either way. Neither would bring back the best states of fold 4, rightly.
