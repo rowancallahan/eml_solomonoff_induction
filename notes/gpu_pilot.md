@@ -51,3 +51,5 @@ Checks of the code (`check`): evidence of 962 constant-free forests equal to Mod
 - Arm 3 is dropped on the CPU rehearsal. Order on the GPU: check, arm 2, arm 1.
 - "Loses none in total" = finds at least as many of the 20 as arm 4.
 - Arm 4 runs on the CPU host of search-additive with the final 600 s, four laws at a time (four reference jobs at once take 18.7 s each, one alone 18.5 - 18.9 s, so no handicap), through diag/gpu_pilot_arm4.py, which calls one() of the unchanged pilot. Committed ungraded, before any GPU row is seen: results/gpu_pilot/arm4.jsonl.
+
+Arm 4 done (20 of 20 rows, ungraded, scores not read). **It does not use its time:** it stops by its own rule after a median of 70 s (18 of 20 laws under 250 s, longest 564 s). So "equal wall time" gives arms 1 and 2 up to ten times what arm 4 spends. Open question to the coordinator, before any GPU row: leave it (the CPU method as it is) or fill the rest with restarts from other seeds.
