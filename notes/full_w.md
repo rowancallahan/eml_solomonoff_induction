@@ -19,3 +19,5 @@ Whatever comes out is reported. Adoption is the owner's decision.
 
 **Search versions:** step 1 on a331ec8. CAND=2 = a331ec8 + notes/combined.patch (search-additive be9cfad8) + prior_w.patch, for step 2 if it wins its test. full_w.sh stops if the hash of infer.py + model.py differs.
 Check of CAND=2: with the present prior it gives the same 8 of 8 family answers as the unpatched combined candidate (log posterior equal to 13 digits). 2 of the 8 differ in the last digit only.
+
+**Step 1b (added 23 December, before any row of step 1 was seen; agreed by the coordinator):** the same two arms on the combined candidate, family 200 and the 96 nearly linear laws, 592 fits: `CAND=2 bash full_w.sh NAME K 4 near,dev`. Reason: the final block would otherwise be the first test of w = 1/2 with that search. The same two limits decide on step 2, read on the version that wins; if the combined candidate loses its test these rows are not used.
