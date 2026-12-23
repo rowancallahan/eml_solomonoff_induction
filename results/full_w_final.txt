@@ -1,0 +1,16 @@
+
+final: 200 sets
+| | now | w = 1/2 | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|
+| error | 0.1381 | 0.1197 | +0.015 | -0.001 to +0.031 | +0.005 to +0.025 | 0.76 | ahead, amount open |
+| extrapolation | 0.2718 | 0.2606 | +0.008 | -0.010 to +0.028 | -0.003 to +0.021 | 0.43 | open |
+| right | 142 | 146 | +1.7 | -1.9 to +5.4 | -0.6 to +4.1 | 0.24 | open |
+gained / lost right: 10 / 6; median time -2%
+hidden mild terms found 105 -> 102 of 146 | false symbolic per L set 0.040 -> 0.000, others 0.25 -> 0.18 | false linear per L set 0.00 -> 0.04
+  L: 100 sets, error 0.1547 -> 0.1237, right 87 -> 91
+  M: 90 sets, error 0.1300 -> 0.1226, right 48 -> 48
+  N: 10 sets, error 0.0447 -> 0.0537, right 7 -> 7
+  N < p: 90 sets, error 0.1733 -> 0.1539, right 62 -> 64
+  noise 1: 52 sets, error 0.4228 -> 0.3513, right 37 -> 38
+
+MARKS: {'one goal ahead (rule B)': 'pass', 'the other not behind': 'pass', 'hidden terms': 'pass', 'false symbolic on L': 'pass', 'time': 'pass'} -> ALL PASS | first mark in the strict form (lower end above the amount): FAIL

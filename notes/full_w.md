@@ -40,3 +40,18 @@ Law 764127 (true law scores higher, not found under w = 1/2) is missed by both v
 **Step 2, hosts (23 December, before the block is run):** three hosts instead of four, runner-8, -9, -10 with K = 0, 1, 2 of N = 3 (67, 67, 66 sets, together exactly 810,300-810,499), about 30 to 40 min, on the search version that wins its test: `FINAL=yes CAND=2 bash full_w.sh NAME K 3 final` (without CAND for a331ec8). The marks are unchanged. The report now refuses an incomplete final block, so it is graded once, with all 200 sets.
 
 **Step 2, version (23 December about 22:10 UTC, written before any row of the block was seen here):** the combined candidate missed one of its four marks (overlong answers 4, allowed 3; graded by the coordinator, not here). So by the rule above the block is run on a331ec8, without CAND, on runner-8, -9, -10. The block tests w = 1/2 on a331ec8 only. If the owner still takes the combined candidate, the evidence for w = 1/2 there is step 1b: on 296 open development sets the two versions agree on which answers are right in 295 sets under the present prior and in all 296 under w = 1/2. That is an argument for carrying the result over, not a sealed test of that combination. It also departs from the line above that the rows of step 1b "are not used" if the candidate loses: they do not enter the marks, only this argument.
+
+## Result of step 2: final block 810,300-810,499, a331ec8, graded once (results/full_w_final.txt; 200 sets, 400 fits, no failure)
+All five marks pass. The strict form of mark 1 (lower end above the amount) fails.
+| | now | w = 1/2 | improvement, 80% interval | 95% interval |
+|---|---|---|---|---|
+| error | .1381 | .1197 | +.015 [+.005, +.025] | [-.001, +.031] |
+| right | 142 | 146 | +1.7 points [-0.6, +4.1] (10 gained, 6 lost): open | [-1.9, +5.4] |
+| extrapolation | .2718 | .2606 | +.008 [-.003, +.021]: open | [-.010, +.028] |
+| hidden mild terms, of 146 | 105 | 102 | mark: at most 4 fewer | |
+| false symbolic per L set | .04 | .00 | mark: at most .05 | |
+| false linear per L set | .00 | .04 | no mark | |
+Median time -2%.
+Weaker than on the development sets (+.025 in error, +5.0 points right). 95% interval includes 0; probability .76 that the gain exceeds .01.
+Looked at after grading, not a test: 156 of 200 sets have the same error, 35 are better, 9 worse. The whole net gain lies in the 52 sets with noise 1 (sum 3.72 of 3.68 over all sets); noise .3 +.66, noise .1 -.69, the latter mostly one set (810447, -.99). On the development sets noise 1 also carried most of it (4.22 of 5.48). By cell the gain is mostly linear data (L .155 -> .124, right 87 -> 91); M has 48 right in both arms; N .045 -> .054 on 10 sets.
+Not covered by this block: nearly linear laws (step 1: 65 -> 60 right, BEHIND). The dense block 840,000-840,099 has not been run.
