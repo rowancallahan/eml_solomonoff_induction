@@ -1,0 +1,10 @@
+# dry run of the TEST 1 drivers on development sets 810,000-810,019.  block  shard  job  host
+dev_00 0/4 sym synthesis
+dev_00 1/4 sym synthesis
+dev_00 2/4 sym synthesis
+dev_00 3/4 sym synthesis
+dev_00 0/4 lin synthesis
+dev_00 1/4 lin synthesis
+dev_00 2/4 lin synthesis
+dev_00 3/4 lin synthesis
+END
