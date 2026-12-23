@@ -227,3 +227,55 @@ Rule for the two examples: the first law in seed order of each type within 3 nat
 > x3 can be exchanged for x2 (correlation .999): the equation with x2 instead is 6.5 times less likely, too little to decide. The data support "x2 or x3", not x3.
 
 In both cases the second graph is the planted one, which a real report would not know; it would list the best graphs found within a fixed number of nats.
+
+## Result: columns permuted one by one (156 fits, none failed; same 153 laws)
+
+| measure | laws | real | permuted | change, median | 80% | 95% |
+|---|---|---|---|---|---|---|
+| all right | 153 | 0.654 | 0.797 | +0.146 | +0.103 to +0.194 | +0.081 to +0.222 |
+| all right, wide tables | 46 | 0.478 | 0.739 | +0.268 | +0.176 to +0.369 | +0.135 to +0.424 |
+| all right, other tables | 107 | 0.729 | 0.822 | +0.092 | +0.050 to +0.137 | +0.028 to +0.164 |
+| share missed, terms detectable in both | 138 | 0.127 | 0.063 | -0.093 | -0.147 to -0.060 | -0.184 to -0.047 |
+| wrong terms per law | 153 | 0.464 | 0.209 | -0.257 | -0.356 to -0.177 | -0.419 to -0.141 |
+
+terms detectable in both: 462; missed with real columns 67, permuted 33
+laws right in: both 97 real only 3 permuted only 25 neither 28
+
+- **Mark met: correlation matters.** Right laws 65% -> 80% (median over tables +14.6 of 100, 80% +10.3 to +19.4). Of the 35 of 100 laws that are not right with real columns about 15 disappear, 20 stay, although more terms had to be found (556 against 475).
+- Among the terms detectable in both versions 67 are missed with real columns, 33 with permuted ones; wrong terms per law fall from .46 to .21.
+- The gain is larger on wide tables (48% -> 74%) than on the others (73% -> 82%).
+- What stays (31 laws): 2 search; 29 evidence. No stand-in and no foreign input is left: every wrong term is another FORM of an input that belongs to the law, either in place of a missed term or beside the found ones. Curved terms stay hard: 17 of 50 missed (square, cube, ratio, log, sin, cos), linear ones 18 of 451.
+- This run was on another host than the normal arm, both at 120 reference seconds (host factor 1.70 before, 1.83 after).
+
+### Causes with permuted columns
+
+154 laws, 31 not right: {'model': 28, 'tie': 1, 'search': 2} | score gap of the right ones: [0. 0. 0.]
+search nats, quartiles [ 5.5  8.9 12.2 15.6 19. ]
+model nats, quartiles [-21.7  -8.2  -3.6  -2.9  -0.6]
+
+| kind | detectable | missed | missed in search laws | in model laws | median largest correlation of its inputs: missed | found |
+|---|---|---|---|---|---|---|
+| lin | 451 | 18 (4%) | 2 | 15 | 0.19 | 0.10 |
+| inter | 47 | 4 (9%) | 0 | 4 | 0.10 | 0.11 |
+| square | 15 | 4 (27%) | 0 | 4 | 0.07 | 0.05 |
+| cube | 1 | 1 (100%) | 0 | 1 | 0.06 | nan |
+| ratio | 6 | 3 (50%) | 1 | 2 | 0.07 | 0.05 |
+| log | 10 | 4 (40%) | 0 | 4 | 0.07 | 0.11 |
+| sin | 10 | 2 (20%) | 0 | 2 | 0.30 | 0.07 |
+| cos | 8 | 3 (38%) | 0 | 2 | 0.50 | 0.04 |
+
+| largest correlation of the term's inputs with another input | detectable | missed |
+|---|---|---|
+| 0 to 0.5 | 541 | 7% |
+| 0.5 to 0.8 | 7 | 43% |
+
+| missed terms | search | tie | model | median t |
+|---|---|---|---|---|
+| nothing, t < 10 | 1 | 0 | 9 | 5.1 |
+| nothing, t >= 10 | 0 | 2 | 6 | 28.2 |
+| same inputs, other form | 2 | 0 | 19 | 9.0 |
+
+| wrong added terms | search | tie | model |
+|---|---|---|---|
+| extra form of a found input | 0 | 0 | 15 |
+| for a missed term: same input | 1 | 0 | 16 |
