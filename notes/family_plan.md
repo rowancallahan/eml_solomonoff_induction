@@ -151,6 +151,7 @@ Rows and table by mild-symbolic (7da3032c, results/mild_table_final.txt). The au
 | semi-synthetic, development | 842,000-842,623 | open: `SEMI_BASE=842000` (semi_real.py on real-data); 156 laws x 4 noise arms |
 | semi-synthetic, sealed | 847,000-847,623 | reserved, use not planned yet |
 | lognormal noise, development | 843,000-843,199 | open, for real-data's check of what fitting normal noise only costs; no sealed partner |
+| inner seeds of the lognormal block (family.draw inside family_logn.py) | 844,000-844,499 | reserved for it |
 | random laws, development | 870,000-870,999 | open: `audit/new_laws_blocks.py dev` |
 | random laws, TEST 1 | 880,000-880,359 | sealed; side test, target: close to PySR and Operon in error |
 
@@ -228,3 +229,8 @@ No open block has multiplicative noise: family.py, family_dense.py and new_laws.
 - "Detectable" is computed for the true model: weighted by 1/f in half A, on the log scale in half B.
 - The other side belongs in the same table: sets with y > 0 and truly normal noise (from 810,000-811,999, by meta and y only), where the choice can only cost.
 - A limit for harm is written down before the first counted fit. Sets drawn here are a stress case: their share in real data is not known from them.
+
+**Generator read (real-data ea6a220d, 23 December, before any counted fit): two changes required.**
+1. Inner seeds were 10^9 + i. Nobody uses seeds from 900,000 up (sealed holdouts, collisions cannot be checked): now 844,000 + (seed - 843,000) // 2.
+2. The mark on squared error against the mean compared the lognormal answer AS PRINTED, which is a median. The true median itself has an error of .047 against the mean, averaged over the 200 sets (.0001, .0004, .017, .164 at s = .05, .1, .2, .4), five times the limit for harm: the target would decide. So the lognormal answer is multiplied by exp(v / 2), v = its own residual variance of log y on the training data, before it is compared with the mean. The auditor's condition "as printed" was wrong for this mark; as printed stays in the table beside it.
+Right terms are also shown for the sets with at least one detectable term (164 of the 200 in the first draw).
