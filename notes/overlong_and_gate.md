@@ -198,3 +198,22 @@ All states a fit had scored, against the reported one.
 | 100 family (810,000-099) | 0 | 0 | .181 -> .181 |
 
 So the fault is rare on this kind of data (1 of 128) but large when it strikes; it needs a fit that ends at the deadline or finds many states with poles.
+
+## Combined candidate (WORK IN PROGRESS, not frozen, no fresh data): notes/combined.patch on a331ec8
+Round 2 (2afce91) + cheapest_tree.patch of branch synthesis (a class of equal functions is represented by its cheapest tree) + two pieces of waste removed from the scan. `EML_OFF=scan,keep,cheap` switches parts off, for the attribution only. infer.py cab4aa5ecc41b9ca, model.py afae3c7d00f2d774.
+Arms in the rows: A = a331ec8, R = 2afce91, C = combined, D = C without cheap, E = without scan, G = without keep. combined_dev.jsonl and combined_switches.jsonl were run BEFORE the waste was removed, combined_family.jsonl after it.
+
+| data | right | same answer | time (median) |
+|---|---|---|---|
+| 88 known laws, R -> C | 52 -> 54 (850151, 850256 gained, none lost) | 80 | 95.0 -> 98.6 s |
+| 20 linreg sets N = 50, R -> C | 12 -> 12 | 20 | 8.9 -> 8.8 s |
+| 100 family sets, A -> C (waste removed) | false symbolic terms 2 -> 2, error in range .1818 -> .1814 | 97 | 7.2 -> 9.3 s, typical set +17% (+.9 s), sum +3% |
+
+- **The scan costs time on mostly linear data and changes nothing there:** 49 family sets, median 12.0 s with all parts, 5.5 s without the scan, 11.7 s without keep, a331ec8 8.6 s; all answers equal. No gate for it (decision of the coordinator: a hidden sine is worth more than seconds).
+- **Waste removed, answers unchanged (100 of 100 family sets):** the second peel of a fit repeated the same scan (now kept in m.waved); each pair of features was computed twice and half of it masked. Typical set +30% -> +17%.
+- cheap adds .6 - 2.1 s per fit, only with up to 4 inputs. One family answer (810053) scores 2.2 nats lower with it, same error.
+
+## Pair start for the regression: tested by count, DROPPED (diag/pair_count.py, results/diag/pair_count.jsonl)
+Occasion: y = x1 x2 x3 (1/x5 - 1/x4) (N = 1,800, noise .1), missed because one lucky column, ln(x4/x5), beats either half of the right pair. The best pair as a start finds it in the first pilot (-2618 against -2712).
+Count on the 360 known laws, first pilots, all pairs of columns: the best pair beats the regression by 3 nats or more in 7,789 of 452,710 solves (1.7%). Of 139 laws answered wrongly it gives the right equation in 3 where the pilots do not, and beats the reported equation in 1 (850050, by 3 nats). Of 221 answered rightly it is earlier in 4. Cost: as much as the regressions themselves, +48% on the pilots.
+The kind it would help: a product times a difference of two inverses (gravity law); hardly present in the 360.
