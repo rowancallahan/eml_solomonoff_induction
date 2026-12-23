@@ -97,3 +97,7 @@ Same computation as dense3.patch, only the text differs: the lower shares of the
 Why not "predict better": Among the sets where the dense state leads, it has the smaller error against the true law in 40 of 61 sparse and 71 of 75 dense sets (log scale), 32 of 52 and 71 of 76 (normal scale); with both blocks weighed 1 : 1 that is 86% and 85%. Above 10 nats: 18 of 22, 48 of 50; 12 of 17, 47 of 49. True as a tendency only, weakest where a short law is true; so the line claims what is computed.
 
 `patches/dense_exp.py` now runs three fits side by side and stops at once when a worker is killed (tested), instead of waiting for ever; the rows are counted at the end.
+
+## TabPFN on the first 100 sets of the sparse family (`results/tabpfn_dev.{npz,jsonl}`, for the auditor's grader)
+
+60 of the 100 sets 810,000-810,099: only those with fewer than 200 inputs (a cut for time, made before the fits; the other 40 are not failures and must be left out for every method compared). Predictions only, no errors computed here. 60 of 60 ok. **36 of 60 took longer than 120 reference seconds (up to 622; field `late`)**: TabPFN is not at equal time there. Factors 1.80 (41 sets), 1.95 (12), 1.97 (7), in three starts, once 1.14 after the last fits: the seconds are rough.
