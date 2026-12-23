@@ -28,3 +28,5 @@ The same 30 folds with 1 and 4 times the budget, both on one host (`TIMES=1|4`, 
 - Neither score nor error moves: the search has found what the prior likes; what is missing is priced out.
 - What the time buys: number of terms, and of terms with 2 or more inputs, with x 1 and x 4.
 - No verdict on real data in general: six sets, chosen because we lose on them. One seed.
+
+Change of plan, written before any row of the time test was read here: the host's measured speed factor moved from 1.26 (x 1) to 1.98 (x 4), so the raw budgets differ by 6.3, not 4. The x 4 run goes on; x 1 is repeated after it with the factor held at that of x 4 (x1b), raw ratio exactly 4. The reading above applies to x1b against x 4. The first x 1 run is reported beside it. The number of scored graphs (n_scored) in each pair shows how much more search was really done.
