@@ -30,3 +30,9 @@ t, w and c all lower the price of a linear term, so a ridge of equally good sett
 **Final block, once:** the chosen setting against the start point on 810,300-810,499 (200 sets, not looked at by anyone in this project as far as I know). Verdict by posterior.py, 80% interval, tau as for own variants: adoptable if the interval lies above the minimum amount for at least one goal and the other goal is not BEHIND. Reported whatever comes out. Adoption is the owner's decision, since it is a prior.
 
 **To be reported:** number of points, all full points with cheap value beside them, the surrogate at the present point, the four one-dimensional profiles, and L / M / N separately.
+
+## Approved by the auditor (23 December, 06:40 UTC) with conditions; amendments, before any new point
+1. A, the start point's commit and the sha256 of opt_prior.py are committed before the first cheap point, not only before the full runs.
+2. Each full point: start point and setting on the same host, set by set in turn. This doubles the cost of a single point, so full points come in up to 3 rounds of 2 settings, all three arms in turn; the second setting of a round is chosen with the first one's value set to its posterior mean. Still at most 6.
+3. Reported beside the objective, not part of it: squared error on the L sets of the final block; the chosen setting once on the dense development block 840,000-840,099 (grid-audit 9d3523c).
+Final block 810,300-810,499 confirmed as unused by the auditor.
