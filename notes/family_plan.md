@@ -1,6 +1,6 @@
 # Family test: sparse linear regression, some with a few mild terms
 Defined 23 December, before any run, by the auditor, without opening our prior, search or proposals (known from the audit: our factor screen proposes "power times library function" and was tuned on laws with an added linear term; our version has a linear-only option).
-The owner's order: mainly pure sparse linear, then linear plus a few interactions, low-degree polynomials, ratios and the like; nested formulas matter little. `audit/family.py`, sha256 077d807179da7463.
+The owner's order: mainly pure sparse linear, then linear plus a few interactions, low-degree polynomials, ratios and the like; nested formulas matter little. `audit/family.py`, sha256 077d807179da7463. Since 23 December, 08:00 UTC, sha256 1eaa588adf78919b: only the range of open seeds grew from 810,999 to 811,999; 151 old data sets are identical, bit for bit.
 
 **Definition fixed on 23 December: according to the coordinating session the owner has seen the mix and agrees. TEST 1 is drawn only after a version is frozen and the owner says go.**
 
@@ -127,6 +127,7 @@ Host speed drifted by 47% during this run, over the 20% limit. It matters only f
 | block | seeds | use |
 |---|---|---|
 | family, development | 810,000-810,999 | open to everybody: `family.draw(seed)` |
+| family, development, second thousand | 811,000-811,999 | open since 23 December, 08:00 UTC; 811,000-811,499 reserved for the test of a combined search candidate (mild-symbolic) |
 | family, TEST 1 | 820,000-820,359 | sealed |
 | random laws, development | 870,000-870,999 | open: `audit/new_laws_blocks.py dev` |
 | random laws, TEST 1 | 880,000-880,359 | sealed; side test, target: close to PySR and Operon in error |

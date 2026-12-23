@@ -2,7 +2,7 @@
 y = c + sum of linear terms b x_j + sum of mild terms b m(x) + noise; nothing nested.  usage: family.py examples | stats | save TEST_FILE (needs FROZEN=hash of the frozen version)
 draw(seed) -> X, y, Xt, ft (same distribution), Xe, fe (extrapolation), truth (text, inputs x1..), meta.  Every draw stands alone: any subset of seeds can be drawn."""
 import os, sys, json, hashlib, collections, numpy as np
-DEV, TEST, SALT = range(810_000, 811_000), range(820_000, 820_360), 20261223
+DEV, TEST, SALT = range(810_000, 812_000), range(820_000, 820_360), 20261223
 CELL = "LM" * 9 + "LN"  # by seed mod 20: 10 L = linear only, 9 M = linear + 1-3 mild terms, 1 N = 1-3 mild terms only
 KINDS, SHARE = ("inter", "square", "cube", "ratio", "log", "sin", "cos"), (.35, .15, .05, .15, .15, .075, .075)
 F = dict(inter=lambda a, b, w: a * b, square=lambda a, w: a ** 2, cube=lambda a, w: a ** 3, ratio=lambda a, b, w: a / b, log=lambda a, w: np.log(a), sin=lambda a, w: np.sin(w * a), cos=lambda a, w: np.cos(w * a), lin=lambda a, w: a)
