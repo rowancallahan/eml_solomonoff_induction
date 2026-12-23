@@ -344,12 +344,9 @@ class Peel:
         x = s.V @ (H * H1).T; ff = (H1 * H1).sum(1); fr = H1 @ r; det = d * ff - x * x; g0 = np.where(d > 1e-7 * q, a * a / d, 0); g1 = np.where(det > 1e-7 * q * ff, (a * a * ff - 2 * a * x * fr + d * fr * fr) / det, 0)
         return np.nan_to_num(np.minimum(s.cost(R - g0) + s.L, s.cost(R - g1) + 2 * s.L + 6 * LN2) + LN2 * s.pr[:, None], nan=INF).min(0) + s.fc
     def solve(s, t, sw, F, Q, kmax=6, near=None):  # best subset of {F, F phi_j} given the rest: adds, then swaps -> [(index, b)]; near = such a subset: -> [(extra cost, the subset with one term swapped)], the 2 best swaps per term
-        if "buf" not in s.__dict__: s.buf = np.empty((2, 1 + len(s.V), s.n))  # the candidate matrix and one scratch of its size, kept between calls
-        A, B = s.buf; A[0] = F; np.copyto(A[1:], s.V) if (F == 1).all() else np.multiply(s.V, F, out=A[1:]); q = Q.shape[1] > 0  # (passes that multiply by 1 or subtract 0 are left out: the same numbers)
-        if not (sw == 1).all(): A *= sw
-        r = t * sw; n0 = np.multiply(A, A, out=B).sum(1); big = ~(n0 < 1e200); A[big], n0[big] = 0, 0
-        if q: A -= np.matmul(A @ Q, Q.T, out=B); r = r - Q @ (Q.T @ r)
-        n2, c, R = np.multiply(A, A, out=B).sum(1) if q else n0, A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low, memo = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R, {}
+        A = np.empty((1 + len(s.V), s.n)); A[0] = F; np.multiply(s.V, F, out=A[1:]); A *= sw; r = t * sw; n0 = (A * A).sum(1); big = ~(n0 < 1e200); A[big], n0[big] = 0, 0; q = Q.shape[1] > 0  # (nothing to project out: the same numbers without the two passes)
+        if q: A -= (A @ Q) @ Q.T; r = r - Q @ (Q.T @ r)
+        n2, c, R = (A * A).sum(1) if q else n0, A @ r, r @ r; pen = LN2 * np.r_[6., s.pr] + s.L; ok = n2 > 1e-7 * n0; G, S, top, best, low, memo = {}, [], [], s.cost(R, 1e-9 * R), 1e-9 * R, {}
         def add(S):  # cost of S + the best i (kept per ordered S: the swaps ask for the same sets again)
             if (k := tuple(S)) not in memo: memo[k] = add1(S)
             return memo[k]
