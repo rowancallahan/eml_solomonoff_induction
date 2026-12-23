@@ -2,7 +2,7 @@
 usage, in the grid-linear checkout (numpy 2.5.5): export BLOCK OUT (X and y only, with hashes) | dry OUT (old fair_term data in the same format) | grade BLOCK ROWS.jsonl.. | read DRY ROWS.jsonl.. (dry run: every arm's equation is read and checked) | test (debug block's truths, no method)
 A row: seed, method (ours pysr operon bms sissopp), status, secs (reference seconds, search + report, without start-up), host, shard, host_factor, host_factor_after, code, expr (inputs x1.., full precision; pysr and operon: the package's own default pick) mse_train (training error of the package's OWN prediction), and for pysr, operon: front (expr + complexity, loss | length, mse)"""
 import os, sys; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
-import json, hashlib, collections, multiprocessing, numpy as np, sympy as sp, new_laws as NL, leads as L
+import re, json, hashlib, collections, multiprocessing, numpy as np, sympy as sp, mpmath as mp, new_laws as NL, leads as L
 METHODS = ("ours", "pysr", "operon", "bms", "sissopp"); ARMS = ("ours", "pysr", "pysr_pick", "operon_default", "operon", "bms", "sissopp"); LIMIT = 125.; FLIPS = 100_000
 sha = lambda *a: hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in a)).hexdigest()
 def write(out, D):  # D: seed -> X, y; no truth and no test target goes into this file
@@ -13,7 +13,10 @@ def expr(m, r, X, y):  # the arm's equation
     if m in ("ours", "bms", "sissopp", "pysr"): return r["expr"]
     if m == "pysr_pick": import pysr_pick as PP; return r["front"][PP.pick(X, y, r["front"])]["expr"]
     import operon_pick as OP; i = OP.pick(X, y, r["front"], sd=1. if m == "operon_default" else None)["mdl"]; return r["front"][i]["expr"]
-def parse(x, m, xs): return sp.sympify(x.replace("^", "**"), locals={v.name: v for v in xs} | {v.name.upper(): v for v in xs} | dict(square=lambda a: a ** 2))
+def parse(x, m, xs):  # a decimal beyond the double range (|exponent| > 308) is read in floating point; as an exact fraction sympy never finishes
+    big = {}
+    def far(g): big[q := f"far{len(big)}"] = sp.Float(mp.mpf(g[1]) * mp.mpf(10) ** int(g[2])); return q
+    x = re.sub(r"(?<![\w.])(\d+\.?\d*)[eE]([-+]?\d{3,})", lambda g: far(g) if abs(int(g[2])) > 308 else g[0], x.replace("^", "**")); return sp.sympify(x, locals={v.name: v for v in xs} | {v.name.upper(): v for v in xs} | dict(square=lambda a: a ** 2) | big)
 def reproduces(r, D):  # the printed equation gives the package's own training error; Float32 packages: 1%
     xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", positive=True); y = D["y"]
     with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify(xs, parse(r["expr"], r["method"], xs), ["numpy", "scipy"])(*D["X"].T)), y.shape); return bool(np.isrealobj(v) and abs(np.mean((v - y) ** 2) - r["mse_train"]) < .01 * r["mse_train"] + 1e-9 * y.var())
