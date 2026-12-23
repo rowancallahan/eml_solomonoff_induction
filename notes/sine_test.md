@@ -87,3 +87,16 @@ Files: results/sine240_*, all rows in results/sine_rows/rows.tar.gz.
 | 870336 | 368 | 243 | 125 | 186 |
 
 **Search, not prior, in all four:** the model prefers the true equation by 42 to 531 nats and did not find it. The prior already charges the long ones 47 to 107 nats, the truths 21 to 30. Shortening by terms gives nothing within 10 nats on two of the four. Limit: only versions with terms dropped one by one were tried; what the search itself had seen was not stored.
+
+## Decision of the owner (23 December, 23:26 UTC): ADOPTED AS AN EXCEPTION
+Asked by the coordinating session "Can I make both the new version and the 50% prior our defaults?", with the missed limit and the weak points named; answer typed by the owner: "Sure you can make those our defaults". Read by the auditor in that chat.
+
+1. **The candidate of this test becomes the default although it did NOT pass.** Exception to the written rule: mark 3 missed (4 overlong equations, 3 allowed), at the third look at this step. The result above stays "not passed"; the marks are unchanged, and this is no precedent for later tests.
+2. **w = 1/2, the 50% prior on plain linear terms, becomes the default, adjustable.** It passed its five marks (`notes/w_final_check.md`).
+
+Reservations of the auditor, to be repeated wherever the version is described:
+- Candidate: the gain in error rests on few laws (without the two largest .0075, under the amount), and all of the gain is on laws with sin or cos.
+- w = 1/2: the gain in error rests on few sets (without the three largest the 80% interval includes 0); right answers open; **nearly linear laws get worse, 65 -> 60 right of 96.**
+- The two together have had no final test, only open development data (step 1b, 296 sets).
+
+Not covered by this yes: merging into graph-v2, a freeze, any sealed test, "many small effects", the near-tie note.
