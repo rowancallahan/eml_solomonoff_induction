@@ -128,3 +128,7 @@ So the reading written down beforehand as possible applies: a stated belief does
 
 ## The 155 laws with sin / cos over w (results/curve_w_trig.txt; cheap values)
 No effect worth the name: 67 right now, 67 at .02 and .05, 68 from 1/4 to .95; error .0511 at 1/2 as now, extrapolation .314 against .320. No loss at 1/2. The misses there are not a matter of w: the saved states come from a search that seldom proposes the truth (second-knob report: how often it is among them).
+
+### Second knob on the laws with sin / cos (results/second_knob_trig.txt)
+The truth is among the best 400 saved states in 81 of 155 laws; 67 of these are right now. So of the 88 misses 74 have no truth in the list (search, or a state scored too low to be kept) and 14 lose on the score. No prior ranked over these states can repair the 74.
+On the 81: s does not matter (-.6 points). d, chosen on one half and measured on the other: +1.2 points at w now, +2.7 at w = 1/2; below the 3 points fixed beforehand, so it does not matter by the rule, though sin / cos 2 bits cheaper gives the most right ones (69 against 67; 71 against 68). On the nearly linear laws the same step costs 5 right laws of 66. No second knob.

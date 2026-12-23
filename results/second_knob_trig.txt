@@ -1,0 +1,20 @@
+74 of 155 laws: the truth is not among the best 400 saved states (checked where the error is below .01); left out
+
+trig, w = 0.115, 81 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0003 | 0.0002 | 0.0002 | 0.0002 |
+| right | 67 | 67 | 68 | 66 | 65 | 69 | 68 | 66 | 65 |
+| mild found | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+s, all operator prices: gain on the other half: error -0.0000, right answers -0.6 points -> does not matter
+d, sin and cos: gain on the other half: error -0.0001, right answers +1.2 points -> does not matter
+74 of 155 laws: the truth is not among the best 400 saved states (checked where the error is below .01); left out
+
+trig, w = 0.5, 81 sets
+| | s 1, d +0 | s 0.5, d +0 | s 0.7, d +0 | s 1.4, d +0 | s 2, d +0 | s 1, d -2 | s 1, d -1 | s 1, d +1 | s 1, d +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| error | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 | 0.0002 |
+| right | 68 | 68 | 69 | 68 | 66 | 71 | 69 | 67 | 67 |
+| mild found | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+s, all operator prices: gain on the other half: error -0.0000, right answers -0.6 points -> does not matter
+d, sin and cos: gain on the other half: error +0.0000, right answers +2.7 points -> does not matter
