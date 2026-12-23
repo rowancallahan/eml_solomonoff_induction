@@ -150,6 +150,7 @@ Rows and table by mild-symbolic (7da3032c, results/mild_table_final.txt). The au
 | family, TEST 1 | 820,000-820,359 | sealed |
 | semi-synthetic, development | 842,000-842,623 | open: `SEMI_BASE=842000` (semi_real.py on real-data); 156 laws x 4 noise arms |
 | semi-synthetic, sealed | 847,000-847,623 | reserved, use not planned yet |
+| lognormal noise, development | 843,000-843,199 | open, for real-data's check of what fitting normal noise only costs; no sealed partner |
 | random laws, development | 870,000-870,999 | open: `audit/new_laws_blocks.py dev` |
 | random laws, TEST 1 | 880,000-880,359 | sealed; side test, target: close to PySR and Operon in error |
 
@@ -218,3 +219,12 @@ Prepared, not run (they count from the day a version is entered above; the order
 | breadth block, together with family TEST 1 | 830,000-830,099 | 23 Dec | this file |
 | dense block, together with family TEST 1 | 845,000-845,099 | 23 Dec | this file |
 | real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |
+
+## Lognormal development block 843,000-843,199 (23 December, before any draw)
+No open block has multiplicative noise: family.py, family_dense.py and new_laws.py all add normal noise. real-data writes a generator on top of family.py; the auditor reads it before the first counted fit. Conditions:
+- y = f(x) exp(s e), e normal, f > 0. Half A: f = the family's law, constant chosen so that f stays positive on training and test inputs. Half B: f multiplicative (power law, exp of a linear sum, product), 1 to 4 inputs that matter. s from .05, .1, .2, .4, the same for both arms.
+- **f is the MEDIAN of y; its mean is f exp(s^2/2)** (.1% to 8.3% higher). A normal fit aims at the mean, a lognormal one at the median. Errors are therefore given against both targets, each arm with the prediction as printed; "right" does not depend on that factor.
+- Arms: normal noise only against the present choice by evidence, same sets, same time. Unit = data set. Halves A and B and the four s shown apart.
+- "Detectable" is computed for the true model: weighted by 1/f in half A, on the log scale in half B.
+- The other side belongs in the same table: sets with y > 0 and truly normal noise (from 810,000-811,999, by meta and y only), where the choice can only cost.
+- A limit for harm is written down before the first counted fit. Sets drawn here are a stress case: their share in real data is not known from them.
