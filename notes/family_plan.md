@@ -252,3 +252,20 @@ Rule B is in force: 80% interval of the improvement above 0 AND best estimate at
 Rule and near.py unchanged since before the seeds were given; the 148 announced laws, no other. It speaks on 35 of 59 equations that are not right (59%; 80% Wilson .51 to .67, tables resampled .48 to .70; asked >= .40) and on 9 of 87 right ones (10%; .07 to .15 both ways; asked <= .20). When it speaks, the equation is not right in 35 of 44 cases; when it is silent, it is right in 78 of 102. Four of the 9 right ones contain only exact copies of a column, where the line is correct as it stands.
 Checked: seeds, counts from the raw notes, "right" against the inputs planted (3 exceptions, all exact copies). Not rebuilt: the grades themselves, since the tables are not on this host.
 Limits: new laws in KNOWN tables; silence is no assurance (24 of 102 silent equations are not right); it names the missing term in only 6 of the 59, so it is a warning, not a pointer to the right equation.
+
+## TabPFN beside the others: 60 development sets (23 December)
+Predictions from real-data 5f289f4, graded with `family_grade.py`; only the sets of 810,000-810,099 with fewer than 200 inputs, for every method, so nothing here speaks about wide sets. Reference without an equation, outside the ranking. **Not at equal time: 36 of 60 fits took over 120 s, up to 622.** Our version: a331ec8.
+
+| squared error in range, mean | all 60 | 24 in time | 36 late | outside the range, all 60 |
+|---|---|---|---|---|
+| TabPFN | .071 | .057 | .081 | .416 |
+| ours | .101 | .082 | .115 | .257 |
+| boom, library of terms | .112 | .075 | .137 | .367 |
+| Operon | .115 | .085 | .135 | .343 |
+| lasso on x | .126 | .124 | .128 | .365 |
+| PySR | .203 | .149 | .239 | .444 |
+| true terms known, coefficients fitted | .019 | .015 | .022 | .105 |
+
+- **In range TabPFN predicts better than ours on average**: .028 lower [.002, .069]. Ours is lower on 41 of 60 sets: it loses much on the few where it misses terms.
+- Outside the range ours has the lower mean error. No interval computed for that, nor for the 24 sets in time.
+- On the 31 purely linear sets lasso (.035) and TabPFN (.049) are ahead of ours (.077).
