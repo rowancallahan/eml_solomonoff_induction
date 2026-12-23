@@ -139,3 +139,4 @@ The default's deficit is the price per term (ln p + 2.9 against about ln(p / 5))
 
 ## Confirmation of linear_only on the 50 linear sets of 810,100-810,199 (written before the run; linear_only and the linear packages have not seen them, our default has)
 Same code, no change. Main comparison: squared error of linear_only's equation against spike-and-slab's equation (x, size 5), sign flips, p < .05 confirms. Beside it: against its own fit, lasso (one-SE, own fit), our default; right terms; number and size of 'keep every input' answers. Reported whatever comes out.
+- Against our default (rows of the prior test): .139 v .179 (p 1e-5), right 43 v 38 of 50, false terms .14 v .06 per set, no 'keep every input' answer. The main comparison, against spike-and-slab, waits for grid-linear's rows.
