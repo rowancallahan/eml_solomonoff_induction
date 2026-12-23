@@ -14,7 +14,11 @@
 - **The best equation** did not change in the exp case (no better score among 81,064 graphs). Its share did: .74 when the search's states are renormalised, **.27 (error .02)** in the final stage.
 - Only toy cases (2 inputs, 30 rows). Nothing was run on family sets: marks B-E are open.
 
-# Plan: tempered SMC from the prior (nothing run)
+## Wording, whatever comes out of SMC
+**For the docs:** "The percentage beside an equation is its share among the equations the search found: exact scores, divided by their sum. It is not the probability of the equation. Equations that were not found are left out, so the true probability is lower, and by how much is not known."
+**For the output (proposal, for the next version; frozen files untouched):** column `share of found` instead of `mass` or `probability`, and under the table: "Shares among the N equations found; equations not found are not counted."
+
+# Plan: tempered SMC from the prior
 
 **Why.** The weak point above is the missing mass: a ratio of visits from chains that mix slowly. SMC estimates the total Z directly, so missing mass = 1 - (sum of exp(lp) over the graphs search found) / Z, and it needs no visit to any particular graph.
 
@@ -28,11 +32,11 @@
 **Differences from arXiv:2512.10849:** its prior over equations is uniform, ours is 2^-bits; its moves are asymmetric and not corrected, ours carry the proposal ratio. As there, the b steps are adaptive, so Z is consistent but not exactly unbiased; a second run with the b steps of the first one fixed removes that.
 **Search's results may enter only through the pool of the moves**, never as particles: that would bias Z.
 
-**Marks, to be fixed before a run**
-- A1, exact Z: only the enumerated graphs are allowed as states. log Z within 4 errors of the exact sum in the three cases, error from 16 independent runs and at most .1; total variation at most .03.
-- A2, whole space: standard deviation of log Z over 16 independent runs at most .2; missing mass from the first and last 8 runs differs by at most .05.
-- B, 20 family sets (810,000-810,019): log Z from 4 independent runs within .5 of each other in at least 16 of 20. If not, SMC is not usable there and we say so.
-- C-E as for the final stage.
+**Marks, fixed on 23 December before the first run on a marked case** (smc.py, smc_check.py; size chosen on a separate case, `tune`; 1,500 particles, 3 steps per temperature, 8 independent runs, one attempt, at most 10 minutes per case and space). All must hold in all three cases:
+- 1a, only the enumerated graphs allowed: mean Z within 10% of the exact sum; relative standard deviation of Z of one run at most .2; the 12 best shares within 7.3 errors (error between runs; t test with 7 degrees of freedom, 1% over all 72 shares: with 8 runs, 4 errors would fail a correct sampler in about 3 of 10 tests); total variation at most .03.
+- 1b, all graphs: relative standard deviation of Z at most .2; share of the enumerated graphs by exact sum / Z and by particles at most .05 apart; the 12 best within 7.3 errors; total variation among the enumerated at most .03.
+- Step 2, only after 1 passes and the coordinator says so: 20 family sets, is Z stable at all?  Marks B-E above.
+- If 1 fails: no more samplers; the wording above stays.
 
 **Cost.** One step took 2.3 ms here with 2 inputs. 120 reference seconds are about 80,000 steps: M = 400, 40 temperatures, 5 steps. Family sets with hundreds of inputs will be slower per step; not measured.
 **Main risk.** With hundreds of inputs and 8 or more terms almost no prior particle is near the answer. Everything then depends on the moves at middle temperatures; if they are too few, Z comes out too LOW, and the missing mass too low or even negative, without a warning except the spread between runs. That is what mark B is for.

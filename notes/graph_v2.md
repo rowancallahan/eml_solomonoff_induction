@@ -31,7 +31,7 @@ The specialized bars use each pipeline's own runs: single = 13 targets x 3 seeds
 | single | 9/19 | 9/19 | 7/19 | EML tree SVI, depth 4 (13 targets x 3 seeds): 29/39 | 10.6 | 16.1 |  8.2 | 0.47 | 0.89 | - |
 | ode | 8/8 | 8/8 | 8/8 | wide EML + Fourier unit: 7/8 | 5.9 | 11.8 | - | 0.94 | 0.98 | 1.000 (20) |
 
-- `domain rule`: when y > 0 the model is also run with the other of Normal / LogNormal and the higher log marginal likelihood is kept. `chains agree`: fraction of chains whose modal structure in the second half equals the reported MAP. `MAP mass`: among scored structures, so an upper bound.
+- `domain rule`: when y > 0 the model is also run with the other of Normal / LogNormal and the higher log marginal likelihood is kept. `chains agree`: fraction of chains whose modal structure in the second half equals the reported MAP. `MAP mass`: among scored structures, so an upper bound. It is a **share among the equations found**, not a probability: see notes/final_stage.md.
 - Old and specialized seconds are from their own earlier runs; treat ratios below 2 as ties.
 
 ## Model (what is scored)
