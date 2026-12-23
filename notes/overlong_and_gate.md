@@ -108,12 +108,12 @@ z = every one-argument node of the grammar (without neg, sin, cos) on an input, 
 |---|---|---|
 | at least 10 of the 28 laws right | 13 (before: 0) | met |
 | error in range on them at least halved | .215 -> .161 (-25%); extrapolation .709 -> .313 | MISSED |
-| no loss on the 60 harm laws | right 38 -> 39, error .0071 -> .0072 (59 or 60 pairs) | met |
-| median time up by at most 20% | see the harm table: +26% on the laws; linreg 3.7 -> 6.3 s | MISSED |
+| no loss on the 60 harm laws | right 38 -> 39, error .0071 -> .0071 (60 pairs) | met |
+| median time up by at most 20% | 76.2 -> 95.2 s on the laws (+25%); linreg 3.7 -> 6.3 s | MISSED |
 
 - The error does not halve because 8 laws stay at about .5: three or more terms, or something nested, inside the argument. They carry nearly all of what is left.
 - One law got much worse: 850057, .004 -> .391. The scan alone had reached a far better state (lp -297) than the final answer (lp -639). Cause not looked into.
-- Overlong answers on the 17 laws: see the last line of the first block (print > 3x truth).
+- Overlong answers on the 17 laws: 17 -> 3.
 ```
 overlong
 850007 sin(((x2 + x1) / x3)) + 0.4838566952882577*x1 | right False True | in 0.0324 0.0000 | ex 1.000 0.000 | secs 113 70 | lp 196 370 | print size 28 7 truth 5 [[10, 12]]
