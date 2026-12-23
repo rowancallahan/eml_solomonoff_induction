@@ -132,3 +132,7 @@ marks: {'error': 'FAIL', 'right': 'pass', 'false': 'pass', 'near': 'pass'} -> FA
 
 ## Linear packages, 100 development sets (results/mild_table_linear.txt)
 Pure linear sets: BEHIND in squared error against spike-and-slab on x (.131 v .162, p .013; own fit .112, p .0003) and lasso on x (one-SE .113, p .003; own fit .101, p .007); level in right terms (41 v 42 of 50). All sets: ahead of every arm in right terms; in error no arm is significantly ahead, and ten are not separable from us (eight own fits, both one-SE lassos). The message to the coordinator said seven own fits; susie50_lib_own (p .078) was left out.
+
+## linear_only on the 50 linear sets (linear_arm.py, linear_report.py, results/mild_linear_only.txt); one variant, a331ec8 as it is
+Error .105 against .162 for the default (p 7e-5), .131 spike-and-slab on x (p .006), .113 / .101 lasso on x (level); right 40, default 41, spike-and-slab 42. In 2 sets it keeps every input (252 and 83 false terms); .21 false terms per set in the others.
+The default's deficit is the price per term (ln p + 2.9 against about ln(p / 5)): three sets carry 1.18 of 1.57, and spike-and-slab's equation is .07 to 1.45 nats below ours in all 8 sets where it wins by more than .02. An option for users who know the problem is linear; no gain of the default method.
