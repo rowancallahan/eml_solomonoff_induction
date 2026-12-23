@@ -191,3 +191,13 @@ HousePrices {'equation': 0.355, 'more': 0.358, 'more2': 0.334, 'dense': 0.349, '
 nutrimouse {'equation': 1.0, 'more': 1.0, 'more2': 0.619, 'dense': 0.691, 'dense2': 0.619} folds won by equation / dense / dense log: [0, 0, 5] lead of dense log over the equation: [4, 4, 6, 5, 4]
 
 It wins the evidence on HousePrices, nutrimouse, QSAR-10811, wheat_quality and ames_housing in all folds, by 3 to 225 nats. In error it gains on nutrimouse (1.00 -> .62) and loses on ames_housing (.47 -> .86, the row above): no gain in total, +.001 (-.030..+.031) on measured sets.
+
+## TabPFN on the 28 older sets (version 10.5.0, weights v2, defaults, CPU; all 140 fits finished; a reference, it gives no equation)
+
+| sets | equation | more evidence | boosting | TabPFN | equation - TabPFN, gain (95%) |
+|---|---|---|---|---|---|
+| all 28 | .348 | .346 | .334 | .291 | -.056 (-.084 to -.033) |
+| measured 18 (none wide) | .424 | .420 | .381 | .350 | -.073 (-.102 to -.046) |
+| simulated 10 | .211 | .213 | .249 | .185 | -.021 (-.082 to -.001) |
+
+We are behind it by more than the amount on measured sets. It has the lower error on 14 of the 18, forest_fires is a tie (both 1.00); ours is lower on SWD, ERA and cpu_activity, by .002 to .02. Almost all of the simulated gap is kin8nm (.24); on 5 of those 10 ours is slightly lower. Largest losses on measured sets: house_16H .20, physiochemical_protein .17, ESL .15 (our infinite prediction), no2 .13, california_housing .13, abalone .12, airfoil .11.
