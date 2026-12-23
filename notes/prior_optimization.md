@@ -45,3 +45,6 @@ Laws (guard): the public file has no noiseless test points, so error and right a
 - Start point: a331ec8 (the frequency grid did not pass). Its saved states: results/mild_states.jsonl.gz (400 best per family set); the laws' states are being made now, at the present prior only.
 - A = .01. Ours .1817 on 810,000-810,099; leader spike-and-slab library, own fit, .1712. Operon's declared pick (.1838 on 90 sets) would be at .1654 if the 10 missing sets had error 0; so 10% of the gap stays below .01 whatever they bring.
 - opt_prior.py sha256 8371c93e768c1e40475c3183f31fb81abf6aec35860eabb63d67715a5c6a98a8
+
+## Cheap surface, family sets (08:00 UTC; results/cheap_family.pkl; development, sets seen before; the laws' guard still missing)
+1,024 points + the present prior; 509 states graded. Error .1774 -> .149, right 134 -> 148 of 200, false symbolic terms per L set .03 -> 0, others .20 -> .11 at the best points. w does it: with w alone raised (surrogate), J is 2.1 at .2, 3.8 at 1/3, 4.6 at .5, 4.6 at .6, 4.0 at .9; t, s and c alone stay within +-.4, except c = 1/16 (-5.5). The surface is flat for w from about .45 up. Best point by posterior mean 5.1, so w = .5 alone counts as equal within the .5 rule or is just at its edge (4.57 +- 2.1).

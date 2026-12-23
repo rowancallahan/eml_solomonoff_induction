@@ -181,3 +181,10 @@ Marks: error pass, right answers pass, false symbolic terms on L pass (0 per set
 Fresh, 100 sets: error .1729 -> .1654 (improvement +.006, 80% +.002 to +.013: ahead, amount open), right 69 -> 69, mild terms found 40 -> 42 of 65, false symbolic terms on M and N .26 -> .32 per set. Waves, 28 sets: error .1497 -> .1390 (open), right 11 -> 11, found 33 -> 35 of 53.
 Five sets change by more than .01 in error or in terms found: the score of our answer rises in four (+148, +91, +14, +2 nats) and falls in one (810727, -1.4; error .161 -> .241).
 Not adopted, by the rule written before the run. It is a small effect that this test was too small to settle, not a finding that the change does nothing.
+
+## DRAFT marks for the combined search candidate (2afce91 + pick_grid.patch) against a331ec8 (written before the verdict on 2afce91 and before any run of the combination)
+Data: 500 new family sets, drawn as they come (no selection), seeds from the auditor. A change seen in 2-4% of the sets gives 10-20 changed sets.
+Claim, both needed, 80% intervals of posterior.py with its prior for own variants: improvement in error, lower end > 0; improvement in right answers, lower end > 0. At least 8 sets must differ by more than .01 in error or in right / not right: the bootstrap interval lies above 0 as soon as one set is better and none is worse, so few changes prove nothing.
+No harm: false symbolic terms per L set <= .05 and no more than +.02 against a331ec8; on M and N not more than +.10 per set; median time <= +20%.
+Size of the effect: the frequency grid alone gained .0026 in error and .35 points in right answers per set on 287 sets (100 fresh, 187 earlier ones without the two that motivated it). If the combination does no better, 500 sets pass the right-answer mark in about half of the cases, 1,000 in 86%.
+CONFLICT with the owner's rule: a mean gain of .003 to .0075 can never clear the minimum amount of .01, with any number of sets. Passing these marks therefore means "small gain, no harm", and the owner would have to accept that for a change that removes a special case; otherwise the combination cannot be adopted on family sets.
