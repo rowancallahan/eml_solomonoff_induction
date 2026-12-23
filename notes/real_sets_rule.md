@@ -25,3 +25,8 @@ If more are eligible than a stratum takes, the order is sha256 of "source:name",
 Pick: 55 sets, wide 25, middle 15, small 15, no shortfall. `data/real_sets/list.json` has URL, version, licence and sha256 of each. Not eligible after cleaning: listeria (rows left), treepipit, gala.
 Three pairs were treated as versions of one set: autoHorse / autoPrice, colleges_usnews / College, cocomo / nasa.
 N and p were known to me when the pool was made; no method was run and y was not looked at beyond counting its distinct values.
+
+## After the overlap check
+
+The coordinator removed 15 sets, some at random, without saying why; 40 remain (17 wide, 13 middle, 10 small), `data/real_sets/list.json`. No refills. Files of removed sets and of pool members never picked are deleted and not used.
+Change to the rule: the split into development and TEST is drawn by the auditor, not by the seed named above. Only the development half may be run.

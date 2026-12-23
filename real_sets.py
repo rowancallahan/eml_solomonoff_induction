@@ -174,8 +174,8 @@ def get():  # facts of every pool member -> data/real_sets/pool.json
             if isinstance(r, str): print(pool[i]["name"], "FAILED", r.replace("\n", " ")); continue
             R[r["name"]] = r
     json.dump(R, open(f, "w"), indent=1); print(len(R), "of", len(pool))
-def pick():
-    R = json.load(open(f"{D}/pool.json")); assert len(R) == len(pool); out, n = [], collections.Counter()
+def pick():  # the pick before the 15 removals; list.json now holds the 40 that remain, so this must not be run again
+    assert not os.path.exists(f"{D}/list.json"); R = json.load(open(f"{D}/pool.json")); assert len(R) == len(pool); out, n = [], collections.Counter()
     for e in sorted(R.values(), key=order):
         s = e["true_stratum"]; pk = e["coll"] or (e["id"] if e["src"] == "R" else e["name"]); k = [(s,), (s, e["field"]), ("coll", pk)]
         if not e["eligible"] or n[k[0]] >= CAP[s] or n[k[1]] >= 5 or n[k[2]] >= (4 if e["src"] == "R" else 3) or any({e["name"], o["name"]} <= g for g in SAME for o in out): continue
