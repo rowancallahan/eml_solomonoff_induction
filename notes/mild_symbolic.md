@@ -104,3 +104,4 @@ Four sets make more than the whole difference: 810051, 810005, 810023, 810075. W
 Each shard has one host, and only its rows count, even if another host runs the shard too: gap 0, rest 0: noise. gap 1, rest 1: grid-pysr-b. gap 2, rest 2: grid-pysr-a. gap 3, rest 3, rest 5: grid-v2-wide. rest 4, 6, 7: synthesis. gap 4 is contained in rest. A second run is kept and not graded.
 - 05:35 UTC: rest 0 drifted twice on noise (+53%, -30%; both runs kept as .drift on branch noise, 8a8f826, not graded) and moves to grid-pysr-b, whose rows count.
 - 05:36 UTC: swap before either file exists: rest 4 counts from grid-pysr-b, rest 0 from synthesis. All others as above.
+- 05:43 UTC, FINAL: the swap is withdrawn, neither file exists yet. rest 0 counts from grid-pysr-b (running there), rest 4 from synthesis.
