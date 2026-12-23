@@ -120,8 +120,8 @@
 {"suite": "random", "measure": "mse_ex", "method": "final1", "rival": "operon", "diff": -0.052242, "lo": -0.106683, "hi": -0.000268, "verdict": "ahead", "laws": 102}
 {"suite": "random", "measure": "mse_in", "method": "final1", "rival": "operon_default", "diff": -0.053287, "lo": -0.086163, "hi": -0.025724, "verdict": "ahead", "laws": 102}
 {"suite": "random", "measure": "mse_ex", "method": "final1", "rival": "operon_default", "diff": -0.14479, "lo": -0.217092, "hi": -0.078867, "verdict": "ahead", "laws": 102}
-{"suite": "random", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.076828, "lo": -0.117937, "hi": -0.041909, "verdict": "ahead", "laws": 102}
-{"suite": "random", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.172402, "lo": -0.245728, "hi": -0.099891, "verdict": "ahead", "laws": 102}
+{"suite": "random", "measure": "mse_in", "method": "final1", "rival": "bms", "diff": -0.050997, "lo": -0.077756, "hi": -0.029398, "verdict": "ahead", "laws": 102}
+{"suite": "random", "measure": "mse_ex", "method": "final1", "rival": "bms", "diff": -0.155933, "lo": -0.224972, "hi": -0.085772, "verdict": "ahead", "laws": 102}
 {"suite": "random", "measure": "mse_in", "method": "final1", "rival": "sissopp", "diff": -0.013089, "lo": -0.0229, "hi": -0.005272, "verdict": "ahead", "laws": 102}
 {"suite": "random", "measure": "mse_ex", "method": "final1", "rival": "sissopp", "diff": -0.09775, "lo": -0.154666, "hi": -0.042845, "verdict": "ahead", "laws": 102}
 {"suite": "linreg", "measure": "mse_in", "method": "final1", "rival": "combined", "diff": -0.017778, "lo": -0.063582, "hi": 0.018098, "verdict": "level", "laws": 60}
