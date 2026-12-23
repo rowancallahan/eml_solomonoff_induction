@@ -1,0 +1,20 @@
+# Which public regression sets widen the real-data suite
+
+Written and committed before any candidate was listed and before any method ran on one.
+
+**Sources** (official only): OpenML, UCI, scikit-learn, PMLB, and R / Bioconductor packages as built by conda-forge or bioconda (pinned by build and sha256; .rda and lazy-load files are read only in R, in an empty directory, and exported to CSV). No pickles.
+
+**A set is eligible if**
+1. it holds measurements of real things: no simulated data, no formula-generated targets, no synthetic enlargements of a smaller set (e.g. OpenML "BNG");
+2. its target is numeric with at least 10 distinct values and is the target its source documents (several documented targets: the first);
+3. 40 <= N, 2 <= p <= 20,000 after the cleaning below; rows are not an ordered time series of one object;
+4. it is not one of the 28 development sets, nor another version of one, nor another version of a set already on the list (same rows, or the same X with another target);
+5. source, version and licence or terms can be named, and the download is <= 200 MB.
+
+**Cleaning, the same for all**: drop identifiers, dates, free text, and columns that are other targets or are computed from the target; drop columns with more than 20% missing, then rows with any missing; nominal columns become 0/1 indicators without the first level (more than 20 levels: dropped); constant columns dropped. N > 1500: 1500 random rows, seed 0. No other transformation, no removal of outliers, y as published.
+
+**Strata** (after cleaning, N before the 1500 cap): wide, p >= N/5: 25 sets; middle, p < N/5 and p >= 10: 15; small, p < 10: 15.
+Fields: genomics, chemistry, spectroscopy, medicine, agriculture and ecology, materials and engineering, economics and social science, environment and earth, other. At most 5 per field and stratum, at most 4 per R package, at most 3 per OpenML uploader collection.
+If more are eligible than a stratum takes, the order is sha256 of "source:name", smallest first, skipping a set when its field, package or collection is full. If fewer are eligible, all are taken and the shortfall is reported, not filled from elsewhere.
+
+**After the coordinator's removals** the rest is split at random, by stratum, half development and half TEST (seed: first 8 hex digits of the sha256 of the sorted final name list). TEST is not run, plotted or summarised until a version is frozen. The list shows N, p and the source only: no correlation, fit or other summary of y beyond its number of distinct values.
