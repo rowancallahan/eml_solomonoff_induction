@@ -45,3 +45,12 @@ Factor of the part: measured on real inputs of the three cases (diag/peel_micro.
 - 1 + 2 + 3 together: about 1.2 / 1.4 / 1.2. No simple change makes this move several times faster; the time is spread over many small steps.
 - Where a fit runs into the deadline (airfoil, 810063), speed buys more search, not a shorter wait. Then "equal answers" can only be tested with a fixed amount of work.
 - Not equal answers, so not listed: a lower limit for the few fits that do not converge (up to 54% of the fitting time), fewer pilots, fewer columns.
+
+## Corrections after building it (23 December)
+- **Rank 1 (scan) was wrong by my measurement:** the micro test built the conjugate matrix anew in every "now" call; the real code builds it once. True factor of the block 1.4, of a whole family fit 1.05 (44 finished sets, all identical). 1 - 3 together therefore about 1.1 - 1.15, not 1.2 - 1.4. DROPPED.
+- **Rank 2 (`solve` without the weighted matrix) holds for the step,** measured as whole calls (diag/solve_replay.py): 1.31 airfoil, 1.15 / 1.35 family, 1.33 concrete. **In whole fits nothing is left of it:** median ratio 1.00 on family, linreg and laws (sum .96 - 1.01).
+
+## 'units': scaled Gram matrix + rank 2 (notes/units.patch on the combined candidate; NOT part of it). State: control run unfinished
+- Regression step alone, columns times random factors up to 10^+-6: same subset 44 of 171 / 75 of 186 (airfoil / concrete) now, 160 of 162 / 222 of 223 with the repair (results/diag/solve_units.txt; the calls come from each version's own fit).
+- Paired against the combined candidate: 20 real folds error .1716 -> .1713, score higher in 8, lower in 4; 100 family sets 99 same answers; 20 linreg sets 20; laws see units_paired.jsonl: right 52 -> 52 of the first 84.
+- The same real set in other units (diag/units.py, 12 sets x 3 changes): same equation 10 of 36 (a331ec8), 10 (combined), 12 (repair). The model itself is not free of units, so no search can pass this.

@@ -1,0 +1,8 @@
+cand_C 810090 same subset | 10^+-1: 58 of 58 | 10^+-3: 57 of 58 | 10^+-6: 46 of 58
+cand_U 810090 same subset | 10^+-1: 58 of 58 | 10^+-3: 58 of 58 | 10^+-6: 58 of 58
+cand_U air same subset | 10^+-1: 162 of 162 | 10^+-3: 162 of 162 | 10^+-6: 160 of 162
+cand_C air same subset | 10^+-1: 134 of 171 | 10^+-3: 91 of 171 | 10^+-6: 44 of 171
+cand_U 810063 same subset | 10^+-1: 229 of 248 | 10^+-3: 234 of 248 | 10^+-6: 236 of 248
+cand_C 810063 same subset | 10^+-1: 227 of 248 | 10^+-3: 221 of 248 | 10^+-6: 120 of 248
+cand_U real:ctr23_concrete_compressive_strength same subset | 10^+-1: 223 of 223 | 10^+-3: 223 of 223 | 10^+-6: 222 of 223
+cand_C real:ctr23_concrete_compressive_strength same subset | 10^+-1: 166 of 186 | 10^+-3: 125 of 186 | 10^+-6: 75 of 186
