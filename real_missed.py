@@ -1,21 +1,22 @@
 """What do our equations miss? Corrections fitted to the TRAINING residuals of the stored equation (y scale), scored on the held-out rows of the same fold; nothing about our method changes. usage: python real_missed.py [SETS..]
-curves: sum of smooth curves of single inputs; pairs: curves + smooth pair interactions; smooth: these + smooth interactions of any order (Gaussian processes, inputs by their normal scores, one length scale, weights and noise by maximum likelihood). stumps: boosted steps of single inputs; trees: boosting with interactions and steps (scikit-learn defaults, early stopping).
+curves: sum of smooth curves of single inputs; pairs: curves + smooth pair interactions; smooth: these + smooth interactions of any order (Gaussian processes, inputs by their normal scores, one length scale, weights and noise by maximum likelihood on 600 of the rows). stumps: boosted steps of single inputs; trees: boosting with interactions and steps (scikit-learn defaults, early stopping).
 gap = error(ours) - error(TabPFN); share = part of the gap a correction recovers. Rows where our equation is not finite get the training mean first (`rows`). Time: seconds used / 110.4 reference seconds given."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, collections, numpy as np; from multiprocessing import get_context
 SETS = "pmlb_574_house_16H ctr23_physiochemical_protein pmlb_547_no2 ctr23_california_housing ctr23_abalone ctr23_airfoil_self_noise".split()
-def gp(A, r, B, kinds):  # kinds: how many of (curves, pairs, any order) are allowed
+def gp(A, r, B, kinds, n=600):  # kinds: how many of (curves, pairs, any order) are allowed
     from scipy.linalg import cho_factor, cho_solve; from scipy.optimize import minimize
-    D = lambda U: ((U[:, None] - A[None]) ** 2).astype(np.float32); DA, DB = D(A), D(B); p = A.shape[1]; best = (np.inf,); s = r.std()
-    def K(d, l): k = np.exp(-d / (2 * l * l)).astype(float); a = k.sum(2); return [a / p, (a * a - (k * k).sum(2)) / (p * (p - 1)), k.prod(2)][:kinds]
+    D = lambda U: ((U[:, None] - A[None]) ** 2); DA, DB = D(A), D(B); h = np.random.default_rng(0).permutation(len(r))[:n]; full, r0 = DA, r; p = A.shape[1]; best = (np.inf,); s = r.std(); r = r[h]; A = A[h]; DA = full[h][:, h]  # weights, noise and length scale from up to n rows, then all rows
+
+    def K(d, l): k = np.exp(-d / (2 * l * l)); a = k.sum(2); return [a / p, (a * a - (k * k).sum(2)) / (p * (p - 1)), k.prod(2)][:kinds]
     for l in (.5, 1., 2., 4.):
         Q = K(DA, l)
         def f(q):
             w = np.exp(2 * q); M = sum(a * k for a, k in zip(w, Q)); M[np.diag_indices(len(r))] += w[-1]; c = cho_factor(M, lower=True); a = cho_solve(c, r / s); I = cho_solve(c, np.eye(len(r))); G = [((I * k).sum() - a @ k @ a) * v for v, k in zip(w, Q)] + [(np.trace(I) - a @ a) * w[-1]]; return a @ r / s / 2 + np.log(np.diag(c[0])).sum(), np.array(G)
-        o = minimize(f, np.r_[np.full(kinds, -1.), -.2], jac=True, method="L-BFGS-B", bounds=[(-7, 3)] * kinds + [(-4, 1)], options=dict(maxiter=25))
-        if o.fun < best[0]: best = o.fun, l, o.x, Q
-    _, l, q, Q = best; w = np.exp(2 * q); M = sum(a * k for a, k in zip(w, Q)); M[np.diag_indices(len(r))] += w[-1]; return s * sum(a * k for a, k in zip(w, K(DB, l))) @ np.linalg.solve(M, r / s)
+        o = minimize(f, np.r_[np.full(kinds, -1.), -.2], jac=True, method="L-BFGS-B", bounds=[(-7, 2)] * kinds + [(-3, 1)], options=dict(maxiter=25))
+        if o.fun < best[0]: best = o.fun, l, o.x
+    _, l, q = best; r = r0; Q = K(full, l); w = np.exp(2 * q); M = sum(a * k for a, k in zip(w, Q)); M[np.diag_indices(len(r))] += w[-1]; return s * sum(a * k for a, k in zip(w, K(DB, l))) @ np.linalg.solve(M, r / s)
 def job(a):
     n, R = a; np.seterr(all="ignore"); import real_cv as C; from scipy.stats import norm; from sklearn.ensemble import HistGradientBoostingRegressor as H; T = collections.Counter(); I = collections.defaultdict(list); P = {(r["split"], r["method"]): r for r in R}
     for f in range(5):
