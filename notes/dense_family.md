@@ -44,3 +44,10 @@ Nats overstate: 5 nats should mean .993, the sentence is true in .80. The number
 Gain of "both" over the equation on the sparse family: +.028 (95% .019 to .040). "Both" was noticed on the dense block and then run unchanged on the sparse family. A second form, used only if the dense state beats a constant on the residuals, gives .153 and .358: two variants in all. On the 10 pure-noise sets (N) "both" costs .037 -> .055.
 
 "Both" on the 36 real sets with finished folds (`dense_both.py real`): equation .383, dense .469, more evidence .357, both .356, ridge .462. On the 5 wide dense sets: equation .560, both .452, more evidence .373. So a dense answer on the residuals of a fitted equation does not repair wide dense data: there the equation has already taken wrong terms. On sets that are not wide it changes little.
+
+## Second version: the dense state under both noise models (`patches/dense2.patch`)
+
+Where y > 0 the equation is fitted with normal and with lognormal noise, so the dense state now gets both too; nats = best dense state - best log sum over the graphs. `patches/check_dense2.py` passes: equations and scores of a331ec8 unchanged to the bit, evidence right on both scales, Poisson runs (a first draft crashed there). Version 1 is kept.
+
+**Calibration: unchanged at every threshold** (`python dense_curve.py 2`, results/dense_curve2.json). Only 14 of the 300 synthetic sets have y > 0; refitted with both noise models, normal noise wins in all 14, for the equation and for the dense state, and the leads are the stored ones (largest change .1 nats).
+**What this does not show:** both blocks have additive normal noise only, so no lead on the log scale was ever tested. On the real sets such leads occur (ames, HousePrices, QSAR-10811, nutrimouse, wheat_quality). For them the shares are carried over by argument, not measured: if ln y follows one of our two generators, the log fit of y is the normal fit of ln y with another price for the exp output (1.4 nats).
