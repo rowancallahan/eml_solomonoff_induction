@@ -10,11 +10,12 @@ def join(d, old):
     NL.DEBUG = range(FIRST, FIRST + 240); seen = {t["key"] for t in json.load(open(old))}; assert len(seen) == 120; T, Z, n = [], {}, []
     for q in (0, 60, 120, 180): T += json.load(open(f"{d}/p_{q}.json")); Z |= dict(np.load(f"{d}/p_{q}.npz"))
     assert [t["seed"] for t in T] == list(NL.DEBUG)
+    import pickle; new = pickle.load(open(f"{d}/redraw.pkl", "rb"))  # sine_redraw.py: the same laws as drawing them one after the other
     for i, t in enumerate(T):
-        if t["key"] in seen: s = t["seed"]; D = NL.draw(s, seen); Z |= {f"{s}_{c}": D[c] for c in C}; T[i] = t = row(D); n.append(s)
+        if t["seed"] in new: s = t["seed"]; D = new[s]; Z |= {f"{s}_{c}": D[c] for c in C}; T[i] = t = row(D); n.append(s)
         assert t["key"] not in seen; seen.add(t["key"])
         assert hashlib.sha256(b"".join(np.ascontiguousarray(Z[f"{t['seed']}_{c}"]).tobytes() for c in C) + t["truth"].encode()).hexdigest() == t["sha256"]
     assert all((Z[k] == v).all() for k, v in np.load("data_new_laws/laws240a.npz").items()), "a law already handed out has changed"
-    np.savez_compressed(f"{d}/laws240_full.npz", **Z); json.dump(T, open(f"{d}/laws240_full.npz_truths.json", "w")); out("laws240", Z, [t["seed"] for t in T], truths_file=sha(f"{d}/laws240_full.npz_truths.json"), full_file=sha(f"{d}/laws240_full.npz")); print("drawn again:", n)
+    np.savez_compressed(f"{d}/laws240_full.npz", **Z); json.dump(T, open(f"{d}/laws240_full.npz_truths.json", "w")); out("laws240", Z, [t["seed"] for t in T], truths_file=sha(f"{d}/laws240_full.npz_truths.json"), full_file=sha(f"{d}/laws240_full.npz")); A = {int(k.split("_")[0]) for k in np.load("data_new_laws/laws240a.npz").files}; out("laws240b", Z, [t["seed"] for t in T if t["seed"] not in A]); print("drawn again:", len(n))
 def fam(): import family as F, collections; S = range(811_500, 811_700); B = [F.draw(s) for s in S]; print(collections.Counter(D["meta"]["cell"] for D in B)); out("fam200", {f"{s}_{c}": D[c] for s, D in zip(S, B) for c in ("X", "y")}, S)
 if __name__ == "__main__": c, *a = sys.argv[1:]; dict(part=part, join=join, fam=fam)[c](*a)
