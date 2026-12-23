@@ -3,7 +3,7 @@ Until now everything about w is re-ranked: one search under the present prior. T
 
 **Known before the start: w = 1/2 FAILED the committed guard on nearly linear laws (62 against 66 right of 96; extrapolation +.0075). A yes of the owner accepts that cost; these runs measure it properly, they do not repeal it.**
 
-**Step 1, development, 501 data sets, 1,002 fits.** Four hosts, K = 0..3: `bash full_w.sh NAME K 4 near,laws,dev`. About 4 h of one host, 1 h on four (24 min per 100 family fits, 35 to 45 s per law, 3 at a time).
+**Step 1, development, 501 data sets, 1,002 fits.** Four hosts, K = 0..3: `bash full_w.sh NAME K 4 near,laws,dev`. About 5.2 h of one host, 1.3 h on four (mean seconds per fit: nearly linear 47, laws 75, family 40; 3 at a time).
 Purpose: does the re-ranked value hold? Cheap values: family .1774 -> .1506, right 134 -> 143, hidden terms 79 -> 78; laws 154 -> 156; nearly linear 66 -> 62. If the family gain in error is below half of the cheap one (.013), or the hidden terms fall by more than 3 of 112, step 2 is not run and that is the report.
 
 **Step 2, final block, once: 810,300-810,499, 200 sets, 400 fits.** `FINAL=yes bash full_w.sh NAME K 4 final`. About 100 min of one host, 25 min on four. Marks (posterior.py, 80% intervals, its prior for own variants):

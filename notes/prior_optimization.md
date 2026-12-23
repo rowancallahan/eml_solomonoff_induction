@@ -125,3 +125,6 @@ PySR, Operon: stored fronts, member with the smallest N/2 log(mse) + a x size, a
 ### Result of the clean test (results/cut_fade.txt; 20 sets with N, N/2, N/4 rows): NOT passed as written, by one set
 Measure 1, answers that differ between w = .05 and .8: 7, 7, 8 of 20 for N/4, N/2, N (was to be not higher at N). Measure 2, mean difference of their errors: .0165, .0109, .0009: falls at both steps, as expected; but one set (810031, noise 1.0) carries most of it, without it .0017, .0019, .0010.
 So the reading written down beforehand as possible applies: a stated belief does not fade in WHICH borderline terms are taken, it fades in what that costs (errors .001 apart at full N; 17 of 20 right at .05, 18 at .8). No fault in the code found or needed: the belief moves the odds by a constant.
+
+## The 155 laws with sin / cos over w (results/curve_w_trig.txt; cheap values)
+No effect worth the name: 67 right now, 67 at .02 and .05, 68 from 1/4 to .95; error .0511 at 1/2 as now, extrapolation .314 against .320. No loss at 1/2. The misses there are not a matter of w: the saved states come from a search that seldom proposes the truth (second-knob report: how often it is among them).
