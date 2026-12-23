@@ -17,7 +17,7 @@ def arms(a):
     Z = np.load(p); X, y, f = Z[f"{r['seed']}_X"], Z[f"{r['seed']}_y"], r.get("front"); assert b == "ours" or f, (r["seed"], r["method"], "no front")
     E = [r["expr"]] if b == "ours" else [r["expr"], f[PP.pick(X, y, f)]["expr"]] if b == "pysr" else [f[OP.pick(X, y, f, sd=s)["mdl"]]["expr"] for s in (None, 1.)]
     same = bool(NR.reproduces(r | dict(method=b), dict(X=X, y=y)))
-    return [o | dict(arm=n + q, expr=e, size=r["size"], reproduces=same) for n, e in zip(NAMES[b], E)] + [o | dict(arm="ours_own", own=dict(expr=r["expr_own"]), reproduces=same)] * ("expr_own" in r)
+    return [o | dict(arm=n + q, expr=e, size=r["size"], reproduces=same) for n, e in zip(NAMES[b], E)] + ([o | dict(arm="ours_own", own=dict(expr=r["expr_own"]), reproduces=same)] if "expr_own" in r else [])
 if __name__ == "__main__":
     B = files(sys.argv[1]); R = [json.loads(l) for p in sys.argv[3:] for l in open(p)]; assert len({(r["seed"], r["method"]) for r in R}) == len(R), "a set was run twice"; M = {r["method"] for r in R}; S = {r["seed"] for r in R}; print(len(S), "sets,", sorted(M), "missing rows:", len(S) * len(M) - len(R))
     with Pool(4) as P, open(sys.argv[2], "w") as f: Q = [q for o in P.imap(arms, [(r, B[r["seed"]]) for r in R], chunksize=4) for q in o]; f.write("".join(json.dumps(q) + "\n" for q in Q))
