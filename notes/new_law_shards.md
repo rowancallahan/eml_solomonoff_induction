@@ -57,3 +57,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - pysr-b started 36 at 02:50 UTC although noise had delivered it at 02:22 (my messages were read late): void, asked to stop. Counting: 45 bms-a (-12%), 67 grid-linear (+1%), 69 pysr-b (second try).
 - VOID: trig-pysr-b's run of 51 (pushed 02:51 UTC, 7dfcba8; request to skip not read). Only noise's run counts, as written at 02:40, although it finishes later; nobody has opened either.
 - **Auditor's decision on 51 (02:54 UTC, no file opened):** noise counts (rule committed 02:39:41, 1726006, before trig-pysr-b's push at 02:51:46). If noise drifts over 20% twice, trig-pysr-b's run counts. No more moves without the auditor's word first. (The moves of 51 at 02:29 and 02:40 had been logged but not sent to the auditor: my omission.)
+- Counting: 51 noise (first run, 1.356 -> 1.355, 678150f), so trig-pysr-b's run of 51 stays void for good.
