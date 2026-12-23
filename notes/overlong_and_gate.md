@@ -99,3 +99,69 @@ All 12 worse draws are negative binomial counts scored as Poisson. Without them 
 
 ## The rank limit (diag/rank_limit.py, 41 stored fits of 27 laws)
 673 of 13,903 scored states with free constants (4.8%) lose their score when refitted from their own constants; 34 of these are within 20 nats of the best state; 1 of 35 best states (850207). 536 of the 673 (80%) have a condition number of 1e4 to 1e5, just below the limit; notes/rank_limit.patch finishes the optimisation there before a state counts, so it can cover those 80%. Harm and time not tested yet.
+
+## Frequency scan for sin / cos of a non-linear argument (notes/waves.patch): one attempt, time-boxed. NOT adopted: two of the marks missed
+Proposal only; prior and score unchanged. For the residual of the current equation: periodogram of f sin(w z + c), amplitudes in closed form, the 12 best scored exactly, then clean; repeated while the score rises, before the regression move.
+z = every one-argument node of the grammar (without neg, sin, cos) on an input, products, ratios. With at most 6 inputs also two features in one argument, free frequencies. f = 1 or a library feature or its inverse (more than 6 inputs: 1 or an input). Fixed before any run on the 28 laws; one limit for many inputs (f) was added after a look at time only.
+
+| mark, fixed before the run | result | |
+|---|---|---|
+| at least 10 of the 28 laws right | 13 (before: 0) | met |
+| error in range on them at least halved | .215 -> .161 (-25%); extrapolation .709 -> .313 | MISSED |
+| no loss on the 60 harm laws | right 38 -> 39, error .0071 -> .0072 (59 or 60 pairs) | met |
+| median time up by at most 20% | see the harm table: +26% on the laws; linreg 3.7 -> 6.3 s | MISSED |
+
+- The error does not halve because 8 laws stay at about .5: three or more terms, or something nested, inside the argument. They carry nearly all of what is left.
+- One law got much worse: 850057, .004 -> .391. The scan alone had reached a far better state (lp -297) than the final answer (lp -639). Cause not looked into.
+- Overlong answers on the 17 laws: see the last line of the first block (print > 3x truth).
+```
+overlong
+850007 sin(((x2 + x1) / x3)) + 0.4838566952882577*x1 | right False True | in 0.0324 0.0000 | ex 1.000 0.000 | secs 113 70 | lp 196 370 | print size 28 7 truth 5 [[10, 12]]
+850025 cos((x3 - sqrt((x1 * x2)))) + 0.51990918027602 | right False True | in 0.0092 0.0000 | ex 0.033 0.000 | secs 111 111 | lp 168 353 | print size 29 6 truth 5 [[40, 40]]
+850047 (x3 + exp(sin((x1 + x2)))) + 1.170373615573402 | right False False | in 0.0020 0.0004 | ex 0.281 0.001 | secs 111 110 | lp -88 -45 | print size 24 13 truth 5 [[10, 0], [40, 0]]
+850054 sin((exp(x1) * 0.578)) + 0.5549995800276575*x1 | right False True | in 0.3634 0.0000 | ex 1.000 0.000 | secs 111 110 | lp -164 378 | print size 19 5 truth 4 [[40, 40], [40, 40]]
+850057 (cos(exp((1.47 / x2))) * (x1 + x2)) + 1.554738 | right False False | in 0.0043 0.3913 | ex 0.016 1.000 | secs 112 112 | lp -110 -639 | print size 25 5 truth 6 [[10, 0]]
+850111 (x2 - cos((log(x1) - (x2 - x1)))) + 1.10674924 | right False True | in 0.0066 0.0002 | ex 0.237 0.001 | secs 111 111 | lp -92 37 | print size 20 8 truth 6 [[10, 40], [40, 26]]
+850117 (cos(exp(x1)) / square(x1)) + 0.25492162641497 | right False True | in 0.0004 0.0000 | ex 1.000 0.000 | secs 111 111 | lp 449 502 | print size 16 6 truth 4 [[10, 28]]
+850121 (x3 * (x1 * sin((x2 + x1)))) + 5.0705012881700 | right False True | in 0.0030 0.0000 | ex 1.000 0.000 | secs 115 112 | lp -505 -335 | print size 27 7 truth 6 [[10, 40]]
+850138 exp(cos(square(x1))) + 0.6263277017420079*x1 | right False False | in 0.0134 0.0002 | ex 1.000 0.001 | secs 113 111 | lp -0 221 | print size 25 14 truth 3 [[40, 0], [40, 0]]
+850207 cos(square(x1)) + 0.5388894027540057*x1 | right False True | in 0.0002 0.0000 | ex 1.000 0.000 | secs 117 110 | lp 232 375 | print size 26 5 truth 3 [[40, 10]]
+850243 (sin(square(x1)) - sin(log(x2))) + 0.630197335 | right False False | in 0.0006 0.0001 | ex 1.000 0.010 | secs 112 111 | lp 196 326 | print size 30 9 truth 4 [[40, 0]]
+850261 (2.19 * sin((x1 * sqrt(x2)))) + 1.213768442151 | right False False | in 0.0094 0.0009 | ex 1.000 1.000 | secs 111 112 | lp -16 59 | print size 32 23 truth 5 [[40, 0], [40, 0]]
+850282 (cos(x1) + sin(square(x1))) + 0.78955881579418 | right False True | in 0.0012 0.0000 | ex 1.000 0.000 | secs 112 111 | lp 156 305 | print size 34 7 truth 4 [[40, 0], [40, 0]]
+850306 (sqrt((x3 * x1)) * sin((x2 - x1))) + 1.4529377 | right False True | in 0.0113 0.0000 | ex 1.000 0.000 | secs 111 79 | lp -187 82 | print size 32 7 truth 6 [[10, 12]]
+850316 (cos((x2 - x1)) * x3) + 1.6777543720283867*x1 | right False True | in 0.0024 0.0000 | ex 0.122 0.000 | secs 112 96 | lp -170 12 | print size 27 6 truth 5 [[10, 10]]
+850327 sin((cos((x2 * sin(x1))) / x2)) + 0.2891696511 | right False False | in 0.0016 0.0013 | ex 0.058 0.061 | secs 111 111 | lp 428 428 | print size 23 23 truth 5 [[10, 1]]
+850340 ((x2 - x3) / (x1 + (sin(x2) / 2.35))) + 1.4378 | right False False | in 0.0121 0.0002 | ex 0.163 0.000 | secs 112 111 | lp -31 38 | print size 24 13 truth 7 [[10, 18]]
+mean {'right': (np.float64(0.0), np.float64(0.5882)), 'mse_in': (np.float64(0.0279), np.float64(0.0232)), 'mse_ex': (np.float64(0.6418), np.float64(0.122)), 'mae_in': (np.float64(0.0784), np.float64(0.0379)), 'mae_ex': (np.float64(0.7295), np.float64(0.1476)), 'secs': (np.float64(111.9759), np.float64(105.8353))} print > 3x truth 17 3
+
+shut gate
+850065 sin(((exp(x1) * (x2 - x1)) + x2)) + 0.54560840 | right False False | in 0.5195 0.4975 | ex 0.750 0.770 | secs 2 1 | lp -322 -322 | print size 2 2 truth 6 [[10, 0]]
+850090 (x2 * cos((x1 * (x2 - (x3 + 2.8))))) + 1.64415 | right False False | in 0.4891 0.5181 | ex 0.930 0.935 | secs 2 2 | lp -664 -664 | print size 2 2 truth 7 [[10, 0]]
+850110 sin(((2.48 - x1) - ((x3 - 0.723) * x2))) + 0.5 | right False True | in 0.4344 0.0000 | ex 0.763 0.000 | secs 4 28 | lp -326 316 | print size 6 9 truth 7 [[10, 10]]
+850113 sin(square(((x1 * x2) + x3))) + 0.543502132141 | right False False | in 0.4912 0.4892 | ex 0.748 0.748 | secs 3 2 | lp -327 -327 | print size 2 2 truth 5 [[10, 0]]
+850162 cos((((exp(x3) / x3) - x1) * x2)) + 0.54071606 | right False False | in 0.4793 0.4895 | ex 0.785 0.786 | secs 3 2 | lp -328 -328 | print size 2 2 truth 6 [[10, 0]]
+850254 cos(((cos((x1 - x2)) * x4) + x3)) + 0.54187549 | right False False | in 0.4993 0.4790 | ex 0.862 0.846 | secs 5 4 | lp -333 -333 | print size 5 5 truth 6 [[10, 0]]
+850259 ((x1 - x2) * sin((1.34 * exp(x2)))) + 0.954243 | right False True | in 0.4890 0.0000 | ex 0.608 0.002 | secs 1 16 | lp -510 165 | print size 2 10 truth 6 [[10, 34]]
+850276 cos(((x3 * cos((x2 + x3))) * x1)) + 0.54253752 | right False False | in 0.5104 0.4655 | ex 0.826 0.807 | secs 6 20 | lp -338 -332 | print size 5 6 truth 6 [[10, 10]]
+850290 sin(exp(sin((x3 * (x2 * x1))))) + 0.1698154366 | right False False | in 0.5105 0.4975 | ex 0.767 0.784 | secs 4 5 | lp 9 9 | print size 3 3 truth 5 [[10, 0], [40, 0]]
+850330 (exp(x1) * sin((x1 * (x2 * x1)))) + 26.6442701 | right False False | in 0.4988 0.6699 | ex 1.000 1.000 | secs 2 14 | lp -1494 -1483 | print size 2 10 truth 6 [[10, 15]]
+850334 sin((x1 * square(x1))) + 0.5252498127988271*x1 | right False True | in 0.6277 0.0000 | ex 0.916 0.000 | secs 1 8 | lp -315 405 | print size 3 5 truth 4 [[40, 10]]
+mean {'right': (np.float64(0.0), np.float64(0.2727)), 'mse_in': (np.float64(0.5045), np.float64(0.3733)), 'mse_ex': (np.float64(0.814), np.float64(0.607)), 'mae_in': (np.float64(0.7415), np.float64(0.5367)), 'mae_ex': (np.float64(0.931), np.float64(0.6907)), 'secs': (np.float64(3.1455), np.float64(9.2545))} print > 3x truth 0 0
+```
+Harm:
+```
+60 laws: 60 pairs | right 38 -> 39 | mse_in 0.0071 -> 0.0071 | mse_ex 0.1250 -> 0.1109 | mae_in 0.0209 -> 0.0206 | mae_ex 0.1709 -> 0.1568 | median s 76.2 -> 95.2, mean 73.0 -> 83.2 | same answer 54
+   850077 right False True in 0.00059 0.00004 ex 0.088 0.000 lp 9.3 31.2 secs 111 111 | cos(add(add(c*cos(c*x1), x3), x4)) + x1 + x2 | sin(add(add(x3, x4), sqrt(x1))) + x1 + x2
+   850325 right False False in 0.00013 0.00007 ex 1.000 0.243 lp -515.2 -516.2 secs 107 110 | exp: cube(x2) + ln(x1) + sq(exp(x2)) + x2 | mul(mul(cos(c*(c + x2)), x2), x1) + x1
+20 linreg N = 50: 20 pairs | right 12 -> 12 | mse_in 0.2686 -> 0.2686 | median s 3.7 -> 6.3, mean 7.6 -> 12.5 | same answer 20
+```
+Not run: the 30 family sets asked for later, fresh draws. No new seeds touched.
+
+## Rank fix alone (notes/rank_limit.patch): harmless, but no gain and slower
+```
+60 laws: 60 pairs | right 38 -> 38 | mse_in 0.0071 -> 0.0071 | mse_ex 0.1250 -> 0.1251 | mae_in 0.0209 -> 0.0210 | mae_ex 0.1709 -> 0.1685 | median s 76.2 -> 99.8, mean 73.0 -> 84.1 | same answer 56
+   850077 right False False in 0.00059 0.00048 ex 0.088 0.004 lp 9.3 -42.5 secs 111 111 | cos(add(add(c*cos(c*x1), x3), x4)) + x1 + x2 | cos((c + add(add(x3, x4), sqrt(x1)))) + div(x4, x1) + x1 + x
+   850356 right False False in 0.00058 0.00085 ex 0.500 0.588 lp 350.8 348.9 secs 29 49 | exp: eml(c*x1, x1) | exp: ln(x1) + sq(x1)
+20 linreg N = 50: 20 pairs | right 12 -> 12 | mse_in 0.2686 -> 0.2686 | median s 3.7 -> 4.0, mean 7.6 -> 8.4 | same answer 20
+```
