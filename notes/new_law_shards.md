@@ -25,3 +25,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Reassigned at 01:14 UTC, not started anywhere, only to finish earlier** (no result known): 61 search-additive -> v2-wide, 71 search-additive -> pysr-b, 64 srbench -> bms-a, 63 synthesis -> trig-pysr-b. The old host skips them through an empty placeholder file that is never committed.
 - **Moved:** shard 45 drifted twice on noise (+42%, -34%), goes to v2-wide. First tries over 20%, repeated: 18 (search-additive, +26%), 32 (grid-mae, just over 20%).
 - Shard 51 (search-additive, not started) is reassigned too. Shard 0: host open, noise has become unsteady.
+- trig-operon's machine restarted about 01:18 UTC during shard 48: 3 rows were finished before, the other 22 run after it at the stored factor (1.21). Rows are stored in the order they finish, so the first 3 rows of the file are the ones before the restart.
