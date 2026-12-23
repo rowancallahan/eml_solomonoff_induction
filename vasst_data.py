@@ -5,7 +5,7 @@ LAWS = dict(sim1=("x1**2 - x2 + 0.5*x3**2", [(0, 1), (2, 3), (4, 5)]), sim2=("6*
 PAPER = [f"{q}/{sd}/{r}" for q in LAWS for sd in (0., .1, .2) for r in range(5)]
 def paper(k):  # 2,000 rows, 90% to train on; test points: fresh ones on the same ranges (in), the next half range above (ex); against the noiseless law
     import sympy as sp; q, sd, r = k.split("/"); t, R = LAWS[q]; xs = sp.symbols(f"x1:{len(R) + 1}"); g = sp.lambdify(xs, sp.sympify(t), "numpy"); rng = np.random.default_rng([2602, 23561, list(LAWS).index(q), int(10 * float(sd)), int(r)]); lo, hi = np.array(R, float).T
-    X = rng.uniform(lo, hi, (2000, len(R))); y = g(*X.T) + float(sd) * rng.standard_normal(2000); Xt, Xe = rng.uniform(lo, hi, (2000, len(R))), rng.uniform(hi, hi + (hi - lo) / 2, (2000, len(R))); return dict(X=X[:1800], y=y[:1800], Xt=Xt, ft=g(*Xt.T), Xe=Xe, fe=g(*Xe.T), truth=t)
+    X = rng.uniform(lo, hi, (2000, len(R))); y = g(*X.T) + float(sd) * rng.standard_normal(2000); Xt, Xe = rng.uniform(lo, hi, (2000, len(R))), rng.uniform(hi, hi + (hi - lo) / 2, (2000, len(R))); return dict(X=X[:1800], y=y[:1800], Xh=X[1800:], yh=y[1800:], Xt=Xt, ft=g(*Xt.T), Xe=Xe, fe=g(*Xe.T), truth=t)
 def family(s): import family as F; return F.draw(s)
 def law(s): import opt_run as R, json; return R.law(s) | dict(truth=next(t["truth"] for t in json.load(open(R.LAWS + "_truths.json")) if t["seed"] == s))
 def sets():
@@ -15,6 +15,7 @@ def draw(b, s): return paper(s) if b == "paper" else law(s) if b == "laws" else 
 def grade(b, s, text):  # one equation as text in x1.. -> right, errors, length; the same for every method
     import sympy as sp, new_law_run as N, family_grade as G; D = draw(b, s); xs = sp.symbols(f"x1:{D['X'].shape[1] + 1}", **({"real": True} if b in ("few", "wide") else {"positive": True})); e = N.parse(text, "", xs); assert e.free_symbols <= set(xs); n = dict(length=sum(1 for _ in sp.preorder_traversal(e)))
     if b in ("few", "wide"): return G.grade(text, D) | n
+    if b == "paper": v = np.broadcast_to(np.asarray(sp.lambdify(xs, e, ["numpy", "scipy"])(*D["Xh"].T), float), 200); n |= dict(rmse_heldout=float(np.sqrt(np.mean((v - D["yh"]) ** 2))))  # the paper's measure
     return N.errors(e, xs, D) | N.right(e, xs, D) | n
 if __name__ == "__main__":
     if sys.argv[1] == "list": print(len(sets()), sets())
