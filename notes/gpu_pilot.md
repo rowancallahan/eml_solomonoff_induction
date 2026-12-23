@@ -33,3 +33,16 @@ for k in 1 2 3 4; do python diag/gpu_pilot.py run --arm $k --seconds 600 --out a
 python diag/gpu_pilot.py report arm?.jsonl
 ```
 Needs torch, numpy, scipy, sympy. Arms 1 and 2: 3.4 h each at most; arm 4 (5 h) needs no GPU and can run elsewhere, but on the CPU of the GPU machine the comparison is cleaner. Resumable. If memory runs out: --batch. The device, memory and trees per second are printed with every equation.
+
+## Rehearsal on CPU, 60 s per equation, one core per arm (after the rules above; results/gpu_pilot/)
+Arm 1 smaller: 100 starts at once, depth 3, 300 steps. Arm 2: batches of 4,000. It tests the code; for arms 1 and 2 it says nothing about a GPU yet.
+
+| | found, of 20 | not found by arm 4 | higher score than arm 4 | speed on one core |
+|---|---|---|---|---|
+| arm 1 | 0 | 0 | 3 (850005, 850129, 850203) | about 40 starts / s |
+| arm 2 | 2 | 1 (850029) | 3 (850005, 850018, 850029) | about 30,000 forests / s |
+| arm 4 | 4 | - | - | - |
+
+**Arm 3 is decided without a GPU: dropped.** It ends by itself after .1 - 3.8 s on one core (p 508 - 927), so a GPU would give the same answers a little sooner. Mean squared error .240 against .213 for arm 4 in 60 s; it scores higher than arm 4 on none of the 10 sets. At 4,251 inputs the scan of all pairs takes 14 s on one core in all (1.1e9 candidates in 3 steps, 1.1 GB; big.txt). The pair scan is not the bottleneck; the choice of a good set of terms is.
+
+Checks of the code (`check`): evidence of 962 constant-free forests equal to Model.score within .001 nats; hardened soft trees have the values of the tensor code. Positive control for arm 1, three laws that are exp-minus-log trees, 45 s: finds 2 of 3 at depth 3; 1/(x1 + x2) is missed by 44 nats. Not tested: CUDA.

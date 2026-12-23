@@ -1,0 +1,20 @@
+{"kind": "law", "seed": 850068, "arm": 2, "secs": 51.1, "lp": -100.74305062611047, "key": "mul(eml(c*x3, x4), x1) + x1 + x2", "trees": 1656729, "per_sec": 32460, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850129, "arm": 2, "secs": 51.5, "lp": 1188.8798804676608, "key": "exp(c*add(c*x1, sqrt(mul(exp(x2), x1)))) + x1", "trees": 1641894, "per_sec": 32158, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850131, "arm": 2, "secs": 51.1, "lp": 68.68249142822087, "key": "mul(x1, x3) + x1 + x3 + x4", "trees": 1217022, "per_sec": 23858, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850165, "arm": 2, "secs": 51.0, "lp": -802.8129411788088, "key": "ln(exp(x1)) + mul(add(x1, x4), x2) + x3 + x4", "trees": 1856336, "per_sec": 36395, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850203, "arm": 2, "secs": 51.2, "lp": -413.48306333903287, "key": "div(add(x1, x3), x4) + x1 + x2", "trees": 1367831, "per_sec": 26779, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850220, "arm": 2, "secs": 51.1, "lp": -197.37210476951373, "key": "mul(mul(inv(add(c*x3, x2)), x1), x1) + x1 + x2", "trees": 1845796, "per_sec": 36171, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850297, "arm": 2, "secs": 51.1, "lp": -589.8686008547301, "key": "mul(add(x2, x3), x1) + x1 + x4", "trees": 1955779, "per_sec": 38331, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850002, "arm": 2, "secs": 51.1, "lp": 389.00017581616504, "key": "sin((c + div(x1, c*x2))) + x1", "trees": 2444963, "per_sec": 47927, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850005, "arm": 2, "secs": 51.1, "lp": -54.226917123494154, "key": "ln(x1) + ln(x3) + mul(x1, x2) + x3", "trees": 1898470, "per_sec": 37205, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850007, "arm": 2, "secs": 51.1, "lp": -205.80272465697726, "key": "sin(add(eml(sqrt(inv(x2)), (c + x1)), x3)) + x1", "trees": 1448533, "per_sec": 28362, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850015, "arm": 2, "secs": 51.2, "lp": 569.550491899658, "key": "div(x2, x1) + inv(x1) + x1", "trees": 1616426, "per_sec": 31660, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850018, "arm": 2, "secs": 51.0, "lp": -440.8144301745574, "key": "sin(mul(sq(x3), x1)) + x1 + x2", "trees": 1593037, "per_sec": 31234, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850025, "arm": 2, "secs": 51.1, "lp": -158.75124553832586, "key": "cos(sub(x3, x2)) + mul(x1, x3) + x3", "trees": 1633364, "per_sec": 31990, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850029, "arm": 2, "secs": 51.2, "lp": 479.62943279041195, "key": "sin(sub(sin(x1), x1)) + x1", "trees": 1540093, "per_sec": 30158, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850001, "arm": 2, "secs": 51.1, "lp": 84.86924907449644, "key": "exp(div(x4, x1)) + x1", "trees": 1272243, "per_sec": 24937, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850004, "arm": 2, "secs": 51.1, "lp": -867.6745102191311, "key": "mul((c + x3), x2) + x1 + x3 + x4", "trees": 1497499, "per_sec": 29344, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850006, "arm": 2, "secs": 51.0, "lp": -1283.7041775093276, "key": "sq(mul(x1, x2)) + x1 + x2", "trees": 1499618, "per_sec": 29390, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850010, "arm": 2, "secs": 51.2, "lp": -306.9345280386478, "key": "div(cube(x3), x4) + x1 + x2", "trees": 1310540, "per_sec": 25662, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850017, "arm": 2, "secs": 51.1, "lp": -1033.7795340731839, "key": "mul(mul(x1, x4), x2) + x1", "trees": 1380502, "per_sec": 27052, "gb": null, "device": "cpu"}
+{"kind": "law", "seed": 850019, "arm": 2, "secs": 51.2, "lp": 362.67321438412023, "key": "div((c + cos(x2)), x1) + x1", "trees": 1896328, "per_sec": 37162, "gb": null, "device": "cpu"}

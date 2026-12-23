@@ -267,3 +267,6 @@ Repeats on one host; raw seconds, errors on the test fold. runner-3 had about 87
 
 ### Would 20,000 cells help the combined candidate? Count on the 28 real sets, 1x (results/diag/finite_loss_combined.jsonl)
 45 fits: the best scored state passes at 2,000 cells in all of them. Nothing to gain at the normal budget. The 1x count says nothing about longer runs.
+
+## Last test of the combined candidate be9cfad8 on 240 new laws (auditor, grid-audit notes/sine_test.md): NOT PASSED by the written marks
+Right 137 -> 155 (18 gained, none lost), squared error .0230 -> .0114, median time 74.3 -> 66.5 s, no harm on 200 mostly linear sets. Overlong equations 11 -> 4, at most 3 were allowed. Adoption as an exception is the owner's decision. These laws are not to be used for tuning this step, and it is not tested again.
