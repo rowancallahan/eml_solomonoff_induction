@@ -23,6 +23,10 @@ def lq(e, p):  # log probability that draw gives the canonical tree e
         return LW[e[0]] + c + log(2) * (e[0] in model.COMM and e[1] != e[2]) + sum(map(f, model.kids(e)))
     return f(e)
 class Final(infer.Model):
+    def build(s, *a, **k):  # the library knows eml(x_i, x_j) only as exp(x_i) - ln(x_j), 9.7 bits dearer, and `state` then refuses the cheap form; here the cheaper one represents the class, as the definition says
+        super().build(*a, **k)
+        for e in [("eml", ("x", i), ("x", j)) for i in range(s.p) for j in range(s.p) if (s.X[:, j] > 0).all()] if s.p <= 12 else []:
+            h = infer.fkey(infer.ev(e, s.Pf, None)); s.rep |= {h: e} if h in s.rep and infer.bits([e], s.p) < infer.bits([s.rep[h]], s.p) else {}
     def prior(s, ch):
         st, rng = ch.st, ch.rng; K, it, n = len(st.trees), st.items(), st.trees.count; z = rng.integers(4); s.log = getattr(s, "log", [])
         if z == 3: return ch.mh(s.state(1 - st.top, it), 0.)
