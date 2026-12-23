@@ -18,3 +18,10 @@ Fields: genomics, chemistry, spectroscopy, medicine, agriculture and ecology, ma
 If more are eligible than a stratum takes, the order is sha256 of "source:name", smallest first, skipping a set when its field, package or collection is full. If fewer are eligible, all are taken and the shortfall is reported, not filled from elsewhere.
 
 **After the coordinator's removals** the rest is split at random, by stratum, half development and half TEST (seed: first 8 hex digits of the sha256 of the sorted final name list). TEST is not run, plotted or summarised until a version is frozen. The list shows N, p and the source only: no correlation, fit or other summary of y beyond its number of distinct values.
+
+## What the rule gave (added after it was applied; nothing above was changed)
+
+`real_sets.py` holds the pool: 124 sets I judged eligible from the 1,837 OpenML regression sets with N >= 40 and p >= 2, and from the data of 33 R / Bioconductor packages. Entry into the pool is a manual judgement (real or simulated, documented target); the pick from it is mechanical. QSAR-TID (868 sets) and LimeSoda (18 wide ones) entered by the same hash order. UCI sets come through their OpenML copies; UCI's own list was not searched separately.
+Pick: 55 sets, wide 25, middle 15, small 15, no shortfall. `data/real_sets/list.json` has URL, version, licence and sha256 of each. Not eligible after cleaning: listeria (rows left), treepipit, gala.
+Three pairs were treated as versions of one set: autoHorse / autoPrice, colleges_usnews / College, cocomo / nasa.
+N and p were known to me when the pool was made; no method was run and y was not looked at beyond counting its distinct values.
