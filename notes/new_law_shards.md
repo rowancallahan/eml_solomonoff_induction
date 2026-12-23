@@ -47,3 +47,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Shard 68 goes to grid-mae instead of synthesis** (synthesis has not started it; its automatic start is cancelled). Only grid-mae's run counts. Written 02:24 UTC, before the start.
 - synthesis' container restarted about 02:25 UTC during the second run of shard 53: the first 16 rows ran before, the other 9 after it at the stored factor (1.422).
 - Shard 54 counts on search-additive (+10%). trig-operon's void run of 58 is kept as results/newlaw_void_58_trig-operon.jsonl (asked for by the auditor as a side check; it cannot change the result).
+- grid-linear: first try of shard 57 drifted (1.909 -> 1.238, -35%); the host rebooted about 02:25 UTC during the second run: the first 17 rows ran before, the last 8 after it at the stored factor (1.237).
