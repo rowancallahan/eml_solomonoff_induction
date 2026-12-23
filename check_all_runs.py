@@ -20,4 +20,14 @@ for r in random.Random(0).sample(R, 200) + random.Random(1).sample(F, 100) + [r 
     else: fn = G.formula(r["equation"], "x1")
     mae = np.abs(fn(pts[0][0]) - pts[0][1]).mean()
     assert abs(mae - float(r["mae_in"])) <= 1e-6 * float(r["mae_in"]) + 1e-12, (suite, case, seed, r["method"], mae, r["mae_in"])
+# newlaw360: the test points are not published; a row graded right must agree with its truth on the training inputs
+import io, sympy as sp
+show = lambda p: subprocess.check_output(["git", "show", f"origin/grid-audit:{p}"])
+Z = np.load(io.BytesIO(show("data_new_laws/block.npz"))); T = {m["seed"]: m["truth"] for m in json.loads(show("data_new_laws/block_truths.json"))}
+N = [r for r in csv.DictReader(open("results/all_runs.csv")) if r["suite"] == "newlaw360" and r["right"] == "1"]
+for r in random.Random(2).sample(N, 100):
+    X = Z[f"{r['seed']}_X"]; xs = sp.symbols(f"x1:{X.shape[1] + 1}", positive=True); names = {v.name: v for v in xs} | {v.name.upper(): v for v in xs} | dict(square=lambda a: a ** 2)
+    g, f = (np.broadcast_to(sp.lambdify(xs, sp.sympify(e.replace("^", "**"), locals=names), ["numpy", "scipy"])(*X.T), len(X)) for e in (r["equation"], T[int(r["seed"])]))
+    assert np.mean((g - f) ** 2) < .01 * f.var(), (r["method"], r["seed"], np.mean((g - f) ** 2) / f.var())
+print("100 right newlaw360 rows agree with their truth")
 print("200 random rows, 100 final1 rows and every Operon row reproduced")

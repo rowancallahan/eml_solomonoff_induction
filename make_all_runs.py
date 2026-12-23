@@ -64,7 +64,7 @@ def add(prio, src, mae_src, budget_file, suite, case, seed, method, raw, equatio
     r["suite"] = dict(srbench0="srbench_clean", srbench1="srbench_noise1").get(suite, suite)
     r["use"] = use(r); RUNS.append((prio, r))
     # BMS stored its fac(z) = z! as gamma(z): write gamma(1 + z) so the CSV equation means what it says (rows already fixed by the runner: fac_fixed, and the three grid_mae names)
-    if method == "bms" and not (raw.get("fac_fixed") or (src.endswith("grid_bms_random.jsonl") and case == "rand_rand" and seed in (23, 31, 128))): r["equation"] = r["equation"].replace("gamma(", "gamma(1 + ")
+    if method == "bms" and not (raw.get("fac_fixed") or (src.split("/")[-1].startswith("grid_bms_random") and case == "rand_rand" and seed in (23, 31, 128, 163))): r["equation"] = r["equation"].replace("gamma(", "gamma(1 + ")
 
 def pick_front(x):  # the last row added: replace the file's formula by operon_pick's (MDL at the estimated noise sd)
     r = RUNS[-1][1]
@@ -198,6 +198,14 @@ if len(P) == 60:
         Q = J("speed", f"speed/bigp/{f}"); assert len(Q) == 20
         for x in Q: p1000(f"speed:results/speed/bigp/{f}", x, m, x["key"], x["exact"], x["mae"], x["mse"], x["ref"])
 else: print("p1000 not complete:", len(P), "of 60")
+# suite newlaw360 (grid-audit, graded once): errors are against the noiseless law, capped at 1 (not the grid's normalisation, so only rel_* are filled); truths in results/newlaw360_truths.csv
+NAME = dict(ours="final_a331ec8")  # the frozen version of that test; not the grid's final1
+NL = J("grid-audit", "new_law_grades.jsonl"); T = {m["seed"]: m for m in json.loads(sh("git", "show", "origin/grid-audit:data_new_laws/block_truths.json"))}
+assert len(NL) == 2520 and sorted(T) == list(range(850_000, 850_360))
+for x in NL:
+    RUNS.append((0, dict(suite="newlaw360", case=x["key"], seed=x["seed"], method=NAME.get(x["arm"], x["arm"]), budget_class="standard", exact="", right=int(x["right"]), right_form=int(x["strict"] and not x["right"]),
+        rel_mae_in=x["mae_in"], rel_mae_ex=x["mae_ex"], rel_mse_in=x["mse_in"], rel_mse_ex=x["mse_ex"], mae_in=None, mae_ex=None, secs=x["secs"], budget=120, status=x["status"], source="grid-audit:results/new_law_grades.jsonl", equation=x.get("expr", ""), use="")))
+with open("results/newlaw360_truths.csv", "w", newline="") as f: csv.writer(f, lineterminator="\n").writerows([("seed", "case", "truth")] + [(s, T[s]["key"], T[s]["truth"]) for s in sorted(T)])
 STEM = {(*k[:4], k[4].split(":", 1)[1]): a for k, a in AUD.items()}  # one file copied between branches: same stem, same secs
 for _, r in RUNS:
     branch, f = r["source"].split(":", 1); stem = f.removeprefix("results/").removesuffix(".jsonl")
@@ -227,6 +235,13 @@ best = {}
 for prio, r in sorted(RUNS, key=lambda t: (bool(t[1]["use"]), failed(t[1]["status"]), t[1].get("right", "") == "", t[0])):  # a good row, then the run the auditor graded
     best.setdefault((r["suite"], r["case"], r["seed"], r["method"], r["budget_class"]), r)
 ROWS = [best[k] for k in sorted(best)]
+# two BMS equations our adapter read wrongly (synthesis); the auditor noted them and left the tables as they are, so they are only marked
+BAD = [x for x in J("synthesis", "bms_reader_corrections.jsonl") if x["changes"]]; assert len(BAD) == 2
+for x in BAD:
+    q = [r for r in ROWS if (r["method"], r["suite"], r["case"], r["seed"]) == ("bms", SRB.get(x["suite"], x["suite"]), x["case"], x["seed"]) and r["source"].endswith(f"/{x['src']}.jsonl")]
+    assert len(q) == 1, (x["src"], x["case"], len(q)); q[0]["status"] = "ok; bms reading fault, correction not applied"
+TEST = {n for v in json.loads(sh("git", "show", "origin/grid-audit:data/real_split.json"))["TEST"].values() for n in v}
+assert not TEST & {r["case"] for r in ROWS} and not any(810_000 <= r["seed"] < 850_000 or r["seed"] >= 860_000 for r in ROWS)
 COLS = "suite case seed method budget_class right nearly right_form official exact_runner right_ic close front_exact rel_mae_in rel_mae_ex rel_mse_in rel_mse_ex mae_in mae_ex secs budget host_factor status use source equation equation_ic".split()
 def write(path, cols, rows):
     w = csv.DictWriter(open(path, "w", newline=""), cols, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(rows)
@@ -271,3 +286,8 @@ ms = [m for m in METHODS if any(C[m, s] for s in SIZE)]
 open("results/right.md", "w").write("Right by the auditor (grid-audit, strict), standard budget. A crash, timeout or out-of-memory counts as wrong. `n of N run`: the other jobs never ran. `not graded`: ran, no grade for this run (left out of the fraction). "
     "The runners' own verdict is `exact_runner` in all_runs.csv and is not comparable between packages.\n\n"
     + "| method | " + " | ".join(SIZE) + " |\n|" + "---|" * (len(SIZE) + 1) + "\n" + "".join("| " + m + " | " + " | ".join(C[m, s] for s in SIZE) + " |\n" for m in ms))
+Q = collections.defaultdict(list)
+for r in ROWS:
+    if r["suite"] == "newlaw360": Q[r["method"]].append(r["right"])
+assert len(Q) == 7 and all(len(v) == 360 for v in Q.values())
+open("results/right.md", "a").write("\nnewlaw360 (360 random laws with an added linear term, graded once; a separate test, not pooled):\n\n| method | right |\n|---|---|\n" + "".join(f"| {m} | {sum(v)}/360 |\n" for m, v in Q.items()))
