@@ -15,7 +15,7 @@ def one(code, b, s):
     D = law(s) if b == "laws" else near(s) if b == "near" else F.draw(s)
     r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; st = r["st"]; o = dict(seed=s, block=b, secs=round(r["secs"], 1), lp=st.lp, top=st.top, trees=repr(st.trees))
     if "STATES" in os.environ: import pickle; C = sorted(r["m"].finite(), key=lambda c: -c.lp)[:2000]; pickle.dump(dict(seed=s, noise=r["m"].noise, states=[(c.top, c.trees, c.lev, c.lpr, c.v) for c in C]), open(f"{os.environ['STATES']}/{s}.pkl", "wb"))
-    if b in ("laws", "near"): return o | {k: capped(U.pred(st, D[z]), D[f]) for k, z, f in (("mse_in", "Xt", "ft"), ("mse_ex", "Xe", "fe"))} | dict(noise_model=r["noise"]) | dict(cell=b,  mse_in=min(1., float(np.mean((q - D["ft"]) ** 2) / D["ft"].var())) if np.isfinite(q).all() else 1., right=bool(U.check(r, D["Xt"], D["ft"], 1e-6)[0]))
+    if b in ("laws", "near"): return o | {k: capped(U.pred(st, D[z]), D[f]) for k, z, f in (("mse_in", "Xt", "ft"), ("mse_ex", "Xe", "fe"))} | dict(noise_model=r["noise"]) | dict(cell=b, right=bool(U.check(r, D["Xt"], D["ft"], 1e-6)[0]))
     import decide as DE; e = DE.eq(st, D["meta"]["p"], D["X"]); return o | dict(expr=e) | {k: D["meta"][k] for k in ("cell", "p", "N", "k", "m", "noise")} | G.grade(e, D)
 def run(code, out, shard, blocks, *arms):
     from multiprocessing.pool import ThreadPool; A = [(n, json.dumps(list(map(float, v.split(","))))) for n, v in (a.split("=") for a in arms)]; k, n = map(int, shard.split("/")); S = [(b, s) for b in blocks.split(",") for s in block(b)][k::n]; done = {(r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); print(len(S), "sets", A, flush=True)

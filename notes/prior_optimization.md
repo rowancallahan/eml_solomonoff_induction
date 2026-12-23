@@ -63,8 +63,9 @@ Same direction, not the same prior. C priced the linear part by 1/((k+1)(k+2)) /
 - Open with the owner: whether a choice between own variants needs the whole 80% interval above the amount, or above 0 with the best estimate at least the amount. Until then the strict form counts.
 - Seeds for the combined search candidate: 811,000-811,499 (auditor), family.py sha256 1eaa588adf78919b; no run before the owner's answer.
 
-## Guard limits, settled before any guard value exists (08:06 UTC; no state of guard 2 has reached me, no law has been ranked under another prior)
+## Guard limits, settled before any guard value exists (08:03 UTC; no state of guard 2 has reached me, no law has been ranked under another prior)
 Both guards (205 laws; 96 nearly linear laws), setting against present prior, paired:
 - Error: the 80% interval of the loss (posterior.py) stays below .01, absolute, capped relative error, in range AND in extrapolation. Replaces "at most 2% higher", which is reported beside it, labelled as the old limit: the present error on these laws is so small that 2% is about .0002.
 - Right answers: not down by more than 1 per 48 (so 2 of 96; 4 of 205).
 If right answers fail at w = 1/2: 1/4 and 1/3 on the cheap values, with what each buys. The choice between them is the owner's.
+- The laws are graded on 2,000 own points inside the generator's range (.5 to 5) and 2,000 beyond it (5 to 7.5), against the published law without noise. This replaces the in-sample guard described above; changed before any value under another prior. (Commit d981527 has a broken opt_run.py: a half-finished edit of mine; nothing was run with it.)
