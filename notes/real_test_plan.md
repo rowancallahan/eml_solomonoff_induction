@@ -41,3 +41,11 @@ Beside the folds that session runs extrapolation splits on the development half 
 
 ## Rule for the TEST half
 Used once per frozen version, entered in the running count of notes/family_plan.md before it is run, reported whatever comes out. **There is no second TEST:** after one use the 21 sets are development data, and a later version needs newly collected sets. So it should be used last, after the family test.
+
+## Measured and simulated sets (23 December, before any result on TEST)
+Ten of the 28 older development sets turned out to be simulated. So for the TEST half, fixed now:
+- **Every claim about real data uses the sets that are documented as measured.** Sets that are simulated, or whose origin the documentation leaves open, are shown in a separate table and enter no claim.
+- The auditor has marked the 21 sets from names and documentation only. The list is encrypted in `audit/real_marks.txt.enc` (key: the one of the breadth block, held by the owner and the auditor) and opened after the test. Enough measured sets are left for the planned test.
+
+## New development sets against the TEST half (23 December)
+70 candidates (real-data ee15ca4) against the 21 sets, `audit/real_overlap.py`: value sets of all numeric columns, both ways, with a shifted copy as the measure of chance. **No candidate holds the rows of a TEST set; none has to go.** At most two columns of one pair agree by more than 30%, all of them counts or small whole numbers. Not compared by content: six files above 40 MB (taxi trips, insurance claims, music, trees, houses in California, colleges) and one without a usable column (solar flares); by description none is a TEST set. The TEST files were read for this comparison only; no value, summary or fit was printed.
