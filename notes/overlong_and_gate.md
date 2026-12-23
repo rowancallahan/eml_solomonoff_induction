@@ -250,3 +250,20 @@ Denominators like 1.88/x5 + x1 - 1.86 sqrt(x1/x5), nearly a complete square: sma
 - 20,000 cells cost about .01 s per state (one number changed); the mean-value form .15 - 1.2 s per state at 200,000 cells, about 45 lines.
 - **Random points are no substitute for the proof:** on f4 the best three states have a true pole at a corner of the box (denominator down to -2.7), and 200,000 random points missed it. The mean-value form refuses them correctly.
 - The prototype holds on 120,597 random cells over all 9,354 trees of the grammar. It is NOT in the candidate.
+
+### Why a331ec8 gives other airfoil answers on runner-3: the amount of search
+Repeats on one host; raw seconds, errors on the test fold. runner-3 had about 875 raw seconds, between the last two columns.
+
+| fold, version | x2 (330 s) | x4 (437 s) | x8 (1,310 s) |
+|---|---|---|---|
+| f0 a331ec8 | .116 | .116 | **.347** (stage 1) |
+| f3 a331ec8 | .181 | .181 | **.284** (-3435, best scored -2832) |
+| f0 combined | .103 | .103 | .085 |
+| f3 combined | .098 | .098 | .099 |
+
+- More search finds more states with a better score whose finiteness is not proven; at x8 they push every provable state out of the 30 kept in the lognormal fit as well. Not chance: more time makes the old version worse.
+- Combined: no answer fell back in these 6 runs. At x8 the best 60 states of the normal fit of f3 are not proven (first provable: number 345); keep caught it (-2861), and the lognormal fit won.
+- So "the best state always passes" holds up to x4 only.
+
+### Would 20,000 cells help the combined candidate? Count on the 28 real sets, 1x (results/diag/finite_loss_combined.jsonl)
+45 fits: the best scored state passes at 2,000 cells in all of them. Nothing to gain at the normal budget. The 1x count says nothing about longer runs.
