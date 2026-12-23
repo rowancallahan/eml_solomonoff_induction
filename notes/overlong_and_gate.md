@@ -201,7 +201,7 @@ So the fault is rare on this kind of data (1 of 128) but large when it strikes; 
 
 ## Combined candidate (WORK IN PROGRESS, not frozen, no fresh data): notes/combined.patch on a331ec8
 Round 2 (2afce91) + cheapest_tree.patch of branch synthesis (a class of equal functions is represented by its cheapest tree) + two pieces of waste removed from the scan. `EML_OFF=scan,keep,cheap` switches parts off, for the attribution only. infer.py cab4aa5ecc41b9ca, model.py afae3c7d00f2d774.
-Arms in the rows: A = a331ec8, R = 2afce91, C = combined, D = C without cheap, E = without scan, G = without keep. combined_dev.jsonl and combined_switches.jsonl were run BEFORE the waste was removed, combined_family.jsonl after it.
+Arms in the rows: A = a331ec8, R = 2afce91, C = combined, D = C without cheap, E = without scan, G = without keep. combined_dev.jsonl and combined_switches.jsonl were run BEFORE the waste was removed, combined_final.jsonl after it.
 
 | data | right | same answer | time (median) |
 |---|---|---|---|
@@ -217,3 +217,36 @@ Arms in the rows: A = a331ec8, R = 2afce91, C = combined, D = C without cheap, E
 Occasion: y = x1 x2 x3 (1/x5 - 1/x4) (N = 1,800, noise .1), missed because one lucky column, ln(x4/x5), beats either half of the right pair. The best pair as a start finds it in the first pilot (-2618 against -2712).
 Count on the 360 known laws, first pilots, all pairs of columns: the best pair beats the regression by 3 nats or more in 7,789 of 452,710 solves (1.7%). Of 139 laws answered wrongly it gives the right equation in 3 where the pilots do not, and beats the reported equation in 1 (850050, by 3 nats). Of 221 answered rightly it is earlier in 4. Cost: as much as the regressions themselves, +48% on the pilots.
 The kind it would help: a product times a difference of two inverses (gravity law); hardly present in the 360.
+
+### Checks of the combined candidate (infer.py cab4aa5ecc41b9ca)
+kernelcheck, peelcheck pass; mixcheck passes, largest share difference .004 (.047 before cheapest_tree: one of 8 chains never reached the two best states); sanity 80/80 with the same equations and scores; 18 deadline runs at most 2.6 s over, no wrong prior. Waste removal: same answers on 100 of 100 family sets, 20 of 20 linreg sets, 82 of 88 laws; the other 6 are runs cut off by the deadline (right: 2afce91 52, before the removal 54, after it 55). Those law runs were not paired in time, so they say nothing about seconds.
+
+## Airfoil with 4 times the budget (diag/real_late.py, results/diag/airfoil_late.txt; development set ctr23_airfoil_self_noise, folds of real_cv.py)
+| fold | a331ec8: error | combined: error | combined without the scan |
+|---|---|---|---|
+| f0 | .116 | .103 | .116 |
+| f1 | .117 | .117 | .117 |
+| f2 | .101 | .087 | not run |
+| f3 | .181 | .098 | .147 |
+| f4 | .134 | .091 | .134 |
+| mean | .130 | .099 | |
+
+- **The loss** (cause found by the session real-data, 2b59b367; confirmed here): in the normal fit of a331ec8 on f0, f3, f4 none of the 60 best states is proven finite; the first provable one is number 141, 501, 515 and was thrown away, so the answer falls to stage 1 (lp about -3480 instead of -3007, -3019, -3005). The lognormal fit saved the answer on this host.
+- **keep alone (scan off) repairs that:** normal fits report the best provable state (-3007, -2985, -3005). It keeps the 30 best states plus the ONE best that passes, not the 30 best that pass; for the answer that is the same, the later chains get fewer good starts.
+- **It does not repair the proof:** these answers lie 90 - 130 nats below the best scored state. With the scan the search takes another way, and in 9 of 10 fits the best 60 states pass or nearly all do (58 - 60); the best one passes in all 10.
+- **Time:** 98% goes into the first call of the regression move (4 climbs per noise model), about 1 s into the shallow chains. The full chains never start, with 1x or 4x: sweeps [40, 0].
+
+### Why the proof fails (diag/proof_cap.py, diag/mean_value.py, results/diag/airfoil_proof.txt)
+Denominators like 1.88/x5 + x1 - 1.86 sqrt(x1/x5), nearly a complete square: smallest value 67, but the interval rules take the three terms as independent. Fits without the scan, the 60 best states:
+
+| fit | 2,000 cells (now) | 20,000 cells | 200,000 cells | mean-value form, 200,000 cells |
+|---|---|---|---|---|
+| f3 lognormal | 4, first number 33 | 52, first number 1 | 60 | 60 |
+| f4 lognormal | 12, first number 29 | 60, first number 1 | 60 | 60 |
+| f0 normal | 0 | 0 | 0 | 0 |
+| f3 normal | 0 | 0 | 0 | 60, first number 1 |
+| f4 normal | 0 | 0 | 0 | 37, first number 4 |
+
+- 20,000 cells cost about .01 s per state (one number changed); the mean-value form .15 - 1.2 s per state at 200,000 cells, about 45 lines.
+- **Random points are no substitute for the proof:** on f4 the best three states have a true pole at a corner of the box (denominator down to -2.7), and 200,000 random points missed it. The mean-value form refuses them correctly.
+- The prototype holds on 120,597 random cells over all 9,354 trees of the grammar. It is NOT in the candidate.

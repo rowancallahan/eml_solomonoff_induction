@@ -1,0 +1,316 @@
+ctr23_airfoil_self_noise f0 x1 A F 0.982: lognormal lp -2964.0 error 0.1164 seconds 115 raw 112 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), 
+  normal: budget 55, used 61, sweeps [40, 0], trace [-3475.8, -2922.1, 57.4], reported -3475.8 | scored on the way 362, best -2922.1, finite among the best 60: 1; best finite: number 60, lp -3042.2, error 0.1154, kept False
+    best state on 200,000 points of the box: 0.0% not finite, range 81.4 .. 167 (y 103 .. 140), error on the test fold 0.0832 | cos(c*x2) + div(mul(add(add(add(add(add(ln(mul(x1, x5)), c*div(x1, x3)), c*sin(c*x3)), c*div(x4, x3)), sqrt(mul(x4, x5))), c*x5), add(c*ln(x1), sin(c*x2))), add(add(add(add(c*inv(x5), x1), c*sqrt(div(x1, x5))), c*inv(x3)), c*sqrt(div(x1, x3)))) + div(x4, x5) +
+    run      calls     1 seconds    0.9 
+    peel     calls    20 seconds   90.3 [(59, -2922.1)]
+    clean    calls    47 seconds    9.3 [(7, -3121.9), (7, -3124.3), (7, -3124.4), '...', (53, -2922.1), (53, -2927.5), (53, -2927.5)]
+    local    calls     7 seconds   14.3 
+    climb    calls     4 seconds   41.0 [(18, -3475.8), (55, -2922.1), (57, -3279.2), (59, -3263.2)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls     3 seconds    1.5 
+  lognormal: budget 50, used 54, sweeps [40, 0], trace [-3480.5, -2964.0, 50.9], reported -2964.0 | scored on the way 484, best -2964.0, finite among the best 60: 53; best finite: number 1, lp -2964.0, error 0.1164, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 75.1 .. 251 (y 103 .. 140), error on the test fold 0.1164 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), x1) + x1 + x2
+    run      calls     1 seconds    0.9 
+    peel     calls    16 seconds   82.2 [(113, -2964.0)]
+    clean    calls    52 seconds    6.3 [(68, -3074.5), (68, -3074.5), (68, -3102.5), '...', (108, -2983.5), (108, -2982.7), (108, -2986.1)]
+    local    calls     7 seconds   11.3 
+    climb    calls     4 seconds   37.1 [(76, -3480.5), (108, -2964.0), (111, -3278.7), (113, -3268.4)]
+    adopt    calls    31 seconds    0.2 
+    finite   calls   184 seconds   38.1 
+ctr23_airfoil_self_noise f0 x4 A F 0.982: lognormal lp -2964.0 error 0.1164 seconds 444 raw 436 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), 
+  normal: budget 221, used 226, sweeps [40, 0], trace [-3475.8, -2917.8, 216.5], reported -3475.8 | scored on the way 1465, best -2917.8, finite among the best 60: 0; best finite: number 141, lp -3007.4, error 0.1181, kept False
+    best state on 200,000 points of the box: 0.0% not finite, range 70.7 .. 167 (y 103 .. 140), error on the test fold 0.0825 | cos(c*x2) + div(mul(add(add(add(add(add(ln(mul(x1, x5)), c*div(x1, x3)), c*sin(c*x3)), c*div(x4, x3)), sqrt(mul(x4, x5))), c*x5), add(c*ln(x1), sin(c*x2))), add(add(add(add(c*inv(x5), x1), c*sqrt(div(x1, x5))), c*inv(x3)), c*sqrt(div(x1, x3)))) + div(x4, x5) +
+    run      calls     1 seconds    0.9 
+    peel     calls    46 seconds  348.6 [(221, -2917.8)]
+    clean    calls   173 seconds   48.1 [(9, -3121.9), (9, -3124.3), (9, -3124.4), '...', (215, -3157.1), (221, -3151.1), (221, -3151.1)]
+    local    calls    11 seconds   22.3 
+    climb    calls     4 seconds  194.7 [(26, -3475.8), (88, -2917.8), (192, -3007.4), (221, -3151.1)]
+    adopt    calls    31 seconds    0.2 
+    finite   calls     3 seconds    4.7 
+  lognormal: budget 216, used 218, sweeps [40, 0], trace [-3480.5, -2964.0, 211.7], reported -2964.0 | scored on the way 1354, best -2964.0, finite among the best 60: 48; best finite: number 1, lp -2964.0, error 0.1164, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 75.1 .. 251 (y 103 .. 140), error on the test fold 0.1164 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), x1) + x1 + x2
+    run      calls     1 seconds    0.9 
+    peel     calls    42 seconds  312.8 [(443, -2964.0)]
+    clean    calls   168 seconds   68.4 [(233, -3074.5), (233, -3074.5), (233, -3102.5), '...', (442, -3009.5), (442, -3044.4), (442, -3053.9)]
+    local    calls    12 seconds   20.0 
+    climb    calls     4 seconds  196.4 [(246, -3480.5), (276, -2964.0), (357, -3034.3), (442, -3004.3)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls   265 seconds   70.7 
+ctr23_airfoil_self_noise f1 x4 A F 0.982: normal lp -2935.5 error 0.1168 seconds 446 raw 438 | div(div(sin(c*x3), sqrt(x5)), x1) + div(div(sq(add(add(add(cos(c*x2), c*div(add(add(add(c*sqrt(mul(x1, x5)), x4), c*sq(mul(x3, x5))), c*sq(mul(x2, x3))), x3)), c*sqrt(div(x1, x3))), ln(mul(x1, x5)))),
+  normal: budget 221, used 223, sweeps [40, 0], trace [-3476.7, -2935.5, 216.4], reported -2935.5 | scored on the way 1825, best -2935.5, finite among the best 60: 58; best finite: number 1, lp -2935.5, error 0.1168, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 82.3 .. 366 (y 103 .. 141), error on the test fold 0.1168 | div(div(sin(c*x3), sqrt(x5)), x1) + div(div(sq(add(add(add(cos(c*x2), c*div(add(add(add(c*sqrt(mul(x1, x5)), x4), c*sq(mul(x3, x5))), c*sq(mul(x2, x3))), x3)), c*sqrt(div(x1, x3))), ln(mul(x1, x5)))), sqrt(x5)), x1) + div(mul((c + x4), x3), x5) + mul(x1, x3) +
+    run      calls     1 seconds    0.9 
+    peel     calls    58 seconds  369.5 [(221, -2935.5)]
+    clean    calls   216 seconds   24.1 [(9, -3062.3), (9, -3062.3), (9, -3087.7), '...', (221, -3029.6), (221, -3042.3), (221, -3062.6)]
+    local    calls    11 seconds   22.5 
+    climb    calls     4 seconds  204.7 [(16, -3476.7), (76, -2935.5), (206, -2995.1), (221, -3029.6)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls     3 seconds    0.0 
+  lognormal: budget 218, used 223, sweeps [40, 0], trace [-3481.0, -2952.9, 215.9], reported -2952.9 | scored on the way 1862, best -2952.9, finite among the best 60: 60; best finite: number 1, lp -2952.9, error 0.1251, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 80.6 .. 235 (y 103 .. 141), error on the test fold 0.1251 | div(div((c + add(cos(mul(x2, x4)), c*sin(c*x3))), x3), sqrt(x1)) + div(mul(ln(x5), sq(add(add(add(add(ln(mul(x1, x5)), c*sqrt(x1)), c*cos(c*x5)), c*div(x4, x3)), c*div(x2, x4)))), x1) + div(x4, x3) + inv(x3) + mul(mul((c + div(x2, x4)), sq(x1)), x3) + mul(x1, 
+    run      calls     1 seconds    1.0 
+    peel     calls    48 seconds  358.4 [(444, -2952.9)]
+    clean    calls   178 seconds   48.2 [(229, -3079.4), (229, -3082.6), (229, -3075.7), '...', (438, -3013.3), (438, -3014.0), (438, -3014.0)]
+    local    calls     9 seconds   16.2 
+    climb    calls     4 seconds  207.1 [(237, -3481.0), (329, -2952.9), (442, -2994.0), (444, -3316.2)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls   125 seconds    0.5 
+ctr23_airfoil_self_noise f2 x4 A F 0.982: normal lp -2872.8 error 0.1005 seconds 450 raw 442 | cos(c*x2) + div(mul(sq(x2), x1), x1) + div(sin(c*x3), x1) + div(sq(add(add(add(add(div(x4, x5), c*div(x4, x3)), c*ln(mul(x1, x5))), c*sq(x2)), c*x1)), sq(x1)) + div(x4, x1) + div(x5, x1) + ln((c + add
+  normal: budget 221, used 224, sweeps [40, 0], trace [-3472.5, -2872.8, 218.1], reported -2872.8 | scored on the way 2630, best -2872.8, finite among the best 60: 60; best finite: number 1, lp -2872.8, error 0.1005, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 68.8 .. 708 (y 104 .. 141), error on the test fold 0.1005 | cos(c*x2) + div(mul(sq(x2), x1), x1) + div(sin(c*x3), x1) + div(sq(add(add(add(add(div(x4, x5), c*div(x4, x3)), c*ln(mul(x1, x5))), c*sq(x2)), c*x1)), sq(x1)) + div(x4, x1) + div(x5, x1) + ln((c + add(div(x4, x3), c*mul(sq(x1), x5)))) + sqrt(x1) + x2 + x4 + x5
+    run      calls     1 seconds    0.9 
+    peel     calls    76 seconds  373.3 [(223, -2872.8)]
+    clean    calls   260 seconds   37.4 [(6, -3124.7), (6, -3127.3), (6, -3127.3), '...', (221, -3029.2), (221, -3030.0), (221, -3030.7)]
+    local    calls     9 seconds    9.4 
+    climb    calls     4 seconds  207.5 [(15, -3472.5), (131, -2872.8), (221, -2988.8), (223, -3265.2)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls     3 seconds    0.0 
+  lognormal: budget 217, used 225, sweeps [40, 0], trace [-3477.2, -2898.3, 212.8], reported -2903.3 | scored on the way 1911, best -2898.3, finite among the best 60: 7; best finite: number 5, lp -2903.3, error 0.0880, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 83.4 .. 159 (y 104 .. 141), error on the test fold 0.0903 | cos(c*x2) + div(mul(add(add(inv(x5), c*cos(c*add(c*sq(x2), x2))), c*sin(c*x3)), x4), add(add(c*div(x4, x5), x1), c*cube(x5))) + inv((c + add(add(add(ln(mul(x1, x3)), c*ln(x5)), c*sqrt(mul(x1, x3))), c*mul(add(add(c*sq(x2), x1), c*x5), x5)))) + x1 + x2 + x4 + x
+    run      calls     1 seconds    1.0 
+    peel     calls    47 seconds  330.0 [(442, -2898.3)]
+    clean    calls   204 seconds   49.9 [(232, -3096.6), (232, -3092.8), (232, -3092.8), '...', (442, -2924.5), (442, -2930.5), (442, -2930.5)]
+    local    calls    12 seconds   17.5 
+    climb    calls     5 seconds  203.0 [(239, -3477.2), (300, -2952.6), (390, -2935.0), (390, -3296.2), (442, -2898.3)]
+    adopt    calls    31 seconds    0.4 
+    finite   calls   129 seconds   12.6 
+ctr23_airfoil_self_noise f3 x4 A F 0.982: lognormal lp -3017.1 error 0.1812 seconds 447 raw 439 | cos(c*x3) + div(sq(add(add(add(add(add(c*div(x4, x3), x1), c*sqrt(mul(x1, x4))), c*sqrt(div(x4, x5))), c*mul(x1, x5)), c*div(x1, x3))), sq(x1)) + exp(x2) + mul(x1, x1) + mul(x2, x5) + x1 + x2 + x3 + x
+  normal: budget 221, used 228, sweeps [40, 0], trace [-3487.9, -2882.6, 218.6], reported -3487.9 | scored on the way 1717, best -2882.6, finite among the best 60: 0; best finite: number 501, lp -3019.3, error 0.1447, kept False
+    best state on 200,000 points of the box: 0.0% not finite, range 29.9 .. 152 (y 103 .. 141), error on the test fold 0.1146 | cos(c*add(add(c*inv(x1), x2), cos(c*x2))) + div(mul(add(add(div(x2, x3), c*sin(c*x3)), c*div(x3, x5)), x4), x1) + ln(add(add(add(add(c*sqrt(mul(x1, x3)), sqrt(mul(x1, x5))), c*ln(mul(x3, x5))), c*ln(x1)), exp(c*x1))) + ln(x5) + mul(ln(x5), sqrt(mul(x4, x5))) +
+    run      calls     1 seconds    1.0 
+    peel     calls    45 seconds  353.9 [(223, -2882.6)]
+    clean    calls   163 seconds   45.7 [(9, -3102.1), (9, -3104.7), (9, -3101.9), '...', (221, -2903.8), (221, -2907.1), (221, -2907.3)]
+    local    calls     9 seconds   18.8 
+    climb    calls     4 seconds  201.1 [(22, -3487.9), (115, -3019.3), (221, -2882.6), (223, -3283.0)]
+    adopt    calls    31 seconds    0.2 
+    finite   calls     3 seconds    4.6 
+  lognormal: budget 213, used 219, sweeps [40, 0], trace [-3492.6, -3017.1, 210.6], reported -3017.1 | scored on the way 1197, best -3017.1, finite among the best 60: 43; best finite: number 1, lp -3017.1, error 0.1554, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 88.6 .. 283 (y 103 .. 141), error on the test fold 0.1554 | cos(c*x3) + div(sq(add(add(add(add(add(c*div(x4, x3), x1), c*sqrt(mul(x1, x4))), c*sqrt(div(x4, x5))), c*mul(x1, x5)), c*div(x1, x3))), sq(x1)) + exp(x2) + mul(x1, x1) + mul(x2, x5) + x1 + x2 + x3 + x4
+    run      calls     1 seconds    1.7 
+    peel     calls    39 seconds  300.4 [(444, -3017.1)]
+    clean    calls   146 seconds   76.2 [(236, -3101.0), (236, -3103.6), (236, -3100.8), '...', (441, -3084.3), (443, -3084.3), (443, -3084.3)]
+    local    calls    10 seconds   15.4 
+    climb    calls     4 seconds  200.7 [(243, -3492.6), (314, -3017.1), (443, -3025.8), (444, -3351.6)]
+    adopt    calls    31 seconds    0.2 
+    finite   calls   626 seconds   97.6 
+ctr23_airfoil_self_noise f4 x4 A F 0.982: lognormal lp -2963.7 error 0.1337 seconds 444 raw 436 | div(cos(c*x3), sqrt(x1)) + div(div(div(x4, x5), x3), sq(x1)) + div(div(mul(x4, x5), x3), x1) + div(div(x4, x3), sqrt(x1)) + div(sqrt(div(x4, x5)), x1) + div(x3, sqrt(x1)) + div(x4, x1) + mul(sq((c + a
+  normal: budget 221, used 228, sweeps [40, 0], trace [-3474.4, -2873.9, 218.1], reported -3474.4 | scored on the way 1301, best -2873.9, finite among the best 60: 0; best finite: number 515, lp -3005.4, error 0.1379, kept False
+    best state on 200,000 points of the box: 0.0% not finite, range 77.9 .. 417 (y 103 .. 141), error on the test fold 0.1152 | div(sq(add(add(add(add(ln(mul(x1, x5)), c*sqrt(div(x1, x3))), c*mul(x2, x4)), exp(c*add(add(add(add(c*cos(c*x2), sin(c*x3)), c*sq(x5)), c*exp(c*x2)), c*div(x3, x5)))), c*mul(x3, x5))), add(add(add(add(add(inv(x5), c*sqrt(div(x1, x5))), c*mul(x1, x2)), c*x1), c
+    run      calls     1 seconds    0.9 
+    peel     calls    33 seconds  319.7 [(223, -2873.9)]
+    clean    calls   124 seconds   64.4 [(8, -3095.3), (8, -3096.1), (8, -3098.5), '...', (221, -2936.8), (221, -2940.7), (221, -2941.4)]
+    local    calls     8 seconds   17.7 
+    climb    calls     4 seconds  203.8 [(19, -3474.4), (56, -2873.9), (221, -2925.3), (223, -3261.3)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls     3 seconds    4.7 
+  lognormal: budget 214, used 216, sweeps [40, 0], trace [-3478.8, -2952.2, 209.9], reported -2963.7 | scored on the way 1826, best -2952.2, finite among the best 60: 53; best finite: number 4, lp -2963.7, error 0.1337, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 56.8 .. 156 (y 103 .. 141), error on the test fold 0.1094 | div(mul(add(add(add(add(add(div(x1, x5), c*cos(c*x3)), c*ln(x4)), c*x5), c*sq(x3)), c*sqrt(div(x4, x5))), x3), x1) + div(mul(add(add(add(add(cos(c*x5), c*div(x2, x1)), c*inv(x4)), c*x3), c*sin(c*x2)), add(c*sq(x1), x4)), x3) + inv((c + add(add(add(add(ln(x1), 
+    run      calls     1 seconds    0.9 
+    peel     calls    51 seconds  341.4 [(442, -2952.2)]
+    clean    calls   187 seconds   51.8 [(236, -3124.9), (236, -3126.9), (236, -3126.9), '...', (439, -2974.0), (439, -2976.1), (439, -2975.0)]
+    local    calls     9 seconds   14.0 
+    climb    calls     4 seconds  196.2 [(246, -3478.8), (391, -2963.7), (442, -2952.2), (442, -3254.9)]
+    adopt    calls    31 seconds    0.1 
+    finite   calls   642 seconds  112.6 
+ctr23_airfoil_self_noise f0 x1 C F 0.982: normal lp -2944.7 error 0.1132 seconds 118 raw 116 | mul(sin(sub(c*cube(x2), c*ln(x5))), x4) + sin(c*add(add(add(add(add(ln(x1), c*sqrt(div(x4, x5))), c*inv(x3)), c*mul(x1, x3)), c*sq(mul(x2, x3))), c*div(x4, x5))) + sin(sub(c*sq(x3), ln(x1))) + x1 + x2
+  normal: budget 55, used 60, sweeps [40, 0], trace [-3475.8, -2944.7, 57.1], reported -2944.7 | scored on the way 805, best -2944.7, finite among the best 60: 60; best finite: number 1, lp -2944.7, error 0.1132, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 85.8 .. 139 (y 103 .. 140), error on the test fold 0.1132 | mul(sin(sub(c*cube(x2), c*ln(x5))), x4) + sin(c*add(add(add(add(add(ln(x1), c*sqrt(div(x4, x5))), c*inv(x3)), c*mul(x1, x3)), c*sq(mul(x2, x3))), c*div(x4, x5))) + sin(sub(c*sq(x3), ln(x1))) + x1 + x2 + x3 + x4 + x5
+    run      calls     1 seconds    0.9 
+    clean    calls    51 seconds   14.6 [(2, -3328.3), (2, -3328.3), (2, -3328.3), '...', (55, -3065.4), (55, -3099.0), (55, -3103.4)]
+    pursue   calls     1 seconds    8.8 [(10, -3120.4)]
+    peel     calls    16 seconds   78.1 [(59, -2944.7)]
+    local    calls     4 seconds    4.1 
+    climb    calls     4 seconds   36.9 [(55, -2944.7), (56, -3121.1), (57, -3279.2), (59, -3263.2)]
+    finite   calls     4 seconds    0.0 
+    adopt    calls    32 seconds    0.2 
+  lognormal: budget 51, used 58, sweeps [40, 0], trace [-3480.5, -2945.5, 54.4], reported -2945.5 | scored on the way 661, best -2945.5, finite among the best 60: 60; best finite: number 1, lp -2945.5, error 0.0968, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 92.1 .. 138 (y 103 .. 140), error on the test fold 0.0968 | mul(div(x4, x1), sin(c*ln(x5))) + mul(sin(sub(c*cube(x2), c*ln(x5))), x4) + sin(c*add(add(add(add(add(ln(x1), c*sqrt(div(x4, x5))), c*div(x4, x3)), c*mul(x2, x3)), c*div(x4, x5)), c*sin(c*x2))) + sin(sub(c*sq(x3), ln(x1))) + x1 + x2 + x3 + x4 + x5
+    run      calls     1 seconds    0.9 
+    clean    calls    43 seconds   17.3 [(62, -3327.0), (62, -3327.0), (62, -3363.4), '...', (109, -3091.2), (111, -3118.6), (111, -3176.8)]
+    pursue   calls     1 seconds    8.9 [(69, -3160.0)]
+    peel     calls    16 seconds   75.3 [(115, -2945.5)]
+    local    calls     4 seconds    4.5 
+    climb    calls     4 seconds   32.1 [(111, -2945.5), (112, -3074.5), (114, -3278.7), (115, -3268.4)]
+    finite   calls   126 seconds    0.3 
+    adopt    calls    32 seconds    1.0 
+ctr23_airfoil_self_noise f0 x4 C F 0.982: normal lp -2834.3 error 0.1029 seconds 445 raw 437 | mul(add(div(x4, x1), c*sq(div(x5, x4))), sin(sub(c*cube(x2), c*ln(x5)))) + mul(x3, x5) + sin(c*add(add(add(add(add(mul(x1, x4), c*sqrt(mul(x1, x4))), c*sin(c*x2)), c*ln(mul(x3, x5))), c*mul(x1, x5)), 
+  normal: budget 221, used 223, sweeps [40, 0], trace [-3475.8, -2834.3, 216.5], reported -2834.3 | scored on the way 2791, best -2834.3, finite among the best 60: 60; best finite: number 1, lp -2834.3, error 0.1029, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 78.1 .. 140 (y 103 .. 140), error on the test fold 0.1029 | mul(add(div(x4, x1), c*sq(div(x5, x4))), sin(sub(c*cube(x2), c*ln(x5)))) + mul(x3, x5) + sin(c*add(add(add(add(add(mul(x1, x4), c*sqrt(mul(x1, x4))), c*sin(c*x2)), c*ln(mul(x3, x5))), c*mul(x1, x5)), c*ln(x1))) + sin(c*x3) + x1 + x2 + x3 + x4
+    run      calls     1 seconds    0.9 
+    clean    calls   258 seconds   69.3 [(2, -3328.3), (2, -3328.3), (2, -3328.3), '...', (221, -3178.1), (221, -3179.4), (221, -3185.9)]
+    pursue   calls     1 seconds    9.0 [(10, -3120.4)]
+    peel     calls    58 seconds  311.1 [(221, -2834.3)]
+    local    calls    13 seconds   16.9 
+    climb    calls     4 seconds  201.0 [(103, -2834.3), (140, -2917.8), (216, -3007.4), (221, -3171.5)]
+    finite   calls     4 seconds    0.0 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 219, used 222, sweeps [40, 0], trace [-3480.5, -2899.5, 215.3], reported -2899.5 | scored on the way 2291, best -2899.5, finite among the best 60: 58; best finite: number 1, lp -2899.5, error 0.0905, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 87.2 .. 138 (y 103 .. 140), error on the test fold 0.0905 | mul(div(x4, x1), sin(c*add(ln(x5), c*sin(c*x2)))) + mul(sin(sub(c*cube(x2), c*ln(x5))), x4) + sin(c*add(add(add(add(add(add(add(ln(x1), c*mul(x2, x3)), c*div(x4, x3)), c*sqrt(div(x4, x5))), c*ln(x3)), c*sqrt(mul(x1, x3))), c*div(x4, x5)), c*sin(c*x2))) + sin(s
+    run      calls     1 seconds    0.9 
+    clean    calls   219 seconds   64.6 [(226, -3327.0), (226, -3327.0), (226, -3363.4), '...', (440, -3044.0), (440, -3042.0), (440, -3042.0)]
+    pursue   calls     1 seconds    9.5 [(233, -3160.0)]
+    peel     calls    57 seconds  313.3 [(443, -2899.5)]
+    local    calls    13 seconds   16.2 
+    climb    calls     4 seconds  195.5 [(365, -2899.5), (388, -2964.0), (442, -3034.3), (443, -3268.4)]
+    finite   calls   126 seconds    0.1 
+    adopt    calls    32 seconds    0.3 
+ctr23_airfoil_self_noise f1 x4 C F 0.982: normal lp -2845.0 error 0.1172 seconds 445 raw 437 | div(mul(add(sin(c*x2), sin(c*x3)), x4), x1) + div(sin(c*mul(x1, x3)), x1) + div(sin((c + c*sq(x5))), x1) + sin(c*add(add(add(add(ln(x1), c*exp(c*x5)), c*cos(c*x2)), c*sqrt(div(x4, x3))), c*mul(x1, x5)
+  normal: budget 221, used 224, sweeps [40, 0], trace [-3476.7, -2845.0, 216.3], reported -2845.0 | scored on the way 2879, best -2845.0, finite among the best 60: 60; best finite: number 1, lp -2845.0, error 0.1172, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 90.8 .. 140 (y 103 .. 141), error on the test fold 0.1172 | div(mul(add(sin(c*x2), sin(c*x3)), x4), x1) + div(sin(c*mul(x1, x3)), x1) + div(sin((c + c*sq(x5))), x1) + sin(c*add(add(add(add(ln(x1), c*exp(c*x5)), c*cos(c*x2)), c*sqrt(div(x4, x3))), c*mul(x1, x5))) + sin(sub(c*sqrt(x5), c*ln(x4))) + sqrt(div(x1, x5)) + sq
+    run      calls     1 seconds    1.8 
+    clean    calls   275 seconds   47.0 [(4, -3337.8), (4, -3337.8), (4, -3405.3), '...', (219, -3028.9), (219, -3025.6), (219, -3030.2)]
+    pursue   calls     1 seconds   14.8 [(17, -3143.9)]
+    peel     calls    67 seconds  322.7 [(222, -2845.0)]
+    local    calls    12 seconds   14.4 
+    climb    calls     4 seconds  194.4 [(128, -2845.0), (160, -2935.5), (221, -3016.7), (222, -3258.0)]
+    finite   calls     4 seconds    0.0 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 217, used 220, sweeps [40, 0], trace [-3481.0, -2852.6, 213.8], reported -2852.6 | scored on the way 2480, best -2852.6, finite among the best 60: 60; best finite: number 1, lp -2852.6, error 0.1154, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 95.6 .. 145 (y 103 .. 141), error on the test fold 0.1154 | div(sin((c + c*cube(x3))), x1) + div(x4, x3) + ln(x3) + mul(cos(c*mul(x2, x5)), div(x4, x1)) + mul(cos(c*x2), ln(x3)) + mul(x2, x3) + sin(c*add(add(add(add(ln(x1), c*sqrt(div(x4, x3))), c*exp(c*x5)), c*cos(c*x2)), c*div(x5, x1))) + sq(x1) + x4 + x5
+    run      calls     1 seconds    0.9 
+    clean    calls   228 seconds   50.3 [(227, -3335.4), (227, -3335.4), (227, -3410.2), '...', (439, -3288.0), (439, -3285.8), (439, -3285.8)]
+    pursue   calls     1 seconds   11.0 [(236, -3125.8)]
+    peel     calls    54 seconds  328.5 [(443, -2852.6)]
+    local    calls    10 seconds   10.6 
+    climb    calls     4 seconds  197.4 [(368, -2852.6), (431, -2952.9), (442, -3126.7), (443, -3316.2)]
+    finite   calls   126 seconds    0.1 
+    adopt    calls    32 seconds    0.2 
+ctr23_airfoil_self_noise f2 x4 C F 0.982: lognormal lp -2869.7 error 0.0869 seconds 445 raw 437 | div(div(ln(mul(x1, x3)), x5), x4) + mul(div(x4, x1), sin(c*add(add(c*mul(x2, x3), sin(c*x2)), c*sqrt(x4)))) + sin(add(ln(x1), c*add(add(add(ln(mul(x1, x3)), c*exp(c*x5)), c*mul(x1, x3)), c*div(add(add
+  normal: budget 221, used 224, sweeps [40, 0], trace [-3472.5, -2872.8, 217.3], reported -2872.8 | scored on the way 3584, best -2872.8, finite among the best 60: 59; best finite: number 1, lp -2872.8, error 0.1005, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 68.8 .. 708 (y 104 .. 141), error on the test fold 0.1005 | cos(c*x2) + div(mul(sq(x2), x1), x1) + div(sin(c*x3), x1) + div(sq(add(add(add(add(div(x4, x5), c*div(x4, x3)), c*ln(mul(x1, x5))), c*sq(x2)), c*x1)), sq(x1)) + div(x4, x1) + div(x5, x1) + ln((c + add(div(x4, x3), c*mul(sq(x1), x5)))) + sqrt(x1) + x2 + x4 + x5
+    run      calls     1 seconds    0.9 
+    clean    calls   331 seconds   50.3 [(2, -3355.2), (2, -3355.2), (2, -3355.2), '...', (221, -3075.5), (221, -3078.6), (221, -3079.0)]
+    pursue   calls     1 seconds    7.7 [(9, -3147.2)]
+    peel     calls    87 seconds  344.2 [(222, -2872.8)]
+    local    calls    11 seconds    8.5 
+    climb    calls     4 seconds  203.9 [(102, -2880.0), (193, -2872.8), (221, -3035.7), (222, -3265.2)]
+    finite   calls     4 seconds    0.0 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 218, used 221, sweeps [40, 0], trace [-3477.2, -2869.7, 213.9], reported -2869.7 | scored on the way 2656, best -2869.7, finite among the best 60: 60; best finite: number 1, lp -2869.7, error 0.0869, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 88.5 .. 140 (y 104 .. 141), error on the test fold 0.0869 | div(div(ln(mul(x1, x3)), x5), x4) + mul(div(x4, x1), sin(c*add(add(c*mul(x2, x3), sin(c*x2)), c*sqrt(x4)))) + sin(add(ln(x1), c*add(add(add(ln(mul(x1, x3)), c*exp(c*x5)), c*mul(x1, x3)), c*div(add(add(c*sin(div(x2, x3)), x4), c*sin(c*x2)), x3)))) + x1 + x3 + x
+    run      calls     1 seconds    0.9 
+    clean    calls   243 seconds   58.4 [(226, -3350.9), (226, -3350.9), (226, -3350.9), '...', (442, -2983.9), (442, -2985.0), (442, -2985.8)]
+    pursue   calls     1 seconds    9.5 [(234, -3114.9)]
+    peel     calls    56 seconds  321.7 [(442, -2869.7)]
+    local    calls    13 seconds   14.5 
+    climb    calls     4 seconds  198.4 [(320, -2869.7), (377, -2952.6), (442, -2980.2), (442, -3296.2)]
+    finite   calls   126 seconds    0.1 
+    adopt    calls    32 seconds    0.2 
+ctr23_airfoil_self_noise f3 x4 C F 0.982: lognormal lp -2834.4 error 0.0976 seconds 443 raw 436 | cos(c*x2) + div(div(x3, x5), sqrt(x1)) + div(sin(c*x3), x1) + div(sq(x5), sqrt(x1)) + div(x4, x1) + mul(cos(c*div(x4, x3)), div(x2, x1)) + sin(add(add(add(ln(x1), c*ln(mul(x3, x5))), c*cos(c*x2)), c*l
+  normal: budget 221, used 226, sweeps [40, 0], trace [-3487.9, -2879.6, 217.7], reported -2879.6 | scored on the way 2723, best -2879.6, finite among the best 60: 60; best finite: number 1, lp -2879.6, error 0.1035, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 86.3 .. 153 (y 103 .. 141), error on the test fold 0.1035 | cos(c*x2) + div(add(add(ln(x3), c*x4), sin(c*x3)), x1) + div(div(x5, x4), ln(x1)) + div(sin(c*x5), ln(x1)) + mul(cos(c*div(x4, x3)), div(x2, x1)) + sin(add(mul(x2, x3), c*add(add(add(add(ln(x1), c*ln(mul(x3, x5))), cos(mul(c*add(c*x2, x1), x3))), c*sin(c*x2)),
+    run      calls     1 seconds    0.9 
+    clean    calls   251 seconds   58.0 [(2, -3346.5), (2, -3398.8), (2, -3346.5), '...', (221, -3175.5), (221, -3179.5), (221, -3179.6)]
+    pursue   calls     1 seconds    7.4 [(8, -3181.5)]
+    peel     calls    64 seconds  326.9 [(222, -2879.6)]
+    local    calls    11 seconds   12.5 
+    climb    calls     4 seconds  194.7 [(123, -2879.6), (198, -3019.3), (221, -2963.9), (222, -3283.0)]
+    finite   calls     4 seconds    0.1 
+    adopt    calls    32 seconds    0.2 
+  lognormal: budget 216, used 218, sweeps [40, 0], trace [-3492.6, -2834.4, 212.3], reported -2834.4 | scored on the way 2094, best -2834.4, finite among the best 60: 60; best finite: number 1, lp -2834.4, error 0.0976, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range -73.7 .. 151 (y 103 .. 141), error on the test fold 0.0976 | cos(c*x2) + div(div(x3, x5), sqrt(x1)) + div(sin(c*x3), x1) + div(sq(x5), sqrt(x1)) + div(x4, x1) + mul(cos(c*div(x4, x3)), div(x2, x1)) + sin(add(add(add(ln(x1), c*ln(mul(x3, x5))), c*cos(c*x2)), c*ln(x4))) + sq(x5) + sqrt(div(x2, x1)) + sqrt(x2) + x1 + x2 + 
+    run      calls     1 seconds    0.9 
+    clean    calls   212 seconds   55.5 [(228, -3344.7), (228, -3390.5), (228, -3399.0), '...', (442, -3110.5), (442, -3116.2), (442, -3120.9)]
+    pursue   calls     1 seconds   10.4 [(237, -3174.6)]
+    peel     calls    51 seconds  321.8 [(443, -2834.4)]
+    local    calls    11 seconds   12.5 
+    climb    calls     4 seconds  190.7 [(364, -2834.4), (422, -3017.1), (442, -3109.9), (443, -3351.6)]
+    finite   calls   126 seconds    0.1 
+    adopt    calls    32 seconds    0.1 
+ctr23_airfoil_self_noise f4 x4 C F 0.982: normal lp -2828.9 error 0.0905 seconds 448 raw 440 | div(ln(x1), sq(x3)) + div(x4, x1) + mul(cos(c*x3), div(x4, x1)) + mul(cos(sub(c*x3, c*x5)), x2) + mul(cube(x5), div(x4, x1)) + mul(div(x4, x1), mul(x2, x3)) + mul(div(x4, x1), sq(div(x2, x5))) + sin(c
+  normal: budget 221, used 223, sweeps [40, 0], trace [-3474.4, -2828.9, 217.3], reported -2828.9 | scored on the way 2257, best -2828.9, finite among the best 60: 60; best finite: number 1, lp -2828.9, error 0.0905, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range -1.05e+03 .. 189 (y 103 .. 141), error on the test fold 0.0905 | div(ln(x1), sq(x3)) + div(x4, x1) + mul(cos(c*x3), div(x4, x1)) + mul(cos(sub(c*x3, c*x5)), x2) + mul(cube(x5), div(x4, x1)) + mul(div(x4, x1), mul(x2, x3)) + mul(div(x4, x1), sq(div(x2, x5))) + sin(c*add(add(add(add(add(ln(x1), c*ln(mul(x3, x5))), exp(c*x4)),
+    run      calls     1 seconds    1.0 
+    clean    calls   208 seconds   68.0 [(3, -3352.7), (3, -3352.7), (3, -3352.7), '...', (221, -3098.2), (221, -3106.9), (221, -3109.1)]
+    pursue   calls     1 seconds    9.5 [(10, -3076.2)]
+    peel     calls    51 seconds  299.7 [(222, -2828.9)]
+    local    calls    10 seconds   12.6 
+    climb    calls     4 seconds  198.6 [(164, -2828.9), (185, -2873.9), (221, -2984.2), (222, -3261.3)]
+    finite   calls     4 seconds    0.0 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 218, used 224, sweeps [40, 0], trace [-3478.8, -2859.3, 215.2], reported -2859.3 | scored on the way 2388, best -2859.3, finite among the best 60: 60; best finite: number 1, lp -2859.3, error 0.1004, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 83.3 .. 141 (y 103 .. 141), error on the test fold 0.1004 | div(div(x4, x1), x3) + div(sin(c*x3), sqrt(x1)) + div(sqrt(x1), x3) + div(x2, x5) + div(x4, x1) + mul(cos(c*sq(x5)), div(x4, x1)) + mul(cos(sub(c*x3, c*exp(x5))), x2) + mul(x2, x3) + sin(c*add(add(add(add(add(ln(x1), c*sqrt(div(x4, x5))), c*mul(x1, x3)), c*ln(
+    run      calls     1 seconds    0.9 
+    clean    calls   209 seconds   63.0 [(226, -3350.1), (226, -3350.1), (226, -3392.1), '...', (439, -3018.9), (439, -3019.2), (439, -3018.9)]
+    pursue   calls     1 seconds    9.9 [(234, -3075.2)]
+    peel     calls    56 seconds  337.4 [(443, -2859.3)]
+    local    calls     8 seconds    8.3 
+    climb    calls     4 seconds  193.0 [(401, -2859.3), (442, -3010.0), (443, -3274.5), (443, -3254.9)]
+    finite   calls   126 seconds    0.1 
+    adopt    calls    32 seconds    0.3 
+ctr23_airfoil_self_noise f0 x4 E F 0.982: lognormal lp -2964.0 error 0.1164 seconds 444 raw 436 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), 
+  normal: budget 221, used 224, sweeps [40, 0], trace [-3475.8, -2917.8, 217.4], reported -3007.4 | scored on the way 1796, best -2917.8, finite among the best 60: 0; best finite: number 141, lp -3007.4, error 0.1181, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 70.7 .. 167 (y 103 .. 140), error on the test fold 0.0825 | cos(c*x2) + div(mul(add(add(add(add(add(ln(mul(x1, x5)), c*div(x1, x3)), c*sin(c*x3)), c*div(x4, x3)), sqrt(mul(x4, x5))), c*x5), add(c*ln(x1), sin(c*x2))), add(add(add(add(c*inv(x5), x1), c*sqrt(div(x1, x5))), c*inv(x3)), c*sqrt(div(x1, x3)))) + div(x4, x5) +
+    run      calls     1 seconds    0.9 
+    peel     calls    46 seconds  292.1 [(221, -2917.8)]
+    clean    calls   198 seconds   89.6 [(4, -3121.9), (4, -3124.3), (4, -3124.4), '...', (221, -3117.2), (221, -3118.8), (221, -3119.3)]
+    local    calls    11 seconds   12.9 
+    climb    calls     4 seconds  211.1 [(10, -3475.8), (51, -2917.8), (111, -3007.4), (221, -3017.1)]
+    finite   calls   144 seconds    1.1 
+    adopt    calls    32 seconds    0.2 
+  lognormal: budget 217, used 219, sweeps [40, 0], trace [-3480.5, -2964.0, 212.9], reported -2964.0 | scored on the way 1378, best -2964.0, finite among the best 60: 48; best finite: number 1, lp -2964.0, error 0.1164, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 75.1 .. 251 (y 103 .. 140), error on the test fold 0.1164 | div(mul(add(add(ln(c*x5), c*add(c*x1, x4)), c*sqrt(x3)), sq(add(add(add(add(add(cos(c*add(cos(c*x3), x2)), c*sqrt(x1)), ln(mul(x1, x5))), c*sqrt(mul(x1, x2))), c*sqrt(div(x1, x3))), c*div(x4, x3)))), x1) + x1 + x2
+    run      calls     1 seconds    0.9 
+    peel     calls    42 seconds  300.6 [(442, -2964.0)]
+    clean    calls   168 seconds   86.1 [(231, -3074.5), (231, -3074.5), (231, -3102.5), '...', (428, -3004.3), (432, -3033.2), (438, -3047.3)]
+    local    calls    12 seconds   16.4 
+    climb    calls     4 seconds  202.7 [(239, -3480.5), (265, -2964.0), (342, -3034.3), (442, -3004.3)]
+    finite   calls   266 seconds    2.4 
+    adopt    calls    32 seconds    0.2 
+ctr23_airfoil_self_noise f1 x4 E F 0.982: normal lp -2935.5 error 0.1168 seconds 448 raw 440 | div(div(sin(c*x3), sqrt(x5)), x1) + div(div(sq(add(add(add(cos(c*x2), c*div(add(add(add(c*sqrt(mul(x1, x5)), x4), c*sq(mul(x3, x5))), c*sq(mul(x2, x3))), x3)), c*sqrt(div(x1, x3))), ln(mul(x1, x5)))),
+  normal: budget 221, used 224, sweeps [40, 0], trace [-3476.7, -2935.5, 216.8], reported -2935.5 | scored on the way 2640, best -2935.5, finite among the best 60: 43; best finite: number 1, lp -2935.5, error 0.1168, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 82.3 .. 366 (y 103 .. 141), error on the test fold 0.1168 | div(div(sin(c*x3), sqrt(x5)), x1) + div(div(sq(add(add(add(cos(c*x2), c*div(add(add(add(c*sqrt(mul(x1, x5)), x4), c*sq(mul(x3, x5))), c*sq(mul(x2, x3))), x3)), c*sqrt(div(x1, x3))), ln(mul(x1, x5)))), sqrt(x5)), x1) + div(mul((c + x4), x3), x5) + mul(x1, x3) +
+    run      calls     1 seconds    0.9 
+    peel     calls    72 seconds  332.4 [(222, -2935.5)]
+    clean    calls   280 seconds   56.6 [(5, -3062.3), (5, -3062.3), (5, -3087.7), '...', (219, -2958.6), (219, -2958.6), (219, -2958.6)]
+    local    calls    13 seconds   16.9 
+    climb    calls     4 seconds  212.0 [(10, -3476.7), (35, -2935.5), (121, -2995.1), (221, -2938.2)]
+    finite   calls     4 seconds    0.1 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 218, used 224, sweeps [40, 0], trace [-3481.0, -2952.9, 215.2], reported -2952.9 | scored on the way 2144, best -2952.9, finite among the best 60: 60; best finite: number 1, lp -2952.9, error 0.1251, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 80.6 .. 235 (y 103 .. 141), error on the test fold 0.1251 | div(div((c + add(cos(mul(x2, x4)), c*sin(c*x3))), x3), sqrt(x1)) + div(mul(ln(x5), sq(add(add(add(add(ln(mul(x1, x5)), c*sqrt(x1)), c*cos(c*x5)), c*div(x4, x3)), c*div(x2, x4)))), x1) + div(x4, x3) + inv(x3) + mul(mul((c + div(x2, x4)), sq(x1)), x3) + mul(x1, 
+    run      calls     1 seconds    1.0 
+    peel     calls    59 seconds  341.8 [(444, -2952.9)]
+    clean    calls   218 seconds   57.2 [(231, -3079.4), (231, -3082.6), (231, -3075.7), '...', (441, -2997.0), (442, -2994.0), (442, -2997.2)]
+    local    calls    10 seconds   15.5 
+    climb    calls     4 seconds  206.1 [(238, -3481.0), (325, -2952.9), (442, -2977.5), (444, -3316.2)]
+    finite   calls   126 seconds    0.3 
+    adopt    calls    32 seconds    0.2 
+ctr23_airfoil_self_noise f3 x4 E F 0.982: normal lp -2985.2 error 0.1465 seconds 444 raw 436 | cos(c*add(add(c*inv(x1), x2), cos(c*x2))) + div(mul(add(add(div(x2, x3), c*sin(c*x3)), c*div(x3, x5)), x4), x1) + exp(exp(c*add(add(add(mul(x1, x5), c*sqrt(mul(x1, x3))), c*ln(x1)), c*ln(x3)))) + mul(
+  normal: budget 221, used 225, sweeps [40, 0], trace [-3487.9, -2862.8, 218.9], reported -2985.2 | scored on the way 2694, best -2862.8, finite among the best 60: 0; best finite: number 762, lp -2985.2, error 0.1465, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 78.8 .. 153 (y 103 .. 141), error on the test fold 0.1116 | cos(c*add(add(c*inv(x1), x2), cos(c*x2))) + div(mul(add(add(inv(x3), c*cos(c*x2)), c*sin(c*x3)), x4), x1) + ln(add(add(add(add(c*sqrt(mul(x1, x3)), sqrt(mul(x1, x5))), c*ln(mul(x3, x5))), c*ln(x1)), exp(c*x1))) + ln(x5) + mul(ln(x5), sqrt(mul(x4, x5))) + x1 + 
+    run      calls     1 seconds    0.9 
+    peel     calls    67 seconds  329.8 [(221, -2862.8)]
+    clean    calls   271 seconds   57.9 [(5, -3102.1), (5, -3104.7), (5, -3101.9), '...', (221, -2945.9), (221, -2946.2), (221, -2946.7)]
+    local    calls    12 seconds   13.9 
+    climb    calls     4 seconds  207.2 [(14, -3487.9), (63, -3019.3), (167, -2862.8), (221, -2940.1)]
+    finite   calls   765 seconds    2.9 
+    adopt    calls    32 seconds    0.1 
+  lognormal: budget 217, used 220, sweeps [40, 0], trace [-3492.6, -2978.6, 212.9], reported -3017.1 | scored on the way 1387, best -2978.6, finite among the best 60: 4; best finite: number 33, lp -3017.1, error 0.1554, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 50 .. 223 (y 103 .. 141), error on the test fold 0.1187 | div(mul(add(add(add(add(add(mul(x1, x3), c*div(x4, x1)), c*sin(c*x5)), c*mul(x3, x4)), c*sin(div(x4, x1))), c*sin(c*x2)), x2), x3) + inv((c + add(add(add(ln(x1), c*sqrt(mul(x1, x3))), c*sqrt(mul(x1, x5))), c*ln(mul(x3, x5))))) + mul(div(add(add(add(add(div(x1,
+    run      calls     1 seconds    0.9 
+    peel     calls    39 seconds  289.9 [(442, -2978.6)]
+    clean    calls   170 seconds   94.5 [(232, -3101.0), (232, -3103.6), (232, -3100.8), '...', (442, -3219.7), (442, -3220.9), (442, -3222.2)]
+    local    calls    10 seconds    9.8 
+    climb    calls     4 seconds  204.2 [(238, -3492.6), (284, -3017.1), (430, -2978.6), (442, -3192.1)]
+    finite   calls   952 seconds    5.2 
+    adopt    calls    32 seconds    0.3 
+ctr23_airfoil_self_noise f4 x4 E F 0.982: lognormal lp -2963.7 error 0.1337 seconds 446 raw 438 | div(cos(c*x3), sqrt(x1)) + div(div(div(x4, x5), x3), sq(x1)) + div(div(mul(x4, x5), x3), x1) + div(div(x4, x3), sqrt(x1)) + div(sqrt(div(x4, x5)), x1) + div(x3, sqrt(x1)) + div(x4, x1) + mul(sq((c + a
+  normal: budget 221, used 227, sweeps [40, 0], trace [-3474.4, -2873.9, 220.3], reported -3005.4 | scored on the way 1539, best -2873.9, finite among the best 60: 0; best finite: number 753, lp -3005.4, error 0.1379, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 77.9 .. 417 (y 103 .. 141), error on the test fold 0.1152 | div(sq(add(add(add(add(ln(mul(x1, x5)), c*sqrt(div(x1, x3))), c*mul(x2, x4)), exp(c*add(add(add(add(c*cos(c*x2), sin(c*x3)), c*sq(x5)), c*exp(c*x2)), c*div(x3, x5)))), c*mul(x3, x5))), add(add(add(add(add(inv(x5), c*sqrt(div(x1, x5))), c*mul(x1, x2)), c*x1), c
+    run      calls     1 seconds    0.9 
+    peel     calls    43 seconds  273.5 [(222, -2873.9)]
+    clean    calls   149 seconds   94.5 [(4, -3095.3), (4, -3096.1), (4, -3098.5), '...', (221, -2899.6), (221, -2899.7), (221, -2900.3)]
+    local    calls     9 seconds    7.8 
+    climb    calls     4 seconds  211.6 [(10, -3474.4), (29, -2873.9), (221, -2880.6), (222, -3261.3)]
+    finite   calls   756 seconds    3.0 
+    adopt    calls    32 seconds    0.6 
+  lognormal: budget 215, used 219, sweeps [40, 0], trace [-3478.8, -2949.7, 212.1], reported -2963.7 | scored on the way 2022, best -2949.7, finite among the best 60: 12; best finite: number 29, lp -2963.7, error 0.1337, kept True
+    best state on 200,000 points of the box: 0.0% not finite, range 84.1 .. 865 (y 103 .. 141), error on the test fold 0.1194 | div(mul(add(add(add(add(cos(c*x5), c*div(x2, x1)), c*inv(x4)), c*x3), c*sin(c*x2)), add(c*sq(x1), x4)), x3) + inv((c + add(add(add(add(ln(x1), ln(x3)), c*sqrt(mul(x1, x3))), c*sqrt(mul(x1, x5))), ln(mul(x1, x5))))) + mul(div((c + add(c*sqrt(div(x4, x1)), sq(di
+    run      calls     1 seconds    0.9 
+    peel     calls    55 seconds  331.3 [(443, -2949.7)]
+    clean    calls   208 seconds   59.8 [(231, -3124.9), (231, -3126.9), (232, -3126.9), '...', (438, -2949.7), (439, -2965.1), (440, -2953.0)]
+    local    calls    10 seconds   16.1 
+    climb    calls     4 seconds  204.7 [(238, -3478.8), (367, -2963.7), (442, -2949.7), (443, -3254.9)]
+    finite   calls   934 seconds    5.3 
+    adopt    calls    32 seconds    0.3 
