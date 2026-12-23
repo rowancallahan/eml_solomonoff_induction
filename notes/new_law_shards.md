@@ -45,3 +45,5 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - grid-mae's container restarted about 02:14 UTC during the second run of shard 71: the first 11 rows ran before, the other 14 after it at the stored factor (1.378).
 - Shard 71 counts (1.378 -> 1.314, -5%, restart in the middle). synthesis: first try of 53 drifted (-23%), repeated. Shard 0 counts on bms-a (+9%), 36 on noise (-10%).
 - **Shard 68 goes to grid-mae instead of synthesis** (synthesis has not started it; its automatic start is cancelled). Only grid-mae's run counts. Written 02:24 UTC, before the start.
+- synthesis' container restarted about 02:25 UTC during the second run of shard 53: the first 16 rows ran before, the other 9 after it at the stored factor (1.422).
+- Shard 54 counts on search-additive (+10%). trig-operon's void run of 58 is kept as results/newlaw_void_58_trig-operon.jsonl (asked for by the auditor as a side check; it cannot change the result).
