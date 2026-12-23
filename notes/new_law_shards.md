@@ -58,3 +58,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - VOID: trig-pysr-b's run of 51 (pushed 02:51 UTC, 7dfcba8; request to skip not read). Only noise's run counts, as written at 02:40, although it finishes later; nobody has opened either.
 - **Auditor's decision on 51 (02:54 UTC, no file opened):** noise counts (rule committed 02:39:41, 1726006, before trig-pysr-b's push at 02:51:46). If noise drifts over 20% twice, trig-pysr-b's run counts. No more moves without the auditor's word first. (The moves of 51 at 02:29 and 02:40 had been logged but not sent to the auditor: my omission.)
 - Counting: 51 noise (first run, 1.356 -> 1.355, 678150f), so trig-pysr-b's run of 51 stays void for good.
+- Shard 61: first try on v2-wide drifted (2.109 -> 1.653, -22%), repeated there. pysr-b stopped its run of 36, nothing of it pushed. Void files now pushed: 54 srbench, 58 trig-operon (plus one drift file), 51 trig-pysr-b.
