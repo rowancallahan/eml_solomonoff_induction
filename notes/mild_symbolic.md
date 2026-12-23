@@ -99,3 +99,6 @@ So the earlier "search is not what costs error" holds for 99 of 100 sets, not fo
 
 ## M sets against Operon (21 of 45, provisional): ours .289, Operon .196
 Four sets make more than the whole difference: 810051, 810005, 810023, 810075. We return the empty equation in three and one true and one false input in the fourth; Operon returns 3 to 5 terms, mostly true inputs. Except on 810005 its terms score below ours (-4.5 to -14.5 nats, false ones left out): price.
+
+## Which rival rows count (written 23 December, 05:28 UTC, before any file of rest 4 or 5 existed)
+Each shard has one host, and only its rows count, even if another host runs the shard too: gap 0, rest 0: noise. gap 1, rest 1: grid-pysr-b. gap 2, rest 2: grid-pysr-a. gap 3, rest 3, rest 5: grid-v2-wide. rest 4, 6, 7: synthesis. gap 4 is contained in rest. A second run is kept and not graded.
