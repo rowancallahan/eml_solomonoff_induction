@@ -1,0 +1,8 @@
+"""Joins the four portions of the draw 870,000-870,119, checks that they equal one single run (no law twice), writes X and y only.  usage: laws120.py DIR -> data_new_laws/dev870.npz, dev870_sha256.json; the truths stay in DIR"""
+import sys, json, hashlib, numpy as np
+d = sys.argv[1]; T, Z = [], {}
+for q in (0, 30, 60, 90): T += json.load(open(f"{d}/b_{q}.npz_truths.json")); Z |= dict(np.load(f"{d}/b_{q}.npz"))
+S = [t["seed"] for t in T]; assert S == list(range(870_000, 870_120)) and len(Z) == 6 * 120; key = [json.dumps(t["key"]) for t in T]; assert len(set(key)) == 120, "a law came twice: the later portion must be drawn again after the earlier ones"
+for t in T: s = t["seed"]; assert all(np.isfinite(Z[f"{s}_{k}"]).all() for k in ("X", "y", "Xt", "ft", "Xe", "fe")); assert hashlib.sha256(b"".join(np.ascontiguousarray(Z[f"{s}_{k}"]).tobytes() for k in ("X", "y", "Xt", "ft", "Xe", "fe")) + t["truth"].encode()).hexdigest() == t["sha256"], s
+np.savez_compressed(f"{d}/all.npz", **Z); json.dump(T, open(f"{d}/all_truths.json", "w")); out = "data_new_laws/dev870"; np.savez_compressed(out + ".npz", **{f"{s}_{k}": Z[f"{s}_{k}"] for s in S for k in ("X", "y")}); sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+json.dump(dict(file=sha(out + ".npz"), sets={str(s): hashlib.sha256(Z[f"{s}_X"].tobytes() + Z[f"{s}_y"].tobytes()).hexdigest() for s in S}, truths_file=sha(f"{d}/all_truths.json"), full_file=sha(f"{d}/all.npz")), open(out + "_sha256.json", "w"), indent=1); print(len(S), "laws, none twice;", "file", sha(out + ".npz")[:16], "truths", sha(f"{d}/all_truths.json")[:16], "inputs", {int(k): sum(Z[f"{s}_X"].shape[1] == k for s in S) for k in range(1, 5)})
