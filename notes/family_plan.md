@@ -116,6 +116,25 @@ Host speed drifted by 47% during this run, over the 20% limit. It matters only f
 - both are reported; "best" without saying at what is not a permitted sentence;
 - the rule stays that a lead in error must hold against the prediction picks as well. In return **our method may enter a prediction pick too** (for example its average over models), declared and frozen before the test, under the same name rule (_own), graded on error only.
 
+## All rivals on development sets 810,000-810,099 (checked 23 December, 08:20 UTC)
+Rows and table by mild-symbolic (7da3032c, results/mild_table_final.txt). The auditor graded all 33 arms again (`audit/family_dev_all.txt`): the same numbers everywhere. The 800 picks of PySR and Operon were made again from the raw fronts: identical. No failed row, none over 125 s, no counted shard over 20% drift.
+**Known data, a331ec8 was developed with some of them in view: a description, no test.** Improvement of ours with 95% interval:
+
+| rival | right terms (ours 68) | points | squared error (ours .182) | improvement |
+|---|---|---|---|---|
+| Operon, declared pick | 36 | +31 [+22, +41] | .187 | +.005 [-.037, +.048] open |
+| PySR, default / length pick | 18 / 33 | +49 / +34 [+25, +44] | .272 / .261 | +.089 / +.078 [+.035, +.134] |
+| PySR, size 120, length pick | 26 | +41 [+31, +52] | .223 | +.041 [+.007, +.080] |
+| spike-and-slab on x, equation | 53 | +15 [+6, +24] | .230 | +.047 [+.007, +.097] |
+| spike-and-slab, library, own fit | - | - | .171 | -.010 [-.045, +.022] open |
+
+- Naming the terms: ahead of every arm by more than the amount. Predicting: level with the best, ahead of none of the best five arms.
+- Hidden mild terms (a), 25 sets: ours 26 of 41 with .24 false symbolic terms per set, Operon 14 with 1.04, PySR's length pick 12 with 1.28, spike-and-slab on the library 26 with 3.40.
+- Purely linear sets: BEHIND spike-and-slab and lasso on x in error, by .03 to .06. Mild sets: BEHIND spike-and-slab's own fit on the library by .042 [.008, .102].
+- Our run on 810,043 exists twice with different equations (cut by the clock); the one of the complete run on one host counts, for all sets alike. With the other one: 67 right, the same error.
+
+**Size limits for the test.** Operon: 30; it is better than 120 in both goals (.187 v .318; 36 v 16 right). PySR: the two limits split: 30 names more terms (33 v 26), 120 has the lower error with the length pick (.223 v .261). Both goals count equally, so **PySR runs with both limits and all four arms count**; "ahead of PySR" needs all of them. The earlier rule (one setting, lower mean error) was written when error was the only main number.
+
 ## Choices that could favour somebody
 - **Us:** additive laws of unnested terms are the form of our model; the inputs of mild terms often act linearly too; the owner's list of terms is known to our developers. The detectable grade forgives missed small effects, which helps any method with a strong size penalty, ours included.
 - **Library methods:** every mild term except the exact w of sin / cos is in their library; the 30-input rule can lose an interaction whose inputs have no linear effect.
