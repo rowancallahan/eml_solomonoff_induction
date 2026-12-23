@@ -1,5 +1,5 @@
 """Family test (notes/family_plan.md on grid-audit): ours, PySR and Operon on files that hold X and y only (audit/family_block.py export).  Made from new_law_drive.py (ad0d5b1f945c16ab).
-usage: bash new_law_env/setup.sh, then $NL/py/bin/python family_drive.py setup | run TAG_qq.npz K/N OUT.jsonl      env: HOST, METHODS ("ours pysr operon pysr_big operon_big"; _big = size limit 120 instead of 30)
+usage: bash new_law_env/setup.sh, then $NL/py/bin/python family_drive.py setup | run TAG_qq.npz K/N OUT.jsonl      env: HOST, METHODS ("ours pysr operon pysr_big").  Size limits, chosen on development data (family_plan.md 0519bf4 on grid-audit): Operon 30; PySR 30 (pysr) and 120 (pysr_big), both count
 The file must have the sha256 in TAG_sha256.json beside it; checked at the start and in every fit.  Seeds come from the file; no generator is imported and no error computed that needs the truth: mse_train = the package's own prediction on the training data.
 Shard K/N = every N-th set of the file.  120 reference seconds of search x host factor F (4 parallel reference jobs, before and after; more than 20% apart: rows go to OUT.drift.T and the whole shard runs again).  secs = search up to the printed equation / F; start-up and compiling (secs_start) not counted.
 4 processes, 1 thread each, 8 GB resident per fit.  A crash, an oom or a run over KILL is a failure of that method and never rerun; the same command after a stop runs only the missing rows."""
@@ -9,7 +9,7 @@ NL = os.environ.get("NL", "/tmp/newlaw"); os.environ |= dict(JULIA_PKG_SERVER=""
 import sys, json, time, hashlib, signal, subprocess, tempfile, numpy as np
 from multiprocessing.pool import ThreadPool
 ROOT = os.path.dirname(os.path.abspath(__file__)); WT = f"{NL}/wt"; REF, BUDGET, KILL, GB = 20.3, 120, 200, 8
-METHODS = tuple(os.environ.get("METHODS", "ours pysr operon pysr_big operon_big").split()); BIG = 120
+METHODS = tuple(os.environ.get("METHODS", "ours pysr operon pysr_big").split()); SIZE = dict(pysr=30, operon=30, pysr_big=120); assert set(METHODS) <= {"ours", *SIZE}
 CODE = dict(ours="a331ec8e55416e81169177b7ee5ca248ddc38194", pysr="656966a3dd016d9c3fb3ea99d4289abbabe91eae", operon="7a6c50a83d36558cf1af1452b605bffcb5f5ae1b", host="b3ada3167ea2cc996b2cea248d161fef34eec10d")  # host: rand_like.py, the reference job
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
 def setup():
@@ -37,13 +37,13 @@ def ours():
         q = np.broadcast_to(sp.lambdify(xs, e, "numpy")(*X.T), len(y)); mu = U.pred(st, X); assert np.allclose(q, mu, rtol=1e-6, atol=1e-6 * np.abs(mu).max()), "printed equation is not the model's"
         return dict(expr=str(e), mse_train=err(mu, y), noise=d["noise"], intercept=bool(d["st"] is d["st0"]), n_scored=d["n_scored"])
     return fit
-def pysr(size=30):
+def pysr(size=SIZE["pysr"]):
     import grid_pysr as P, pysr as Q; fit0, keep = Q.PySRRegressor.fit, []
     def kept(self, *a, **k): self.maxsize = size; keep.append(self); return fit0(self, *a, **k)
     Q.PySRRegressor.fit = kept; P.warm()
     def fit(X, y, seed, B): P.R.BUDGET = B; _, front, best = P.fitp(X, y, seed, "pysr"); return dict(expr=best, mse_train=err(keep[-1].predict(X), y), front=front)
     return fit
-def operon(size=30):
+def operon(size=SIZE["operon"]):
     import rand_base as rb, pyoperon.sklearn as ps; keep = []
     class Keep(ps.SymbolicRegressor):
         def fit(self, X, y): self.max_length = size; keep.append(self); return super().fit(X, y)
@@ -53,8 +53,7 @@ def operon(size=30):
         front = [dict(expr=s(m), length=m["length"], mse=float(m["mean_squared_error"]), bic=float(m["bayesian_information_criterion"]), mdl=float(m["minimum_description_length"])) for m in o.pareto_front_]
         return dict(expr=o.get_model_string(o.model_, 17), mse_train=err(o.predict(X), y), front=front, generations=st["generations"])
     return fit
-def pysr_big(): return pysr(BIG)
-def operon_big(): return operon(BIG)
+def pysr_big(): return pysr(SIZE["pysr_big"])
 def one(m, block, s, B):
     t0 = time.time(); os.chdir(f"{WT}/{m.removesuffix('_big')}"); sys.path[0] = os.getcwd(); X, y = data(block, s); f = globals()[m](); t = time.time(); r = f(X, y, int(s), float(B)); print("ROW " + json.dumps(dict(secs_raw=time.time() - t, secs_start=t - t0) | r))
 
@@ -88,7 +87,7 @@ def run(block, shard, out):
             part = out + ".part"; R = [json.loads(l) for l in open(part)] if os.path.exists(part) else []; assert all(r["driver"] == drv and r["block"] == blk for r in R), "rows of another version"
             F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [(m, block, s, F) for s in S for m in METHODS if (s, m) not in have]; print("host factor", round(F, 3), len(J), "runs", flush=True)
             for r in P.imap_unordered(lambda j: job(*j), J, chunksize=1):
-                r |= dict(file=os.path.basename(block), size={"pysr": 30, "operon": 30, "pysr_big": BIG, "operon_big": BIG}.get(r["method"]), host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
+                r |= dict(file=os.path.basename(block), size=SIZE.get(r["method"]), host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
             G = cal(P); R = [r | dict(host_factor_after=G) for r in R]; bad = abs(G / F - 1) > .2; dst = f"{out}.drift.{int(time.time())}" if bad else out
             open(dst, "w").write("".join(json.dumps(r) + "\n" for r in R)); os.remove(part); print("host factor after", round(G, 3), "DRIFT: the whole shard runs again" if bad else "DONE", flush=True)
             if not bad: return
