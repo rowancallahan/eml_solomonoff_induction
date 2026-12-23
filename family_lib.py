@@ -1,13 +1,14 @@
 """Term library for the linear packages on the family blocks (audit/family.py, notes/family_plan.md). Development seeds only. Rows are read by audit/family_grade.py.
-usage: HOST_FACTOR=f python family_lib.py run FIRST N OUT.jsonl (resumes) | one SEED METHOD ARM(x|lib) SECONDS      METHOD: lasso susie10 susie50 boom1 boom5
+usage: HOST_FACTOR=f python family_lib.py run FIRST N OUT.jsonl (resumes) | one SEED METHOD ARM(x|lib) SECONDS      METHOD: lasso susie50 (x) susie10 (lib) boom5
 Arms: x = the inputs alone. lib = x, x^2, x^3, sin(w x), cos(w x) (w = .5, 1, .. 4) for all inputs; log x for inputs positive in the training data;
 products x_i x_j (i < j) and ratios x_i / x_j (i != j, x_j positive) among 30 distinct inputs: taken alternately from (a) nonzero |coef| of LassoCV on standardized x and (b) |corr(x_j, y)|, (a) first. No truth is used.
 1/x is left out on these blocks (never true there; keep inv=True for real data).
 Two picks per package. Equation pick (expr): least squares on the selected terms. Prediction pick (arm ends in _own, errors only): the package's own coefficients on all columns.
-lasso: LassoCV(cv=5) on standardized columns; selected = nonzero at the min and one-SE alpha; own = lasso_min. susie: L = 10 and 50; selected = highest-PIP term of each 95% credible set (none: intercept only); own = coef(f).
-boom: lm.spike, niter 3000, 500 burn-in, expected model size 1 and 5; selected = inclusion > .5; own = mean beta. boom on lib only: the 1000 columns with the largest |corr(column, y)|, screened inside the time.
-Third pick for susie on lib (_lin): per credible set the linear term if it holds one, else the highest PIP; least squares.
-The better setting of each package on development sets goes into the test. Time: 120 reference s x HOST_FACTOR (library building included), 1 thread, 8 GB address space, 4 processes."""
+Settings chosen by mean mse_in on the development seeds (earlier commits ran susie L 10 and 50, boom size 1 and 5).
+lasso: LassoCV(cv=5) on standardized columns; selected = nonzero at the min and one-SE alpha; own = lasso_min. susie: L = 50 on x, 10 on lib; selected = highest-PIP term of each 95% credible set (none: intercept only); own = coef(f).
+boom: lm.spike, niter 3000, 500 burn-in, expected model size 5; selected = inclusion > .5; own = mean beta. boom on lib only: the 1000 columns with the largest |corr(column, y)|, screened inside the time.
+susie on lib, equation pick (_lin): per credible set the linear term if it holds one, else the highest PIP; least squares.
+Time: 120 reference s x HOST_FACTOR (library building included), 1 thread, 8 GB address space, 4 processes."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, signal, shutil, tempfile, threading, resource, subprocess, numpy as np
@@ -16,10 +17,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "aud
 RS, WS, MEM = os.path.expanduser("~/miniconda/envs/ref/bin/Rscript"), np.arange(1, 9) / 2, 8 * 2 ** 30
 R = dict(susie="library(susieR); f <- susie(X, y, L={a}); b <- coef(f); top <- function(i) i[which.max(f$pip[i])]; s <- unlist(lapply(f$sets$cs, top)); s2 <- unlist(lapply(f$sets$cs, function(i) {{ l <- i[i <= nlin]; top(if (length(l)) l else i) }}))",
          boom="library(BoomSpikeSlab); f <- lm.spike(y ~ X, niter=3000, ping=0, seed=1, expected.model.size={a}); B <- f$beta[-(1:500), , drop=FALSE]; b <- colMeans(B); s <- which(colMeans(B[, -1, drop=FALSE] != 0) > .5)")
-METHODS = ("lasso", "susie10", "susie50", "boom1", "boom5")
+METHODS = (("lasso", "x"), ("lasso", "lib"), ("susie50", "x"), ("susie10", "lib"), ("boom5", "x"), ("boom5", "lib"))  # settings chosen on 810,000-810,099, frozen with the test
 def arms(m, a):
     if m == "lasso": return [f"lasso_min_{a}", f"lasso_1se_{a}", f"lasso_min_{a}_own"]
-    return [f"{m}_{a}"] + [f"{m}_{a}_lin"] * (m.startswith("susie") and a == "lib") + [f"{m}_{a}_own"]
+    return [f"{m}_{a}" + "_lin" * (m.startswith("susie") and a == "lib"), f"{m}_{a}_own"]
 def col(t, X):  # term = (kind, j, k, w)
     k, i, j, w = t; a = X[:, i]
     return {"x": lambda: a, "sq": lambda: a ** 2, "cube": lambda: a ** 3, "log": lambda: np.log(a), "inv": lambda: 1 / a, "sin": lambda: np.sin(w * a), "cos": lambda: np.cos(w * a), "mul": lambda: a * X[:, j], "div": lambda: a / X[:, j]}[k]()
@@ -61,7 +62,7 @@ def one(seed, m, arm, B):
         nlin = sum(q[0] == "x" for q in keep); assert m.startswith("boom") or all(q[0] == "x" for q in keep[:nlin]); s, own, s2 = rfit(m, A, y, nlin); sel = {m: s}; assert len(s2) == m.startswith("susie")
     secs = time.time() - t; w.cancel(); base = dict(seed=seed, status="ok", secs_raw=round(secs, 1), ncol=ncol, ncol_used=len(keep), top30=[j + 1 for j in S])
     rows = []
-    picks = [(n, "", s) for n, s in sel.items()] + ([(m, "_lin", s2[0])] if arms(m, arm)[1].endswith("_lin") else [])
+    picks = [(m, "_lin", s2[0])] if arms(m, arm)[0].endswith("_lin") else [(n, "", s) for n, s in sel.items()]
     for name, suf, s in picks:
         U = [keep[i] for i in s]; v = np.linalg.lstsq(np.c_[np.ones(len(y)), design(U, X)], y, rcond=None)[0]
         rows.append(base | dict(arm=f"{name}_{arm}{suf}", n_terms=len(U), expr=" + ".join([repr(float(v[0]))] + [f"{float(b)!r}*{text(u)}" for b, u in zip(v[1:], U)])))
@@ -83,7 +84,7 @@ def job(a):
 def run(first, n, out):
     F = float(os.environ["HOST_FACTOR"]); seeds = range(int(first), int(first) + int(n)); assert all(s in family.DEV for s in seeds)
     done = {(r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
-    J = [(s, m, a, F) for s in seeds for m in METHODS for a in ("x", "lib") if (s, arms(m, a)[0]) not in done]
+    J = [(s, m, a, F) for s in seeds for m, a in METHODS if (s, arms(m, a)[0]) not in done]
     with ThreadPool(4) as P, open(out, "a") as f:
         for rows in P.imap(job, J):
             f.write("".join(json.dumps(r) + "\n" for r in rows)); f.flush(); print(rows[0]["seed"], rows[0]["arm"], rows[0]["status"][:200], rows[0]["secs"], flush=True)
