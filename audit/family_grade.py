@@ -1,0 +1,82 @@
+"""Grading of the family test; rules: notes/family_plan.md.
+strict: all true terms, nothing false, every coefficient within 10%.  right terms: every detectable true term is in the equation and nothing false; right variables: the same for the inputs; found / false: counted per data set.
+An equation is multiplied out into summands.  A summand is true if, after refitting its inner constants (limits: room), it is a combination of 1 and true terms; summands that contribute less than 1e-6 of the signal's sd are dust.
+usage: family_grade.py test | grade ROWS.jsonl.. [--test-block] [--ours ARM]: with --ours also ARM against every other arm, two-sided sign-flip test over data sets (100,000 flips)    rows as in new_law_run.py; purely linear packages write their equation in x1.. too"""
+import os, sys, json, collections, multiprocessing, numpy as np, sympy as sp, family as F; from scipy.optimize import least_squares
+LIMIT, TOL = 125., 1e-5
+def syms(p): return sp.symbols(f"x1:{p + 1}", real=True)
+def summands(e):  # multiplied out where that is possible; log of a product and a ratio with a sum above are split too
+    e = sp.expand(e, trig=False, log=False, power_exp=False, power_base=False); return [t for t in sp.Add.make_args(e)]
+def span(B, v): b = np.linalg.lstsq(B, v, rcond=None)[0]; r = v - B @ b; return b, float(np.abs(r).max() / (np.abs(v - v.mean()).max() + 1e-300))
+def room(q, u):  # how far an inner constant may move: phase .5, other offset .1, exponent .05, multiplier a quarter of itself (so exp(.3 x) cannot shrink into a linear term)
+    if any(q in a.args for f in u.atoms(sp.sin, sp.cos) for a in f.args if a.is_Add): return .5
+    if any(q in a.args for a in u.atoms(sp.Add)): return .1
+    return .05 if any(a.exp == q for a in u.atoms(sp.Pow)) else .25 * abs(float(q))
+def match(t, xs, X, T):  # summand -> coefficients on the true terms, or None if it is false
+    used = {xs.index(q) for q in t.free_symbols}; K = [i for i, q in enumerate(T) if set(q["inputs"]) <= used]
+    if not K: return None
+    J = sorted(used); ys = [xs[j] for j in J]; B = np.column_stack([np.ones(len(X))] + [F.value(T[i], X) for i in K]); s = B[:, 1:].std(0); B[:, 1:] /= s; c, u = t.as_independent(*ys); fl = sorted(u.atoms(sp.Float), key=float); cs = sp.symbols(f"k0:{len(fl)}"); g = sp.lambdify([cs, ys], u.xreplace(dict(zip(fl, cs))), ["numpy", "scipy"]); z = np.array([float(q) for q in fl])
+    def at(th): v = np.broadcast_to(np.asarray(g(list(th), list(X[:, J].T))), len(X)); return np.nan_to_num(np.asarray(v, float) if np.isrealobj(v) else np.full(len(X), np.nan), nan=1e9, posinf=1e9, neginf=-1e9)
+    with np.errstate(all="ignore"):
+        v = at(z); b, r = span(B, v)
+        if r > TOL and len(z) and r < 1.5:
+            w = np.array([room(q, u) for q in fl])
+            def res(th): v = at(th); d = v - v.mean(); n = np.sqrt((d ** 2).mean()) + 1e-300; return (v - B @ np.linalg.lstsq(B, v, rcond=None)[0]) / n
+            q = least_squares(res, z, bounds=(z - w - 1e-12, z + w + 1e-12), x_scale=np.maximum(np.abs(z), 1e-2), xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=200); v2 = at(q.x); b2, r2 = span(B, v2); b, r = (b2, r2) if r2 < r else (b, r)
+    return {i: float(c) * b[1 + j] / s[j] for j, i in enumerate(K) if abs(b[1 + j]) > 1e-6 * np.abs(b[1:]).max()} if r < TOL else None
+def grade(text, D):  # -> right, variables, found, detectable, false, errors
+    M = D["meta"]; T = M["terms"]; xs = syms(M["p"]); loc = {v.name: v for v in xs}; import new_law_run as R; e = R.parse(text, "", xs); assert e.free_symbols <= set(xs); X = D["Xt"][:600]; sd = float(D["ft"].std()); used, false, coef = set(), 0, collections.defaultdict(float)
+    err = errors(e, xs, D)
+    for t in summands(e):
+        if not t.free_symbols: continue
+        J = sorted(xs.index(q) for q in t.free_symbols)
+        with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(sp.lambdify([xs[j] for j in J], t, ["numpy", "scipy"])(*X[:, J].T)), len(X))
+        if np.isrealobj(v) and np.isfinite(v).all() and v.std() < 1e-6 * sd: continue
+        used |= set(J); m = match(t, xs, X, T); false += m is None
+        for i, c in (m or {}).items(): coef[i] += c
+    got = {i for i, c in coef.items() if abs(c) * F.value(T[i], X).std() > 1e-6 * sd}; seen = {i for i, t in enumerate(T) if t["seen"]}; need = {j for i in seen for j in T[i]["inputs"]}; real = {j for t in T for j in t["inputs"]}
+    return dict(right=seen <= got and not false, variables=need <= used <= real, strict=got == set(range(len(T))) and not false and all(abs(coef[i] - t["b"]) <= .1 * abs(t["b"]) for i, t in enumerate(T)), found=len(seen & got), detectable=len(seen), extra_true=len(got - seen), false=int(false), n_inputs=len(used)) | err
+def errors(e, xs, D):
+    J = sorted(xs.index(q) for q in e.free_symbols); g = sp.lambdify([xs[j] for j in J], e, ["numpy", "scipy"]); o = {}
+    for c, X, f in (("in", D["Xt"], D["ft"]), ("ex", D["Xe"], D["fe"])):
+        with np.errstate(all="ignore"): v = np.broadcast_to(np.asarray(g(*X[:, J].T)), f.shape); ok = np.isrealobj(v) and np.isfinite(v).all(); o |= {f"mse_{c}": min(1., float(np.mean((v - f) ** 2) / f.var())) if ok else 1., f"mae_{c}": min(1., float(np.mean(np.abs(v - f)) / np.mean(np.abs(f - np.median(f))))) if ok else 1.}
+    return o
+def one(r):
+    D = F.draw(r["seed"]); M = D["meta"]; o = {k: r[k] for k in ("seed", "arm", "secs", "status")} | {k: M[k] for k in ("cell", "p", "N", "k", "m", "noise", "rho")}
+    if r["status"] != "ok" or r["secs"] > LIMIT: return o | dict(right=False, variables=False, strict=False, found=0, detectable=sum(t["seen"] for t in M["terms"]), extra_true=0, false=0, n_inputs=0, mse_in=1., mse_ex=1., mae_in=1., mae_ex=1., failed=True)
+    return o | grade(r["expr"], D) | dict(failed=False)
+def versus(Q, us):
+    by = collections.defaultdict(dict); rng = np.random.default_rng(0)
+    for q in Q: by[q["arm"]][q["seed"]] = q
+    print("| part | rival | n | mse_in, ours - rival | p | mse_ex | p | right: only ours / only rival | p |\n|" + "---|" * 9)
+    for part in ("all", "L", "M", "N"):
+        for a in by:
+            if a == us: continue
+            K = sorted(k for k in by[a] if part in ("all", by[a][k]["cell"])); assert set(by[a]) <= set(by[us]), (a, "not the same data sets"); c = []
+            if not K: continue
+            for m in ("mse_in", "mse_ex", "right"): d = np.array([float(by[us][k][m]) - float(by[a][k][m]) for k in K]); z = np.concatenate([(rng.choice([-1., 1.], (10_000, len(d))) @ d) for _ in range(10)]); c.append((d, (1 + (np.abs(z) >= abs(d.sum()) - 1e-12).sum()) / (1 + len(z))))
+            print(f"| {part} | {a} | {len(K)} | {c[0][0].mean():+.4f} | {c[0][1]:.2g} | {c[1][0].mean():+.4f} | {c[1][1]:.2g} | {(c[2][0] > 0).sum()} / {(c[2][0] < 0).sum()} | {c[2][1]:.2g} |")
+def test():
+    out = collections.Counter(); rng = np.random.default_rng(0)
+    for s in range(810_000, 810_060):
+        D = F.draw(s); M = D["meta"]; T = M["terms"]; tx = lambda q, f=1., h=1.: f"{q['b'] * f!r}*" + ("x{}/x{}".format(*[j + 1 for j in q["inputs"]]) if q["kind"] == "ratio" else F.TXT[q["kind"]].format(*[j + 1 for j in q["inputs"]], w=(q["w"] or 0) * h)); J = lambda Q, *a: " + ".join(["0.123"] + [tx(q, *a) for q in Q])
+        g = grade(D["truth"], D); assert g["right"] and g["variables"] and g["strict"] and not g["false"] and g["mse_in"] < 1e-12 and g["mse_ex"] < 1e-12, (s, g); out["truth"] += 1
+        g = grade(J(T, .9, 1.03), D); assert g["right"] and g["variables"], (s, "constants moved", g); out["constants moved"] += 1
+        S = [t for t in T if t["seen"]]; g = grade(J(S), D); assert g["right"] and g["variables"] and g["found"] == len(S) and g["strict"] == (len(S) == len(T)), (s, "detectable only", g); out["detectable only"] += 1
+        if S: g = grade(J([t for t in T if t is not S[0]]), D); assert not g["right"] and g["found"] == len(S) - 1, (s, "one missing", g); out["one missing"] += 1
+        free = [j for j in range(M["p"]) if j not in {i for t in T for i in t["inputs"]}]
+        if free: g = grade(D["truth"] + f" + {float(M['sd'] * .1)!r}*x{int(rng.choice(free)) + 1}", D); assert not g["right"] and not g["variables"] and g["false"] == 1, (s, "false input", g); out["false input"] += 1
+        a = T[0]["inputs"][0] + 1; g = grade(D["truth"] + f" + {float(.1 * D['ft'].std())!r}*exp(0.3*x{a})", D); assert not g["right"] and g["variables"] and g["false"] == 1, (s, "false form", g); out["false form"] += 1
+    D = F.draw(810_006); g = grade("0.6305*(x85 - 0.55*x132) + 1e-9*x7", D); assert g["right"] and g["found"] == 2, g; 
+    D = F.draw(810_064); L = "-0.3797*x51 - 0.6276*x480"
+    for x, r in ((" + 0.47*x527", True), (" + 0.45*x527**1.04", True), (" + 0.3*x527**1.3", False), (" + 0.47*log(x527)", False), (" + 0.47*x527 + 0.05*x51*x527", False), ("", False), (" + 1.4*log(exp(0.33*x527))", True), (" + 1/(x527 - 1)", False)): assert grade(L + x, D)["right"] == r, x
+    print(dict(out)); print("test ok")
+if __name__ == "__main__":
+    if sys.argv[1] == "test": test()
+    if sys.argv[1] == "grade":
+        R = [json.loads(l) for f in sys.argv[2:] if f.endswith(".jsonl") for l in open(f)]; assert len({(r["arm"], r["seed"]) for r in R}) == len(R) and ("--test-block" in sys.argv) == any(r["seed"] in F.TEST for r in R)
+        with multiprocessing.Pool(4) as P: Q = P.map(one, R, chunksize=2)
+        print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
+        for n, f in (("all", lambda q: True), ("L", lambda q: q["cell"] == "L"), ("M", lambda q: q["cell"] == "M"), ("N", lambda q: q["cell"] == "N"), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
+            for a in dict.fromkeys(q["arm"] for q in Q): V = [q for q in Q if q["arm"] == a and f(q)]; print(f"| {n} | {a} | {len(V)} | {sum(q['right'] for q in V)} | {sum(q['variables'] for q in V)} | {sum(q['strict'] for q in V)} | {sum(q['found'] for q in V)} of {sum(q['detectable'] for q in V)} | {np.mean([q['false'] for q in V]):.2f} | {np.mean([q['mse_in'] for q in V]):.4f} | {np.mean([q['mse_ex'] for q in V]):.4f} | {sum(q['failed'] for q in V)} |") if V else None
+        if "--ours" in sys.argv: versus(Q, sys.argv[sys.argv.index("--ours") + 1])

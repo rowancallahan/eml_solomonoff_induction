@@ -2,6 +2,8 @@
 Defined 23 December, before any run, by the auditor, without opening our prior, search or proposals (known from the audit: our factor screen proposes "power times library function" and was tuned on laws with an added linear term; our version has a linear-only option).
 The owner's order: mainly pure sparse linear, then linear plus a few interactions, low-degree polynomials, ratios and the like; nested formulas matter little. `audit/family.py`, sha256 077d807179da7463.
 
+**Definition fixed on 23 December: according to the coordinating session the owner has seen the mix and agrees. TEST 1 is drawn only after a version is frozen and the owner says go.**
+
 ## Definition
 1. Exact shares in every 20 seeds: **10 linear only (L), 9 linear + 1-3 mild terms (M), 1 with 1-3 mild terms and no linear one (N)**. In 360: 180 / 162 / 18. Reason: the owner's order; N only checks that a linear part is not taken for granted.
 2. Linear terms: 1-8 (uniform); in 1/3 of L and 1/6 of M 10-40 instead, where lasso has beaten us.
@@ -35,21 +37,24 @@ Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild one
 - **A term is detectable** if its t value in the least-squares fit of the TRUE terms exceeds sqrt(2 ln M) + 2; M = p for one input, p(p - 1)/2 for two. Reason: sqrt(2 ln M) is what the best of M useless candidates reaches by chance; + 2 gives about 97% power to somebody who knows the form. It uses only the design and the noise, no method.
 - **Right terms** (main count): every detectable term is there and no false one; a true but undetectable term may be there or not. For equations: after refitting the constants, the function is a combination of an intercept and true terms, all detectable ones with a coefficient other than 0.
 - **Right variables** (beside it, the only count for purely linear packages on M and N): all inputs of the detectable terms, no input outside the true terms.
-- **Strict**: exactly the true terms, constants near the truth (the old grade). Expected to be low for everybody.
+- **Strict**: exactly the true terms, every coefficient within 10%. Expected to be low for everybody.
 - Also reported: detectable terms found, false terms per data set, each by L / M / N, by N < p, and by more than 8 linear terms. With nothing detectable, "right" means: no false term.
+- Inner constants may be refitted only within limits, the same for every method: multipliers by a quarter, exponents by .05, a phase by .5, any other offset by .1. Without limits exp(.3 x) shrinks into a linear term and passes (found by the script's own test).
+- With nothing detectable the training mean counts as right; it is printed as a reference line, so that this share is visible.
+- Script: `audit/family_grade.py`; its test checks 60 data sets with the true law, moved constants, detectable terms only, a missing term, a false input and a false form.
 - Test: sign-flip test over data sets as in the new-law test, 100,000 flips, p < .05. PySR and Operon count with both picks.
 
 ## Rivals
-- PySR and Operon (default and fair pick each).
+- PySR and Operon (default and fair pick each). **Size limit:** 10-40 terms do not fit into 30 nodes, which is our setting, not their nature. Both also run with one larger limit (100-150, the same for all data sets, never chosen from the truth) on development sets; the setting with the lower mean mse_in over all of them goes into the test and is entered here beforehand.
 - **Lasso with a term library** (one-SE and minimum rule, least squares on the selected terms), **susieR and spike-and-slab on the same library**. Library, the same for the three: all x; x^2, x^3, and log x where x > 0, for all inputs; products and ratios among the 30 inputs that a lasso on x alone and marginal correlation rank first; sin and cos with w = .5, 1, .. 4. The same three on x alone.
 - Side group, p <= 50 only: BMS and SISSO++. In the grid BMS had 0 of 40 on linear laws and needs more than 13.8 GB at p = 1000.
 - Reference lines, not rivals: least squares on the true terms (the floor), the training mean.
-- 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The packages' settings are frozen with a hash before each test block.
+- 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The term library is built by the grid-linear session and reviewed by the auditor before use. The packages' settings are frozen with a hash before each test block.
 
 ## Choices that could favour somebody
 - **Us:** additive laws of unnested terms are the form of our model; the inputs of mild terms often act linearly too; the owner's list of terms is known to our developers. The detectable grade forgives missed small effects, which helps any method with a strong size penalty, ours included.
 - **Library methods:** every mild term except the exact w of sin / cos is in their library; the 30-input rule can lose an interaction whose inputs have no linear effect.
-- **PySR, Operon:** at a disadvantage with 10-40 terms (size limit 30) and hundreds of inputs. A lead there says little about symbolic search; that is why L, M and N are always shown separately.
+- **PySR, Operon:** at a disadvantage with 10-40 terms (even with the larger limit) and hundreds of inputs. A lead there says little about symbolic search; that is why L, M and N are always shown separately.
 - **Linear packages:** half of the data sets are exactly their model.
 - Avoided this time: the linear term is not tied to x1; it is not of the same size as the law; no data set is dropped for being too easy or too hard; the kind of inputs does not tell whether there are mild terms, except that log and ratio need positive inputs.
 
