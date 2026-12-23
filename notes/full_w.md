@@ -36,3 +36,5 @@ Both limits between the steps are met (gain .027 against .013; hidden terms -1 a
 ## Result of step 1b (combined candidate, results/full_w_step1b.txt; 296 sets, 592 fits, no failure)
 Family: error .1770 -> .1499 (+.024 [+.018, +.032]), right 136 -> 147 (+4.6 points [+2.4, +7.0]; 14 gained, 3 lost), hidden terms 79 -> 79 of 112. Nearly linear laws: right 65 -> 60 (the same five lost, none gained), extrapolation .0472 -> .0557. Both limits met. The effect of w does not depend on the search version: under w = 1/2 the two versions agree on which answers are right in all 296 sets, under the present prior in 295 (810191).
 Law 764127 (true law scores higher, not found under w = 1/2) is missed by both versions.
+
+**Step 2, hosts (23 December, before the block is run):** three hosts instead of four, runner-8, -9, -10 with K = 0, 1, 2 of N = 3 (67, 67, 66 sets, together exactly 810,300-810,499), about 30 to 40 min, on the search version that wins its test: `FINAL=yes CAND=2 bash full_w.sh NAME K 3 final` (without CAND for a331ec8). The marks are unchanged. The report now refuses an incomplete final block, so it is graded once, with all 200 sets.
