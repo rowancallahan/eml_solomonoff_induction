@@ -1,0 +1,7 @@
+"""forest_fires, fold 0: which test row makes the error 122.9? The reported structure refitted.   usage: WT= RCV= python diag/forest_row.py CODEDIR"""
+import os, sys, numpy as np; sys.path[0] = sys.argv[1]; import infer as I, model as M, bench_unified as U; os.chdir(os.environ["WT"] + "/new"); sys.path += [os.getcwd(), os.environ["RCV"]]; import real_cv as C; np.seterr(all="ignore")
+X, y, Z, z = C.split("ctr23_forest_fires", "f0"); x = lambda j: ("x", j - 1); T = tuple(sorted([("cos", ("mul", x(8), x(10))), ("cos", ("sc", x(7))), ("exp", x(11)), ("inv", ("sh", ("cos", ("sc", x(10)))))], key=repr))
+m = I.Model(X, y, "normal"); s = m.score(1, T); q = m.icept(s); print("lp %.1f, proven finite %s, constants %s" % (q.lp, bool(m.finite([q])), np.round(q.v, 5)))
+e = (U.pred(q, Z) - z) ** 2 / np.mean((z - y.mean()) ** 2) / len(z); k = np.argsort(-e)[:3]; out = (Z < X.min(0)) | (Z > X.max(0)); print("error %.3f" % e.sum())
+for i in k: print("test row", i, "share of the error %.4f" % (e[i] / e.sum()), "prediction %.4g, measured %.4g" % (U.pred(q, Z[i:i + 1])[0], z[i]), "| columns outside the training range:", [(f"x{j + 1}", Z[i, j], X[:, j].min(), X[:, j].max()) for j in np.flatnonzero(out[i])])
+p = U.pred(q, X); print("training: largest prediction %.4g, largest y %.4g" % (p.max(), y.max())); i = k[0]; print("the row's x7, x8, x10, x11:", Z[i, [6, 7, 9, 10]], "training range", X[:, [6, 7, 9, 10]].min(0), X[:, [6, 7, 9, 10]].max(0)); near = np.argmax(p); print("training row with the largest prediction:", X[near][[6, 7, 9, 10]], "y", y[near])

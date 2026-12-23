@@ -50,7 +50,22 @@ Factor of the part: measured on real inputs of the three cases (diag/peel_micro.
 - **Rank 1 (scan) was wrong by my measurement:** the micro test built the conjugate matrix anew in every "now" call; the real code builds it once. True factor of the block 1.4, of a whole family fit 1.05 (44 finished sets, all identical). 1 - 3 together therefore about 1.1 - 1.15, not 1.2 - 1.4. DROPPED.
 - **Rank 2 (`solve` without the weighted matrix) holds for the step,** measured as whole calls (diag/solve_replay.py): 1.31 airfoil, 1.15 / 1.35 family, 1.33 concrete. **In whole fits nothing is left of it:** median ratio 1.00 on family, linreg and laws (sum .96 - 1.01).
 
-## 'units': scaled Gram matrix + rank 2 (notes/units.patch on the combined candidate; NOT part of it). State: control run unfinished
+## 'units': scaled Gram matrix + rank 2 (notes/units.patch on the combined candidate; NOT part of it).
 - Regression step alone, columns times random factors up to 10^+-6: same subset 44 of 171 / 75 of 186 (airfoil / concrete) now, 160 of 162 / 222 of 223 with the repair (results/diag/solve_units.txt; the calls come from each version's own fit).
-- Paired against the combined candidate: 20 real folds error .1716 -> .1713, score higher in 8, lower in 4; 100 family sets 99 same answers; 20 linreg sets 20; laws see units_paired.jsonl: right 52 -> 52 of the first 84.
+- Paired against the combined candidate: 20 real folds error .1716 -> .1713, score higher in 8, lower in 4; 100 family sets 99 same answers; 20 linreg sets 20; 88 laws right 55 -> 55.
 - The same real set in other units (diag/units.py, 12 sets x 3 changes): same equation 10 of 36 (a331ec8), 10 (combined), 12 (repair). The model itself is not free of units, so no search can pass this.
+
+### Units or deadline? The control (12 sets x 3 refits each, results/diag/units_control.jsonl)
+| | same equation: a331ec8 | combined | median change of the held-out error: a331ec8 / combined |
+|---|---|---|---|
+| other units | 10 of 36 | 10 of 36 | .004 / .005 |
+| same units, other seed and time (x .8, 1, 1.25) | 20 of 36 | 20 of 36 | .000 / .000 |
+| exact repeat (only the load of the host differs) | 9 of 12 | 8 of 12 | |
+
+So units do change the equation, beyond seed and time; but even without them the equation differs in 16 of 36 refits. Worst in other units: airfoil .116 -> .347 (a331ec8), forest_fires .957 -> 122.9 (combined). Decision of the coordinator: the scaling stays on the list as a one-line repair for a later version, no further tests.
+
+### forest_fires, error 122.9 (diag/forest_row.py): the bad rows lie INSIDE the training range
+exp(cos(x8 x10) + cos(c x7) + exp(x11) + 1/(c + cos(c x10))): 2 of 104 test rows make 99% of the error (predicted 2,092 and 1,618, measured 0). Every column of both rows is within its training range, and the equation is proven finite there. It is a narrow peak on one training outlier (y = 1,091): the training row next to the worst test row has the same x10 and x11. The proof shows that an equation is finite, not that it is moderate between the data. It can happen in the original units too: the exact repeat of the combined fit gave .957 once and 122.9 once, a331ec8 122.9.
+
+### Known search misses, reported by the session synthesis (results/near_ties/near.jsonl there), no work asked for
+Seeds 842,136 (p 376) and 842,132 (p 122): exchanging one term for a strongly correlated neighbouring column scores up to 2.9 and 1.7 nats higher. The other 143 laws showed none.
