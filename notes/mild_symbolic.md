@@ -125,3 +125,7 @@ near n 48 | mse 0.01009 -> 0.01009 (+0.0%) | mse_ex 0.0644 -> 0.0644 | right 31 
 marks: {'error': 'FAIL', 'right': 'pass', 'false': 'pass', 'near': 'pass'} -> FAIL: stop
 
 [exited with code 0]
+
+## Noise 1.0, 21 sets with rival rows (noise1.py): ours .493, Operon .357
+- The detectable terms with their true coefficients leave .504, least squares on them .514, on all true terms .078: our error is the terms the grade calls undetectable.
+- Our best / second / third state: .492 / .443 / .425 (not tested; sets where we are behind). Best of the three chosen with the truth: .379.
