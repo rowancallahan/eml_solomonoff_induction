@@ -1,0 +1,4 @@
+100 sets that every arm has
+| arm | found | missed, non-linear input flagged, wrong form | missed, only one of its two inputs flagged | missed, not flagged | inputs wrongly flagged non-linear, per set | < 2% | 2-10% | > 10% | product | square | cube | ratio | log | sin/cos | false symbolic per set, the same sets | false symbolic per linear set |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours | 29/45 | 5 | 0 | 11 | 0.00 | 1/3 | 15/23 | 13/19 | 11/13 | 8/13 | 0/1 | 3/3 | 1/2 | 6/13 | 0.17 (5 of 29) | 0.06 (3 of 50) |

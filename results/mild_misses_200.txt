@@ -1,0 +1,18 @@
+  seed   p   N  k  noise         term  share     t          inputs  plus  best  without    why  err_ours  err_best                             added         dropped
+810111  97  97  3    0.3      sin[20]  0.058  7.36          absent   0.6   8.1      0.0 SEARCH     0.172     0.010 sin(c*x20) + sq(x72) + sin(c*x79)                
+810111  97  97  3    0.3   square[72]  0.056  7.25          absent  -7.3   8.1      1.8 SEARCH     0.172     0.010 sin(c*x20) + sq(x72) + sin(c*x79)                
+810111  97  97  3    0.3      sin[79]  0.046  6.99          absent  -9.8   8.1      0.6 SEARCH     0.172     0.010 sin(c*x20) + sq(x72) + sin(c*x79)                
+810101  48 194  8    0.3       cos[7]  0.162 18.52 linear+symbolic -16.5  -2.2      0.0  price     0.033     0.032                         cos(c*x7)     sq(cos(x7))
+810115  26  77  6    0.3 inter[2, 12]  0.022  6.02  absent; absent  -0.8  -0.6      0.0  price     0.074     0.075                      mul(x2, x12)             x13
+810135 681  62  7    0.3     sin[540]  0.064  5.83          absent -18.1 -18.1      0.0  price     1.000     0.970                       sin(c*x540)                
+810135 681  62  7    0.3     cos[540]  0.076  7.17          absent -19.0 -19.0      0.0  price     1.000     0.938                       cos(c*x540)                
+810153 148  73  5    1.0    cube[125]  0.508  7.18        symbolic -12.7  -4.0      0.0  price     0.658     0.486                        cube(x125)       exp(x125)
+810155 657 157 28    0.1    square[8]  0.040 22.39          linear -11.2  -2.8      0.0  price     0.041     0.040                            sq(x8)              x8
+810157 138  61  5    0.3  square[127]  0.155  8.27        symbolic -10.5  -1.2      0.0  price     0.134     0.124                          sq(x127)       cos(x127)
+810163 155 287  8    0.1   square[49]  0.196 15.48        symbolic -11.0  -3.0      0.0  price     0.001     0.001                     x49 + sq(x49) sqrt(cube(x49))
+810173 260 320  3    0.3     log[243]  0.013  7.00          linear -11.7  -3.2      0.0  price     0.010     0.008                          ln(x243)            x243
+810175 203 102 11    0.1   square[48]  0.162  7.73        symbolic -10.0  -2.7      0.0  price     0.008     0.007                     sq(x48) + x48   inv(exp(x48))
+810183  16  60  5    0.1 inter[4, 16]  0.063  5.77  linear; linear  -7.7  -3.1      0.0  price     0.021     0.015                      mul(x16, x4)             x16
+810183  16  60  5    0.1      sin[12]  0.004  5.14          linear  -9.4  -9.4      0.0  price     0.021     0.015                        sin(c*x12)                
+810197  33 106  3    1.0       sin[8]  0.674  7.77          absent  -4.8  -2.0      0.0  price     1.000     0.227                   x12 + sin(c*x8)                
+{'price': 13, 'SEARCH': 3}

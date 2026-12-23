@@ -156,3 +156,9 @@ Right input flagged as non-linear, wrong form (new columns in `results/mild_smal
 ### Result of the linear_only confirmation (grid-linear fee60da; results/mild_linear_only_2.txt)
 NOT confirmed: linear_only .1389 against .1478 for spike-and-slab's equation, difference -.0089, p .051; the mark was p < .05. Same direction as on the first 50 sets (.105 v .131, p .006), a third of the size. Right 43 v 44. Level with lasso one-SE in error (.137, p .87), far more right equations (43 v 15). Own fit (.126) ahead of spike-and-slab's own (.140), p .03, uncorrected and not the main comparison.
 Our default is behind spike-and-slab's equation again: .179 v .148, p .006 (first 50 sets: .162 v .131, p .013); 88% of the summed deficit is at noise 1.0. Right 38 v 44.
+
+### Second hundred (810,100-810,199, now open development too; results/mild_small_terms_second.txt, mild_misses_200.txt, mild_paths.txt)
+Ours: 29 of 45 detectable mild terms found (first hundred 26 of 41); false symbolic terms .17 per M set, .06 per linear set (3 of 50; first hundred 0 of 50). 16 misses: 13 price, 3 search; 5 of the 16 flag the right input as non-linear.
+The 3 search misses are one set, 810111 (p 97, N 97): sin(2.54 x20), x72^2, sin(2.43 x79); together +8.1 nats, no single one more than +.6, best pair +1.8.
+Cause visible in the code, not tested: for p > 12 `pick` chooses inputs from {x, u(x)}, sin and cos at frequency 1 only (`simple(single=True)`); the frequency grid is used for p <= 12. 810005 (sin(2.67 x224)) has the same pattern. A joint move of a product with its input, or x with a curve in x, does not reach 810111: these inputs have no linear term.
+The first table I made here counted 11 of 45: raw seconds on a busy host without a host factor were read as failures by the grader's time limit. Counts above are without the time rule; 10 of the 100 runs took over 120 raw seconds.
