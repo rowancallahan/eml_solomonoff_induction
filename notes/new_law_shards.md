@@ -40,3 +40,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Correction for shard 29: the mixed run (16 rows before the restart, 9 after) is the DRIFTED try. It was repeated in full after the restart (1.084 -> 1.174); all 25 rows that count are from that run.
 - Shard 33 (srbench): all 25 rows ran before the restart, only the closing calibration after it (2.062 -> 2.447, +18.7%, counts).
 - trig-operon shard 48: the mixed run drifted (1.21 -> 2.767), repeated in full. grid-mae shard 71: first try drifted (-24%), repeated. 36 runs on noise (not bms-a).
+- **Moved:** shard 48 drifted twice on trig-operon (1.21 -> 2.767 across the restart, 2.784 -> 2.163), goes to noise. trig-operon's script then went on to 58 about 02:11 UTC, about when the rule above was committed; that run is void by the rule (asked to stop).
