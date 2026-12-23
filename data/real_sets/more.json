@@ -97,18 +97,6 @@
 },
 {
 "src": "openml",
-"id": 424,
-"name": "pah",
-"version": "1",
-"N": 80,
-"p": 112,
-"target": "oz113",
-"drop": "",
-"licence": "Public",
-"coll": "drug_design"
-},
-{
-"src": "openml",
 "id": 434,
 "name": "benzo32",
 "version": "1",
@@ -139,18 +127,6 @@
 "N": 206,
 "p": 17,
 "target": "1987_annual_salary_on_opening_day_in_thousands_of_dollars",
-"drop": "",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 519,
-"name": "vinnie",
-"version": "1",
-"N": 380,
-"p": 2,
-"target": "field_goals",
 "drop": "",
 "licence": "Public",
 "coll": ""
@@ -253,36 +229,12 @@
 },
 {
 "src": "openml",
-"id": 560,
-"name": "bodyfat",
-"version": "1",
-"N": 252,
-"p": 14,
-"target": "class",
-"drop": "Density",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 569,
 "name": "auto93",
 "version": "1",
 "N": 93,
 "p": 22,
 "target": "class",
-"drop": "",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 690,
-"name": "visualizing_galaxy",
-"version": "1",
-"N": 323,
-"p": 4,
-"target": "velocity",
 "drop": "",
 "licence": "Public",
 "coll": ""
@@ -373,36 +325,12 @@
 },
 {
 "src": "openml",
-"id": 4545,
-"name": "OnlineNewsPopularity",
-"version": "1",
-"N": 39644,
-"p": 60,
-"target": "shares",
-"drop": "",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 40916,
 "name": "HappinessRank_2015",
 "version": "1",
 "N": 158,
 "p": 11,
 "target": "Happiness Score",
-"drop": "",
-"licence": "Public",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 41022,
-"name": "Short_Track_Speed_Skating",
-"version": "2",
-"N": 5125,
-"p": 26,
-"target": "Time",
 "drop": "",
 "licence": "Public",
 "coll": ""
@@ -541,18 +469,6 @@
 },
 {
 "src": "openml",
-"id": 42361,
-"name": "ELE-1",
-"version": "1",
-"N": 495,
-"p": 2,
-"target": "Length",
-"drop": "",
-"licence": "CC0",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 42371,
 "name": "CSM",
 "version": "2",
@@ -577,18 +493,6 @@
 },
 {
 "src": "openml",
-"id": 43093,
-"name": "MiamiHousing2016",
-"version": "1",
-"N": 13932,
-"p": 16,
-"target": "SALE_PRC",
-"drop": "",
-"licence": "CC_BY-NC-SA",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 43144,
 "name": "SGEMM_GPU_kernel_performance",
 "version": "1",
@@ -596,18 +500,6 @@
 "p": 17,
 "target": "Run1",
 "drop": "Run2,Run3,Run4",
-"licence": "CC BY 4.0",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 43174,
-"name": "superconduct",
-"version": "1",
-"N": 21263,
-"p": 81,
-"target": "critical_temp",
-"drop": "",
 "licence": "CC BY 4.0",
 "coll": ""
 },
@@ -709,18 +601,6 @@
 },
 {
 "src": "openml",
-"id": 44026,
-"name": "fifa",
-"version": "1",
-"N": 18063,
-"p": 5,
-"target": "wage_eur",
-"drop": "",
-"licence": "See source",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 44027,
 "name": "year",
 "version": "1",
@@ -739,18 +619,6 @@
 "N": 1066,
 "p": 10,
 "target": "c_class_flares",
-"drop": "",
-"licence": "CC BY 4.0",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 44968,
-"name": "synchronous_machine",
-"version": "7",
-"N": 557,
-"p": 4,
-"target": "excitation_current",
 "drop": "",
 "licence": "CC BY 4.0",
 "coll": ""
@@ -805,42 +673,6 @@
 },
 {
 "src": "openml",
-"id": 46132,
-"name": "NCI_60_Thioguanine",
-"version": "1",
-"N": 60,
-"p": 48,
-"target": "Thioguanine",
-"drop": "",
-"licence": "Elsevier",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 46133,
-"name": "liverTox_ALT_target",
-"version": "1",
-"N": 64,
-"p": 3116,
-"target": "ALT_target",
-"drop": "",
-"licence": "BioMed Central Ltd",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 46138,
-"name": "Cancer_Drug_Response_expression",
-"version": "1",
-"N": 475,
-"p": 697,
-"target": "Methotrexate_GDSC_1008",
-"drop": "",
-"licence": "CC BY-NC-ND 4.0",
-"coll": ""
-},
-{
-"src": "openml",
 "id": 46284,
 "name": "bengaluru_real_estate_price",
 "version": "1",
@@ -859,18 +691,6 @@
 "N": 53413,
 "p": 22,
 "target": "23",
-"drop": "",
-"licence": "CC BY 4.0",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 46293,
-"name": "ujiindoorloc_latitude",
-"version": "1",
-"N": 21048,
-"p": 525,
-"target": "LATITUDE",
 "drop": "",
 "licence": "CC BY 4.0",
 "coll": ""
@@ -945,18 +765,6 @@
 "target": "rent",
 "drop": "rentsqm",
 "licence": "CC0: Public Domain",
-"coll": ""
-},
-{
-"src": "openml",
-"id": 46787,
-"name": "Sberbank_Russian_Housing_Market",
-"version": "1",
-"N": 30471,
-"p": 291,
-"target": "price_doc",
-"drop": "",
-"licence": "Kaggle",
 "coll": ""
 },
 {
