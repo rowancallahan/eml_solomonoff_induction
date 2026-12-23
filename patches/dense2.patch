@@ -1,0 +1,41 @@
+diff --git a/bench_unified.py b/bench_unified.py
+index 9788fdd..d8319ad 100644
+--- a/bench_unified.py
++++ b/bench_unified.py
+@@ -17,7 +17,8 @@ def fit1(X, y, noise, **kw):
+     t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st0 = st if m.finite([st]) else b; st = m.icept(st0); assert m.finite([st]) and abs(st.lpr - m.lprior(st.top, st.trees)) < 1e-9; lp = np.array([s.lp for s in ok])
+     half = [t_[len(t_) // 2:] for t_ in tr]; modal = [max(set(h), key=h.count) for h in half]; fam = lambda s: (s.top, tuple(sorted(map(repr, map(G.skel, s.trees)))))  # snapped and free forms: one structure
+     return dict(m=m, st=st, st0=st0, noise=noise,  # st: the reported equation, after the intercept test; st0: before it
+-                 logZ=float(logsumexp(lp)), mass=float(np.exp(logsumexp([s.lp for s in ok if fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
++                 logZ=float(logsumexp(lp)), dense=G.dense(m, ok) if noise != "poisson" else None,  # beside the equation: the dense linear state and its lead over the graphs in nats
++                 mass=float(np.exp(logsumexp([s.lp for s in ok if fam(s) == fam(st)]) - logsumexp(lp))), visit=float(np.mean([fam(s) == fam(st) for h in half for s in h])),
+                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
+                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
+ 
+@@ -25,7 +26,9 @@ def fit(X, y, noise, **kw):
+     """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
+     two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
+     if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
+-    return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
++    w = max(r, key=lambda n: r[n]["logZ"])
++    if noise != "poisson": st = max((q["dense"][0] for q in r.values()), key=lambda s: s.lev); r[w] = r[w] | dict(dense=(st, float(st.lev - r[w]["logZ"])))  # the answer: the best dense state of both noise models against the best graphs of both
++    return r[noise], r[w]
+ 
+ def check(r, Xg, fg, tol):
+     """Refit the MAP structure to the noiseless target (with an intercept: one that was dropped must come out ~ 0); exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
+diff --git a/infer.py b/infer.py
+index 3bbb107..49f4fbd 100644
+--- a/infer.py
++++ b/infer.py
+@@ -509,6 +509,11 @@ class Linear(Model):
+         nb, cur, E, kp = super().nbr(st, beta); K, c = len(st.trees), s.bE[0]; assert np.ptp(s.bE) == 0
+         h = lambda dK: s.size(K + dK) - gammaln(K + dK + 1.) + LN2 * (K + dK + dK * c) if K + dK >= 0 else 0.
+         return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
++def dense(m, graphs=None):
++    """The hypothesis beside the graphs, under the noise model of m: every input, small normal coefficients (the state k = p of class Linear), on y, or for lognormal noise on ln y (then top = 1: the prediction is the exp of the line). -> its State (v: intercept, then the coefficients in the order of its trees; lev: log evidence of y) and nats = lev - log sum over the finite scored graphs of m, prior odds 1 : 1.
++    It changes nothing in the search or in the reported equation: nats > 0 says that many small linear effects explain y better than the equations found. Pass graphs = m.finite() if it is known. Only the scored graphs are summed, so nats is at most a little too high. No Poisson."""
++    assert m.noise in ("normal", "lognormal"); ln = m.noise == "lognormal"; l = Linear(m.X, m.z); s = next(iter(l.cache.values())); st = State(int(ln), s.trees, s.lev - ln * m.z.sum(), 0., s.v)
++    return st, float(st.lev - logsumexp([g.lp for g in (m.finite() if graphs is None else graphs)]))
+ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, **kw):
+     """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
+     holds the roots peel found, then peel once more. budget: wall-clock seconds. linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
