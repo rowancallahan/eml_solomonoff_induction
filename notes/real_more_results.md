@@ -442,3 +442,10 @@ folds that lose more than .01 to Operon: 66 of 139; one row makes at least half 
 - With normal noise we are level with Operon on these sets (+.006, 80% -.042 to +.049). On all 64 with normal noise throughout: .557, against Operon +.011 (80% -.016 to +.036), boosting -.008, TabPFN -.094: this removes the deficit to Operon, not the one to TabPFN.
 - One row: the largest row makes 21% of a fold's squared error (median), with normal noise 19%, so the choice of noise does not change that. It is not exp blowing up: the largest row is predicted too LOW in 81% of the lognormal folds. The exception is baseball-hitter (one row far too high, with normal noise too).
 - Limits: the group was formed after the comparison; the refits ran on another host whose factor fell from 1.81 to 1.40, so late refits got up to 29% more work than planned, which favours normal noise. A lead, not a reason to change the rule; that needs fresh sets.
+
+## The same question on the 39 older measured sets: plan, written before the run (real_normal_old.py)
+
+The 84 folds on 19 older sets where the stored fit chose lognormal. One fit gives both answers (normal noise on half the budget, then lognormal; `now` = the one with the higher evidence), so host, time and data are the same and nothing needs correcting for speed. Folds that chose normal stay as stored in both columns.
+- Mark: normal noise lowers the SQUARED error by .01 or more (median over the 19 sets) with the 80% interval above 0. Beside it: absolute error, and both without the two sets that move most.
+- These are development sets we have looked at often, but not for this question, and not used to form the groups of the test above.
+- Not met: the lead of the new sets is not confirmed. Met: still no change of the rule; the owner decides, after the harm is measured on laws where lognormal noise is true.
