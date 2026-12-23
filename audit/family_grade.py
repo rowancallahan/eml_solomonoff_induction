@@ -66,7 +66,7 @@ def versus(Q, us):
             K = sorted(by[a]); assert set(K) <= set(by[us]), (a, "not the same data sets"); A, B = ([by[q][k][m] for k in K] for q in (us, a)); print(f"| {a} | {PO.show(PO.rate(A, B) if m == 'right' else PO.error(np.subtract(B, A)), kind, level)} |")
     f = lambda z, m=1, d=3: "{:+.{d}f} [{:+.{d}f}, {:+.{d}f}]".format(*(m * np.percentile(z, [50, 2.5, 97.5])), d=d)
     print("\nBy part, improvement [95% interval]; described, no verdict\n| part | rival | n | squared error in range | extrapolation | right terms, points of 100 |\n|" + "---|" * 6)
-    for part in ("L", "M", "N"):
+    for part in dict.fromkeys(q["cell"] for q in Q):
         for a in by:
             K = sorted(k for k in by[a] if by[a][k]["cell"] == part)
             if a == us or len(K) < 5: continue
@@ -81,6 +81,13 @@ def secondary(Q, us=None):  # declared secondary measures of TEST 1
         K = [k for k, q in by[a].items() if sets[n](q)]; d = [val[n](by[us][k]) - val[n](by[a][k]) for k in K]; import posterior as PO; z = PO.error(d); return "{:+.2f} [{:+.2f}, {:+.2f}]".format(*np.percentile(z, [50, 2.5, 97.5]))
     print("\n(a) M sets with 2 or more linear terms and a detectable mild term; (b) L sets\n| arm | (a) sets | mild terms found | mean share | ours - it | false symbolic per set | (b) sets | false symbolic per set | sets with one | ours - it |\n|" + "---|" * 10)
     for a in by: A, B = ([q for q in by[a].values() if sets[n](q)] for n in "ab"); print(f"| {a} | {len(A)} | {sum(q['mild_found'] for q in A)} of {sum(q['mild'] for q in A)} | {np.mean([val['a'](q) for q in A]):.2f} | {test('a', a)} | {np.mean([q['false_sym'] for q in A]):.2f} | {len(B)} | {np.mean([q['false_sym'] for q in B]):.2f} | {sum(q['false_sym'] > 0 for q in B)} | {test('b', a)} |") if A and B else None
+def dense(Q, us=None):  # the dense block: D has no large term; X and S have some
+    V = collections.defaultdict(dict); [V[q["arm"]].__setitem__(q["seed"], q) for q in Q]; R = V["ridge_own"]; carry = {}; assert R, "needs the ridge rows of family_floor.py"
+    for s in R: carry[s] = F.draw(s)["meta"]["carrying"]
+    print("\n| arm | squared error, all | dense only (D) | with large terms (X, S) | large terms found | false symbolic terms per set | inputs used / carrying, D, median | short law for a dense truth |\n|" + "---|" * 8)
+    for a, v in V.items():
+        v = {s: q for s, q in v.items() if s in R}; e = lambda c: np.mean([q["mse_in"] for q in v.values() if q["cell"] in c]); own = a.endswith("_own"); D_ = [s for s, q in v.items() if q["cell"] == "D"]
+        print(f"| {a} | {e('DXS'):.4f} | {e('D'):.4f} | {e('XS'):.4f} | " + ("- | - | - | -" if own else f"{sum(q['found'] for q in v.values())} of {sum(q['detectable'] for q in v.values())} | {np.mean([q['false_sym'] for q in v.values()]):.2f} | {np.median([v[s]['n_inputs'] / carry[s] for s in D_]):.2f} | {sum(v[s]['n_inputs'] < .1 * carry[s] and v[s]['mse_in'] > R[s]['mse_in'] + .05 for s in D_)} of {len(D_)}") + " |")
 def close(Q, us, margin=.02):  # (c)
     V = collections.defaultdict(dict); [V[q["arm"]].__setitem__(q["seed"], q["mse_in"]) for q in Q if q["cell"] == "L"]; print(f"\n(c) L sets, mse_in, ours - it; close = upper end below {margin}\n| arm | sets | difference | 95% interval | |\n|" + "---|" * 5)
     for a in V:
@@ -106,6 +113,6 @@ if __name__ == "__main__":
         R = [json.loads(l) | dict(dir=os.path.dirname(os.path.abspath(f))) for f in sys.argv[2:] if f.endswith(".jsonl") for l in open(f)]; assert not any(r["seed"] in F.TEST and "mse_in" in (r.get("own") or {}) for r in R), "in a test the errors are computed here"; assert len({(r["arm"], r["seed"]) for r in R}) == len(R) and ("--test-block" in sys.argv) == any(r["seed"] in F.TEST for r in R)
         with multiprocessing.Pool(4) as P: Q = P.map(one, R, chunksize=2)
         print("| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |\n|" + "---|" * 11)
-        for n, f in (("all", lambda q: True), ("L", lambda q: q["cell"] == "L"), ("M", lambda q: q["cell"] == "M"), ("N", lambda q: q["cell"] == "N"), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
+        for n, f in (("all", lambda q: True), *((c, lambda q, c=c: q["cell"] == c) for c in dict.fromkeys(q["cell"] for q in Q)), ("N < p", lambda q: q["N"] < q["p"]), ("> 8 linear", lambda q: q["k"] > 8)):
             for a in dict.fromkeys(q["arm"] for q in Q): V = [q for q in Q if q["arm"] == a and f(q)]; print(f"| {n} | {a} | {len(V)} {counts(a, V)} {np.mean([q['mse_in'] for q in V]):.4f} | {np.mean([q['mse_ex'] for q in V]):.4f} | {sum(q['failed'] for q in V)} |") if V else None
-        us = sys.argv[sys.argv.index("--ours") + 1] if "--ours" in sys.argv else None; secondary(Q, us); us and (close(Q, us), versus(Q, us))
+        us = sys.argv[sys.argv.index("--ours") + 1] if "--ours" in sys.argv else None; (dense if hasattr(F, "CELL") and "D" in F.CELL else secondary)(Q, us); us and (close(Q, us) if any(q["cell"] == "L" for q in Q) else None, versus(Q, us))

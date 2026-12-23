@@ -131,6 +131,24 @@ Driver of PySR, Operon and ours, agreed with its session on 23 December before t
 **Linear packages: driver READY TO FREEZE, grid-linear c38c6bc22d7d8bc49e54159337baac11e1b1ba4f.** It reads X and y only. Its session reproduced dev_00 (20 sets: 160 equations identical, 120 prediction picks to 7e-15); the auditor repeated that on 810,040-810,043 on another host: 32 of 32 equations identical, 24 prediction picks to 1e-15.
 Shard frame around it: family_lin.py, lin_env.sh, lin_env.lock at grid-linear bcefe73 (family_lib.py byte-identical there); read by the auditor: it picks the sets, measures the host factor, repeats a drifted shard and merges the model files, one per shard. To be frozen with the driver.
 
+## Dense block: truths that are not sparse
+Asked for by the owner through the coordinating session on 23 December ("a general mix across sparse, not sparse, equations, wide, not wide"). Defined before anyone ran on it: `audit/family_dense.py`, sha256 db1db388a78d4df4. The 50 / 45 / 5 mix of TEST 1 is unchanged.
+- **Development 840,000-840,099 (open), TEST 845,000-845,099 (sealed).** Unused before: no stored row on a readable branch has a seed in either range.
+- Exact shares in every 10 seeds: **4 D dense only; 3 X dense + 1-5 large linear terms; 3 S the same + 1-2 mild symbolic terms** (kinds and shares of the family).
+- Dense part: all inputs carry a small effect (half of the sets), or a random 50-100% of them; coefficients normal, one scale. In X and S it makes 20-60% of the signal's variance.
+- Large terms: contribution sd log-uniform .3-1 before scaling, random sign.
+- Inputs, correlation, N (50-500) and noise as in the family. p log-uniform **20**-1000, not 5-1000: a law with five small effects is an ordinary sparse law. N < p in 49 of the 100 development sets.
+- No data set is rejected or redrawn.
+
+**Grade.** "Right terms" is not used: nobody can name hundreds of tiny effects.
+- **Main number: squared error in range**, against ridge and lasso first (`family_floor.py` gives ridge, penalty by 5-fold cross-validation; run by the auditor from X and y, no choice in it). Verdict by the 95% interval as everywhere.
+- Large terms found (X, S): share of the detectable ones; a large term is detectable if its t value exceeds the family's limit with the dense part counted as noise.
+- False symbolic terms per set. A linear term in an input that carries an effect is never false.
+- **No false claim of a short law (D):** number of sets where an equation uses fewer than a tenth of the carrying inputs and its error exceeds ridge's by more than .05. An intercept-only answer counts there too: with N < p it is honest about naming nothing, but it predicts worse than ridge does.
+- Reference lines, 100 development sets, mean squared error: ridge .412 (D .383, X .356, S .506); the best predictor for somebody who knows form and variances .239; least squares on the detectable large terms .767; training mean 1.
+- **What to expect:** an equation of detectable terms alone loses here clearly. Without a dense hypothesis, ours will be behind ridge on D; that is the point of the block.
+- Read once with TEST 1, same frozen version and settings, reported on its own line, never pooled.
+
 ## Breadth block: outside the training recipe
 100 data sets, **seeds 830,000-830,099, sealed**, asked for by the owner through the coordinating session. Same goal (sparse linear, some with mild terms), but with inputs, noise, mild terms and effect sizes the development generator does not have. It answers one question: does a result hold only inside our recipe?
 - The definition was written on 23 December, before any method had run on the family's TEST. It is committed **encrypted**: `audit/family_b.py.enc`, sha256 of the plain text fb6c8e8738110e2aa5d7af5a2e8e8c06f4be0f0512f64414e919e56557376a78. Only the auditor and the owner can open it. Nobody working on the method is told more than the coordinator's message says, and there is no development twin. It is published with the result.
@@ -153,4 +171,5 @@ Prepared, not run (they count from the day a version is entered above; the order
 | family TEST 1 | 820,000-820,359 | 23 Dec | this file |
 | random laws TEST 1, side test | 880,000-880,359 | 23 Dec | this file |
 | breadth block, together with family TEST 1 | 830,000-830,099 | 23 Dec | this file |
+| dense block, together with family TEST 1 | 845,000-845,099 | 23 Dec | this file |
 | real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |
