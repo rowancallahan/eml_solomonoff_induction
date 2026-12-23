@@ -36,5 +36,5 @@ def note(m, st):
         if A: out.append((show(e, iter(th)), I, sorted(A, key=lambda a: a[3])[:SHOW]))
     return out
 def text(N):
-    say = lambda k, f, t, d, r: show(f, iter(t)) + (f" (correlation {r:.3f})" if k == "input" else "") + (", equally likely" if abs(d) < .05 else f", odds {np.exp(d):.2g} to 1 against it" if d > 0 else f", which scores HIGHER, {np.exp(min(-d, np.log(1000))):.2g} to 1{' or more' * (d < -np.log(1000))}: the search missed it")
+    say = lambda k, f, t, d, r: show(f, iter(t)) + (f" (correlation {r:.3f})" if k == "input" else "") + (", equally likely" if abs(d) < .05 else f", odds {np.exp(d):.2g} to 1 against it" if d > 0 else f", which scores HIGHER, {np.exp(min(-d, np.log(1000))):.2g} to 1{' or more' if d < -np.log(1000) else ''}: the search missed it")
     return [(f"The form in {' and '.join(f'x{i + 1}' for i in I)} is not settled: instead of {e} also " if A[0][0] == "form" else f"{e} can be exchanged for ") + "; or ".join(say(*a) for a in A) + "." for e, I, A in N] + ["(Odds compare two equations only: the reported one and the one with this single term exchanged, refitted.)"] * bool(N)
