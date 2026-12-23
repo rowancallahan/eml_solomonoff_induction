@@ -52,3 +52,5 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - **Moved again:** shard 45 drifted twice on v2-wide too (+38%, 1.815 -> 2.186 = +20.4%), goes to bms-a.
 - Counting: 53 synthesis (restart in the middle), 48 noise (+2%), 58 bms-a (-9%), 44 srbench, 57 grid-linear, 63 trig-pysr-b.
 - **Shard 51 goes to noise** (search-additive still on 64, 51 started nowhere); only noise's run counts. Written 02:40 UTC.
+- Counting: 64 search-additive (-7%), 68 grid-mae (+15%).
+- VOID by the rule of 02:11 UTC (their sessions had not read the request to skip): trig-operon's runs of 58 (from 02:11; first try drifted 2.461 -> 3.104, second running at 02:41) and srbench's run of 54 (from 02:30, after the counting run was pushed at 02:24).
