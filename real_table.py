@@ -1,5 +1,5 @@
 """One scale for all real development sets (the auditor's): squared error over all held-out rows of the five folds / that of the training means; a failed or non-finite fold counts as its mean; capped at 1 per set. Differences by audit/posterior.py (data sets are the unit).
-usage: python real_table.py [old|new|all] [METHOD ..]  -> table, then the cells wide x sparse / dense of results/real_tags.json, then every set. `dense_or`: the graph or the dense linear state, whichever has the higher evidence (dense_check.py)."""
+usage: python real_table.py [old|new|all] [METHOD ..]  -> table, then the cells wide x sparse / dense of results/real_tags.json, then every set; env NEED=METHOD: only the sets where that method is complete. `dense_or`: the graph or the dense linear state, whichever has the higher evidence (dense_check.py)."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, glob, collections, numpy as np; from multiprocessing import get_context; sys.path.append("audit")
@@ -23,7 +23,7 @@ def main(which="all", *only):
             if r["split"][0] == "f": G[r["dataset"]].setdefault((r["split"], r["method"]), r)
         J += [(n, new, list(v.values())) for n, v in G.items() if ("f4", "ours") in v]
     with get_context("spawn").Pool(2, maxtasksperchild=1) as Q: E = Q.map(job, J, chunksize=1)
-    T = {r["set"]: r for r in json.load(open("results/real_tags.json"))}; W = {n: w for n, _, w in E}; E = {n: {m: min(1., v) for m, v in e.items()} | {"_raw": e} for n, e, _ in E}; M = [m for m in dict.fromkeys(m for e in E.values() for m in e) if m != "_raw" and all(m in e for e in E.values()) and (not only or m in only)]
+    T = {r["set"]: r for r in json.load(open("results/real_tags.json"))}; W = {n: w for n, _, w in E}; E = {n: {m: min(1., v) for m, v in e.items()} | {"_raw": e} for n, e, _ in E if os.environ.get("NEED", "ours") in e}; M = [m for m in dict.fromkeys(m for e in E.values() for m in e) if m != "_raw" and all(m in e for e in E.values()) and (not only or m in only)]
     print("not complete, left out:", sorted({m for e in E.values() for m in e} - set(M) - {"_raw"}))
     def table(N):
         print("| method | error | sets worse than the mean | gain of ours over it: " + P.HEAD.replace("improvement", "median") + " |\n|---|---|---|---|---|---|---|---|")

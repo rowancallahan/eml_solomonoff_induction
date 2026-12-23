@@ -201,3 +201,22 @@ It wins the evidence on HousePrices, nutrimouse, QSAR-10811, wheat_quality and a
 | simulated 10 | .211 | .213 | .249 | .185 | -.021 (-.082 to -.001) |
 
 We are behind it by more than the amount on measured sets. It has the lower error on 14 of the 18, forest_fires is a tie (both 1.00); ours is lower on SWD, ERA and cpu_activity, by .002 to .02. Almost all of the simulated gap is kin8nm (.24); on 5 of those 10 ours is slightly lower. Largest losses on measured sets: house_16H .20, physiochemical_protein .17, ESL .15 (our infinite prediction), no2 .13, california_housing .13, abalone .12, airfoil .11.
+
+## 49 sets (bristle3 and tpod added, both wide; 39 measured) and TabPFN on 41 of them
+
+Mean error, measured: equation .477, more evidence .455 (37 sets before: .472, .447). Gains, 95% interval:
+
+| measured sets | over | equation | more evidence |
+|---|---|---|---|
+| all 39 | ridge | +.015 (-.033 to +.065) | +.037 (-.002 to +.081) |
+| all 39 | lasso | +.016 (-.029 to +.065) | +.037 (+.002 to +.081) |
+| all 39 | boosting | -.017 (-.067 to +.051) | +.005 (-.042 to +.069) |
+| all 39 | Operon | +.021 (+.002 to +.049) | +.042 (+.013 to +.091) |
+| all 39 | PySR | +.037 (+.009 to +.071) | +.058 (+.024 to +.105) |
+| wide 11 | ridge | -.099 (-.175 to -.025) | -.018 (-.094 to +.013) |
+| wide 11 | lasso | -.091 (-.153 to -.030) | -.013 (-.052 to +.009) |
+| 31 with TabPFN | TabPFN | -.072 (-.113 to -.038) | -.073 (-.114 to -.038) |
+
+On the two added sets the dense state does not help: bristle3 .257 -> .312, tpod .879 -> .889. The evidence chose it in one fold of each.
+TabPFN is missing on 8 wide sets, so nothing is said about it on wide data (3 sets only). Of the 13 newer sets it is behind the equation on mu284 (.24 against .03) and by .003 on tpod, ahead on 11; the largest gaps are visualizing_soil (.52 against .14) and ames_housing (.47 against .11, our one oversized house).
+Table on the TabPFN sets: `NEED=tabpfn python real_table.py`.
