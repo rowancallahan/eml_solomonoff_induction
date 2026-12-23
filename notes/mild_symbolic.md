@@ -105,3 +105,23 @@ Each shard has one host, and only its rows count, even if another host runs the 
 - 05:35 UTC: rest 0 drifted twice on noise (+53%, -30%; both runs kept as .drift on branch noise, 8a8f826, not graded) and moves to grid-pysr-b, whose rows count.
 - 05:36 UTC: swap before either file exists: rest 4 counts from grid-pysr-b, rest 0 from synthesis. All others as above.
 - 05:43 UTC, FINAL: the swap is withdrawn, neither file exists yet. rest 0 counts from grid-pysr-b (running there), rest 4 from synthesis.
+
+### Result (23 December, 05:52 UTC): FAILED on the error mark, not adopted, no second discount
+| mark | a331ec8 | new prior | |
+|---|---|---|---|
+| squared error, 810,100-810,199 | .1727 | .1708 | p .063: FAIL (needed < .05) |
+| right terms | 67 | 70 | pass |
+| false terms per set | .13 | .12 | pass |
+| nearly linear laws, 48 | .01009, 31 right | .01009, 31 right | pass; the same equation in all 48 |
+The error changes by more than .01 in 3 sets of 100, each time for the better (810127, 810167, 810170); right terms 3 gained, 0 lost. The direction is the expected one, the effect is small. 1 variant tried.
+Full output:
+family all        n 100 | mse 0.1727 -> 0.1708, p 0.0632, better/worse by .01 3/0 | right 67 -> 70 | found 493.0 -> 499.0 of 564.0 | false per set 0.13 -> 0.12 | median s 13.0 -> 13.5
+family L          n  50 | mse 0.1786 -> 0.1765, p 0.501, better/worse by .01 1/0 | right 38 -> 40 | found 253.0 -> 254.0 of 278.0 | false per set 0.06 -> 0.04 | median s 10.2 -> 9.6
+family M          n  45 | mse 0.1773 -> 0.1754, p 0.252, better/worse by .01 2/0 | right 24 -> 25 | found 233.0 -> 238.0 of 279.0 | false per set 0.22 -> 0.22 | median s 33.7 -> 35.9
+family N          n   5 | mse 0.0723 -> 0.0723, p 1, better/worse by .01 0/0 | right 5 -> 5 | found 7.0 -> 7.0 of 7.0 | false per set 0.00 -> 0.00 | median s 74.4 -> 67.9
+family > 8 linear n  22 | mse 0.2230 -> 0.2205, p 0.501, better/worse by .01 1/0 | right 13 -> 14 | found 247.0 -> 252.0 of 277.0 | false per set 0.18 -> 0.18 | median s 15.1 -> 15.4
+family noise 1    n  35 | mse 0.4211 -> 0.4182, p 1, better/worse by .01 1/0 | right 26 -> 27 | found 50.0 -> 51.0 of 59.0 | false per set 0.09 -> 0.09 | median s 8.2 -> 7.4
+near n 48 | mse 0.01009 -> 0.01009 (+0.0%) | mse_ex 0.0644 -> 0.0644 | right 31 -> 31
+marks: {'error': 'FAIL', 'right': 'pass', 'false': 'pass', 'near': 'pass'} -> FAIL: stop
+
+[exited with code 0]
