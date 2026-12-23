@@ -79,3 +79,11 @@ The code refuses test seeds without `FROZEN=<hash>`. That is a lock against acci
 | no. | date | generator | seeds | frozen version | main result |
 |---|---|---|---|---|---|
 | 1 | 22-23 Dec | random laws + linear term | 850,000-850,359 | a331ec8e | BEHIND PySR and Operon, ahead of BMS and SISSO++ |
+
+Prepared, not run (they count from the day a version is entered above; the order may differ):
+
+| test | data | sealed since | plan |
+|---|---|---|---|
+| family TEST 1 | 820,000-820,359 | 23 Dec | this file |
+| random laws TEST 1, side test | 880,000-880,359 | 23 Dec | this file |
+| real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |

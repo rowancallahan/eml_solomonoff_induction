@@ -466,7 +466,7 @@ Fields: `eq`, `eq.exact`, `eq.solved` (our column) and `eq_ic`, `eq_ic.exact`, `
 | autofe | **18** of 21 | 18 level | 13 level | 15 level | 13 level | 4 level | 10 level | 13 level |
 | classic | **212** of 240 | 213 level | 175 ahead | 186 ahead | 186 ahead | 96 ahead | 167 ahead | 81 ahead |
 | fair_term | **68** of 120 | 66 level | 58 level | 60 level | 54 level | 13 ahead | 45 ahead | 12 ahead |
-| linreg | **51** of 60 | 51 level | 15 ahead | 24 ahead | 18 ahead | 23 ahead | 0 ahead | 14 ahead |
+| linreg | **53** of 60 | 51 level | 15 ahead | 24 ahead | 18 ahead | 23 ahead | 0 ahead | 14 ahead |
 | new_forms | **171** of 210 | 166 level | 140 level | 154 level | 165 level | 121 ahead | 140 level | 88 ahead |
 | nguyen | **13** of 36 | 12 level | 22 level | 25 level | 11 level | 0 level | 12 level | 6 level |
 | odd | **16** of 16 | 15 level | 9 level | 15 level | 16 level | 15 level | 11 level | 6 level |

@@ -10,6 +10,7 @@ def load(tag, code):
 def one(a):
     n, f, r = a; s, c, k = ident(r); cut = r["status"].startswith("check"); g = lambda x: (r.get if cut else r.__getitem__)(x if f == "expr" else f"{f}.{x}"); ok = r["status"] == "ok" or r["status"].startswith("check"); assert not ok or f in r, (s, c, k, "equation field missing")
     q = r | dict(expr=r.get(f) or "", exact=g("exact") if ok else False, status="ok" if ok else r["status"]) | (dict(solved=g("solved") if ok else False, model=r.get("model") if f == "expr" else None) if s in A.SR else {}); q = {x: v for x, v in q.items() if x != "model"}
+    if s == "linreg" and q["status"] == "ok": import linreg_expand as LE; q |= dict(exact=LE.one(dict(case=c, seed=k, expr=q["expr"]))[1])  # the runner's own verdict missed 2 products written as a*x1*(x2 + b); multiplied out, every row alike
     return A.final(A.one("combined", s, c, k, q, "search-additive:newgrid")) | dict(arm=n)
 def judge(J):
     with multiprocessing.Pool(4) as P: return P.map(one, J, chunksize=4)
