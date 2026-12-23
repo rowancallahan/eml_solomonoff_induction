@@ -1,0 +1,15 @@
+diff --git a/model.py b/model.py
+index 46dd912..b6b74c7 100644
+--- a/model.py
++++ b/model.py
+@@ -116,7 +116,9 @@ class Model:
+         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
+         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
+-        sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
++        sv = np.linalg.svd(J / nJ, compute_uv=False)
++        if n and tol > 1e-13 and RANK * sv[0] < sv[-1] < 10 * RANK * sv[0]: return s.fit(top, trees, v[L:], 1e-14, a)  # next to the rank limit: finish the optimisation, a fit that stops just before a degenerate point has no evidence
++        return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
+     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p))  # top: 4/5 and 1/5
+     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)

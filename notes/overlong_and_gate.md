@@ -1,7 +1,7 @@
 # Overlong equations and early stops of a331ec8 on the 360 new laws (diagnosis, no code changed)
 The five frozen files are untouched. Scripts: diag/periodic_diag.py (our fit rerun with the test's settings, then the truth as a state of the same model), diag/overlong_table.py, diag/overlong.py. Rows: results/diag/. The reruns fit the training data as well as the graded equations on 71 of 77 laws (rss within 2%), the other 6 differ by 9-13%.
 
-## (1), (2) The 17 laws with an answer more than 3 times the truth's size: 16 done, 850111 still running
+## (1), (2) The 17 laws with an answer more than 3 times the truth's size: table for 16; 850111 finished later
 | law | truth lp (size) | ours (size) | truth - ours | best short seen (size) | nats per added symbol | prior ours / truth | CV gain long v short | evidence gain | CV truth - ours | chi2 ours / short |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 850207 cos(square(x1)) + 0.5388894027540057*x1 | 375 (6) | 232 (55) | +143 | -328 (3) | 10.8 | -117 / -13 | +58756 | +672 | +10 | 0.90 / 386 |
@@ -22,7 +22,7 @@ The five frozen files are untouched. Scripts: diag/periodic_diag.py (our fit rer
 | 850340 ((x2 - x3) / (x1 + (sin(x2) / 2.35))) + 1.43 | 71 (13) | -31 (41) | +102 | -343 (13) | 11.1 | -101 / -34 | +7437 | +377 | +220 | 1.47 / 46 |
 16 laws; truth above ours in 16 ; median gap 148.1 ; smallest 52.7 ; median nats per added symbol 10.7
 
-- **Search miss on 16 of 16.** The truth beats our answer by 53 to 541 nats (median 148). Neither the truth nor its non-linear term was ever scored, as a root or inside a tree (850282: only the simple term cos(x1)).
+- **Search miss on 16 of 16**, and on the 17th, 850111, too: truth 37, ours -92. The truth beats our answer by 53 to 541 nats (median 148). Neither the truth nor its non-linear term was ever scored, as a root or inside a tree (850282: only the simple term cos(x1)).
 - **The prior does charge for length:** 51 to 152 nats for the long answers, 13 to 34 for the truths. The long ones win because every short state seen is far off (chi2 9 to 386).
 - **The gain is real.** Each added symbol earns 2 to 13 nats (median 10.7). 5-fold cross-validation with the true noise, which uses neither prior nor evidence formula, prefers the long equation to the short one on 16 of 16, and the truth to the long one on 16 of 16.
 - **Laplace term:** every free constant costs a fixed ln(1 + N) / 2 = 2.85 nats, whatever the curvature, so a badly determined constant cannot earn a bonus. Condition numbers are 25 to 5e4 on 15 laws; at most 2 constants per answer are not told from 0.
@@ -32,5 +32,70 @@ The five frozen files are untouched. Scripts: diag/periodic_diag.py (our fit rer
 ## (3) What follows for a remedy
 A higher price per symbol would have to rise by about 11 nats per symbol to reverse these cases (today about 2). That would also remove true terms. And it would not find the truth, only report the short state instead: relative squared error on the training inputs .28 on average instead of .019, worse on 16 of 16. So the length is a symptom of the search; as a prior change I do not recommend it.
 
-## Early stops (60 of the 88 sin / cos misses done, those that ended first)
-The gate (more than 3 nats gained by the regression move with a non-linear term) stayed shut on 11, all with a composite argument: there the truth is always far above our answer. On the other 49 most misses are near-ties.
+## All 88 sin / cos misses: the truth's score against ours
+| argument inside sin / cos | truth more than 20 nats above | 3 to 20 above | within 3 | more than 3 below | all |
+|---|---|---|---|---|---|
+| composite | 34 | 7 | 10 | 10 | 61 |
+| linear | 5 | 1 | 15 | 6 | 27 |
+
+39 clear search misses, 34 of them with a composite argument. On 41 laws the data do not prefer the truth clearly: a search cannot fix those.
+
+## Gate and time cap (notes/gate_cap.patch, NOT adopted; run together with notes/rank_limit.patch)
+Patch: no 3-nat gate, the main search always runs; one call of the regression move gets at most 1/3 of the time left. No estimate of the noise is needed: nothing depends on the residual.
+**It does not do its job.** Base = the graded rows, patch = one run each here, host factor 1.259 (errors on own test points; the grader's verdict agrees on 30 of 30 base rows).
+```
+overlong
+850007 sin(((x2 + x1) / x3)) + 0.4838566952882577*x1 | right False False | in 0.0324 0.0422 | ex 1.000 1.000 | secs 113 112 | lp 196 188 | print size 28 29 truth 5 [[10, 1]]
+850025 cos((x3 - sqrt((x1 * x2)))) + 0.51990918027602 | right False False | in 0.0092 0.0102 | ex 0.033 0.039 | secs 111 111 | lp 168 151 | print size 29 29 truth 5 [[40, 5]]
+850047 (x3 + exp(sin((x1 + x2)))) + 1.170373615573402 | right False True | in 0.0020 0.0002 | ex 0.281 0.000 | secs 111 101 | lp -88 -30 | print size 24 7 truth 5 [[10, 40], [40, 27]]
+850054 sin((exp(x1) * 0.578)) + 0.5549995800276575*x1 | right False False | in 0.3634 0.2604 | ex 1.000 0.821 | secs 111 112 | lp -164 -153 | print size 19 20 truth 4 [[40, 25], [40, 1]]
+850057 (cos(exp((1.47 / x2))) * (x1 + x2)) + 1.554738 | right False False | in 0.0043 0.0904 | ex 0.016 0.175 | secs 112 113 | lp -110 -428 | print size 25 15 truth 6 [[10, 40]]
+850111 (x2 - cos((log(x1) - (x2 - x1)))) + 1.10674924 | right False False | in 0.0066 0.0117 | ex 0.237 0.229 | secs 111 111 | lp -92 -92 | print size 20 20 truth 6 [[10, 12], [40, 16]]
+850117 (cos(exp(x1)) / square(x1)) + 0.25492162641497 | right False False | in 0.0004 0.0019 | ex 1.000 1.000 | secs 111 111 | lp 449 352 | print size 16 23 truth 4 [[10, 8]]
+850121 (x3 * (x1 * sin((x2 + x1)))) + 5.0705012881700 | right False False | in 0.0030 0.1986 | ex 1.000 0.979 | secs 115 113 | lp -505 -893 | print size 27 6 truth 6 [[10, 1]]
+850138 exp(cos(square(x1))) + 0.6263277017420079*x1 | right False False | in 0.0134 0.0145 | ex 1.000 1.000 | secs 113 113 | lp -0 -31 | print size 25 33 truth 3 [[40, 1], [40, 1]]
+850207 cos(square(x1)) + 0.5388894027540057*x1 | right False False | in 0.0002 0.0003 | ex 1.000 1.000 | secs 117 118 | lp 232 210 | print size 26 32 truth 3 [[40, 0]]
+850243 (sin(square(x1)) - sin(log(x2))) + 0.630197335 | right False False | in 0.0006 0.0006 | ex 1.000 1.000 | secs 112 113 | lp 196 196 | print size 30 30 truth 4 [[40, 1]]
+850261 (2.19 * sin((x1 * sqrt(x2)))) + 1.213768442151 | right False False | in 0.0094 0.0078 | ex 1.000 1.000 | secs 111 119 | lp -16 -24 | print size 32 32 truth 5 [[40, 1], [40, 0]]
+850282 (cos(x1) + sin(square(x1))) + 0.78955881579418 | right False False | in 0.0012 0.0011 | ex 1.000 1.000 | secs 112 111 | lp 156 113 | print size 34 34 truth 4 [[40, 1], [40, 1]]
+850306 (sqrt((x3 * x1)) * sin((x2 - x1))) + 1.4529377 | right False False | in 0.0113 0.0136 | ex 1.000 1.000 | secs 111 114 | lp -187 -187 | print size 32 32 truth 6 [[10, 1]]
+850316 (cos((x2 - x1)) * x3) + 1.6777543720283867*x1 | right False False | in 0.0024 0.0041 | ex 0.122 0.119 | secs 112 114 | lp -170 -170 | print size 27 27 truth 5 [[10, 1]]
+850327 sin((cos((x2 * sin(x1))) / x2)) + 0.2891696511 | right False False | in 0.0016 0.0013 | ex 0.058 0.061 | secs 111 111 | lp 428 428 | print size 23 23 truth 5 [[10, 26]]
+850340 ((x2 - x3) / (x1 + (sin(x2) / 2.35))) + 1.4378 | right False False | in 0.0121 0.0070 | ex 0.163 0.125 | secs 112 112 | lp -31 -53 | print size 24 22 truth 7 [[10, 16]]
+mean {'right': (np.float64(0.0), np.float64(0.0588)), 'mse_in': (np.float64(0.0279), np.float64(0.0392)), 'mse_ex': (np.float64(0.6418), np.float64(0.6205)), 'mae_in': (np.float64(0.0784), np.float64(0.1029)), 'mae_ex': (np.float64(0.7295), np.float64(0.708)), 'secs': (np.float64(111.9759), np.float64(112.1353))} print > 3x truth 17 14
+
+shut gate
+850065 sin(((exp(x1) * (x2 - x1)) + x2)) + 0.54560840 | right False False | in 0.5195 0.4975 | ex 0.750 0.770 | secs 2 12 | lp -322 -322 | print size 2 2 truth 6 [[10, 10]]
+850090 (x2 * cos((x1 * (x2 - (x3 + 2.8))))) + 1.64415 | right False False | in 0.4891 0.5181 | ex 0.930 0.935 | secs 2 14 | lp -664 -664 | print size 2 2 truth 7 [[10, 10]]
+850110 sin(((2.48 - x1) - ((x3 - 0.723) * x2))) + 0.5 | right False False | in 0.4344 0.4158 | ex 0.763 0.753 | secs 4 23 | lp -326 -322 | print size 6 6 truth 7 [[10, 40]]
+850113 sin(square(((x1 * x2) + x3))) + 0.543502132141 | right False False | in 0.4912 0.4892 | ex 0.748 0.748 | secs 3 16 | lp -327 -327 | print size 2 2 truth 5 [[10, 10]]
+850162 cos((((exp(x3) / x3) - x1) * x2)) + 0.54071606 | right False False | in 0.4793 0.4895 | ex 0.785 0.786 | secs 3 19 | lp -328 -328 | print size 2 2 truth 6 [[10, 24]]
+850254 cos(((cos((x1 - x2)) * x4) + x3)) + 0.54187549 | right False False | in 0.4993 0.4790 | ex 0.862 0.846 | secs 5 24 | lp -333 -333 | print size 5 5 truth 6 [[10, 10]]
+850259 ((x1 - x2) * sin((1.34 * exp(x2)))) + 0.954243 | right False False | in 0.4890 0.5302 | ex 0.608 0.627 | secs 1 12 | lp -510 -510 | print size 2 2 truth 6 [[10, 14]]
+850276 cos(((x3 * cos((x2 + x3))) * x1)) + 0.54253752 | right False False | in 0.5104 0.4655 | ex 0.826 0.807 | secs 6 21 | lp -338 -336 | print size 5 8 truth 6 [[10, 39]]
+850290 sin(exp(sin((x3 * (x2 * x1))))) + 0.1698154366 | right False False | in 0.5105 0.4975 | ex 0.767 0.784 | secs 4 28 | lp 9 9 | print size 3 3 truth 5 [[10, 10], [40, 13]]
+850330 (exp(x1) * sin((x1 * (x2 * x1)))) + 26.6442701 | right False False | in 0.4988 0.5092 | ex 1.000 0.998 | secs 2 11 | lp -1494 -1494 | print size 2 2 truth 6 [[10, 10]]
+850334 sin((x1 * square(x1))) + 0.5252498127988271*x1 | right False True | in 0.6277 0.0000 | ex 0.916 0.000 | secs 1 10 | lp -315 405 | print size 3 5 truth 4 [[40, 10]]
+mean {'right': (np.float64(0.0), np.float64(0.0909)), 'mse_in': (np.float64(0.5045), np.float64(0.4447)), 'mse_ex': (np.float64(0.814), np.float64(0.7321)), 'mae_in': (np.float64(0.7415), np.float64(0.6567)), 'mae_ex': (np.float64(0.931), np.float64(0.8418)), 'secs': (np.float64(3.1455), np.float64(17.3))} print > 3x truth 0 0
+```
+- Shut gate: 1 of 11 solved (850334, sin(x1^3)). The main search ran, all chains agreed on the wrong answer and stopped after 10-28 s.
+- Unused time: 4 restarts with other seeds on these 11 laws (44 runs) solve one more law, once (850110). More time is not what is missing.
+- Overlong: 14 of 17 still overlong, 1 now right. Two of the shorter ones have a much larger error (850057, 850121). The main search often manages one sweep in half the budget.
+- PySR has 7 of the 11 and 15 of the 17, so these laws can be found from the data.
+
+**Conclusion: the limit is what the search can propose, not when it stops.** The 17 laws with error above .1 are 97% of our summed error in range; the 11 shut-gate laws are 11 of these 17.
+
+## The stored gate test, split by noise (diag/gate_split.py; a split made after the result)
+```
+Counter({'nb2': 18, 'normal': 17, 'nb10': 16, 'hetero1': 15, 'gamma5': 14, 'poisson': 12, 't3': 11, 'lognormal': 10, 'hetero|f|': 7})
+all                          n 120 | right 45 -> 46 | err 0.2518 -> 0.2702 (+7.3%, 95% [-1.1, +18.1]) | better 5 worse 12 | mse_in 0.1961 -> 0.2131 | mean s 54 -> 68
+negative binomial            n  34 | right 1 -> 1 | err 0.6609 -> 0.7395 (+11.9%, 95% [+1.6, +26.2]) | better 3 worse 12 | mse_in 0.5767 -> 0.6367 | mean s 65 -> 98
+Poisson                      n  12 | right 7 -> 7 | err 0.0532 -> 0.0148 (-72.2%, 95% [-93.4, +0.0]) | better 1 worse 0 | mse_in 0.0019 -> 0.0019 | mean s 50 -> 53
+no negative binomial         n  86 | right 44 -> 45 | err 0.0900 -> 0.0847 (-6.0%, 95% [-20.1, +0.0]) | better 2 worse 0 | mse_in 0.0456 -> 0.0456 | mean s 49 -> 56
+no counts at all             n  74 | right 37 -> 38 | err 0.0960 -> 0.0960 (-0.0%, 95% [-0.1, +0.0]) | better 1 worse 0 | mse_in 0.0527 -> 0.0527 | mean s 49 -> 57
+no counts, gate shut in base n  26 | right 11 -> 11 | err 0.2077 -> 0.2076 (-0.0%, 95% [-0.0, +0.0]) | better 0 worse 0 | mse_in 0.1324 -> 0.1324 | mean s 13 -> 34
+```
+All 12 worse draws are negative binomial counts scored as Poisson. Without them dropping the gate changes almost nothing: 2 better, 0 worse of 86, 7 s more on average.
+
+## The rank limit (diag/rank_limit.py, 41 stored fits of 27 laws)
+673 of 13,903 scored states with free constants (4.8%) lose their score when refitted from their own constants; 34 of these are within 20 nats of the best state; 1 of 35 best states (850207). 536 of the 673 (80%) have a condition number of 1e4 to 1e5, just below the limit; notes/rank_limit.patch finishes the optimisation there before a state counts, so it can cover those 80%. Harm and time not tested yet.
