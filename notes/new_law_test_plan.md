@@ -1,5 +1,30 @@
 # Plan: fair test on new laws with a linear term
 
+# RESULT (23 December, 03:30 UTC, graded once)
+360 random laws with an added linear term, 5% noise, N = 300, 1-4 inputs; 120 reference seconds; 1,800 of 1,800 runs ok. Full table: audit/new_law_result.txt; rows: results/new_law_grades.jsonl; truths: data_new_laws/block_truths.json.
+
+**Ours (a331ec8e) is BEHIND PySR and BEHIND Operon on the main number, ahead of BMS and SISSO++. It is not the best method on this test.**
+
+| arm | squared error in range (MAIN) | ours minus it, 95% interval, p | right of 360 | right: wins:losses, p | squared error, extrapolation |
+|---|---|---|---|---|---|
+| ours | 0.0220 | | 221 | | 0.145 |
+| PySR default | 0.0065 | +0.0155 [+0.007, +0.025], .0003 BEHIND | 246 | 31:56, .010 BEHIND | 0.116 level |
+| pysr_pick | 0.0078 | +0.0142 [+0.004, +0.025], .006 BEHIND | 266 | 22:67, 2e-6 BEHIND | 0.090 BEHIND |
+| Operon declared | 0.0134 | +0.0086 [+0.003, +0.016], .006 BEHIND | 220 | 47:46, 1 level | 0.097 BEHIND |
+| Operon default | 0.1065 | -0.084, 1e-5 ahead | 116 | 119:14 ahead | 0.315 ahead |
+| BMS | 0.0698 | -0.048, 1e-5 ahead | 58 | 166:3 ahead | 0.391 ahead |
+| SISSO++ | 0.0472 | -0.025, 1e-5 ahead | 33 | 192:4 ahead | 0.425 ahead |
+
+Absolute errors give the same picture. 63 laws are right for no arm.
+
+**Exploratory, after the result (audit/new_law_side.py; not a test):**
+- The loss is in laws with sin or cos (155): right 67 against 100 (PySR), 105 (pysr_pick), 93 (Operon). On the 205 others: 154 against 146, 161, 127; squared error level with or below all three (-0.0009 v PySR, p 2e-5).
+- All 17 laws where our error exceeds 0.1 contain sin or cos; on 11 of them our search stopped by itself within 10 s of its 120. Of the 13 laws where it stopped that early, 1 is right.
+- The void double runs (shards 51, 54, 58) give the same number right for every arm.
+
+**Limits:** every law has the added linear term, which our factor screen was designed for, and ours still loses. Seeds 850,000-850,359 are used up: any later version needs a new block. Overlap with laws used in development after the list of 416 was not counted. Reading of 3 rows was settled after the data and before any grade (run log).
+
+
 ## Amendment of 22 December, before the draw. Where it differs from the text below, this section holds
 The owner approved the final version, its freeze and one run on these 360 laws (22 December, 18:48 UTC). VAL and the sealed holdouts are not covered.
 - **Headline wording:** "random laws with an added linear term, 5% noise, N = 300, 1-4 inputs". The linear term is the structure our factor screen was designed for, so this is not a test on new laws in general.
