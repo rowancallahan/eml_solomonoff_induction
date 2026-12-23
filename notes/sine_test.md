@@ -33,4 +33,4 @@ What the harm check can see: on 810,000-810,099 the candidate changed 3 of 100 e
 
 ## Runs
 `audit/sine_drive.py` (from 4ddcb5d468174474; changed: the patch, the blocks, no PySR on the family sets, inputs may be negative there, BMS / SISSO++ / Operon taken out), `audit/sine_run.sh`, list of shards `notes/sine_shards.tsv`: only the run of the host named there counts. Laws in 48 shards of 5, family sets in 20 of 10.
-Grading: `audit/sine_grade.py`, committed before any row.
+Grading: `audit/sine_grade.py`, committed before any row. It uses the flat posterior for harm, because the sceptical one would pull harm towards 0. Tested before any row: the rows of the first 120 laws pass by rule B, as computed then by hand; the true equations of the 200 family sets come out right 200 of 200; 4% made wrong is refused.

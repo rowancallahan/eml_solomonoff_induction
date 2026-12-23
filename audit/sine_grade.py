@@ -1,0 +1,20 @@
+"""Grades the last sine test (marks: notes/sine_test.md), in this order.  usage, in the grid-linear checkout with PYTHONPATH = this directory:
+base BLOCK OUT ROWS.. (a331ec8 and PySR on the laws; laws120_grade.py; then commit OUT_amount.json) | cand BLOCK OUT ROWS.. (needs the committed amount; marks by rule B) | fam OUT ROWS.. (no harm; flat posterior, since the sceptical one would pull harm towards 0)"""
+import os, sys, json, collections, multiprocessing, numpy as np; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
+import laws120_grade as L, posterior as PO
+def ruleB(z, kind, m): q = PO.summary(z, kind, .8, m); return q["lo"] > 0 and q["median"] >= m
+def cand(block, out, files):
+    L.cand(block, out, files); print("(the line above is the old rule A, for comparison only)"); O, G = ({q["seed"]: q for l in open(f"{out}_{n}.jsonl") if (q := json.loads(l))["arm"] == a} for n, a in (("base", "ours"), ("cand", "cand"))); K = sorted(O); assert K == sorted(G); v = lambda Q, k: [Q[s][k] for s in K]; A = json.load(open(out + "_amount.json")); med = lambda Q: float(np.median(v(Q, "secs")))
+    M = {"1 right answers": ruleB(PO.rate(v(G, "right"), v(O, "right"), tau=PO.TAU["rate"]), "rate", A["amount_rate"]), "2 squared error": ruleB(PO.error(np.subtract(v(O, "mse_in"), v(G, "mse_in")), tau=PO.TAU["error"]), "error", A["amount_error"]), "3 overlong at most a third": sum(v(G, "overlong")) <= sum(v(O, "overlong")) / 3, "4 median time at most +10%": med(G) <= 1.1 * med(O)}
+    print("MARKS BY RULE B", M, "->", "PASSED" if all(M.values()) else "NOT PASSED"); return M
+def harm(O, G):  # graded rows of the base and the candidate on the same sets
+    K = sorted(O); assert K == sorted(G); v = lambda Q, k: np.array([float(Q[s][k]) for s in K]); r = PO.rate(v(G, "right") > 0, v(O, "right") > 0); e = PO.error(v(O, "mse_in") - v(G, "mse_in")); print(f"| 200 family sets, flat | {PO.HEAD} |\n|" + "---|" * 6 + f"\n| right terms, points | {PO.show(r, 'rate', .8)} |\n| squared error | {PO.show(e, 'error', .8)} |")
+    n = v(O, "mild").sum(); assert n == v(G, "mild").sum(); d = v(G, "mild_found") - v(O, "mild_found"); f = v(G, "false_sym") - v(O, "false_sym"); q = lambda z: "[%+.1f, %+.1f]" % tuple(100 * np.percentile(PO.error(z), [10, 90])); t = np.median(v(G, "secs")) - np.median(v(O, "secs"))
+    print(f"right {v(O, 'right').sum():.0f} -> {v(G, 'right').sum():.0f} | hidden mild terms {v(O, 'mild_found').sum():.0f} -> {v(G, 'mild_found').sum():.0f} of {n:.0f}, per 100 {100 * d.sum() / n:+.1f} {q(d * len(K) / n)} | false symbolic {v(O, 'false_sym').sum():.0f} -> {v(G, 'false_sym').sum():.0f}, per 100 sets {100 * f.mean():+.1f} {q(f)} | squared error {v(O, 'mse_in').mean():.4f} -> {v(G, 'mse_in').mean():.4f} | median s {np.median(v(O, 'secs')):.1f} -> {np.median(v(G, 'secs')):.1f} | failed {v(O, 'failed').sum():.0f}, {v(G, 'failed').sum():.0f}")
+    M = {"1 right terms": np.percentile(r, 10) > -.03, "2 hidden terms": d.sum() / n >= -.03, "3 false symbolic": f.mean() <= .03, "4 time": t <= 10, "5 squared error": np.percentile(e, 10) > -.01}; M = {k: bool(x) for k, x in M.items()}; print("NO HARM", M, "->", "PASSED" if all(M.values()) else "NOT PASSED"); return M
+def fam(out, files):
+    import family_grade as FG; R = [json.loads(l) for f in files for l in open(f)]; assert len(R) == 400 and {(r["seed"], r["method"]) for r in R} == {(s, m) for s in range(811_500, 811_700) for m in ("ours", "cand")}, "not complete: nothing is graded"
+    assert all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 for r in R) and all(len({r["code"] for r in R if r["method"] == m}) == 1 for m in ("ours", "cand"))
+    with multiprocessing.Pool(4) as P: Q = P.map(FG.one, [r | dict(arm=r["method"]) for r in R], chunksize=4)
+    open(out + "_fam.jsonl", "w").write("".join(json.dumps(q) + "\n" for q in Q)); harm(*({q["seed"]: q for q in Q if q["arm"] == m} for m in ("ours", "cand")))
+if __name__ == "__main__": c, *a = sys.argv[1:]; fam(a[0], a[1:]) if c == "fam" else dict(base=L.base, cand=cand)[c](a[0], os.path.abspath(a[1]), a[2:])
