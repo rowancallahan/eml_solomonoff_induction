@@ -65,3 +65,27 @@ On a331ec8 + search-additive's notes/combined.patch (be9cfad8). Smaller than ver
 
 **Addition to the marks for the log scale, before any such fit.** The marks above stand. The table they compare with came from the search of a331ec8; the candidate searches better, which can lower the leads by itself. So the same 300 sets are also fitted on the normal scale with the candidate (`LOG=0`), and mark 2 is read against THAT run; against the stored table it is described. If the normal scale itself moves by more than .05 at 5, 10 or 20 nats, the shares printed by `say` are replaced by the candidate's. Order: log scale first, then normal scale.
 Second host: `bash patches/dense3_run.sh 0 HOST` (pinned commits, hashes of the patched files checked).
+
+## Result on the log scale (300 + 300 fits, dense3.patch on the combined candidate)
+
+- **Mark 1 MET:** lognormal chosen for the winner in 297 of 300 (mark 95%).
+- **Mark 2 MET at 5, 10 and 20 nats:** differences -.02, -.03, -.03 (limit .05).
+- **But the shares are lower on the log scale at every lead**, and every 80% interval leaves out 0; at 50 nats, where no mark was set, it is -.06 (-.10 to -.02). The printed numbers are slightly too good for lognormal answers. The lead of the dense state rises by 1.4 nats in the median. Likely cause, not tested: with y > 0 two noise models share the time, so the equation gets half the search.
+- **The candidate's search leaves the table as it was:** .80, .85, .89 at 5, 10, 20 nats on the normal scale, the stored values. No replacement by the rule above.
+- Error against the true law, on the scale of the law, capped at 1: equation / dense / the winner = .212 / .425 / .179 on the sparse sets and .628 / .406 / .393 on the dense ones (log scale); .177 / .422 / .159 and .597 / .406 / .386 (normal scale).
+- The sentence is wrong about the law more often than the odds say: 61 of 200 sparse sets have the dense state ahead. It means "predicts better here", not "there is no sparse law".
+- The run: host factor 1.86 at the start on this host. Seven fits were killed for lack of memory (3.8 to 4.7 GB each, four at once on 15 GB), the pool then hung from 20:46 to 21:33 UTC; those seven sets (810054, 810091, 810101, 810149, 840020, 840024, 840085) were fitted afterwards two at a time with the same budget, so they may have had slightly more computing. No factor was measured at the end. Normal scale: runner-7, f681d1dd, 1.48 before, 1.32 after. Graded once, with dense_exp_report.py (committed at 198 of 300 sets).
+
+mark 1: lognormal chosen for the winner in 297 of 300 = 0.990 (>= .95): MET
+
+| lead above, nats | log scale: dense / sparse sets | share true [80%] | normal scale: dense / sparse | share true [80%] | log - normal [80%] | mark 2 | stored table |
+|---|---|---|---|---|---|---|---|
+| 0 | 75 / 61 | 0.71 [0.68, 0.74] | 76 / 52 | 0.75 [0.71, 0.78] | -0.03 [-0.05, -0.02] |  |  |
+| 3 | 62 / 40 | 0.76 [0.72, 0.79] | 63 / 35 | 0.78 [0.75, 0.82] | -0.03 [-0.04, -0.01] |  |  |
+| 5 | 57 / 33 | 0.78 [0.74, 0.81] | 58 / 29 | 0.80 [0.76, 0.84] | -0.02 [-0.04, -0.01] | MET | 0.8 |
+| 10 | 50 / 22 | 0.82 [0.78, 0.86] | 49 / 17 | 0.85 [0.81, 0.89] | -0.03 [-0.05, -0.01] | MET | 0.85 |
+| 20 | 41 / 14 | 0.85 [0.81, 0.90] | 40 / 10 | 0.89 [0.85, 0.93] | -0.03 [-0.06, -0.01] | MET | 0.89 |
+| 30 | 30 / 7 | 0.90 [0.84, 0.94] | 29 / 4 | 0.94 [0.89, 0.97] | -0.04 [-0.07, -0.01] |  |  |
+| 50 | 22 / 5 | 0.90 [0.84, 0.95] | 21 / 2 | 0.95 [0.91, 0.99] | -0.06 [-0.10, -0.02] |  |  |
+
+lead on the log scale minus normal scale, nats: median +1.38, 10th to 90th percentile -0.0 to +3.9; the winner changes in 10 of 300
