@@ -140,3 +140,13 @@ The default's deficit is the price per term (ln p + 2.9 against about ln(p / 5))
 ## Confirmation of linear_only on the 50 linear sets of 810,100-810,199 (written before the run; linear_only and the linear packages have not seen them, our default has)
 Same code, no change. Main comparison: squared error of linear_only's equation against spike-and-slab's equation (x, size 5), sign flips, p < .05 confirms. Beside it: against its own fit, lasso (one-SE, own fit), our default; right terms; number and size of 'keep every input' answers. Reported whatever comes out.
 - Against our default (rows of the prior test): .139 v .179 (p 1e-5), right 43 v 38 of 50, false terms .14 v .06 per set, no 'keep every input' answer. The main comparison, against spike-and-slab, waits for grid-linear's rows.
+- Printer (found by the synthesis session): decide.text declared all inputs positive, so sympy could turn sqrt(x**2) into x on normal inputs. Now real=True, and eq() stops if the printed equation is not the model's on the training inputs. No reported equation affected: prior test 0 of 200; decide.py's median model reprinted, no value changes; 1 of 3,000 unreported states differs (810093, 30th best).
+
+## Hidden mild terms: found, false, missed (810,000-810,099, development)
+
+Counts are the auditor's (grid-audit fdc69c3). `small_terms.py` adds PySR and Operon and the split by size and kind on the 71 sets every arm has; these hold all 25 sets of (a), so all 41 detectable terms (`results/mild_small_terms_71.txt`). A further 43 mild terms on M sets with k >= 2 are below the detection line.
+
+`misses.py` compares, for each missed term, the best state that holds it with the best state that does not, over our roots and the true terms (`results/mild_misses_100.txt`). Of the 15 misses of the graded run: 3 by search (810005 sin +5.5 nats, 810033 x55 x142 +15.5, 810011 x34 x78 +.7), 12 by price (-1.3 to -8 nats). A 16th, 810043 sin(x4) (+1.0), was found in the graded run and missed in the rerun with a time budget.
+Limits: the pool uses the truth, so err_best is not reachable evidence; it holds only our roots and the true terms, so "price" means that no state in that pool pays, not a proof. My first version labelled x157 x190 (810033) as search; it had no comparison without the term, and is price.
+In 6 of the 12 price misses the input does carry a symbolic term, of another form (e.g. sqrt(exp(x79)) for x79^2, sin(x39) for sin(c x39)).
+At 810033 the product alone costs 14.5 nats and pays only together with x142: a one-root-at-a-time move cannot reach it.

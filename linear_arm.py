@@ -9,10 +9,10 @@ def one(s):
     C = [c for c in m.cache.values() if c.lp > -np.inf]; w = np.array([c.lp for c in C]); w = np.exp(w - logsumexp(w)); a, b = 0., np.zeros(p)
     for q, c in zip(w, C): a += q * c.v[0]; np.add.at(b, [e[1] for e in c.trees], q * c.v[1:])
     er = lambda X, f: min(1., float(np.mean((a + X @ b - f) ** 2) / f.var())); o = dict(seed=s, status="ok", secs=round(secs, 2)); M = L.infer.Model(D["X"], D["y"])
-    if not B: return [o | dict(arm="ours_linear", expr=DE.eq(st, p), k=len(st.trees)), o | dict(arm="ours_linear_own", own=dict(mse_in=er(D["Xt"], f), mse_ex=er(D["Xe"], D["fe"])))], dict(seed=s, step=None)
+    if not B: return [o | dict(arm="ours_linear", expr=DE.eq(st, p, D["X"]), k=len(st.trees)), o | dict(arm="ours_linear_own", own=dict(mse_in=er(D["Xt"], f), mse_ex=er(D["Xe"], D["fe"])))], dict(seed=s, step=None)
     sc = lambda e: M.score(0, tuple(("x", int(j) - 1) for j in sorted(set(re.findall(r"x(\d+)", e)), key=int))); u = sc(B[s]); lin = not re.search(r"x\d+\s*\*\*|x\d+\*x|log|exp|sin|cos|sqrt|/\s*x|x\d+/", O[s]); v = sc(O[s]) if lin else None; K = lambda q: len(q.trees)
     d = None if v is None else dict(k_ours=K(v), k_boom=K(u), total=u.lp - v.lp, evidence=u.lev - v.lev, prior=u.lpr - v.lpr, prior_boom=sum(q * (lgamma(K(z) + 1) - K(z) * log(p / 5)) for q, z in ((1, u), (-1, v))))  # prior_boom: the same step at ln(p / 5) per term
-    return [o | dict(arm="ours_linear", expr=DE.eq(st, p), k=len(st.trees)), o | dict(arm="ours_linear_own", own=dict(mse_in=er(D["Xt"], f), mse_ex=er(D["Xe"], D["fe"])))], dict(seed=s, step=d)
+    return [o | dict(arm="ours_linear", expr=DE.eq(st, p, D["X"]), k=len(st.trees)), o | dict(arm="ours_linear_own", own=dict(mse_in=er(D["Xt"], f), mse_ex=er(D["Xe"], D["fe"])))], dict(seed=s, step=d)
 if __name__ == "__main__":
     S = [s for s in range(A0, A0 + 100) if L.F.CELL[s % 20] == "L"]; assert len(S) == 50
     with Pool(4) as P: Q = P.map(one, S, chunksize=1)

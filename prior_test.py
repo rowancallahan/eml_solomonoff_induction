@@ -11,7 +11,7 @@ def one(code, syn, group, s):  # in its own process, with the model of the check
     r = U.fit(D["X"], D["y"], "normal", budget=float(os.environ["BUDGET"]), seed=s, max_gb=8)[1]; st = r["st"]; o = dict(group=group, seed=s, secs=round(r["secs"], 1), lp=st.lp, trees=repr(st.trees), top=st.top, noise_model=r["noise"], key=U.key(st)[:300], status="ok")
     if group == "near":
         e = lambda Z, f: (lambda q: min(1., float(np.mean((q - f) ** 2) / f.var())) if np.isfinite(q).all() else 1.)(U.pred(st, Z)); return o | dict(kind=D["meta"]["kind"], mse_in=e(D["Xt"], D["ft"]), mse_ex=e(D["Xe"], D["fe"]), right=bool(U.check(r, D["Xt"], D["ft"], 1e-6)[0]))
-    import decide as DE, family_grade as FG; g = FG.grade(DE.eq(st, D["meta"]["p"]), D); return o | {k: D["meta"][k] for k in ("cell", "p", "N", "k", "m", "noise")} | g
+    import decide as DE, family_grade as FG; g = FG.grade(DE.eq(st, D["meta"]["p"], D["X"]), D); return o | {k: D["meta"][k] for k in ("cell", "p", "N", "k", "m", "noise")} | g
 def run(base, heavy, syn, out):
     from multiprocessing.pool import ThreadPool; done = {(r["group"], r["seed"], r["arm"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set(); J = [(a, d, g, s) for g, S in (("near", NEAR), ("family", FAM)) for s in S for a, d in (("base", base), ("heavy", heavy)) if (g, s, a) not in done]
     def go(j): a, d, g, s = j; p = subprocess.run([sys.executable, os.path.abspath(__file__), "one", d, syn, g, str(s)], capture_output=True, text=True); assert p.returncode == 0, (j, p.stderr[-1500:]); return json.loads(p.stdout.splitlines()[-1]) | dict(arm=a)

@@ -8,7 +8,7 @@ def one(a):
     for q, c in zip(w, C):
         if c[0] == top:  # best state first: the start of a root's constants is their value there
             [th.setdefault(e, t) for e, t in L.model.State(c[0], c[1], c[2], c[3], c[4]).items()]; [pip.__setitem__(e, pip.get(e, 0) + q) for e in set(c[1])]
-    m = L.infer.Model(D["X"], D["y"], z["noise"]); T = tuple(sorted((e for e, q in pip.items() if q > .5), key=repr)); l, v, _ = m.fit(top, T, np.array([t for e in T for t in th[e]], float)); assert l > -np.inf, (r["seed"], T); st = L.model.State(top, T, l, m.lprior(top, T), v); e = DE.eq(st, r["p"]); g = L.FG.grade(e, D)
+    m = L.infer.Model(D["X"], D["y"], z["noise"]); T = tuple(sorted((e for e, q in pip.items() if q > .5), key=repr)); l, v, _ = m.fit(top, T, np.array([t for e in T for t in th[e]], float)); assert l > -np.inf, (r["seed"], T); st = L.model.State(top, T, l, m.lprior(top, T), v); e = DE.eq(st, r["p"], D["X"]); g = L.FG.grade(e, D)
     return r | dict(half=g["mse_in"], half_ae=g["mae_in"], half_right=g["right"], half_vars=g["variables"], half_found=g["found"], half_false=g["false"], half_roots=len(st.trees), half_eq=e, half_K=sum(bool(t.free_symbols) for t in L.FG.summands(DE.sp.sympify(e, locals={f"x{j + 1}": DE.sp.Symbol(f"x{j + 1}", real=True) for j in range(r["p"])}))))
 if __name__ == "__main__":
     with Pool(4) as P: Q = P.map(one, [(json.loads(l), sys.argv[2]) for l in open(sys.argv[1])], chunksize=1)
