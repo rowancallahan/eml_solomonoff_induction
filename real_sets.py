@@ -132,6 +132,7 @@ small|env|R|gala|faraway|Species||
 F = "stratum field src name id target drop coll".split(); pool = [dict(zip(F, l.split("|"))) for l in POOL.strip().splitlines()]; assert all(len(l.split("|")) == 8 for l in POOL.strip().splitlines())
 # QSAR-TID and LimeSoda are collections of 868 and 18 wide sets: the first 8 and 6 by the same hash order stand in the pool
 SAME = [{"autoHorse", "autoPrice"}, {"colleges_usnews", "College"}, {"cocomo_numeric", "nasa_numeric"}]  # versions of one set: only the first in the order can enter
+SPLIT = [{k for v in json.load(open("data/real_split.json"))[h].values() for k in v} for h in ("development", "TEST")]  # drawn by the auditor, notes/real_sets_rule.md
 CAP = dict(wide=25, mid=15, small=15)
 def arff(b):  # dense or sparse ARFF text -> data frame of strings
     h, body = re.split(r"(?im)^\s*@data[^\n]*\n", b.decode("utf8", "replace"), maxsplit=1); cols = [(m[1] or m[2] or m[3]) for m in re.finditer(r"(?im)^\s*@attribute\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))", h)]
@@ -151,6 +152,7 @@ def clean(d, target, drop):  # -> y, X: the rule's cleaning
     X = X.astype(float); X = X.loc[:, X.std() > 0]; assert np.isfinite(X.values).all() and np.isfinite(y).all(); return y.values.astype(float), X, lost
 def curl(u): return urllib.request.urlopen(u, timeout=60).read()
 def raw(e):
+    assert e["name"] in SPLIT[0] or e["name"] in SPLIT[1] and os.environ.get("FROZEN"), (e["name"], "sealed (TEST) until a version is frozen, or not in the list")
     os.makedirs(f"{D}/raw", exist_ok=True); p = f"{D}/raw/{e['src']}_{re.sub(r'[^A-Za-z0-9_.-]', '_', e['name'])}." + ("arff" if e["src"] == "openml" else "csv")
     if e["src"] == "openml":
         if not os.path.exists(p + ".json"): b = curl(f"https://www.openml.org/api/v1/json/data/{e['id']}"); open(p + ".json", "wb").write(b)
@@ -182,4 +184,8 @@ def pick():  # the pick before the 15 removals; list.json now holds the 40 that 
         out.append(e); n.update(k)
     out.sort(key=lambda e: (["wide", "mid", "small"].index(e["true_stratum"]), e["field"], e["name"])); json.dump(out, open(f"{D}/list.json", "w"), indent=1)
     print(f"| set | field | source | N | p | target |\n|---|---|---|---|---|---|"); [print(f"| {e['name']} | {e['true_stratum']}, {e['field']} | {e['src']} {e['id']} | {e['N']} | {e['p']} | {e['target']} |") for e in out]; print(len(out), collections.Counter(e["true_stratum"] for e in out), "not eligible:", [e["name"] for e in R.values() if not e["eligible"]])
+def load(n):  # -> X, y of a listed set after cleaning and the 1,500-row cap; the row order is fixed and its hash checked
+    e = next(e for e in json.load(open(f"{D}/list.json")) if e["name"] == n); d, m = raw(e); assert m["sha256"] == e["sha256"] and m.get("csv_sha256") == e.get("csv_sha256"); y, X, _ = clean(d, d.columns[0] if e["src"] == "R" else e["target"], e["drop"].split(","))
+    X = X.values; assert X.shape == (e["N"], e["p"]); i = np.random.default_rng(0).permutation(len(y))[:1500]; X, y = np.ascontiguousarray(X[i]), y[i]; X = np.ascontiguousarray(X[:, X.std(0) > 0]); h = dict(n=len(y), p=X.shape[1], X=sha(X.tobytes()), y=sha(y.tobytes())); H = json.load(open(f"{D}/clean_hashes.json")) if os.path.exists(f"{D}/clean_hashes.json") else {}; assert H.get(n, h) == h, n; return X, y, h
+def hashes(): H = {n: load(n)[2] for n in sorted(SPLIT[0])}; json.dump(H, open(f"{D}/clean_hashes.json", "w"), indent=1); [print(n, h["n"], h["p"], h["X"][:12], h["y"][:12]) for n, h in H.items()]
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

@@ -1,0 +1,107 @@
+{
+ "list_commit": "9a2fc4f882f09a37da18f4e46dda39f4b28548fb",
+ "list_sha256": "16c33e457a2b614900114da12c7e5c8a4e752aa2ce7b6fb36570040ef7b8b95b",
+ "seed": 381894213,
+ "sha256_names": {
+  "development": "24453d78983c6e0eeb2693ed4c3dbeeb69b5398e3fe06e809746265c3952c27c",
+  "TEST": "96a0725d6c4731eeb5f518ceddf8e3f718f4feb2bd4ebd9d70070786712e7002"
+ },
+ "file_sha256": {
+  "Acute_Myeloid_Leukemia": "104889b8266b5561707613e232a816bbfda1fcf51dfabbe357cea016ebe5c31e",
+  "HousePrices": "2d6164633cd98138da3a31b727eca73320e8a6a6e1b8c3b583a206ff9e8150f4",
+  "Mercedes_Benz_Greener_Manufacturing": "44cb0065e346847de80f8a2a0fdfa9f38cfff90275129f3419cffb420d690910",
+  "Moneyball": "1ef7013b57ff2ce89a0b8b25dc643ce7eca4b24d6b93785c2945983b2e8364e2",
+  "NIR": "8cdf57760f1a862761534f2d776299ef58f6801a90abbaf09fd5df77d1b958b0",
+  "QSAR-TID-10811": "c5e729f7231513f54ffb2368c82e52747f886b58f113062b83cf40f0a42e46e8",
+  "QSAR-TID-8": "6f38535436c2987473013e6b31711fb5fbf7e207bbc73d71ad6bb0059579b98f",
+  "Salaries": "653aceff7a48b459eed0dce6d5ca5491d61adbb6aaea9daed53c60f5ddf61568",
+  "Santander_transaction_value": "68daad8fde0c372678fe9455adb06dd5dec3686548d39080951c0e75b8c1092e",
+  "ames_housing": "1dacca2ea816ad6ce1b69b3e783d1fbba0fc811f711f2f3276431eadc5c93124",
+  "analcatdata_olympic2000": "dfb3c6f91ef9a547497eafa32ab0513ebc038bc801f49d4a3cc8db35d3941ce5",
+  "auction_verification": "f0dcaf7165b3235a6031395f2068bb7833bfbeb32c263713cf8834bd679a4d97",
+  "autoHorse": "29c397581ec043adfbbad6f0d8bb784cf68bcfd1f9e9f56b0383a9dae68814eb",
+  "cellulose": "56218672a3eb9dcd00c1f1208a403fbfd510bb86e1e5706709cb5d15ce47d71b",
+  "cocomo_numeric": "82643d2fdac58e47405bdeca5e1f3b48babe56e5c5fa347432eec0caaf57ba36",
+  "cps_85_wages": "168ce0084af3e91ab093ffd3e9c667fa1ed249e5d5469abba49e7a9e34ad5400",
+  "ct_slices": "fc741f09ee85f3e8824120efce781d3befe4599f186a8628d1f781e01b4588e0",
+  "datafls": "78ee09c31af040bd12558b59ea3628759d997f81d6fcb62bcdd6d7a6624d8e1c",
+  "degelder": "536bcfa926182c6f857f0a0fafbadb79afa24c31e6444db5b15da01283d3f566",
+  "fiat-500": "0a749036c1d512769c2885dfd6007c9ee4b85bfadbbf7d72c1b4d5f52ab0df7a",
+  "infrared_thermography": "b571f57a14eabe2362b10abd2fac76caaa54b16c62d6eefbff5007bb1cf1c52f",
+  "kdd_coil_2": "8ad750aa7a94dc73b29f99ea3dfbbcadde2ee713e851b97d564b8f4879c26217",
+  "kings_county": "a7495907f16be2a8ba92f9c7bff134d5d68c44145e0fed62a3492434a2697ed2",
+  "machine_cpu": "a07e9467e9daec5cb93a73eb791b9703795c2c4b920a4f16677d79976e323ede",
+  "mtp": "78f4328f121c3ac054c55604ae3c75018616688d570a5319df07ea166b578ca3",
+  "mu284": "fc4ba920ad921b284d1848c0cda0a5f843fe803ce550a07811c4576dde9f4194",
+  "newton_hema": "e40b220bf0fd90fbe5e3e200feda0e544f34788d0f96444fd7d2c654cda7f254",
+  "nir": "536bcfa926182c6f857f0a0fafbadb79afa24c31e6444db5b15da01283d3f566",
+  "nutrimouse": "09e3de5070170a4467dd6819a738e707a5df086af71f208ac4eadea6628f8195",
+  "pdgfr": "2b688ba6abd41c24a1d99bb876d0c55db844591ea2a4a829fb52c05b123f8da3",
+  "places": "65394084c6f4a1e49109dc494d2c9ed364cced9eafb9ea63d52f70e68b23e814",
+  "plasma_retinol": "6b0e5e13b0f2d6bf01dc841d62338e388465a9232a839c38fa6950301acfd0ca",
+  "pollution": "e2e616c70316ceebfd25192f52499f2a3ba7aa97e743c745ad436c3498835a29",
+  "riboflavin": "4eb4e69959c12d918c951b36ab849c594afb9c7ffb6f4c843d258593e80601e7",
+  "sensory": "158968b205cce12fa1b58da519aece8a1e396a633ce5fbf6a960be4413b93d56",
+  "tecator": "47044ff39e813ee22441f718f33cca130686ac130bbf79756f8f7c5e9c2c05f5",
+  "triazines": "5970736401349046beec33dc02d499b1babb2752d23f981925b22f2f16bff54d",
+  "visualizing_soil": "0a836f30ed7bbaa2d8a0f1f8c50bccdb49af772e2e68ff36296cad036d1db139",
+  "wheat_quality": "45b159cfb424d8e4c66e9dc914fee97d1756d9dfd304c5aa930786ae4a8d9100",
+  "yeast": "9cb03b5238aca7fedf7017b05f67373cd54227235a386d27192c8e6c10cad16a"
+ },
+ "development": {
+  "wide": [
+   "Acute_Myeloid_Leukemia",
+   "QSAR-TID-10811",
+   "QSAR-TID-8",
+   "cellulose",
+   "nutrimouse",
+   "pollution",
+   "riboflavin",
+   "tecator"
+  ],
+  "mid": [
+   "HousePrices",
+   "Mercedes_Benz_Greener_Manufacturing",
+   "ames_housing",
+   "mu284",
+   "plasma_retinol",
+   "sensory"
+  ],
+  "small": [
+   "analcatdata_olympic2000",
+   "fiat-500",
+   "newton_hema",
+   "visualizing_soil",
+   "wheat_quality"
+  ]
+ },
+ "TEST": {
+  "wide": [
+   "NIR",
+   "Santander_transaction_value",
+   "autoHorse",
+   "cocomo_numeric",
+   "datafls",
+   "degelder",
+   "nir",
+   "pdgfr",
+   "triazines"
+  ],
+  "mid": [
+   "cps_85_wages",
+   "ct_slices",
+   "infrared_thermography",
+   "kdd_coil_2",
+   "kings_county",
+   "mtp",
+   "yeast"
+  ],
+  "small": [
+   "Moneyball",
+   "Salaries",
+   "auction_verification",
+   "machine_cpu",
+   "places"
+  ]
+ }
+}

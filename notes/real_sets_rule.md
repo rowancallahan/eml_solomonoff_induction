@@ -30,3 +30,6 @@ N and p were known to me when the pool was made; no method was run and y was not
 
 The coordinator removed 15 sets, some at random, without saying why; 40 remain (17 wide, 13 middle, 10 small), `data/real_sets/list.json`. No refills. Files of removed sets and of pool members never picked are deleted and not used.
 Change to the rule: the split into development and TEST is drawn by the auditor, not by the seed named above. Only the development half may be run.
+
+Split drawn by the auditor (branch grid-audit, 0b18cd5; `data/real_split.json` and `audit/real_folds.py` are its files, unchanged): 19 development, 21 TEST. `real_sets.py` refuses a TEST set unless FROZEN is set, and their local files are deleted. TEST contents seen here before that: N, p, column names and the number of distinct y values, nothing else.
+Row order and cleaned values of the 19 are fixed by `data/real_sets/clean_hashes.json`, checked at every load.

@@ -1,0 +1,116 @@
+{
+ "Acute_Myeloid_Leukemia": {
+  "n": 1500,
+  "p": 4251,
+  "X": "94850acb2047910af7ea21413f13848d712ae292f7c950ac09c3ccf98be6e90c",
+  "y": "fcb54793199268d27f0468a417ab7b84f5f3a9e435d6e482b2088b4ddf257b8b"
+ },
+ "HousePrices": {
+  "n": 546,
+  "p": 11,
+  "X": "ebf39a4dda663c58ca04db2658b72f5398144f7cad4c07c4831c819e4f968f41",
+  "y": "46ccf3bf778a379eb5f3904b1dfb08612afd9725ca64c132b46e1ac3442a5fea"
+ },
+ "Mercedes_Benz_Greener_Manufacturing": {
+  "n": 1500,
+  "p": 345,
+  "X": "9a4a3e0c4d93a1199e661d5a478c7c2fda33742a15949653aa697e90af08c671",
+  "y": "49d04787c8b8f7b4d6c1c3c17f900d6e0586c882a13df8d5cf1afe48256cb36f"
+ },
+ "QSAR-TID-10811": {
+  "n": 1480,
+  "p": 1024,
+  "X": "ac12605cc2592e069d526e7b210cde279a5044a5cb95920c599e094575372c05",
+  "y": "bdf8621680ac19e395c8d83bd94c6cebe085c45e35e84ce9d2b00178a4c08b46"
+ },
+ "QSAR-TID-8": {
+  "n": 1500,
+  "p": 1023,
+  "X": "355fc222284f43a17141012e6799418da2887b55015c41d2809ae957cbe1b65f",
+  "y": "d6fe483e9f04df2fa99d5812006f9b1351b76e2fb7bf03659c40eb44b277a769"
+ },
+ "ames_housing": {
+  "n": 1500,
+  "p": 256,
+  "X": "3c0e9504bf128dd5bc26658d752918be310d6916ae5d6517b809fdbe48864c12",
+  "y": "50ec29e98bdf66667541b7eaefc237cd65b78f0dc9d83a2e40ea0717696c2aee"
+ },
+ "analcatdata_olympic2000": {
+  "n": 66,
+  "p": 4,
+  "X": "368bb487cc9748a1ab264c618882c075ab4062496e68ec76df0d462dc8466a08",
+  "y": "ffa5e0b9a1886a0125781ac026b9bcd63c48ea9e44e98441801ad2c4209513b5"
+ },
+ "cellulose": {
+  "n": 180,
+  "p": 1201,
+  "X": "1ac1f9814d9b59b053b6af5614912ac146cf2f982099ea27a0419637c983c3a6",
+  "y": "3f2c7cd414965184575b60e79fced5dd686dcd1e15ca2690bd66d4f3f0704789"
+ },
+ "fiat-500": {
+  "n": 1500,
+  "p": 8,
+  "X": "af472024ad90d7aa5a9e9ff0d97d700c6c47cf0d2b3ccde2ed7640fc1fbc3fc2",
+  "y": "4dd44cee385d4031e5ffb68128af4761f707bf143fe7d71bedef46452b004574"
+ },
+ "mu284": {
+  "n": 284,
+  "p": 10,
+  "X": "7e5d8f83f097cc28dbec244a0d503254aae99f5f6cf9e17b30d1268ab43f05a0",
+  "y": "c6c97f64ba4de148293d24ffddec8ae047d87b765d7c7d2e1b0ad4f27d0de91a"
+ },
+ "newton_hema": {
+  "n": 140,
+  "p": 2,
+  "X": "eb850cb8078e15fec612bc645b98326501a14f4b8018907010f829a106a45a97",
+  "y": "1cca7e059f015646cfd88ff3c693388bcf80ff1d4946703c6d520f016eabc833"
+ },
+ "nutrimouse": {
+  "n": 40,
+  "p": 120,
+  "X": "d05aaf1150ee9e6aecfdc5f0b946233ab0f426d223024ad52179180e0c79697b",
+  "y": "a5ca153d8650bacf79f59a719f8a97f525dafa85259d6ddeee270e05d9fcdb44"
+ },
+ "plasma_retinol": {
+  "n": 315,
+  "p": 14,
+  "X": "73a6f9f560d3d4703b525f5a1afddb3d452b50984c584d99f430a41302515274",
+  "y": "474e5038a467308b0c23402aef1e480f39f868663d5ad0a679214c2f999ca1a9"
+ },
+ "pollution": {
+  "n": 60,
+  "p": 15,
+  "X": "86ad6dbec0fa341c8d7ca4c2865a11743cab1b894aef4ea7e3669569dcf0c2dd",
+  "y": "c5a733744735131e786abdec9ec7b247827f7893af3a108e455cceda19f9b4f4"
+ },
+ "riboflavin": {
+  "n": 71,
+  "p": 4088,
+  "X": "bce29b63415772fece5b9127827e5964d89f04e9ca4c1b738c7a5fde8c09bbbf",
+  "y": "23eb295cdc4da99b275f4da2301c8e95bd1bdbb8c93b85c8b36c35cf6e26dbc6"
+ },
+ "sensory": {
+  "n": 576,
+  "p": 11,
+  "X": "84ffcf953e5768d3b287687ef6eca0327f97115125bfe9d6a891023b5fa1c46e",
+  "y": "013447e2e93c285de57c8684bc2a188e1c5a56bc286f21baf809896c6e4eef57"
+ },
+ "tecator": {
+  "n": 240,
+  "p": 122,
+  "X": "a1185cf40e8311d6527e0887dee6cacf6bd66c0a187e5c3fea10634b45685971",
+  "y": "2339e6a650b87bde0547c97d7fb6f42050b329475ba760c2d2dc1db468d05317"
+ },
+ "visualizing_soil": {
+  "n": 1500,
+  "p": 4,
+  "X": "40070b20eda6c923b0a65f365b54f50fbd4c7e4fabac13c0eb43b7b91fbe8027",
+  "y": "96bd364550d2dc8212e4bf00607181b4799b985cf2e6a616fb29ad622a58def3"
+ },
+ "wheat_quality": {
+  "n": 218,
+  "p": 9,
+  "X": "f25a27bb5d8c7bbc53fe151311daa1ea42ee97c7d4d1ec2f5c4208ddb6de9037",
+  "y": "9f54666b04f58dd0c11fe98db586ca2ecbc046440bbe89c600bbaf5e7d502104"
+ }
+}
