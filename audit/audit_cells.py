@@ -199,7 +199,7 @@ def one(m, s, c, k, r, w):
     elif m == "v2_new" and "constants" not in r and r["expr"] or m == "v2" and s in ("new_forms", "fair_term", "random"): x = v2_expr(x, X, y, r["rule_noise"])
     elif len(x) == cut and not m.endswith("_pick"): return out | (dict(nearly=False if out["stored"] else None) if LR else dict(strict=False, lenient=None, close=None, nearly=None))  # text cut at the cap
     if "front_exact" in r: out["front"] = bool(r["front_exact"])
-    shift = m.startswith("bms") and not (r.get("fac_fixed") or (s, c.split("|")[0], k) in {("random", "rand_rand", q) for q in (23, 31, 128)})  # BMS: z! was stored as gamma(z)
+    shift = m.startswith("bms") and not (r.get("fac_fixed") or (s, c.split("|")[0], k) in {("random", "rand_rand", q) for q in (23, 31, 128, 163)})  # BMS: z! was stored as gamma(z)
     p = X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", **({"positive": True} if min(X.min(), Xc.min()) > 0 else {"real": True}))
     cols = {}
     if s in SR and "model" in r: import srbench as S; cols = dict(zip(map(str, S.load(c, 0, 0)[6]), xs))

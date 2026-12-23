@@ -117,6 +117,9 @@ BMS on SRBench is closed (grid-bms-a bb53a96, 120 reference seconds, factor 1.36
 Squared error against the new BMS rows (grid-mae 3a95772): two leads fall to level in extrapolation: final1 on clean (-0.034 [-0.080, +0.001]; was ahead) and `combined` at 1% noise (-0.086 [-0.182, +0.009]; was ahead). final1 stays ahead in range on clean (-0.022) and in extrapolation at 1% (-0.132); in range at 1% it is level.
 autofeat on classic is closed (47224ce): the 40 cut equations were rerun, 200 rows carried over from the first run; 22 right, `combined` ahead 192:1.
 
+## BMS: lost sign of a squared negated term, checked on the whole grid (23 December)
+The new-law test found one BMS equation whose sign our adapter had read differently from BMS itself. The same adapters produced the grid, so all 1,257 BMS equations of the grid (120 s and 600 s) were checked against their training data (audit/bms_sign.py): flipping any single sign never halves the training error, while the known faulty row is found at once. **No grid row has the fault.** Side find: in one row (random, rand_rand, seed 163) this audit applied the correction z! = gamma(z + 1) a second time; fixed, the row stays not right.
+
 ## Before any claim
 1. Rerun Operon everywhere with sin/cos and the full budget; pick with `operon_pick.py`.
 2. Rerun PySR and SISSO++ on classic, wide, single and ode with sin/cos; fix the SISSO++ wrapper.
