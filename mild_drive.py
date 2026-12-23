@@ -1,4 +1,4 @@
-"""Copy of new_law_drive.py (synthesis, ad0d5b1f945c16ab) with three methods and only the seeds of mild.py; everything else unchanged.
+"""Copy of new_law_drive.py (synthesis, ad0d5b1f945c16ab) with ours, PySR, Operon and only the open development seeds of audit/family.py.  *_big: the same with a size limit of 120 instead of 30.
 New-law test: all five methods on the same law on the same host.  Rules: notes/new_law_test_plan.md (grid-audit); every method runs its own code at a pinned commit, in its own worktree.
 usage: bash new_law_env/setup.sh, then $NL/py/bin/python new_law_drive.py setup | versions | commits | run BLOCK.npz K/N OUT.jsonl | one METHOD BLOCK.npz SEED BUDGET(raw s)
 BLOCK holds X and y only (SEED_X, SEED_y; checked against BLOCK_sha256.json).  Shard K/N = every N-th law.  HOST = name of this host; environment and worktrees: new_law_env/setup.sh, in $NL (/tmp/newlaw).
@@ -12,12 +12,12 @@ NL = os.environ.get("NL", "/tmp/newlaw"); os.environ |= dict(JULIA_PKG_SERVER=""
 import sys, json, time, hashlib, signal, resource, subprocess, tempfile, numpy as np
 from multiprocessing.pool import ThreadPool
 ROOT = os.path.dirname(os.path.abspath(__file__)); WT = f"{NL}/wt"; REF, BUDGET, KILL, GB = 20.3, 120, 200, 8
-METHODS = ("ours", "pysr", "operon")
+METHODS = ("ours", "pysr", "operon", "pysr_big", "operon_big"); BIG = 120
 CODE = dict(ours="a331ec8e55416e81169177b7ee5ca248ddc38194", pysr="656966a3dd016d9c3fb3ea99d4289abbabe91eae", operon="7a6c50a83d36558cf1af1452b605bffcb5f5ae1b", bms="0a840d228e24ff02333365697662ccecdfb0c66c",
             sissopp="bd3128217ec2d6048e733c8714ab1e35d4359389", host="b3ada3167ea2cc996b2cea248d161fef34eec10d")  # host: rand_like.py, the reference job
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
 def setup():
-    for m, c in ((m, CODE[m]) for m in (*METHODS, "host")):
+    for m, c in ((m, CODE[m]) for m in ("ours", "pysr", "operon", "host")):
         if not os.path.exists(f"{WT}/{m}"): sh("git", "-C", ROOT, "worktree", "add", "--detach", f"{WT}/{m}", c)
         assert sh("git", "-C", f"{WT}/{m}", "rev-parse", "HEAD").startswith(c) and not sh("git", "-C", f"{WT}/{m}", "status", "--porcelain", "-uno"), m
 sha = lambda *a: hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in a)).hexdigest()
@@ -40,16 +40,16 @@ def ours():
         q = np.broadcast_to(sp.lambdify(xs, e, "numpy")(*X.T), len(y)); mu = U.pred(st, X); assert np.allclose(q, mu, rtol=1e-6, atol=1e-6 * np.abs(mu).max()), "printed equation is not the model's"
         return dict(expr=str(e), mse_train=err(mu, y), noise=d["noise"], intercept=bool(d["st"] is d["st0"]), n_scored=d["n_scored"])
     return fit
-def pysr():
+def pysr(size=30):
     import grid_pysr as P, pysr as Q; fit0, keep = Q.PySRRegressor.fit, []
-    def kept(self, *a, **k): keep.append(self); return fit0(self, *a, **k)
+    def kept(self, *a, **k): self.maxsize = size; keep.append(self); return fit0(self, *a, **k)
     Q.PySRRegressor.fit = kept; P.warm()
     def fit(X, y, seed, B): P.R.BUDGET = B; _, front, best = P.fitp(X, y, seed, "pysr"); return dict(expr=best, mse_train=err(keep[-1].predict(X), y), front=front)
     return fit
-def operon():
+def operon(size=30):
     import rand_base as rb, pyoperon.sklearn as ps; keep = []
     class Keep(ps.SymbolicRegressor):
-        def fit(self, X, y): keep.append(self); return super().fit(X, y)
+        def fit(self, X, y): self.max_length = size; keep.append(self); return super().fit(X, y)
     ps.SymbolicRegressor = Keep
     def fit(X, y, seed, B):
         rb.BUDGET = round(B); rb.operon(X, y, seed); o = keep[-1]; assert o.model_selection_criterion == "minimum_description_length"; st = o.stats_; s = lambda m: o.get_model_string(m["tree"], 17)
@@ -57,6 +57,8 @@ def operon():
         return dict(expr=o.get_model_string(o.model_, 17), mse_train=err(o.predict(X), y), front=front, generations=st["generations"])
     return fit
 BMS_SET = {1: (10, None), 2: (10, None), 3: (3, None), 4: (8, None)}  # inputs -> (constants, prior file in BMS's Prior/; None = the package's own choice for that pair).  As in the grid; with 3 inputs the auditor's test on 30 old cases gave 14 right with 3 constants, 12 with 8
+def pysr_big(): return pysr(BIG)
+def operon_big(): return operon(BIG)
 def bms():
     import baselines_fm as F; sys.path[:0] = [F.BMS_DIR, F.BMS_DIR + "/Prior"]; import bms as B0; BMS, used = B0.BMS, []
     def make(x, y, npar, seed, quiet): n, f = BMS_SET[x.shape[1]]; b = BMS(x, y, npar=n, prior_par=f and f"{F.BMS_DIR}/Prior/{f}", seed=seed, quiet=quiet); used.append((n, os.path.basename(b.config["prior_file"]))); return b
@@ -74,7 +76,7 @@ def sissopp():
         return dict(expr=dims[k - 1]["expr"], mse_train=float(np.exp((dims[k - 1]["bic"] - (k + 1) * np.log(len(y))) / len(y))), dim=k, rung=rung, dims=dims)
     return fit
 def one(m, block, s, B):
-    t0 = time.time(); os.chdir(f"{WT}/{m}"); sys.path[0] = os.getcwd(); X, y = data(block, s); f = globals()[m](); t = time.time(); r = f(X, y, int(s), float(B)); print("ROW " + json.dumps(dict(secs_raw=time.time() - t, secs_start=t - t0) | r))
+    t0 = time.time(); os.chdir(f"{WT}/{m.removesuffix('_big')}"); sys.path[0] = os.getcwd(); X, y = data(block, s); f = globals()[m](); t = time.time(); r = f(X, y, int(s), float(B)); print("ROW " + json.dumps(dict(secs_raw=time.time() - t, secs_start=t - t0) | r))
 
 def tree_rss(pid):  # GB of the process and all its descendants
     P = {}
@@ -86,7 +88,7 @@ def job(m, block, s, F):
     with tempfile.TemporaryFile("w+") as o, tempfile.TemporaryFile("w+") as e:
         t = time.time(); p = subprocess.Popen([sys.executable, __file__, "one", m, block, str(s), str(BUDGET * F)], stdout=o, stderr=e, start_new_session=True); peak, why = 0, None
         while p.poll() is None:
-            time.sleep(.5); peak = max(peak, tree_rss(p.pid)); why = "oom" if peak > GB else "timeout" if time.time() - t > (KILL + 300 * (m == "pysr")) * F else None  # pysr: start-up compiles
+            time.sleep(.5); peak = max(peak, tree_rss(p.pid)); why = "oom" if peak > GB else "timeout" if time.time() - t > (KILL + 300 * m.startswith("pysr")) * F else None  # pysr: start-up compiles
             if why: os.killpg(p.pid, signal.SIGKILL); p.wait()
         o.seek(0); e.seek(0); R = [l for l in o if l.startswith("ROW ")]; err = e.read()
     # adapter fault: our SISSO++ worker cannot fall back to rung 1 with 3 or more inputs
@@ -100,14 +102,14 @@ def versions():  # equal to PIN, or the driver stops
     import importlib.metadata as M; V = {q: M.version(q) for q in PIN if q != "python"} | dict(python=sys.version.split()[0]); assert V == PIN, V
     f = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]; a, b = f(f"{ROOT}/new_law_env/julia_Manifest.toml"), f(f"{sys.prefix}/julia_env/Manifest.toml"); assert a == b, ("Julia packages differ from the pinned ones", a, b); return V | dict(julia_manifest=a)
 def run(block, shard, out):
-    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json")))); k, n = map(int, shard.split("/")); S = S[k::n]; assert all(1_020_000 <= s < 1_020_100 for s in S), "not the development seeds of mild.py"
+    setup(); block = os.path.abspath(block); S = sorted(map(int, json.load(open(block.removesuffix(".npz") + "_sha256.json")))); k, n = map(int, shard.split("/")); S = S[k::n]; assert all(810_000 <= s < 811_000 for s in S), "not the open development seeds of audit/family.py"
     V, drv, blk = versions(), hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:16], hashlib.sha256(open(block, "rb").read()).hexdigest()[:16]
     with ThreadPool(4) as P:
         while True:
             part = out + ".part"; R = [json.loads(l) for l in open(part)] if os.path.exists(part) else []; assert all(r["driver"] == drv and r["block"] == blk for r in R), "rows of another version"
             F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [(m, block, s, F) for s in S for m in METHODS if (s, m) not in have]; print("host factor", round(F, 3), len(J), "runs", flush=True)
             for r in P.imap_unordered(lambda j: job(*j), J, chunksize=1):
-                r |= dict(host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"]], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
+                r |= dict(host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")], driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
             G = cal(P); R = [r | dict(host_factor_after=G) for r in R]; bad = abs(G / F - 1) > .2; dst = f"{out}.drift.{int(time.time())}" if bad else out
             open(dst, "w").write("".join(json.dumps(r) + "\n" for r in R)); os.remove(part); print("host factor after", round(G, 3), "DRIFT: the whole shard runs again" if bad else "DONE", flush=True)
             if not bad: return
