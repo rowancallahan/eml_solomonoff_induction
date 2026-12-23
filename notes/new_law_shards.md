@@ -32,3 +32,4 @@ Data commit 05805e8, driver 37ad88a; hosts started 23:45-23:48 UTC, 22 December.
 - Confirmed not started by search-additive: 51 goes to trig-pysr-b, 61 to v2-wide, 71 to the first free host.
 - Limit of the method for every shard with a restart: the driver keeps the factor from before it, so the time budgets of the later rows follow the old speed; only a difference over 20% at the end leads to a repeat.
 - 71 goes to grid-mae (first free host, 01:44 UTC).
+- pysr-b's container restarted about 01:43 UTC during shard 59: the first 21 rows ran before, the last 4 after it at the stored factor (1.966).
