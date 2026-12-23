@@ -36,3 +36,4 @@ t, w and c all lower the price of a linear term, so a ridge of equally good sett
 2. Each full point: start point and setting on the same host, set by set in turn. This doubles the cost of a single point, so full points come in up to 3 rounds of 2 settings, all three arms in turn; the second setting of a round is chosen with the first one's value set to its posterior mean. Still at most 6.
 3. Reported beside the objective, not part of it: squared error on the L sets of the final block; the chosen setting once on the dense development block 840,000-840,099 (grid-audit 9d3523c).
 Final block 810,300-810,499 confirmed as unused by the auditor.
+Agreed with the auditor on the rounds: the order of the three arms rotates from set to set; time is judged within the round, against that round's start point; the start point's error and right answers are pooled over rounds only where its equations are identical, otherwise the same round's are used.
