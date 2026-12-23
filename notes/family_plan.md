@@ -59,7 +59,7 @@ Of the terms in seeds 810,000-810,359, 59% of the linear and 64% of the mild one
 - 120 reference seconds, 8 GB, one thread, the same rules as in the new-law test. The term library is built by the grid-linear session and reviewed by the auditor before use. The packages' settings are frozen with a hash before each test block.
 
 ## Linear packages on development sets 810,000-810,099, and their settings for the test
-grid-linear cdff84e, 2,400 rows, 6 not ok (susieR with L = 50 on the library, two sets, time). Full table: `audit/family_dev_linear.txt`; reference lines: `audit/family_floor.py`. No row of our method exists yet.
+grid-linear cdff84e, 2,400 rows, 6 not ok (susieR with L = 50 on the library, two sets, time). Full table: `audit/family_dev_linear.txt`; reference lines: `audit/family_floor.py`. CORRECTED 05:56 UTC: this said that no row of our method existed yet. Wrong: rows of our method and most of PySR and Operon on the same 100 sets were already on mild-symbolic and the host branches. The auditor had not looked for them and had seen none when the settings below were fixed; they follow the rule on mean mse_in alone.
 
 | 100 sets | right terms | mse_in, equation | mse_in, prediction pick |
 |---|---|---|---|
