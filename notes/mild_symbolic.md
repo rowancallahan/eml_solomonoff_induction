@@ -150,3 +150,5 @@ Counts are the auditor's (grid-audit fdc69c3). `small_terms.py` adds PySR and Op
 Limits: the pool uses the truth, so err_best is not reachable evidence; it holds only our roots and the true terms, so "price" means that no state in that pool pays, not a proof. My first version labelled x157 x190 (810033) as search; it had no comparison without the term, and is price.
 In 6 of the 12 price misses the input does carry a symbolic term, of another form (e.g. sqrt(exp(x79)) for x79^2, sin(x39) for sin(c x39)).
 At 810033 the product alone costs 14.5 nats and pays only together with x142: a one-root-at-a-time move cannot reach it.
+
+Right input flagged as non-linear, wrong form (new columns in `results/mild_small_terms_71.txt`): of our 15 misses, 5 are flagged, 1 product has one of its two inputs flagged, 9 are not flagged. Found or flagged, of 41: ours 31, spike-slab library 33, susieR library 30, lasso library 36, Operon 28, PySR 26. Inputs wrongly flagged per set: ours 0, spike-slab 3.0, susieR 2.3, lasso 17.7, Operon .44, PySR 1.8-2.0. So we are not ahead in telling which inputs are non-linear; we are ahead in not flagging wrong ones.
