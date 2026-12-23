@@ -18,3 +18,5 @@ Counter({('AL', 0.2): 13, ('AM', 0.2): 13, ('AL', 0.4): 13, ('Bexp', 0.2): 12, (
 detectable terms 438 of 1198 | median N, p 181.5 96.0
 
 **After the auditor's reading (before any fit):** inner seeds of half A are 844,000 + i, reserved for this, not 10^9 + i, so half A was drawn again; the correction exp(v / 2) in the mark. Test with the true law in place of a fit, 80 rehearsal sets (`logn_run.py check`): error against the mean as printed .0001 / .0005 / .007 / .091 at s = .05 / .1 / .2 / .4, corrected .0000 / .0000 / .0004 / .0014; largest single value .008.
+
+**Restart (nothing graded):** the first start measured a host factor of 4.57 because another job of mine ran beside it, so its fits would have had about 2.5 times the planned time. Stopped after a few fits, rows discarded without grading, started again on the idle host.
