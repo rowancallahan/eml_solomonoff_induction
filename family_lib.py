@@ -6,6 +6,7 @@ products x_i x_j (i < j) and ratios x_i / x_j (i != j, x_j positive) among 30 di
 Two picks per package. Equation pick (expr): least squares on the selected terms. Prediction pick (arm ends in _own, errors only): the package's own coefficients on all columns.
 lasso: LassoCV(cv=5) on standardized columns; selected = nonzero at the min and one-SE alpha; own = lasso_min. susie: L = 10 and 50; selected = highest-PIP term of each 95% credible set (none: intercept only); own = coef(f).
 boom: lm.spike, niter 3000, 500 burn-in, expected model size 1 and 5; selected = inclusion > .5; own = mean beta. boom on lib only: the 1000 columns with the largest |corr(column, y)|, screened inside the time.
+Third pick for susie on lib (_lin): per credible set the linear term if it holds one, else the highest PIP; least squares.
 The better setting of each package on development sets goes into the test. Time: 120 reference s x HOST_FACTOR (library building included), 1 thread, 8 GB address space, 4 processes."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
@@ -13,10 +14,12 @@ import sys, json, time, signal, shutil, tempfile, threading, resource, subproces
 from multiprocessing.pool import ThreadPool
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit")); import family
 RS, WS, MEM = os.path.expanduser("~/miniconda/envs/ref/bin/Rscript"), np.arange(1, 9) / 2, 8 * 2 ** 30
-R = dict(susie="library(susieR); f <- susie(X, y, L={a}); b <- coef(f); s <- unlist(lapply(f$sets$cs, function(i) i[which.max(f$pip[i])]))",
+R = dict(susie="library(susieR); f <- susie(X, y, L={a}); b <- coef(f); top <- function(i) i[which.max(f$pip[i])]; s <- unlist(lapply(f$sets$cs, top)); s2 <- unlist(lapply(f$sets$cs, function(i) {{ l <- i[i <= nlin]; top(if (length(l)) l else i) }}))",
          boom="library(BoomSpikeSlab); f <- lm.spike(y ~ X, niter=3000, ping=0, seed=1, expected.model.size={a}); B <- f$beta[-(1:500), , drop=FALSE]; b <- colMeans(B); s <- which(colMeans(B[, -1, drop=FALSE] != 0) > .5)")
 METHODS = ("lasso", "susie10", "susie50", "boom1", "boom5")
-def arms(m, a): return [f"lasso_min_{a}", f"lasso_1se_{a}", f"lasso_min_{a}_own"] if m == "lasso" else [f"{m}_{a}", f"{m}_{a}_own"]
+def arms(m, a):
+    if m == "lasso": return [f"lasso_min_{a}", f"lasso_1se_{a}", f"lasso_min_{a}_own"]
+    return [f"{m}_{a}"] + [f"{m}_{a}_lin"] * (m.startswith("susie") and a == "lib") + [f"{m}_{a}_own"]
 def col(t, X):  # term = (kind, j, k, w)
     k, i, j, w = t; a = X[:, i]
     return {"x": lambda: a, "sq": lambda: a ** 2, "cube": lambda: a ** 3, "log": lambda: np.log(a), "inv": lambda: 1 / a, "sin": lambda: np.sin(w * a), "cos": lambda: np.cos(w * a), "mul": lambda: a * X[:, j], "div": lambda: a / X[:, j]}[k]()
@@ -37,10 +40,10 @@ def library(X, y, arm, inv=False):
     pos = (X > 0).all(0); T += [(k, j, 0, None) for k in ("sq", "cube") for j in range(p)] + [(k, j, 0, None) for k in ("log",) + ("inv",) * inv for j in range(p) if pos[j]] + [(k, j, 0, float(w)) for k in ("sin", "cos") for w in WS for j in range(p)]
     S = top30(X, y); T += [("mul", i, j, None) for i in S for j in S if i < j] + [("div", i, j, None) for i in S for j in S if i != j and pos[j]]; assert len(set(T)) == len(T); return T, S
 
-def rfit(m, A, y):  # -> selected columns, [intercept] + coefficients on all columns
+def rfit(m, A, y, nlin):  # -> selected columns, [intercept] + coefficients on all columns, susie: selection preferring the first nlin (linear) columns
     d = tempfile.mkdtemp(); A.ravel(order="F").tofile(f"{d}/X"); y.tofile(f"{d}/y"); N, K = A.shape; code = R[m.rstrip("0123456789")].format(a=int(m.lstrip("boomsusie")))
-    subprocess.run([RS, "-e", f'N<-{N}; K<-{K}; X<-matrix(readBin("{d}/X","double",N*K),N,K); y<-readBin("{d}/y","double",N); {code}; writeLines(c(paste(s - 1, collapse=" "), paste(sprintf("%.17g", b), collapse=" ")), "{d}/out")'], check=True)
-    s, b = [l.split() for l in open(f"{d}/out").read().split("\n")[:2]]; b = np.array(b, float); assert len(b) == K + 1; return [int(q) for q in s], b
+    subprocess.run([RS, "-e", f'N<-{N}; K<-{K}; nlin<-{nlin}; X<-matrix(readBin("{d}/X","double",N*K),N,K); y<-readBin("{d}/y","double",N); {code}; writeLines(c(paste(s - 1, collapse=" "), paste(sprintf("%.17g", b), collapse=" "), if (exists("s2")) paste(s2 - 1, collapse=" ")), "{d}/out")'], check=True)
+    s, b, *s2 = [l.split() for l in open(f"{d}/out").read().split("\n")[:-1]]; b = np.array(b, float); assert len(b) == K + 1; return [int(q) for q in s], b, [[int(q) for q in v] for v in s2]
 def lasso(A, y):  # -> {rule: selected columns}, [intercept] + lasso_min coefficients
     from sklearn.linear_model import LassoCV, Lasso
     Z = std(A); f = LassoCV(cv=5, max_iter=10000, random_state=0).fit(Z, y); mse = f.mse_path_.mean(1); i = mse.argmin(); se = f.mse_path_[i].std(ddof=1) / np.sqrt(5); a = f.alphas_[mse <= mse[i] + se].max()
@@ -54,12 +57,14 @@ def one(seed, m, arm, B):
     if m.startswith("boom") and arm == "lib" and ncol > 1000:
         J = np.argsort(-np.abs(std(A).T @ (y - y.mean())), kind="stable")[:1000]; keep, A = [keep[j] for j in J], A[:, J]
     if m == "lasso": sel, own = lasso(A, y)
-    else: s, own = rfit(m, A, y); sel = {m: s}
+    else:
+        nlin = sum(q[0] == "x" for q in keep); assert m.startswith("boom") or all(q[0] == "x" for q in keep[:nlin]); s, own, s2 = rfit(m, A, y, nlin); sel = {m: s}; assert len(s2) == m.startswith("susie")
     secs = time.time() - t; w.cancel(); base = dict(seed=seed, status="ok", secs_raw=round(secs, 1), ncol=ncol, ncol_used=len(keep), top30=[j + 1 for j in S])
     rows = []
-    for name, s in sel.items():
+    picks = [(n, "", s) for n, s in sel.items()] + ([(m, "_lin", s2[0])] if arms(m, arm)[1].endswith("_lin") else [])
+    for name, suf, s in picks:
         U = [keep[i] for i in s]; v = np.linalg.lstsq(np.c_[np.ones(len(y)), design(U, X)], y, rcond=None)[0]
-        rows.append(base | dict(arm=f"{name}_{arm}", n_terms=len(U), expr=" + ".join([repr(float(v[0]))] + [f"{float(b)!r}*{text(u)}" for b, u in zip(v[1:], U)])))
+        rows.append(base | dict(arm=f"{name}_{arm}{suf}", n_terms=len(U), expr=" + ".join([repr(float(v[0]))] + [f"{float(b)!r}*{text(u)}" for b, u in zip(v[1:], U)])))
     nz = np.flatnonzero(own[1:]); U = [keep[i] for i in nz]
     def err(Z, f): e = float(np.mean((own[0] + design(U, Z) @ own[1 + nz] - f) ** 2) / f.var()); assert np.isfinite(e); return e
     rows.append(base | dict(arm=arms(m, arm)[-1], own=dict(mse_in=err(D["Xt"], D["ft"]), mse_ex=err(D["Xe"], D["fe"]))))
