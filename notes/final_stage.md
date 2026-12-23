@@ -38,5 +38,20 @@
 - Step 2, only after 1 passes and the coordinator says so: 20 family sets, is Z stable at all?  Marks B-E above.
 - If 1 fails: no more samplers; the wording above stays.
 
+**Result (one attempt): step 1 FAILED, on the exp top over all graphs. No more samplers; the wording above stays.** Logs: results/final_stage/smc_*.log.
+
+| case | space | mean Z / exact sum | spread of one run (.2) | total variation (.03) | largest abs(z) (7.3; old limit 4) | enumerated share, by Z / by particles (.05) | seconds, 8 runs (600) |
+|---|---|---|---|---|---|---|---|
+| present | enumerated | .968 | .09 | .025 | 2.1 | | 365 |
+| present | all | | .16 | .029 | 4.1, above the old limit | .838 / .827 | 447 |
+| weak | enumerated | .998 | .03 | .009 | 2.3 | | 54 |
+| weak | all | | .03 | .010 | 1.4 | .993 / .990 | 34 |
+| exp top | enumerated | .996 | .13 | .028 | 1.2 | | **619** |
+| exp top | all | | **.33** | **.042** | 1.5 | .553 / .552 | **1021** |
+
+- Z is right wherever it can be checked: within 4% of the exact sum in all three cases. What fails is the precision over all graphs in the hardest case, at this number of particles; the time limit is broken there as well.
+- Missing mass, SMC / Metropolis run: present .26 / .28; weak .01 / .01; exp top .57 / .63 (last try). Two different methods agree that much is missing.
+- Best equation, share of found -> exp(lp) / Z: present .54 -> .39; weak .77 -> .76; exp top .74 -> .32 (Metropolis: .27).
+
 **Cost.** One step took 2.3 ms here with 2 inputs. 120 reference seconds are about 80,000 steps: M = 400, 40 temperatures, 5 steps. Family sets with hundreds of inputs will be slower per step; not measured.
 **Main risk.** With hundreds of inputs and 8 or more terms almost no prior particle is near the answer. Everything then depends on the moves at middle temperatures; if they are too few, Z comes out too LOW, and the missing mass too low or even negative, without a warning except the spread between runs. That is what mark B is for.
