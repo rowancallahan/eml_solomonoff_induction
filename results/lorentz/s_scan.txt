@@ -1,0 +1,86 @@
+    0.0 chains                             start
+    0.0 chains/pool                        start
+    0.1 chains/pool                        end, 0.1 s, best -7345.1
+    0.3 chains                             end, 0.3 s, best -6358.8
+    0.4 scan                               start
+    4.4 scan                               lp -5671.9 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin(sub(c*cube(x5), c*mul(x3, x4))), x1) + x1 + x2 + x3 + x4 + x5
+    4.4 scan                               lp -4969.3 top 0 mul(cos(sub(c*cube(x5), c*mul(x3, x4))), x1) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + x1 + x2 + x3 + x4 + x5
+    4.6 scan                               lp -4874.4 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin(sub(c*sq(x5), c*mul(x3, x4))), x1) + x1 + x2 + x3 + x4 + x5
+    6.8 scan                               lp -3915.6 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + x1 + x2 + x3 + x4 + x5
+   11.1 scan                               lp -3524.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   16.4 scan                               lp -3226.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*mul(x3, x4), c*sqrt(x1)))) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   18.9 scan                               lp -3155.1 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*sqrt(x5), c*mul(x3, x4))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   22.0 scan                               lp -3134.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*x5, c*mul(x3, x4))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   22.9 scan                               lp -2792.0 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   23.2 scan                               lp -2790.1 top 0 mul(cos(sub(c*ln(x5), c*mul(x3, x4))), x1) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   24.4 scan/clean                         lp -2786.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   29.9 scan                               lp -2628.8 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(c*x1, c*sq(x1)))), x5) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x
+   30.0 scan                               lp -2627.1 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*x1, c*sq(x1))), x5) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x4
+   30.0 scan                               lp -2356.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*ln(x1), c*ln(x2)))) + x1 + x2 + x3 + x4
+   30.2 scan                               lp -2350.5 top 0 cos(sub(c*ln(x1), c*ln(x2))) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x4
+   30.2 scan                               lp -2343.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*sqrt(x2), c*ln(x1)))) + x1 + x2 + x3 + x4
+   30.2 scan                               lp -2336.5 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin(sub(c*sqrt(x2), c*ln(x1))) + x1 + x2 + x3 + x4
+   30.9 scan                               lp -2332.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*sqrt(x1), c*sqrt(x2)))) + x1 + x2 + x3 + x4
+   31.1 scan                               lp -2327.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   33.5 scan/clean                         lp -2324.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x1) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   33.6 scan/clean                         lp -2292.4 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   36.5 scan                               end, 36.2 s, best -2292.4
+   36.5                                    START scan: lp -2292.4, 9 roots, 12 free constants mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) +
+   36.5 climb                              start
+   40.4 climb/best                         lp -2073.4 top 0 mul(sin(c*add(add(add(add(add(mul(x3, x4), c*exp(c*x5)), c*cos(c*x5)), c*exp(c*x5)), c*sq(mul(x3, x4))), c*cos(x5))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) 
+   40.7 climb/best                         lp -2071.8 top 0 mul(sin((c + c*add(add(add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))), c*exp(div(x3, x5))), c*sin(c*x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) +
+   61.2 climb/best/clean                   lp -2047.3 top 0 mul(sin((c + c*add(add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))), c*sin(c*x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub
+   62.8 climb/best/clean                   lp -2033.6 top 0 mul(sin((c + c*add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1))
+   64.3 climb/best/clean                   lp -2024.0 top 0 mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   64.3 climb/best/clean                   lp -2020.0 top 0 mul(sin((c + c*add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))))), x1) + mul(sin((c + c*ln(x5))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + 
+   65.2 climb/best/clean                   lp -2011.5 top 0 mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + c*ln(x5))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   66.6 climb/best/clean                   lp -2004.7 top 0 mul(sin(c*ln(x5)), x1) + mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   96.7 climb/beam                         start
+   98.5 climb/beam                         end, 1.8 s, best -2004.7
+   99.3 climb/best                         lp -1967.0 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  117.1 climb/best/clean                   lp -1919.2 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  118.3 climb/best/clean                   lp -1881.5 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  122.9 climb/beam                         start
+  124.8 climb/beam                         end, 1.9 s, best -1881.5
+  152.7 climb/beam                         start
+  154.8 climb/beam                         end, 2.1 s, best -1881.5
+  174.1 climb/beam                         start
+  176.1 climb/beam                         end, 2.0 s, best -1881.5
+  218.0 climb/beam                         start
+  219.9 climb/beam                         end, 1.9 s, best -1881.5
+  252.4 climb/beam                         start
+  254.1 climb/beam                         end, 1.7 s, best -1881.5
+  327.8 climb/beam                         start
+  329.7 climb/beam                         end, 1.9 s, best -1881.5
+  333.2 climb/beam                         start
+  334.6 climb/beam                         end, 1.4 s, best -1881.5
+  335.3 climb/beam                         start
+  336.7 climb/beam                         end, 1.4 s, best -1881.5
+  336.8 climb/best                         lp -1810.8 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + x1 + x2 + x3 + x4
+  336.9 climb/best/clean                   lp -1806.0 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + x1 + x2 + x3
+  336.9 climb/best/clean                   lp -1801.1 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + x1 + x2
+  336.9 climb/best/clean                   lp -1796.0 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + x2
+  337.0 climb/beam                         start
+  338.4 climb/beam                         end, 1.3 s, best -1796.0
+  340.4 climb/best/clean                   lp -1792.0 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*sq(x2))
+  340.6 climb/beam                         start
+  341.9 climb/beam                         end, 1.3 s, best -1792.0
+  342.0 climb/beam                         start
+  343.4 climb/beam                         end, 1.5 s, best -1792.0
+  343.8 climb/beam                         start
+  345.2 climb/beam                         end, 1.5 s, best -1792.0
+  345.3 climb/best                         lp -1786.5 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + sq(x2) + x2
+  345.3 climb/best                         TRUTH lp -1790.0 top 0 mul(add(x1, x2), x2) + mul(mul(mul(x3, x4), sin(x5)), x1) + mul(x1, x2) + x2
+  345.3 climb/best/clean                   TRUTH lp -1779.9 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(x1, x2) + sq(x2) + x2
+  345.3 climb/best/clean                   TRUTH lp -1769.3 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(x1, x2) + x2
+  345.3 climb/best/clean                   TRUTH lp -1763.7 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(x1, x2)
+  345.3 climb/beam                         start
+  346.8 climb/beam                         end, 1.5 s, best -1763.7
+  347.5 climb/beam                         start
+  349.2 climb/beam                         end, 1.6 s, best -1763.7
+  350.1 climb/beam                         start
+  351.4 climb/beam                         end, 1.3 s, best -1763.7
+  351.5 climb/beam                         start
+  351.5 climb/beam                         end, 0.0 s, best -1763.7
+  351.5 climb                              end, 314.9 s, best -1763.7
+RESULT scan: law, 315 s of climb, lp -1763.7, 1542 exact fits, 0.199 s each

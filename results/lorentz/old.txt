@@ -1,0 +1,107 @@
+load 0.7626953125
+    0.0 chains                             start
+    0.0 chains/pool                        start
+    0.1 chains/pool                        end, 0.1 s, best -7346.0
+    0.6 chains                             end, 0.6 s, best -6362.4
+    0.6 PEEL                               start
+    0.6 PEEL/beam                          start
+    6.6 PEEL/beam                          end, 5.9 s, best -6362.4
+    6.7 PEEL/best                          lp -3285.8 top 0 mul(mul(add(c*x2, sub(add(add(mul(x3, x4), c*sq(mul(x2, x5))), c*mul(sq(x2), x1)), cos(c*x5))), sin(x5)), x1) + x1 + x2 + x3 + x4 + x5
+    6.7 PEEL/best                          lp -3278.6 top 0 mul(mul(add(add(add(add(mul(x3, x4), c*sq(mul(x2, x5))), c*cos(c*x5)), c*x2), c*mul(x2, x5)), x1), sin(x5)) + x1 + x2 + x3 + x4 + x5
+    8.1 PEEL/best/clean                    lp -3265.7 top 0 mul(mul(add(add(add(mul(x3, x4), c*cos(c*x5)), c*x2), c*mul(x2, x5)), x1), sin(x5)) + x1 + x2 + x3 + x4 + x5
+    8.2 PEEL/best/clean                    lp -3259.5 top 0 mul(mul(add(add(add(mul(x3, x4), c*cos(c*x5)), c*x2), c*mul(x2, x5)), x1), sin(x5)) + x1 + x2 + x4 + x5
+    8.2 PEEL/best/clean                    lp -3252.9 top 0 mul(mul(add(add(add(mul(x3, x4), c*cos(c*x5)), c*x2), c*mul(x2, x5)), x1), sin(x5)) + x1 + x2 + x5
+    8.2 PEEL/best/clean                    lp -3246.3 top 0 mul(mul(add(add(add(mul(x3, x4), c*cos(c*x5)), c*x2), c*mul(x2, x5)), x1), sin(x5)) + x1 + x2
+    8.7 PEEL/beam                          start
+   11.7 PEEL/beam                          end, 3.0 s, best -3246.3
+   12.5 PEEL/beam                          start
+   16.0 PEEL/beam                          end, 3.4 s, best -3246.3
+   16.0 PEEL/best                          lp -3024.1 top 0 mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(x2, x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), c*exp(c*x3)), x3), x1), x4)
+   16.3 PEEL/climb                         start
+   17.2 PEEL/climb/beam                    start
+   19.9 PEEL/climb/beam                    end, 2.7 s, best -3024.1
+   21.0 PEEL/climb/beam                    start
+   24.0 PEEL/climb/beam                    end, 3.0 s, best -3024.1
+   24.1 PEEL/climb/best                    TRUTH lp -1815.1 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + mul(x3, x5) + mul(x4, x5) + x1 + x3 + x4 + x5
+   24.3 PEEL/climb/best/clean              TRUTH lp -1802.4 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + mul(x3, x5) + x1 + x3 + x4 + x5
+   24.3 PEEL/climb/best/clean              TRUTH lp -1789.5 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + x1 + x3 + x4 + x5
+   24.3 PEEL/climb/best/clean              TRUTH lp -1783.1 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + x1 + x3 + x4
+   24.3 PEEL/climb/best/clean              TRUTH lp -1776.5 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + x1 + x3
+   24.3 PEEL/climb/best/clean              TRUTH lp -1769.6 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2) + x1
+   24.3 PEEL/climb/best/clean              TRUTH lp -1762.5 top 0 mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2)
+   24.5 PEEL/climb/beam                    start
+   27.4 PEEL/climb/beam                    end, 2.9 s, best -1762.5
+   27.7 PEEL/climb/beam                    start
+   30.6 PEEL/climb/beam                    end, 2.9 s, best -1762.5
+   30.9 PEEL/climb/beam                    start
+   33.7 PEEL/climb/beam                    end, 2.9 s, best -1762.5
+   34.3 PEEL/climb/beam                    start
+   36.8 PEEL/climb/beam                    end, 2.5 s, best -1762.5
+   37.8 PEEL/climb/beam                    start
+   39.7 PEEL/climb/beam                    end, 1.9 s, best -1762.5
+   39.7 PEEL/climb/beam                    start
+   39.7 PEEL/climb/beam                    end, 0.0 s, best -1762.5
+   39.8 PEEL/climb                         end, 23.5 s, best -1762.5
+   39.8 PEEL/climb                         start
+   43.2 PEEL/climb/beam                    start
+   45.9 PEEL/climb/beam                    end, 2.6 s, best -1762.5
+   46.8 PEEL/climb/beam                    start
+   49.6 PEEL/climb/beam                    end, 2.8 s, best -1762.5
+   59.8 PEEL/climb/beam                    start
+   62.3 PEEL/climb/beam                    end, 2.5 s, best -1762.5
+   62.3 PEEL/climb/beam                    start
+   64.1 PEEL/climb/beam                    end, 1.9 s, best -1762.5
+   64.2 PEEL/climb/beam                    start
+   64.2 PEEL/climb/beam                    end, 0.0 s, best -1762.5
+   64.2 PEEL/climb                         end, 24.4 s, best -1762.5
+   64.2 PEEL/climb                         start
+   72.8 PEEL/climb/beam                    start
+   74.7 PEEL/climb/beam                    end, 2.0 s, best -1762.5
+   74.9 PEEL/climb/beam                    start
+   77.8 PEEL/climb/beam                    end, 2.9 s, best -1762.5
+   89.7 PEEL/climb/beam                    start
+   92.7 PEEL/climb/beam                    end, 3.0 s, best -1762.5
+   95.2 PEEL/climb/beam                    start
+   97.5 PEEL/climb/beam                    end, 2.2 s, best -1762.5
+   97.5 PEEL/climb/beam                    start
+  100.6 PEEL/climb/beam                    end, 3.1 s, best -1762.5
+  101.2 PEEL/climb/beam                    start
+  104.0 PEEL/climb/beam                    end, 2.8 s, best -1762.5
+  104.0 PEEL/climb/beam                    start
+  106.3 PEEL/climb/beam                    end, 2.2 s, best -1762.5
+  106.3 PEEL/climb/beam                    start
+  106.3 PEEL/climb/beam                    end, 0.0 s, best -1762.5
+  106.3 PEEL/climb                         end, 42.1 s, best -1762.5
+  106.3 PEEL/climb                         start
+  114.6 PEEL/climb/beam                    start
+  116.4 PEEL/climb/beam                    end, 1.9 s, best -1762.5
+  116.4 PEEL/climb/beam                    start
+  118.7 PEEL/climb/beam                    end, 2.3 s, best -1762.5
+  140.5 PEEL/climb/beam                    start
+  143.1 PEEL/climb/beam                    end, 2.6 s, best -1762.5
+  143.3 PEEL/climb/beam                    start
+  146.2 PEEL/climb/beam                    end, 2.8 s, best -1762.5
+  159.6 PEEL/climb/beam                    start
+  162.4 PEEL/climb/beam                    end, 2.8 s, best -1762.5
+  179.0 PEEL/climb/beam                    start
+  181.7 PEEL/climb/beam                    end, 2.7 s, best -1762.5
+  184.5 PEEL/climb/beam                    start
+  187.2 PEEL/climb/beam                    end, 2.8 s, best -1762.5
+  192.3 PEEL/climb/beam                    start
+  195.0 PEEL/climb/beam                    end, 2.7 s, best -1762.5
+  200.5 PEEL/climb                         end, 94.2 s, best -1762.5
+  200.5 PEEL                               end, 199.9 s, best -1762.5
+  200.5                                    ANSWER lp -1762.5 (('mul', ('mul', ('mul', ('x', 0), ('x', 2)), ('x', 3)), ('sin', ('x', 4))), ('mul', ('x', 0), ('x', 1)))
+RIGHT mul(mul(mul(x1, x3), x4), sin(x5)) + mul(x1, x2)
+n_scored 172 expanded True sweeps [11, 0]
+exact    calls   2398 total    98.5 own    98.5
+beam     calls     32 total    79.7 own    79.7
+local    calls     10 total    11.2 own    11.2
+clean    calls    129 total    54.9 own     7.6
+best     calls     42 total   108.9 own     2.8
+chains   calls      1 total     0.6 own     0.5
+pool     calls      1 total     0.1 own     0.1
+PEEL     calls      1 total   199.9 own     0.0
+climb    calls      4 total   184.2 own     0.0
+finite   calls      4 total     0.0 own     0.0
+polish   calls      1 total     0.0 own     0.0

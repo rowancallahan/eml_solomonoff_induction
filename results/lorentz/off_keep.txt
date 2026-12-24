@@ -1,0 +1,95 @@
+load 2.02099609375
+    0.0 chains                             start
+    0.0 chains/pool                        start
+    0.1 chains/pool                        end, 0.1 s, best -7346.0
+    0.4 chains                             end, 0.4 s, best -6362.4
+    0.4 PEEL                               start
+    0.4 PEEL/scan                          start
+    4.6 PEEL/scan                          lp -5678.1 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin(sub(c*cube(x5), c*mul(x3, x4))), x1) + x1 + x2 + x3 + x4 + x5
+    4.6 PEEL/scan                          lp -4975.4 top 0 mul(cos(sub(c*cube(x5), c*mul(x3, x4))), x1) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + x1 + x2 + x3 + x4 + x5
+    4.8 PEEL/scan                          lp -4880.6 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin(sub(c*sq(x5), c*mul(x3, x4))), x1) + x1 + x2 + x3 + x4 + x5
+    7.5 PEEL/scan                          lp -3921.8 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + x1 + x2 + x3 + x4 + x5
+   10.9 PEEL/scan/clean                    lp -3920.0 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + x1 + x2 + x3 + x4
+   13.1 PEEL/scan                          lp -3528.4 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   19.5 PEEL/scan                          lp -3229.7 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*mul(x3, x4), c*sqrt(x1)))) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   22.6 PEEL/scan                          lp -3158.7 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*sqrt(x5), c*mul(x3, x4))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   26.3 PEEL/scan                          lp -3137.8 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*x5, c*mul(x3, x4))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   27.7 PEEL/scan                          lp -2795.6 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   28.1 PEEL/scan                          lp -2793.7 top 0 mul(cos(sub(c*ln(x5), c*mul(x3, x4))), x1) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   29.6 PEEL/scan/clean                    lp -2789.8 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin((c + add(c*x1, c*x2))) + x1 + x2 + x3 + x4
+   36.2 PEEL/scan                          lp -2631.9 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(c*x1, c*sq(x1)))), x5) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x
+   36.2 PEEL/scan                          lp -2630.1 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + mul(sin(sub(c*x1, c*sq(x1))), x5) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x4
+   36.3 PEEL/scan                          lp -2359.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*ln(x1), c*ln(x2)))) + x1 + x2 + x3 + x4
+   36.5 PEEL/scan                          lp -2353.5 top 0 cos(sub(c*ln(x1), c*ln(x2))) + mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + x1 + x2 + x3 + x4
+   36.5 PEEL/scan                          lp -2346.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*sqrt(x2), c*ln(x1)))) + x1 + x2 + x3 + x4
+   36.6 PEEL/scan                          lp -2339.5 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin(sub(c*sqrt(x2), c*ln(x1))) + x1 + x2 + x3 + x4
+   37.5 PEEL/scan                          lp -2335.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*sqrt(x1), c*sqrt(x2)))) + x1 + x2 + x3 + x4
+   37.8 PEEL/scan                          lp -2330.3 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(add(c*x1, c*x2)) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   41.0 PEEL/scan/clean                    lp -2327.2 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x1) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   41.2 PEEL/scan/clean                    lp -2295.5 top 0 mul(sin((c + add(c*mul(x3, x4), c*sqrt(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   45.2 PEEL/scan                          end, 44.8 s, best -2295.5
+   45.2 PEEL/beam                          start
+   48.9 PEEL/beam                          end, 3.7 s, best -2295.5
+   51.1 PEEL/beam                          start
+   53.2 PEEL/beam                          end, 2.0 s, best -2295.5
+   54.4 PEEL/beam                          start
+   57.3 PEEL/beam                          end, 3.0 s, best -2295.5
+   57.9 PEEL/climb                         start
+   62.8 PEEL/climb/best                    lp -2076.4 top 0 mul(sin(c*add(add(add(add(add(mul(x3, x4), c*exp(c*x5)), c*cos(c*x5)), c*exp(c*x5)), c*sq(mul(x3, x4))), c*cos(x5))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) 
+   63.1 PEEL/climb/best                    lp -2074.8 top 0 mul(sin((c + c*add(add(add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))), c*exp(div(x3, x5))), c*sin(c*x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) +
+   87.2 PEEL/climb/best/clean              lp -2050.3 top 0 mul(sin((c + c*add(add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))), c*sin(c*x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub
+   89.4 PEEL/climb/best/clean              lp -2036.6 top 0 mul(sin((c + c*add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1))
+   91.5 PEEL/climb/best/clean              lp -2027.0 top 0 mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   91.5 PEEL/climb/best/clean              lp -2023.0 top 0 mul(sin((c + c*add(add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)), c*sq(mul(x3, x4))))), x1) + mul(sin((c + c*ln(x5))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + 
+   92.9 PEEL/climb/best/clean              lp -2014.6 top 0 mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + c*ln(x5))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+   94.6 PEEL/climb/best/clean              lp -2007.7 top 0 mul(sin(c*ln(x5)), x1) + mul(sin((c + c*add(add(c*mul(x3, x4), sqrt(x5)), c*ln(x5)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  139.7 PEEL/climb/beam                    start
+  141.4 PEEL/climb/beam                    end, 1.7 s, best -2007.7
+  142.6 PEEL/climb/best                    lp -1970.0 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(sin((c + sub(c*ln(x5), c*mul(x3, x4)))), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  169.2 PEEL/climb/best/clean              lp -1922.8 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + mul(sin((c + sub(x5, c*mul(x3, x4)))), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  171.2 PEEL/climb/best/clean              lp -1885.6 top 0 mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+  178.2 PEEL/climb/beam                    start
+  179.9 PEEL/climb/beam                    end, 1.7 s, best -1885.6
+  202.0 PEEL/climb/beam                    start
+  202.0 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.0 PEEL/climb/beam                    start
+  202.0 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.0 PEEL/climb/beam                    start
+  202.0 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.0 PEEL/climb/beam                    start
+  202.1 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.1 PEEL/climb                         end, 144.1 s, best -1885.6
+  202.1 PEEL/climb                         start
+  202.9 PEEL/climb/beam                    start
+  202.9 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.9 PEEL/climb/beam                    start
+  202.9 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  202.9 PEEL/climb                         end, 0.9 s, best -1885.6
+  202.9 PEEL/climb                         start
+  204.5 PEEL/climb/beam                    start
+  204.5 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  204.5 PEEL/climb/beam                    start
+  204.5 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  204.5 PEEL/climb                         end, 1.6 s, best -1885.6
+  204.5 PEEL/climb                         start
+  206.3 PEEL/climb/beam                    start
+  206.4 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  206.4 PEEL/climb/beam                    start
+  206.4 PEEL/climb/beam                    end, 0.0 s, best -1885.6
+  206.4 PEEL/climb                         end, 1.9 s, best -1885.6
+  206.4 PEEL                               end, 206.0 s, best -1885.6
+  209.7                                    ANSWER lp -1885.6 (('mul', ('mul', ('mul', ('x', 2), ('x', 3)), ('sin', ('x', 4))), ('x', 0)), ('sin', ('sc', ('x', 1))), ('sin', ('sh', ('sub', ('sc', ('x', 1)), ('sc', ('sqrt', ('x', 0)))))), ('x', 0), ('x', 1), ('x', 2), ('x', 3))
+RIGHT mul(mul(mul(x3, x4), sin(x5)), x1) + sin(c*x2) + sin((c + sub(c*x2, c*sqrt(x1)))) + x1 + x2 + x3 + x4
+n_scored 194 expanded True sweeps [11, 0]
+exact    calls    628 total   175.9 own   175.9
+beam     calls     15 total    12.2 own    12.2
+scan     calls      1 total    44.8 own     8.5
+local    calls      4 total     5.5 own     5.5
+clean    calls     35 total    76.5 own     2.9
+best     calls     20 total   143.4 own     0.9
+chains   calls      1 total     0.4 own     0.3
+pool     calls      1 total     0.1 own     0.1
+finite   calls      4 total     0.1 own     0.1
+PEEL     calls      1 total   206.0 own     0.0
+climb    calls      4 total   148.4 own     0.0
+polish   calls      1 total     0.0 own     0.0

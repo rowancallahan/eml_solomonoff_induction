@@ -1,0 +1,56 @@
+    0.0 chains                             start
+    0.0 chains/pool                        start
+    0.1 chains/pool                        end, 0.1 s, best -7345.1
+    0.6 chains                             end, 0.6 s, best -6358.8
+    0.6 beam                               start
+    2.7 beam                               end, 2.1 s, best -6358.8
+    2.8 best                               lp -3024.6 top 0 mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(x2, x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), c*exp(c*x3)), x3), x1), x4)
+    3.2                                    START noicept: lp -3024.6, 1 roots, 6 free constants mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(x2, x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), c*exp(c*x3)), x3), x4), x1)
+    3.2 climb                              start
+    4.9 climb/best                         lp -2153.6 top 0 mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(add(c*exp(div(x4, x2)), sqrt(div(x2, x3))), c*exp(div(x4, x3))), c*sq(div(x4, x3))), c*mul(x2, x4)), c*sin(c*x4)), x4))), c*sq(div(x4, x3))), c*mul(
+    9.1 climb/best/clean                   lp -2079.0 top 0 mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(add(c*exp(div(x4, x2)), sqrt(div(x2, x3))), c*exp(div(x4, x3))), c*div(x4, x3)), c*mul(x2, x4)), c*sin(c*x4)), x4))), c*sq(div(x4, x3))), c*mul(sq(x
+    9.3 climb/best/clean                   lp -2055.6 top 0 mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(c*exp(div(x4, x3)), sqrt(div(x2, x3))), c*div(x4, x3)), c*mul(x2, x4)), c*sin(c*x4)), x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), c*exp(c*x3)), x
+    9.5 climb/best/clean                   lp -2038.1 top 0 mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(c*exp(div(x4, x3)), sqrt(div(x2, x3))), c*div(x4, x3)), c*mul(x2, x4)), c*sin(c*x4)), x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), x3), x4), x1)
+    9.6 climb/best/clean                   lp -2022.0 top 0 mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(c*div(x4, x3), sqrt(div(x2, x3))), c*mul(x2, x4)), c*sin(c*x4)), x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), x3), x4), x1)
+    9.7 climb/best/clean                   lp -2009.4 top 0 mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(c*div(x4, x3), sqrt(div(x2, x3))), c*mul(x2, x4)), x4))), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), x3), x4), x1)
+    9.8 climb/best/clean                   lp -2008.2 top 0 mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(c*div(x4, x3), sqrt(div(x2, x3))), c*mul(x2, x4)), x4))), c*sq(div(x4, x3))), c*sq(x2)), x3), x4), x1)
+    9.8 climb/best/clean                   lp -1999.7 top 0 mul(mul(mul(add(add(add(c*sq(div(add(add(c*div(x4, x3), sqrt(div(x2, x3))), c*mul(x2, x4)), x4)), sin(x5)), c*sq(div(x4, x3))), c*sq(x2)), x3), x4), x1)
+   10.9 climb/best/clean                   lp -1995.3 top 0 mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), c*sq(x2)), x4))), c*sq(div(x4, x3))), c*exp(c*x3)), x3), x4), x1)
+   11.0 climb/best/clean                   lp -1976.8 top 0 mul(mul(mul(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), c*sq(x2)), x4))), c*sq(div(x4, x3))), x3), x4), x1)
+   11.1 climb/best/clean                   lp -1964.3 top 0 mul(mul(mul(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), x4))), c*sq(div(x4, x3))), x3), x4), x1)
+   11.2 climb/best/clean                   lp -1958.0 top 0 mul(mul(mul(add(add(add(c*div(x2, x3), sin(x5)), c*sq(div(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), x4))), c*sq(x4)), x3), x4), x1)
+   11.4 climb/best/clean                   lp -1952.5 top 0 mul(mul(mul(add(add(add(c*div(x2, x3), sin(x5)), sq(div(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), x4))), c*sq(x4)), x3), x4), x1)
+   11.4 climb/best/clean                   lp -1950.9 top 0 mul(mul(mul(add(add(add(c*div(x2, x3), sin(x5)), sq(div(add(add(add(c*exp(c*x4), sqrt(div(x2, x3))), c*cos(div(x4, x3))), c*ln(x4)), x4))), c*x4), x3), x4), x1)
+   13.0 climb/beam                         start
+   14.1 climb/beam                         end, 1.1 s, best -1950.9
+   14.5 climb/beam                         start
+   15.8 climb/beam                         end, 1.3 s, best -1950.9
+   25.1 climb/best/clean                   lp -1949.0 top 0 div(mul(add(add(add(add(exp(x4), c*sq(x2)), c*mul(x2, x4)), c*sq(mul(x2, x4))), c*x3), x1), x4) + mul(mul(mul(add(add(add(add(add(c*div(x2, x3), sin(x5)), c*div(x2, x4)), c*sq(div(x4, x3))), c*mul(sq(x2), x4)), c*exp(c*x3)), x3), 
+   26.7 climb/best/clean                   lp -1925.1 top 0 div(mul(add(add(add(add(exp(x4), c*sq(x2)), c*mul(x2, x4)), c*sq(mul(x2, x4))), c*x3), x1), x4) + mul(mul(mul(add(add(add(add(c*div(x2, x3), sin(x5)), c*div(x2, x4)), c*mul(sq(x2), x4)), c*exp(c*x3)), x3), x4), x1)
+   42.5 climb/beam                         start
+   44.0 climb/beam                         end, 1.4 s, best -1925.1
+   44.2 climb/beam                         start
+   45.6 climb/beam                         end, 1.4 s, best -1925.1
+   46.0 climb/best                         lp -1908.2 top 0 div(mul(add(add(add(add(exp(x4), c*sq(x2)), c*mul(x2, x4)), c*sq(mul(x2, x4))), c*x3), x1), x4) + mul(mul((c + sub(add(add(add(c*sq(x5), sq(x4)), c*x1), c*mul(x1, x4)), mul(sq(x5), x4))), x3), sin(x5))
+   53.2 climb/best/clean                   lp -1870.9 top 0 div(mul(add(add(add(add(exp(x4), c*sq(x2)), c*mul(x2, x4)), c*sq(mul(x2, x4))), c*x3), x1), x4) + mul(mul((c + sub(c*mul(x1, x4), mul(sq(x5), x4))), x3), sin(x5))
+   54.1 climb/best/clean                   lp -1853.9 top 0 div(mul(add(add(add(exp(x4), c*mul(x2, x4)), c*sq(mul(x2, x4))), c*x3), x1), x4) + mul(mul((c + sub(c*mul(x1, x4), mul(sq(x5), x4))), x3), sin(x5))
+   54.8 climb/best/clean                   lp -1837.7 top 0 div(mul(add(add(exp(x4), c*mul(x2, x4)), c*x3), x1), x4) + mul(mul((c + sub(c*mul(x1, x4), mul(sq(x5), x4))), x3), sin(x5))
+   61.1 climb/beam                         start
+   62.6 climb/beam                         end, 1.5 s, best -1837.7
+   80.9 climb/best                         lp -1807.1 top 0 div(mul(add(add(exp(x4), c*mul(x2, x4)), c*x3), x1), x4) + mul(mul(mul(x1, x4), x3), sin(x5))
+   82.8 climb/best/clean                   lp -1793.6 top 0 div(mul(add(exp(x4), c*mul(x2, x4)), x1), x4) + mul(mul(mul(x1, x4), x3), sin(x5))
+   83.0 climb/beam                         start
+   84.5 climb/beam                         end, 1.5 s, best -1793.6
+   87.4 climb/beam                         start
+   88.9 climb/beam                         end, 1.5 s, best -1793.1
+   93.5 climb/beam                         start
+   95.0 climb/beam                         end, 1.6 s, best -1793.1
+  105.6 climb/best                         lp -1769.4 top 0 exp(ln(mul(x1, x2))) + mul(mul(mul(x1, x4), x3), sin(x5))
+  106.0 climb/beam                         start
+  107.6 climb/beam                         end, 1.5 s, best -1769.4
+  109.2 climb/beam                         start
+  110.9 climb/beam                         end, 1.7 s, best -1769.4
+  111.9 climb/beam                         start
+  113.9 climb/beam                         end, 2.0 s, best -1769.4
+  117.9 climb                              end, 114.7 s, best -1769.4
+RESULT noicept: no law, 115 s of climb, lp -1769.4, 673 exact fits, 0.130 s each
