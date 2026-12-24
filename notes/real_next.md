@@ -138,3 +138,15 @@ The middle group is worse (80% interval below 0, 95% holds 0), the larger group 
 **Limit, known defect.** The sine step of the version run here (main_next.patch) can use up the search time on many rows; search-additive (083ecdea) and the auditor report that it costs laws at 1,800 rows. These sets have at most 1,200 training rows, so this result does not show that cost, and it is a result of the unrepaired version.
 
 **Failed folds (found after the result).** A prediction that is not finite counts as the training mean. Old version, 3 folds: ctr23_abalone 0, pmlb_1027_ESL 2, california_house_price 2. New version, 1 fold: california_house_price 2 again. This makes part of the gain: ESL .296 -> .143 and abalone .544 -> .443. Without these three sets the main comparison is +.014 (95% +.006 to +.025): still a gain by the rule, a little smaller. The line has no such fold.
+
+**Where the predictions that are not finite come from** (real_nonfinite.py). No row lies inside the training box; the proof (finite on the box) is not broken. In all of them an input is 0, outside its training range, and the equation has a pole at 0:
+
+| version, fold | rows | input: value, training range | distance, training ranges | term |
+|---|---|---|---|---|
+| new and old, california_house_price 2 (same equation) | 1 of 300 | x13: 0, 2.178 to 2.868 | 3.16 | -6.85 / x13 (exp(-15.8 x13) would give 6e14 there too) |
+| old, ctr23_abalone 0 | 1 of 300 | x4 (height): 0, .01 to 1.13 | .009 | ln(x4) |
+| old, pmlb_1027_ESL 2 | 1 of 98 | x1 and x2: 0, 1 to 9 | .125 | ln(x1 x2) |
+
+New version, all 86,596 held-out rows: 633 are outside the box in an input the equation uses; 34 predictions are more than one R beyond the training range of y, 25 of them outside the box and 9 inside (up to 1.66 R: finite, as proven, but the proof does not bound the size). Largest finite one: baseball-hitter fold 4, 415 R, outside (x8 = 19, training 41 to 14,053; term 1/x8 under exp).
+
+So the guarantee holds as it is written, but "never blows up" is not true for new rows just outside the box: abalone is .009 of a range away.
