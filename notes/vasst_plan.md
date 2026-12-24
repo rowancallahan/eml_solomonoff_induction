@@ -69,3 +69,17 @@ Checked in its code: H.1's settings are not its class defaults, so they are pass
 - Seen while testing: its published example reproduces (right law on top, RMSE .101). Bound from the settings: AdamW moves a parameter by about the learning rate per step at most, so 2,000 steps x 5e-5 = .1 in a logit at most. The change is recorded per fit (`moved`). What that does to the answers is what "paper" against "untrained" measures; no claim before that.
 - **A third pick, added after the first 3 sets, before the full run (which was restarted):** its score overflows in float32, its default, when two of the three trees are equal: on sim1 it gives 28,479 to (x2, x2, x0), training error .30; the same function in double precision gives -514, and 2,908 to the right law. So its repository's ranking picks a poor equation there because of rounding, not because of its rule. `lmpse64` = its score function in double precision on the same draws (the 100 best sound draws by each of its two rankings). All three picks are reported; lmpse64 is the one to judge its rule by. A row counts as `broken` if its float32 score is above the most that exact arithmetic allows for its own training error. The rescoring is not counted in its seconds.
 - Order of the runs: untrained arms, then training block by block: paper, grouped, few, laws, wide.
+
+## Untrained arms on its own equations (blocks paper and grouped; results/vasst_untrained_paper.txt)
+Things to look at, not conclusions: its method as published (2,000 training steps) has not run yet. Counts only, no intervals.
+Right / main / close. "Our time" = draws until our seconds are used. Its picks: lmpse64 and rmse; raw inputs (better than scaled here, except in `main` for lmpse on grouped at 5,000 draws, 6 against 5).
+| block | ours (a331ec8) | untrained, 5,000 draws, lmpse64 / rmse | untrained, our time, lmpse64 / rmse |
+|---|---|---|---|
+| paper raw, 90 | 78 / 83 / 83 | 2 / 9 / 11, 2 / 2 / 3 | 9 / 20 / 24, 5 / 21 / 27 |
+| paper grouped, 60 | 60 / 60 / 54 | 0 / 8 / 7, 0 / 5 / 5 | 0 / 31 / 34, 0 / 31 / 35 |
+- **"Right" is 0 on grouped by construction:** it always returns an intercept and three trees, these laws have one or two terms. `main` is the fair count.
+- **Its repository's score** (lmpse) is above the exact maximum in 32 of 90 (raw, 5,000 draws), all of them on sim1, sim2 and CL; on sim1 and sim2 in 30 of 30. More draws make that pick worse where it happens (CL, FCE).
+- **Our weak spot:** CPE raw 7 of 15 right (main 12); it has 0 there in every arm. sim1 at our time: main 10 against our 11, close 13 against 14, so nearly level.
+- **Noise-level caveat:** its better pick on `close` is rmse, chosen by training error only.
+- **Change to the grader, made after the run and before this table was seen** (it stopped on the first such row): 16 of 1,350 printed equations contain log(x - x) or a / (x - x), undefined as printed. They are graded with the constant its own evaluator uses there (log 1e-6, or +-1,000). None of the 16 is right or `main` either way; errors were always from its own evaluator.
+- The run stopped at the 2 hour limit of its task after 182 of 240 untrained sets and was resumed; whole sets only are written, so nothing is lost or doubled.
