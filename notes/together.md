@@ -63,3 +63,11 @@ Runs: `patches/log_half.sh`, 300 sets, y -> exp(y), default version a331ec8 + ma
 - patches/dense6.patch = dense5.patch with these numbers and the condition for printing them; model.py, infer.py, icept.py and graph_eml.py have the same hashes as before. It applies on a331ec8 + main_next.patch; check_dense4.py on it passed: both results of fit equal to those without the line, difference 0.0, on its three test sets.
 - **The numbers are made on these sets, not confirmed on fresh ones.** Above 30 nats they rest on 30 sets.
 - Half 1 on log-1 was made in three parts, two of them ended by a worker killed for memory; all 150 seeds are there once, host factors 1.971, 1.401, 1.569.
+
+# dense7.patch (24 December): text only
+
+The fresh block of the auditor met its mark (grid-audit d2cc75b, notes/shares_block.md): 300 fresh sets, on both scales; on ln y above 10 nats by .001 (.85 found, .90 printed, limit .85). By the rule the shares stay and the counts become the higher of the two blocks: 38 (y) and 46 (ln y) of 200. "Held" means at least the printed share minus .05; on ln y the printed shares are probably a few points too high for leads below 20 nats.
+- dense7.patch = dense6.patch with these counts, "about" before the share, and the comment beside RIGHT. Two lines differ. For a331ec8 + main_next.patch; hashes in dense7.sha256 (only bench_unified.py is new).
+- patches/same7.py, 6 sets, once with each patch: equation, noise model, constants, score, evidence, number of scored graphs and lead equal to the last digit.
+- Seen, not changed: odds between 100 and 1,000 are printed as "about 1.3e+02 : 1".
+- Not merged; the line is the owner's decision.
