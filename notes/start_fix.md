@@ -14,14 +14,15 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 | block | sets | versions | limit, reference s |
 |---|---|---|---|
 | n1800 | 200 laws of 850,000-850,359 drawn again at 1,800 rows: same law, slope and noise sd, new inputs and noise (rng [seed, 20261222, 1800]); lowest seeds from 850,012 on, 140 with 3-4 inputs, 60 with 1-2 | a331ec8, main-next, repaired | 120 |
-| sin100 | 100 lowest seeds of 870,120-870,359 with sin or cos, 300 rows | main-next, repaired | 120 |
-| fam200 | family 811,500-811,699 | main-next, repaired | 120 |
+| sin200 | 200 laws with sin or cos, 300 rows as drawn before, lowest seeds: all 113 of 870,120-870,359, all 55 of 870,000-870,119, 32 of 850,012-850,359 that are not in n1800 | main-next, repaired | 120 |
+| fam400 | family 810,000-810,199 and 811,500-811,699, drawn on the host by audit/family.py, checked by hash | main-next, repaired | 120 |
 | vasst | its 90 raw sets, **after the grading, report only, no mark**: the defect was found on them | all three | 200 |
 
 - More laws with 3-4 inputs than the generator gives (52%), on purpose: there the scan is dear. So the 1,800-row numbers are not an average over the generator.
 - The laws of n1800 are those on which the scan was developed (850,000 block); a331ec8 has no such advantage. This helps main-next and the repair alike against a331ec8. New are only rows and noise.
-- sin100 and fam200: main-next became the default because of its results there, so the comparison is, if anything, hard on the repair. The stored rows have the old prior share and don't stand in: main-next is fitted again.
-- sin100 shows whether the scan's gain survives, not harm elsewhere; for that fam200.
+- sin200 and fam400: the scan was chosen and tested on these laws, and main-next became the default because of its results on part of them, so the comparison is, if anything, hard on the repair. The stored rows have the old prior share and don't stand in: main-next is fitted again.
+- sin200 shows whether the scan's gain survives, not harm elsewhere; for that fam400.
+- Sizes were raised before any fit, by decision of the coordinating session, because of the pass rates below (n1800 100 -> 200, sin 100 -> 200, family 200 -> 400). No further enlargement.
 
 ## Marks, all needed (80% intervals, flat posterior, audit/posterior.py; grader diag/start_grade.py, tested on the true equations and on planted losses)
 | | mark |
@@ -29,26 +30,40 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 | 1a | n1800, repaired against a331ec8, right answers: lower end above -3 points |
 | 1b | the same, squared error in range: upper end of the rise below .01 |
 | 2 | n1800: of the laws a331ec8 has right and main-next loses, the repair has at least half, and it has more right answers than main-next in all. Fewer than 3 such laws: "not testable", counts neither way |
-| 3a | sin100, repaired against main-next: at most 3 right answers fewer |
-| 3b, 3c | sin100: lower end above -3 points; upper end of the rise in error below .01 |
-| 3d | sin100: median time at most +10% |
-| 4 | fam200, repaired against main-next: the five no-harm limits of notes/sine_test.md (grid-audit) |
+| 3a | sin200, repaired against main-next: at most 3 right answers fewer (a count, also on 200 laws) |
+| 3b, 3c | sin200: lower end above -3 points; upper end of the rise in error below .01 |
+| 3d | sin200: median time at most +10% |
+| 4a-4e | fam400, repaired against main-next: the five no-harm limits of notes/sine_test.md (grid-audit) |
+
+## How the result is read, fixed before the run
+Each mark has one of three outcomes:
+- **met:** as in the table.
+- **harm shown:** the whole 80% interval lies on the wrong side of the limit. Counts and medians (3a, 3d, 4b, 4c, 4d) get an interval too: 3a from the change in right answers, times and counts by bootstrap over the sets.
+- **not shown:** in between.
+
+| outcome | reading |
+|---|---|
+| all marks met | passed |
+| no harm shown, mark 2 met, something not shown | reported to the owner as exactly that, with the advice of the coordinating session and of the auditor |
+| any harm shown | not passed |
+| mark 2 missed | not passed: the cure is not shown |
+| fewer than 3 laws lost by main-next, all else met | marks met, but the cure was not testable |
+
+**No second test on the same sets.**
 
 Printed without a mark: overlong equations, failures, main-next against a331ec8, the starts reached and their times (in every row), how often the first start alone uses the limit.
 
-## What the marks can show, computed before the run
-200 instead of 100 laws at 1,800 rows by decision of the coordinating session, before any fit; the first 100 keep the same data, marks unchanged. Chance to meet 1a, by the true shares of laws only one of the two has right:
-| only repaired | only a331ec8 | 100 laws | 200 laws |
-|---|---|---|---|
-| 7.5% | 0% (as the scan on the last 240 laws) | 100% | 100% |
-| 7% | 3% | 83% | 97% |
-| 3% | 3% (no difference) | 50% | 67% |
-| 5% | 5% (no difference) | 39% | 53% |
-| 2% | 6% (worse by 4 points) | 6% | 5% |
+## What the marks can show, computed before the run (diag/start_power.py)
+Chance that an **equally good** repair meets them: as good as a331ec8 at 1,800 rows, as main-next at 300 rows and on the family. Simulated from real pairs of the last sine test, the two versions swapped at random per set. "Changes" = answers that differ, against that test.
+| changes | 1a | 1a + 1b | 3a - 3c, 200 laws (100) | 4, 400 sets (200) | whole test |
+|---|---|---|---|---|---|
+| as many | 60% | 54% | 58% (40%) | 92% (75%) | 28% |
+| half | 80% | 78% | 76% (56%) | 99% (81%) | 56 - 59% |
+| a quarter | 95% | 95% | 94% (73%) | 100% (85%) | 83 - 89% |
 
-- **1a still refuses an equally good repair in a third to half of the cases.** A miss with a difference near 0 means "not shown", not "worse".
-- **3a and 3b together (100 laws) are a coin toss for a repair equal to main-next:** met in 62% of cases if each has 2 laws alone, 50% at 3, 39% at 5, 100% if all answers are the same. The same reading applies.
-- All marks are needed, so an equal repair passes the whole test in clearly less than half of the cases, unless few answers change. The chance for the whole test, for the errors and for mark 2 was not computed.
+- Assumed: main-next loses 5 - 10 of 100 laws at 1,800 rows and gains 2 - 5; the parts are independent; the time marks count as met. So the true rates are a little lower. Simulation error about 2 - 3 points.
+- Expected, not measured: many changes at 1,800 rows against a331ec8, few at 300 rows and on the family.
+- A repair worse than a331ec8 by 4 points (2% against 6%) meets 1a in 5% of cases.
 - Mark 2 looks at laws chosen because main-next failed there once; part of a gain on them is chance, therefore also the total.
 
 If mark 2 is not testable, this test says nothing about whether the repair cures the loss at 1,800 rows.
@@ -57,6 +72,6 @@ If mark 2 is not testable, this test says nothing about whether the repair cures
 Left as it is for this test. Every row holds its seconds; reported by number of rows and inputs, also as a share of the limit. If the repair misses only through that, it is the next, separate step.
 
 ## Runs
-`HOST=name bash diag/start_run.sh main 32 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 31. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 VaSST sets at 20 s).
-Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 1,200 rows (600 + 200 + 400) are there once.
+`HOST=name bash diag/start_run.sh main 40 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 39. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 VaSST sets at 20 s).
+Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 1,800 rows (600 + 400 + 800) are there once.
 The host factor is measured with two jobs at once, as the fits run (before: four).

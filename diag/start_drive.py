@@ -1,6 +1,6 @@
 """Test of notes/start_fix.patch (rules: notes/start_fix.md).  Three versions: old = a331ec8, next = main-next (a331ec8 + main_next.patch), fix = main-next + start_fix.patch.  From grid-audit's audit/sine_drive.py.
 usage: HOST=.. NL=dir python diag/start_drive.py setup | run main|vasst K/N OUT.jsonl | check OUT.jsonl main|vasst K/N
-main: 200 laws at 1,800 rows (old, next, fix), 200 laws with sin / cos at 300 rows (next, fix), 200 family sets (next, fix); limit 120 reference seconds.  vasst: its 90 raw sets (old, next, fix), limit 200, only after main is graded.  dry: 4 of these at 20 s, to try a host.
+main: 200 laws at 1,800 rows (old, next, fix), 200 laws with sin / cos at 300 rows (next, fix), 400 family sets (next, fix); limit 120 reference seconds.  vasst: its 90 raw sets (old, next, fix), limit 200, only after main is graded.  dry: 4 of these at 20 s, to try a host.
 The versions of one set run one after the other in one slot, the order rotating.  2 slots, 1 thread and at most 8 GB per fit.  Host factor F before and after; a change over 20%: the part is kept as OUT.drift.T and runs again.  A crash, an oom or an overrun is that version's failure, never rerun.  No equation and no score in the log."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
@@ -8,8 +8,8 @@ import sys, json, time, shutil, hashlib, signal, subprocess, tempfile, threading
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); NL = os.environ["NL"]; REF, GB, SLOTS, LOCK = 20.3, 8, 2, threading.Lock(); LIMIT = dict(main=120, vasst=200, dry=20)
 BASE, SYN, AUD, HOSTJOB = "a331ec8e55416e81169177b7ee5ca248ddc38194", "2795a7fcd269936bbe9733b8308b634af5335a28", "cf1c1fc8b16bf6f035c0125d4e3b14b8455c9a81", "b3ada3167ea2cc996b2cea248d161fef34eec10d"
 CODE = dict(old=("04326360eb2dd39d1663e85e8dd1eff46bdba79e280193aea0a808d6ff71c2d0", "223c3c20892c515e208abe61ea7d883aa9bb9c1d1cc5b7cb564d58ac469e859f"), next=("2721ab4223848235fe5b45706ec845fb9b0d57b70c883c450d174b3f22eefbd4", "7bf5d9371f612b32bf5991ea3a56100d38847f1a5d44f49657263b92204eba89"), fix=("68fd970a2eeea0b26ba9325b448cc2f5e66f253d6f3d7500565c7137f24608f9", "7bf5d9371f612b32bf5991ea3a56100d38847f1a5d44f49657263b92204eba89"))
-FILES = dict(fam200="582f6a6d07edbd9d"); PIN = {"numpy": "2.5.3", "scipy": "1.18.1", "sympy": "1.14.0", "scikit-learn": "1.10.0"}; J = json.load(open(f"{HERE}/data_start/sets.json"))
-ARMS = dict(n1800=("old", "next", "fix"), sin200=("next", "fix"), fam200=("next", "fix"), vasst=("old", "next", "fix"))
+FAMILY = "33412b388eeb2c0838bbbb88b04baaaef4960a5e1791780aa7f5a55a60db9415"; PIN = {"numpy": "2.5.3", "scipy": "1.18.1", "sympy": "1.14.0", "scikit-learn": "1.10.0"}; J = json.load(open(f"{HERE}/data_start/sets.json"))
+ARMS = dict(n1800=("old", "next", "fix"), sin200=("next", "fix"), fam400=("next", "fix"), vasst=("old", "next", "fix"))
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, **k).stdout
 fsha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 def setup():
@@ -23,14 +23,14 @@ def setup():
             os.rename(d + ".tmp", d)
         assert (fsha(f"{d}/infer.py"), fsha(f"{d}/model.py")) == CODE[m], (m, "not the version under test")
     if not os.path.exists(f"{NL}/host"): os.makedirs(f"{NL}/host"); sh("tar", "x", "-C", f"{NL}/host", input=sh(*git, "archive", HOSTJOB))
-    for b, h in FILES.items():
-        for f in (f"{b}.npz", f"{b}_sha256.json"):
-            if not os.path.exists(f"{NL}/{f}"): open(f"{NL}/{f}.tmp", "wb").write(sh(*git, "show", f"{AUD}:data_new_laws/{f}")); os.rename(f"{NL}/{f}.tmp", f"{NL}/{f}")
-        assert fsha(f"{NL}/{b}.npz").startswith(h), b
+    os.makedirs(f"{NL}/aud", exist_ok=True)
+    if not os.path.exists(f := f"{NL}/aud/family.py"): open(f + ".tmp", "wb").write(sh(*git, "show", f"{AUD}:audit/family.py")); os.rename(f + ".tmp", f)
+    assert fsha(f) == FAMILY, "not the audit's generator"
     assert all(fsha(f"{HERE}/data_start/{b}.npz") == J["file"][b] for b in ("n1800", "sin200", "vasst"))
 def data(b, s):
-    f = f"{HERE}/data_start/{b}" if b != "fam200" else f"{NL}/{b}"; Z = np.load(f + ".npz"); X, y = Z[f"{s}_X"], Z[f"{s}_y"]; want = J["sets"][b][str(s)] if b in J["sets"] else json.load(open(f + "_sha256.json"))["sets"][str(s)]
-    assert hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in (X, y))).hexdigest() == want; return X, y
+    if b == "fam400": sys.path.append(f"{NL}/aud"); import family as F; q = F.draw(int(s)); X, y = q["X"], q["y"]
+    else: Z = np.load(f"{HERE}/data_start/{b}.npz"); X, y = Z[f"{s}_X"], Z[f"{s}_y"]
+    assert hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in (X, y))).hexdigest() == J["sets"][b][str(s)]; return X, y
 def sym(e, xs, th):  # every digit of the constants
     import sympy as sp
     if e[0] in ("x", "1"): return xs[e[1]] if e[0] == "x" else sp.Integer(1)
@@ -64,7 +64,7 @@ def cal(P):  # as many at once as fits
     def go(_): t = time.time(); sh(sys.executable, "rand_like.py", "fair_term", "109", cwd=f"{NL}/host"); return (time.time() - t) / REF
     return float(np.median(P.map(go, range(4), chunksize=1)))
 def todo(what, shard):  # [(block, seed, versions in their order)]
-    k, n = map(int, shard.split("/")); assert 0 <= k < n; L = [(b, s) for b in dict(main=("n1800", "sin200", "fam200"), vasst=("vasst",), dry=("vasst",))[what] for s in J["seeds"][b][:4 if what == "dry" else None]]; o = lambda i, A: A[i % len(A):] + A[:i % len(A)]; return [(b, s, o(i, ARMS[b])) for i, (b, s) in enumerate(L)][k::n]
+    k, n = map(int, shard.split("/")); assert 0 <= k < n; L = [(b, s) for b in dict(main=("n1800", "sin200", "fam400"), vasst=("vasst",), dry=("vasst",))[what] for s in J["seeds"][b][:4 if what == "dry" else None]]; o = lambda i, A: A[i % len(A):] + A[:i % len(A)]; return [(b, s, o(i, ARMS[b])) for i, (b, s) in enumerate(L)][k::n]
 def check(out, what, shard): R = [json.loads(l) for l in open(out)]; want = sorted((b, s, m) for b, s, A in todo(what, shard) for m in A); assert sorted((r["block"], r["seed"], r["method"]) for r in R) == want, "rows missing or double"; print("ROWS COMPLETE", len(R), "of", len(want), "| not ok:", sum(r["status"] != "ok" for r in R), flush=True)
 def run(what, shard, out):
     import importlib.metadata as I; V = {q: I.version(q) for q in PIN}; assert V == PIN, V; setup(); drv = fsha(os.path.abspath(__file__))[:16]; T = todo(what, shard)

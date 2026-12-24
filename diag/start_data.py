@@ -1,7 +1,7 @@
 """Data of the test of notes/start_fix.patch (rules: notes/start_fix.md).  All open development data, nothing sealed.   AUD = checkout of grid-audit, VD = folder of mild-symbolic's vasst_data.py, GA = AUD   python diag/start_data.py
 n1800  200 laws of 850,000-850,359 drawn again: the same law, slope and noise sd, 1,800 fresh rows.  From 850,012 on (the 12 before were looked at in the diagnosis), the lowest seeds: 140 with 3 or 4 inputs, 60 with 1 or 2
 sin200 200 laws with sin or cos, 300 rows as drawn before; lowest seeds, first all 113 of 870,120-870,359, then all 55 of 870,000-870,119, then 850,012-850,359 without the laws of n1800
-fam200: 811,500-811,699 (data = fam200.npz)
+fam400: 810,000-810,199 and 811,500-811,699, drawn by the host with audit/family.py, hashes here
 vasst  its 90 raw sets as vasst_data.py draws them"""
 import os, sys, json, hashlib, numpy as np; A = os.environ["AUD"]; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [f"{A}/audit", A]; import new_laws as NL
 sha = lambda *a: hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in a)).hexdigest(); OUT = f"{HERE}/data_start"; N = 1800
@@ -20,5 +20,6 @@ for s in sin:  # the rows as the versions had them, own test points
     p = X.shape[1]; g = sp.lambdify(sp.symbols(f"x1:{p + 1}", positive=True), NL.sym(t["truth"]), "numpy"); assert .8 < np.std(y - g(*X.T)) / t["sd"] < 1.2, (s, "not the law of these data"); rng = np.random.default_rng([s, NL.SALT, 300, 2]); Xt, Xe = (rng.uniform(u, v, (2000, p)) for u, v in ((NL.LO, NL.HI), (NL.HI, NL.HE))); q = dict(X=X, y=y, Xt=Xt, ft=g(*Xt.T), Xe=Xe, fe=g(*Xe.T)); assert all(np.isfinite(v).all() for v in q.values())
     D[s] = dict(X=X, y=y); full[s] = q; m2.append(t | dict(sha256=NL.digest(q | dict(truth=t["truth"]))))
 json.dump(m2, open(f"{OUT}/sin200_full_truths.json", "w")); H |= dict(sin200=write("sin200", D), sin200_full=write("sin200_full", full)); D1 = {s: sha(q["X"], q["y"]) for s, q in D.items()}
-import vasst_data as V; W = {i: {k: v for k, v in V.paper(k_).items() if k in "Xy"} for i, k_ in enumerate(V.PAPER)}; H["vasst"] = write("vasst", W)
-json.dump(dict(seeds=dict(n1800=pick, sin200=sin, fam200=list(range(811_500, 811_700)), vasst=list(range(90))), vasst_names=V.PAPER, file=H, sets=dict(n1800=D0, sin200=D1, vasst={i: sha(q["X"], q["y"]) for i, q in W.items()})), open(f"{OUT}/sets.json", "w")); print(H, len(pick), len(sin))
+import family as F, vasst_data as V; FS = [*range(810_000, 810_200), *range(811_500, 811_700)]; DF = {s: sha((q := F.draw(s))["X"], q["y"]) for s in FS}; OLD = json.load(open(f"{A}/data_new_laws/fam200_sha256.json"))["sets"]; assert all(DF[int(s)] == h for s, h in OLD.items()), "not the family sets of the last test"
+import os; W = {i: {k: v for k, v in V.paper(k_).items() if k in "Xy"} for i, k_ in enumerate(V.PAPER)}; H["vasst"] = write("vasst", W)
+json.dump(dict(seeds=dict(n1800=pick, sin200=sin, fam400=FS, vasst=list(range(90))), vasst_names=V.PAPER, file=H, sets=dict(n1800=D0, sin200=D1, fam400=DF, vasst={i: sha(q["X"], q["y"]) for i, q in W.items()})), open(f"{OUT}/sets.json", "w")); print(H, len(pick), len(sin))
