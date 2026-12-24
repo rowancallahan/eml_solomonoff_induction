@@ -295,3 +295,9 @@ Patch: synthesis 2795a7f, ce44464459d9e48d; infer.py 2721ab4223848235, model.py 
 - w = 1/2 against .115 on these sets: the equation gains .027 [.017, .041] (short law) and .030 [.020, .043] (many effects), the winner .014 [.007, .025] and .004 [-.003, .012]. Open development sets, mostly linear, which favours w = 1/2.
 - **To be fixed in dense6.patch: say() prints the measured shares and "52 of 200" for ANY w.** They were measured at one w; shown with dense5.patch: the same sentence at w = .05, .5 and .95. It needs the condition w = 1/2 beside the one on equal odds.
 - The rule for the new shares (real-data c4e5303) was written after the normal scale was known and before the log scale; it says so. It cannot be confirmed on the sets it is made from: until a fresh block is run, the new numbers are estimates.
+
+## New shares for w = 1/2 and dense6.patch (real-data 5bc2dc2d): recounted, NO DIFFERENCE
+`audit/shares_check.py`: all 600 fits of both scales, leads with own evidence code to 5e-12 nats, errors of the equation (rebuilt) and of "many small effects" 600 of 600; shares by the rule .79 / .84 / .90 / .92 / .93 / .93 above 0 / 5 / 10 / 20 / 30 / 50 nats, equal to the patch; short laws with a lead 36 and 39 of 200.
+dense6.patch (9393cd4e0de4bc4c) read against dense5.patch: only the numbers, their description ("estimated, not confirmed") and the condition for printing them. infer.py and model.py unchanged. The sentence was tried: shares appear at w = 1/2 with equal odds only; at w = .05, .95 or odds 3 : 1 it ends with "A short law may still be true."
+- Still estimates from the sets they describe. notes/shares_block.md confirms or replaces them; it waits for the repaired search, because the code must be the final one.
+- The search changes again (start_fix.patch). dense6.patch must then be applied on it, and the shares belong to a version slightly different from the final one: one more reason for the fresh block.
