@@ -25,4 +25,4 @@ def run(A, B, out, *laws):
                 with ThreadPool(3) as P: L = P.map(go, "ABC", chunksize=1)
                 open(out, "a").write("".join(l + "\n" for l in L))
         H(law, "after")
-if __name__ == "__main__": print(json.dumps(one(*sys.argv[2:]))) if sys.argv[1] == "one" else run(*sys.argv[1:])
+if __name__ == "__main__": print(json.dumps(one(*sys.argv[2:]), default=lambda o: o.item())) if sys.argv[1] == "one" else run(*sys.argv[1:])
