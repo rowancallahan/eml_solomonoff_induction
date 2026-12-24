@@ -26,3 +26,9 @@ shares_fit.py (9929d3f51f9e0f5b), the generators (0a6539901c34274e), rule, mark,
 
 ## 24 December, 12:00 UTC: the rows of the run on fluid.sh do not count
 The repair they were run with did not pass and is not adopted. By condition 2 above they are deleted unread, and the block runs again with the version that is adopted (infer.py and model.py of main-next, or a later one). No row was opened by the auditor.
+
+## Second run, entered 24 December, 11:58 UTC, before any fit of it
+**Code:** main-next, the owner's default, because the repair is not adopted: a331ec8 + main_next.patch (synthesis 2795a7f) + dense6.patch (real-data 5bc2dc2d), infer.py + model.py + bench_unified.py 186b7737a616e6ad, pinned in audit/shares_run.sh.
+**The same 300 sets.** Their rows from the run with the repaired code were deleted unread by the coordinating session; it says that a copy lies in a backup file sent to the owner and that nobody opened it. The auditor has seen no row. So the sets are still fresh for this purpose; the copy is not to be opened before the grading, and not to be used after it.
+**Two fits side by side** instead of three (memory of the hosts), 4 parts K/2 per scale as first written. Everything else unchanged: shares_fit.py, generators, rule, mark, grader.
+If another version is frozen later, with another infer.py or model.py, these shares belong to the older one, and it is decided then, openly, whether the block has to run again.
