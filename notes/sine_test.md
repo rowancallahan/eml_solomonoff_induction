@@ -134,3 +134,9 @@ Graded again from the raw rows: report, graded rows and side analysis identical;
 ## Closed block for the test of the time patch, drawn 24 December, 13:32 UTC
 `data_new_laws/time200.npz`: 200 laws, X and y only, 1,800 rows; the small version is the first 300 rows. Hashes of file, truths and every set, also of the first 300 rows, in time200_sha256.json. Script audit/time_draw.py, committed before the draw. Truths and test points are with the auditor until all rows of the test are in. Checked with own code against the laws: noise as stated, test points right. No law was looked at.
 Mix chosen as in the repair's test (140 with 3-4 inputs, 60 with 1-2): not an average over the generator. The two sizes share rows: they are graded apart.
+
+### Draft of the time patch and its marks (search-additive b00c914), read before any fit of the test, 24 December
+Marks accepted with five additions (claim if only late answers get fewer; reading of VaSST's sets, interval by law; crashed fits; a331ec8 at 300 rows reported). Two defects found in both variants, reproduced with audit/time_check.py:
+1. Crash if the deadline passes while the search is being set up (a start that was never scored). main-next does not have it.
+2. A scan cut after its part of the time is remembered as finished and never taken up again. In the last test the scan took more than that part in 55 of 200 fits.
+The patch is to be repaired and the choice between its variants run again before the test.
