@@ -113,3 +113,20 @@ Found before the start: the first driver ended every fit with some y <= 0 as a c
 Measured on six laws outside the test: computing the scan only after the other starts is not better. On 4 of 6 laws the first start alone uses all the time left, in a331ec8 too.
 To be read with the result: an equally good repair passes the whole test in 28 to 89% of cases, depending on how many answers change; one start more costs time, so mark 3d (median time +10%) can fail on its own, and then the report must say that it was only time.
 The auditor recounts the grading from the raw rows.
+
+## Result of the repair's test (search-additive d2142fc4), recounted by the auditor: NOT PASSED, no difference in the numbers
+Graded again from the raw rows: report, graded rows and side analysis identical; all 40 parts equal the files on the hosts that count, no part has a second complete version to choose from. Own sums: `audit/start_check.py`.
+
+| 200 laws at 1,800 rows, right | a331ec8 | main-next | repaired |
+|---|---|---|---|
+| as graded (over 125 s = failure) | 130 | 131 | 131 |
+| overruns forgiven | 133 | 138 | 131 |
+| the 187 laws where no version overran | 124 | 129 | 123 |
+
+- **Mark 2 missed: 5 of 13 lost laws right again, 0 more in all.** All 5 are laws where main-next was only late.
+- **The side analysis holds, also without its weak point** (forgiving gives the late version more time): on the 187 laws without any overrun the repair wins none and loses 6 to main-next, -3.0 points [-5.0, -1.6] (80%). On 5 of the 6 the scan's sum was never begun.
+- The lower error of the repair (.024 against .054) is overruns only: .0150 against .0146 on the 187 laws.
+- The auditor agrees with search-additive: **do not adopt start_fix.patch.** The auditor had read the patch and given the go; the test did its work.
+
+**What this changes in the picture of main-next.** "a331ec8 is the safer version above about 500 rows" (auditor, 24 December) was too strong: on these 200 laws main-next shows no loss at 1,800 rows, +0.5 points [-2.8, +3.8] as graded. By kind, on the 187 laws, found after the result: with sin / cos 29 -> 35 of 67, the others 95 -> 94 of 120. The scan was developed on this block of laws, which favours main-next. The losses on VaSST's equations (78 -> 62 of 90) remain: large laws, where the search runs out of time, and 3 where the prior w = 1/2 prefers the wrong equation. The real problem is time, in both versions; that is a separate step with its own test on unused laws.
+- For later tests: count overruns apart from wrong equations, fixed before the run.

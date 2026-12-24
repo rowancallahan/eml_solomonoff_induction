@@ -23,3 +23,6 @@ The coordinating session runs the block now on a machine of the owner (fluid.sh)
 3. **Parts** K/38 of each scale instead of K/2; together they are the 300 sets once each. Every part has its own host factor, 3 fits side by side.
 4. The two constants were read by the auditor after the start, not before it as written. No consequence: they agree.
 shares_fit.py (9929d3f51f9e0f5b), the generators (0a6539901c34274e), rule, mark, grader and what follows from them are unchanged. The rows are graded once, by the auditor, after the verdict on the repair.
+
+## 24 December, 12:00 UTC: the rows of the run on fluid.sh do not count
+The repair they were run with did not pass and is not adopted. By condition 2 above they are deleted unread, and the block runs again with the version that is adopted (infer.py and model.py of main-next, or a later one). No row was opened by the auditor.
