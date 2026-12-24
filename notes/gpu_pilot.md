@@ -10,6 +10,7 @@ diag/gpu_pilot.py, the same file on CPU and CUDA. No GPU run yet. **Rule for the
 
 ## Laws (diag/gpu_pilot_dev.json; rule in diag/gpu_pilot_dev.py, committed in cf58e860 before its fits)
 Open laws 850,000-850,359 only. Up to 14 search misses of the new version (truth proven finite and more than 3 nats above its answer in 110 s), those without sin / cos first (up to 7), and 6 laws it finds; always the lowest seeds.
+Outcome: of the 139 laws a331ec8 missed, 37 are search misses of the new version (8 without sin / cos), so all 14 places are filled, 7 + 7. 15 of the 20 laws are also in the first list. The fits of the choice are in results/gpu_pilot/new_choice_fits.jsonl. They used other random seeds than arms 4 and 5, so some of the 14 may be found by those: chance, not progress.
 
 ## Pass limit
 - "Found" = the score of the answer is at least the truth's score - 1 nat.
