@@ -43,10 +43,10 @@ def sym(e, xs, th):  # every digit of the constants
 def one(m, b, s, B):
     t0 = time.time(); d = f"{NL}/{m}"; sys.path[0] = d; import sympy as sp, infer as I, bench_unified as U; assert I.__file__ == f"{d}/infer.py" and U.__file__ == f"{d}/bench_unified.py"; X, y = data(b, s); log, scans = [], []
     def peel(m_, st, *a, _g=I.peel, **k): log.append(dict(noise=m_.noise, left=round(m_.t_end - time.time(), 1), first=st, end=m_.t_end, starts=[], scan=0.)); return _g(m_, st, *a, **k)
-    def climb(P, st, *a, _g=I.Peel.climb, **k): t, L = time.time(), log[-1]; r = _g(P, st, *a, **k); L["starts"].append(("scan" if any(st is q for q in scans) else "first" if st is L["first"] else "other", round(L["end"] - t, 1), round(time.time() - t, 1), len(st.trees), sum(len(th) for _, th in st.items()), round(float(st.lp), 1), round(float(r.lp), 1))); return r
+    def climb(P, st, *a, _g=I.Peel.climb, **k): t, L = time.time(), log[-1]; mine = P.m.t_end - t; r = _g(P, st, *a, **k); L["starts"].append(("scan" if any(st is q for q in scans) else "first" if st is L["first"] else "other", round(L["end"] - t, 1), round(time.time() - t, 1), len(st.trees), sum(len(th) for _, th in st.items()), round(float(st.lp), 1), round(float(r.lp), 1), round(mine, 1))); return r
     def pursue(P, *a, _g=getattr(I.Peel, "pursue", None), **k): t = time.time(); r = _g(P, *a, **k); log[-1]["scan"] += time.time() - t; scans.append(r); return r
     I.peel, I.Peel.climb = peel, climb
-    if hasattr(I.Peel, "pursue"): I.Peel.pursue = pursue  # only watches: which start, seconds left when it began, seconds it took, roots, constants, score before and after
+    if hasattr(I.Peel, "pursue"): I.Peel.pursue = pursue  # only watches: which start, seconds left when it began, seconds it took, roots, constants, score before and after, seconds left in its own part
     t = time.time(); r = U.fit(X, y, "normal", budget=B, seed=0 if b == "vasst" else int(s), max_gb=GB)[1]; secs = time.time() - t; st, K, p = r["st"], len(r["st"].trees), X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", real=True, positive=bool(X.min() > 0) or None); it = iter(st.v[1 + K:])
     F = lambda v: sp.Float(float(v), 17); e = F(st.v[0]) + sum(F(c) * sym(q, xs, it) for c, q in zip(st.v[1:], st.trees)); e = sp.exp(e) if st.top else e
     q = np.broadcast_to(sp.lambdify(xs, e, "numpy")(*X.T), len(y)); mu = U.pred(st, X); assert np.allclose(q, mu, rtol=1e-6, atol=1e-6 * np.abs(mu).max()), "printed equation is not the model's"

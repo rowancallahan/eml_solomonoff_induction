@@ -22,6 +22,8 @@ A first look at 20 of these laws with the draft, 13 of them picked because the v
 **Rule of the choice, written before the run:** overruns (over 125 s) as failures.
 1. More right answers by at least 4 laws wins. 2. Else the lower mean squared error, if they differ by more than .005. 3. Else A (the two are equally long; A keeps time for the second chains).
 **No test is asked for if the chosen one** has fewer right answers than main-next's stored rows on the same laws (131 with overruns as failures, 138 without), by either reading: then I report that instead.
+**Also reported** (asked for by the auditor): a start cut by its part without a gain ends the rounds of that peel; the time then goes to the second chains. Fits that end with over 20% of the limit left after such a cut, and how many of them are wrong. This does not enter the choice; a repair would need a new development run.
+**The variant under test** is then written as a constant in diag/time_drive.py; until then the driver refuses the test.
 Everything seen on these laws is development: they were used three times now.
 
 ## Checks

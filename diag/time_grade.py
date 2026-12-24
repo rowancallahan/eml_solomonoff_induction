@@ -1,4 +1,4 @@
-"""Grades the time patch by notes/time_patch.md.   AUD, GL, NL as start_grade.py / time_drive.py; CHOSEN = tA | tB
+"""Grades the time patch by notes/time_patch.md.   AUD, GL, NL as start_grade.py / time_drive.py; the variant under test is the constant in time_drive.py
 python diag/time_grade.py dev OUT ROWS.jsonl.. (rule of the choice) | main OUT FULL.npz TRUTHS.json ROWS.. (the marks) | test
 Every answer is graded by its equation, whatever its time; "late = failure" (after 125 reference s: not right, error 1) is applied afterwards."""
 import os, sys, json, multiprocessing, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); ARG = [os.path.abspath(a) for a in sys.argv[2:]]
@@ -14,11 +14,14 @@ def grade(what, files, B):
     P = [r for r in Q if r["block"] != "fam400"]; off = [(r["block"], r["method"], r["seed"]) for r in P if r["status"] == "ok" and not R.reproduces(r | dict(method="ours"), B[r["block"], r["seed"]])]; assert not off, ("printed equation is not the fit", off)
     with multiprocessing.Pool(4) as p: return Q, p.map(S.law, [(r, B[r["block"], r["seed"]]) for r in P], chunksize=4) + p.map(S.fam, [r for r in Q if r["block"] == "fam400"], chunksize=4)
 def lates(G): print("\nlate answers:", {f"{b} {m}": sum(q["secs"] > LATE for q in G if (q["block"], q["arm"]) == (b, m)) for b, m in dict.fromkeys((q["block"], q["arm"]) for q in G)})
+def early(Q, G):  # fits that ended with over 20% of the limit left although a climb was cut by its part without a gain
+    right = {(q["arm"], q["seed"]): q["right"] for q in G}; cut = lambda r: sum(t[2] >= t[7] - .1 and t[7] > 0 and t[6] <= t[5] for p in r["peels"] for t in p["starts"])
+    for m in dict.fromkeys(r["method"] for r in Q): K = [r for r in Q if r["method"] == m and r["status"] == "ok"]; E = [r["seed"] for r in K if r["secs_raw"] < .8 * r["budget"] and cut(r)]; print(f"{m}: climbs cut without a gain {sum(map(cut, K))} in {sum(cut(r) > 0 for r in K)} fits; of these ended with over 20% of the limit left: {len(E)}, wrong {[s for s in E if not right[m, s]]}")
 def dev(out, *files):
     H = f"{HERE}/../data_start/n1800_full"; Q, G = grade("dev", files, bank(H + ".npz", H + "_truths.json", "n1800")); open(out, "w").write("".join(json.dumps(q, default=float) + "\n" for q in G)); lates(G); f = lambda G, m, k: np.array([float(q[k]) for q in G if q["arm"] == m])
     for name, X in (("late = failure", late(G)), ("equation alone", G)): print(f"\n## {name}"); S.compare(X, "n1800", "tB", "tA")
     L = late(G); r = {m: f(L, m, "right").sum() for m in ("tA", "tB")}; e = {m: f(L, m, "mse_in").mean() for m in r}; a, b = r["tA"], r["tB"]; c = "tA" if a - b >= 4 else "tB" if b - a >= 4 else min(e, key=e.get) if abs(e["tA"] - e["tB"]) > .005 else "tA"
-    ok = r[c] >= 131 and f(G, c, "right").sum() >= 138; print(f"\nright {r}, error {e}\nCHOSEN {c}; right {r[c]:.0f} (main-next 131), by the equation {f(G, c, 'right').sum():.0f} (138): {'the test can be asked for' if ok else 'NO TEST IS ASKED FOR'}"); S.starts(Q); S.scan_cost(Q); return c, ok
+    ok = r[c] >= 131 and f(G, c, "right").sum() >= 138; print(f"\nright {r}, error {e}\nCHOSEN {c}; right {r[c]:.0f} (main-next 131), by the equation {f(G, c, 'right').sum():.0f} (138): {'the test can be asked for' if ok else 'NO TEST IS ASKED FOR'}"); early(Q, G); S.starts(Q); S.scan_cost(Q); return c, ok
 def marks(G):
     L, M = late(G), {}; pt = lambda z: f"80% [{100 * lo(z):+.1f}, {100 * hi(z):+.1f}] points"; er = lambda z: f"80% [{lo(z):+.4f}, {hi(z):+.4f}]"
     def safe(k, Q, b, o): r, e, *_ = S.compare(Q, b, "patch", o); M[k + ", right"] = S.read(lo(r) > -.03, hi(r) <= -.03), pt(r); M[k + ", error"] = S.read(hi(e) < .01, lo(e) >= .01), er(e); return r, e
