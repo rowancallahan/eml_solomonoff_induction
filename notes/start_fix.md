@@ -6,6 +6,7 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 - The scan is still **computed** first, before the pilots, so that nothing else changes; only its improvement comes last. At 1,800 rows computing it took 36 s of 200.
 - One start more is improved, so fits get slower where time is left. Where time is short the scan's sum may get none: then the gain of the scan is lost there. The table of starts shows both.
 - Left alone: the starts have no share of the time. How often the first start alone uses the limit is counted.
+- **Not cured by this repair:** computing the scan comes before every start. In the dry run (VaSST sim1, 1,800 rows, 20 s limit) it took 6 - 15 s, and in the new versions often no start was begun in time. With y > 0 there are two noise models, so each has about 55 s at the limit of 120. Counted apart: "no start begun in time".
 - Seen before the test, on the set of the diagnosis only (FCE/0.0/2): law at 48 s of 200.
 
 ## Data, all open (diag/start_data.py, data_start/)

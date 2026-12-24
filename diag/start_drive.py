@@ -47,7 +47,7 @@ def one(m, b, s, B):
     t = time.time(); r = U.fit(X, y, "normal", budget=B, seed=0 if b == "vasst" else int(s), max_gb=GB)[1]; secs = time.time() - t; st, K, p = r["st"], len(r["st"].trees), X.shape[1]; xs = sp.symbols(f"x1:{p + 1}", real=True, positive=bool(X.min() > 0) or None); it = iter(st.v[1 + K:])
     F = lambda v: sp.Float(float(v), 17); e = F(st.v[0]) + sum(F(c) * sym(q, xs, it) for c, q in zip(st.v[1:], st.trees)); e = sp.exp(e) if st.top else e
     q = np.broadcast_to(sp.lambdify(xs, e, "numpy")(*X.T), len(y)); mu = U.pred(st, X); assert np.allclose(q, mu, rtol=1e-6, atol=1e-6 * np.abs(mu).max()), "printed equation is not the model's"
-    print("ROW " + json.dumps(dict(secs_raw=secs, secs_start=t - t0, expr=str(e), mse_train=float(np.mean((mu - y) ** 2)), lp=float(st.lp), noise=r["noise"], n_scored=r["n_scored"], peels=[dict(noise=L["noise"], left=L["left"], scan=round(L["scan"], 1), n=len(L["starts"]), starts=L["starts"][:12], first_alone=bool(L["starts"]) and L["starts"][0][2] >= L["starts"][0][1]) for L in log])))
+    print("ROW " + json.dumps(dict(secs_raw=secs, secs_start=t - t0, expr=str(e), mse_train=float(np.mean((mu - y) ** 2)), lp=float(st.lp), noise=r["noise"], n_scored=r["n_scored"], peels=[dict(noise=L["noise"], left=L["left"], scan=round(L["scan"], 1), n=len(L["starts"]), starts=L["starts"][:12], none_begun=not L["starts"] or L["starts"][0][1] <= 0, first_alone=bool(L["starts"]) and 0 < L["starts"][0][1] <= L["starts"][0][2]) for L in log])))
 def tree_rss(pid):  # GB of the process and its descendants
     P = {a: (b, c) for a, b, c in (map(int, l.split()) for l in sh("ps", "-eo", "pid=,ppid=,rss=").decode().splitlines())}; T, n = {pid}, 0
     while len(T) > n: n = len(T); T |= {a for a, (b, _) in P.items() if b in T}
