@@ -101,6 +101,21 @@ Run by the coordinating session on a rented account whose access ended the same 
 - **Free first look, development only, no claim:** arm 2 for 600 s on one CPU core on the same 20 pilot laws (3.3 core hours). If it also finds most of the 6, the gain is the idea and not the GPU, and step (b) can probably be dropped.
 - Equal wall time is not equal cost: a GPU machine costs more than one core. If the GPU helps, the same money on more CPU cores (arm 6 on 4 or 8 cores) belongs beside it.
 
+## First look: arm 2 on one CPU core (reported by the coordinating session, 24 December 11:01 UTC; development only)
+Same 20 laws, 600 s, --batch 50000, three fits side by side: found 6 (GPU 10, arm 5 6). New against arm 5: 850,034 and 850,165; the GPU has these two and four more. Median 32,300 forests a second against 1,329,000 on the L4, 41 times fewer. Together with arm 5: 8 with the CPU screen, 12 with the GPU.
+**So mostly the number of trees counts, less the idea.** This changes the plan above:
+
+- **Expected gain, rough** (new laws among the 14 misses, times the 35% our search misses): CPU screen of 600 s 2/14 x 35 = 5 points; of 150 s less, perhaps 2 - 3; GPU up to 6/14 x 35 = 15 points for 600 s. 150 s on the L4 draw about 200 million forests, on one core 5 million. The time taken from our own search is not subtracted.
+- **Chance that the proposed mark is met** (80% interval above 0 and estimate at least 3 points; in brackets: interval above 0 only), by the true shares of laws only the one or only the other has right:
+| only with screen | only without | 100 laws | 200 | 400 |
+|---|---|---|---|---|
+| 3% | 1% | 23% (45%) | 20% (58%) | 16% (81%) |
+| 5% | 1% | 54% (69%) | 63% (90%) | 78% (98%) |
+| 10% | 2% | 87% (88%) | 98% (99%) | 100% |
+| 15% | 2% | 99% (99%) | 100% | 100% |
+- **A gain of 2 points from a CPU screen can't meet the mark at any size** (it is below the 3 points we ask for), and to show that it is above 0 takes about 400 laws. So the CPU-only step (a) is not worth its 50 core hours as planned.
+- **Changed proposal:** (1) first make the screen cheaper on one core, on open laws, prior unchanged: how many of the drawn forests are repeats, and what scoring each only once saves. (2) If one core then reaches about ten times as many forests, the plan above as it stands. (3) If not, test arm 6g against arm 5 directly on 100 laws: an expected gain near 10 points is seen there with about 87%; the CPU screen (arm 6) then runs beside it as a description without a mark.
+
 # History: the first version, for a331ec8 (23 December). Its arm 4 rows stay as information
 One file, diag/gpu_pilot.py, the same on CPU and CUDA. Written and tested on CPU only; no GPU run yet. **The rules and the pass limit below were committed before any GPU run.**
 
