@@ -80,3 +80,40 @@ The host factor is measured with two jobs at once, as the fits run (before: four
 
 ## Deviation (24 December, written before any row of it was seen here)
 The vasst block runs before main is graded, because access to the rented machines ends: 45 parts instead of 10, one machine with 4 CPUs and 8 GB per part, Python 3.12 instead of 3.13, driver and code unchanged. It stays a report without a mark, and is opened only after the grading of main. With 8 GB for two fits side by side a fit can fail for memory; the driver records that.
+
+## Result (24 December, 11:48 UTC): NOT PASSED, the cure is not shown
+Graded once, all 1,800 rows, every fit completed (commit e8b28bae; report.txt, graded.jsonl, rows.tar.gz in results/start_fix/). Not yet recounted by the auditor. Parts 2, 3, 9, 10, 11, 15, 27, 30, 31 came from other hosts than planned, moved for speed or drift, unread.
+
+| 1,800 rows, 200 laws | a331ec8 | main-next | repaired |
+|---|---|---|---|
+| right | 130 | 131 | 131 |
+| squared error | .0519 | .0536 | .0240 |
+| over the time limit, counted as failures | 6 | 8 | 2 |
+| overlong | 24 | 24 | 27 |
+
+| mark | found | outcome |
+|---|---|---|
+| 1a right, against a331ec8 | +0.5 points [-2.4, +3.4] | met |
+| 1b error, against a331ec8 | -.027 [-.044, -.013] | met |
+| **2 cure** | **5 of 13 lost laws right again (7 needed), 0 more in all** | **not shown** |
+| 3a - 3d, sin / cos, 300 rows | 126 -> 127 right; error the same; time +5% | met |
+| 4a - 4e, 400 family sets | 288 -> 289 right; no limit near | met |
+
+### What is behind it (diag/start_side.py; description, changes no mark)
+**The two good-looking numbers are overruns, not better equations.** An answer after 125 reference seconds counts as a failure with error 1. All 5 "cured" laws are such overruns of main-next; the repair found the same score and was in time. Judged by the equation, whatever the time:
+
+| | a331ec8 | main-next | repaired |
+|---|---|---|---|
+| right | 133 | **138** | 131 |
+| squared error | .0220 | .0136 | .0141 |
+
+- **So judged, the repair is worse than main-next: 7 laws only main-next has right, none only the repair (-3.3 points [-5.3, -1.8]), and it wins back 0 of the 8 laws main-next loses.** Reason seen in the starts: with the scan's sum last, it was never begun in time in 106 of 321 searches (8 in main-next).
+- The diagnosis on the Lorentz set was right for that set, but not the general cause. On these laws main-next has no net loss against a331ec8 at 1,800 rows.
+- Of the 8 laws main-next really loses, 5 spend 30 - 75% of the limit on **computing** the scan. On the 40 laws where that takes over a quarter of the limit: right 34 / 30 / 29 (a331ec8 / main-next / repaired); on the other 160: 99 / 108 / 102.
+- Overruns: 5% of the fits use more than 1.08 to 1.12 times their limit, at most 1.31 times.
+- These counts were made after the result and chosen by looking at it. They say what to test next, not more.
+
+### Consequence, my proposal
+1. **Don't adopt start_fix.patch.** By the rule it has not passed, and the side analysis speaks against it.
+2. Next patch, on main-next, as one step about time: a limit for computing the scan; the time limit also in the steps without a check (adopting the states found); a share of the time per start. Each needs a number: chosen on open laws, then tested on laws nobody has fitted, with 1,800 rows.
+3. Count overruns apart from wrong equations in later tests.
