@@ -140,3 +140,6 @@ Marks accepted with five additions (claim if only late answers get fewer; readin
 1. Crash if the deadline passes while the search is being set up (a start that was never scored). main-next does not have it.
 2. A scan cut after its part of the time is remembered as finished and never taken up again. In the last test the scan took more than that part in 55 of 200 fits.
 The patch is to be repaired and the choice between its variants run again before the test.
+
+### Repaired draft (search-additive e15b757d): confirmed for the development runs, 24 December
+Both defects are gone (audit/time_check.py passes on A 83c87a549987 and B d7e04f0f7230; a cut scan taken up again reaches the full score). Diff against main-next and the grader read. A climb cut without gain ends the rounds of that peel: left as it is; on 6 open laws at 1,800 rows every fit still used its whole limit, A and B with equal scores. To be counted in the development rows. For the freeze the chosen variant becomes a constant, not an environment variable. The closed laws stay closed until the frozen commit is read.
