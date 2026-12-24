@@ -134,3 +134,5 @@ worse by > .02: [('18ProductivityPrediction', -0.108, 'n 958', '5 of 5 at the li
 max secs / host factor 129.7752808988764 n range 32.0 1200.0
 
 The middle group is worse (80% interval below 0, 95% holds 0), the larger group is not; 12 sets, chosen after the fact. 6 of the 8 sets that lose .02 or more have 4 or 5 folds at the limit, but so do many sets that gain. This fits a time problem, it does not show the sine step as the cause.
+
+**Limit, known defect.** The sine step of the version run here (main_next.patch) can use up the search time on many rows; search-additive (083ecdea) and the auditor report that it costs laws at 1,800 rows. These sets have at most 1,200 training rows, so this result does not show that cost, and it is a result of the unrepaired version.
