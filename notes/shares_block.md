@@ -15,3 +15,11 @@ The numbers of dense6.patch are estimated on 300 sets (810,000-810,199, 840,000-
 Leads above 0, 30 and 50 are reported without a mark. Also described: error of the winner against the equation, by kind of set.
 
 **Grading:** `audit/shares_grade.py`, once, by the auditor, only with all 600 rows; every lead is computed again with own code. Tested before on open rows: passes where the numbers are right, fails when they are raised by .12.
+
+## Entered 24 December, 08:32 UTC, before any row was read by anybody
+The coordinating session runs the block now on a machine of the owner (fluid.sh), because that account is open for a short time only. Differences from the text above:
+1. **Code:** a331ec8 + main_next.patch (synthesis 2795a7f) + start_fix.patch (search-additive 2ab0893, 313b22381d6a5906) + dense6.patch (9393cd4e0de4bc4c). infer.py + model.py + bench_unified.py: 2cc6e707095eb2d7, built again by the auditor from the four commits, the same hash; in the search only the one line of the repair differs from main-next. Printed shares under test: .84 / .90 / .92 above 5 / 10 / 20 nats.
+2. **The repair has no verdict yet.** If the version finally adopted has another infer.py or model.py, the rows are deleted UNREAD and the block is run again with that version. That decision may not depend on these rows.
+3. **Parts** K/38 of each scale instead of K/2; together they are the 300 sets once each. Every part has its own host factor, 3 fits side by side.
+4. The two constants were read by the auditor after the start, not before it as written. No consequence: they agree.
+shares_fit.py (9929d3f51f9e0f5b), the generators (0a6539901c34274e), rule, mark, grader and what follows from them are unchanged. The rows are graded once, by the auditor, after the verdict on the repair.
