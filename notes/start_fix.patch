@@ -1,0 +1,11 @@
+--- a/infer.py
++++ b/infer.py
+@@ -536,7 +536,7 @@
+             if time.time() > m.t_end or not vs: continue
+             P = Peel(m, vs, extra=extra); P.tab = tab
+             S = [new]  # every pilot's answer is improved, not only the best of them: the way to the truth can start at the second best
+-            if vs not in done: done.add(vs); S = [max(new, P.pursue(), key=lambda x: x.lp)] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))]
++            if vs not in done: done.add(vs); w = P.pursue(); S = [new] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))] + [w]  # the sine scan's sum last: with many constants it is slow to improve
+             new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
+         if new.lp <= st.lp + 1e-6: break
+         st = new
