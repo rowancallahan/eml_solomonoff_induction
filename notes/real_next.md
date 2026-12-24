@@ -118,3 +118,19 @@
 | PySR | 15 |
 
 largest losses and gains of the new equation, squared: [('18ProductivityPrediction', -0.108), ('CSM', -0.07), ('colleges_usnews', -0.059), ('ctr23_california_housing', -0.041), ('1000-Cameras-Dataset', -0.036), ('pmlb_1027_ESL', 0.153), ('SAT11-HAND-runtime-regression', 0.161), ('Lisbon-House-Prices', 0.174), ('ames_housing', 0.225), ('SGEMM_GPU_kernel_performance', 0.244)]
+
+# Cut by training rows (asked for after the result; descriptive, no new fit; real_next_cut.py)
+
+"At the limit": more than 108 of the 120 reference seconds. Rows are capped at 1,200, so "above 1,000" says nothing about really large sets.
+
+check, all: 0.0165
+
+| training rows | sets | old | new | fits at the limit | sets better / worse by > .02 | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 to 500 | 49 | 0.534 | 0.514 | 57 of 245 | 12 / 1 | +0.019 | +0.009 to +0.034 | +0.012 to +0.028 | 0.95 | ahead by the amount |
+| 500 to 1000 | 12 | 0.563 | 0.579 | 32 of 60 | 1 / 5 | -0.016 | -0.039 to +0.001 | -0.030 to -0.004 | 0.00 | BEHIND |
+| above 1000, at most 1200 | 42 | 0.559 | 0.537 | 160 of 210 | 10 / 2 | +0.021 | +0.008 to +0.042 | +0.012 to +0.034 | 0.95 | ahead by the amount |
+worse by > .02: [('18ProductivityPrediction', -0.108, 'n 958', '5 of 5 at the limit'), ('CSM', -0.07, 'n 150', '0 of 5 at the limit'), ('colleges_usnews', -0.059, 'n 622', '4 of 5 at the limit'), ('ctr23_california_housing', -0.041, 'n 1200', '5 of 5 at the limit'), ('1000-Cameras-Dataset', -0.036, 'n 829', '4 of 5 at the limit'), ('socmob', -0.026, 'n 925', '5 of 5 at the limit'), ('visualizing_soil', -0.024, 'n 1200', '5 of 5 at the limit'), ('pmlb_1028_SWD', -0.02, 'n 800', '0 of 5 at the limit')]
+max secs / host factor 129.7752808988764 n range 32.0 1200.0
+
+The middle group is worse (80% interval below 0, 95% holds 0), the larger group is not; 12 sets, chosen after the fact. 6 of the 8 sets that lose .02 or more have 4 or 5 folds at the limit, but so do many sets that gain. This fits a time problem, it does not show the sine step as the cause.
