@@ -77,7 +77,7 @@ Right / main / close. "Our time" = draws until our seconds are used. Its picks: 
 |---|---|---|---|
 | paper raw, 90 | 78 / 83 / 83 | 2 / 9 / 11, 2 / 2 / 3 | 9 / 20 / 24, 5 / 21 / 27 |
 | paper grouped, 60 | 60 / 60 / 54 | 0 / 8 / 7, 0 / 5 / 5 | 0 / 31 / 34, 0 / 31 / 35 |
-- **"Right" is nearly 0 on grouped by its form** (first written "0 by construction", which was wrong: the trained arm later got 1 of 60, where its extra trees repeat or combine): it always returns an intercept and three trees, these laws have one or two terms. `main` is the fair count.
+- **"Right" is nearly 0 on grouped by its form** (first written "0 by construction", which was wrong: the trained arm later got 1 of 60, a noiseless set where the extra trees have weights near 1e-7 and the grader ignores them): it always returns an intercept and three trees, these laws have one or two terms. `main` is the fair count.
 - **Its repository's score** (lmpse) is above the exact maximum in 32 of 90 (raw, 5,000 draws), all of them on sim1, sim2 and CL; on sim1 and sim2 in 30 of 30. More draws make that pick worse where it happens (CL, FCE).
 - **Our weak spot:** CPE raw 7 of 15 right (main 12); it has 0 there in every arm. sim1 at our time: main 10 against our 11, close 13 against 14, so nearly level.
 - **Noise-level caveat:** its better pick on `close` is rmse, chosen by training error only.
