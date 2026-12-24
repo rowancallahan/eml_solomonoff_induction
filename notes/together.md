@@ -46,3 +46,20 @@ Runs: `patches/log_half.sh`, 300 sets, y -> exp(y), default version a331ec8 + ma
 - These sets make the numbers, so they cannot also confirm them. Confirmation needs a fresh block.
 - **Half 1 of the log scale was started twice** (24 December, before any row was read): host log-2 was too slow (factor 4.33, 69 of 150 rows in two hours). Host log-1 fits half 1 again from the start and only that file counts; the partial rows of log-2 are not used.
 - After the auditor's reading: dense6.patch prints shares and counts only at the default w AND equal prior odds, otherwise "A short law may still be true."; they are called estimated, not checked.
+
+# New shares, result (24 December; rows of log-1 at 14f7c893 and 5dca1fab, graded once by shares_report.py)
+
+| lead above, nats | normal: dense of 100, sparse of 200 | share | ln y: dense of 100, sparse of 200 | share | printed now | printed before |
+|---|---|---|---|---|---|---|
+| 0 | 70, 36 | .795 | 72, 39 | .787 | .79 | .71 |
+| 5 | 53, 16 | .869 | 54, 20 | .844 | .84 | .78 |
+| 10 | 44, 9 | .907 | 45, 10 | .900 | .90 | .82 |
+| 20 | 31, 3 | .954 | 33, 6 | .917 | .92 | .85 |
+| 30 | 25, 0 | 1.000 | 26, 4 | .929 | .93 | .90 |
+| 50 | 15, 0 | (1.000) | 17, 2 | .944, 19 sets: takes .929 | .93 | .90 |
+
+- The ln y scale sets every number. Sets with a short law where the line leads: 36 (normal), 39 (ln y) of 200.
+- Error of the equation -> of the winner on ln y: short law .174 -> .158, many small effects .600 -> .386.
+- patches/dense6.patch = dense5.patch with these numbers and the condition for printing them; model.py, infer.py, icept.py and graph_eml.py have the same hashes as before. It applies on a331ec8 + main_next.patch; check_dense4.py on it: still running at this commit.
+- **The numbers are made on these sets, not confirmed on fresh ones.** Above 30 nats they rest on 30 sets.
+- Half 1 on log-1 was made in three parts, two of them ended by a worker killed for memory; all 150 seeds are there once, host factors 1.971, 1.401, 1.569.
