@@ -1,0 +1,63 @@
+
+n1800: fix against old, 200 sets
+right 130 -> 131, only fix 11, only old 10, change in points +0.5 [-2.4, +3.4] (80%)
+error 0.0519 -> 0.0240, rise -0.0269 [-0.0439, -0.0134] | overlong 24 -> 27 | failed 6 -> 2 | median s 110.7 -> 110.9
+
+n1800: next against old, 200 sets
+right 130 -> 131, only next 14, only old 13, change in points +0.5 [-2.8, +3.8] (80%)
+error 0.0519 -> 0.0536, rise +0.0013 [-0.0181, +0.0219] | overlong 24 -> 24 | failed 6 -> 8 | median s 110.7 -> 110.9
+
+n1800: fix against next, 200 sets
+right 131 -> 131, only fix 7, only next 7, change in points +0.0 [-2.4, +2.4] (80%)
+error 0.0536 -> 0.0240, rise -0.0287 [-0.0498, -0.0107] | overlong 24 -> 27 | failed 8 -> 2 | median s 110.9 -> 110.9
+
+sin200: fix against next, 200 sets
+right 126 -> 127, only fix 1, only next 0, change in points +0.4 [-0.2, +1.4] (80%)
+error 0.0208 -> 0.0208, rise +0.0001 [+0.0000, +0.0002] | overlong 5 -> 5 | failed 0 -> 0 | median s 56.8 -> 59.3
+
+fam400: fix against next, 400 sets
+right 288 -> 289, only fix 1, only next 0, change in points +0.2 [-0.1, +0.7] (80%)
+error 0.1658 -> 0.1633, rise -0.0018 [-0.0057, -0.0003] | overlong 0 -> 0 | failed 1 -> 0 | median s 10.2 -> 10.3
+
+MARK 1a right answers against a331ec8, 1,800 rows: lower end above -3 points: MET   80% [-2.4, +3.4] points
+MARK 1b squared error against a331ec8: upper end of the rise below .01: MET   80% [-0.0439, -0.0134]
+MARK 2 where main-next loses: at least half right again, and more right answers in all: NOT SHOWN   5 of 13 right again, +0 in all
+MARK 3a sin / cos at 300 rows: at most 3 right answers fewer: MET   +1
+MARK 3b ... lower end above -3 points: MET   80% [-0.2, +1.4] points
+MARK 3c ... upper end of the rise in error below .01: MET   80% [+0.0000, +0.0002]
+MARK 3d ... median time at most +10%: MET   ratio 1.05, 80% [1.01, 1.13]
+MARK 4a family right terms: lower end above -3 points: MET   80% [-0.001, +0.007]
+MARK 4b hidden small terms: at most 3 of 100 fewer: MET   80% [+0.001, +0.028]
+MARK 4c false symbolic terms: at most 3 more per 100 sets: MET   80% [+0.000, +0.000]
+MARK 4d median time: at most 10 s more: MET   80% [-0.395, +0.350]
+MARK 4e squared error: upper end of the rise below .01: MET   80% [-0.006, -0.000]
+-> NOT PASSED: THE CURE IS NOT SHOWN
+
+| block | version | fits | no start begun in time | first start alone used the limit | median s of computing the scan | scan's sum among the starts | ... never begun in time | median s of the scan's sum | median s of all starts before it |
+|---|---|---|---|---|---|---|---|---|---|
+| n1800 | old | 321 | 4 | 28 | 0.0 | 0 | 0 | 0.0 | 0.0 |
+| n1800 | next | 321 | 9 | 73 | 7.5 | 304 | 8 | 14.3 | 0.0 |
+| n1800 | fix | 321 | 12 | 30 | 7.6 | 321 | 106 | 3.2 | 24.9 |
+| sin200 | next | 311 | 0 | 1 | 0.8 | 309 | 0 | 2.6 | 0.0 |
+| sin200 | fix | 311 | 0 | 2 | 0.8 | 311 | 17 | 2.0 | 7.4 |
+| fam400 | next | 419 | 0 | 0 | 5.6 | 394 | 0 | 0.0 | 0.0 |
+| fam400 | fix | 419 | 0 | 0 | 5.4 | 419 | 1 | 0.0 | 0.0 |
+
+| rows N | inputs | version | fits | median s | 90% | largest | median share of the limit | 90% | largest | over half of the limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| up to 100 | 5-12 | fix | 7 | 4.3 | 7.4 | 8.6 | 3% | 4% | 4% | 0 |
+| up to 100 | 5-12 | next | 7 | 4.3 | 7.9 | 9.3 | 2% | 5% | 5% | 0 |
+| up to 100 | > 12 | fix | 98 | 3.0 | 6.1 | 13.7 | 2% | 4% | 8% | 0 |
+| up to 100 | > 12 | next | 98 | 3.1 | 6.8 | 11.2 | 2% | 4% | 6% | 0 |
+| up to 300 | 1-4 | fix | 200 | 1.4 | 6.4 | 20.2 | 1% | 3% | 12% | 0 |
+| up to 300 | 1-4 | next | 200 | 1.3 | 6.6 | 28.1 | 1% | 4% | 11% | 0 |
+| up to 300 | 5-12 | fix | 9 | 6.5 | 8.5 | 9.1 | 4% | 5% | 5% | 0 |
+| up to 300 | 5-12 | next | 9 | 6.3 | 8.4 | 9.0 | 3% | 5% | 5% | 0 |
+| up to 300 | > 12 | fix | 189 | 5.8 | 11.8 | 29.3 | 3% | 7% | 19% | 0 |
+| up to 300 | > 12 | next | 189 | 5.8 | 11.8 | 35.2 | 3% | 7% | 25% | 0 |
+| up to 1,000 | 5-12 | fix | 4 | 5.3 | 6.8 | 7.3 | 3% | 4% | 4% | 0 |
+| up to 1,000 | 5-12 | next | 4 | 5.3 | 11.0 | 13.4 | 3% | 6% | 7% | 0 |
+| up to 1,000 | > 12 | fix | 93 | 8.7 | 21.0 | 36.0 | 5% | 10% | 26% | 0 |
+| up to 1,000 | > 12 | next | 93 | 8.8 | 21.2 | 40.9 | 5% | 11% | 29% | 0 |
+| 1,800 and more | 1-4 | fix | 200 | 11.3 | 67.3 | 166.3 | 6% | 36% | 83% | 11 |
+| 1,800 and more | 1-4 | next | 200 | 11.5 | 65.7 | 172.6 | 7% | 37% | 80% | 11 |
