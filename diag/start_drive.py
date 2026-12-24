@@ -30,6 +30,8 @@ def setup():
     assert all(fsha(f"{HERE}/data_start/{b}.npz") == J["file"][b] for b in ("n1800", "sin200", "vasst", "dry"))
 def data(b, s):
     if b == "fam400": sys.path.append(f"{NL}/aud"); import family as F; q = F.draw(int(s)); X, y = q["X"], q["y"]
+    elif b in ("time1800", "time300"):  # the closed laws of the time patch: whole, or their first 300 rows
+        Z = np.load(f"{NL}/time200.npz"); X, y = Z[f"{s}_X"], Z[f"{s}_y"]; assert len(y) == 1800 and hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in (X, y))).hexdigest() == json.load(open(f"{NL}/time200_sha256.json"))["sets"][str(s)]; n = int(b[4:]); return X[:n], y[:n]
     else: Z = np.load(f"{HERE}/data_start/{b}.npz"); X, y = Z[f"{s}_X"], Z[f"{s}_y"]
     assert hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in (X, y))).hexdigest() == J["sets"][b][str(s)]; return X, y
 def sym(e, xs, th):  # every digit of the constants
