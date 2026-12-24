@@ -128,7 +128,13 @@ Over the sets: a cause is THE cause if it holds in at least two thirds of the re
 | set | old | half | own | true law ahead at w = 1/2 | cause by the rule |
 |---|---|---|---|---|---|
 | CL/0.2/1, 3, 4 | right | wrong | right | -2.1, -1.4, -3.0 | prior |
-| FCE/0.0/2, 0.1/2, 0.2/3 | right | wrong | wrong | 407, 103, 1,268 | new search |
-| CPE/0.0/2 | right | wrong | wrong | 21 | new search |
+| FCE/0.0/2, 0.1/2, 0.2/3 | right | wrong | wrong | 118, 166, 218 (corrected, see below) | new search |
+| CPE/0.0/2 | right | wrong | wrong | 21? | new search |
 - `own` returns (nearly) the same wrong equation as `half` on those four, so the share is not involved. This agrees with search-additive's trace (083ecdea: the sine scan replaces the chains' state as first start of the climb and uses up the time). Repeats at 600 s not run yet.
 - **Noise of the three CL losses against the law's own spread (sd): 218%, 243%, 237%** (noise .2, law .092, .082, .084); the true law itself explains 18%, 12% and 17% of the variance. So the prior decides there because the data hardly do.
+
+### Three arms, synthesis's host, Lorentz force, 15 sets (its 9ed7e370; results/vasst_cause_fce.txt)
+Right: old 15, half 5, own 4. **All 10 repeated losses fall under "new search"**: own is wrong too, and the true law is ahead at w = 1/2 by 90 to 647. The share changes one set (0.1/3: half right, own wrong). half minus old -61.5 points, 80% [-76.8, -43.4]; the sceptical prior (made for small changes) leaves it at -4.9, open: it does not fit a loss of this size, both are given as committed.
+- Three arms at the same moment, but a slow, uneven host (factor 1.36 to 1.96): not pooled with the second host. All 45 fits reached the limit.
+- **Correction:** the margins first given for the second host (407, 103, 1,268) were too large. Scoring a graph again starts its constants at fixed points and misses the optimum of long equations; the fit's own value is used now, "?" where a row lacks it. No cause changes. The four sets that rested on an estimate (0.0/3, 0.1/2, 0.1/4, 0.2/1) are now settled by fits: ahead by 129, 166, 90 and 101.
+- CPE/0.2/3 on the second host: half is right, so that loss is "not repeated" there.

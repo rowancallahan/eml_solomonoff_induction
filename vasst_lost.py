@@ -4,7 +4,7 @@ import os, sys, json, subprocess; os.environ["OPENBLAS_NUM_THREADS"] = os.enviro
 ARMS = dict(old=("OLD", None), half=("NEW", None), own=("NEW", "W0"))
 def one(arm, k):
     import vasst_data as V; c, w = ARMS[arm]; c = os.path.abspath(os.environ[c]); sys.path[:0] = [c]; import infer, model, bench_unified as U, decide as E; assert infer.__file__.startswith(c + "/"); D = V.draw("paper", k)
-    r = U.fit(D["X"], D["y"], "normal", budget=200., seed=0, max_gb=8, **(dict(w=getattr(model, w)) if w else {}))[1]; st = r["st"]; return dict(key=k, arm=arm, secs=round(r["secs"], 1), noise=r["noise"], top=st.top, trees=repr(st.trees), n_scored=r["n_scored"], expr=E.eq(st, D["X"].shape[1], D["X"]))
+    r = U.fit(D["X"], D["y"], "normal", budget=200., seed=0, max_gb=8, **(dict(w=getattr(model, w)) if w else {}))[1]; st = r["st"]; return dict(key=k, arm=arm, secs=round(r["secs"], 1), noise=r["noise"], top=st.top, trees=repr(st.trees), n_scored=r["n_scored"], lp=float(st.lp), expr=E.eq(st, D["X"].shape[1], D["X"]))
 def score(k, rows):
     import ast, vasst_data as V; sys.path[:0] = [os.environ["NEW"]]; import model as M; D = V.draw("paper", k); return [r | {f"lp_{n}": float(M.Model(D["X"], D["y"], r["noise"], w).score(r["top"], ast.literal_eval(r["trees"])).lp) for n, w in (("half", M.SHARE), ("own", M.W0))} | {"right": bool(V.grade("paper", k, r["expr"])["right"])} for r in rows]
 if __name__ == "__main__":
