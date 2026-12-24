@@ -54,6 +54,7 @@ CODE=.. GAUDIT=.. python diag/gpu_pilot.py report gpu_rows.jsonl results/gpu_pil
 - `check` on CPU: evidence equal to Model.score within .001 nats on 1,950 forests, prior equal on 1,948 (the other two hold a repeated subtree, which is cheaper); 858 hardened soft trees have the values of the tensor code.
 - diag/gpu_traps.py: every tensor of arms 1 and 2 names its device; float32 throughout; loss and evidence run on fake CUDA tensors, which raise on mixed devices; peak memory of a full batch 3.4 GB (arm 2) and 1.4 GB (arm 1), measured on CPU.
 - The installed torch 2.16.0 (CUDA 13.2) holds code for the A100 (sm_80).
+- Pieces: `0 20`, `1,2 20` and a killed and repeated `3 20 2`, on CPU at 20 s, from the packed file (the venv was one made before); `join` refuses missing laws, double laws and two GPU models, and accepts a complete set (filled up with made-up rows).
 - Rehearsal from an empty folder: clone, pack, unpack, new venv, all arms at 20 s on 2 laws; a fit killed in the middle and resumed; time limit; no GPU -> stops at once.
 
 ## Found by these tests and repaired
