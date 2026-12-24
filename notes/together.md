@@ -8,3 +8,31 @@ Nothing here adopts anything. Development sets only: 810,000-810,199 (a short la
 3. Described, no mark: how often the winner changes, how often the equation changes, error against the truth of the equation and of the winner, both blocks apart, with the posterior of the improvement. The same fits at w = .115 on another host (results/dense3/log0-runner-7.jsonl) show how much changes by the clock alone.
 
 Report: `python together_report.py`, once, when all 600 rows are there.
+
+# Results (600 fits, all finished; graded once)
+
+1. **Patches apply; check passed at w = .115**, largest difference to the combined candidate 0.0 (I had expected rounding).
+2. **MARK NOT MET, at all three leads.** With w = 1/2 the sentence is true more often than printed: the printed shares are too low, on the safe side, but wrong.
+3. The winner changes in 22 of 300 sets, always from "many small effects" to the equation, 16 of them where a short law is the truth.
+
+| lead above, nats | printed | w = 1/2: dense / sparse sets | share true [80%] | mark | w = .115 here | share true [80%] | difference [80%] |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.71 | 70 / 36 | 0.80 [0.76, 0.83] |  | 76 / 52 | 0.75 [0.71, 0.78] | 0.05 [0.03, 0.07] |
+| 5 | 0.78 | 53 / 16 | 0.87 [0.83, 0.91] | NOT MET | 58 / 29 | 0.80 [0.76, 0.84] | 0.07 [0.04, 0.10] |
+| 10 | 0.82 | 44 / 9 | 0.91 [0.87, 0.94] | NOT MET | 49 / 17 | 0.85 [0.81, 0.89] | 0.06 [0.03, 0.08] |
+| 20 | 0.85 | 31 / 3 | 0.95 [0.92, 0.98] | NOT MET | 40 / 10 | 0.89 [0.85, 0.93] | 0.06 [0.03, 0.10] |
+| 30 | 0.90 | 25 / 0 | 1.00 [1.00, 1.00] |  | 29 / 4 | 0.94 [0.89, 0.97] | 0.06 [0.03, 0.11] |
+| 50 | 0.90 | 15 / 0 | 1.00 [1.00, 1.00] |  | 21 / 2 | 0.95 [0.91, 0.99] | 0.05 [0.01, 0.09] |
+
+| error against the truth, w = .115 -> 1/2 | short law (200) | many small effects (100) |
+|---|---|---|
+| equation | .177 -> .150, gain +.027 (95% +.017 to +.041) | .597 -> .567, gain +.030 (+.020 to +.043) |
+| the winner | .159 -> .144, gain +.014 (+.007 to +.025) | .386 -> .382, gain +.004 (-.003 to +.012) |
+| equation better / worse by > .01, sets | 41 / 4 | 33 / 0 |
+| equation differs, sets | 59 | 41 |
+
+- **The same fits at w = .115 on another host give the same errors in all 300 sets** (evidence within .3 nats), so the changes come from w and not from the clock.
+- With w = 1/2, "many small effects" leads on 36 of 200 sets with a short law, not 52. The sentence "52 of 200" in dense4.patch is therefore wrong for the new default, and so are the shares.
+- **Not measured: the log scale at w = 1/2.** The printed shares are the lower of the two scales, so new numbers need that run too (300 fits, LOG=1). Until then the line should not be printed with w = 1/2.
+- Weak point: these sets are drawn with mostly linear terms, which is what w = 1/2 favours. The gain says nothing about laws without plain inputs.
+- patches/dense5.patch: the same changed lines as dense4.patch on a331ec8 + synthesis' main_next.patch (blob a3a784c7), where dense4.patch fails on one line of context. Its shares are still the old ones.

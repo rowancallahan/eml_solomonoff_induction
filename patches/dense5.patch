@@ -1,0 +1,41 @@
+diff --git a/bench_unified.py b/bench_unified.py
+index efd75483..04e83351 100644
+--- a/bench_unified.py
++++ b/bench_unified.py
+@@ -21,11 +21,20 @@ def fit1(X, y, noise, **kw):
+                 chains_agree=float(np.mean([fam(s) == fam(st) for s in modal])), chain_best=[round(max(s.lp for s in t_), 2) for t_ in tr], n_scored=len(m.cache), acc=m.acc, secs=time.time() - t,
+                 expanded=m.expanded, deep_mass=m.deep_mass, sweeps=[m.sweeps_shallow, m.sweeps if m.expanded else 0])
+ 
+-def fit(X, y, noise, **kw):
+-    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood."""
++RIGHT = ((50, .90), (30, .90), (20, .85), (10, .82), (5, .78), (0, .71))  # share of leads above so many nats where many small effects were the truth: 200 sets with a short law and 100 without, weighed 1 : 1, y -> exp(y), the lower of the two scales (notes/dense_family.md)
++def say(r, equal=True):
++    """The equation, always; then which of the two hypotheses won, and by what odds; how often that was right is known for equal prior odds only."""
++    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = " + ".join([f"{st.v[0]:.4g}"] + [f"{b:.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); s, n = r["dense"]; odds = "more than 1,000" if abs(n) > np.log(1000) else f"about {np.exp(abs(n)):.2g}"
++    known = f" On simulated data {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. A short law may still be true: {61 if s.top else 52} of 200 simulated sets with one gave this answer too." if n > 0 and equal else " A short law may still be true."
++    return f"equation ({r['noise']} noise): " + (f"exp({eq})" if st.top else eq) + "\n" + (f"Many small effects of all {len(s.trees)} inputs{' on ln y' if s.top else ''} are favoured by the evidence over the best equation, odds {odds} : 1.{known}" if n > 0 else f"The equation explains y better than many small effects of all inputs, odds {odds} : 1.")
++def fit(X, y, noise, dense=1., **kw):
++    """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood.
++    dense: prior odds of "many small effects" against the equations; 0: not computed. It never changes the search or the equation. The second result gets dense = (its State, log posterior odds against all scored graphs) and say = the two lines of the output. Not for Poisson."""
+     two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
+     if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
+-    return r[noise], r[max(r, key=lambda n: r[n]["logZ"])]
++    w = max(r, key=lambda n: r[n]["logZ"])
++    if dense and noise != "poisson": s = max((G.dense(q["m"]) for q in r.values()), key=lambda s: s.lev); r[w] = r[w] | dict(dense=(s, float(s.lev - r[w]["logZ"] + np.log(dense)))); r[w]["say"] = say(r[w], dense == 1)
++    return r[noise], r[w]
+ 
+ def check(r, Xg, fg, tol):
+     """Refit the MAP structure to the noiseless target (with an intercept: one that was dropped must come out ~ 0); exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""
+diff --git a/infer.py b/infer.py
+index 3b21978f..e686f47d 100644
+--- a/infer.py
++++ b/infer.py
+@@ -563,6 +563,8 @@ class Linear(Model):
+         h = lambda dK: s.size(K + dK) - gammaln(K + dK + 1.) + LN2 * (K + dK + dK * c) if K + dK >= 0 else 0.
+         return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
+ def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, w=SHARE, **kw):
++def dense(m):  # "many small effects", the hypothesis beside the graphs under the noise model of m: every input with a small normal coefficient (state k = p of class Linear) on y, or on ln y for lognormal noise (top = 1). -> State: v = intercept, coefficients in the order of its trees; lev = log evidence of y
++    ln = m.noise == "lognormal"; s = next(iter(Linear(m.X, m.z).cache.values())); return State(int(ln), s.trees, s.lev - ln * m.z.sum(), 0., s.v)
+     """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
+     holds the roots peel found, then peel once more. budget: wall-clock seconds. w: prior share of plain inputs among the roots (model.py). linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
+     m = (Linear if linear_only else Model)(X, y, noise, w); m.t_end, m.budget, m.max_gb = time.time() + budget, budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
