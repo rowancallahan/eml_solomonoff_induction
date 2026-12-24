@@ -155,6 +155,8 @@ Rows and table by mild-symbolic (7da3032c, results/mild_table_final.txt). The au
 | lognormal noise, development | 843,000-843,199 | open, for real-data's check of what fitting normal noise only costs; no sealed partner |
 | inner seeds of the lognormal block (family.draw inside family_logn.py) | 844,000-844,499 | reserved for it |
 | random laws, development | 870,000-870,999 | open: `audit/new_laws_blocks.py dev` |
+| random laws, closed until graded: test of the time patch | 870,800-871,066 (140 with 3-4 inputs, 60 with 1-2) | `audit/time_draw.py`; X, y in `data_new_laws/time200.npz`; 1,800 rows, first 300 as the small version |
+| random laws, reserved: test of the random trees | 871,200-871,499 | not drawn |
 | random laws, TEST 1 | 880,000-880,359 | sealed; side test, target: close to PySR and Operon in error |
 
 Checked on every readable branch: no stored row and no script uses 800,000-849,999 or 870,000-899,999. The proposal was 1,000,000 and above; the audit's standing rule is no seed from 900,000 up, because the sealed holdouts are there and cannot be checked for a collision.
