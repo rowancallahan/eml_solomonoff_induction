@@ -149,7 +149,7 @@ if __name__ == "__main__":
         for s in [l["seed"] for l in J][:a.only][k::n]:
             if (s, a.arm, a.seconds) not in done: r = one(s, a, dev); print({k: v for k, v in r.items() if k not in ("lp", "key")}, flush=True); open(a.out, "a").write(json.dumps(r) + "\n")  # no score in the log
     if a.what == "report":
-        R = {(r["seed"], r["arm"]): r for f in a.files for r in map(json.loads, open(f))}; T = {l["seed"]: l["lp_truth"] for l in J}; assert len({r["limit"] for r in R.values()}) == 1, "rows with different time limits"
+        L = [r for f in a.files for r in map(json.loads, open(f))]; R = {(r["seed"], r["arm"]): r for r in L}; assert len(R) == len(L), "a law twice"; T = {l["seed"]: l["lp_truth"] for l in J}; assert len({r["limit"] for r in R.values()}) == 1, "rows with different time limits"
         F = {}; [F.setdefault(k, set()) for _, k in R]
         for k in F: assert {s for s, j in R if j == k} == set(T), f"arm {k}: laws missing"; F[k] = {s for s in T if R[s, k]["lp"] >= T[s] - 1}; print(f"arm {k}: found {len(F[k])} of {len(T)}, {np.median([R[s, k]['secs'] for s in T]):.0f} s in the median")
         for k in sorted({1, 2} & set(F)): new, lost = F[k] - F[5], F[5] - F[k]; print(f"arm {k} against arm 5: new {sorted(new)}, lost {sorted(lost)}: {'PASSED' if len(new) >= 3 and len(F[k]) >= len(F[5]) else 'dropped'}")
