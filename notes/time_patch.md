@@ -31,6 +31,24 @@ Everything seen on these laws is development: they were used three times now.
 - Repaired A against start_fix (the same starts in the same order), no time limit: 10 of 10 sets identical in log posterior, equation, logZ and number of states. So with enough time the patch changes only the order of the starts.
 - The runner from a fresh clone, with the repaired patches (e15b757d, and again de158a93, the commit of the development run): 12 of 12 rows, no drift, part complete, pushed to a local folder. (An earlier try on the draft drifted twice and was given up, as designed.)
 
+## RESULT of the development, graded once by the rule above (24 December): NO TEST IS ASKED FOR
+200 open laws, 1,800 rows; 400 of 400 fits, none crashed. main-next and a331ec8 are the stored rows of the last test (other hosts, other day). results/time_patch/.
+| | a331ec8 | main-next | A | B |
+|---|---|---|---|---|
+| right, late = failure | 130 | 131 | 128 | 128 |
+| right by the equation | 133 | 138 | 142 | 141 |
+| late answers | 6 | 8 | 15 | 13 |
+| squared error, late = failure | .0519 | .0536 | .0877 | .0782 |
+
+- Choice: right equal, error .0093 lower for B, so **B** by rule 2 (all of it from two late answers fewer; by the equation the two are the same).
+- **Stopped by the rule:** B has 128 right, main-next 131. By the equation 141 against 138: three laws, not shown to be a gain.
+- The parts of the time work: no first start used the whole limit alone; computing the scan took at most 16% of the limit; the scan's sum was never begun in time in 4 of 321 searches (106 of 321 with start_fix).
+- Cut climbs (the auditor's question): 243 in 83 fits of A, 108 in 56 of B; no fit ended with over 20% of the limit left after one.
+
+**Why more late answers.** Because the first peel leaves time, more searches reach the second chains (249 and 233 of 321, main-next 165). Preparing them (`Model.build`) checks the clock only after its library step. On two late laws, run again with diag/time_overrun.py, it took 53 and 60 s and ended 15 and 23 s after the deadline. In the stored rows the second chains ended more than 5% of the limit too late in 14 of 15 late fits of A, 13 of 13 of B, and also **8 of 8 of main-next** (a331ec8: 3 of 6).
+So the patch did not make this defect; it meets it more often. The list of steps without a time check was not complete when I wrote the patch.
+These 200 laws have now been used four times.
+
 ## The test (draft of the marks, 24 December, before the variant is chosen and before any fit; to be read by the auditor)
 | block | sets | versions | limit |
 |---|---|---|---|
