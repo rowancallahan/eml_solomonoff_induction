@@ -13,5 +13,5 @@ for K in "$@"; do n=${W}_$K.jsonl; O=$NL/$n; R=$RES/$n; if [ -e "$R" ] || [ "$(d
     while kill -0 $p 2> /dev/null; do if [ "$(drifts "$O")" -ge 2 ]; then kill -KILL -- -$p || true; fi; sleep 2; done; wait $p || [ "$(drifts "$O")" -ge 2 ]; trap - EXIT; fi
   cp "$O"* $RES/ 2> /dev/null || cp "$O".drift.* $RES/; rm -f $RES/*.part; [ ! -e "$R" ] || $D check "$R" "$W" "$K/$N"
   git add "$RES"; git commit -qm "unread: ${RES#results/} $W $K/$N, host $HOST" -- "$RES"
-  for t in 5 15 45 120 0; do git push -q -u origin HEAD && break; [ $t != 0 ]; sleep $t; done; echo "PUSHED $W $K $(git rev-parse --short HEAD) $(date -u +%H:%M)"
+  for t in 5 15 45 120 0; do git push -q -u origin HEAD && break; [ $t != 0 ]; sleep $t; done; [ -e "$R" ] && w="PUSHED complete" || w="GIVEN UP, drifted twice, only .drift files pushed, needs another host:"; echo "$w $W $K $(git rev-parse --short HEAD) $(date -u +%H:%M)"
 done; echo "ALL PARTS DONE"

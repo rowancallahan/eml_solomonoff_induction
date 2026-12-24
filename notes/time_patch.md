@@ -18,4 +18,4 @@ Everything seen on these laws is development: they were used three times now.
 
 ## Checks
 - Repair 3 alone, no time limit: 16 of 16 sets identical to main-next in log posterior, equation, logZ and number of states (8 laws with sin / cos of sin200, family 810,000-810,007).
-- The runner from a fresh clone: 12 of 12 rows, one repeat for drift, push to a local folder.
+- The runner from a fresh clone: set-up, 12 of 12 fits ok in both tries, but the host (speed factor 5.0, 2.2, 1.4) drifted twice, so the part was given up as designed and only .drift files were pushed. The row check passes on those rows. A part that ends well was not seen with this driver; the runner is that of the last test, only driver, folder and results are other.
