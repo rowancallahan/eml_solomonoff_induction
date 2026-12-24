@@ -44,3 +44,5 @@ Runs: `patches/log_half.sh`, 300 sets, y -> exp(y), default version a331ec8 + ma
 - Printed: the lower of the two scales, rounded to .01, at t = 0, 5, 10, 20, 30, 50, as now. New: a lead passed by fewer than 20 of the 300 sets on a scale takes that scale's share at the next lower lead (on the normal scale: 50), and nothing above .95 is printed, because 25 sets cannot show more.
 - "A short law gave this answer too": the number of the 200 sparse sets with a lead above 0, per scale (normal: 36).
 - These sets make the numbers, so they cannot also confirm them. Confirmation needs a fresh block.
+- **Half 1 of the log scale was started twice** (24 December, before any row was read): host log-2 was too slow (factor 4.33, 69 of 150 rows in two hours). Host log-1 fits half 1 again from the start and only that file counts; the partial rows of log-2 are not used.
+- After the auditor's reading: dense6.patch prints shares and counts only at the default w AND equal prior odds, otherwise "A short law may still be true."; they are called estimated, not checked.
