@@ -23,13 +23,32 @@ On any machine with this repository; the pack holds code and data, so the GPU ma
 ```
 bash diag/gpu_job.sh pack gpu_pilot.tar.gz
 ```
-On the GPU machine (A100, driver 580 or newer, about 10 GB of disk, internet for pip):
+On the GPU machine (A100, driver 580 or newer, about 10 GB of disk, internet for pip), in pieces of about an hour or less:
 ```
 tar xzf gpu_pilot.tar.gz
-HOURS=8 AFTER="sudo shutdown -h now" bash gpu_pilot/diag/gpu_job.sh run OUT
+bash gpu_pilot/diag/gpu_job.sh run OUT K N [arm]
 ```
-It checks files, driver and Python, makes a venv, runs `check` (about 1 min; also one full batch of each arm, with its memory), arm 2, arm 1, and leaves OUT/gpu_pilot_results.tar.gz in every case, also after an error or at the time limit. The same command resumes. Leave AFTER out if the machine should stay on: **with it, fetch of the results must not depend on the machine running** (e.g. OUT on a disk that survives).
-Verdict, back here: `CODE=... GAUDIT=... python diag/gpu_pilot.py report arm1.jsonl arm2.jsonl results/gpu_pilot/new_arm4.jsonl results/gpu_pilot/new_arm5.jsonl`
+= laws K, K + N, .. of the 20 (K may be a list), arms 2 and 1, or only one.
+
+| piece | content | about |
+|---|---|---|
+| `0 20` | **first, before anything else is paid for:** check on real CUDA and one law per arm | 25 min |
+| `1,2 20`, `3,4 20`, .. `17,18 20` | two laws per arm each, 9 pieces | 45 - 50 min |
+| `19 20` | the last law | 25 min |
+
+- A piece checks files, driver and Python, makes the venv, runs `check` (about 1 min), then its fits, and leaves OUT/gpu_piece_K_of_N.tar.gz in every case, also after an error or at its time limit (its fits + 25 min; HOURS=.. changes it). The same command resumes on the same disk; on another machine the piece is simply repeated and the interrupted file left out.
+- Several pieces on one machine share the venv: set-up is paid once.
+- AFTER="sudo shutdown -h now" ends the machine: **only if OUT is on a disk that survives.**
+- Every row holds GPU model, driver, torch, CUDA, settings, hash of the pilot and trees per second.
+
+Back here, then the verdict (arms 4 and 5 are fitted beforehand on CPU):
+```
+CODE=.. GAUDIT=.. python diag/gpu_pilot.py join gpu_rows.jsonl gpu_piece_*.tar.gz
+CODE=.. GAUDIT=.. python diag/gpu_pilot.py report gpu_rows.jsonl results/gpu_pilot/new_arm4.jsonl results/gpu_pilot/new_arm5.jsonl
+```
+`join` refuses missing or double laws, and different GPU models, settings or versions within an arm. Different drivers are listed only.
+
+**The pilot still runs main-next. It moves to the repaired version if that is adopted; then arms 4 and 5 and perhaps the choice of laws are done again before any GPU run.**
 
 ## Tested without a GPU
 - `check` on CPU: evidence equal to Model.score within .001 nats on 1,950 forests, prior equal on 1,948 (the other two hold a repeated subtree, which is cheaper); 858 hardened soft trees have the values of the tensor code.

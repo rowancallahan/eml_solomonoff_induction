@@ -1,7 +1,7 @@
 """Pilot: does a GPU find equations that our CPU search misses, per minute of wall time?  Rules and pass limit: notes/gpu_pilot.md.  Runs unchanged on CPU and CUDA.
 Arms, equal wall time: 1 soft exp-minus-log trees of fixed depth, hardened; 2 hard trees drawn from the prior; 4 the CPU method (the default version), which stops by itself; 5 the same with restarts from new seeds until the time is used.
 The screens of 1 and 2 use float32.  Every answer is an equation of our model with its exact score (model.py, infer.py of CODE, float64, CPU); 1 and 2 share `finish`.
-usage: CODE=<a331ec8 + main_next.patch> GAUDIT=<checkout of grid-audit> python diag/gpu_pilot.py check|run|report ...   (see the end; the whole GPU job: diag/gpu_job.sh)"""
+usage: CODE=<a331ec8 + main_next.patch> GAUDIT=<checkout of grid-audit> python diag/gpu_pilot.py check|run|join|report ...   (see the end; the whole GPU job: diag/gpu_job.sh)"""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, argparse, hashlib, subprocess, numpy as np, torch
@@ -113,13 +113,25 @@ def cpu(m, dev, end, a):  # arm 5: no new start with under 5% of the time left
     L, n = [], 0
     while not L or a.arm == 5 and end - time.time() > .05 * a.seconds: d = U.fit1(m.X, m.y, "normal", budget=.92 * (end - time.time()), seed=len(L), max_gb=8); L.append(d["st0"]); n += d["n_scored"]
     a.starts = len(L); return max(L, key=lambda x: x.lp), n
+def machine(dev):  # GPU model, driver, versions: into every row
+    q = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"], check=True, capture_output=True, text=True).stdout.splitlines()[0].split(", ") if dev.type == "cuda" else ["CPU", None]; assert dev.type == "cpu" or torch.cuda.get_device_name(0) in q[0] or q[0] in torch.cuda.get_device_name(0), q
+    return dict(gpu=q[0], driver=q[1], torch=torch.__version__, cuda=torch.version.cuda, pilot=hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16])
+def join(out, files, J):  # the pieces (gpu_piece_*.tar.gz) -> one file; nothing is graded here
+    import tarfile, collections; R = []
+    for f in files: z = tarfile.open(f); R += [json.loads(l) | dict(piece=os.path.basename(f)) for n in z.getnames() if n.endswith(".jsonl") for l in z.extractfile(n)]
+    where = collections.defaultdict(list); [where[r["arm"], r["seed"]].append(r["piece"]) for r in R]; double = {k: v for k, v in where.items() if len(v) > 1}; assert not double, ("double: leave one of the files out", double)
+    for k in sorted({r["arm"] for r in R}):
+        Q = [r for r in R if r["arm"] == k]; miss = sorted({l["seed"] for l in J} - {r["seed"] for r in Q}); assert not miss, (f"arm {k}: laws missing", miss)
+        for c in ("gpu", "limit", "pilot", "torch", "args"): v = {json.dumps(r[c], sort_keys=True) for r in Q}; assert len(v) == 1, (f"arm {k}: different {c}", v)
+        print(f"arm {k}: {len(Q)} laws, {Q[0]['gpu']}, drivers {sorted({str(r['driver']) for r in Q})}, per second {min(r['per_sec'] for r in Q):,} to {max(r['per_sec'] for r in Q):,}, memory at most {max(r['gb'] or 0 for r in Q)} GB")
+    assert not os.path.exists(out); open(out, "w").write("".join(json.dumps(r) + "\n" for r in sorted(R, key=lambda r: (r["arm"], r["seed"])))); print("JOINED", len(R), "rows ->", out)
 def one(s, a, dev):
     m = I.Model(*law(s), "normal"); t = time.time(); end = t + a.seconds; m.t_end, m.budget = end, a.seconds
     if dev.type == "cuda": torch.cuda.reset_peak_memory_stats()
     if a.arm < 3: r, n = (arm1 if a.arm == 1 else arm2)(m, dev, end - .15 * a.seconds, a); ts = time.time() - t; st = finish(m, r)
     else: st, n = cpu(m, dev, end, a); ts = time.time() - t
     secs = time.time() - t; m.t_end = np.inf; assert np.isfinite(st.lp) and m.finite([st]) and secs < 1.05 * a.seconds + 10, (s, st.lp, secs)
-    return dict(seed=s, arm=a.arm, secs=round(secs, 1), limit=a.seconds, lp=float(st.lp), key=U.key(st), trees=n, per_sec=round(n / ts), starts=getattr(a, "starts", None), gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2) if dev.type == "cuda" else None, device=str(dev))
+    return dict(seed=s, arm=a.arm, secs=round(secs, 1), limit=a.seconds, lp=float(st.lp), key=U.key(st), trees=n, per_sec=round(n / ts), starts=getattr(a, "starts", None), gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2) if dev.type == "cuda" else None, device=str(dev), args=dict(batch=a.batch, steps=a.steps, depth=a.depth, length=a.length, seed=a.seed)) | machine(dev)
 def check(a, dev):  # screen against the exact score; soft trees against their hardened form; on CUDA one full batch of each arm
     s = json.load(open(DEV))["laws"][0]["seed"]; m = I.Model(*law(s), "normal"); g = torch.Generator(dev).manual_seed(0); X = torch.as_tensor(m.X.T, dtype=torch.float64, device=dev); D = draw(4000, 15, 8, m.p, m.w, dev, g); K, tok, need, on, var, con = D; V = run_stack(X, D, 8); bad, gap, pr = 0, [], prior(m, D); eq = []
     mask = torch.arange(4, device=dev) < K[:, None]; free = torch.tensor([o in ("sc", "sh") for o in OPS], device=dev); nf = ((tok > 1) & on & free[(tok - 2).clamp_min(0)]).sum(1); E = evidence(m, V[:, :4] * mask[:, :, None], mask, nf)
@@ -139,15 +151,16 @@ def check(a, dev):  # screen against the exact score; soft trees against their h
     print("CHECK PASSED", flush=True)
 BATCH = {1: 10_000, 2: 200_000, 4: 0, 5: 0}
 if __name__ == "__main__":
-    P = argparse.ArgumentParser(); A = P.add_argument; A("what", choices=("check", "run", "report")); A("files", nargs="*"); A("--arm", type=int, choices=(1, 2, 4, 5)); A("--device", default="cuda"); A("--seconds", type=float, default=600); A("--batch", type=int, help="default 10,000 starts (arm 1), 200,000 forests (arm 2)"); A("--steps", type=int, default=600); A("--depth", type=int, default=4); A("--length", type=int, default=15); A("--seed", type=int, default=0); A("--shard", default="0/1", help="K/N: every N-th law from the K-th, for the CPU arms"); A("--only", type=int, default=99); A("--out"); a = P.parse_args(); J = json.load(open(DEV))["laws"]
-    if a.what != "report":
+    P = argparse.ArgumentParser(); A = P.add_argument; A("what", choices=("check", "run", "join", "report")); A("files", nargs="*"); A("--arm", type=int, choices=(1, 2, 4, 5)); A("--device", default="cuda"); A("--seconds", type=float, default=600); A("--batch", type=int, help="default 10,000 starts (arm 1), 200,000 forests (arm 2)"); A("--steps", type=int, default=600); A("--depth", type=int, default=4); A("--length", type=int, default=15); A("--seed", type=int, default=0); A("--shard", default="0/1", help="K/N: laws K, K + N, ..; K may be a list: 1,2/20"); A("--only", type=int, default=99); A("--out"); a = P.parse_args(); J = json.load(open(DEV))["laws"]
+    if a.what in ("check", "run"):
         dev = torch.device(a.device); assert dev.type == "cpu" or torch.cuda.is_available(), "no CUDA device found (CPU: --device cpu)"; assert torch.zeros(1, device=dev).device.type == dev.type; torch.set_num_threads(1)
         print("torch", torch.__version__, "CUDA", torch.version.cuda, "|", subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"], check=True, capture_output=True, text=True).stdout.strip() if dev.type == "cuda" else "CPU", flush=True)
     if a.what == "check": check(a, dev)
     if a.what == "run":
-        assert a.arm and a.out; a.batch = a.batch or BATCH[a.arm]; k, n = map(int, a.shard.split("/")); done = {(r["seed"], r["arm"], r["limit"]) for r in map(json.loads, open(a.out))} if os.path.exists(a.out) else set()
-        for s in [l["seed"] for l in J][:a.only][k::n]:
+        assert a.arm and a.out; a.batch = a.batch or BATCH[a.arm]; ks, n = a.shard.split("/"); ks = list(map(int, ks.split(","))); n = int(n); assert len(set(ks)) == len(ks) and max(ks) < n; done = {(r["seed"], r["arm"], r["limit"]) for r in map(json.loads, open(a.out))} if os.path.exists(a.out) else set()
+        for s in [l["seed"] for i, l in enumerate(J[:a.only]) if i % n in ks]:
             if (s, a.arm, a.seconds) not in done: r = one(s, a, dev); print({k: v for k, v in r.items() if k not in ("lp", "key")}, flush=True); open(a.out, "a").write(json.dumps(r) + "\n")  # no score in the log
+    if a.what == "join": join(a.files[0], a.files[1:], J)
     if a.what == "report":
         L = [r for f in a.files for r in map(json.loads, open(f))]; R = {(r["seed"], r["arm"]): r for r in L}; assert len(R) == len(L), "a law twice"; T = {l["seed"]: l["lp_truth"] for l in J}; assert len({r["limit"] for r in R.values()}) == 1, "rows with different time limits"
         F = {}; [F.setdefault(k, set()) for _, k in R]
