@@ -29,12 +29,13 @@ def marks(Q):
     r, e, _, X, Y = compare(Q, "n1800", "fix", "old"); M["1a right answers against a331ec8, 1,800 rows: lower end above -3 points"] = lo(r) > -.03; M["1b squared error against a331ec8: upper end of the rise below .01"] = hi(e) < .01
     compare(Q, "n1800", "next", "old"); _, _, _, X, N = compare(Q, "n1800", "fix", "next"); lost = [i for i, (n, o) in enumerate(zip(N, Y)) if o["right"] and not n["right"]]; back = sum(X[i]["right"] for i in lost); net = sum(x["right"] for x in X) - sum(n["right"] for n in N); print(f"laws a331ec8 has right and main-next loses: {len(lost)}, of them right again: {back}")
     M["2 where main-next loses: at least half right again, and more right answers in all"] = bool(2 * back >= len(lost) and net > 0) if len(lost) >= 3 else "NOT TESTABLE (fewer than 3 such laws)"
-    r, e, t, X, N = compare(Q, "sin100", "fix", "next"); M["3a sin / cos at 300 rows: at most 3 right answers fewer"] = sum(x["right"] for x in X) >= sum(n["right"] for n in N) - 3; M["3b ... lower end above -3 points"] = lo(r) > -.03; M["3c ... upper end of the rise in error below .01"] = hi(e) < .01; M["3d ... median time at most +10%"] = t <= 1.1
+    r, e, t, X, N = compare(Q, "sin200", "fix", "next"); M["3a sin / cos at 300 rows: at most 3 right answers fewer"] = sum(x["right"] for x in X) >= sum(n["right"] for n in N) - 3; M["3b ... lower end above -3 points"] = lo(r) > -.03; M["3c ... upper end of the rise in error below .01"] = hi(e) < .01; M["3d ... median time at most +10%"] = t <= 1.1
     print(); f = SG.harm(*({q["seed"]: q for q in P} for P in pair(Q, "fam200", "next", "fix"))); M["4 family sets: no harm, all five limits"] = all(f.values())
     print(); [print(f"MARK {k}: {v if isinstance(v, str) else 'met' if v else 'MISSED'}") for k, v in M.items()]; print("->", "PASSED" if all(v is True or isinstance(v, str) for v in M.values()) else "NOT PASSED"); return M
 def grade(files):
     Q = rows("main", files); B = {}
-    for b, z, t in (("n1800", f"{HERE}/../data_start/n1800_full.npz", f"{HERE}/../data_start/n1800_full_truths.json"), ("sin100", f"{A}/data_new_laws/laws240_full.npz", f"{A}/data_new_laws/laws240_truths.json")):
+    for b in ("n1800", "sin200"):
+        z = f"{HERE}/../data_start/{b}_full.npz"; t = z[:-4] + "_truths.json"
         Z = np.load(z)
         for m in json.load(open(t)):
             if m["seed"] in D.J["seeds"][b]: B[b, m["seed"]] = T = dict(meta={k: v for k, v in m.items() if k not in ("truth", "sha256")}, truth=m["truth"], sha256=m["sha256"], **{k: Z[f"{m['seed']}_{k}"] for k in ("X", "y", "Xt", "ft", "Xe", "fe")}); assert NL.digest(T) == m["sha256"]
@@ -49,15 +50,15 @@ def vasst(out, files):
     open(out, "w").write("".join(json.dumps(q, default=float) + "\n" for q in G)); print("right of 15 | " + " | ".join(D.ARMS["vasst"])); [print(q, *(sum(bool(g["right"]) for g in G if g["method"] == m and N[g["seed"]].startswith(q + "/")) for m in D.ARMS["vasst"])) for q in dict.fromkeys(n.split("/")[0] for n in N)]; starts(Q); scan_cost(Q)
 def test():  # the truths as answers, then made wrong: the marks must turn
     rng = np.random.default_rng(0); Q = []
-    for b, z in (("n1800", f"{HERE}/../data_start/n1800_full"), ("sin100", f"{A}/data_new_laws/laws240")):
-        T = {t["seed"]: t["truth"] for t in json.load(open(z + "_truths.json"))}
+    for b in ("n1800", "sin200"):
+        z = f"{HERE}/../data_start/{b}_full"; T = {t["seed"]: t["truth"] for t in json.load(open(z + "_truths.json"))}; Z = np.load(z + ".npz")
         for s in D.J["seeds"][b]:
-            X, y = np.load((z if b == "n1800" else z + "_full") + ".npz")[f"{s}_X"], np.load((z if b == "n1800" else z + "_full") + ".npz")[f"{s}_y"]; e = str(NL.sym(T[s])); import sympy as sp; mu = sp.lambdify(sp.symbols(f"x1:{X.shape[1] + 1}", positive=True), NL.sym(T[s]), "numpy")(*X.T); [Q.append((b, s, m, e, float(np.mean((mu - y) ** 2)))) for m in D.ARMS[b]]
+            X, y = Z[f"{s}_X"], Z[f"{s}_y"]; e = str(NL.sym(T[s])); import sympy as sp; mu = sp.lambdify(sp.symbols(f"x1:{X.shape[1] + 1}", positive=True), NL.sym(T[s]), "numpy")(*X.T); [Q.append((b, s, m, e, float(np.mean((mu - y) ** 2)))) for m in D.ARMS[b]]
     import family as F; [Q.append(("fam200", s, m, F.draw(s)["truth"], 0.)) for s in D.J["seeds"]["fam200"] for m in D.ARMS["fam200"]]; st = lambda m: [dict(noise="normal", first_alone=False, none_begun=False, scan=0., starts=[("first", 50., 5., 3, 0, 1., 2.)] + ([("scan", 40., 9., 5, 4, 1., 2.)] if m != "old" else []))]
     Q = [dict(block=b, seed=s, method=m, expr=e, mse_train=q, status="ok", secs=50., N=1800 if b == "n1800" else 300, p=3, budget=110., scan=9., host="t", shard="0/1", host_factor=1., host_factor_after=1., driver="t", code=[c[:16] for c in D.CODE[m]], peels=st(m)) for b, s, m, e, q in Q]
     f = "/tmp/start_test.jsonl"; w = lambda Q: open(f, "w").write("".join(json.dumps(r) + "\n" for r in Q)); w(Q); G = grade([f])[1]; bad = [(q["block"], q["arm"], q["seed"]) for q in G if not q["right"]]; print("truths not graded right:", bad); assert not bad and all(q["mse_in"] < 1e-9 for q in G)
     M = marks(G); assert sum(v is False for v in M.values()) == 0 and isinstance(M["2 where main-next loses: at least half right again, and more right answers in all"], str); starts(Q); scan_cost(Q); wr = lambda G, b, m, n: [q | (dict(right=False, mse_in=.3) if (q["block"], q["arm"]) == (b, m) and q["seed"] in D.J["seeds"][b][:n] else {}) for q in G]; sys.stdout = open(os.devnull, "w")
-    a = list(marks(wr(G, "n1800", "fix", 20)).values()); b = list(marks(wr(G, "n1800", "next", 20)).values()); c = list(marks(wr(G, "sin100", "fix", 5)).values()); d = list(marks(wr(G, "fam200", "fix", 20)).values()); sys.stdout = sys.__stdout__; print(a, b, c, d, sep="\n"); assert a[:2] == [False, False] and b[2] is True and c[3] is False and d[-1] is False and all(x is not False for x in b)
+    a = list(marks(wr(G, "n1800", "fix", 20)).values()); b = list(marks(wr(G, "n1800", "next", 20)).values()); c = list(marks(wr(G, "sin200", "fix", 12)).values()); d = list(marks(wr(G, "fam200", "fix", 20)).values()); sys.stdout = sys.__stdout__; print(a, b, c, d, sep="\n"); assert a[:2] == [False, False] and b[2] is True and c[3] is False and d[-1] is False and all(x is not False for x in b)
     w(Q[1:]); ok = False
     try: grade([f])
     except AssertionError as x: ok = "missing" in str(x)

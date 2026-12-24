@@ -1,4 +1,5 @@
 # Repair of the starts of peel, and its test
+**UNFINISHED, DO NOT RUN: the 300-row block is being enlarged to 200 laws (sin200); its data and the numbers below are not updated yet. The final commit removes this line.**
 **Committed before any fit of the test.** Cause: notes/lorentz_trace.md. Patch: notes/start_fix.patch on main-next (a331ec8 + main_next.patch of synthesis 2795a7fc).
 
 ## The repair
