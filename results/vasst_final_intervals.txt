@@ -1,3 +1,4 @@
+== ours (a331ec8)
 ours minus VaSST | block | arm | scaled | pick | sets | measure | improvement | 95% interval | 80% interval | P(more than the amount) | verdict
 few | vasst paper | False | lmpse64 | 40 | error | +0.067 | +0.027 to +0.128 | +0.040 to +0.103 | 1.00 | ahead by the amount
 few | vasst paper | False | lmpse64 | 40 | main | +48.3 | +32.3 to +63.8 | +37.9 to +58.5 | 1.00 | ahead by the amount
@@ -59,6 +60,7 @@ wide | vasst untrained, our time | False | lmpse64 | 10 | error | +0.285 | +0.11
 wide | vasst untrained, our time | False | lmpse64 | 10 | main | +53.2 | +17.8 to +81.1 | +30.6 to +72.7 | 1.00 | ahead by the amount
 wide | vasst untrained, our time | False | rmse | 10 | error | +0.244 | +0.118 to +0.389 | +0.157 to +0.339 | 1.00 | ahead by the amount
 wide | vasst untrained, our time | False | rmse | 10 | main | +53.2 | +17.8 to +81.1 | +30.6 to +72.7 | 1.00 | ahead by the amount
+== ours, new defaults
 ours minus VaSST | block | arm | scaled | pick | sets | measure | improvement | 95% interval | 80% interval | P(more than the amount) | verdict
 few | vasst paper | False | lmpse64 | 40 | error | +0.086 | +0.052 to +0.144 | +0.062 to +0.119 | 1.00 | ahead by the amount
 few | vasst paper | False | lmpse64 | 40 | main | +48.3 | +32.3 to +63.8 | +37.9 to +58.5 | 1.00 | ahead by the amount
