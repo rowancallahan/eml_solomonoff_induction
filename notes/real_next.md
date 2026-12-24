@@ -17,3 +17,5 @@
 **Report checked:** the old fits given in as new ones: difference 0, and the intervals published before come out again (ridge -.009 to +.066, Operon -.040 to +.023, TabPFN -.147 to -.089).
 
 **Time:** about 6 h on one host; earlier budgets were often not used up on small sets.
+
+**Start, 24 December 00:33 UTC.** Code: a331ec8 + main_next.patch (synthesis 2795a7fc, blob a3a784c7) + patches/dense5.patch, hashes in patches/dense5.sha256. The auditor found 29 of 30 and 20 of 20 equations the same as in the version tested before; synthesis' longer check still runs. If it changes an answer, these rows are thrown away unread. Nothing is graded before all 515 rows exist. Four parts, each with its own host factor.
