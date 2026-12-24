@@ -269,3 +269,13 @@ Predictions from real-data 5f289f4, graded with `family_grade.py`; only the sets
 - **In range TabPFN predicts better than ours on average**: .028 lower [.002, .069]. Ours is lower on 41 of 60 sets: it loses much on the few where it misses terms.
 - Outside the range ours has the lower mean error. No interval computed for that, nor for the 24 sets in time.
 - On the 31 purely linear sets lasso (.035) and TabPFN (.049) are ahead of ours (.077).
+
+## New default version (owner, 23 December, 23:26 UTC): a331ec8 + notes/main_next.patch, checked by the auditor. NOT FROZEN
+Patch: synthesis 2795a7f, ce44464459d9e48d; infer.py 2721ab4223848235, model.py 7bf5d9371f612b32. It holds as final only when synthesis's own check (160 fits without a deadline, existing tests) has passed.
+- **Read line by line against the tested code** (a331ec8 + combined.patch + prior_w.patch, w = 1/2, 5e8678d607530715): in search and score nothing beyond the two decisions; the experiment's knobs and switches are out, w is an argument. Four callers outside the search still used the old call and stopped with an error (bench_unified.row, new_forms_report, tools_speed/rand_lite, tools_speed/seeds); fixed.
+- **Limit:** for w other than 1/2 the inputs outside the pool are proposed at a price 2.1 bits off (w = .115). Proposals only; scores and target exact. As in a331ec8.
+- **30 sets (dev_00, 10 debug sets of the breadth block), new against tested code: 29 of 30 the same equation, the same number of scored states in 30.** The other, 839,007, is cut by the clock: with 5 times the time both give the same equation; with a tight limit the tested code differs from itself between two runs (training error .178 and .129).
+- **Driver:** `audit/family_drive_next.patch`, on family_drive.py c61aa65fc226ed8d -> 683da5bff1187a06, for synthesis to commit. Ours gets a worktree of its own; the hash of the patch and of every changed file is checked; nothing else changed.
+- **dev_00 again for ours, with that driver: 20 of 20 the same equation as the tested code, no failure.** The comparison is with the tested code, not with the stored rows of a331ec8, because the version changed on purpose.
+- **Breadth trial again:** 10 of 10 fits of ours in time, at most .6 GB, readable, own training error reproduced, through the grader; all four methods on one set too. No equation or error was looked at except whether equations agree, and the training error of 839,007 for the question above. Rows deleted.
+- Before a freeze: synthesis's check, the test of the three changes together, the owner's word. Then the freeze list gets the new driver and patch.
