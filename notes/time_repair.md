@@ -19,18 +19,19 @@ Default main-next: 40 open laws at 1,800 rows that had been late or over 1.03 in
 |---|---|---|---|
 | preparing the second chains (`build`) | **35%** | below .3% | repaired; the first pool of a fit has no check and needs none: early and short |
 | adopting: fits after the deadline | **23%** (seen in a first version without point 2) | 7%, all fits after the deadline together | repaired |
-| one chain move `deep` (many inputs) | **12%** | 9% | **not repaired**: one move is not interrupted. Below the 13% that count as late |
+| one chain move `deep` (many inputs) | **12%** | 9% | **not repaired**: one move is not interrupted. Just below the 13% that count as late: a late answer of the repaired version may come from here. That is no failure of the repair, but it counts |
 | `Peel.local` | 5% | 5% | one round over the nodes of an equation, no check |
 | last steps: finiteness, intercept test | 1% | 1% | limited to 2% of the limit |
 | `Peel.clean`, `Peel.peel`, library, choice of inputs | 1% | 1% | checks exist |
-| many small effects (`dense`, new default) | - | below .3% | one eigenvalue problem of size N: not measured above 1,800 rows, grows as N^3 |
+| many small effects (`dense`, new default) | - | below .3% | one thin SVD of the N x p inputs; not measured above 1,800 rows |
 
 Late (over 125 s) among the 40 laws: default 4 (longest 135% of the limit), with the patch **0** (longest 107%).
 
 ## Checks
 - No limit: 13 of 13 sets the same as main_next2 in score, equation, coefficients, logZ, mass and number of states (`time_check_C.py same`).
 - `build` and `adopt` of diag/time_check_C.py fail on main_next2 and pass with the patch.
-- `clock`: the time runs out at the first, middle and last call of each of the 26 places that look at the clock (72 jumps per set): no crash, a finite answer. Passed for the first set (normal noise, 3 inputs); 14 inputs and counts still run when this is written.
+- `clock`: the time runs out at the first, middle and last call of each of the 26 places that look at the clock (72 jumps per set): no crash, a finite answer. All passed: 3 inputs (72 jumps), 14 inputs (72, the last ones run by a second process to save time), counts (60 jumps at 25 places).
+- The auditor's own test (grid-audit 05b4625, audit/build_cut.py): 19 fits cut inside the second preparation, which took 37 to 86 s: 18 ended within .3 s of the deadline, one after 1.0 s
 
 ## The test: marks, written before any fit on the closed laws
 | block | sets | versions |
@@ -48,7 +49,8 @@ Late = after 125 reference seconds. "Not worse": lower end of the 80% interval f
 | 3 no harm, equation alone | the same |
 | 4 the 87 sets, late = failure | at most 2 right answers fewer, not more late answers |
 
-Each mark: met, harm shown or not shown (as before). **All met = passed**, and the claim is only "answers in time more often"; better equations are not claimed. Harm shown anywhere = not passed. Mark 1 not testable and no harm = to the owner as that. Against a331ec8: reported by both readings, no mark. Crashed fits are wrong, with error 1, and listed; over 1% in any version stops the test. No second test on these laws.
+Each mark: met, harm shown or not shown (as before). **All met = passed**, and the claim is only "answers in time more often"; better equations are not claimed. Harm shown anywhere = not passed. Mark 1 not testable and no harm = to the owner as that. Against a331ec8: reported by both readings, no mark. Crashed fits are wrong, with error 1, and listed; over 1% in any version stops the test. No second test on these laws; the 300-row version of them stays unused but counts as opened.
+**Reported beside mark 1, without a mark:** answers over 103% of the limit and the longest, both versions (last test: 29 of 200 over 103%). **Beside mark 4:** how many of the 87 sets reach the limit this time; on faster or slower hosts it differs.
 
 **Chance to pass marks 1 to 3** (diag/repair_power.py): 
 | late: default / repaired | all three |
