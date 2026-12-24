@@ -1,5 +1,4 @@
 # Repair of the starts of peel, and its test
-**UNFINISHED, DO NOT RUN: the 300-row block is being enlarged to 200 laws (sin200); its data and the numbers below are not updated yet. The final commit removes this line.**
 **Committed before any fit of the test.** Cause: notes/lorentz_trace.md. Patch: notes/start_fix.patch on main-next (a331ec8 + main_next.patch of synthesis 2795a7fc).
 
 ## The repair
@@ -22,6 +21,7 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 - The laws of n1800 are those on which the scan was developed (850,000 block); a331ec8 has no such advantage. This helps main-next and the repair alike against a331ec8. New are only rows and noise.
 - sin200 and fam400: the scan was chosen and tested on these laws, and main-next became the default because of its results on part of them, so the comparison is, if anything, hard on the repair. The stored rows have the old prior share and don't stand in: main-next is fitted again.
 - sin200 shows whether the scan's gain survives, not harm elsewhere; for that fam400.
+- 810,000-810,199 were seen by both the combined candidate and w = 1/2 during development.
 - Sizes were raised before any fit, by decision of the coordinating session, because of the pass rates below (n1800 100 -> 200, sin 100 -> 200, family 200 -> 400). No further enlargement.
 
 ## Marks, all needed (80% intervals, flat posterior, audit/posterior.py; grader diag/start_grade.py, tested on the true equations and on planted losses)
@@ -69,6 +69,7 @@ Chance that an **equally good** repair meets them: as good as a331ec8 at 1,800 r
 If mark 2 is not testable, this test says nothing about whether the repair cures the loss at 1,800 rows.
 
 ## The cost of computing the scan
+Measured by the auditor before the test, on six laws outside it (850,001-850,009, 1,800 rows, one draw): 2 - 27% of a noise model's time, once 66%. A variant that computes the scan only after the other starts was not better: on 4 of 6 laws it then never computed it, and lost one sine law the repair finds. So the patch stays. **The larger problem is older: on 4 of 6 laws the first start alone uses all the time left, in a331ec8 too.** A share of the time per start is the next, separate step, after this test.
 Left as it is for this test. Every row holds its seconds; reported by number of rows and inputs, also as a share of the limit. If the repair misses only through that, it is the next, separate step.
 
 ## Runs
