@@ -154,3 +154,25 @@ Right: old 7, half 4, own 4; 8 wrong in all three. The 3 repeated losses (0.0/2,
 - Ours: grouped 60 / 60 / 54, error .0005, both versions; few 29 / 29 / 3, error .074 (a331ec8) and .055 (new defaults).
 - few, ours minus trained VaSST, its better case each time: error +.062 [.021, .102] for a331ec8, +.080 [.051, .114] for the new defaults; main +48 points [32, 64], both. Ahead by the amounts at 95%, on our own development sets, which favours us.
 - Training again changes little: the same three trees in 42 to 46 of 60 and 32 to 35 of 40, no parameter moved more than .1.
+
+# FINAL COMPARISON WITH VaSST (240 sets, all fits done, none failed)
+VaSST = its code unchanged (5111a6b), its published settings (2,000 steps, 5,000 draws). For it the better pick (lmpse64 or rmse) and the better of raw and scaled count, per block and measure. Cells: right / main / close, mean error in range. Tables: results/vasst_final.txt, vasst_final_intervals.txt.
+| block | ours a331ec8 | ours, new defaults | VaSST trained, best per measure |
+|---|---|---|---|
+| its equations raw, 90 | 78 / 83 / 83, .0003 | 62 / 62 / 74, .0019 | 2 / 9 / 11, .166 |
+| its equations grouped, 60 | 60 / 60 / 54, .0005 | 60 / 60 / 54, .0005 | 1 / 8 / 7, .075 |
+| few, 40 | 29 / 29 / 3, .074 | 29 / 29 / 3, .055 | 6 / 9 / 2, .135 |
+| laws, 40 | 31 / 31 / 36, .0002 | 30 / 30 / 35, .0002 | 3 / 4 / 8, .066 |
+| wide, 10 | 6 / 6 / 1, .458 | 7 / 7 / 1, .460 | 0 / 0 / 0, .666 |
+Posterior of the difference (flat, 95%), few, laws, wide: both our versions ahead by the amounts (.01 and 3 points) in every case, trained or not, raw or scaled, either pick. The smallest lead in error: few +.062 [.021, .102], laws +.063 [.041, .106], wide +.201 [.093, .363] (a331ec8, trained). Its own equations: counts only, as planned (5 repeats of 6 laws are not 90 independent sets).
+- **Its best arm is not the published one:** without training, given our seconds for draws: its equations raw 9 / 21 / 27, .097; grouped 0 / 31 / 35, .009; laws 3 / 5 / 9, .028. Still behind on every block.
+- **Training at the published settings changes almost nothing** on any block (same three trees in 70% to 93% of the fits by lmpse64 or rmse on the blocks counted; no parameter moved more than .1).
+- **Its repository's float32 score** breaks (above the exact maximum) in 32 of 90 of its own raw sets and 28 of 40 laws; it is not used above.
+- **PySR, stored rows on the same sets, its length pick:** laws 31 / 31 / 37, error .00003: level with ours (right -0 points [-8.6, +8.6]; error difference .0002, far below the amount). wide 3 / 3 / 1, .455 (10 sets). few: only 7 of 40 sets have rows, not judged. Not run on VaSST's equations. So being far ahead of VaSST does not mean being ahead of PySR.
+
+**Choices that favour us:** few, laws and wide are our open development sets; one grader and one set of measures, written by us; our prior and grammar were developed on data like these. **Choices that favour VaSST:** its better pick and better scaling counted after the fact; more seconds than ours on few and wide, and on its equations; its score repaired in double precision; undefined equations graded with its evaluator's constants; `main` forgives small extra terms; its own operators, data ranges and noise levels.
+**Not shown:** other training settings of VaSST; a GPU; its results as printed in the paper, not compared here.
+
+### Coulomb, 15 sets, and the cause over all 45 (synthesis f27fe720; results/vasst_cause_all45.txt)
+Coulomb: old 15, half 12, own 15; the 3 losses (0.2/1, 0.2/3, 0.2/4) all "prior".
+All 45: old 37 right, half 21, own 23. **All 16 losses of the first comparison repeat: 13 new search, 3 prior.** 13 of 16 is more than two thirds, so by the committed rule the new search is THE cause; not "only the clock". half minus old -34.2 points, 80% [-43.8, -25.2] flat, -11.0 [-16.8, -4.3] sceptical: behind in both. These 45 are the three laws where losses had been seen; the other 45 raw sets had none.

@@ -1,0 +1,13 @@
+ours minus PySR (pick), | improvement | 95% interval | 80% interval | P(more than the amount) | verdict
+a331ec8 laws 40 error | -0.000 | -0.001 to -0.000 | -0.000 to -0.000 | 0.00 | BEHIND
+a331ec8 laws 40 main | -0.0 | -8.6 to +8.6 | -4.9 to +4.9 | 0.20 | open
+a331ec8 wide 10 error | +0.001 | -0.056 to +0.033 | -0.032 to +0.021 | 0.27 | open
+a331ec8 wide 10 main | +25.5 | -1.9 to +56.8 | +8.0 to +45.7 | 0.95 | open
+a331ec8 few 7 error | -0.022 | -0.088 to +0.020 | -0.062 to +0.005 | 0.06 | open
+a331ec8 few 7 main | +10.4 | -17.8 to +45.0 | -5.1 to +31.7 | 0.73 | open
+new defaults laws 40 error | -0.000 | -0.000 to -0.000 | -0.000 to -0.000 | 0.00 | BEHIND
+new defaults laws 40 main | -2.2 | -12.5 to +7.0 | -8.4 to +3.2 | 0.11 | open
+new defaults wide 10 error | -0.002 | -0.058 to +0.031 | -0.035 to +0.018 | 0.21 | open
+new defaults wide 10 main | +34.7 | +4.1 to +65.8 | +14.9 to +55.3 | 0.98 | ahead by the amount
+new defaults few 7 error | +0.040 | +0.005 to +0.119 | +0.013 to +0.087 | 0.94 | ahead, amount open
+new defaults few 7 main | +22.8 | -10.5 to +59.7 | +2.5 to +46.8 | 0.89 | open
