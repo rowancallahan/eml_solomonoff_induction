@@ -77,3 +77,6 @@ Left as it is for this test. Every row holds its seconds; reported by number of 
 Driver and grader stop if over 5% of the rows are not ok, or if a set has no good row in any version: a fault of the driver hits all versions alike and would not show in a comparison. Found by the auditor before any run: every fit with some y <= 0 ended as a crash (numpy bool in the row); the first dry runs had y > 0 only.
 Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 1,800 rows (600 + 400 + 800) are there once.
 The host factor is measured with two jobs at once, as the fits run (before: four).
+
+## Deviation (24 December, written before any row of it was seen here)
+The vasst block runs before main is graded, because access to the rented machines ends: 45 parts instead of 10, one machine with 4 CPUs and 8 GB per part, Python 3.12 instead of 3.13, driver and code unchanged. It stays a report without a mark, and is opened only after the grading of main. With 8 GB for two fits side by side a fit can fail for memory; the driver records that.

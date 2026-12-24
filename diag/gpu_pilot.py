@@ -116,9 +116,11 @@ def cpu(m, dev, end, a):  # arm 5: no new start with under 5% of the time left
 def machine(dev):  # GPU model, driver, versions: into every row
     q = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"], check=True, capture_output=True, text=True).stdout.splitlines()[0].split(", ") if dev.type == "cuda" else ["CPU", None]; assert dev.type == "cpu" or torch.cuda.get_device_name(0) in q[0] or q[0] in torch.cuda.get_device_name(0), q
     return dict(gpu=q[0], driver=q[1], torch=torch.__version__, cuda=torch.version.cuda, pilot=hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16])
-def join(out, files, J):  # the pieces (gpu_piece_*.tar.gz) -> one file; nothing is graded here
+def join(out, files, J):  # the pieces (gpu_piece_*.tar.gz, or .jsonl files) -> one file; nothing is graded here
     import tarfile, collections; R = []
-    for f in files: z = tarfile.open(f); R += [json.loads(l) | dict(piece=os.path.basename(f)) for n in z.getnames() if n.endswith(".jsonl") for l in z.extractfile(n)]
+    for f in files:
+        if f.endswith(".jsonl"): R += [json.loads(l) | dict(piece=os.path.basename(f)) for l in open(f)]; continue
+        z = tarfile.open(f); R += [json.loads(l) | dict(piece=os.path.basename(f)) for n in z.getnames() if n.endswith(".jsonl") for l in z.extractfile(n)]
     where = collections.defaultdict(list); [where[r["arm"], r["seed"]].append(r["piece"]) for r in R]; double = {k: v for k, v in where.items() if len(v) > 1}; assert not double, ("double: leave one of the files out", double)
     for k in sorted({r["arm"] for r in R}):
         Q = [r for r in R if r["arm"] == k]; miss = sorted({l["seed"] for l in J} - {r["seed"] for r in Q}); assert not miss, (f"arm {k}: laws missing", miss)

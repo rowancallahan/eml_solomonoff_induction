@@ -69,6 +69,13 @@ CODE=.. GAUDIT=.. python diag/gpu_pilot.py report gpu_rows.jsonl results/gpu_pil
 - Python through uv. AFTER="sudo shutdown ..." on a real machine.
 - Whether the GPU machine's CPU is slower than ours: the last step of arms 1 and 2 runs there.
 
+## Deviations of the first GPU run (24 December, written before any of its rows was seen here)
+Run by the coordinating session on a rented account whose access ended the same morning.
+- It runs on main-next, before the verdict on the repair of peel's starts. That is the version of the committed arms 4 and 5 (new_arm4, new_arm5), so the comparison is sound, but it says nothing about the repaired version.
+- GPU: NVIDIA L4, 24 GB, driver 580.196.07, torch 2.16.0+cu132; not an A100. A miss is a miss for this GPU at 600 s.
+- One job per law and arm by another wrapper instead of gpu_job.sh; `check` passed once on CUDA (reported), not before every job. Files of rows instead of pieces: `join` takes them with the same refusals.
+- Rules, laws and pass limit unchanged.
+
 # History: the first version, for a331ec8 (23 December). Its arm 4 rows stay as information
 One file, diag/gpu_pilot.py, the same on CPU and CUDA. Written and tested on CPU only; no GPU run yet. **The rules and the pass limit below were committed before any GPU run.**
 
