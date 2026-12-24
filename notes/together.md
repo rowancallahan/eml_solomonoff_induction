@@ -70,3 +70,5 @@ The fresh block of the auditor met its mark (grid-audit d2cc75b, notes/shares_bl
 - dense7.patch = dense6.patch with these counts, "about" before the share, the comment beside RIGHT, and odds as a plain number of two digits ("about 130 : 1", before "1.3e+02"; tried on 200,001 leads: same value, never an exponent, never longer). Three lines differ. For a331ec8 + main_next.patch; hashes in dense7.sha256 (only bench_unified.py is new).
 - patches/same7.py, 6 sets, once with each patch: equation, noise model, constants, score, evidence, number of scored graphs and lead equal to the last digit.
 - Not merged; the line is the owner's decision.
+- Final dense7.patch (bbc55adf) read and rebuilt by the auditor, no objection.
+- **Open, to be changed together with a merge, not before:** the odds are too sure of themselves (130 : 1 would mean 99%, the share there is about 79%). Text proposed by the auditor, after the share: "Go by this share, not by the odds: they are too sure."
