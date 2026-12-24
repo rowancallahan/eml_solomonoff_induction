@@ -3,7 +3,7 @@ y = c + dense part + large terms + noise.  By seed mod 10: 4 D = dense part only
 usage: family_dense.py test | examples SEED..; development seeds open, TEST needs FROZEN"""
 import os, sys, collections, numpy as np, family as F0
 from family import value, inputs, TXT, KINDS, SHARE, digest
-DEV, TEST, SALT, CELL = range(840_000, 840_100), range(845_000, 845_100), 20261225, "DXSDXSDXSD"
+DEV, TEST, SALT, CELL = range(840_000, 840_200), range(845_000, 845_100), 20261225, "DXSDXSDXSD"
 def draw(seed):
     assert seed in DEV or seed in TEST and os.environ.get("FROZEN"), "sealed until a version is frozen"; rng = np.random.default_rng([seed, SALT]); cell = CELL[seed % 10]; k, m = (0 if cell == "D" else int(rng.integers(1, 6))), (int(rng.integers(1, 3)) if cell == "S" else 0)
     loguni = lambda a, b: int(round(np.exp(rng.uniform(np.log(a), np.log(b))))); p, N = loguni(20, 1000), loguni(50, 500); positive = bool(rng.random() < .5); rho = float(rng.choice([0, 0, .5, .8])); noise = float(rng.choice([.1, .3, 1.]))
