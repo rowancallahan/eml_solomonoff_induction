@@ -1,0 +1,17 @@
+set | true law at 1/2, at W0 | printed at 1/2, at W0 (<= upper bound) | verdict
+CL/0.2/1 | 302.3 302.8 |  304.4 302.0 | WRONG ONE HIGHER true law higher
+CL/0.2/3 | 265.8 266.4 |  267.2 261.3 | WRONG ONE HIGHER true law higher
+CL/0.2/4 | 291.0 291.6 |  294.0 288.2 | WRONG ONE HIGHER true law higher
+CPE/0.0/2 | 284.7 285.3 | ~ 138.6 with 9 constants, <=  164.8 164.8 | true law higher true law higher
+CPE/0.0/4 | 200.2 200.8 | ~ 86.1 with 9 constants, <=  112.3 112.3 | true law higher true law higher
+CPE/0.2/3 | -365.3 -364.7 | ~ -439.5 with 9 constants, <=  -413.3 -413.3 | true law higher true law higher
+FCE/0.0/2 | -1755.6 -1755.0 | ~ -1807.2 with 13 constants, <=  -1769.4 -1769.4 | true law higher true law higher
+FCE/0.0/3 | -1702.2 -1701.6 | ~ -1715.1 with 16 constants, <=  -1668.5 -1668.5 | open open
+FCE/0.0/4 | -1687.0 -1686.4 | ~ -1744.9 with 11 constants, <=  -1712.9 -1712.9 | true law higher true law higher
+FCE/0.1/0 | -1727.6 -1727.0 | ~ -1815.8 with 15 constants, <=  -1772.1 -1772.1 | true law higher true law higher
+FCE/0.1/1 | -1758.7 -1758.1 | ~ -2180.3 with 17 constants, <=  -2130.8 -2130.8 | true law higher true law higher
+FCE/0.1/2 | -1710.5 -1710.0 | ~ -1711.1 with 14 constants, <=  -1670.3 -1670.3 | open open
+FCE/0.1/4 | -1776.1 -1775.6 | ~ -1776.8 with 8 constants, <=  -1753.5 -1753.5 | open open
+FCE/0.2/1 | -1851.2 -1850.6 | ~ -1867.3 with 11 constants, <=  -1835.3 -1835.3 | open open
+FCE/0.2/3 | -1872.8 -1872.3 | ~ -1942.4 with 14 constants, <=  -1901.6 -1901.6 | true law higher true law higher
+FCE/0.2/4 | -1812.4 -1811.9 | ~ -2273.9 with 15 constants, <=  -2230.2 -2230.2 | true law higher true law higher

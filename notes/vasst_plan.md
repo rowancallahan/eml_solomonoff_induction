@@ -118,3 +118,8 @@ Per set, only where old is right and half wrong ON THE SAME HOST:
 4. In 2 and 3 half is run again with three times the budget (600 s). Right then: "needs more time"; still wrong: "misses it".
 Sets lost in the first comparison where old is wrong too on this host, or half is right: "not repeated", the clock or the host.
 Over the sets: a cause is THE cause if it holds in at least two thirds of the repeated losses, else "mixed"; "only the clock" if fewer than 5 of the 16 losses repeat, or at least two thirds of them fall under "needs more time". Counts are always given, for both hosts. Whether half is behind old at all: posterior of the difference in right answers on the 45 sets, 80% interval (own versions), flat and sceptical prior.
+
+### The prior alone, no search (vasst_prior.py, results/vasst_prior.txt): the 16 lost sets
+- **CL, 3 of 3: the prior prefers the wrong equation** at w = 1/2 (by 2.1, 1.4 and 3.0) and the true law at the old share (by .8, 5.1, 3.4). Four plain inputs gain 1.47 each (5.9), a root that is no plain input loses .57. The evidence of the two is close there: noise .2 is large for this law.
+- **FCE and CPE, 13 of 13: the true law has the higher posterior** under both shares, so the search missed it. In 9 this is a bound (evidence of the printed equation, constants and symbols free). In 4 (FCE/0.0/3, 0.1/2, 0.1/4, 0.2/1) the bound does not decide; there it rests on charging the printed equation for its constants: true law ahead by 12.9, .6, .7 and 16.1 with all its operators and inputs still free of charge.
+- Which change made the search miss them (combined search, share, or time) is what the three arms are for.
