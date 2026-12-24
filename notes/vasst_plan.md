@@ -123,3 +123,12 @@ Over the sets: a cause is THE cause if it holds in at least two thirds of the re
 - **CL, 3 of 3: the prior prefers the wrong equation** at w = 1/2 (by 2.1, 1.4 and 3.0) and the true law at the old share (by .8, 5.1, 3.4). Four plain inputs gain 1.47 each (5.9), a root that is no plain input loses .57. The evidence of the two is close there: noise .2 is large for this law.
 - **FCE and CPE, 13 of 13: the true law has the higher posterior** under both shares, so the search missed it. In 9 this is a bound (evidence of the printed equation, constants and symbols free). In 4 (FCE/0.0/3, 0.1/2, 0.1/4, 0.2/1) the bound does not decide; there it rests on charging the printed equation for its constants: true law ahead by 12.9, .6, .7 and 16.1 with all its operators and inputs still free of charge.
 - Which change made the search miss them (combined search, share, or time) is what the three arms are for.
+
+### Three arms, second host, 7 of the lost sets so far (results/vasst_lost_host1.jsonl)
+| set | old | half | own | true law ahead at w = 1/2 | cause by the rule |
+|---|---|---|---|---|---|
+| CL/0.2/1, 3, 4 | right | wrong | right | -2.1, -1.4, -3.0 | prior |
+| FCE/0.0/2, 0.1/2, 0.2/3 | right | wrong | wrong | 407, 103, 1,268 | new search |
+| CPE/0.0/2 | right | wrong | wrong | 21 | new search |
+- `own` returns (nearly) the same wrong equation as `half` on those four, so the share is not involved. This agrees with search-additive's trace (083ecdea: the sine scan replaces the chains' state as first start of the climb and uses up the time). Repeats at 600 s not run yet.
+- **Noise of the three CL losses against the law's own spread (sd): 218%, 243%, 237%** (noise .2, law .092, .082, .084); the true law itself explains 18%, 12% and 17% of the variance. So the prior decides there because the data hardly do.
