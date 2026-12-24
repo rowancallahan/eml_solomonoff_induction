@@ -1,4 +1,4 @@
-"""Grades the test of notes/start_fix.patch by the marks of notes/start_fix.md.   AUD = checkout of grid-audit cf1c1fc, GL = of grid-linear 91c6611b   python diag/start_grade.py main OUT ROWS.jsonl.. | vasst OUT ROWS.. (needs VD = folder of vasst_data.py; report only) | test
+"""Grades the test of notes/start_fix.patch by the marks of notes/start_fix.md.   AUD = checkout of grid-audit fe7d0cb2, GL = of grid-linear 91c6611b   python diag/start_grade.py main OUT ROWS.jsonl.. | vasst OUT ROWS.. (needs VD = folder of vasst_data.py; report only) | test
 Nothing is graded unless every row is there once.  Right, errors, size: the audit's grader (laws120_grade, family_grade); intervals: its posterior.py, flat."""
 import os, sys, json, multiprocessing, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); A = os.environ["AUD"]; os.environ.setdefault("NL", "/nonexistent"); os.chdir(os.environ["GL"]); sys.path[:0] = [f"{A}/audit", os.environ["GL"], HERE]
 import laws120_grade as L, new_law_run as R, new_laws as NL, posterior as PO, start_drive as D
