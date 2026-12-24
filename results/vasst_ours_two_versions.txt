@@ -1,0 +1,36 @@
+                                        sets  right  main  close      mse  mse_med      ex  length  secs broken  undefined
+block   method             scaled pick                                                                                    
+few     ours                              40     29    29      3   0.0737  0.00497   0.191      10   7.8      0          0
+        ours, new defaults                40     29    29      3   0.0551  0.00464    0.17      10  15.4      0          0
+grouped ours                              60     60    60     54  0.00045 1.96e-08 0.00487    14.5   112      0          0
+        ours, new defaults                60     60    60     54  0.00045 1.55e-08 0.00487    14.5   112      0          0
+laws    ours                              40     31    31     36 0.000179 1.75e-05  0.0104    14.5  71.9      0          0
+        ours, new defaults                40     30    30     35 0.000183 1.66e-05  0.0111    14.5  60.3      0          0
+paper   ours                              90     78    83     83 0.000306 4.16e-08  0.0181      12   125      0          0
+        ours, new defaults                90     62    62     74  0.00194 2.75e-06   0.149      12   145      0          0
+wide    ours                              10      6     6      1    0.458    0.316    0.62       6  5.35      0          0
+        ours, new defaults                10      7     7      1     0.46    0.316   0.588       6   7.7      0          0 
+
+per law
+                                             sets  right  main  close      mse  mse_med       ex  length  secs broken  undefined
+block   law  method             scaled pick                                                                                     
+grouped CL   ours                              15     15    15      9   0.0018 6.47e-05   0.0195      10   6.3      0          0
+             ours, new defaults                15     15    15      9   0.0018 6.47e-05   0.0195      10   5.6      0          0
+        CPE  ours                              15     15    15     15 3.06e-07  1.8e-08 2.48e-06      17   123      0          0
+             ours, new defaults                15     15    15     15 2.11e-07 7.81e-09 6.99e-07      17   158      0          0
+        FCE  ours                              15     15    15     15 2.64e-08 8.46e-09 2.91e-08      12   129      0          0
+             ours, new defaults                15     15    15     15 2.64e-08 8.46e-09 2.91e-08      12   112      0          0
+        FTC  ours                              15     15    15     15 1.83e-07 6.75e-09 1.04e-06      17   129      0          0
+             ours, new defaults                15     15    15     15 1.92e-07 6.75e-09 1.17e-06      17   184      0          0
+paper   CL   ours                              15     15    15      9   0.0018 6.47e-05   0.0195      10   110      0          0
+             ours, new defaults                15     12    12      9   0.0115 6.47e-05    0.212      10  99.8      0          0
+        CPE  ours                              15      7    12     15 3.53e-06 2.12e-08   0.0743      18   203      0          0
+             ours, new defaults                15      4     4      8 6.83e-05 9.58e-05    0.601      42   203      0          0
+        FCE  ours                              15     15    15     15 2.64e-08 8.46e-09 2.91e-08      12   201      0          0
+             ours, new defaults                15      5     5     13 6.68e-05 1.35e-05   0.0687      47   205      0          0
+        FTC  ours                              15     15    15     15 1.06e-07 6.75e-09 1.06e-07      12   127      0          0
+             ours, new defaults                15     15    15     15 1.06e-07 6.75e-09 1.06e-07      12   201      0          0
+        sim1 ours                              15     11    11     14 2.77e-05  1.1e-05   0.0144      14   100      0          0
+             ours, new defaults                15     11    11     14 2.77e-05  1.1e-05   0.0144      14   100      0          0
+        sim2 ours                              15     15    15     15 3.96e-06  8.6e-07 0.000379       6  79.4      0          0
+             ours, new defaults                15     15    15     15 3.96e-06  8.6e-07 0.000379       6  71.7      0          0

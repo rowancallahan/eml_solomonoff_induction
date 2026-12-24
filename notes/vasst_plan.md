@@ -83,3 +83,28 @@ Right / main / close. "Our time" = draws until our seconds are used. Its picks: 
 - **Noise-level caveat:** its better pick on `close` is rmse, chosen by training error only.
 - **Change to the grader, made after the run and before this table was seen** (it stopped on the first such row): 16 of 1,350 printed equations contain log(x - x) or a / (x - x), undefined as printed. They are graded with the constant its own evaluator uses there (log 1e-6, or +-1,000). None of the 16 is right; three count as `main` because of this rule (grouped CPE/0.0/4, our time, all three picks), so without it those cells are one lower; errors were always from its own evaluator.
 - The run stopped at the 2 hour limit of its task after 182 of 240 untrained sets and was resumed; whole sets only are written, so nothing is lost or doubled.
+
+## Its published method (2,000 training steps, 5,000 draws) on its own equations, raw inputs, 90 sets (results/vasst_trained_paper.txt)
+Settings read again from appendix H.1 and equal to ours (AdamW, 5e-5, 2,000 steps, S = 8, clipping 1).
+| pick | trained: right / main / close, error | untrained, same draws' seeds |
+|---|---|---|
+| lmpse64 | 2 / 9 / 11, .166 | 2 / 9 / 11, .166 |
+| rmse (paper's rule) | 2 / 2 / 3, .186 | 2 / 2 / 3, .185 |
+| lmpse (repository) | 0 / 0 / 0, .250 | 0 / 0 / 0, .245 |
+- **Training changes almost nothing at these settings:** the same three trees in 84, 83 and 80 of 90 sets, no parameter moved more than .08, median 149 s against 12 s. Shown on 6 equations x 3 noise levels x 5 seeds. It says nothing about other settings (a larger learning rate was not tried, by rule).
+- Ours on the same sets: 78 / 83 / 83 (a331ec8), 62 / 62 / 74 (new defaults).
+
+## Untrained arms on few, laws, wide (results/vasst_untrained_rest*.txt)
+Both our versions are ahead by more than the minimum amounts (.01 and 3 points, 95%) of every untrained arm, with raw or scaled inputs, by lmpse64 and by rmse. These blocks come from our own open development sets, which favours us; trained arm still to come.
+
+## Our new defaults (main-next e2aeead6, w = 1/2 + combined search) against a331ec8, right of
+| block | a331ec8 | new defaults | relative error in range |
+|---|---|---|---|
+| paper raw, 90 | 78 | **62** | .0003 -> .0019 |
+| grouped, 60 | 60 | 60 | same |
+| few, 40 | 29 | 29 | .074 -> .055 |
+| laws, 40 | 31 | 30 | same |
+| wide, 10 | 6 | 7 | same |
+- **A loss on paper raw:** FCE 15 -> 5, CPE 7 -> 4, CL 15 -> 12; none gained. The runs were on different hosts at different times and more fits reached the 200 s limit (44 of 90 against 31), so the size is not settled.
+- **Not only the clock:** the three CL losses ended before the limit. CL/0.2/1 repeated here, one host, one at a time (vasst_lost.py): at w = 1/2 the wrong exp(linear sum) has log posterior 304.4, the true law 302.3; at the old share 302.0 against 302.8. There the PRIOR does it, and new code with the old share returns the right law.
+- FCE and CPE: 13 losses, all at the limit in both versions; the noiseless ones cannot be the prior (long sums that fit worse than the exact law), so a search that did not get there in time. The same three-arm test is running on 11 of them and the other two CL sets.
