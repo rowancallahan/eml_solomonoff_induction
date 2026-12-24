@@ -51,3 +51,5 @@ If another version is frozen later, with another infer.py or model.py, these sha
 - Not covered: other mixtures than 1 : 1, real data, another version of the search.
 
 **dense7.patch (real-data c6581ab4, sha256 41a9b366e6583601), read 24 December:** the text after this block. Rebuilt by the auditor: against dense6.patch only two lines of bench_unified.py differ (counts 38 and 46, "about", the comment); infer.py and model.py byte for byte those of this block, so nothing has to be fitted again. infer.py + model.py + bench_unified.py: 0864bf190183a5ee. Also applies on both variants of the time patch as they stand. Whether the line is printed is the owner's decision.
+
+**Replaced by the version of real-data bbc55adf (sha256 1e1c382559b50497), read 24 December:** one more line of text, odds as plain numbers ("about 130 : 1"). infer.py and model.py unchanged; infer.py + model.py + bench_unified.py: 430006b96802cee1. Sentences printed for 9 leads on both scales and read.
