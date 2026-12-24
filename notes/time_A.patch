@@ -19,14 +19,38 @@
          return s.tab[k]
      def guess(s, top, R):  # the exact score predicted by one Gauss-Newton step at the constants of the frozen roots R: one least squares
          k = (top, tuple(R)); C = [s.cols(e) for e in R]
+@@ -489,15 +492,15 @@
+             for h in (("sin", ("sh", e, float(np.arctan2(b[1], b[0])))), ("sin", e), ("cos", e)): out[wr(h)] = 0
+         return list(out)
+     def pursue(s, rounds=5):  # inputs, then wave after wave while the exact score rises.  The result depends on the inputs alone: the second peel of a fit takes it, and the states scored on the way, from m.waved
+-        if (k := tuple(s.vs)) in (W := s.m.__dict__.setdefault("waved", {})): s.tab.update(W[k][1]); return W[k][0]
+-        old = set(s.tab); st = s.best([], s.exact(0, [("x", j) for j in s.vs]) if len(s.vs) < s.N / 4 else None)
+-        for _ in range(rounds):
+-            if time.time() > s.m.t_end: break
++        k, W = tuple(s.vs), s.m.__dict__.setdefault("waved", {}); st, tab, n = W.get(k, (None, {}, 0)); s.tab.update(tab); old = set(s.tab) - set(tab)  # n: waves done; a scan cut by the clock goes on from there
++        st = st or s.best([], s.exact(0, [("x", j) for j in s.vs]) if len(s.vs) < s.N / 4 else None)
++        while n < rounds and time.time() < s.m.t_end:
+             R = [frz(e, iter(th)) for e, th in st.items()]; C = [x for x in (s.exact(0, R + [w]) for w in s.waves(R)) if np.isfinite(x.lp)]
+-            new = max([st] + [s.clean(x) for x in sorted(C, key=lambda x: -x.lp)[:3]], key=lambda x: x.lp)
+-            if new.lp <= st.lp + 1e-6: break
+-            st = new
+-        W[k] = st, {q: x for q, x in s.tab.items() if q not in old}; return st
++            new = max([st] + [s.clean(x) for x in sorted(C, key=lambda x: -x.lp)[:3]], key=lambda x: x.lp); up = new.lp > st.lp + 1e-6
++            if time.time() < s.m.t_end: n = n + 1 if up else rounds
++            if up: st = new
++        if np.isfinite(st.lp): W[k] = st, {q: x for q, x in s.tab.items() if q not in old}, n
++        return st
+     def climb(s, st, rounds=4):  # residual moves on the current equation: a new root or each root given the others, and every node given everything else
+         for _ in range(rounds):
+             R = [frz(e, iter(th)) for e, th in st.items()] if st.top == 0 else []; new = s.best(s.local(st), st)
 @@ -536,8 +539,8 @@
              if time.time() > m.t_end or not vs: continue
              P = Peel(m, vs, extra=extra); P.tab = tab
              S = [new]  # every pilot's answer is improved, not only the best of them: the way to the truth can start at the second best
 -            if vs not in done: done.add(vs); S = [max(new, P.pursue(), key=lambda x: x.lp)] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))]
 -            new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
-+            if vs not in done: done.add(vs); w = m.part(6, P.pursue); S = [new] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))] + [w]
-+            S = list(dict.fromkeys(S)); new = max([m.part(len(S) - i + 1, P.climb, x) for i, x in enumerate(S)], key=lambda x: x.lp)  # equal parts of the time for the starts and for what comes after them; what one leaves goes to the next
++            if vs not in done: done.add(vs); w = m.part(7, P.pursue); S = [new] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))] + [w]
++            S = [x for x in dict.fromkeys(S) if np.isfinite(x.lp)]; new = max([m.part(len(S) - i + 1, P.climb, x) for i, x in enumerate(S)], key=lambda x: x.lp)  # equal parts of the time for the starts and for what comes after them; what one leaves goes to the next
          if new.lp <= st.lp + 1e-6: break
          st = new
      return max(st, new, key=lambda x: x.lp), tab

@@ -2,15 +2,23 @@
 Why: notes/start_fix.md. At 1,800 rows computing the sine scan and the first one or two starts can use up the limit; late answers count as failures. On main-next (a331ec8 + main_next.patch of synthesis 2795a7fc). Prior, evidence and the moves of the chains are untouched.
 
 ## What changes (notes/time_A.patch, time_B.patch)
-1. **Parts of the time:** `part(n, f)` runs f with 1 / n of the time that is left. In the first round of peel: 1/6 for computing the scan; then the starts (chains' state, 3 pilots, the scan's sum last), each an equal part of what is left, one more part being kept for all that follows. What a step leaves goes to the next, so the last start gets half of the rest. No tuned number.
+1. **Parts of the time:** `part(n, f)` runs f with 1 / n of the time that is left. In the first round of peel there are 7 steps: computing the scan, 5 starts (chains' state, 3 pilots, the scan's sum last) and all that follows. The scan gets 1/7 of the time left, then each start an equal part of what is left. **Not in a part:** set-up and the three pilots before their improvement (over a quarter of the time left in 9 of 200 fits, the auditor's count); a pilot cut short gives no start at all, so cutting it would waste its time. What a step leaves goes to the next, so the last start gets half of the rest. No tuned number.
 2. **Adopting:** the best state and the best finite one always, the others (30 best) only while there is time.
 3. **A repair:** a structure not scored for lack of time was remembered as impossible (-inf) for the rest of the fit. It is no longer remembered.
+4. **A cut scan goes on:** its result was kept for the whole fit, also when the clock had cut it. Now the number of finished waves is kept with it, and the next peel goes on from there.
+5. **Starts without a score** (the deadline passed before the first exact fit) are left out; they made the fit crash.
 
 A and B differ in one place: when only one start is left to improve (all rounds after the first), A gives it half of the rest and keeps half for the second chains; B gives it everything, as before.
 
+## Two defects of the first draft (c5307ea), found by the auditor
+4 and 5 above: the draft remembered a cut scan as finished, and crashed when the deadline passed while Peel was built. Both came from my patch: main-next drops such a start, and there a cut scan meant the end of the fit. The development run on c5307ea was stopped; **none of its rows is used**, nor the first look below, which was on the draft too.
+Changed at the same time: the scan's part is 1/7, not 1/6. The rule "equal parts for the steps still to come" was miscounted. It was not chosen by any result.
+`diag/time_check.py` (run in the folder of the code): `late` and `memo` fail on the draft and pass on A and B; so do the two checks of the auditor's audit/time_check.py. `same`: without a limit the scan equals main-next's on 3 sets. `fuzz`: 24 fits with limits of .3 to 12 s, three noise models, 4 and 20 inputs, no crash, for A and for B. `check_v2.py kernelcheck`: output identical to main-next.
+Seen on the way, not changed: with an exactly doubled input column the scan finds nothing (no finite score), in main-next too.
+
 ## Development (open laws, no claim)
 200 open laws at 1,800 rows (block n1800 of the last test), limit 120 reference s, A and B in turn on the same host: `HOST=name bash diag/time_run.sh dev 12 K [K ..]`, K = 0 .. 11.
-A first look at 20 of these laws, 13 of them picked because the versions had differed, showed no difference between A and B, and none against main-next in the number right.
+A first look at 20 of these laws with the draft, 13 of them picked because the versions had differed, showed no difference between A and B, and none against main-next in the number right. It is void (see above).
 **Rule of the choice, written before the run:** overruns (over 125 s) as failures.
 1. More right answers by at least 4 laws wins. 2. Else the lower mean squared error, if they differ by more than .005. 3. Else A (the two are equally long; A keeps time for the second chains).
 **No test is asked for if the chosen one** has fewer right answers than main-next's stored rows on the same laws (131 with overruns as failures, 138 without), by either reading: then I report that instead.
@@ -40,8 +48,11 @@ Everything seen on these laws is development: they were used three times now.
 | D no harm at 300 rows, late = failure | not worse than main-next; median time at most +10% |
 | E family | the five no-harm limits, as in the last test |
 
-At 300 rows a331ec8 is reported beside it, without a mark. The groups with and without sin / cos, late answers, overlong equations, the starts reached and the sets with more inputs than rows are described.
+At 300 rows a331ec8 is reported beside it by the same reading, without a mark; harm shown there goes to the owner by name. The groups with and without sin / cos, late answers, overlong equations, the starts reached and the sets with more inputs than rows are described.
 **Reading**, as before: each mark is met, harm shown (whole interval on the wrong side) or not shown. Passed = all met. Any harm shown = not passed. A missed = not passed, "not shown to be better". A met, no harm shown, but something not shown = to the owner as exactly that. No second test on the same laws.
+**The claim, fixed now.** If all marks are met, "better equations" is said only if the equation alone, against main-next at 1,800 rows, shows the gain of A as well (same rule). Else: "answers in time more often, equations not shown to be better". Three late answers fewer are already .015 of error.
+**VaSST, 90 raw sets of 6 laws:** no mark, but its reading is fixed: the stated limit "large laws with many rows" is dropped only if the patch is not worse there than a331ec8, lower end of the 80% interval above -3 points; otherwise it stays, whatever A says. The interval is drawn over the 6 laws (random weights on laws), not over the sets. Late there: after 208 s (limit 200, same ratio).
+**Crashed fits** count as wrong, error 1, and are listed; more than 1% crashed in any version stops the test.
 
 ### Chances, before the run (diag/time_power.py, simulated from the rows of the last test, 200 laws)
 | the patch is really | A | not worse than a331ec8 (B) | equation alone (C) | A, B, C together |
