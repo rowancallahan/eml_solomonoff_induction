@@ -1,4 +1,54 @@
 # GPU pilot: does a GPU find equations that our CPU search misses, per minute of wall time?
+diag/gpu_pilot.py, the same file on CPU and CUDA. No GPU run yet. **Rule for the laws, arms and pass limit below were committed before any run of an arm on these laws.** Version of 24 December, for the new default (a331ec8 + notes/main_next.patch of branch synthesis; prior share w = 1/2). The first version, for a331ec8, is at the end as history.
+
+## Arms, 600 s of wall time per equation each
+- **1 Soft exp-minus-log trees:** complete binary trees of depth 4, node = exp(u) - ln|v|, u and v = a + b (soft choice among 1 and all inputs) + c (soft gate) child; 10,000 starts at once, Adam, temperature 1 -> .1, choices fixed in the last third; hardened. The inputs are a linear part beside the tree. Cannot represent sin or cos.
+- **2 Hard trees from our prior:** forests of 1 - 4 roots (each a plain input with probability w, else drawn from the grammar; up to 15 symbols, no exp output), evidence exact in batches of 200,000.
+- **4 The CPU method** (fit1, normal noise, one core), which stops by itself. For information.
+- **5 The same with restarts** from new seeds until the 600 s are used, best score counts. **This one decides.**
+- Arms 1 and 2 share the last step (15% of the time): the 40 best structures, each also without offsets and without constants, scored exactly by our own model on the CPU, the 5 best cleaned, the best one proven finite is the answer. Arm 3 (all pairs of inputs) was dropped on a CPU rehearsal.
+
+## Laws (diag/gpu_pilot_dev.json; rule in diag/gpu_pilot_dev.py, committed in cf58e860 before its fits)
+Open laws 850,000-850,359 only. Up to 14 search misses of the new version (truth proven finite and more than 3 nats above its answer in 110 s), those without sin / cos first (up to 7), and 6 laws it finds; always the lowest seeds.
+
+## Pass limit
+- "Found" = the score of the answer is at least the truth's score - 1 nat.
+- **Arm 1 or 2 passes** if it finds at least 3 laws that arm 5 misses, and in total at least as many as arm 5. Otherwise dropped.
+- The misses are chosen because our method failed on them, which favours the other arms. A pass is a reason for a test on fresh laws, not a result.
+- Arms 4 and 5 are finished and committed ungraded before any GPU row is seen.
+
+## The GPU job
+On any machine with this repository; the pack holds code and data, so the GPU machine needs no access to GitHub:
+```
+bash diag/gpu_job.sh pack gpu_pilot.tar.gz
+```
+On the GPU machine (A100, driver 580 or newer, about 10 GB of disk, internet for pip):
+```
+tar xzf gpu_pilot.tar.gz
+HOURS=8 AFTER="sudo shutdown -h now" bash gpu_pilot/diag/gpu_job.sh run OUT
+```
+It checks files, driver and Python, makes a venv, runs `check` (about 1 min; also one full batch of each arm, with its memory), arm 2, arm 1, and leaves OUT/gpu_pilot_results.tar.gz in every case, also after an error or at the time limit. The same command resumes. Leave AFTER out if the machine should stay on: **with it, fetch of the results must not depend on the machine running** (e.g. OUT on a disk that survives).
+Verdict, back here: `CODE=... GAUDIT=... python diag/gpu_pilot.py report arm1.jsonl arm2.jsonl results/gpu_pilot/new_arm4.jsonl results/gpu_pilot/new_arm5.jsonl`
+
+## Tested without a GPU
+- `check` on CPU: evidence equal to Model.score within .001 nats on 1,950 forests, prior equal on 1,948 (the other two hold a repeated subtree, which is cheaper); 858 hardened soft trees have the values of the tensor code.
+- diag/gpu_traps.py: every tensor of arms 1 and 2 names its device; float32 throughout; loss and evidence run on fake CUDA tensors, which raise on mixed devices; peak memory of a full batch 3.4 GB (arm 2) and 1.4 GB (arm 1), measured on CPU.
+- The installed torch 2.16.0 (CUDA 13.2) holds code for the A100 (sm_80).
+- Rehearsal from an empty folder: clone, pack, unpack, new venv, all arms at 20 s on 2 laws; a fit killed in the middle and resumed; time limit; no GPU -> stops at once.
+
+## Found by these tests and repaired
+- Hardened trees with redundant constants: the exact scorer refused them all. Now in a form without redundancy.
+- exp cut off inside a tree, but not in the exported equation. Such trees are now invalid.
+- After a killed job its fit ran on by itself, and a second job could start beside it. Now a lock; `report` refuses a law twice, missing laws and mixed time limits.
+- numpy 2.5 needs Python 3.12, rented machines often have 3.10: the job then gets Python 3.13 through uv.
+
+## Untested until there is a real GPU
+- Everything that runs on CUDA itself: speed, real memory, the backward pass and Adam, random numbers and `multinomial` with 3 million draws, small batched `linalg.solve_ex` and `qr`, `nonzero` in the stack (255 waits per batch: may leave the GPU idle).
+- The driver check (reads nvidia-smi), and the fallback TORCH=... for old drivers: the index of pytorch.org is not reachable from here.
+- Python through uv. AFTER="sudo shutdown ..." on a real machine.
+- Whether the GPU machine's CPU is slower than ours: the last step of arms 1 and 2 runs there.
+
+# History: the first version, for a331ec8 (23 December). Its arm 4 rows stay as information
 One file, diag/gpu_pilot.py, the same on CPU and CUDA. Written and tested on CPU only; no GPU run yet. **The rules and the pass limit below were committed before any GPU run.**
 
 ## Arms, 600 s of wall time per equation each
