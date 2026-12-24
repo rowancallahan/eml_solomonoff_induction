@@ -168,7 +168,7 @@ Posterior of the difference (flat, 95%), few, laws, wide: both our versions ahea
 - **Its best arm is not the published one:** without training, given our seconds for draws: its equations raw 13 / 25 / 27, .094; grouped 0 / 31 / 35, .009; laws 3 / 6 / 11, .023; few 6 / 9 / 1, .124 (after the correction below). Still behind on every block, **but ahead of us on one of its laws, sim1** (see the correction).
 - **Training at the published settings changes almost nothing** on any block (same three trees in 70% to 100% of the fits, by block and pick; no parameter moved more than .1).
 - **Its repository's float32 score** breaks (above the exact maximum) in 32 of 90 of its own raw sets and 28 of 40 laws; it is not used above.
-- **PySR, stored rows on the same sets, its length pick:** laws 31 / 31 / 37, error .00003: level with ours (right -0 points [-8.6, +8.6]; error difference .0002, far below the amount). wide 3 / 3 / 1, .455 (10 sets). few: only 7 of 40 sets have rows, not judged. Not run on VaSST's equations. So being far ahead of VaSST does not mean being ahead of PySR.
+- **PySR, stored rows on the same sets, its length pick:** laws 31 / 31 / 37, error .00003: level with ours (right -0 points [-8.6, +8.6]; error difference .0002, far below the amount). wide 3 / 3 / 1, .455 (10 sets). few: only 7 of 40 sets have rows, not judged. On VaSST's equations: last section. So being far ahead of VaSST does not mean being ahead of PySR.
 
 **Choices that favour us:** few, laws and wide are our open development sets; one grader and one set of measures, written by us; our prior and grammar were developed on data like these. **Choices that favour VaSST:** its better pick and better scaling counted after the fact; more seconds than ours on few and wide, and on its equations; its score repaired in double precision; undefined equations graded with its evaluator's constants; `main` forgives small extra terms; its own operators, data ranges and noise levels.
 **Not shown:** other training settings of VaSST; a GPU; its results as printed in the paper, not compared here.
@@ -187,17 +187,18 @@ Where every y is positive our program fits two noise models, half the budget eac
 - "The three CL losses ended before the limit" was said from `secs`. For these three it holds: some y are negative, so there is one noise model, and synthesis's wall equals secs.
 - In a message to the owner "35 of 60" was given for the untrained arm on grouped; that is the count for close. The count for main is 31.
 
-### PySR on VaSST's own equations, PARTIAL: 60 of 150 sets (synthesis fb723f3; results/vasst_pysr_own60.txt)
-Repeats 0 and 1 of every law and noise level (shards 0 and 1 of 5); all methods below on these same 60 sets, raw inputs or groups as given. 120 reference seconds (176 to 201 s on that host); ours at most 200 s on other hosts. Same grader. Nothing changed after this look; the other 90 sets follow. Cells: right / main, mean error in range, median length.
-| method | raw, 36 | grouped, 24 |
+### PySR on VaSST's own equations, all 150 sets (synthesis 590a2519, sha256 1bec5436eb414260; rows results/vasst_pysr_own_graded.jsonl, table results/vasst_final.txt)
+PySR 2.7.3, 120 reference seconds (176 to 230 s on its host) against our limit of 200 s on other hosts; X and y only; + - * / exp log sqrt square sin cos, maxsize 30. Same sets, same grader, no failures. Cells: right / main / close, mean error in range, median length.
+| method | raw, 90 | grouped, 60 |
 |---|---|---|
-| ours a331ec8 | 31 / 34, .0003, 12 | 24 / 24, .0005, 14.5 |
-| ours, new defaults | 27 / 27, .0017, 12 | 24 / 24, .0005, 14.5 |
-| PySR, length pick | 32 / 32, .0011, 11 | 24 / 24, .0005, 13.5 |
-| PySR, its own pick | 26 / 26, .0360, 10 | 20 / 20, .0396, 13.5 |
-| VaSST trained, best per measure | 1 / 4, .166 | 1 / 2, .083 |
-| VaSST untrained, our time, best per measure | 4 / 9, .095 | 0 / 13, .009 |
-- **PySR with the length pick is level with ours by these counts;** no interval, since repeats of six laws are not independent sets. Differences in `right` between it and a331ec8: PySR alone right on sim1/0.2/0, CPE/0.0/0, CPE/0.0/1; ours alone on CPE/0.2/0, CL/0.2/1. The larger error of PySR comes from CL/0.2/1.
-- The length pick is the auditor's rule, not what a user of PySR gets; its own pick is behind ours on both.
-- PySR has no advantage of time to correct for: its time is close to ours, on different hosts.
-- Shard 1 ran twice (the first run is void, the host's speed drifted): `right` is the same on all 60 rows.
+| ours a331ec8 | 78 / 83 / 83, .0003, 12 | 60 / 60 / 54, .0005, 14.5 |
+| ours, new defaults | 62 / 62 / 74, .0019 | 60 / 60 / 54, .0005 |
+| PySR, length pick | 81 / 81 / 84, .0009, 11 | 59 / 60 / 54, .0005, 16 |
+| PySR, its own pick | 65 / 65 / 68, .0281, 10 | 50 / 50 / 50, .0435, 13.5 |
+| VaSST trained, best per measure | 2 / 9 / 11, .166 | 1 / 8 / 7, .075 |
+| VaSST untrained, our time, best per measure | 13 / 25 / 27, .094 | 0 / 31 / 35, .009 |
+- **PySR with the length pick is level with a331ec8 by counts:** raw, right only ours 6, only PySR 9; main 8 and 6. No interval: 15 repeats of six laws are not 90 independent sets. PySR is ahead on sim1 (14 to 11) and CPE (10 to 7; main 10 to 12), behind on CL (13 to 15) and sim2 (14 to 15); FCE and FTC 15 each.
+- The new defaults are behind it on raw: 62 to 81 right (only ours 3, only PySR 22).
+- With its own pick PySR is behind a331ec8: raw 65 to 78, grouped 50 to 60. The length pick is the auditor's rule, not what a user of PySR gets by default.
+- A look at the first 60 sets was taken and reported before the rest had run (raw 36: 32 to 31; grouped 24 each); nothing was changed. The same 60 grade the same here.
+- Discarded runs (host drift): the first runs of shards 1 and 2 were also graded at that look, as a check only; `right` was the same on all 60 rows of shard 1. They count nowhere.
