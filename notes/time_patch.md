@@ -15,3 +15,7 @@ A first look at 20 of these laws, 13 of them picked because the versions had dif
 1. More right answers by at least 4 laws wins. 2. Else the lower mean squared error, if they differ by more than .005. 3. Else A (the two are equally long; A keeps time for the second chains).
 **No test is asked for if the chosen one** has fewer right answers than main-next's stored rows on the same laws (131 with overruns as failures, 138 without), by either reading: then I report that instead.
 Everything seen on these laws is development: they were used three times now.
+
+## Checks
+- Repair 3 alone, no time limit: 16 of 16 sets identical to main-next in log posterior, equation, logZ and number of states (8 laws with sin / cos of sin200, family 810,000-810,007).
+- The runner from a fresh clone: 12 of 12 rows, one repeat for drift, push to a local folder.

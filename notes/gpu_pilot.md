@@ -86,7 +86,7 @@ Run by the coordinating session on a rented account whose access ended the same 
 
 ## Plan of a confirmation on fresh laws (nothing run)
 **Question 1, needs no GPU: do starts drawn from the prior help our search in the same time on one core? Question 2, only after a yes: does the GPU add enough?**
-- **Laws:** 100 new ones from the generator, seeds from 870,800 on (unused as far as the auditor and I see; to be drawn and handed out by the auditor), truths closed until all rows are in. The 50 lowest seeds with sin / cos and the 50 lowest without, reported apart. 300 rows. No law chosen by outcome. Version: main-next with the repair if that is adopted.
+- **Laws:** 100 new ones from the generator, seeds 871,200-871,499 (kept free by the auditor; to be drawn and handed out by the auditor), truths closed until all rows are in. The 50 lowest seeds with sin / cos and the 50 lowest without, reported apart. 300 rows. No law chosen by outcome. Version: main-next with the repair if that is adopted.
 - **Arms, one after the other on the same host, one core, the same total time T = 600 s:**
 | arm | what |
 |---|---|
