@@ -7,7 +7,7 @@ def go(a):
     e = lambda q: float(np.mean(((np.log(np.maximum(U.pred(q, D["Xt"]), 1e-300)) * d + m if log else U.pred(q, D["Xt"])) - D["ft"]) ** 2) / D["ft"].var()); return dict(seed=s, log=log, theta=os.environ.get("THETA"), key=str(U.key(b["st"])), k=len(b["st"].trees), logZ=float(b["logZ"]), noise=b["noise"], dense_noise=["normal", "lognormal"][st.top], nats=nats, eq=e(b["st"]), dense=e(st), secs=round(time.time() - t, 1), host_factor=F)
 if __name__ == "__main__":
     k, n = map(int, sys.argv[2].split("/")); done = {json.loads(l)["seed"] for l in open(sys.argv[1])} if os.path.exists(sys.argv[1]) else set()
-    J = [s for s in [*range(810_000, 810_200), *range(840_000, 840_100)][k::n] if s not in done]
+    J = [s for s in [*range(810_000, 810_200), *range(840_000, 840_100)][k::n] if s not in done][:int(os.environ.get("TRY", 300))]  # TRY=1: one set, to try a host
     with ProcessPoolExecutor(int(os.environ.get("NPROC", 3))) as P, open(sys.argv[1], "a") as o:
         for q in as_completed([P.submit(go, (s, float(sys.argv[3]))) for s in J]): o.write(json.dumps(q.result()) + "\n"); o.flush()  # result() raises when a worker was killed
     assert len({json.loads(l)["seed"] for l in open(sys.argv[1])}) == len(done) + len(J)

@@ -36,3 +36,11 @@ Report: `python together_report.py`, once, when all 600 rows are there.
 - **Not measured: the log scale at w = 1/2.** The printed shares are the lower of the two scales, so new numbers need that run too (300 fits, LOG=1). Until then the line should not be printed with w = 1/2.
 - Weak point: these sets are drawn with mostly linear terms, which is what w = 1/2 favours. The gain says nothing about laws without plain inputs.
 - patches/dense5.patch: the same changed lines as dense4.patch on a331ec8 + synthesis' main_next.patch (blob a3a784c7), where dense4.patch fails on one line of context. Its shares are still the old ones.
+
+# New shares for w = 1/2: rule, before any fit on the log scale
+
+Runs: `patches/log_half.sh`, 300 sets, y -> exp(y), default version a331ec8 + main_next.patch + dense5.patch. Normal scale: results/together/half.jsonl, already seen (.80 / .87 / .91 / .95 / 1.00 / 1.00).
+- Share above a lead t = D / (D + E), D = part of the 100 dense sets with a lead above t, E = the same of the 200 sparse sets (1 : 1).
+- Printed: the lower of the two scales, rounded to .01, at t = 0, 5, 10, 20, 30, 50, as now. New: a lead passed by fewer than 20 of the 300 sets on a scale takes that scale's share at the next lower lead (on the normal scale: 50), and nothing above .95 is printed, because 25 sets cannot show more.
+- "A short law gave this answer too": the number of the 200 sparse sets with a lead above 0, per scale (normal: 36).
+- These sets make the numbers, so they cannot also confirm them. Confirmation needs a fresh block.
