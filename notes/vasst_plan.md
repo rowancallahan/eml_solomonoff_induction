@@ -186,3 +186,18 @@ Where every y is positive our program fits two noise models, half the budget eac
 - Our median seconds in the tables are too low for the same reason.
 - "The three CL losses ended before the limit" was said from `secs`. For these three it holds: some y are negative, so there is one noise model, and synthesis's wall equals secs.
 - In a message to the owner "35 of 60" was given for the untrained arm on grouped; that is the count for close. The count for main is 31.
+
+### PySR on VaSST's own equations, PARTIAL: 60 of 150 sets (synthesis fb723f3; results/vasst_pysr_own60.txt)
+Repeats 0 and 1 of every law and noise level (shards 0 and 1 of 5); all methods below on these same 60 sets, raw inputs or groups as given. 120 reference seconds (176 to 201 s on that host); ours at most 200 s on other hosts. Same grader. Nothing changed after this look; the other 90 sets follow. Cells: right / main, mean error in range, median length.
+| method | raw, 36 | grouped, 24 |
+|---|---|---|
+| ours a331ec8 | 31 / 34, .0003, 12 | 24 / 24, .0005, 14.5 |
+| ours, new defaults | 27 / 27, .0017, 12 | 24 / 24, .0005, 14.5 |
+| PySR, length pick | 32 / 32, .0011, 11 | 24 / 24, .0005, 13.5 |
+| PySR, its own pick | 26 / 26, .0360, 10 | 20 / 20, .0396, 13.5 |
+| VaSST trained, best per measure | 1 / 4, .166 | 1 / 2, .083 |
+| VaSST untrained, our time, best per measure | 4 / 9, .095 | 0 / 13, .009 |
+- **PySR with the length pick is level with ours by these counts;** no interval, since repeats of six laws are not independent sets. Differences in `right` between it and a331ec8: PySR alone right on sim1/0.2/0, CPE/0.0/0, CPE/0.0/1; ours alone on CPE/0.2/0, CL/0.2/1. The larger error of PySR comes from CL/0.2/1.
+- The length pick is the auditor's rule, not what a user of PySR gets; its own pick is behind ours on both.
+- PySR has no advantage of time to correct for: its time is close to ours, on different hosts.
+- Shard 1 ran twice (the first run is void, the host's speed drifted): `right` is the same on all 60 rows.
