@@ -108,3 +108,13 @@ Both our versions are ahead by more than the minimum amounts (.01 and 3 points, 
 - **A loss on paper raw:** FCE 15 -> 5, CPE 7 -> 4, CL 15 -> 12; none gained. The runs were on different hosts at different times and more fits reached the 200 s limit (44 of 90 against 31), so the size is not settled.
 - **Not only the clock:** the three CL losses ended before the limit. CL/0.2/1 repeated here, one host, one at a time (vasst_lost.py): at w = 1/2 the wrong exp(linear sum) has log posterior 304.4, the true law 302.3; at the old share 302.0 against 302.8. There the PRIOR does it, and new code with the old share returns the right law.
 - FCE and CPE: 13 losses, all at the limit in both versions; the noiseless ones cannot be the prior (long sums that fit worse than the exact law), so a search that did not get there in time. The same three-arm test is running on 11 of them and the other two CL sets.
+
+### Criteria for the cause, fixed before any row of the three arms on FCE and CPE was seen (seen: CL/0.2/1 and CL/0.2/4, both "prior")
+Three arms in turn on one host, 45 sets (FCE, CPE, CL): old = a331ec8, half = main-next, own = main-next with the old share. T = log posterior of the true law (best of its usual writings, or of a right answer of any arm if higher), P = that of half's answer, both by main-next's model at w = 1/2.
+Per set, only where old is right and half wrong ON THE SAME HOST:
+1. **prior:** P > T. The model prefers the wrong equation; no search could repair it.
+2. **new search:** T > P, and own is wrong too.
+3. **share steers the search:** T > P, and own is right.
+4. In 2 and 3 half is run again with three times the budget (600 s). Right then: "needs more time"; still wrong: "misses it".
+Sets lost in the first comparison where old is wrong too on this host, or half is right: "not repeated", the clock or the host.
+Over the sets: a cause is THE cause if it holds in at least two thirds of the repeated losses, else "mixed"; "only the clock" if fewer than 5 of the 16 losses repeat, or at least two thirds of them fall under "needs more time". Counts are always given, for both hosts. Whether half is behind old at all: posterior of the difference in right answers on the 45 sets, 80% interval (own versions), flat and sceptical prior.
