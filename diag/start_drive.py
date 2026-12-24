@@ -8,7 +8,7 @@ import sys, json, time, shutil, hashlib, signal, subprocess, tempfile, threading
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); NL = os.environ["NL"]; REF, GB, SLOTS, LOCK = 20.3, 8, 2, threading.Lock(); LIMIT = dict(main=120, vasst=200, dry=20)
 BASE, SYN, AUD, HOSTJOB = "a331ec8e55416e81169177b7ee5ca248ddc38194", "2795a7fcd269936bbe9733b8308b634af5335a28", "cf1c1fc8b16bf6f035c0125d4e3b14b8455c9a81", "b3ada3167ea2cc996b2cea248d161fef34eec10d"
 CODE = dict(old=("04326360eb2dd39d1663e85e8dd1eff46bdba79e280193aea0a808d6ff71c2d0", "223c3c20892c515e208abe61ea7d883aa9bb9c1d1cc5b7cb564d58ac469e859f"), next=("2721ab4223848235fe5b45706ec845fb9b0d57b70c883c450d174b3f22eefbd4", "7bf5d9371f612b32bf5991ea3a56100d38847f1a5d44f49657263b92204eba89"), fix=("68fd970a2eeea0b26ba9325b448cc2f5e66f253d6f3d7500565c7137f24608f9", "7bf5d9371f612b32bf5991ea3a56100d38847f1a5d44f49657263b92204eba89"))
-FILES = dict(laws240="d54c1581b424198a", fam200="582f6a6d07edbd9d"); PIN = dict(numpy="2.5.3", scipy="1.18.1", sympy="1.14.0"); J = json.load(open(f"{HERE}/data_start/sets.json"))
+FILES = dict(laws240="d54c1581b424198a", fam200="582f6a6d07edbd9d"); PIN = {"numpy": "2.5.3", "scipy": "1.18.1", "sympy": "1.14.0", "scikit-learn": "1.10.0"}; J = json.load(open(f"{HERE}/data_start/sets.json"))
 ARMS = dict(n1800=("old", "next", "fix"), sin100=("next", "fix"), fam200=("next", "fix"), vasst=("old", "next", "fix"))
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, **k).stdout
 fsha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()

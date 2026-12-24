@@ -4,7 +4,7 @@
 set -euo pipefail; shopt -s nullglob; cd "$(dirname "${BASH_SOURCE[0]}")/.."; export HOST=${HOST:?} NL=${NL:-/tmp/start_fix}; W=$1 N=$2; shift 2; B=$(git branch --show-current); [ -n "$B" ] && [ "$B" != search-additive ]; mkdir -p "$NL" results/start_fix
 exec 9> "$NL/lock"; flock -n 9 || { echo "a run is already going on here"; exit 4; }
 git fetch -q origin grid-audit synthesis; for c in a331ec8e55416e81169177b7ee5ca248ddc38194 b3ada3167ea2cc996b2cea248d161fef34eec10d; do git cat-file -e "$c^{commit}" 2> /dev/null || git fetch -q --depth 1 origin "$c"; done
-[ -e "$NL/py/ok" ] || { rm -rf "$NL/py"; python3 -m venv "$NL/py"; "$NL/py/bin/pip" install -q numpy==2.5.3 scipy==1.18.1 sympy==1.14.0; touch "$NL/py/ok"; }
+[ -e "$NL/py/ok" ] || { rm -rf "$NL/py"; python3 -m venv "$NL/py"; "$NL/py/bin/pip" install -q numpy==2.5.3 scipy==1.18.1 sympy==1.14.0 scikit-learn==1.10.0; touch "$NL/py/ok"; }
 D="$NL/py/bin/python diag/start_drive.py"; $D setup
 drifts() { local a=("$1".drift.*); echo ${#a[@]}; }
 for K in "$@"; do n=${W}_$K.jsonl; O=$NL/$n; R=results/start_fix/$n; if [ -e "$R" ] || [ "$(drifts "$R")" -ge 2 ]; then echo "SKIP $K"; continue; fi
