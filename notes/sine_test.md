@@ -146,3 +146,16 @@ Both defects are gone (audit/time_check.py passes on A 83c87a549987 and B d7e04f
 
 ### Development of the time patch (search-additive 7b367317): stopped by its own rule, 24 December
 A and B 128 of 200 right with late answers as failures, main-next 131: no test. Cause found there: Model.build, which prepares the second chains, hardly looks at the clock; the auditor had read this function's first check and not asked about the rest. Next is a repair C, only that check, with its own marks. The closed 200 laws (time200) stay closed for it.
+
+### Rows from the rented machines (fluid-rows 7e67689), recounted by the auditor, 24 December
+**VaSST's 90 raw sets, 1,800 rows, second run, other machines (270 rows, no drift; report, no mark):**
+| right and in time (208 s) | a331ec8 | main-next | with start_fix (not adopted) |
+|---|---|---|---|
+| this run | 79 | 69 | 75 (77 ignoring the clock) |
+| first run (mild-symbolic) | 78 | 62 | - |
+| of these FCE, 15 sets, ignoring the clock | 15 | 8 | 15 |
+
+- The loss of main-next is confirmed, but its size moves with the machine: 10 and 16 sets. By law (6 laws, 80%): -11 points [-20, -3]. Only 3 answers of main-next are late here, so it is mostly **not** a matter of late answers.
+- It sits in one law, FCE (15 -> 8), where start_fix cures it, and in CL (15 -> 12), where the prior w = 1/2 prefers a wrong equation. start_fix stays rejected: on the 200 broader laws it lost 7 to main-next and won none. A time check in Model.build (repair C) is not aimed at either loss, so the stated limit for large laws with many rows will probably remain.
+
+**GPU pilot, 20 open laws, found = score at least the truth's - 1:** our search 6 (once or with restarts, 600 s), random trees from our prior on a GPU 10, the same on one CPU core 6 (development run, other version of the script), soft trees 0. Same counts as reported. Only the GPU: 6 laws (5 of them with sin / cos); only our search: 2. 14 of the 20 laws were chosen because our search had missed them, so this is a reason for a test on fresh laws and no more.
