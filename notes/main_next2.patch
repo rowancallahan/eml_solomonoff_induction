@@ -99,7 +99,7 @@ index e3f30f19..8eb1142e 100644
  assert len(seen) >= 200 and len(C) >= 5, C
  print(json.dumps(dict(suite="splitcheck", graphs=len(seen), by_noise_top={f"{n} top {t}": k for (n, t), k in C.items()}, max_d_lp=worst, max_d_stored_lp=round(stored, 3))))
 diff --git a/infer.py b/infer.py
-index 3bbb107e..bc410bd2 100644
+index 3bbb107e..2dae8fd3 100644
 --- a/infer.py
 +++ b/infer.py
 @@ -21,23 +21,29 @@ def grammar(vs, level):
@@ -289,7 +289,7 @@ index 3bbb107e..bc410bd2 100644
              new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
          if new.lp <= st.lp + 1e-6: break
          st = new
-@@ -496,7 +549,7 @@ class Linear(Model):
+@@ -496,25 +549,28 @@ class Linear(Model):
      k = p, every input: b ~ N(0, lam s2 I) on the standardised inputs, lam averaged over 6 signal / noise ratios, at most 1 (unit information); this also fits p >= N. One equation, one score.
      With few inputs and very clean data it may keep every input; use the default model there."""
      exp = False
@@ -298,7 +298,14 @@ index 3bbb107e..bc410bd2 100644
      def icept(s, st): return st  # not defined for this prior
      def size(s, k): return np.where((k >= 0) & (k <= s.p), log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1.) + gammaln(k + 1.) + gammaln(np.maximum(s.p - k, 0) + 1.), -INF)
      def lprior(s, top, trees): assert not top and all(e[0] == "x" for e in trees); return float(s.size(np.int64(len(trees))))
-@@ -509,12 +562,15 @@ class Linear(Model):
+     def fit(s, top, trees, th0, tol=1e-9):
+         if len(set(trees)) < s.p or len(trees) > s.p: return super().fit(top, trees, th0, tol)
+-        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); q = Q.T @ (s.y - s.y.mean())
+-        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz)
++        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; Q, d, _ = np.linalg.svd(Z, full_matrices=False); d = d * d; q = Q.T @ (s.y - s.y.mean()); rest = max(s.zz - q @ q, 0.)  # rest: outside the span of the inputs
++        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log(((w * q * q).sum(1) + rest) / s.zz)
+         b = Z.T @ (Q @ (np.exp(l - logsumexp(l)) @ (lam * w) * q)) / sd; return float(s.c0 + logsumexp(l) - log(6)), np.r_[s.y.mean() - mu @ b, b], None
+     def nbr(s, st, beta):  # the fast scores, their price per root replaced by the size prior
          nb, cur, E, kp = super().nbr(st, beta); K, c = len(st.trees), s.bE[0]; assert np.ptp(s.bE) == 0
          h = lambda dK: s.size(K + dK) - gammaln(K + dK + 1.) + LN2 * (K + dK + dK * c) if K + dK >= 0 else 0.
          return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
