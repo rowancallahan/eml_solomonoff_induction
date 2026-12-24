@@ -130,3 +130,7 @@ Graded again from the raw rows: report, graded rows and side analysis identical;
 
 **What this changes in the picture of main-next.** "a331ec8 is the safer version above about 500 rows" (auditor, 24 December) was too strong: on these 200 laws main-next shows no loss at 1,800 rows, +0.5 points [-2.8, +3.8] as graded. By kind, on the 187 laws, found after the result: with sin / cos 29 -> 35 of 67, the others 95 -> 94 of 120. The scan was developed on this block of laws, which favours main-next. The losses on VaSST's equations (78 -> 62 of 90) remain: large laws, where the search runs out of time, and 3 where the prior w = 1/2 prefers the wrong equation. The real problem is time, in both versions; that is a separate step with its own test on unused laws.
 - For later tests: count overruns apart from wrong equations, fixed before the run.
+
+## Closed block for the test of the time patch, drawn 24 December, 13:32 UTC
+`data_new_laws/time200.npz`: 200 laws, X and y only, 1,800 rows; the small version is the first 300 rows. Hashes of file, truths and every set, also of the first 300 rows, in time200_sha256.json. Script audit/time_draw.py, committed before the draw. Truths and test points are with the auditor until all rows of the test are in. Checked with own code against the laws: noise as stated, test points right. No law was looked at.
+Mix chosen as in the repair's test (140 with 3-4 inputs, 60 with 1-2): not an average over the generator. The two sizes share rows: they are graded apart.
