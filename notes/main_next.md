@@ -34,7 +34,7 @@ dense7.patch = 1e1c382559b50497, dense_fast.patch = c6d7f0c4ab40f78c. **The hash
 - **SVD against N x N: PASS** (check_dense_fast.py). 240 cases, both noise models, p up to 13 N, equal and constant columns: log evidence within 1.1e-8, fitted values within 2.3e-12 sd. linear_only on 40 sets: the same inputs in all, log posterior within 3.5e-12. So linear_only is no longer equal to main-next in its last digits.
 - real-data's check_dense4.py: passes, difference 0.0 (with the NEW text and code).
 - check_v2 (check13, kernelcheck, gap_pn, deepcheck, kraft, pathcheck, peelcheck), check_linear_only, check_split: run through. Sanity: 80 of 80. Its first start failed because statsmodels was missing; nothing had been fitted.
-- Not run again: check_deadline, check_finite (the search is the same code). mixcheck of check_v2 was not run.
+- Run afterwards, all pass: **check_deadline** (5 runs: no wrong prior, answer = refit; 4 of 5 past the limit, by .15 to .45 s), **check_finite** (all 14 parts equal to the stored rows, now also "wide", with jax and numpyro installed outside the project), **mixcheck** (largest difference in shares .010 and .004, limit .05; identical to main-next).
 - Printed examples of every case: results/main_next/examples2.txt.
 
 ## Limits
