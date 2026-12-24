@@ -166,7 +166,7 @@ VaSST = its code unchanged (5111a6b), its published settings (2,000 steps, 5,000
 | wide, 10 | 6 / 6 / 1, .458 | 7 / 7 / 1, .460 | 0 / 0 / 0, .666 |
 Posterior of the difference (flat, 95%), few, laws, wide: both our versions ahead by the amounts (.01 and 3 points) in every case, trained or not, raw or scaled, either pick. The smallest lead in error: few +.062 [.021, .102], laws +.063 [.041, .106], wide +.201 [.093, .363] (a331ec8, trained). Its own equations: counts only, as planned (5 repeats of 6 laws are not 90 independent sets).
 - **Its best arm is not the published one:** without training, given our seconds for draws: its equations raw 9 / 21 / 27, .097; grouped 0 / 31 / 35, .009; laws 3 / 5 / 9, .028. Still behind on every block.
-- **Training at the published settings changes almost nothing** on any block (same three trees in 70% to 93% of the fits by lmpse64 or rmse on the blocks counted; no parameter moved more than .1).
+- **Training at the published settings changes almost nothing** on any block (same three trees in 70% to 100% of the fits, by block and pick; no parameter moved more than .1).
 - **Its repository's float32 score** breaks (above the exact maximum) in 32 of 90 of its own raw sets and 28 of 40 laws; it is not used above.
 - **PySR, stored rows on the same sets, its length pick:** laws 31 / 31 / 37, error .00003: level with ours (right -0 points [-8.6, +8.6]; error difference .0002, far below the amount). wide 3 / 3 / 1, .455 (10 sets). few: only 7 of 40 sets have rows, not judged. Not run on VaSST's equations. So being far ahead of VaSST does not mean being ahead of PySR.
 
