@@ -100,3 +100,6 @@ Reservations of the auditor, to be repeated wherever the version is described:
 - The two together have had no final test, only open development data (step 1b, 296 sets).
 
 Not covered by this yes: merging into graph-v2, a freeze, any sealed test, "many small effects", the near-tie note.
+
+## Afterwards (24 December, 04:15 UTC): a defect that this test could not show
+search-additive 083ecde: with many rows the scan's start replaces a better one and uses the time; on VaSST's 90 raw equation sets the new defaults get 62 right, a331ec8 78. The result above is unchanged, but it holds for the sizes tested only: 300 rows for the laws, 50 to 498 for the harm sets. "No harm" was written without that limit; read it with it. A repair and its test (1,800 rows, harm at 300) are being written by search-additive. The owner decided on the default without knowing this.

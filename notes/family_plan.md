@@ -272,6 +272,12 @@ Predictions from real-data 5f289f4, graded with `family_grade.py`; only the sets
 - On the 31 purely linear sets lasso (.035) and TabPFN (.049) are ahead of ours (.077).
 
 ## New default version (owner, 23 December, 23:26 UTC): a331ec8 + notes/main_next.patch, checked by the auditor. NOT FROZEN
+**24 December, 04:15 UTC: OFF THE PROVISIONAL FREEZE LIST. A defect in the sine step, found by search-additive (083ecde, notes/lorentz_trace.md) through VaSST's equations: 62 right of 90 against 78 with a331ec8.** The scan's result replaces the chains' state as a start (`max(new, P.pursue())` in infer.peel) instead of being added, is improved first and can use the whole time when fits are slow (there 1,800 rows).
+- **Missed by the auditor.** The check below compared the clean version with the tested code, and both have the defect; the line itself was read, in the patch and in the clean version, and not questioned.
+- **What the tests covered: the 240 laws have 300 rows each, the 200 harm sets 50 to 498.** "No harm" holds for up to 500 rows only. No conclusion for larger data was justified.
+- The checks below stand as what they are: same answers as the tested code. They are repeated for the repaired version, with a new driver commit.
+- TEST 1 has the same range of rows as the harm sets, so it could not show this defect either. The size of the data belongs in the description of every result, and a block with 1,000 rows and more should be considered before the sealed tests.
+
 Patch: synthesis 2795a7f, ce44464459d9e48d; infer.py 2721ab4223848235, model.py 7bf5d9371f612b32. synthesis's own check has passed (24 December, raw rows recounted by the auditor: 80 of 80 pairs without a deadline have the same equation and number of scored states, log posterior within 4e-15; existing tests pass by its report, not repeated here).
 - **Read line by line against the tested code** (a331ec8 + combined.patch + prior_w.patch, w = 1/2, 5e8678d607530715): in search and score nothing beyond the two decisions; the experiment's knobs and switches are out, w is an argument. Four callers outside the search still used the old call and stopped with an error (bench_unified.row, new_forms_report, tools_speed/rand_lite, tools_speed/seeds); fixed.
 - **Limit:** for w other than 1/2 the inputs outside the pool are proposed at a price 2.1 bits off (w = .115). Proposals only; scores and target exact. As in a331ec8.
