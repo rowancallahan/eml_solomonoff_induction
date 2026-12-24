@@ -150,3 +150,7 @@ The middle group is worse (80% interval below 0, 95% holds 0), the larger group 
 New version, all 86,596 held-out rows: 633 are outside the box in an input the equation uses; 34 predictions are more than one R beyond the training range of y, 25 of them outside the box and 9 inside (up to 1.66 R: finite, as proven, but the proof does not bound the size). Largest finite one: baseball-hitter fold 4, 415 R, outside (x8 = 19, training 41 to 14,053; term 1/x8 under exp).
 
 So the guarantee holds as it is written, but "never blows up" is not true for new rows just outside the box: abalone is .009 of a range away.
+
+**Recounted by the auditor** (grid-audit 27f27eb, audit/real_next_check.py, run here; output unchanged in results/real_next/recount.txt): the same means, main number, interval and cut by rows, with their own sums. New from it: 25 sets with 500 rows or more and at most 12 inputs show no gain, .572 -> .570 (+.002, 95% -.006 to +.014).
+
+**To be quoted together:** main gain +.016 (+.014 without the three sets with failed folds); 12 sets with 500 to 1,000 rows: -.016 (-.039 to +.001), 1 better and 5 worse by > .02.

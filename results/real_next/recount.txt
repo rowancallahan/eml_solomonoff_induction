@@ -1,0 +1,11 @@
+mean error old, new, new with the line 0.5476 0.5311 0.5138
+gain over the old equation, 95% +0.0161 [+0.0076, +0.0274] | with the line +0.0168 [-0.0049, +0.0412]
+sets with a non-finite fold of the old equation ['california_house_price', 'ctr23_abalone', 'pmlb_1027_ESL'] | gain without them +0.0141 [+0.0058, +0.0252]
+| all without those sets | 100 sets | 0.552 -> 0.537 | gain +0.0141 [+0.0058, +0.0252] | worse by > .01: 12, better 26 |
+| rows < 500 | 49 sets | 0.534 -> 0.514 | gain +0.0192 [+0.0087, +0.0338] | worse by > .01: 4, better 16 |
+| 500 to 999 | 12 sets | 0.563 -> 0.579 | gain -0.0156 [-0.0390, +0.0015] | worse by > .01: 5, better 2 |
+| 1,000 and more | 42 sets | 0.559 -> 0.537 | gain +0.0210 [+0.0085, +0.0424] | worse by > .01: 3, better 10 |
+| 500 and more, up to 12 inputs | 25 sets | 0.572 -> 0.570 | gain +0.0019 [-0.0063, +0.0143] | worse by > .01: 5, better 4 |
+| 500 and more, up to 12 inputs, without those sets | 24 sets | 0.573 -> 0.575 | gain -0.0016 [-0.0085, +0.0051] | worse by > .01: 5, better 3 |
+| 500 and more, more than 12 inputs | 29 sets | 0.550 -> 0.527 | gain +0.0217 [+0.0016, +0.0524] | worse by > .01: 3, better 8 |
+largest losses [('18ProductivityPrediction', -0.108, 902, 19), ('CSM', -0.07, 150, 12), ('colleges_usnews', -0.059, 621, 18), ('ctr23_california_housing', -0.041, 1200, 8), ('1000-Cameras-Dataset', -0.036, 829, 11)]
