@@ -60,6 +60,6 @@ Runs: `patches/log_half.sh`, 300 sets, y -> exp(y), default version a331ec8 + ma
 
 - The ln y scale sets every number. Sets with a short law where the line leads: 36 (normal), 39 (ln y) of 200.
 - Error of the equation -> of the winner on ln y: short law .174 -> .158, many small effects .600 -> .386.
-- patches/dense6.patch = dense5.patch with these numbers and the condition for printing them; model.py, infer.py, icept.py and graph_eml.py have the same hashes as before. It applies on a331ec8 + main_next.patch; check_dense4.py on it: still running at this commit.
+- patches/dense6.patch = dense5.patch with these numbers and the condition for printing them; model.py, infer.py, icept.py and graph_eml.py have the same hashes as before. It applies on a331ec8 + main_next.patch; check_dense4.py on it passed: both results of fit equal to those without the line, difference 0.0, on its three test sets.
 - **The numbers are made on these sets, not confirmed on fresh ones.** Above 30 nats they rest on 30 sets.
 - Half 1 on log-1 was made in three parts, two of them ended by a worker killed for memory; all 150 seeds are there once, host factors 1.971, 1.401, 1.569.
