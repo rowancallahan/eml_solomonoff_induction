@@ -38,5 +38,10 @@ dense7.patch = 1e1c382559b50497, dense_fast.patch = c6d7f0c4ab40f78c. **The hash
 - Printed examples of every case: results/main_next/examples2.txt.
 
 ## Limits
-- The shares and counts (auditor's block, code 186b7737a616e6ad) come from the N x N version. The search is the same and the lead moves by 1e-8 at most in the cases checked, so I expect no change; the block was not run again.
+- The shares and counts (auditor's block, code 186b7737a616e6ad) come from the N x N version. **They stand**: the auditor computed the lead with this code on all 600 rows, largest change 3e-11, nearest lead to a threshold .011 away, so no count changes.
 - The line says "more than 1,000 : 1" and then a share of about 93%. The new sentence tells the reader which to use; the odds themselves are not corrected.
+
+## Read by the auditor (24 December, grid-audit 34961ae): confirmed
+Rebuilt with the same hashes; the search is main-next's line by line; the SVD agrees with its own log determinant within 1e-12. Two small things, left as they are so that the hash stays; to be taken along if the code changes anyway:
+1. A constant input whose value is not exact in binary (1/3) gets a standard deviation of 6e-17 instead of 0, counts as a real input and lowers the evidence of many small effects by about 1 nat; old and new code alike. Cure: compare sd with 1e-12 times the size of the mean.
+2. The printed equation shows a dropped intercept as "0 + 2.005*..." and negative terms as "+ -0.25*x2".
