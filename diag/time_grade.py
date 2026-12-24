@@ -32,7 +32,7 @@ def marks(G):
     for k, z, l in (("right", o3[0], (lo(o3[0]) > -.03, hi(o3[0]) <= -.03)), ("error", o3[1], (hi(o3[1]) < .01, lo(o3[1]) >= .01))): print(f"REPORT, no mark: 300 rows against a331ec8, {k}: {S.read(*l)}" + (" -> TO THE OWNER BY NAME" if l[1] else ""))
     w = "PASSED" if set(V.values()) == {"met"} else "NOT PASSED: HARM SHOWN" if "harm shown" in V.values() else "NOT PASSED: not shown to be better" if a != "met" else "BETTER, NO HARM SHOWN, NOT ALL SHOWN: to the owner as exactly that"; print("->", w); return w
 def by_law(d):  # d: right answers of the patch less those of a331ec8, per law, as shares of its sets -> the limit "large laws with many rows"
-    z = np.random.default_rng(0).dirichlet(np.ones(len(d)), 20000) @ np.array(d); ok = lo(z) > -.03; print(f"VaSST, patch against a331ec8, interval over {len(d)} laws: {100 * np.mean(d):+.1f} points, 80% [{100 * lo(z):+.1f}, {100 * hi(z):+.1f}] -> the limit "large laws with many rows" {'is dropped' if ok else 'stays'}"); return ok
+    z = np.random.default_rng(0).dirichlet(np.ones(len(d)), 20000) @ np.array(d); ok = lo(z) > -.03; print(f"VaSST, patch against a331ec8, interval over {len(d)} laws: {100 * np.mean(d):+.1f} points, 80% [{100 * lo(z):+.1f}, {100 * hi(z):+.1f}] -> the limit for large laws with many rows {'is dropped' if ok else 'stays'}"); return ok
 def vasst(out, *files):  # after the marks; needs VD
     sys.path.append(os.environ["VD"]); Q = S.rows("vasst", files); N = [n.split("/")[0] for n in D.J["vasst_names"]]
     with multiprocessing.Pool(4) as p: G = p.map(S.vg, Q)
