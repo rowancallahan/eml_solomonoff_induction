@@ -12,7 +12,7 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 ## Data, all open (diag/start_data.py, data_start/)
 | block | sets | versions | limit, reference s |
 |---|---|---|---|
-| n1800 | 100 laws of 850,000-850,359 drawn again at 1,800 rows: same law, slope and noise sd, new inputs and noise (rng [seed, 20261222, 1800]); lowest seeds from 850,012 on, 70 with 3-4 inputs, 30 with 1-2 | a331ec8, main-next, repaired | 120 |
+| n1800 | 200 laws of 850,000-850,359 drawn again at 1,800 rows: same law, slope and noise sd, new inputs and noise (rng [seed, 20261222, 1800]); lowest seeds from 850,012 on, 140 with 3-4 inputs, 60 with 1-2 | a331ec8, main-next, repaired | 120 |
 | sin100 | 100 lowest seeds of 870,120-870,359 with sin or cos, 300 rows | main-next, repaired | 120 |
 | fam200 | family 811,500-811,699 | main-next, repaired | 120 |
 | vasst | its 90 raw sets, **after the grading, report only, no mark**: the defect was found on them | all three | 200 |
@@ -35,20 +35,27 @@ One line of `peel`. Before: starts = [better of (chains' state, scan's sum), 3 p
 
 Printed without a mark: overlong equations, failures, main-next against a331ec8, the starts reached and their times (in every row), how often the first start alone uses the limit.
 
-## What 100 laws can show, computed before the run
-Chance to meet 1a, by the true shares of laws only one of the two has right:
-| only repaired | only a331ec8 | chance |
-|---|---|---|
-| 7.5% | 0% (as the scan on the last 240 laws) | 100% |
-| 7% | 3% | 81% |
-| 3% | 3% (no difference) | 47% |
-| 5% | 5% (no difference) | 39% |
-| 2% | 6% (worse by 4 points) | 8% |
+## What the marks can show, computed before the run
+200 instead of 100 laws at 1,800 rows by decision of the coordinating session, before any fit; the first 100 keep the same data, marks unchanged. Chance to meet 1a, by the true shares of laws only one of the two has right:
+| only repaired | only a331ec8 | 100 laws | 200 laws |
+|---|---|---|---|
+| 7.5% | 0% (as the scan on the last 240 laws) | 100% | 100% |
+| 7% | 3% | 83% | 97% |
+| 3% | 3% (no difference) | 50% | 67% |
+| 5% | 5% (no difference) | 39% | 53% |
+| 2% | 6% (worse by 4 points) | 6% | 5% |
 
-**So 1a refuses about every second repair that is exactly as good as a331ec8.** A miss of 1a with a difference near 0 means "not shown", not "worse". 3b has the same width. Mark 2 looks at laws chosen because main-next failed there once; part of a gain on them is chance, therefore also the total.
+- **1a still refuses an equally good repair in a third to half of the cases.** A miss with a difference near 0 means "not shown", not "worse".
+- **3a and 3b together (100 laws) are a coin toss for a repair equal to main-next:** met in 62% of cases if each has 2 laws alone, 50% at 3, 39% at 5, 100% if all answers are the same. The same reading applies.
+- All marks are needed, so an equal repair passes the whole test in clearly less than half of the cases, unless few answers change. The chance for the whole test, for the errors and for mark 2 was not computed.
+- Mark 2 looks at laws chosen because main-next failed there once; part of a gain on them is chance, therefore also the total.
+
 If mark 2 is not testable, this test says nothing about whether the repair cures the loss at 1,800 rows.
 
+## The cost of computing the scan
+Left as it is for this test. Every row holds its seconds; reported by number of rows and inputs, also as a share of the limit. If the repair misses only through that, it is the next, separate step.
+
 ## Runs
-`HOST=name bash diag/start_run.sh main 20 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 19. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 VaSST sets at 20 s).
-Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 900 rows (300 + 200 + 400) are there once.
+`HOST=name bash diag/start_run.sh main 32 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 31. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 VaSST sets at 20 s).
+Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 1,200 rows (600 + 200 + 400) are there once.
 The host factor is measured with two jobs at once, as the fits run (before: four).

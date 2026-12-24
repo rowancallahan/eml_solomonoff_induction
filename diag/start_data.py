@@ -1,11 +1,11 @@
 """Data of the test of notes/start_fix.patch (rules: notes/start_fix.md).  All open development data, nothing sealed.   AUD = checkout of grid-audit, VD = folder of mild-symbolic's vasst_data.py, GA = AUD   python diag/start_data.py
-n1800  100 laws of 850,000-850,359 drawn again: the same law, slope and noise sd, 1,800 fresh rows.  From 850,012 on (the 12 before were looked at in the diagnosis), the lowest seeds: 70 with 3 or 4 inputs, 30 with 1 or 2
+n1800  200 laws of 850,000-850,359 drawn again: the same law, slope and noise sd, 1,800 fresh rows.  From 850,012 on (the 12 before were looked at in the diagnosis), the lowest seeds: 140 with 3 or 4 inputs, 60 with 1 or 2
 sin100 the 100 lowest seeds of 870,120-870,359 whose law holds sin or cos (seeds only, data = laws240.npz)      fam200: 811,500-811,699 (data = fam200.npz)
 vasst  its 90 raw sets as vasst_data.py draws them"""
 import os, sys, json, hashlib, numpy as np; A = os.environ["AUD"]; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [f"{A}/audit", A]; import new_laws as NL
 sha = lambda *a: hashlib.sha256(b"".join(np.ascontiguousarray(v).tobytes() for v in a)).hexdigest(); OUT = f"{HERE}/data_start"; N = 1800
 def write(n, D): np.savez_compressed(f"{OUT}/{n}.npz", **{f"{s}_{k}": v for s, q in D.items() for k, v in q.items()}); return hashlib.sha256(open(f"{OUT}/{n}.npz", "rb").read()).hexdigest()
-T = [t for t in json.load(open(f"{A}/data_new_laws/block_truths.json")) if t["seed"] >= 850_012]; Z = np.load(f"{A}/data_new_laws/block.npz"); pick = sorted([t["seed"] for t in T if t["p"] >= 3][:70] + [t["seed"] for t in T if t["p"] <= 2][:30]); T = {t["seed"]: t for t in T}
+T = [t for t in json.load(open(f"{A}/data_new_laws/block_truths.json")) if t["seed"] >= 850_012]; Z = np.load(f"{A}/data_new_laws/block.npz"); pick = sorted([t["seed"] for t in T if t["p"] >= 3][:140] + [t["seed"] for t in T if t["p"] <= 2][:60]); T = {t["seed"]: t for t in T}
 import sympy as sp; D, full, meta = {}, {}, []
 for s in pick:
     t = T[s]; p = t["p"]; g = sp.lambdify(sp.symbols(f"x1:{p + 1}", positive=True), NL.sym(t["truth"]), "numpy"); X0, y0 = Z[f"{s}_X"], Z[f"{s}_y"]; assert .8 < np.std(y0 - g(*X0.T)) / t["sd"] < 1.2, "not the law of these data"
