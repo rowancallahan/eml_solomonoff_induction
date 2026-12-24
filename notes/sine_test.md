@@ -103,3 +103,5 @@ Not covered by this yes: merging into graph-v2, a freeze, any sealed test, "many
 
 ## Afterwards (24 December, 04:15 UTC): a defect that this test could not show
 search-additive 083ecde: with many rows the scan's start replaces a better one and uses the time; on VaSST's 90 raw equation sets the new defaults get 62 right, a331ec8 78. The result above is unchanged, but it holds for the sizes tested only: 300 rows for the laws, 50 to 498 for the harm sets. "No harm" was written without that limit; read it with it. A repair and its test (1,800 rows, harm at 300) are being written by search-additive. The owner decided on the default without knowing this.
+
+**Truths opened (24 December, 04:20 UTC), asked for by search-additive for the test of the repair:** data_new_laws/laws240_truths.json (550b391d3d77ffaf) and laws240_full.npz (f2deea876e1d7c39), the hashes published before the grading. The 240 laws are development data from now on and cannot confirm anything about a version chosen with them. For a comparison of the repair with main-next at 300 rows they are, if anything, unfavourable to the repair: main-next was adopted because of its result on them.
