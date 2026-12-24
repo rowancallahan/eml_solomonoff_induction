@@ -56,3 +56,10 @@ If another version is frozen later, with another infer.py or model.py, these sha
 
 ## Decision of the owner, 24 December, 18:27 UTC: the line goes into the default output
 Asked by the coordinating session: "Should I add the 'many small effects' message to the default output?" (first of two questions); typed answer: "Yes and yes, I'm up". Read by the auditor in that chat. It covers dense7.patch (real-data bbc55adf, 1e1c382559b50497). It does not cover a merge into graph-v2, the freeze, or any sealed test. Synthesis writes it as notes/main_next2.patch; the auditor reads that before it is used. Still to go in with it: the half sentence that the share counts, not the odds.
+
+## main_next2.patch (synthesis acc9ad89, sha256 54470d42d32ed952) read by the auditor, 24 December: confirmed
+One patch against a331ec8. Rebuilt: main_next.patch + dense7.patch + two lines of Linear.fit (evidence of all inputs by a thin SVD) + text and a command in bench_unified.py. infer.py + model.py dd5bcb2f4e6e0a1d, with bench_unified.py b8cd2d08fce599f9. The search code is that of main-next, line by line.
+- SVD: right by the mathematics, and against an own calculation (log determinant of the full N x N covariance) within 1e-12 in 7 cases: p < N, p = N - 1, p = N, p > N, constant and equal columns, no noise, weak effects.
+- **The shares block stands for this code.** The lead was computed again with the new code on all 600 rows of the block: largest change 3e-11, the lead closest to a threshold is .011 away. So not one count changes, and the block need not run again.
+- The command prints the right text for normal, lognormal and Poisson data; linear_only gives the equation alone.
+- It is the new default on paper only: no merge, no freeze.
