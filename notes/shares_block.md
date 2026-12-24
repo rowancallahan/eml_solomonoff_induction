@@ -32,3 +32,20 @@ The repair they were run with did not pass and is not adopted. By condition 2 ab
 **The same 300 sets.** Their rows from the run with the repaired code were deleted unread by the coordinating session; it says that a copy lies in a backup file sent to the owner and that nobody opened it. The auditor has seen no row. So the sets are still fresh for this purpose; the copy is not to be opened before the grading, and not to be used after it.
 **Two fits side by side** instead of three (memory of the hosts), 4 parts K/2 per scale as first written. Everything else unchanged: shares_fit.py, generators, rule, mark, grader.
 If another version is frozen later, with another infer.py or model.py, these shares belong to the older one, and it is decided then, openly, whether the block has to run again.
+
+## Result, 24 December, graded once by the auditor: MARK MET, narrowly on the log scale
+600 of 600 rows, code 186b7737a616e6ad, rows at shares-1 8f910cb, shares-2 5915907, shares-3 223c5ff, shares-4 9c09158 (its last 3 fits after a restart, with their own host factor). All 600 leads computed again with own code, same to 2e-12.
+
+| lead above | printed | normal scale | log scale | mark (at least printed - .05) |
+|---|---|---|---|---|
+| 5 | .84 | .84 [.80, .88] | .80 [.75, .84] | met, met |
+| 10 | .90 | .90 [.85, .93] | .85 [.80, .89] | met, **met by .001** |
+| 20 | .92 | .94 [.89, .97] | .91 [.85, .95] | met, met |
+| 0 (no mark) | .79 | .78 [.74, .81] | .75 [.71, .78] | |
+| 30 (no mark) | .93 | 1.00 [.97, 1.00] | .93 [.87, .97] | |
+| 50 (no mark) | .93 | 1.00 [.95, 1.00] | .96 [.88, .99] | |
+
+- **By the rule the printed shares stay.** One more short law with a lead above 10 on the log scale (14 instead of 13 of 200) would have failed the mark. So the numbers held on the normal scale; on the log scale they are probably a few points too high for leads below 20. The whole interval lies above the limit in 2 of the 6.
+- **The count changes, by the rule (the higher of the two blocks): 38 of 200 (normal) and 46 of 200 (ln y)** instead of 36 and 39.
+- Error of the answer with the lead followed against the equation always taken (capped at 1, mean, 80%): many small effects .50 -> .37 (normal), .53 -> .39 (log); short laws .130 -> .122 and .167 -> .145. No kind of set loses.
+- Not covered: other mixtures than 1 : 1, real data, another version of the search.
