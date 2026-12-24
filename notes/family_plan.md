@@ -301,3 +301,9 @@ Patch: synthesis 2795a7f, ce44464459d9e48d; infer.py 2721ab4223848235, model.py 
 dense6.patch (9393cd4e0de4bc4c) read against dense5.patch: only the numbers, their description ("estimated, not confirmed") and the condition for printing them. infer.py and model.py unchanged. The sentence was tried: shares appear at w = 1/2 with equal odds only; at w = .05, .95 or odds 3 : 1 it ends with "A short law may still be true."
 - Still estimates from the sets they describe. notes/shares_block.md confirms or replaces them; it waits for the repaired search, because the code must be the final one.
 - The search changes again (start_fix.patch). dense6.patch must then be applied on it, and the shares belong to a version slightly different from the final one: one more reason for the fresh block.
+
+## The new version on the 103 measured real sets (real-data 5bc2dc2d, 6aff21ce): recounted, NO DIFFERENCE
+`audit/real_next_check.py`, own sums from the stored predictions, run by real-data on its host because raw files are missing here (output results/real_next/recount.txt there). Squared error, training mean = 1: old .5476, new .5311, with the line .5138.
+- Gain of the new equation +.016 [+.008, +.027]; without the three sets with a non-finite fold of the old version +.014 [+.006, +.025] (95%).
+- **Not everywhere: 500 to 999 training rows, 12 sets, -.016 [-.039, +.002]** (1 better, 5 worse by more than .02). 500 rows and more with up to 12 inputs, 25 sets, the case where the sine step runs over all inputs: +.002 [-.006, +.014], no gain shown. Both cuts were made after the result.
+- At most 1,200 training rows, the unrepaired version, sets looked at many times: a check for harm, no proof of a lead.
