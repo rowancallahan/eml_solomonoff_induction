@@ -20,6 +20,12 @@ for s in sin:  # the rows as the versions had them, own test points
     p = X.shape[1]; g = sp.lambdify(sp.symbols(f"x1:{p + 1}", positive=True), NL.sym(t["truth"]), "numpy"); assert .8 < np.std(y - g(*X.T)) / t["sd"] < 1.2, (s, "not the law of these data"); rng = np.random.default_rng([s, NL.SALT, 300, 2]); Xt, Xe = (rng.uniform(u, v, (2000, p)) for u, v in ((NL.LO, NL.HI), (NL.HI, NL.HE))); q = dict(X=X, y=y, Xt=Xt, ft=g(*Xt.T), Xe=Xe, fe=g(*Xe.T)); assert all(np.isfinite(v).all() for v in q.values())
     D[s] = dict(X=X, y=y); full[s] = q; m2.append(t | dict(sha256=NL.digest(q | dict(truth=t["truth"]))))
 json.dump(m2, open(f"{OUT}/sin200_full_truths.json", "w")); H |= dict(sin200=write("sin200", D), sin200_full=write("sin200_full", full)); D1 = {s: sha(q["X"], q["y"]) for s, q in D.items()}
-import family as F, vasst_data as V; FS = [*range(810_000, 810_200), *range(811_500, 811_700)]; DF = {s: sha((q := F.draw(s))["X"], q["y"]) for s in FS}; OLD = json.load(open(f"{A}/data_new_laws/fam200_sha256.json"))["sets"]; assert all(DF[int(s)] == h for s, h in OLD.items()), "not the family sets of the last test"
+b0 = {t["seed"]: t for t in json.load(open(f"{A}/data_new_laws/block_truths.json")) if t["seed"] < 850_012}; dry = {}  # for the dry run, outside the test: y <= 0 somewhere
+for i, n in ((0, N), (1, 300)):
+    for s, t in b0.items():
+        g = sp.lambdify(sp.symbols(f"x1:{t['p'] + 1}", positive=True), NL.sym(t["truth"]), "numpy"); rng = np.random.default_rng([s, NL.SALT, n, 9]); X = rng.uniform(NL.LO, NL.HI, (n, t["p"])); y = g(*X.T) + t["sd"] * rng.standard_normal(n)
+        if y.min() <= 0 and (i == 0 or per(t["truth"])): dry[i] = dict(X=X, y=y); break
+H["dry"] = write("dry", dry); assert len(dry) == 2
+import family as F, vasst_data as V; FS = [*range(810_000, 810_200), *range(811_500, 811_700)]; DF = {s: sha((q := F.draw(s))["X"], q["y"]) for s in [*FS, 810_999]}; assert F.draw(810_999)["y"].min() <= 0; OLD = json.load(open(f"{A}/data_new_laws/fam200_sha256.json"))["sets"]; assert all(DF[int(s)] == h for s, h in OLD.items()), "not the family sets of the last test"
 import os; W = {i: {k: v for k, v in V.paper(k_).items() if k in "Xy"} for i, k_ in enumerate(V.PAPER)}; H["vasst"] = write("vasst", W)
-json.dump(dict(seeds=dict(n1800=pick, sin200=sin, fam400=FS, vasst=list(range(90))), vasst_names=V.PAPER, file=H, sets=dict(n1800=D0, sin200=D1, fam400=DF, vasst={i: sha(q["X"], q["y"]) for i, q in W.items()})), open(f"{OUT}/sets.json", "w")); print(H, len(pick), len(sin))
+json.dump(dict(seeds=dict(n1800=pick, sin200=sin, fam400=FS, vasst=list(range(90))), vasst_names=V.PAPER, file=H, sets=dict(n1800=D0, sin200=D1, fam400=DF, dry={i: sha(q["X"], q["y"]) for i, q in dry.items()}, vasst={i: sha(q["X"], q["y"]) for i, q in W.items()})), open(f"{OUT}/sets.json", "w")); print(H, len(pick), len(sin))

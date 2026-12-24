@@ -5,7 +5,7 @@ import laws120_grade as L, new_law_run as R, new_laws as NL, posterior as PO, st
 lo, hi = (lambda z: float(np.percentile(z, 10))), (lambda z: float(np.percentile(z, 90)))
 def rows(what, files):
     Q = [json.loads(l) for f in files for l in open(f)]; want = sorted((b, s, m) for b, s, V in D.todo(what, "0/1") for m in V); assert sorted((r["block"], r["seed"], r["method"]) for r in Q) == want, "rows missing or double: nothing is graded"
-    assert all(r["code"] == [c[:16] for c in D.CODE[r["method"]]] for r in Q) and len({r["driver"] for r in Q}) == 1 and all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 for r in Q); return Q
+    assert all(r["code"] == [c[:16] for c in D.CODE[r["method"]]] for r in Q) and len({r["driver"] for r in Q}) == 1 and all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 for r in Q); D.sound(Q); return Q
 def law(a): r, T = a; q = L.one(("ours", r, T)); return q | dict(block=r["block"], arm=r["method"], first_alone=any(p["first_alone"] for p in r.get("peels", [])))
 def fam(r): import family_grade as FG; return FG.one(r | dict(arm=r["method"])) | dict(block="fam400", overlong=False, first_alone=any(p["first_alone"] for p in r.get("peels", [])))
 def pair(Q, b, x, y): V = {(q["arm"], q["seed"]): q for q in Q if q["block"] == b}; K = sorted(s for a, s in V if a == x); return [V[x, s] for s in K], [V[y, s] for s in K]  # x against y

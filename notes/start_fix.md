@@ -72,6 +72,7 @@ If mark 2 is not testable, this test says nothing about whether the repair cures
 Left as it is for this test. Every row holds its seconds; reported by number of rows and inputs, also as a share of the limit. If the repair misses only through that, it is the next, separate step.
 
 ## Runs
-`HOST=name bash diag/start_run.sh main 40 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 39. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 VaSST sets at 20 s).
+`HOST=name bash diag/start_run.sh main 40 K [K ..]` in a checkout of the host's own branch at the frozen commit; K = 0 .. 39. Two fits side by side, 8 GB each at most. Parts are pushed unread to results/start_fix/. Then `vasst 10 K`, K = 0 .. 9, after the grading. `dry 1 0` tries a host (4 sets outside the test at 20 s: y <= 0 at 1,800 rows, y <= 0 with sin / cos at 300 rows, a family set, a VaSST set).
+Driver and grader stop if over 5% of the rows are not ok, or if a set has no good row in any version: a fault of the driver hits all versions alike and would not show in a comparison. Found by the auditor before any run: every fit with some y <= 0 ended as a crash (numpy bool in the row); the first dry runs had y > 0 only.
 Grading: `AUD=.. GL=.. python diag/start_grade.py main OUT ROWS..`, refused unless all 1,800 rows (600 + 400 + 800) are there once.
 The host factor is measured with two jobs at once, as the fits run (before: four).
