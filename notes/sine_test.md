@@ -143,3 +143,6 @@ The patch is to be repaired and the choice between its variants run again before
 
 ### Repaired draft (search-additive e15b757d): confirmed for the development runs, 24 December
 Both defects are gone (audit/time_check.py passes on A 83c87a549987 and B d7e04f0f7230; a cut scan taken up again reaches the full score). Diff against main-next and the grader read. A climb cut without gain ends the rounds of that peel: left as it is; on 6 open laws at 1,800 rows every fit still used its whole limit, A and B with equal scores. To be counted in the development rows. For the freeze the chosen variant becomes a constant, not an environment variable. The closed laws stay closed until the frozen commit is read.
+
+### Development of the time patch (search-additive 7b367317): stopped by its own rule, 24 December
+A and B 128 of 200 right with late answers as failures, main-next 131: no test. Cause found there: Model.build, which prepares the second chains, hardly looks at the clock; the auditor had read this function's first check and not asked about the rest. Next is a repair C, only that check, with its own marks. The closed 200 laws (time200) stay closed for it.
