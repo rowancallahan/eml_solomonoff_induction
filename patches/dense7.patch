@@ -1,5 +1,5 @@
 diff --git a/bench_unified.py b/bench_unified.py
-index efd75483..45d19f73 100644
+index efd75483..f4ac8231 100644
 --- a/bench_unified.py
 +++ b/bench_unified.py
 @@ -21,11 +21,20 @@ def fit1(X, y, noise, **kw):
@@ -11,7 +11,7 @@ index efd75483..45d19f73 100644
 +RIGHT = ((50, .93), (30, .93), (20, .92), (10, .90), (5, .84), (0, .79))  # share of leads above so many nats where many small effects were the truth: 200 sets with a short law and 100 without, weighed 1 : 1, w = 1/2: estimated on these sets, held on 300 fresh sets, on ln y only just; y -> exp(y), the lower of the two scales (notes/together.md)
 +def say(r, known=True):
 +    """The equation, always; then which of the two hypotheses won, and by what odds; how often that was right is estimated for equal prior odds and the default share of plain inputs only."""
-+    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = " + ".join([f"{st.v[0]:.4g}"] + [f"{b:.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); s, n = r["dense"]; odds = "more than 1,000" if abs(n) > np.log(1000) else f"about {np.exp(abs(n)):.2g}"
++    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = " + ".join([f"{st.v[0]:.4g}"] + [f"{b:.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); s, n = r["dense"]; odds = "more than 1,000" if abs(n) > np.log(1000) else f"about {float(f'{np.exp(abs(n)):.2g}'):g}"
 +    more = f" On simulated data about {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. A short law may still be true: {46 if s.top else 38} of 200 simulated sets with one gave this answer too." if n > 0 and known else " A short law may still be true."
 +    return f"equation ({r['noise']} noise): " + (f"exp({eq})" if st.top else eq) + "\n" + (f"Many small effects of all {len(s.trees)} inputs{' on ln y' if s.top else ''} are favoured by the evidence over the best equation, odds {odds} : 1.{more}" if n > 0 else f"The equation explains y better than many small effects of all inputs, odds {odds} : 1.")
 +def fit(X, y, noise, dense=1., **kw):
