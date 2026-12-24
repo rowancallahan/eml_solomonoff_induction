@@ -176,3 +176,10 @@ Posterior of the difference (flat, 95%), few, laws, wide: both our versions ahea
 ### Coulomb, 15 sets, and the cause over all 45 (synthesis f27fe720; results/vasst_cause_all45.txt)
 Coulomb: old 15, half 12, own 15; the 3 losses (0.2/1, 0.2/3, 0.2/4) all "prior".
 All 45: old 37 right, half 21, own 23. **All 16 losses of the first comparison repeat: 13 new search, 3 prior.** 13 of 16 is more than two thirds, so by the committed rule the new search is THE cause; not "only the clock". half minus old -34.2 points, 80% [-43.8, -25.2] flat, -11.0 [-16.8, -4.3] sceptical: behind in both. These 45 are the three laws where losses had been seen; the other 45 raw sets had none.
+
+### Correction (after the final table): our seconds were counted too low on 55 of the 240 sets
+Where every y is positive our program fits two noise models, half the budget each; `secs` in our rows is the reported one only (found through synthesis's `wall`). Affected: sim1 15, CL raw 5, CL grouped 5, laws 27, few 3.
+- The arm "untrained, our time" got too few draws there, which favours us. It is run again on these 55 sets with 200 s, our whole limit (an upper bound of our time, so in VaSST's favour), same seeds. Until then its cells for paper, grouped, laws and few are too low, if anything. The other arms and our own answers do not depend on it.
+- Our median seconds in the tables are too low for the same reason.
+- "The three CL losses ended before the limit" was said from `secs`. For these three it holds: some y are negative, so there is one noise model, and synthesis's wall equals secs.
+- In a message to the owner "35 of 60" was given for the untrained arm on grouped; that is the count for close. The count for main is 31.
