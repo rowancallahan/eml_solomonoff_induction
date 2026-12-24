@@ -76,6 +76,31 @@ Run by the coordinating session on a rented account whose access ended the same 
 - One job per law and arm by another wrapper instead of gpu_job.sh; `check` passed once on CUDA (reported), not before every job. Files of rows instead of pieces: `join` takes them with the same refusals.
 - Rules, laws and pass limit unchanged.
 
+## Result as reported by the coordinating session (24 December, 09:10 UTC; the rows are not here yet, to be checked)
+40 rows joined, one GPU model (L4), one driver, longest fit 519 s. "Found" of 20: arm 1: 0, arm 2: 10, arm 4: 6, arm 5: 6.
+**Arm 2 (hard trees from our prior) PASSED:** 6 laws that arm 5 misses (850,007, 850,018, 850,025, 850,034, 850,050, 850,165), 2 lost (850,008, 850,010). **Arm 1 (soft trees) dropped.**
+- 14 of the 20 laws were chosen because our search failed on them. The pass is a reason for the test below, no more.
+- **Alone, arm 2 is probably not better on laws that were not chosen.** It found 6 of the 14 misses and lost 2 of the 6 others. If those rates held where our search finds about 65% (candidate on 240 laws, right answers): +.35 x 6/14 = +15 points, -.65 x 2/6 = -22 points. Very rough, from 14 and 6 laws. As an extra start it can add without losing, except for the time it takes.
+- 5 of the 6 new laws hold sin or cos, 1 does not.
+- Not separated: the idea (drawing millions of whole equations), the hardware (GPU) and the machine (another CPU for the last step).
+
+## Plan of a confirmation on fresh laws (nothing run)
+**Question 1, needs no GPU: do starts drawn from the prior help our search in the same time on one core? Question 2, only after a yes: does the GPU add enough?**
+- **Laws:** 100 new ones from the generator, seeds from 870,800 on (unused as far as the auditor and I see; to be drawn and handed out by the auditor), truths closed until all rows are in. The 50 lowest seeds with sin / cos and the 50 lowest without, reported apart. 300 rows. No law chosen by outcome. Version: main-next with the repair if that is adopted.
+- **Arms, one after the other on the same host, one core, the same total time T = 600 s:**
+| arm | what |
+|---|---|
+| 5 | our search with restarts, as in the pilot |
+| 6 | arm 2's screen for T / 4, its 5 best equations as extra starts of peel, improved after our own starts; restarts for the rest of the time |
+| 2c | arm 2 alone on the CPU for T |
+| 6g | as 6, the screen for T / 4 on a GPU, all the rest on the same CPU host as the other arms |
+- T / 4 is the one new number; it is fixed now and not tuned. The same screen feeds 6 and 6g, only the device differs.
+- **Order, so that money is spent last:** (a) 5, 6, 2c on CPU hosts: 100 x 3 x 600 s = 50 core hours, 1.6 hours on eight hosts with 4 fits at once. (b) 6g only if 6 is ahead of 5, or if 2c shows that the CPU screen draws too few equations: 100 x 150 s = 4.2 GPU hours of screening, the climb on CPU hosts.
+- **Marks, to be fixed before the draw, my proposal:** right answers (audit grade), 80% interval, flat. "Starts from the prior help": 6 against 5, whole interval above 0 and estimate at least 3 points, error not worse by .01. "The GPU is worth it": 6g against 6, the same. "Found" by score only beside it.
+- **What 100 laws can show:** if 6 adds 6 laws and loses 1, the interval is about +2 to +8 points; with 3 against 1 it is open. Half of the laws per group is too few for a mark of its own; the groups are described only.
+- **Free first look, development only, no claim:** arm 2 for 600 s on one CPU core on the same 20 pilot laws (3.3 core hours). If it also finds most of the 6, the gain is the idea and not the GPU, and step (b) can probably be dropped.
+- Equal wall time is not equal cost: a GPU machine costs more than one core. If the GPU helps, the same money on more CPU cores (arm 6 on 4 or 8 cores) belongs beside it.
+
 # History: the first version, for a331ec8 (23 December). Its arm 4 rows stay as information
 One file, diag/gpu_pilot.py, the same on CPU and CUDA. Written and tested on CPU only; no GPU run yet. **The rules and the pass limit below were committed before any GPU run.**
 
