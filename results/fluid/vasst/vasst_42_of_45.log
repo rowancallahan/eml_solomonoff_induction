@@ -1,0 +1,13 @@
+[fluid] memory: the script's allocations stop at 7.0 GiB of this machine's 8.0 GiB (the memory its platform grants it, which the platform enforces and its kernel does not report), so running out raises a MemoryError in the script rather than the machine ending it
+[fluid] cpus: this machine has 4 vCPUs though its system shows 96, so OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS, NUMEXPR_NUM_THREADS are set to 4, and libraries that size their threads by them start no more than it has; a job that sets one of them keeps its own value
+CPUS 96 MEM_GB 755.2 3.12.16
+host factor 1.827 | 6 fits to do
+vasst 42 old ok 66.94 0.43
+vasst 87 old ok 71.9 0.42
+vasst 42 next ok 59.88 0.42
+vasst 42 fix ok 61.35 0.42
+vasst 87 next ok 126.95 0.39
+vasst 87 fix ok 200.49 0.57
+host factor after 1.945 DONE
+ROWS COMPLETE 6 of 6 | not ok: 0
+::result:: {"rows": 6}

@@ -1,0 +1,13 @@
+NVIDIA L4, 580.196.07, 23034 MiB
+torch 2.16.0+cu132 CUDA 13.2 | NVIDIA L4, 580.196.07, 23034 MiB
+arm 2: 3009 of 4,000 draws complete, 4 with other values (rounding: sin of a huge number); 1940 constant-free forests: exact minus screened evidence, smallest -0.000, median -0.000, largest 3.994 nats
+arm 2: exact minus screened prior: smallest -0.0000, equal in 1939 of 1940 (else a repeated subtree is cheaper)
+arm 1: 869 of 2000 random hard trees valid; hardened equations have the values of the tensor code; 241 have an exact score
+arm 2, full batch: 3.5 of 22.0 GB, 1039619 forests in 1.0 s
+arm 1, full batch: 1.5 of 22.0 GB, 10000 starts x 20 steps in 6.8 s
+CHECK PASSED
+torch 2.16.0+cu132 CUDA 13.2 | NVIDIA L4, 580.196.07, 23034 MiB
+{'seed': 850068, 'arm': 2, 'secs': 510.2, 'limit': 600.0, 'trees': 606705145, 'per_sec': 1189483, 'starts': None, 'gb': 3.41, 'device': 'cuda', 'args': {'batch': 200000, 'steps': 600, 'depth': 4, 'length': 15, 'seed': 0}, 'gpu': 'NVIDIA L4', 'driver': '580.196.07', 'torch': '2.16.0+cu132', 'cuda': '13.2', 'pilot': 'a2baa9ad7c5408f9'}
+torch 2.16.0+cu132 CUDA 13.2 | NVIDIA L4, 580.196.07, 23034 MiB
+{'seed': 850068, 'arm': 1, 'secs': 503.1, 'limit': 600.0, 'trees': 100000, 'per_sec': 200, 'starts': None, 'gb': 1.42, 'device': 'cuda', 'args': {'batch': 10000, 'steps': 600, 'depth': 4, 'length': 15, 'seed': 0}, 'gpu': 'NVIDIA L4', 'driver': '580.196.07', 'torch': '2.16.0+cu132', 'cuda': '13.2', 'pilot': 'a2baa9ad7c5408f9'}
+::result:: {"rows": 2, "minutes": 20.3}
