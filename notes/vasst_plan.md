@@ -77,7 +77,7 @@ Right / main / close. "Our time" = draws until our seconds are used. Its picks: 
 |---|---|---|---|
 | paper raw, 90 | 78 / 83 / 83 | 2 / 9 / 11, 2 / 2 / 3 | 9 / 20 / 24, 5 / 21 / 27 |
 | paper grouped, 60 | 60 / 60 / 54 | 0 / 8 / 7, 0 / 5 / 5 | 0 / 31 / 34, 0 / 31 / 35 |
-- **"Right" is 0 on grouped by construction:** it always returns an intercept and three trees, these laws have one or two terms. `main` is the fair count.
+- **"Right" is nearly 0 on grouped by its form** (first written "0 by construction", which was wrong: the trained arm later got 1 of 60, where its extra trees repeat or combine): it always returns an intercept and three trees, these laws have one or two terms. `main` is the fair count.
 - **Its repository's score** (lmpse) is above the exact maximum in 32 of 90 (raw, 5,000 draws), all of them on sim1, sim2 and CL; on sim1 and sim2 in 30 of 30. More draws make that pick worse where it happens (CL, FCE).
 - **Our weak spot:** CPE raw 7 of 15 right (main 12); it has 0 there in every arm. sim1 at our time: main 10 against our 11, close 13 against 14, so nearly level.
 - **Noise-level caveat:** its better pick on `close` is rmse, chosen by training error only.
@@ -139,3 +139,18 @@ Right: old 15, half 5, own 4. **All 10 repeated losses fall under "new search"**
 - **Correction:** the margins first given for the second host (407, 103, 1,268) were too large. Scoring a graph again starts its constants at fixed points and misses the optimum of long equations; the fit's own value is used now, "?" where a row lacks it. No cause changes. The four sets that rested on an estimate (0.0/3, 0.1/2, 0.1/4, 0.2/1) are now settled by fits: ahead by 129, 166, 90 and 101.
 - CPE/0.2/3 on the second host: half is right, so that loss is "not repeated" there.
 - **Dropped by the coordinator (04:26 UTC), after the Lorentz rows were seen:** the 600 s repeats of rule 4, because a fix of the sine scan is on its way. So "needs more time" and "misses it" are not told apart. The second host stops after 8 sets (3 prior, 4 new search, 1 not repeated); the 45 sets on synthesis's host are finished as planned.
+
+### Three arms, synthesis's host, potential energy, 15 sets (its 004ed0a6; results/vasst_cause_cpe.txt)
+Right: old 7, half 4, own 4; 8 wrong in all three. The 3 repeated losses (0.0/2, 0.0/4, 0.2/3) are all "new search", true law ahead by 205 to 272. half minus old -17.3 points, 80% [-32.6, -5.3] flat; -4.3 [-9.5, +1.5] sceptical. Host factor steady at 1.3; 44 of 45 fits at the limit.
+**FCE and CPE together: 13 of 13 repeated losses are the new search, none the prior or the share.** CL is still to come from this host.
+
+## Trained arm on grouped (60, raw) and few (40, raw and scaled): results/vasst_trained_grouped_few.txt, vasst_trained_few_intervals.txt
+| block | pick | trained: right / main / close, error | untrained, 5,000 draws |
+|---|---|---|---|
+| grouped | lmpse64 | 1 / 8 / 7, .075 | 0 / 8 / 7, .074 |
+| grouped | rmse | 1 / 5 / 5, .104 | 0 / 5 / 5, .106 |
+| few raw | lmpse64 | 6 / 9 / 1, .144 | 5 / 9 / 1, .145 |
+| few scaled | lmpse64 | 5 / 8 / 2, .135 | 5 / 10 / 1, .136 |
+- Ours: grouped 60 / 60 / 54, error .0005, both versions; few 29 / 29 / 3, error .074 (a331ec8) and .055 (new defaults).
+- few, ours minus trained VaSST, its better case each time: error +.062 [.021, .102] for a331ec8, +.080 [.051, .114] for the new defaults; main +48 points [32, 64], both. Ahead by the amounts at 95%, on our own development sets, which favours us.
+- Training again changes little: the same three trees in 42 to 46 of 60 and 32 to 35 of 40, no parameter moved more than .1.
