@@ -1,0 +1,30 @@
+crashed fits (wrong, error 1): []
+
+late answers: {'n1800 tA': 15, 'n1800 tB': 13}
+
+## late = failure
+
+n1800: tB against tA, 200 sets
+right 128 -> 128, only tB 6, only tA 6, change in points +0.0 [-2.2, +2.2] (80%)
+error 0.0877 -> 0.0782, rise -0.0093 [-0.0312, +0.0119] | overlong 22 -> 23 | failed 0 -> 0 | median s 110.6 -> 110.6
+
+## equation alone
+
+n1800: tB against tA, 200 sets
+right 142 -> 141, only tB 0, only tA 1, change in points -0.4 [-1.4, +0.2] (80%)
+error 0.0131 -> 0.0132, rise +0.0001 [+0.0000, +0.0003] | overlong 22 -> 23 | failed 0 -> 0 | median s 110.6 -> 110.6
+
+right {'tA': np.float64(128.0), 'tB': np.float64(128.0)}, error {'tA': np.float64(0.08769411648685618), 'tB': np.float64(0.07823294822059913)}
+CHOSEN tB; right 128 (main-next 131), by the equation 141 (138): NO TEST IS ASKED FOR
+tA: climbs cut without a gain 243 in 83 fits; of these ended with over 20% of the limit left: 0, wrong []
+tB: climbs cut without a gain 108 in 56 fits; of these ended with over 20% of the limit left: 0, wrong []
+
+| block | version | fits | no start begun in time | first start alone used the limit | median s of computing the scan | scan's sum among the starts | ... never begun in time | median s of the scan's sum | median s of all starts before it |
+|---|---|---|---|---|---|---|---|---|---|
+| n1800 | tA | 321 | 3 | 0 | 8.4 | 321 | 4 | 11.4 | 25.6 |
+| n1800 | tB | 321 | 4 | 0 | 7.6 | 321 | 4 | 11.4 | 25.6 |
+
+| rows N | inputs | version | fits | median s | 90% | largest | median share of the limit | 90% | largest | over half of the limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1,800 and more | 1-4 | tA | 200 | 12.4 | 28.1 | 70.7 | 6% | 14% | 15% | 0 |
+| 1,800 and more | 1-4 | tB | 200 | 11.9 | 28.2 | 73.7 | 6% | 14% | 16% | 0 |
