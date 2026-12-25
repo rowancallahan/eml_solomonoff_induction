@@ -1,0 +1,20 @@
+base 38 found, best 0 (('x', 0), ('x', 1)) expanded False
+final run 521 s, 320000 steps, graphs scored 20779
+prior draws accepted: inputs 140 / 2162  other trees 178 / 5878
+## posterior: base; visits 51200, inside 0.819
+  0.4700 0.4575 se 0.0044 z -2.8  best/empty start 0.4537/0.4617 (0, (('x', 0), ('x', 1)))
+  0.1277 0.1255 se 0.0027 z -0.8  best/empty start 0.1251/0.1260 (0, (('mul', ('x', 0), ('x', 1)),))
+  0.1255 0.1335 se 0.0040 z +2.0  best/empty start 0.1313/0.1358 (1, (('x', 0), ('x', 1)))
+  0.0380 0.0376 se 0.0009 z -0.4  best/empty start 0.0378/0.0375 (0, (('ln', ('x', 0)), ('x', 1)))
+  0.0175 0.0179 se 0.0006 z +0.6  best/empty start 0.0180/0.0179 (0, (('sqrt', ('x', 0)), ('x', 1)))
+  0.0156 0.0144 se 0.0007 z -1.8  best/empty start 0.0149/0.0138 (0, (('add', ('x', 0), ('x', 1)),))
+  0.0140 0.0145 se 0.0006 z +0.9  best/empty start 0.0153/0.0137 (0, (('sq', ('x', 1)), ('x', 0)))
+  0.0131 0.0128 se 0.0006 z -0.5  best/empty start 0.0121/0.0134 (0, (('inv', ('x', 0)), ('x', 1)))
+  0.0126 0.0125 se 0.0005 z -0.1  best/empty start 0.0125/0.0126 (0, (('exp', ('x', 1)), ('x', 0)))
+  0.0125 0.0132 se 0.0007 z +1.1  best/empty start 0.0126/0.0139 (0, (('ln', ('x', 1)), ('x', 0)))
+  0.0123 0.0147 se 0.0009 z +2.7  best/empty start 0.0136/0.0158 (1, (('mul', ('x', 0), ('x', 1)),))
+  0.0114 0.0118 se 0.0006 z +0.7  best/empty start 0.0126/0.0109 (1, (('ln', ('x', 0)), ('x', 1)))
+  max|z| 2.8  TV 0.0281
+missing mass, all found: 0.2838 se 0.0253
+hide best 1, among enumerated: exact 0.4700 estimate 0.4575 se 0.0044 z -2.8
+hide best 5, among enumerated: exact 0.7787 estimate 0.7721 se 0.0049 z -1.4

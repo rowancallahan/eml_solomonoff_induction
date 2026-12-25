@@ -1,0 +1,33 @@
+exp 41 found, best 1 (('sq', ('x', 1)), ('x', 0)) expanded False
+final run 2230 s, 960000 steps, graphs scored 81064
+prior draws accepted: inputs 489 / 6268  other trees 498 / 17337
+## posterior: exp; visits 153600, inside 0.477
+  0.5821 0.5653 se 0.0088 z -1.9  best/empty start 0.5642/0.5661 (1, (('sq', ('x', 1)), ('x', 0)))
+  0.0925 0.0904 se 0.0018 z -1.2  best/empty start 0.0921/0.0891 (1, (('x', 0), ('x', 1)))
+  0.0675 0.0783 se 0.0036 z +3.0  best/empty start 0.0738/0.0817 (1, (('exp', ('x', 1)), ('x', 0)))
+  0.0475 0.0465 se 0.0011 z -0.8  best/empty start 0.0475/0.0458 (1, (('ln', ('x', 0)), ('sq', ('x', 1))))
+  0.0213 0.0204 se 0.0007 z -1.4  best/empty start 0.0203/0.0204 (1, (('sq', ('x', 1)), ('sqrt', ('x', 0))))
+  0.0203 0.0187 se 0.0007 z -2.2  best/empty start 0.0175/0.0196 (1, (('inv', ('x', 0)), ('sq', ('x', 1))))
+  0.0162 0.0157 se 0.0003 z -1.5  best/empty start 0.0159/0.0154 (1, (('sqrt', ('exp', ('x', 1))), ('x', 0)))
+  0.0142 0.0157 se 0.0043 z +0.4  best/empty start 0.0228/0.0103 (1, (('eml', ('x', 1), ('x', 0)),))
+  0.0115 0.0113 se 0.0005 z -0.5  best/empty start 0.0105/0.0118 (1, (('exp', ('x', 0)), ('sq', ('x', 1))))
+  0.0109 0.0139 se 0.0034 z +0.9  best/empty start 0.0176/0.0111 (1, (('eml', ('x', 1), ('x', 0)), ('x', 0)))
+  0.0106 0.0100 se 0.0003 z -1.6  best/empty start 0.0099/0.0101 (1, (('sq', ('x', 0)), ('sq', ('x', 1))))
+  0.0089 0.0093 se 0.0005 z +0.9  best/empty start 0.0101/0.0087 (1, (('cos', ('x', 0)), ('sq', ('x', 1))))
+  max|z| 3.0  TV 0.0311
+missing mass, all found: 0.6348 se 0.0330
+hide best 1, among enumerated: exact 0.5821 estimate 0.5653 se 0.0088 z -1.9
+hide best 5, among enumerated: exact 0.8108 estimate 0.8009 se 0.0092 z -1.1
+over time (quarters of the run after the first fifth): share inside the enumerated graphs, missing mass
+   0.436 0.663
+   0.556 0.565
+   0.418 0.685
+   0.498 0.627
+most visited outside: [(0.0381, (1, (('eml', ('sc', ('x', 1)), ('x', 0)),))), (0.0169, (1, (('eml', ('x', 1), ('sq', ('x', 0))),))), (0.0148, (1, (('sub', ('x', 0), ('sq', ('x', 1))),))), (0.01, (1, (('eml', ('sh', ('x', 1)), ('x', 0)),))), (0.0087, (1, (('ln', ('x', 1)), ('x', 0), ('x', 1)))), (0.0077, (1, (('add', ('sub', ('x', 0), ('exp', ('x', 1))), ('x', 0)),)))]
+inside, chain by chain: [0.34 0.73 0.2  0.44 0.68 0.5  0.38 0.38 0.61 0.65 0.39 0.69 0.3  0.51
+ 0.42 0.44]
+best of search (1, (('sq', ('x', 1)), ('x', 0))): renormalised 0.7418, final stage 0.2712, error between chains 0.0241
+best exact score of the final stage: (1, (('sq', ('x', 1)), ('x', 0))) minus search's best 0.0
+most visited: [(0.2712, (1, (('sq', ('x', 1)), ('x', 0)))), (0.0434, (1, (('x', 0), ('x', 1)))), (0.0383, (1, (('eml', ('sc', ('x', 1)), ('x', 0)),))), (0.0376, (1, (('exp', ('x', 1)), ('x', 0)))), (0.0223, (1, (('ln', ('x', 0)), ('sq', ('x', 1)))))]
+missing mass: halves of the run [np.float64(0.613), np.float64(0.656)] even / odd chains 0.686 0.583 chain by chain [0.71 0.41 0.84 0.64 0.46 0.64 0.74 0.74 0.54 0.49 0.71 0.44 0.81 0.6
+ 0.68 0.7 ]

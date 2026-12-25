@@ -1,0 +1,2 @@
+half 40 pairs, same equation 40 | largest difference: lp 3.552713678800501e-15 logZ 2.842170943040401e-14 constants 0.0 | same number of scored states 40 | seconds 2595 2602 PASS
+own 40 pairs, same equation 40 | largest difference: lp 0.0 logZ 0.0 constants 0.0 | same number of scored states 40 | seconds 2715 2703 PASS
