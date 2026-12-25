@@ -171,3 +171,18 @@ Patch time_C.patch on main_next2.patch (synthesis 28a78f67, patch hash 54470d42d
 
 ### Test of repair C: rows complete, truths released, 25 December, 04:06 UTC
 774 of 774 rows, none twice, no crash, all from the frozen code (next 91cc316f8815fce8, rep 5e8f56a09b370a60), driver as frozen, speed drift of every counting part at most 19% (limit 20%). Parts 0 .. 19 joined in this order: sha256 63e25929c059b092, fixed before the truths went out. Six drifted runs of 5 parts do not count (0, 9 twice, 14, 16, 19); the auditor did not open them. The files released are those whose hashes were published on 24 December (truths 123a23fdfeca0423, full 46a4e53f7302c399). The 200 laws are open from now on: development data.
+
+### RESULT of repair C (search-additive 060382d8), recounted by the auditor, 25 December: PASSED
+Graded again from the auditor's own copy of the 774 rows (63e25929c059b092): report and graded rows identical; grader and driver as frozen.
+
+| 200 fresh laws, 1,800 rows | a331ec8 | main_next2 | repaired |
+|---|---|---|---|
+| late answers | 10 | 5 | 0 |
+| right, late = failure | 124 | 133 | 133 |
+| right by the equation alone | 126 | 135 | 133 |
+| error, late = failure / equation alone | .066 / .019 | .031 / .0068 | .0068 / .0068 |
+
+- All marks met. The claim is only: answers in time more often (5 of 200 late before, none now; change 80% [-4.1, -1.1] points).
+- **The two laws lost by the equation alone (870,915, 871,066) are not the patch's doing**, as far as this can be shown: run again here, both versions side by side with five limits from 120 to 400 s, neither version found either law at any limit, and both ended with the same score at nine of the ten pairs (at 120 s on 870,915 1,557 against 1,561). In the test the search reached the limit at another point of the way; the default was lucky there. The patch has no code that acts before the deadline.
+- **Side result, no mark: on 200 fresh laws the new default does better than a331ec8 at 1,800 rows**, 133 against 124 right (80% [+0.8, +8.3] points), by the equation 133 against 126 ([-0.2, +7.2]); error lower by both readings. These are the first fresh laws of this size, so this is better evidence than the block on which the scan was developed (131 against 130). VaSST's FCE equations remain the known exception.
+- Adoption is the owner's decision.
