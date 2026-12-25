@@ -83,3 +83,6 @@ notes/main_next3.patch is ONE patch against a331ec8 = main_next2.patch (28a78f67
 - real-data's check_dense4.py against main_next: passes, difference 0.0. (A first start against main_next2 + time_C stopped, because the check wants a reference without the line.)
 - Printed examples: results/main_next/examples3.txt.
 - Not done: the rates of the note at w = 1/2.
+
+## main_next3 read by the auditor (25 December): confirmed
+Rebuilt with the same hashes; the assert that is gone could only stop a finished fit; `exact` equals Model.score step for step, by reading and on data. Its own test on 32 other sets without a limit (audit/next3_check.py on grid-audit): answers equal to the last digit, lines equal to the confirmed near.py, the model untouched; with the clock running out at 12 random moments per set no invented line, end within .01 s. Not merged, not frozen.
