@@ -80,5 +80,6 @@ notes/main_next3.patch is ONE patch against a331ec8 = main_next2.patch (28a78f67
 - **The note on real fits: PASS** (check_near.py, results/main_next/check_near.jsonl): 110 open sets with a limit of 40 s (40 family, 10 nearly linear, 20 laws, 40 at 1,800 rows), the note applies to 106. Without a clock its lines are those of the confirmed near.py; scored states, scores, constants and the reported equation are the same before and after it; the printed equation gives the predictions. Longest note with the clock: .92 s, but 3.8 s on 870,925, where one refit takes that long. Cut on 11 of 38 laws at 1,800 rows, on 4 of them for every term. Before the clock was looked at in front of every refit it took up to 12.5 s.
 - check_deadline: 5 runs, no wrong prior, answer = refit, 4 past the limit by .06 to 1.0 s. It times fit1, not the note.
 - check_finite 14 of 14 parts equal to the stored rows; mixcheck identical to main-next 2; the other parts of check_v2, check_linear_only, check_split run through; sanity 80 of 80.
+- real-data's check_dense4.py against main_next: passes, difference 0.0. (A first start against main_next2 + time_C stopped, because the check wants a reference without the line.)
 - Printed examples: results/main_next/examples3.txt.
 - Not done: the rates of the note at w = 1/2.

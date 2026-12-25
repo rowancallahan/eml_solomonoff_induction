@@ -55,3 +55,7 @@ It passes by both intervals. Lines per equation: median 0, 90% 1, max 5. Seconds
 - In 2 laws an exchange scores higher than the reported equation: 47 (cellulose, 1.1 nats) and 83 (ames_housing, 2.4 nats).
 - Laws 2 and 38 cannot be graded (a term constant on the grading rows). No restart, no change after the seeds were known; speed factor 1.38 before and 1.39 after.
 The topic is closed; whether the line goes into the output is the owner's decision.
+
+# The rates in main-next 3 (written 25 December, before any fit)
+Suggested by the auditor. **Description only, no mark**; the topic stays closed, nothing about the note changes by the outcome. Question: do the 59% (equations not right) and 10% (right ones) hold with the present default?
+The same 148 laws (SEMI_BASE = 841,000, open since they were graded), the same runner and grader (near_run.py, unchanged), 120 reference seconds, 4 at a time; version main_next3 (infer.py 5e8f56a09b370a60, near.py f6c3188fc3f7f7c3). Counted: the lines without the clock, as in the confirmation; fits that the output would leave without a note (lognormal or exp output) are named. **Not fresh:** these laws confirmed the note, and the 37 tables are those of the choice of its limit. Differences to the confirmation mix the new prior share, the search and the clock.
