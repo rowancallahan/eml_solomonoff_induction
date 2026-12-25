@@ -86,8 +86,17 @@ The simulation draws late answers independently for the two versions. Mark 4 is 
 | 3 ... error | **met**: equal | 0 to 0 |
 | 4 the 87 sets | **met**: right 52 -> 53, late 1 -> 0 | |
 
-- **The two laws lost by the equation alone** (870915, 871066): the interval lies just below 0, so it is said here. The default solved them in 100 and 111 s, both in time, so the loss is not a cut overrun. Up to the deadline both versions run the same code; different speed from run to run is the likely reason, not proven. Scores over 1 nat lower: 9 laws, higher: 6. The same equation to the last digit: 170 of 200.
+- **The two laws lost by the equation alone** (870915, 871066): the interval lies just below 0, so it is said here. The default solved them in 100 and 111 s, both in time, so the loss is not a cut overrun. Up to the deadline both versions run the same code; different speed from run to run is the reason, tested afterwards (below). Scores over 1 nat lower: 9 laws, higher: 6. The same equation to the last digit: 170 of 200.
 - The whole gain in error comes from late answers that no longer count as failures.
 - Of the 87 sets the default reached the limit in 70 this time (40 at 300 rows, 30 family sets), the repaired version in 71.
 - Report, no mark: the repaired version against a331ec8 has 133 against 124 right (+4.5 points [+0.8, +8.3]), by the equation 133 against 126 (+3.5 [-0.2, +7.2]).
 - Course of the runs: 20 parts on 10 hosts. Repeated because of drift: parts 0, 14, 16, 19 once; part 9 twice on one host, then on another. Two runners saw a few progress lines (status and seconds) of parts 8 and 16. The first call of the grader stopped before grading on a relative path; nothing in the script was changed.
+
+### The two lost laws, tested after the grading (diagnosis; changes no mark; diag/two_laws.sh, results/time_repair/two_laws.jsonl)
+One fit at a time on one host, the versions in turn, the limit of the test (host factor 1.24 before, 1.04 after: the limit was somewhat generous at the end), then once without a limit.
+| | main_next2, 3 runs | repaired, 3 runs | without a limit, both |
+|---|---|---|---|
+| 870915 | right, right, right | right, right, right | right, 103 s, same score |
+| 871066 | wrong, wrong, wrong | wrong, wrong, wrong | right, 221 and 212 s, same score |
+
+In the same conditions the two versions give the same answer every time. Both laws lie at the edge of the limit: in the test the second chains of 870915 ended 23 s before the deadline in the default and at the deadline in the repaired version; 871066 needs about 1.5 times the limit, and the default found it once by luck of speed. The repair did not lose them.
