@@ -168,3 +168,6 @@ Patch time_C.patch on main_next2.patch (synthesis 28a78f67, patch hash 54470d42d
 - Beside the marks, asked for: answers over 103% of the limit and the longest, both versions; how many of the 87 reach the limit this time.
 - The 300-row version of time200 is not used. Its laws count as opened with the 1,800-row version.
 - Claim if passed: "answers in time more often". VaSST's loss is not touched by it.
+
+### Test of repair C: rows complete, truths released, 25 December, 04:06 UTC
+774 of 774 rows, none twice, no crash, all from the frozen code (next 91cc316f8815fce8, rep 5e8f56a09b370a60), driver as frozen, speed drift of every counting part at most 19% (limit 20%). Parts 0 .. 19 joined in this order: sha256 63e25929c059b092, fixed before the truths went out. Six drifted runs of 5 parts do not count (0, 9 twice, 14, 16, 19); the auditor did not open them. The files released are those whose hashes were published on 24 December (truths 123a23fdfeca0423, full 46a4e53f7302c399). The 200 laws are open from now on: development data.
