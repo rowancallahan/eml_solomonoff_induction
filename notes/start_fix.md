@@ -118,7 +118,7 @@ Graded once, all 1,800 rows, every fit completed (commit e8b28bae; report.txt, g
 2. Next patch, on main-next, as one step about time: a limit for computing the scan; the time limit also in the steps without a check (adopting the states found); a share of the time per start. Each needs a number: chosen on open laws, then tested on laws nobody has fitted, with 1,800 rows.
 3. Count overruns apart from wrong equations in later tests.
 
-## VaSST's 90 raw sets (report, no mark; graded by the coordinating session with diag/start_grade.py, 24 December; the rows are not on this branch yet and I have not recounted them)
+## VaSST's 90 raw sets (report, no mark; graded by the coordinating session with diag/start_grade.py, 24 December; recounted here from the raw rows, branch fluid-rows 7e67689: 270 of 270 verdicts and errors the same)
 | right of 15 | a331ec8 | main-next | start_fix |
 |---|---|---|---|
 | sim1 | 11 | 11 | 11 |
@@ -129,5 +129,5 @@ Graded once, all 1,800 rows, every fit completed (commit e8b28bae; report.txt, g
 | FTC | 15 | 15 | 15 |
 | **all 90** | **79** | **69** | **77** |
 
-Mean error .0003 / .0019 / .0013; all fits ok, none over the limit. start_fix against main-next: 10 won, 2 lost; against a331ec8: 1 won, 3 lost.
+Mean error .0003 / .0019 / .0013; all fits ok. Late, by the ratio of the main test (over 208 s at the limit of 200): 1 / 3 / 3, the longest 236 s; graded by the equation, whatever the time. With late answers as failures: 79 / 69 / 75 right. start_fix against main-next: 10 won, 2 lost; against a331ec8: 1 won, 3 lost.
 So the changed order of the starts does cure FCE, the set where the defect was found, and does not help on the 200 laws of the test. Both stand; the patch is not adopted.

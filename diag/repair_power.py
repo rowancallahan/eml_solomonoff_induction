@@ -1,0 +1,8 @@
+"""Chance to meet marks 1-3 of notes/time_repair.md (200 laws), simulated.   AUD, GL, NL as repair_grade.py.   Equations: rows of A and B of the time patch's development, two versions that differ hardly, swapped at random per law. Late answers: drawn at the given rates, independently for the two versions (cautious: the same laws tend to be late)."""
+import os, sys, json, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import repair_grade as R; PO, lo, hi = R.PO, R.lo, R.hi; PO.DRAWS = 2000; rng = np.random.default_rng(0)
+G = {(g["arm"], g["seed"]): g for g in map(json.loads, open(f"{HERE}/../results/time_patch/dev_graded.jsonl"))}; K = sorted({s for _, s in G}); f = lambda a, k: np.array([float(G[a, s][k]) for s in K]); r, e = (np.array([f(a, k) for a in ("tA", "tB")]) for k in ("right", "mse_in")); n = len(K)
+def one(pn, pc):
+    i, s = rng.integers(0, n, n), rng.integers(0, 2, n); rc, rn, ec, en = r[s, i], r[1 - s, i], e[s, i], e[1 - s, i]; lc, ln = rng.random(n) < pc, rng.random(n) < pn; safe = lambda a, b, c, d: lo(PO.rate(a > 0, b > 0)) > -.03 and hi(PO.error(c - d)) < .01
+    return ln.sum() >= 3, ln.sum() >= 3 and hi(PO.rate(lc, ln)) < 0 and 2 * lc.sum() <= ln.sum(), safe(rc * ~lc, rn * ~ln, np.where(lc, 1, ec), np.where(ln, 1, en)), safe(rc, rn, ec, en)
+print("late default / repaired | testable | 1 fewer late | 2 late = failure | 3 equation alone | all")
+for pn, pc in ((.04, .04), (.02, .005), (.03, .005), (.03, .01), (.04, .005), (.04, .01)): Z = np.array([one(pn, pc) for _ in range(400)]); print(f"{pn:.1%} / {pc:.1%}", *(f"{v:.2f}" for v in Z.mean(0)), f"{Z.all(1).mean():.2f}")
