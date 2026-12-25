@@ -2,7 +2,7 @@
 python seeds/seeds_report.py main GRADED_OUT ROWS.jsonl.. | plumb (graded rows of the repair test under other names: tests the code, says nothing on seeds)
 Graded by the audit's grader, every answer by its equation, whatever its time.  Nothing is graded unless all 240 rows are there once."""
 import os, sys, json, numpy as np, sympy as sp; HERE = os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault("NL", "/nonexistent"); ARG = [os.path.abspath(a) for a in sys.argv[2:]]
-sys.path[:0] = [HERE, f"{os.environ['SA']}/diag"]; import seeds_drive as W, time_grade as G; S, PO, D = G.S, G.PO, W.D; ARMS, SEEDS = W.ARMS, W.ARMS[:3]
+sys.path[:0] = [HERE, f"{os.environ['SA']}/diag"]; import time_grade as G, seeds_drive as W; S, PO, D = G.S, G.PO, W.D; ARMS, SEEDS = W.ARMS, W.ARMS[:3]
 iv = lambda z: np.percentile(z, [10, 90])
 def share(k, n): z = np.random.default_rng(0).beta(k + .5, n - k + .5, 100_000); return f"{k} of {n} = {100 * k / n:.0f}% [{100 * iv(z)[0]:.0f}, {100 * iv(z)[1]:.0f}]"
 def diff(d, u=100): return f"{u * np.mean(d):+.{1 if u > 1 else 4}f} [{u * iv(PO.error(d))[0]:+.{1 if u > 1 else 4}f}, {u * iv(PO.error(d))[1]:+.{1 if u > 1 else 4}f}]"  # mean over laws, Bayesian bootstrap over laws, 80%
@@ -21,16 +21,17 @@ def pred(expr, Xt, sd):  # the equation on the test points
 def graded(R):
     import family as F; H = f"{os.environ['AUD']}/data_new_laws/time200"; B = G.bank(H + "_full.npz", H + "_truths.json", "time1800"); Q = {}
     for r in R:
-        assert r["status"] == "ok", ("a crashed fit: look at it before any report", r["block"], r["seed"], r["method"], r["status"]); k = r["block"], r["seed"]; T = F.draw(r["seed"]) if r["block"] == "fam400" else B[k]
+        k = r["block"], r["seed"]; T = F.draw(r["seed"]) if r["block"] == "fam400" else B[k]; sd = float(T["ft"].std())
+        if r["status"] != "ok": print("CRASHED (wrong, error 1, lowest score):", k, r["method"], r["status"]); Q.setdefault(k, {})[r["method"]] = dict(key=r["status"], noise="", lp=-1e9, right=False, mse_in=1., secs=r["secs"], sd=sd, pred=np.full(len(T["Xt"]), 1e9 * sd)); continue
         if r["block"] == "time1800": assert S.R.reproduces(r | dict(method="ours"), T), ("printed equation is not the fit", k)
-        g = S.fam(r) if r["block"] == "fam400" else S.law((r, T)); sd = float(T["ft"].std()); Q.setdefault(k, {})[r["method"]] = dict(key=r["key"], noise=r["noise"], lp=r["lp"], right=bool(g["right"]), mse_in=float(g["mse_in"]), secs=r["secs"], sd=sd, pred=pred(r["expr"], T["Xt"], sd))
+        g = S.fam(r) if r["block"] == "fam400" else S.law((r, T)); Q.setdefault(k, {})[r["method"]] = dict(key=r["key"], noise=r["noise"], lp=r["lp"], right=bool(g["right"]), mse_in=float(g["mse_in"]), secs=r["secs"], sd=sd, pred=pred(r["expr"], T["Xt"], sd))
     return Q
 def main(out, *files):
     R = [json.loads(l) for f in files for l in open(f)]; D.NL = os.environ["NL"]; want = sorted((b, s, m) for b, s, A in W.todo("seeds", "0/1") for m in A); assert len(want) == 240 and sorted((r["block"], r["seed"], r["method"]) for r in R) == want, "rows missing or double: nothing is graded"
-    assert len({r["driver"] for r in R}) == 1 and all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 and r["fit_seed"] == W.SEED[r["method"]] and r["code"] == [c[:16] for c in W.V["s0"]] for r in R); Q = graded(R)
+    assert len({r["driver"] for r in R}) == 1 and all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 and (r["status"] != "ok" or r["fit_seed"] == W.SEED[r["method"]]) and r["code"] == [c[:16] for c in W.V["s0"]] for r in R); Q = graded(R)
     open(out, "w").write("".join(json.dumps(dict(block=k[0], seed=k[1], arm=m) | {z: x for z, x in q.items() if z != "pred"}) + "\n" for k, v in Q.items() for m, q in v.items())); table(Q)
 def plumb():  # seeds 0, 1, 2, long := old, next, rep, rep of the repair test on the 200 laws; family rows of rep, four times
     import glob; M = dict(s0="old", s1="next", s2="rep", long="rep"); R = [json.loads(l) for f in sorted(glob.glob(f"{os.environ['SA']}/results/time_repair/test_*.jsonl")) for l in open(f)]; V = {(r["block"], r["seed"], r["method"]): r for r in R}; L = [k[1] for k in V if k[0] == "time1800" and k[2] == "rep"][:12]; F = [k[1] for k in V if k[0] == "fam400" and k[2] == "rep"][:8]
     Q = graded([V["time1800", s, o] | dict(method=m, key=V["time1800", s, o]["expr"][:20]) for s in L for m, o in M.items()] + [V["fam400", s, "rep"] | dict(method=m, key="k") for s in F for m in ARMS]); old = {(q["block"], q["seed"], q["arm"]): q for q in map(json.loads, open(f"{os.environ['SA']}/results/time_repair/graded.jsonl"))}
-    assert all(q[m]["right"] == old[b, s, M[m] if b == "time1800" else "rep"]["right"] and abs(q[m]["mse_in"] - old[b, s, M[m] if b == "time1800" else "rep"]["mse_in"]) < 1e-9 for (b, s), q in Q.items() for m in ARMS), "not the grades of the repair test"; table(Q); print("PLUMBING OK")
+    assert all(q[m]["right"] == old[b, s, M[m] if b == "time1800" else "rep"]["right"] and abs(q[m]["mse_in"] - old[b, s, M[m] if b == "time1800" else "rep"]["mse_in"]) < 1e-9 for (b, s), q in Q.items() for m in ARMS), "not the grades of the repair test"; table(Q); q = graded([V["time1800", L[0], "rep"] | dict(method="s0", status="oom")])["time1800", L[0]]["s0"]; assert not q["right"] and q["mse_in"] == 1; print("PLUMBING OK")
 if __name__ == "__main__": G.R.LIMIT = 1e9; dict(main=main, plumb=plumb)[sys.argv[1]](*ARG)
