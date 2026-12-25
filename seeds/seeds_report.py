@@ -1,0 +1,36 @@
+"""Report on the seeds (notes/seeds.md): description only, no mark.   SA, AUD = checkout of grid-audit (d60de32a: truths of the laws), GL = of grid-linear 91c6611b
+python seeds/seeds_report.py main GRADED_OUT ROWS.jsonl.. | plumb (graded rows of the repair test under other names: tests the code, says nothing on seeds)
+Graded by the audit's grader, every answer by its equation, whatever its time.  Nothing is graded unless all 240 rows are there once."""
+import os, sys, json, numpy as np, sympy as sp; HERE = os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault("NL", "/nonexistent"); ARG = [os.path.abspath(a) for a in sys.argv[2:]]
+sys.path[:0] = [HERE, f"{os.environ['SA']}/diag"]; import seeds_drive as W, time_grade as G; S, PO, D = G.S, G.PO, W.D; ARMS, SEEDS = W.ARMS, W.ARMS[:3]
+iv = lambda z: np.percentile(z, [10, 90])
+def share(k, n): z = np.random.default_rng(0).beta(k + .5, n - k + .5, 100_000); return f"{k} of {n} = {100 * k / n:.0f}% [{100 * iv(z)[0]:.0f}, {100 * iv(z)[1]:.0f}]"
+def diff(d, u=100): return f"{u * np.mean(d):+.{1 if u > 1 else 4}f} [{u * iv(PO.error(d))[0]:+.{1 if u > 1 else 4}f}, {u * iv(PO.error(d))[1]:+.{1 if u > 1 else 4}f}]"  # mean over laws, Bayesian bootstrap over laws, 80%
+def best(q): return max(SEEDS, key=lambda m: (q[m]["lp"], -SEEDS.index(m)))  # chosen without the truth; a tie: the lower seed
+def table(Q):  # {(block, seed): {arm: row with key, noise, lp, right, mse_in, secs, pred}}
+    for name, K in (("all 60 laws", list(Q)), ("family", [k for k in Q if k[0] == "fam400"]), ("1,800 rows", [k for k in Q if k[0] == "time1800"])):
+        P = [Q[k] for k in K]; n = len(P); lp = np.array([[q[m]["lp"] for m in SEEDS] for q in P]); gap = np.ptp(lp, 1); v = lambda m, k: np.array([float(q[m][k]) for q in P]); far = lambda a, b: np.sqrt(np.mean((a["pred"] - b["pred"]) ** 2)) > .01 * a["sd"]
+        form = [len({(q[m]["noise"], q[m]["key"]) for m in SEEDS}) > 1 for q in P]; func = [any(far(q["s0"], q[m]) for m in SEEDS[1:]) or far(q["s1"], q["s2"]) for q in P]; cut = np.array([max(q[m]["secs"] for m in SEEDS) > .92 * 120 * .98 for q in P]); r3 = np.array([[q[m]["right"] for m in SEEDS] for q in P], float); mean = r3.mean(1); e3 = np.array([[q[m]["mse_in"] for m in SEEDS] for q in P]).mean(1); b = [best(q) for q in P]; rb = np.array([float(q[m]["right"]) for q, m in zip(P, b)]); eb = np.array([q[m]["mse_in"] for q, m in zip(P, b)])
+        print(f"\n## {name}\n(a) equation differs between seeds: form {share(sum(form), n)}; as a function (over 1% of the law's sd apart) {share(sum(func), n)}\n(b) log posterior over 1 nat apart: {share(int((gap > 1).sum()), n)}; largest {gap.max():.1f}, median {np.median(gap):.3f}\n    laws where a seed reached the limit: {cut.sum()}; form differs in {sum(np.array(form) & cut)} of them and in {sum(np.array(form) & ~cut)} of the {(~cut).sum()} others")
+        print(f"(c) right: seed 0 {r3[:, 0].sum():.0f}, seed 1 {r3[:, 1].sum():.0f}, seed 2 {r3[:, 2].sum():.0f} (mean {mean.sum():.1f}); best of three by log posterior {rb.sum():.0f}; right in any seed {(r3.max(1)).sum():.0f}; seed 0 with 3 times the limit {v('long', 'right').sum():.0f} of {n}\n    the three seeds disagree on right / wrong in {share(int((np.ptp(r3, 1) > 0).sum()), n)}")
+        print("    change in right answers, points: best of three against one seed", diff(rb - mean), "| 3 times the limit against one seed", diff(v("long", "right") - mean), "| best of three against 3 times the limit", diff(rb - v("long", "right")))
+        print("    change in squared error: best of three against one seed", diff(eb - e3, 1), "| 3 times the limit against one seed", diff(v("long", "mse_in") - e3, 1), "| best of three against 3 times the limit", diff(eb - v("long", "mse_in"), 1))
+        print("    log posterior of 3 times the limit less the best of three: over 1 nat higher", int((v("long", "lp") - lp.max(1) > 1).sum()), ", over 1 nat lower", int((v("long", "lp") - lp.max(1) < -1).sum()), "| mean reference seconds: three seeds together", round(float(np.mean([sum(q[m]["secs"] for m in SEEDS) for q in P])), 1), ", 3 times the limit", round(float(v("long", "secs").mean()), 1))
+def pred(expr, Xt, sd):  # the equation on the test points
+    xs = sp.symbols(f"x1:{Xt.shape[1] + 1}", real=True); e = S.R.parse(expr, "", xs); return np.nan_to_num(np.broadcast_to(np.asarray(sp.lambdify(xs, e, ["numpy", "scipy"])(*Xt.T), float), len(Xt)), nan=1e9 * sd, posinf=1e9 * sd, neginf=-1e9 * sd)
+def graded(R):
+    import family as F; H = f"{os.environ['AUD']}/data_new_laws/time200"; B = G.bank(H + "_full.npz", H + "_truths.json", "time1800"); Q = {}
+    for r in R:
+        assert r["status"] == "ok", ("a crashed fit: look at it before any report", r["block"], r["seed"], r["method"], r["status"]); k = r["block"], r["seed"]; T = F.draw(r["seed"]) if r["block"] == "fam400" else B[k]
+        if r["block"] == "time1800": assert S.R.reproduces(r | dict(method="ours"), T), ("printed equation is not the fit", k)
+        g = S.fam(r) if r["block"] == "fam400" else S.law((r, T)); sd = float(T["ft"].std()); Q.setdefault(k, {})[r["method"]] = dict(key=r["key"], noise=r["noise"], lp=r["lp"], right=bool(g["right"]), mse_in=float(g["mse_in"]), secs=r["secs"], sd=sd, pred=pred(r["expr"], T["Xt"], sd))
+    return Q
+def main(out, *files):
+    R = [json.loads(l) for f in files for l in open(f)]; D.NL = os.environ["NL"]; want = sorted((b, s, m) for b, s, A in W.todo("seeds", "0/1") for m in A); assert len(want) == 240 and sorted((r["block"], r["seed"], r["method"]) for r in R) == want, "rows missing or double: nothing is graded"
+    assert len({r["driver"] for r in R}) == 1 and all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 and r["fit_seed"] == W.SEED[r["method"]] and r["code"] == [c[:16] for c in W.V["s0"]] for r in R); Q = graded(R)
+    open(out, "w").write("".join(json.dumps(dict(block=k[0], seed=k[1], arm=m) | {z: x for z, x in q.items() if z != "pred"}) + "\n" for k, v in Q.items() for m, q in v.items())); table(Q)
+def plumb():  # seeds 0, 1, 2, long := old, next, rep, rep of the repair test on the 200 laws; family rows of rep, four times
+    import glob; M = dict(s0="old", s1="next", s2="rep", long="rep"); R = [json.loads(l) for f in sorted(glob.glob(f"{os.environ['SA']}/results/time_repair/test_*.jsonl")) for l in open(f)]; V = {(r["block"], r["seed"], r["method"]): r for r in R}; L = [k[1] for k in V if k[0] == "time1800" and k[2] == "rep"][:12]; F = [k[1] for k in V if k[0] == "fam400" and k[2] == "rep"][:8]
+    Q = graded([V["time1800", s, o] | dict(method=m, key=V["time1800", s, o]["expr"][:20]) for s in L for m, o in M.items()] + [V["fam400", s, "rep"] | dict(method=m, key="k") for s in F for m in ARMS]); old = {(q["block"], q["seed"], q["arm"]): q for q in map(json.loads, open(f"{os.environ['SA']}/results/time_repair/graded.jsonl"))}
+    assert all(q[m]["right"] == old[b, s, M[m] if b == "time1800" else "rep"]["right"] and abs(q[m]["mse_in"] - old[b, s, M[m] if b == "time1800" else "rep"]["mse_in"]) < 1e-9 for (b, s), q in Q.items() for m in ARMS), "not the grades of the repair test"; table(Q); print("PLUMBING OK")
+if __name__ == "__main__": G.R.LIMIT = 1e9; dict(main=main, plumb=plumb)[sys.argv[1]](*ARG)
