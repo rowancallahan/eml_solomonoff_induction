@@ -1,4 +1,5 @@
 # A cheaper CPU version of the random-tree search (arm 2 of notes/gpu_pilot.md)
+**Result, 25 December: NOT PASSED by the rule below, so the CPU version is dropped.** Quality in a tenth of the time: 14 of 20 (14 needed). Laws found: 5 (6 needed). Details at the end.
 **Rule written on 25 December before any code of it existed.** Open laws only, no closed block. Development: the 20 laws of the pilot were picked partly because our search misses them, so counts of laws found here say nothing about laws in general.
 
 ## Why
@@ -23,3 +24,18 @@ Half of the time for drawing, 20,000 roots per batch, table of 20,000 roots at 4
 Check: for 144 forests without free constants the exact score minus the screened one is 0.001 nats in the median, at least -.04; the largest, 3.6, is the discount for repeated parts, which the screen leaves out.
 Not covered: forests of three or four roots that are no plain inputs (the old arm draws them, seldom).
 **Speed of the host:** the old arm scores 45,000 to 47,000 forests a second here, against 32,300 where its rows were made, 1.4 times as fast. The counted run is 51 s, as the rule says; 36 s is run beside it, as a description: a tenth at equal speed.
+
+## RESULT (one counted run; results/cpu_screen/)
+| 20 open pilot laws | old CPU, 510 s of drawing | **new, 51 s** (counted) | new, 36 s (description) | GPU, 510 s |
+|---|---|---|---|---|
+| forests scored | 16 to 18 million | 980 to 1,990 million | 1,080 to 1,590 million | 600 to 690 million |
+| not over 1 nat below the old answer | - | **14** (14 needed: met) | 15 | |
+| laws found | 6 | **5** (6 needed: **not met**) | 4 | 10 |
+| better / worse than the old one by over 1 nat | - | 11 / 6 | 12 / 5 | |
+| found beyond our own search with restarts (arm 5) | 850034 850165 | 850007 850018 | 850007 | 850007 850018 850025 850034 850050 850165 |
+
+- **Dropped, as the rule says, no second design.** It missed by one law; on 20 laws that is no proof that the version is worse than the old one, but the rule asked for proof that it is as good, and that is not there.
+- **55 to 125 times as many forests did not bring more laws.** The pairs share their roots and most are poor; even with more forests than the GPU scored, it found half as many laws. So the number of forests was the wrong measure of what the GPU does better.
+- Two of the three laws only the old one found (850019, 850165) are missed by 3 to 4 nats, with an equation close to the truth. Whether the last step or the table loses them I have not examined.
+- Against our own search with restarts for 600 s the 51 s version is better by over 1 nat on 5 laws and worse on 12.
+- The old rows come from other machines, 1.4 times slower for the old arm than this host. That favours the new version at 51 s; at 36 s, equal speed, it finds 4.
