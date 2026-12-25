@@ -1,3 +1,0 @@
-"""Arm 4 of the GPU pilot on the CPU, one law per process: calls one() of the unchanged gpu_pilot.py with the final 600 s.  Prints no score.   usage: GAUDIT= python diag/gpu_pilot_arm4.py SEED OUT.jsonl"""
-import sys, json, types; import gpu_pilot as G; torch = G.torch; s, out = int(sys.argv[1]), sys.argv[2]; assert s in {l["seed"] for l in json.load(open(G.DEV))["laws"]}; torch.set_num_threads(1)
-r = G.one("law", s, types.SimpleNamespace(arm=4, seconds=600.), torch.device("cpu")); assert r["arm"] == 4 and r["secs"] < 630; open(out, "a").write(json.dumps(r) + "\n"); print(s, "done", r["secs"])
