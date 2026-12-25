@@ -1,0 +1,13 @@
+--- a/infer.py
++++ b/infer.py
+@@ -555,8 +555,8 @@
+     def lprior(s, top, trees): assert not top and all(e[0] == "x" for e in trees); return float(s.size(np.int64(len(trees))))
+     def fit(s, top, trees, th0, tol=1e-9):
+         if len(set(trees)) < s.p or len(trees) > s.p: return super().fit(top, trees, th0, tol)
+-        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); q = Q.T @ (s.y - s.y.mean())
+-        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz)
++        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; Q, d, _ = np.linalg.svd(Z, full_matrices=False); d = d * d; q = Q.T @ (s.y - s.y.mean()); rest = max(s.zz - q @ q, 0.)  # rest: outside the span of the inputs
++        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log(((w * q * q).sum(1) + rest) / s.zz)
+         b = Z.T @ (Q @ (np.exp(l - logsumexp(l)) @ (lam * w) * q)) / sd; return float(s.c0 + logsumexp(l) - log(6)), np.r_[s.y.mean() - mu @ b, b], None
+     def nbr(s, st, beta):  # the fast scores, their price per root replaced by the size prior
+         nb, cur, E, kp = super().nbr(st, beta); K, c = len(st.trees), s.bE[0]; assert np.ptp(s.bE) == 0

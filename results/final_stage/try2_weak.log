@@ -1,0 +1,20 @@
+weak 30 found, best 0 () expanded False
+final run 172 s, 320000 steps, graphs scored 3551
+prior draws accepted: inputs 244 / 1089  other trees 126 / 2993
+## posterior: weak; visits 51200, inside 0.996
+  0.7670 0.7653 se 0.0028 z -0.6  best/empty start 0.7643/0.7662 (0, ())
+  0.1917 0.1946 se 0.0028 z +1.0  best/empty start 0.1950/0.1941 (1, ())
+  0.0173 0.0174 se 0.0006 z +0.2  best/empty start 0.0174/0.0175 (0, (('x', 0),))
+  0.0072 0.0064 se 0.0003 z -2.2  best/empty start 0.0071/0.0058 (0, (('x', 1),))
+  0.0042 0.0040 se 0.0002 z -0.8  best/empty start 0.0040/0.0040 (1, (('x', 0),))
+  0.0018 0.0016 se 0.0002 z -0.8  best/empty start 0.0015/0.0018 (1, (('x', 1),))
+  0.0012 0.0010 se 0.0001 z -0.9  best/empty start 0.0010/0.0011 (0, (('ln', ('x', 0)),))
+  0.0008 0.0007 se 0.0002 z -0.6  best/empty start 0.0009/0.0005 (0, (('exp', ('x', 0)),))
+  0.0007 0.0009 se 0.0001 z +1.5  best/empty start 0.0008/0.0009 (0, (('inv', ('x', 0)),))
+  0.0006 0.0008 se 0.0001 z +1.3  best/empty start 0.0009/0.0007 (0, (('sq', ('x', 0)),))
+  0.0005 0.0006 se 0.0002 z +0.6  best/empty start 0.0007/0.0005 (0, (('sqrt', ('x', 0)),))
+  0.0004 0.0005 se 0.0001 z +0.5  best/empty start 0.0004/0.0005 (0, (('ln', ('x', 1)),))
+  max|z| 2.2  TV 0.0051
+missing mass, all found: 0.0112 se 0.0012
+hide best 1, among enumerated: exact 0.7670 estimate 0.7653 se 0.0028 z -0.6
+hide best 5, among enumerated: exact 0.9874 estimate 0.9877 se 0.0005 z +0.6

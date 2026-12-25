@@ -36,8 +36,7 @@ def _lib(Xb, shape, vs, level, cap, t_end):
     rep = {k: l[0] for k, l in keep.items() if not l[1]}
     return list(keep.values()), rep, P[fp]
 class Model(model.Model):
-    exp = True  # propose the exp output
-    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); s.cache, s.rep, s.t_end, s.budget, s.max_gb, s.extra = {}, {}, INF, INF, 8, []  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
+    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); s.cache, s.rep, s.t_end, s.max_gb, s.extra = {}, {}, INF, 8, []  # t_end: wall-clock deadline; max_gb: memory the deep move may plan for
     def state(s, top, items):
         """model.score, cached (passed constants unused)."""
         trees = tuple(sorted((e for e, _ in items), key=repr)); k = (top, trees)
@@ -46,25 +45,7 @@ class Model(model.Model):
             s.cache[k] = s.score(top, trees) if ok else State(top, trees, -INF, s.lprior(top, trees), None)
         return s.cache.get(k) or State(top, trees, -INF, s.lprior(top, trees), None)
     def finite(s, S=None):  # the scored equations (or those of S) that are finite on the box of the training inputs. The posterior is conditioned on that: the sampler visits the wider space; answer, logZ, mass and averages use only this set
-        lo, hi, t = s.X.min(0), s.X.max(0), s.late(); C, ok = [st for st in (s.cache.values() if S is None else S) if st.lp > -INF], set()
-        for st in sorted(C, key=lambda x: -x.lp):  # best first; past the deadline: 100 cells per tree, and the rest is left out as soon as one is proven
-            if (over := time.time() > t) and ok: break
-            if all(finite(e, lo, hi, th, 100 if over else 2000) for e, th in st.items()): ok.add(id(st))
-        return [st for st in C if id(st) in ok]
-    def icept(s, st):
-        """The reported equation with or without its intercept (additive output; normal noise, lognormal on log y; not Poisson, not the exp output: there the constant is the scale). Not part of the score or the search.
-        Bayes factor of the constant as one more column of the g-prior, g = N, y not centred, equal odds: it is dropped if N/2 (ln(1 + N rss0 / z'z) - ln(1 + N rss / z'z)) <= ln(1 + N) / 2, rss0 from a full refit. No time left: it stays."""
-        K, z, t, best = len(st.trees), s.z @ s.z, s.late(), None
-        if st.top or not K or s.noise == "poisson": return st
-        rss = lambda v: (r := s.res(0, s.design(st.trees, v[1 + K:]) @ v[:1 + K])) @ r
-        for d in range(-1, model.NST if any(map(nth, st.trees)) else 0):  # starts: the constants found, then those of Model.score
-            if time.time() > t: return st
-            th = [tuple(c for _, q in st.items() for c in q)] if d < 0 else [s.init(e, d + 4 * st.trees[:i].count(e)) for i, e in enumerate(st.trees)]
-            l, v, _ = s.fit(0, st.trees, np.array([c for q in th for c in q], float), a=0) if None not in th else (-INF, None, None)
-            if l > -INF and (best is None or l > best[0]): best = l, np.r_[0., v]
-        if best is None or s.N / 2 * (np.log1p(s.N * rss(best[1]) / z) - np.log1p(s.N * rss(st.v) / z)) > np.log1p(s.N) / 2: return st
-        q = State(0, st.trees, st.lev, st.lpr, best[1]); return q if s.finite([q]) else st
-    def late(s): return max(s.t_end, time.time() + .02 * s.budget)  # end of a step after the search: the time that is left, at least 2% of the budget
+        lo, hi = s.X.min(0), s.X.max(0); return [st for st in (s.cache.values() if S is None else S) if st.lp > -INF and all(finite(e, lo, hi, th) for e, th in st.items())]
     def adopt(s, st):  # a state found by peel: its class representatives, scored from the fixed starts and from the constants found, the better optimum counts
         x = s.state(st.top, [(e if nth(e) else s.rep.get(fkey(ev(e, s.Pf, None)), e), th) for e, th in st.items()])
         if st.lp > x.lp + 1e-9 and x.trees == st.trees:  # the value counted is that of a refit from these constants (a fit that stopped early can hide a rank-deficient optimum)
@@ -92,7 +73,7 @@ class Model(model.Model):
         if L is None or time.time() > s.t_end and "pt" in s.__dict__: return  # past the deadline the pool that exists is kept
         ents, rep, s.Pf = L; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
         new = {canon(e): th for e, th in s.extra}; ents = [l for l in ents if l[0] not in new] + [(e, th, None, bits([e], p)) for e, th in new.items()]
-        s.tops, s.W, s.T = ((0, 1) if s.exp and (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
+        s.tops, s.W, s.T = ((0, 1) if (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
         [space(t) for t in s.tops]
@@ -318,16 +299,13 @@ def total(T, a):  # sum of b * tree as one tree scaled to its first coefficient 
     for f, b in T[1:]: r = b / b1; e = ("add", e, f) if abs(r - 1) < .1 else ("sub", e, f) if abs(r + 1) < .1 else ("add", e, C1(f, r))
     return (("sh", e, float(a / b1)) if a else e), b1
 class Peel:
-    def __init__(s, m, vs, rows=1000, single=False, extra=()):
+    def __init__(s, m, vs, rows=300, single=False, extra=()):
         s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
         s.w = {"normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, m.noise)
         I = [i for i, e in enumerate(() if single else s.E) if has(e, "x") or e[0] in U and has(e[1], "x")]; T = [(o, s.E[i], s.V[i] ** (1 if o == "mul" else -1), LN2 * (s.pr[i] + BITS[o] + LZ)) for i in I for o in ("mul", "div") if not (o == "div" and has(s.E[i], "inv", "exp"))]
         s.f = [t for t in T if np.isfinite(t[2]).all()]; s.fv, s.fc = np.array([t[2] for t in s.f]), np.array([t[3] for t in s.f])
     def at(s, mu):  # square roots of the weights at the fit mu (the noise model's variance function; normal: 1)
         return s.one if s.m.noise == "normal" else 1 / np.sqrt(np.maximum(mu, .5)) if s.m.noise == "poisson" else 1 / np.maximum(mu, .05 * np.median(s.y))
-    def wy(s, mu):  # the working data at the fit mu: mu + (score / weight); lognormal errors are linear in ln y, not in y
-        if s.m.noise != "lognormal" or mu is None: return s.y
-        k = np.maximum(mu, .05 * np.median(s.y)); return k * (1 + np.log(s.y / k))
     def col(s, e):
         if e not in s.memo: s.memo[e] = ev(e, s.X, None)
         return s.memo[e]
@@ -371,15 +349,15 @@ class Peel:
         return t, np.sqrt(w)
     def entry(s, ctx, pilot, base, Z, Q0, kmax=6, it=2):  # pilot: ("data", t, sw) or ("fit", g0, b) -> the best regression at the hole, its cost in the units of y
         best, lin = None, all(has(c, "mul", "div") and c[2] == 0 for c in ctx)
-        def lin_at(g, b, sw=s.sw, mu=None): v, d = s.fwd(ctx, g); return s.wy(mu) - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
+        def lin_at(g, b, sw=s.sw): v, d = s.fwd(ctx, g); return s.y - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
         T = (s.y, s.sw, s.fwd(ctx, s.one)[1], Q0) if lin else (pilot[1], pilot[2], s.one, Q0[:, :0]) if pilot[0] == "data" else lin_at(*pilot[1:])
         for k in range(1 + it if not lin or s.m.noise != "normal" else 1):
             if not all(np.isfinite(z).all() for z in T) or not (sol := s.solve(*T, kmax)): break
             g = np.array([s.one if i == 0 else s.V[i - 1] for i, _ in sol]).T @ [b for _, b in sol]; v, d = s.fwd(ctx, g)
-            if not (np.abs(v).max() < 1e12 and np.isfinite(d).all()): break  # the bound of Model.fit: a larger column has no score, and times the weights it can overflow
-            H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; A = (H * sw).T; assert np.isfinite(A).all(); be = np.linalg.lstsq(A, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
+            if not (np.isfinite(v).all() and np.isfinite(d).all()): break
+            H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; be = np.linalg.lstsq((H * sw).T, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
             if best is None or c < best["c"]: best = dict(T=T, c=c, base=base, ctx=ctx, sol=sol, u=s.y - be[:-1] @ Z, F=be[-1] * d, r=s.y - mu + be[-1] * d * g, sw=s.at(mu))
-            T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu), mu)
+            T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu))
         return best
     def pilots(s, o, u, icpt, first, rest):  # rough data for the hole below o: the rest's fit taken off, as they are, and with an unknown offset (just outside the range); ln: unknown scale. The next regression, at the fit, corrects them
         P = [u] + [s.y] * bool(rest) + [s.y - s.y.min() + .1 * np.ptp(s.y), s.y - s.y.max() - .1 * np.ptp(s.y)] * bool(icpt and first and o != "ln"); return P if o != "ln" else [(v - v.mean()) / (k * v.std()) for v in P for k in (.4, 1, 2.5, -.4, -1, -2.5)]
@@ -401,7 +379,7 @@ class Peel:
                 if ctx in seen or len(front) == wide or time.time() > s.m.t_end: continue
                 seen.add(ctx); h = e is None and not all(len(c) > 1 for c in ctx) and s.back(ctx, s.y); e = e or ((h or h is False) and s.entry(ctx, ("data", *(h or ())), base, Z, Q0)); front += [e] if e else []
         return s.out(out, rest)
-    def out(s, E, rest): E = sorted(E, key=lambda e: e["c"]); return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in E] + [(e["c"] + max(v, 0), z, e["ctx"], list(rest)) for e in E[:12 * (time.time() < s.m.t_end)] for v, z in s.solve(*e["T"], near=e["sol"])]  # + the runners-up of the best: near ties are left to the exact score
+    def out(s, E, rest): E = sorted(E, key=lambda e: e["c"]); return [(e["c"], e["sol"], e["ctx"], list(rest)) for e in E] + [(e["c"] + max(v, 0), z, e["ctx"], list(rest)) for e in E[:12] for v, z in s.solve(*e["T"], near=e["sol"])]  # + the runners-up of the best: near ties are left to the exact score
     def local(s, st):  # every node of the equation, given everything else: pilots = its current value, and the data
         R, out = [frz(e, iter(th)) for e, th in st.items()], []
         for k, e in enumerate(R if st.top == 0 else ()):
@@ -426,10 +404,9 @@ class Peel:
         if k in s.gs: return s.gs[k]
         A = np.array([s.one] + [c[0] for c in C]); t, sw = (s.y, s.sw) if not top else s.back((("exp",),), s.y) or (s.y, None); s.gs[k] = -INF
         if sw is None or not all(np.isfinite(c).all() for c in C): return -INF
-        for _ in range(3 if s.m.noise == "lognormal" and not top else 1): b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); t = s.wy(mu)
-        d = mu if top else s.one; J = np.array([*A, *[b[1 + i] * c for i, c in enumerate(C) for c in c[1:]]]) * d * sw
+        b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); d = mu if top else s.one; J = np.array([*A, *[b[1 + i] * c for i, c in enumerate(C) for c in c[1:]]]) * d * sw
         if not np.isfinite(J).all(): return -INF
-        r = (s.wy(mu) - mu) * sw; r = r - J.T @ np.linalg.lstsq(J.T, r, rcond=1e-8)[0]; T = tuple(sorted((split(e)[0] for e in R), key=repr)); s.gs[k] = s.m.lev(r @ r * s.N / s.n, len(J) - 1) + s.m.lprior(top, T); return s.gs[k]
+        r = (s.y - mu) * sw; r = r - J.T @ np.linalg.lstsq(J.T, r, rcond=1e-8)[0]; T = tuple(sorted((split(e)[0] for e in R), key=repr)); s.gs[k] = s.m.lev(r @ r * s.N / s.n, len(J) - 1) + s.m.lprior(top, T); return s.gs[k]
     def cols(s, e):  # a frozen root and its derivatives in its free constants
         if e not in s.cm: t, th = split(e); h = [1e-6 * (abs(c) + 1e-3) for c in th]; v = ev(t, s.X, iter(th)); s.cm[e] = np.array([v] + [(ev(t, s.X, iter(th[:i] + (th[i] + h[i],) + th[i + 1:])) - v) / h[i] for i in range(len(th))])
         return s.cm[e]
@@ -441,7 +418,6 @@ class Peel:
             if b.lp <= st.lp + 1e-9: return st
             st = b
     def best(s, sols, st0=None, nex=60, n=20, ncl=4):  # the nex best regressions -> candidate states -> exact scores of the n best guesses -> the ncl best cleaned
-        if time.time() > s.m.t_end: return st0 or s.exact(0, [])  # nothing can be scored any more
         C = {(q[0], tuple(q[1])) for _, *z in sorted(sols, key=lambda q: q[0])[:nex] for q in s.states(*z) if q[1]}
         st = {(x.top, x.trees): x for c in sorted(C, key=lambda c: (-s.guess(*c), repr(c)))[:n] for x in [s.exact(*c)] if np.isfinite(x.lp)}
         return max([st0 or s.exact(0, [])] + [s.clean(x) for x in sorted(st.values(), key=lambda x: -x.lp)[:ncl]], key=lambda x: x.lp)
@@ -482,42 +458,23 @@ def peel(m, st, rounds=5, few=6):
             use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs, extra = (sorted(list(use)[:few]), ()) if k else pick(m, st, big) if big else (range(m.p), ()); vs = tuple(vs)
             if time.time() > m.t_end or not vs: continue
             P = Peel(m, vs, extra=extra); P.tab = tab
-            S = [new]  # every pilot's answer is improved, not only the best of them: the way to the truth can start at the second best
-            if vs not in done: done.add(vs); S += [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))]
-            new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
+            if vs not in done: done.add(vs); new = P.best(P.peel(icpt=False), P.best(P.peel(), P.best(P.peel([("x", j) for j in vs]), new)))
+            new = P.climb(new)
         if new.lp <= st.lp + 1e-6: break
         st = new
     return max(st, new, key=lambda x: x.lp), tab
 
 LIN, M_STOP, T_BF, NTOP = -.5, 10, 3., 30  # shallow grammar level; stop after M sweeps of agreement; run the full chains when a deeper state beats the shallow MAP by T nats (BF ~ 20); best peel states kept
 def shallow(e): return e[0] == "x" or e[0] == "mul" and e[1][0] == e[2][0] == "x"
-class Linear(Model):
-    """linear_only: y = a + X_S b + e, normal noise. Prior: k = |S| ~ 1 / ((k + 1)(k + 2)) on 0..p, then which k inputs, uniformly; it sums to 1. k < p: score as in model.py (g = N).
-    k = p, every input: b ~ N(0, lam s2 I) on the standardised inputs, lam averaged over 6 signal / noise ratios, at most 1 (unit information); this also fits p >= N. One equation, one score.
-    With few inputs and very clean data it may keep every input; use the default model there."""
-    exp = False
-    def __init__(s, X, y, noise="normal"): super().__init__(X, y, noise); assert noise == "normal"; k = 0, tuple(sorted((("x", j) for j in range(s.p)), key=repr)); s.cache[k] = s.score(*k)
-    def icept(s, st): return st  # not defined for this prior
-    def size(s, k): return np.where((k >= 0) & (k <= s.p), log((s.p + 2) / (s.p + 1)) - np.log((k + 1.) * (k + 2.)) - gammaln(s.p + 1.) + gammaln(k + 1.) + gammaln(np.maximum(s.p - k, 0) + 1.), -INF)
-    def lprior(s, top, trees): assert not top and all(e[0] == "x" for e in trees); return float(s.size(np.int64(len(trees))))
-    def fit(s, top, trees, th0, tol=1e-9):
-        if len(set(trees)) < s.p or len(trees) > s.p: return super().fit(top, trees, th0, tol)
-        Z = s.X[:, [e[1] for e in trees]]; mu, sd = Z.mean(0), Z.std(0); sd = np.where(sd > 0, sd, 1.); Z = (Z - mu) / sd; d, Q = np.linalg.eigh(Z @ Z.T); d = np.maximum(d, 0); q = Q.T @ (s.y - s.y.mean())
-        lam = np.minimum(np.array([.1, .3, 1, 3, 10, 30]) * (s.N - 1) / max(d.sum(), 1e-300), 1.)[:, None]; w = 1 / (1 + lam * d); l = np.log(w).sum(1) / 2 - (s.N - 1) / 2 * np.log((w * q * q).sum(1) / s.zz)
-        b = Z.T @ (Q @ (np.exp(l - logsumexp(l)) @ (lam * w) * q)) / sd; return float(s.c0 + logsumexp(l) - log(6)), np.r_[s.y.mean() - mu @ b, b], None
-    def nbr(s, st, beta):  # the fast scores, their price per root replaced by the size prior
-        nb, cur, E, kp = super().nbr(st, beta); K, c = len(st.trees), s.bE[0]; assert np.ptp(s.bE) == 0
-        h = lambda dK: s.size(K + dK) - gammaln(K + dK + 1.) + LN2 * (K + dK + dK * c) if K + dK >= 0 else 0.
-        return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, **kw):
+def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, **kw):
     """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
-    holds the roots peel found, then peel once more. budget: wall-clock seconds. linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
-    m = (Linear if linear_only else Model)(X, y, noise); m.t_end, m.budget, m.max_gb = time.time() + budget, budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
-    tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big or linear_only else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
+    holds the roots peel found, then peel once more. budget: wall-clock seconds. -> model, traces"""
+    m = Model(X, y, noise); m.t_end, m.max_gb = time.time() + budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
+    tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
     def go(st): st, tab = peel(m, st); [m.adopt(x) for x in sorted(tab.values(), key=lp)[-NTOP:] if np.isfinite(x.lp)]; return m.adopt(st)
-    t0 = time.time(); st = b if linear_only else go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
+    t0 = time.time(); st = go(b); m.trace = [s0, st.lp, round(time.time() - t0, 1)]; m.expanded = st.lp > s0 + T_BF and (st.top or not all(map(shallow, st.trees)))
     if m.expanded and time.time() < m.t_end:
         T = sorted((x for x in m.cache.values() if np.isfinite(x.lp)), key=lp)[-NTOP:]; m.extra = [z for x in T for z in x.items()]
         tr = run(m, chains, seed=seed, stop=M_STOP, warm=st, vs=sorted(set().union(*[xv(e) for x in T[-3:] for e in x.trees])) if big else None, **kw); m.trace += [best().lp]; m.trace += [go(best()).lp]
-    assert all((x.lpr == (q := m.lprior(*k)) or abs(x.lpr - q) < 1e-9) and (x.top, x.trees) == k for k, x in m.cache.items()), "a scored state without its prior"  # answer, logZ and mass are taken from these
+    assert all(abs(x.lpr - m.lprior(*k)) < 1e-9 and (x.top, x.trees) == k for k, x in m.cache.items()), "a scored state without its prior"  # answer, logZ and mass are taken from these
     sh = [x for x in m.cache.values() if np.isfinite(x.lp)]; dp = [x.lp for x in sh if x.top or not all(map(shallow, x.trees))]; m.deep_mass = float(np.exp(logsumexp(dp) - logsumexp([x.lp for x in sh]))) if dp else 0.; return m, tr
