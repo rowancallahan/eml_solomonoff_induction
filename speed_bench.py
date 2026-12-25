@@ -12,7 +12,7 @@ def one(code, name, cap, budget=None, noise=0.):
     _, d = U.fit(X, y, "normal", **(dict(budget=float(budget)) if budget else {})); secs = time.time() - t; signal.alarm(0); st, m = d["st"], d["m"]
     mu = np.nan_to_num(np.asarray(U.pred(st, Xt), float), nan=0, posinf=0, neginf=0); model = sp.sympify(eq(st, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(s)})
     print(json.dumps(base | dict(capped=False, secs=round(secs, 1), r2_test=float(S.r2(yt, mu)), acc=bool(S.r2(yt, mu) > .999), solved=bool(S.solved(truth, model)[0]), key=U.key(st)[:200], lp=round(st.lp, 2), K=len(st.trees),
-                                 bits=round(float(U.G.bits(st.trees, X.shape[1])), 1), rule=d["noise"], expanded=d.get("expanded"), sweeps=d.get("sweeps"), n_scored=d.get("n_scored")), default=lambda o: o.item()), flush=True)
+                                 bits=round(float(U.G.bits(st.trees, X.shape[1], U.G.SHARE)), 1), rule=d["noise"], expanded=d.get("expanded"), sweeps=d.get("sweeps"), n_scored=d.get("n_scored")), default=lambda o: o.item()), flush=True)
 
 def tab(*files):
     print("| variant | n | capped | median s | R2>.999 | solved | median bits | median lp | states scored |\n|" + "---|" * 9)

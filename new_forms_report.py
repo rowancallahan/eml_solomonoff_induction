@@ -2,7 +2,7 @@
 import json, collections, numpy as np
 import new_forms as NF, bench_classic as BC, graph_eml as G, rand_diag as D
 rd = lambda f: [json.loads(l) for l in open(f"results/{f}.jsonl")]; L, V = rd("rand_like"), rd("v2_classic"); fixed = {(r["target"], r["lvl"], r["seed"]): r["rule_recovered"] for r in V}
-bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); per = lambda S: collections.Counter(n for n, *_, ok in S if ok)
+bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p, G.SHARE)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); per = lambda S: collections.Counter(n for n, *_, ok in S if ok)
 rng = np.random.default_rng(0)
 def ci(c, names): f = np.array([c[n] for n in names]) / 6; b = rng.choice(f, (10000, len(f))).mean(1); return f"{f.mean():.0%} [{np.quantile(b, .025):.0%}, {np.quantile(b, .975):.0%}]"  # bootstrap over forms, not runs
 new = [(NF_n, r.get("lvl"), r["rule_strict"]) for r in L if r["cell"] == "new_forms" for NF_n in [list(NF.NEW)[r["index"] // 6]]]; new = [(n, BC.LVL[r["index"] % 6 // 3], ok) for (n, _, ok), r in zip(new, [r for r in L if r["cell"] == "new_forms"])]

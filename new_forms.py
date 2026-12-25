@@ -49,7 +49,7 @@ NEW = {
  "N40 heat conduction": (lambda k, u, v, L: 2.1 * k * (u - v) / L, [A, W, W, A], [(0, [div(mul(a, sub(b, c)), d)])])}
 if __name__ == "__main__":
     import graph_eml as G, bench_classic as BC, rand_diag as D
-    bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); X = np.random.default_rng(0); out = {}
+    bt = lambda n, p: min(float(G.bits([G.canon(r) for r in R], p, G.SHARE)) + 2 * t + len(R) + 1 for t, R in D.truths([n], "law")); X = np.random.default_rng(0); out = {}
     U = {n: X.uniform(*np.array(v[1], float).T, (2000, len(v[1]))) for n, v in NEW.items()}; res = lambda M, y: np.abs(M @ np.linalg.lstsq(M, y, rcond=None)[0] - y).max() / np.abs(y).max()
     for n, (f, box, E) in NEW.items():
         M = G.Model(U[n], f(*U[n].T)); assert all(D.exact(M, t, tuple(sorted(map(G.canon, R), key=repr)))[0] < 1e-6 for t, R in E), n
