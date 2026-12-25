@@ -3,14 +3,12 @@ usage: WT=dir CODE=sha TAG=name [BUDGET=120] python grid_all.py setup | list [N]
 setup: worktrees WT/{new,comb,core,breadth,speed,v2} (benchmark branches with the model files of CODE), downloads the real and SRBench files, loads every one.  setup needs ~1.5 GB of disk.
 Rows: results/grid_TAG_all_k.jsonl; a job found in any results/grid_TAG_all_*.jsonl is not run again, so a dead host's file can be handed to another host.
 Protocol = grid_combined.py: F = median wall of 4 parallel `rand_like.py fair_term 109` / 20.3 s; fit budget .92 x BUDGET x F raw seconds, 4 processes, 1 thread, max_gb 8, address space 9 GB; secs = raw / F, start-up and scoring excluded.
-eq, eq.exact, eq.solved, eq.mse_in ... = the answer (our column, fixed before the run); eq_ic ... = the same after the intercept test (icept.py; side number).  NAME.v: all digits; NAME.trees, NAME.top: the structure.
 constants = the answer's v (all digits), fits[noise].v the same per noise model.  A non-finite prediction gives error 1 and nonfinite_* = true.
 breadth (branch breadth, method v2: not told the noise family) uses seeds 960,000-960,095, the one approved exception to "no seeds >= 900,000".  bigp = p 1000 (branch speed, p1000.py), always at 600 s."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"): os.environ[v] = "1"
 import sys, json, time, glob, subprocess, tempfile, numpy as np
 from multiprocessing.pool import ThreadPool
-import icept  # loaded here: the workers change sys.path
 import grid_combined as V
 ROOT, WT, CODE, TAG, BUDGET = V.ROOT, os.path.abspath(os.environ["WT"]), os.environ["CODE"], os.environ["TAG"], int(os.environ.get("BUDGET", 120))
 FILES = ["model.py", "infer.py", "graph_eml.py", "bench_unified.py", "bench_suites.py"]
@@ -43,36 +41,28 @@ def jobs(s):  # -> [(suite, case, seed)]
     os.environ["WT"] = WT; return V.jobs(s)
 
 def one(s, c, k, B):  # cwd = the suite's worktree; prints ROW lines, later ones extend earlier ones
-    sys.path[0] = os.getcwd(); import icept as IC, bench_unified as U, bench_suites as BS, graph_eml as G; assert all(m.__file__.startswith(os.getcwd() + "/") for m in (U, BS, G)); fit = U.fit; row = lambda d: print("ROW " + json.dumps(d, default=lambda o: o.item()), flush=True)
-    fits, fit1, last, A = [], U.fit1, {}, {}
+    sys.path[0] = os.getcwd(); import bench_unified as U, bench_suites as BS, graph_eml as G; assert all(m.__file__.startswith(os.getcwd() + "/") for m in (U, BS, G)); fit = U.fit; row = lambda d: print("ROW " + json.dumps(d, default=lambda o: o.item()), flush=True)
+    fits, fit1, last = [], U.fit1, {}
     def keep(*a, **kw): fits.append(fit1(*a, **kw)); return fits[-1]
     def rec(X, y, nz, **kw):  # the same record for every suite
         U.fit1 = keep; t = time.time(); g, d = fit(X, y, nz, **kw | dict(max_gb=8)); raw = time.time() - t; assert len(fits) == 1 + (y.min() > 0 and nz != "poisson")
         F = {r["noise"]: dict(logZ=r["logZ"], lp=r["st"].lp, mass=r["mass"], size=sum(len(G.nodes(e)) for e in r["st"].trees) + len(r["st"].trees) + r["st"].top, secs_raw=r["secs"], expanded=r["expanded"], sweeps=r["sweeps"], n_scored=r["n_scored"], key=U.key(r["st"]), v=r["st"].v.tolist()) for r in fits}
-        A["eq"] = d.get("st0", d["st"]); last.update(IC.fields(A, X.shape[1]), secs=raw, key=U.key(d["st"]), constants=A["eq"].v.tolist(), lp=d["st"].lp, rule_noise=d["noise"], fits=F); row(last)  # the fit is safe before the intercept test runs
-        A.update(IC.answers(d)); last.update(IC.fields(A, X.shape[1])); row(last); return g, d
-    if s == "core": import core_poly as C
-    if s == "core":  # eq.exact = the verdict of core_poly.one; a dropped intercept is wrong when the truth has one
-        import sympy as sp; U.fit = rec; D = C.data(k); xs, T = C.symbols(D["X"]), {frozenset(m.items()) for m in D["M"]}; pts = [(D["Xt"], D["ft"]), (D["Xe"], D["fe"])]; C.one("v2", k, B); row(dict(secs=last["secs"]))  # the fit alone: core_poly.one also counts the intercept test
-        def judge(q, dropped):
-            it = iter(q.v[1 + len(q.trees):]); e = sp.Float(q.v[0]) + sum(sp.Float(b) * BS.sym(t, xs, it) for b, t in zip(q.v[1:], q.trees)); e = sp.exp(e) if q.top else e; mono = C.expand(e, xs, D["Xt"], D["ft"])
-            return dict(exact=bool((mono is not None and set(mono) == T or C.refit(e, xs, D["Xt"], D["ft"], len(T))[0]) and not (dropped and abs(D["a"]) > 1e-6 * np.abs(D["ft"]).max()))) | IC.errors(q, pts, np.median(D["y"]))
-        return row(IC.grades(A, judge))
+        last.update(secs=raw, key=U.key(d["st"]), constants=d["st"].v.tolist(), lp=d["st"].lp, rule_noise=d["noise"], fits=F); row(last); return g, d
+    if s == "core": import core_poly as C; U.fit = rec; return C.one("v2", k, B)
     if s in OLD: return V.one(s, c, k, B, "main")
-    if s == "breadth": import breadth_run as R; U.fit = rec; assert R.E.data(c, k % 2)[4]["seed"] == k; last_d = {}; keep_fit = U.fit; U.fit = lambda *a, **kw: last_d.setdefault("r", keep_fit(*a, **kw)); R.one("v2", c, k % 2, B); X, y, pi, pe, _ = R.E.data(c, k % 2); return row(last | IC.grades(A, lambda q, dropped: dict(exact=IC.check(last_d["r"][1], q, *pi, 1e-6, dropped)[0]) | IC.errors(q, [pi, pe], np.median(y))))  # not told the noise family; last again: breadth_run cuts the key
+    if s == "breadth": import breadth_run as R; U.fit = rec; assert R.E.data(c, k % 2)[4]["seed"] == k; R.one("v2", c, k % 2, B); return row(last)  # not told the noise family; last again: breadth_run cuts the key
     if s == "bigp":
         sys.path.append("tools_speed"); import p1000 as P; n, t = int(c[1:]), k - 760_000; assert f"{t} {n} {P.sha(t, n)}" in open("results/speed/bigp/p1000_data.sha256").read().splitlines()
         X, y, Xt, _, ft, truth = P.data(t, n); _, d = rec(X, y, "normal", budget=B); mu = U.pred(d["st"], Xt); med = np.median(y); bad = not np.isfinite(mu).all(); mu = np.full(len(ft), med) if bad else mu
-        return row(dict(p=1000, n=n, truth=truth, expr=BS.equation(d["st"], 1000), exact=bool(U.check(d, Xt, ft, 1e-6)[0]), nonfinite_in=bad, mse_in=((mu - ft) ** 2).mean() / ((med - ft) ** 2).mean(), mae_in=np.abs(mu - ft).mean() / np.abs(med - ft).mean()) | IC.grades(A, lambda q, dropped: dict(exact=IC.check(d, q, Xt, ft, 1e-6, dropped)[0]) | IC.errors(q, [(Xt, ft)], med)))
+        return row(dict(p=1000, n=n, truth=truth, expr=BS.equation(d["st"], 1000), exact=bool(U.check(d, Xt, ft, 1e-6)[0]), nonfinite_in=bad, mse_in=((mu - ft) ** 2).mean() / ((med - ft) ** 2).mean(), mae_in=np.abs(mu - ft).mean() / np.abs(med - ft).mean()))
     import sympy as sp, srbench as S; name, z = c.split("@"); X, y, Xt, yt, ft, truth, sy = S.load(name, float(z), 0); _, d = rec(X, y, "normal", budget=B); st = d["st"]; med = np.median(y)
     eq = BS.equation(st, X.shape[1]); model = sp.sympify(eq, locals={f"x{j + 1}": v for j, v in enumerate(sy)}); mu = np.asarray(U.pred(st, Xt), float); bad = not np.isfinite(mu).all(); mu = np.full(len(ft), med) if bad else mu
     row(dict(p=len(sy), noise_level=float(z), expr=eq, model=str(model), truth=str(truth), r2_test=S.r2(yt, mu), r2_clean=S.r2(ft, mu), nonfinite_in=bad, mse_in=((mu - ft) ** 2).mean() / ((med - ft) ** 2).mean(), mae_in=np.abs(mu - ft).mean() / np.abs(med - ft).mean()))
-    def judge(q, dropped): a, b = S.solved(truth, sp.sympify(BS.equation(q, X.shape[1]), locals={f"x{j + 1}": v for j, v in enumerate(sy)})); return dict(solved=bool(a), solved_clean=bool(b), exact=bool(a), check=IC.check(d, q, Xt, ft, 1e-6, dropped)[0]) | IC.errors(q, [(Xt, ft)], med)
-    g = IC.grades(A, judge); row(g | dict(solved=g["eq.solved"], solved_clean=g["eq.solved_clean"], exact=g["eq.exact"]))  # exact = SRBench's own check, no answer in time = no; solved_clean: after float hygiene
+    a, b = S.solved(truth, model); row(dict(solved=bool(a), exact=bool(b)))  # exact = solved after float hygiene (solved_clean), as in the published table
 
 def go(a):
     s, c, k, F = a; t = time.time(); out, err = tempfile.TemporaryFile("w+"), tempfile.TemporaryFile("w+"); T = ref(s); B = .92 * T * F
-    p = subprocess.Popen(["bash", "-c", f'ulimit -v 9000000; exec timeout -k 10 {int(1.5 * T * F) + 420} "$@"', "_", sys.executable, os.path.abspath(__file__), "one", s, c, str(k), str(B)], cwd=f"{WT}/{DIR.get(s, 'new')}", stdout=out, stderr=err, env=os.environ | dict(WT=WT))
+    p = subprocess.Popen(["bash", "-c", f'ulimit -v 9000000; exec timeout -k 10 {int(1.5 * T * F) + 240} "$@"', "_", sys.executable, os.path.abspath(__file__), "one", s, c, str(k), str(B)], cwd=f"{WT}/{DIR.get(s, 'new')}", stdout=out, stderr=err, env=os.environ | dict(WT=WT))
     _, w, ru = os.wait4(p.pid, 0); rc = p.returncode = os.waitstatus_to_exitcode(w); out.seek(0); err.seek(0); e = err.read(); res = {}
     for l in out.read().splitlines():
         if l.startswith(("ROW ", "{")): res |= json.loads(l.removeprefix("ROW "))
