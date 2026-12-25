@@ -1,0 +1,20 @@
+exp 41 found, best 1 (('sq', ('x', 1)), ('x', 0)) expanded False
+final run 159 s, 80000 steps, graphs scored 7203
+prior draws accepted: inputs 36 / 520  other trees 48 / 1485
+## posterior: exp; visits 12800, inside 0.760
+  0.5821 0.6107 se 0.0149 z +1.9  best/empty start 0.6257/0.5973 (1, (('sq', ('x', 1)), ('x', 0)))
+  0.0925 0.0962 se 0.0032 z +1.2  best/empty start 0.0987/0.0939 (1, (('x', 0), ('x', 1)))
+  0.0675 0.0785 se 0.0122 z +0.9  best/empty start 0.0666/0.0890 (1, (('exp', ('x', 1)), ('x', 0)))
+  0.0475 0.0504 se 0.0032 z +0.9  best/empty start 0.0502/0.0505 (1, (('ln', ('x', 0)), ('sq', ('x', 1))))
+  0.0213 0.0196 se 0.0016 z -1.0  best/empty start 0.0201/0.0192 (1, (('sq', ('x', 1)), ('sqrt', ('x', 0))))
+  0.0203 0.0210 se 0.0026 z +0.3  best/empty start 0.0181/0.0235 (1, (('inv', ('x', 0)), ('sq', ('x', 1))))
+  0.0162 0.0153 se 0.0017 z -0.5  best/empty start 0.0142/0.0163 (1, (('sqrt', ('exp', ('x', 1))), ('x', 0)))
+  0.0142 0.0000 se 0.0000 z -14193202.6  best/empty start 0.0000/0.0000 (1, (('sub', ('exp', ('x', 1)), ('ln', ('x', 0))),))
+  0.0115 0.0123 se 0.0013 z +0.7  best/empty start 0.0109/0.0136 (1, (('exp', ('x', 0)), ('sq', ('x', 1))))
+  0.0109 0.0000 se 0.0000 z -10897918.1  best/empty start 0.0000/0.0000 (1, (('sub', ('exp', ('x', 1)), ('ln', ('x', 0))), ('x', 0)))
+  0.0106 0.0099 se 0.0008 z -0.9  best/empty start 0.0096/0.0101 (1, (('sq', ('x', 0)), ('sq', ('x', 1))))
+  0.0089 0.0086 se 0.0009 z -0.3  best/empty start 0.0068/0.0103 (1, (('cos', ('x', 0)), ('sq', ('x', 1))))
+  max|z| 14193202.6  TV 0.0555
+missing mass, all found: 0.3819 se 0.0302
+hide best 1, among enumerated: exact 0.5821 estimate 0.6107 se 0.0149 z +1.9
+hide best 5, among enumerated: exact 0.8108 estimate 0.8553 se 0.0071 z +6.2

@@ -1,0 +1,34 @@
+base: 12884 graphs, log Z of them -32.250; search found 38 finite graphs
+## enumerated only: 365 s, 12 temperatures
+  Z / exact sum of the enumerated graphs: mean 0.968, relative sd of one run 0.088, runs [0.94 1.14 0.87 0.97 0.89 0.92 1.   1.02]
+  largest |z| of the 12 best 2.1; total variation 0.0254
+    0.4700 0.4687 error 0.0059 (0, (('x', 0), ('x', 1)))
+    0.1277 0.1316 error 0.0043 (0, (('mul', ('x', 0), ('x', 1)),))
+    0.1255 0.1259 error 0.0031 (1, (('x', 0), ('x', 1)))
+    0.0380 0.0343 error 0.0017 (0, (('ln', ('x', 0)), ('x', 1)))
+    0.0175 0.0172 error 0.0014 (0, (('sqrt', ('x', 0)), ('x', 1)))
+    0.0156 0.0166 error 0.0011 (0, (('add', ('x', 0), ('x', 1)),))
+    0.0140 0.0137 error 0.0015 (0, (('sq', ('x', 1)), ('x', 0)))
+    0.0131 0.0126 error 0.0009 (0, (('inv', ('x', 0)), ('x', 1)))
+    0.0126 0.0117 error 0.0011 (0, (('exp', ('x', 1)), ('x', 0)))
+    0.0125 0.0129 error 0.0010 (0, (('ln', ('x', 1)), ('x', 0)))
+    0.0123 0.0112 error 0.0009 (1, (('mul', ('x', 0), ('x', 1)),))
+    0.0114 0.0111 error 0.0008 (1, (('ln', ('x', 0)), ('x', 1)))
+## all graphs: 447 s, 12 temperatures
+  Z / exact sum of the enumerated graphs: mean 1.194, relative sd of one run 0.155, runs [1.13 1.26 1.26 0.89 1.   1.36 1.19 1.46]
+  largest |z| of the 12 best 4.1; total variation 0.0291
+  enumerated share: exact sum / Z 0.838, particles 0.827
+  missing mass: 1 - found / Z 0.264 (runs 0.02 to 0.40), particles 0.277
+  best of search (0, (('x', 0), ('x', 1))): renormalised 0.535, exp(lp) / Z 0.394
+    0.4700 0.4651 error 0.0064 (0, (('x', 0), ('x', 1)))
+    0.1277 0.1330 error 0.0048 (0, (('mul', ('x', 0), ('x', 1)),))
+    0.1255 0.1258 error 0.0036 (1, (('x', 0), ('x', 1)))
+    0.0380 0.0372 error 0.0027 (0, (('ln', ('x', 0)), ('x', 1)))
+    0.0175 0.0172 error 0.0015 (0, (('sqrt', ('x', 0)), ('x', 1)))
+    0.0156 0.0166 error 0.0019 (0, (('add', ('x', 0), ('x', 1)),))
+    0.0140 0.0152 error 0.0024 (0, (('sq', ('x', 1)), ('x', 0)))
+    0.0131 0.0125 error 0.0015 (0, (('inv', ('x', 0)), ('x', 1)))
+    0.0126 0.0123 error 0.0011 (0, (('exp', ('x', 1)), ('x', 0)))
+    0.0125 0.0146 error 0.0005 (0, (('ln', ('x', 1)), ('x', 0)))
+    0.0123 0.0122 error 0.0010 (1, (('mul', ('x', 0), ('x', 1)),))
+    0.0114 0.0087 error 0.0010 (1, (('ln', ('x', 0)), ('x', 1)))
