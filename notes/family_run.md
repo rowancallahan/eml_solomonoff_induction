@@ -1,0 +1,25 @@
+# Sealed family test with final-v3: how the hosts run it
+The owner's word, 25 December, as relayed by the coordinating session: "Ok seal and run final comparison". Frozen: branch final-v3, 9990795c = a331ec8 + main_next3.patch cddf69f06966f71e. 560 data sets: test1 (360), breadth (100), dense (100); 28 files, 112 shards of 5 sets, each once with ours, Operon, PySR 30 and PySR 120 (job sym) and once with the linear packages (job lin). Data, truths and grading are the auditor's.
+**Nobody opens rows before the auditor grades.** This file and the first version of notes/family_shards.tsv are written before any fit.
+
+## One host
+In a checkout of the host's OWN branch; the branch has the name the list uses for the host. As a tracked background task:
+
+    git fetch -q origin synthesis && git show FETCH_HEAD:family_host.sh > /tmp/family_host.sh && bash /tmp/family_host.sh HOST
+
+- It fetches what a shallow clone lacks, installs Python packages, Julia 1.13.5, PySR, Operon and the R packages from pinned lists (about 10 to 25 minutes), checks our version by the hash of every changed file, then takes its shards from the list one by one and pushes each.
+- **The work runs detached; the command only watches.** If the task is stopped after 2 hours, give the same command again: it watches on, or starts the work again if it is gone. Finished fits are kept. Never start anything else on the host.
+- "ALL SHARDS DONE" = finished. Without a shard the host waits for a new one, until the list has the line END.
+
+## Drift, moving a shard
+- Speed is measured before and after each shard (4 reference jobs side by side). Over 20% apart: the rows go to a .drift file, which never counts, and the whole shard runs again with every method. Twice: the host leaves it ("MOVED").
+- **A shard moves only if its host has not started it, has drifted twice on it, or has gone. The move is written into the list before the new host starts. Only rows of the host named in the list count.** No other reason, and never a result: nobody has seen one. A crash, a memory stop or an overrun of a method is that method's failure and is never repeated.
+- "Gone" = no push and no answer of its session for an hour. Its unfinished rows are lost and don't count.
+- sym and lin of a shard are separate jobs and may move apart.
+- Only the session synthesis changes the list, one commit per change, with the reason.
+
+## A runner reports
+Only: (1) "SHARDS START" with the time, or the last 30 lines of the log if the set-up stops; (2) every "MOVED"; (3) "THE WORK STOPPED WITHOUT BEING DONE" if it comes twice at the same place; (4) "ALL SHARDS DONE", or idle. Not: equations, errors, comparisons of methods. No change of any file, no repeat of a single fit.
+
+## Collecting
+`python family_collect.py status` counts from the branches; `collect DIR` stops unless all 224 jobs are there from the hosts named, with the frozen drivers, every row once and no drift; it writes the files and their hashes for the auditor. Neither shows an equation or an error.

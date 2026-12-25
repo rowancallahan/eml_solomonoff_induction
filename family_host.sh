@@ -3,7 +3,8 @@
 # The work runs detached, under a lock; this command only watches it.  So a stop of the command (2-hour limit) stops nothing: give the same command again and it watches on, or starts the work again if it is gone (finished fits are kept).
 # Shows shard, set, method, status, seconds, memory.  Nobody opens rows before the auditor grades.
 set -euo pipefail; ME=$(realpath "$0"); export HOST=${1:?name of the host in the list} NL=${NL:-/tmp/final3} LIST=${LIST:-notes/family_shards.tsv}; cd "$(git rev-parse --show-toplevel)"; B=$(git branch --show-current); LOG=$NL/work.log
-case $B in ""|final-v3|grid-*) echo "not on the host's own branch"; exit 1;; synthesis) [ "$HOST" = synthesis ];; esac; mkdir -p "$NL"
+[ "$B" = "$HOST" ]  # the branch has the name of the host in the list
+mkdir -p "$NL"
 free() { flock -n "$NL/lock" true; }  # the work and everything it started hold the lock
 work() {
   exec 9> "$NL/lock"; flock -n 9; echo "WORK STARTS $(date -u +%H:%M)"; if pgrep -af "(_drive|_lin|near_run)\.py run"; then echo "something else runs on this host"; exit 1; fi
