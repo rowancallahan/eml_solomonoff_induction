@@ -2,14 +2,16 @@
 The owner's word, 25 December, as relayed by the coordinating session: "Ok seal and run final comparison". Frozen: branch final-v3, 9990795c = a331ec8 + main_next3.patch cddf69f06966f71e. 560 data sets: test1 (360), breadth (100), dense (100); 28 files, 112 shards of 5 sets, each once with ours, Operon, PySR 30 and PySR 120 (job sym) and once with the linear packages (job lin). Data, truths and grading are the auditor's.
 **Nobody opens rows before the auditor grades.** This file and the first version of notes/family_shards.tsv are written before any fit.
 
+**Hosts:** 28 with 4 shards each (4 x sym, 4 x lin, 20 data sets), final-01 .. final-28; final-29 and final-30 are spares for shards that move. sym and lin of a shard are on one host, right after each other; they need not be, because every job measures the host's speed itself. 4 fits side by side, as frozen. Expected: about 1.5 h with the set-up, up to 2.5 h where a shard drifts.
+
 ## One host
 In a checkout of the host's OWN branch; the branch has the name the list uses for the host. As a tracked background task:
 
     git fetch -q origin synthesis && git show FETCH_HEAD:family_host.sh > /tmp/family_host.sh && bash /tmp/family_host.sh HOST
 
 - It fetches what a shallow clone lacks, installs Python packages, Julia 1.13.5, PySR, Operon and the R packages from pinned lists (about 10 to 25 minutes), checks our version by the hash of every changed file, then takes its shards from the list one by one and pushes each.
-- **The work runs detached; the command only watches.** If the task is stopped after 2 hours, give the same command again: it watches on, or starts the work again if it is gone. Finished fits are kept. Never start anything else on the host.
-- "ALL SHARDS DONE" = finished. Without a shard the host waits for a new one, until the list has the line END.
+- **The work runs detached; the command only watches.** If the task is stopped after 2 hours, give the same command again: it watches on, or starts the work again if it is gone. Finished fits are kept. A second start while the first is alive starts nothing, and if the work dies the command ends with an error. Never start anything else on the host.
+- "ALL SHARDS DONE" = finished. A host whose shards are all pushed, and a spare, waits for more until the list has the line END; its log then says nothing new. That is no fault.
 
 ## Drift, moving a shard
 - Speed is measured before and after each shard (4 reference jobs side by side). Over 20% apart: the rows go to a .drift file, which never counts, and the whole shard runs again with every method. Twice: the host leaves it ("MOVED").
