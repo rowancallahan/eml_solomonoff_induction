@@ -363,3 +363,18 @@ Owner, 18:01:56 UTC in the coordinator's chat, after being told that the two are
 ### Assignment FROZEN, 25 December, before any fit (synthesis 98901c4c)
 notes/family_shards.tsv b84e791bc262da8a, rule for moving in notes/family_run.md 833e18c2c798cc2e. Checked: 224 jobs = 28 files x 4 shards x (sym, lin), every one once; 28 hosts with 4 + 4 each, 2 spares; drivers 8fb433ad, data fc15f5d. A shard moves only if its host has not started it, drifted twice on it, or is gone; never for a result. At the grading every later version of the list is compared with this one, move by move. family_host.sh 0bb2082083935c8f only sets up and watches; family_collect.py fd8c9420585e845f shows counts, statuses and speed, no equation and no error.
 - **SISSO++, time per setting (search-additive, 25 December, 18:11 UTC; accepted before any equation was seen, from seconds and exit codes of 7 open sets):** the main fit of each setting (2, 1, 0 in this order) gets at most a sixth of the time that is left, then the next smaller setting. Reason: the cross-validation repeats the main fit five times, so a longer main fit cannot finish within the limit; in the old order the first setting could use up all 120 s and the step down never happened. In test no. 1 (1 to 4 inputs, at most 16 s) this made no difference. It departs from test no. 1 in favour of the package; it can cost a main fit of 20 to about 25 s its larger setting. Everything counts in the 120 s as before; the setting used is stored in every row. The counts of both orders on the trial sets are reported, they no longer decide.
+
+### Side group FROZEN, 25 December, 22:30 UTC, before any row of the test exists (search-additive 54107414)
+| part | sha256, first 16 |
+|---|---|
+| family_side.py (driver, imports new_law_drive.py ad0d5b1f945c16ab of synthesis 8fb433ad) | 8e5e5b5c8d36ce95 |
+| family_side.sh (host script) | cc3a6ff007e383e0 |
+| audit/side_grade.py (selects the sets, calls the frozen family_grade.py) | af511a50fc947d16 |
+
+- Read by the auditor against new_law_drive.py and sisso_dims.py of test no. 1: the changes are those accepted above and two more.
+- **BMS, 17 and 18 to 50 inputs: accepted.** Checked in BMS's own folder: there is no prior file with at most 10 constants for these sizes (17 inputs: 14; above: only 39 inputs with 39 constants). The nearest file with 10 constants in the fit is what the grid used. With 9 inputs the file has 9 constants.
+- **SISSO++, second repair at the smaller setting: accepted** (the count of features asked for a storage level that does not exist there and crashed: our adapter's fault). Six text replacements in the worker, each must match exactly once.
+- **Two picks for SISSO++:** size by cross-validation as in test no. 1, and lowest BIC. "Ahead" needs both. BMS has one equation.
+- Trial, statuses reported by search-additive: 40 of 40 fits ok for each package, none late, all printed equations give the package's own error. **So both can be compared fairly at these sizes.**
+- **Grading:** the frozen grader stops when an arm lacks sets of a block, as these always do. side_grade.py replaces "all sets" by "all sets with p <= 50" and calls the same functions; checked on dev_00 with made-up rows: same grades as the main grader, stops at a missing set and at a set too many. Only the two main goals.
+- **Host:** search-additive's own, although that session also works on our method: the method, the driver and the list (28 files, one run each) are frozen, its log shows statuses and times only, no row is opened, and a file is repeated only after drift.
