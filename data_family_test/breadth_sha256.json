@@ -1,0 +1,22 @@
+{
+ "breadth_00.npz": {
+  "file": "a929dffce6efd2e76382a5d61ebc27d3a1e732531176e3529f9b3b51be9c67e3",
+  "data": "4f06524de2b60bfc08c8e0c2ce3d710978c581e43ae9b3392b9559a0ce27d0ae"
+ },
+ "breadth_01.npz": {
+  "file": "5215b9fcac25bf30d3136bb9188be5ccd0135a5e00decf72cf6861e43e1be4d9",
+  "data": "84c2bac694d8ced56968fb22a97caa95da7461b64d6e6999a889cb8f7da16c56"
+ },
+ "breadth_02.npz": {
+  "file": "e647a66f87bd62f2a8f99959409ed0bcd2438ef47001ce738a6908b016a65cf8",
+  "data": "ccc9e7b198029a4b08c0aa45dbd68a9e0a097c0464671543a49bafe65e2b022b"
+ },
+ "breadth_03.npz": {
+  "file": "2a293f45e7b1c18d024479b9d89c98e9cfca7c153718cb8c2809923e1616abe6",
+  "data": "9881b0711a76c12a34c50103a358c7247515aae6847ddddd8047cce3d65b7ef2"
+ },
+ "breadth_04.npz": {
+  "file": "a07bad97edf8ffc21445212c3d8d043c46fe64a047300e002267924eef0ec1b0",
+  "data": "fb7ab38752435d3b64d370ce7121e212a0001e22ad106727a6d48c30ec06f824"
+ }
+}
