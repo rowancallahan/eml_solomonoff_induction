@@ -188,3 +188,6 @@ Graded again from the auditor's own copy of the 774 rows (63e25929c059b092): rep
 - **What it shows beside that:** on these two laws the answer depends on the random seed even with unlimited time; the search stops at an equation 5 to 27 nats worse. Two laws picked for being unstable say nothing about how often that happens.
 - **Side result, no mark: on 200 fresh laws the new default does better than a331ec8 at 1,800 rows**, 133 against 124 right (80% [+0.8, +8.3] points), by the equation 133 against 126 ([-0.2, +7.2]); error lower by both readings. These are the first fresh laws of this size, so this is better evidence than the block on which the scan was developed (131 against 130). VaSST's FCE equations remain the known exception.
 - Adoption is the owner's decision.
+
+### Decision of the owner, 25 December, after 07:00 UTC: repair C is part of the default
+Asked in the auditor's chat: "Should the clock fix become part of your default version?" Typed answer: "Adopt clock fix". The question was put with the result of the test (late answers 5 -> 0 of 200, right 133 -> 133, 135 -> 133 by the equation alone) and the correction on the two lost laws. It covers time_C.patch (search-additive c3f30d2c) on main_next2.patch: infer.py 5e8f56a09b37, model.py and bench_unified.py unchanged. It does not cover a merge into graph-v2, the freeze or any sealed test.
