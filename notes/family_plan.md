@@ -309,3 +309,13 @@ dense6.patch (9393cd4e0de4bc4c) read against dense5.patch: only the numbers, the
 - Gain of the new equation +.016 [+.008, +.027]; without the three sets with a non-finite fold of the old version +.014 [+.006, +.025] (95%).
 - **Not everywhere: 500 to 999 training rows, 12 sets, -.016 [-.039, +.002]** (1 better, 5 worse by more than .02). 500 rows and more with up to 12 inputs, 25 sets, the case where the sine step runs over all inputs: +.002 [-.006, +.014], no gain shown. Both cuts were made after the result.
 - At most 1,200 training rows, the unrepaired version, sets looked at many times: a check for harm, no proof of a lead.
+
+## Version proposed for the freeze: main_next3 (25 December); trial of its driver: PASSED
+**Ours:** a331ec8 + notes/main_next3.patch (synthesis 9d07fcbd, cddf69f06966f71e): infer.py 5e8f56a09b370a60, model.py 7bf5d9371f612b32, bench_unified.py 693ac486db63446d, near.py f6c3188fc3f7f7c3; joined 920c437e017543ed. Every part approved by the owner as default: combined search and prior share 1/2 (23 Dec), line on many small effects (24 Dec), repair of the time limit and near-tie note (25 Dec).
+**Driver:** family_drive.py e5a20f5939f5bb97 = synthesis 76d9e00 + audit/family_drive_next3.patch. PySR, Operon, linear packages, shard script and grader as in the provisional list above. In that list it replaces family_drive.py c61aa65fc226ed8d and 683da5bff1187a06.
+**Trial, only our method, rows read by the auditor (open sets):**
+- dev_00, 20 sets: all finished, 20 of 20 equations and numbers of scored states equal to those of main-next through the old driver; every printed equation gives the error of the fit; all pass the grader. The part counted as drifted (host factor 3.43 to 4.19), so the driver began again by itself, as it should; the repeat was stopped by the auditor.
+- Breadth debug set, 10 sets: all finished, at most 111 s and .6 GB; every printed equation gives the error of the fit. Not graded this time: the generator of that block is encrypted until the test. Stopped before the closing speed measurement.
+- Files the patch adds are now checked by hash as well.
+**Known limits, to stand beside any result:** some large laws with many rows (VaSST's FCE and CL) are found less often than by a331ec8; the time limit decides many fits at 1,800 rows; TEST 1 has at most about 500 rows and says nothing about that.
+**Not done:** the freeze itself. It needs the owner's word, and so does every sealed test. No sealed set has been drawn or opened.
