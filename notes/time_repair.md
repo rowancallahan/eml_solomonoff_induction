@@ -1,4 +1,6 @@
 # Repair: no step of a fit runs far past the time limit
+**Result, 25 December: PASSED, all marks met. Claim: answers in time more often. Better equations are not claimed.** Details at the end.
+
 Why: notes/time_patch.md, RESULT. All 8 late answers of main-next on 200 open laws (1,800 rows) came from preparing the second chains, which does not look at the clock. This is a repair of the default, not a new method. It has no tuned number, and there was no choice between versions.
 
 ## The patch (notes/time_C.patch, 9 lines new or changed)
@@ -63,3 +65,29 @@ Each mark: met, harm shown or not shown (as before). **All met = passed**, and t
 | 4% / 1% | 74% |
 
 The simulation draws late answers independently for the two versions. Mark 4 is not in it: with the same answers it is met, but a law on the edge can turn by chance.
+
+## RESULT (graded once, 25 December, with the frozen script; rows fixed in c4a4e9b2 before the truths were released, grid-audit f2c4d320)
+774 of 774 fits, none crashed. results/time_repair/.
+| 200 closed laws, 1,800 rows | a331ec8 | main_next2 | repaired |
+|---|---|---|---|
+| late answers | 10 | 5 | **0** |
+| over 103% of the limit / longest | 25 / 123% | 27 / 123% | 13 / 108% |
+| right, late = failure | 124 | 133 | 133 |
+| right by the equation | 126 | 135 | 133 |
+| squared error, late = failure | .0663 | .0307 | .0068 |
+| squared error by the equation | .0189 | .0068 | .0068 |
+
+| mark | | 80% interval |
+|---|---|---|
+| 1 fewer late answers | **met**: 5 -> 0 | -4.1 to -1.1 points |
+| 2 no harm, late = failure: right | **met**: 133 -> 133 | -1.3 to +1.4 points |
+| 2 ... error | **met**: .0307 -> .0068 | -.0380 to -.0117 |
+| 3 no harm, equation alone: right | **met**: 135 -> 133 | -2.1 to -0.1 points |
+| 3 ... error | **met**: equal | 0 to 0 |
+| 4 the 87 sets | **met**: right 52 -> 53, late 1 -> 0 | |
+
+- **The two laws lost by the equation alone** (870915, 871066): the interval lies just below 0, so it is said here. The default solved them in 100 and 111 s, both in time, so the loss is not a cut overrun. Up to the deadline both versions run the same code; different speed from run to run is the likely reason, not proven. Scores over 1 nat lower: 9 laws, higher: 6. The same equation to the last digit: 170 of 200.
+- The whole gain in error comes from late answers that no longer count as failures.
+- Of the 87 sets the default reached the limit in 70 this time (40 at 300 rows, 30 family sets), the repaired version in 71.
+- Report, no mark: the repaired version against a331ec8 has 133 against 124 right (+4.5 points [+0.8, +8.3]), by the equation 133 against 126 (+3.5 [-0.2, +7.2]).
+- Course of the runs: 20 parts on 10 hosts. Repeated because of drift: parts 0, 14, 16, 19 once; part 9 twice on one host, then on another. Two runners saw a few progress lines (status and seconds) of parts 8 and 16. The first call of the grader stopped before grading on a relative path; nothing in the script was changed.

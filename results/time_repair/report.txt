@@ -1,0 +1,43 @@
+crashed fits (wrong, error 1): []
+
+## 2 late = failure
+
+time1800: rep against next, 200 sets
+right 133 -> 133, only rep 2, only next 2, change in points +0.0 [-1.3, +1.4] (80%)
+error 0.0307 -> 0.0068, rise -0.0224 [-0.0380, -0.0117] | overlong 21 -> 21 | failed 0 -> 0 | median s 110.8 -> 110.7
+
+## 3 equation alone
+
+time1800: rep against next, 200 sets
+right 135 -> 133, only rep 0, only next 2, change in points -0.9 [-2.1, -0.1] (80%)
+error 0.0068 -> 0.0068, rise +0.0000 [-0.0000, +0.0000] | overlong 21 -> 21 | failed 0 -> 0 | median s 110.8 -> 110.7
+
+## the 87 sets at the limit, late = failure
+
+sin200: rep against next, 50 sets
+right 30 -> 30, only rep 0, only next 0, change in points +0.0 [-2.0, +2.0] (80%)
+error 0.0051 -> 0.0048, rise -0.0002 [-0.0008, -0.0000] | overlong 5 -> 5 | failed 0 -> 0 | median s 110.6 -> 110.6
+
+fam400: rep against next, 37 sets
+right 22 -> 23, only rep 1, only next 0, change in points +2.1 [-1.1, +7.2] (80%)
+error 0.0367 -> 0.0097, rise -0.0191 [-0.0620, -0.0029] | overlong 0 -> 0 | failed 0 -> 0 | median s 110.8 -> 110.8
+
+## report, no mark: against a331ec8
+
+time1800: rep against old, 200 sets
+right 124 -> 133, only rep 22, only old 13, change in points +4.5 [+0.8, +8.3] (80%)
+error 0.0663 -> 0.0068, rise -0.0582 [-0.0805, -0.0403] | overlong 26 -> 21 | failed 0 -> 0 | median s 110.6 -> 110.7
+
+time1800: rep against old, 200 sets
+right 126 -> 133, only rep 20, only old 13, change in points +3.5 [-0.2, +7.2] (80%)
+error 0.0189 -> 0.0068, rise -0.0115 [-0.0186, -0.0064] | overlong 26 -> 21 | failed 0 -> 0 | median s 110.6 -> 110.7
+
+late answers: {'time1800 old': 10, 'time1800 rep': 0, 'time1800 next': 5, 'sin200 next': 0, 'sin200 rep': 0, 'fam400 next': 1, 'fam400 rep': 0}
+
+MARK 1 late answers at 1,800 rows: fewer (80% interval below 0) and at most half as many: MET   5 -> 0, change 80% [-4.1, -1.1] points
+MARK 2 late = failure, right answers: lower end above -3 points: MET   80% [-1.3, +1.4] points
+MARK 2 late = failure, error: upper end of the rise below .01: MET   80% [-0.0380, -0.0117]
+MARK 3 equation alone, right answers: lower end above -3 points: MET   80% [-2.1, -0.1] points
+MARK 3 equation alone, error: upper end of the rise below .01: MET   80% [-0.0000, +0.0000]
+MARK 4 the 87 sets: at most 2 right answers fewer, not more late answers: MET   right 52 -> 53, late 1 -> 0
+-> PASSED
