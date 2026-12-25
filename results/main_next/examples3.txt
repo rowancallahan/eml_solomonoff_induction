@@ -1,0 +1,31 @@
+## short law
+equation (normal noise): 1.113*sin(x2) + 2.002*x1
+The equation explains y better than many small effects of all inputs, odds more than 1,000 : 1.
+
+## many small effects
+equation (normal noise): 1.178*x2 + 1.149*x16 + 1.445*x19 - 1.605*x24 + 1.232*x28 + 1.986*x30 - 2.103*x4 - 1.623*x32 + 1.23*x36 - 1.648*x37
+Many small effects of all 40 inputs are favoured by the evidence over the best equation, odds more than 1,000 : 1. On simulated data about 93% of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: 38 of 200 simulated sets with one gave this answer too.
+
+## many small effects on ln y
+equation (lognormal noise): exp(-0.06698 + 0.1683*x2 + 0.1813*x16 + 0.2324*x19 - 0.3099*x24 + 0.2057*x28 + 0.3351*x30 - 0.3406*x4 - 0.2698*x32 + 0.2133*x36 - 0.2719*x37 - 0.1678*x9)
+Many small effects of all 40 inputs on ln y are favoured by the evidence over the best equation, odds more than 1,000 : 1. On simulated data about 93% of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: 46 of 200 simulated sets with one gave this answer too.
+
+## Poisson
+equation (poisson noise): exp(-0.2813 + 1.159*x1)
+
+## linear-only (called from Python)
+equation (normal noise): -0.02889 + 0.2522*x1 + 0.9691*x2 - 0.1717*x11 + 0.6076*x12 + 0.1289*x13 - 0.302*x14 + 0.3393*x15 + 1.2*x16 + 0.05055*x17 - 0.1928*x18 + 0.9331*x19 - 0.5567*x20 + 0.6656*x3 - 0.1039*x21 + 0.01895*x22 + 0.8052*x23 - 1.437*x24 + 0.06227*x25 - 0.517*x26 + 0.1418*x27 + 1.063*x28 + 0.7326*x29 + 1.799*x30 - 1.717*x4 + 0.5686*x31 - 1.602*x32 - 0.5658*x33 + 0.5787*x34 - 0.4203*x35 + 0.9601*x36 - 1.465*x37 + 0.2483*x38 + 0.08126*x39 + 0.5083*x40 - 0.4584*x5 + 0.1847*x6 - 0.4063*x7 - 0.7235*x8 - 0.6631*x9 - 0.5275*x10
+## other share of plain inputs, w = .3
+equation (normal noise): 1.674*x19 - 1.7*x24 + 1.209*x28 + 2.222*x30 - 2.119*x4 - 1.28*x32 - 1.882*x37
+Many small effects of all 40 inputs are favoured by the evidence over the best equation, odds more than 1,000 : 1. A short law may still be true.
+## a term that is not settled
+equation (normal noise): 3.991 - 0.7383*x12 + 0.5377*x13 + 0.2028*x18 - 0.3644*x22 - 0.4738*x29 + 0.2297*x34 - 0.427*x36 + 0.3368*x38 - 0.3749*x43 + 0.6169*x46 - 0.5502*x47 - 0.4077*x48 + 0.7293*x49 - 0.444*x6 + 0.4703*x52 + 0.2923*x55 - 0.3353*x58 - 0.3673*x60 + 0.2319*x64 + 0.3637*x66 + 0.7079*x67 + 0.675*x72 - 0.31*x74 + 0.3405*x75 - 0.6613*x76 - 0.4917*x10
+Not settled between x12 and sq(x12), 1.1 to 1 for the second; or cube(x12), 1.5 to 1 for the first.
+(Odds compare two equations only: the reported one and the one with this single term exchanged, refitted.)
+Many small effects of all 97 inputs are favoured by the evidence over the best equation, odds more than 1,000 : 1. On simulated data about 92% of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: 38 of 200 simulated sets with one gave this answer too.
+
+## no time left (1,800 rows, limit 40 s)
+equation (normal noise): 4.287 - 1.741*div(cos(0.5515*x3), x2) - 0.6207*mul(cos(0.5531*x1), div(x3, x2)) + 0.2655*sin(1.486*x2) + 1.357*sin((-2.147 + sub(1.864*ln(x2), 0.0489*mul(x1, x3)))) + 1.621*x1 - 1.062*x2 + 0.02648*x3 + 1.004*x4
+Not checked for lack of time, whether settled: any term.
+The equation explains y better than many small effects of all inputs, odds more than 1,000 : 1.
+near_secs 0.38
