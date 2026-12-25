@@ -1,6 +1,6 @@
 # Side group of the family test: BMS and SISSO++ on all sets with at most 50 inputs
 Conditions: grid-audit notes/family_plan.md, addition of 25 December (after the draw, before any fit). Nobody here has opened data_family_test.
-Files: `family_side.py` (8e5e5b5c8d36ce95), `family_side.sh` (c320086faab871fa), `family_side_check.py` (trial check only). The driver imports new_law_drive.py (ad0d5b1f945c16ab) and new_law_env of synthesis 8fb433ad unchanged: package versions, start, memory watch, host factor and the settings for up to 4 inputs are those of test no. 1.
+Files: `family_side.py` (8e5e5b5c8d36ce95), `family_side.sh` (cc3a6ff007e383e0), `family_side_check.py` (trial check only). The driver imports new_law_drive.py (ad0d5b1f945c16ab) and new_law_env of synthesis 8fb433ad unchanged: package versions, start, memory watch, host factor and the settings for up to 4 inputs are those of test no. 1.
 
 ## What differs from test no. 1, all accepted by the auditor before the trial
 | | | kind |
@@ -28,6 +28,6 @@ Rehearsal of family_side.sh from a fresh clone with the environment of test no. 
 
 ## Run
 178 sets expected (test1 129, breadth 26, dense 23; the auditor's count): 356 fits in 28 files, one file = one shard. About 38 s x host factor per set (4 fits at once): test1 4.5 min per file, breadth and dense 3.5 min, times the host factor, plus 1.5 min for the host factor itself. In all about 2 host hours at factor 1, 3.5 at 1.8, without repeats.
-Per host, in a checkout of its own branch at the frozen commit, not beside the main run:
+Per host, in a checkout of its own branch at the frozen commit, not beside the main run (branch search-additive: only the host named search-additive, which commits rows under results/family_side_* only):
 `bash family_side.sh HOST TAG_qq [TAG_qq ..]`     TAG_qq: test1_00 .. test1_17, breadth_00 .. 04, dense_00 .. 04
 Rows: results/family_side_TAG_qq.jsonl. "PUSHED" = complete, "MOVED" = drifted twice, needs another host. For the grading: `python family_side.py arms OUT ROWS..`

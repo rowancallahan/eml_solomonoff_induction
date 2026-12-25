@@ -3,7 +3,7 @@
 # Sets up what is missing (NL, default /tmp/final3, may be that of the main run), then runs each file and pushes its rows, results/family_side_TAG_qq.jsonl.  One at a time per host, and not beside the main run.  The same command resumes.  Shows set, method, status, seconds, memory only.
 # "PUSHED" = the file is complete.  "MOVED" = the host's speed drifted twice, only .drift files: another host must run it.
 set -euo pipefail; shopt -s nullglob; export HOST=${1:?} NL=${NL:-/tmp/final3}; shift; cd "$(dirname "${BASH_SOURCE[0]}")"; export SRC=$NL/side_src; SYN=8fb433ad AUD=${AUD:-fc15f5da} DIR=${DIR:-data_family_test}
-case $(git branch --show-current) in ""|search-additive|synthesis|grid-audit) echo "not on the host's own branch"; exit 1;; esac
+case $(git branch --show-current) in ""|synthesis|grid-audit) echo "not on the host's own branch"; exit 1;; search-additive) [ "$HOST" = search-additive ] || { echo "only the host search-additive runs on this branch"; exit 1; };; esac
 mkdir -p "$NL" results; exec 9> "$NL/lock"; flock -n 9 || { echo "a run still works on this host: wait, then give the same command again"; exit 1; }; if pgrep -af "(_drive|_lin|near_run|family_side)\.py run"; then echo "something else runs on this host"; exit 1; fi
 if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi; git fetch -q origin synthesis; git fetch -q origin grid-audit
 [ -e "$SRC" ] || { git worktree add -q --detach "$SRC.tmp" "$SYN"; git worktree move "$SRC.tmp" "$SRC"; }; [ -e "$NL/side_ok" ] || { bash "$SRC/new_law_env/setup.sh"; touch "$NL/side_ok"; }
