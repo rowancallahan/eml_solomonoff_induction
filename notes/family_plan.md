@@ -214,15 +214,15 @@ Tags of the exported files: `test1` (820,000-820,359, 18 files), `breadth` (830,
 | no. | date | generator | seeds | frozen version | main result |
 |---|---|---|---|---|---|
 | 1 | 22-23 Dec | random laws + linear term | 850,000-850,359 | a331ec8e | BEHIND PySR and Operon, ahead of BMS and SISSO++ |
+| 2 | entered 25 Dec, before the draw | family TEST 1 (main test) | 820,000-820,359 | final-v3, 9990795c | not graded yet |
+| 3 | entered 25 Dec, before the draw | breadth block, read with no. 2 | 830,000-830,099 | final-v3, 9990795c | not graded yet |
+| 4 | entered 25 Dec, before the draw | dense block, read with no. 2 | 845,000-845,099 | final-v3, 9990795c | not graded yet |
 
 Prepared, not run (they count from the day a version is entered above; the order may differ):
 
 | test | data | sealed since | plan |
 |---|---|---|---|
-| family TEST 1 | 820,000-820,359 | 23 Dec | this file |
 | random laws TEST 1, side test | 880,000-880,359 | 23 Dec | this file |
-| breadth block, together with family TEST 1 | 830,000-830,099 | 23 Dec | this file |
-| dense block, together with family TEST 1 | 845,000-845,099 | 23 Dec | this file |
 | real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |
 
 ## Lognormal development block 843,000-843,199 (23 December, before any draw)
@@ -319,3 +319,30 @@ dense6.patch (9393cd4e0de4bc4c) read against dense5.patch: only the numbers, the
 - Files the patch adds are now checked by hash as well.
 **Known limits, to stand beside any result:** some large laws with many rows (VaSST's FCE and CL) are found less often than by a331ec8; the time limit decides many fits at 1,800 rows; TEST 1 has at most about 500 rows and says nothing about that.
 **Not done:** the freeze itself. It needs the owner's word, and so does every sealed test. No sealed set has been drawn or opened.
+
+## FROZEN, 25 December: final-v3; tests no. 2, 3 and 4 entered before the draw
+**Owner's word** (coordinator's chat, 25 December, 17:54:45 UTC, read there by the auditor): "Ok seal and run final comparison", in answer to: "Should I lock this version on a new branch `final-v3` in eml_solomonoff_induction and then run the sealed test once on all 560 data sets?" It covers the freeze and one run of these three blocks. Not covered: random laws TEST 1 (880,000-359), the semi-synthetic block, the sealed half of the real data, a merge into graph-v2.
+
+**Ours:** branch final-v3, commit 9990795c. Checked: its tree (35500e0b) equals a331ec8 + main_next3.patch exactly. No change of the method after it without a new sealed block.
+
+| part | commit | sha256, first 16 |
+|---|---|---|
+| infer.py / model.py | final-v3 9990795c | 5e8f56a09b370a60 / 7bf5d9371f612b32 |
+| bench_unified.py / near.py | final-v3 9990795c | 693ac486db63446d / f6c3188fc3f7f7c3 |
+| notes/main_next3.patch | synthesis 8fb433ad | cddf69f06966f71e |
+| family_drive.py (ours, PySR 30 and 120, Operon 30) | synthesis 8fb433ad | e5a20f5939f5bb97 |
+| family_arms.py / family_shard.sh | synthesis 8fb433ad | 55775862330f6013 / 2fcdc436479a227e |
+| new_law_env: setup.sh / requirements.txt / julia_Manifest.toml | synthesis 8fb433ad | f03b6186d8ddaccd / 7790ff9c1bb6ebed / 9389ee2154e93a8e |
+| family_lin.py / family_lib.py (14 linear arms) | grid-linear bcefe73 | 201dda44f3832aed / 5f4b90d3dd93c4db |
+| lin_env.sh / lin_env.lock | grid-linear bcefe73 | 60816bf2dce33260 / f37632dfa1b57899 |
+| family.py / family_dense.py | grid-audit | 33412b388eeb2c08 / c8a6d2e6b6064957 |
+| family_b.py, plain / encrypted | grid-audit | fb6c8e8738110e2a / 195e85a1910fe0db |
+| family_block.py / family_grade.py | grid-audit | a2330ca1d5328efd / 94b42650898c7d0b |
+| family_floor.py / posterior.py | grid-audit | c18a38617ffefb2e / 23111c23ac4751ad |
+| new_law_run.py (reads equations) / pick_check.py | grid-audit | 475989a0223a152f / 256b495fe41c6f2c |
+
+Drawn with Python 3.13, numpy 2.5.5, scipy 1.18.1; graded with sympy 1.14.0.
+
+**Fixed, as written above:** both main goals side by side, verdicts by the 95% interval, minimum amounts 3 points and .01; all picks of a rival; the three blocks on lines of their own, never pooled; a lead of no. 2 that no. 3 does not show is "inside our recipe only". Ours enters with its printed equation only; no prediction pick was declared.
+**Not in this run:** BMS and SISSO++ (the side group for p <= 50) have no frozen driver here, so nothing is said about them. VaSST and TabPFN are no part of it either.
+**Grading:** once, when every row of every arm is there. Nobody opens a row before. A failed, late or missing-equation fit counts as error 1 and not right, for every method alike.
