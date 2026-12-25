@@ -16,3 +16,10 @@ Compared is the log posterior of the final answer, per law. Pass = both:
 
 **If not passed, the CPU version is dropped**, with no second attempt at another design; what remains is the question for a GPU. Passed means only: worth a test as an extra start (arm 6) on fresh laws, with its own marks.
 Free sizes (M, blocks, sets of inputs) are set by speed and memory on laws 850,300 and later that are not among the 20, never by which laws are found. One run on the 20 laws counts. Every variant is reported.
+
+## Sizes, set before the run by speed and memory only (laws 850,300, 850,303, 850,306, 850,309; no equation or score looked at)
+Half of the time for drawing, 20,000 roots per batch, table of 20,000 roots at 4 inputs (more with fewer inputs: the same work): half the cheapest, half the best alone. Plain inputs beside one or two roots: every set of at most two. First try 16,000 for all: finished early with few inputs, so the table now grows with the time.
+81% of the first 25,000 drawn roots were repeats. In 51 s: about 1.5 million roots drawn, 115,000 to 204,000 different, **1.3 to 1.8 billion forests scored**.
+Check: for 144 forests without free constants the exact score minus the screened one is 0.001 nats in the median, at least -.04; the largest, 3.6, is the discount for repeated parts, which the screen leaves out.
+Not covered: forests of three or four roots that are no plain inputs (the old arm draws them, seldom).
+**Speed of the host:** the old arm scores 45,000 to 47,000 forests a second here, against 32,300 where its rows were made, 1.4 times as fast. The counted run is 51 s, as the rule says; 36 s is run beside it, as a description: a tenth at equal speed.
