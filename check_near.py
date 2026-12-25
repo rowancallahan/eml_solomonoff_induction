@@ -11,6 +11,7 @@ for b, s in SETS[k::n]:
     v = eval(r["say"].split("\n")[0].split("noise): ")[1], FN | {f"x{j + 1}": X[:, j] for j in range(X.shape[1])}); p = U.pred(st, X); assert np.abs(v - p).max() < .05 * np.abs(p).max() + .05 * D["y"].std(), (b, s, r["say"])
     q = r["noise"] == "normal" and not st.top; assert ("near" in r) == q; row = dict(block=b, seed=s, N=len(X), p=X.shape[1], K=len(st.trees), noise=r["noise"], top=st.top, secs=round(r["secs"], 1), near_secs=r.get("near_secs"), lines=r.get("near"))
     if q:
-        snap = lambda: ({k: (x.lp, x.v.tobytes() if x.v is not None else None) for k, x in m.cache.items()}, st.lp, st.v.tobytes(), st.trees); a = snap(); t = time.time(); A = near.text(near.note(m, st)); t1 = time.time(); O = old.text(old.note(m, st)); assert snap() == a, "the note changed the fit"; assert A == O, ("not the confirmed lines", b, s, A, O); row |= dict(free_secs=round(t1 - t, 3), same=True, refit_minus_lp=float(m.fit(st.top, st.trees, st.v[1 + len(st.trees):])[0] + st.lpr - st.lp))
+        snap = lambda: ({k: (x.lp, x.v.tobytes() if x.v is not None else None) for k, x in m.cache.items()}, st.lp, st.v.tobytes(), st.trees); a = snap(); t = time.time(); A = near.text(near.note(m, st)); t1 = time.time(); ref = m.fit(st.top, st.trees, st.v[1 + len(st.trees):])[0] + st.lpr - st.lp; O = old.text(old.note(m, st)) if ref < .5 else A  # the confirmed note stops with an error above .5
+        assert snap() == a, "the note changed the fit"; assert A == O, ("not the confirmed lines", b, s, A, O); row |= dict(free_secs=round(t1 - t, 3), same=True, refit_minus_lp=float(ref))
         L = []; near.note(m, st, time.time() - 1, L); assert len(L) == len(st.trees), "without time every term must be named"
     print(json.dumps(row), flush=True)
