@@ -72,7 +72,10 @@ Driver and runner: go, unchanged (67081fe2a1b0ddf7, dc69902d710d1b88); both bloc
 4. So these data give no reason to run several seeds. They do not show that the limit should be raised: that costs time and was not the question.
 
 ## Limits
-- **The intervals of the comparisons look surer than they are.** All rest on 1 or 2 laws, and the bootstrap over laws cannot give an interval that contains 0 when every difference has the same sign. Computed after the report with the audit's other rule for right answers (posterior.rate): best of three against 3 times the limit -2.9 [-6.8, -0.3], against seed 0 0.0 [-1.7, +1.7].
+- **Best of three seeds against 3 times the limit: -2.9 points [-6.8, -0.3] by posterior.rate, -3.3 [-6.4, -0.9] by the bootstrap over laws, and it rests on two laws.** Against seed 0: 0.0 [-1.7, +1.7] by posterior.rate. The bootstrap intervals in the table look surer than they are: they cannot contain 0 when every difference has the same sign. posterior.rate was computed after the report.
 - The seed can matter a lot on single laws (870,821: 867 nats between two seeds, both wrong); 870,915 and 871,066, which started this, were chosen because they had changed. Here the laws were drawn blindly.
 - At the limit seed and clock are mixed, so the 5 of 30 there are not the seed's alone.
 - One long run per law, one seed. Laws used in earlier tests.
+
+## Recounted by the auditor (25 December): report and graded rows identical
+870,964, the only law where right or wrong changes with the seed: seed 1 has x1^2 exp(-.0004 x3) / x3 instead of x1^2 / x3, a superfluous factor with almost no effect, hence the same error and a lower score. It is overlong, not another law. So the seed never changed which law was found.
