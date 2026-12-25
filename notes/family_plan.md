@@ -348,3 +348,12 @@ Drawn with Python 3.13, numpy 2.5.5, scipy 1.18.1; graded with sympy 1.14.0.
 **Grading:** once, when every row of every arm is there. Nobody opens a row before. A failed, late or missing-equation fit counts as error 1 and not right, for every method alike.
 
 **Drawn 25 December, after the entry above was pushed (eb13544).** `data_family_test/`: 28 files, X and y only (test1 18, breadth 5, dense 5). sha256 of the hash lists: test1 5ae1df70cf0213bf  breadth f64539398136f0a2  dense fccb95135b24e726  . `audit/family_out_check.py`: all 560 sets complete and finite, no other array in the files, every seventh set drawn a second time and identical. The auditor has looked at no value, equation or truth.
+
+### Addition, 25 December, 18:05 UTC: side group BMS and SISSO++ (after the draw, before any fit)
+Owner, 18:01:56 UTC in the coordinator's chat, after being told that the two are not in the run: "Add those packages?" The coordinating session took it as a wish to add them; so does the auditor. This replaces "Not in this run" above for these two. It is an addition made after the draw and is called that wherever it is reported.
+- **Sets:** all with p <= 50, the limit written down on 23 December: 129 of test1, 26 of breadth, 23 of dense. No other choice of sets.
+- **Settings:** those of test no. 1, no tuning; the same time limit, speed correction, memory rule and drift rule as the others. The driver is tried on dev_00 and the breadth debug sets 839,000-009 only.
+- **Order:** the auditor reads the driver and enters its hash here BEFORE any row of the test, of any package, is opened. The grading waits for that at most 24 hours after the last main row; without a frozen driver by then the side group is dropped from this test. Its rows may arrive after the main grading: the driver cannot be changed any more, and the grader is the same.
+- **Reading:** ours against each of the two on these sets only, both main goals, 95% interval, on a line of its own. It changes no main verdict. With 26 and 23 sets breadth and dense can show only large differences. A package that fails on most sets is reported as not running here, not as beaten.
+
+**Runners:** up to 30 hosts, owner's word 18:01:36 UTC ("Use up to 30 sonnet branches"). More hosts change only the waiting time. The assignment file is checked by the auditor before the first shard.
