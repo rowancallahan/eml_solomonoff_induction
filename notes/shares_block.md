@@ -63,3 +63,6 @@ One patch against a331ec8. Rebuilt: main_next.patch + dense7.patch + two lines o
 - **The shares block stands for this code.** The lead was computed again with the new code on all 600 rows of the block: largest change 3e-11, the lead closest to a threshold is .011 away. So not one count changes, and the block need not run again.
 - The command prints the right text for normal, lognormal and Poisson data; linear_only gives the equation alone.
 - It is the new default on paper only: no merge, no freeze.
+
+## Rates of the near-tie note with main_next3 (synthesis, notes/near_ties.md), recounted 25 December
+148 laws of 841,000, open, not fresh: the note speaks on 36 of 58 equations that are not right (62%, 80% 54 to 70) and on 6 of 88 right ones (7%, 4 to 11); before, with the old prior share: 35 of 59 and 9 of 87. Counted again from the raw notes, the grades taken as given. So the change of version did not break the note; no new confirmation. Silence remains no assurance (22 of 58 wrong ones carry no line).
