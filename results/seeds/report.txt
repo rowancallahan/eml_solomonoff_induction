@@ -1,0 +1,30 @@
+
+## all 60 laws
+(a) equation differs between seeds: form 6 of 60 = 10% [6, 16]; as a function (over 1% of the law's sd apart) 3 of 60 = 5% [2, 10]
+(b) log posterior over 1 nat apart: 6 of 60 = 10% [6, 16]; largest 867.4, median 0.000
+    laws where a seed reached the limit: 30; form differs in 5 of them and in 1 of the 30 others; over 1 nat apart in 5 and 1
+(c) right: seed 0 44, seed 1 43, seed 2 44 (mean 43.7); best of three by log posterior 44; right in any seed 44; seed 0 with 3 times the limit 46 of 60
+    the three seeds disagree on right / wrong in 1 of 60 = 2% [0, 5]
+    change in right answers, points: best of three against one seed +0.6 [+0.1, +1.3] | 3 times the limit against one seed +3.9 [+1.4, +7.0] | 3 times the limit against seed 0 +3.3 [+0.9, +6.4] | best of three against 3 times the limit -3.3 [-6.4, -0.9]
+    change in squared error: best of three against one seed -0.0001 [-0.0001, -0.0000] | 3 times the limit against one seed -0.0003 [-0.0005, -0.0001] | 3 times the limit against seed 0 -0.0002 [-0.0005, -0.0001] | best of three against 3 times the limit +0.0002 [+0.0001, +0.0005]
+    log posterior of 3 times the limit less the best of three: over 1 nat higher 5 , over 1 nat lower 2 | mean reference seconds: three seeds together 203.2 , 3 times the limit 137.8
+
+## family
+(a) equation differs between seeds: form 1 of 30 = 3% [1, 10]; as a function (over 1% of the law's sd apart) 1 of 30 = 3% [1, 10]
+(b) log posterior over 1 nat apart: 1 of 30 = 3% [1, 10]; largest 1.9, median 0.000
+    laws where a seed reached the limit: 5; form differs in 1 of them and in 0 of the 25 others; over 1 nat apart in 1 and 0
+(c) right: seed 0 23, seed 1 23, seed 2 23 (mean 23.0); best of three by log posterior 23; right in any seed 23; seed 0 with 3 times the limit 23 of 30
+    the three seeds disagree on right / wrong in 0 of 30 = 0% [0, 4]
+    change in right answers, points: best of three against one seed +0.0 [+0.0, +0.0] | 3 times the limit against one seed +0.0 [+0.0, +0.0] | 3 times the limit against seed 0 +0.0 [+0.0, +0.0] | best of three against 3 times the limit +0.0 [+0.0, +0.0]
+    change in squared error: best of three against one seed +0.0000 [+0.0000, +0.0000] | 3 times the limit against one seed -0.0000 [-0.0000, -0.0000] | 3 times the limit against seed 0 +0.0000 [+0.0000, +0.0000] | best of three against 3 times the limit +0.0000 [+0.0000, +0.0001]
+    log posterior of 3 times the limit less the best of three: over 1 nat higher 0 , over 1 nat lower 1 | mean reference seconds: three seeds together 96.3 , 3 times the limit 36.5
+
+## 1,800 rows
+(a) equation differs between seeds: form 5 of 30 = 17% [10, 27]; as a function (over 1% of the law's sd apart) 2 of 30 = 7% [3, 15]
+(b) log posterior over 1 nat apart: 5 of 30 = 17% [10, 27]; largest 867.4, median 0.000
+    laws where a seed reached the limit: 25; form differs in 4 of them and in 1 of the 5 others; over 1 nat apart in 4 and 1
+(c) right: seed 0 21, seed 1 20, seed 2 21 (mean 20.7); best of three by log posterior 21; right in any seed 21; seed 0 with 3 times the limit 23 of 30
+    the three seeds disagree on right / wrong in 1 of 30 = 3% [1, 10]
+    change in right answers, points: best of three against one seed +1.1 [+0.1, +2.5] | 3 times the limit against one seed +7.8 [+2.8, +14.0] | 3 times the limit against seed 0 +6.7 [+1.8, +12.8] | best of three against 3 times the limit -6.7 [-12.8, -1.8]
+    change in squared error: best of three against one seed -0.0001 [-0.0003, -0.0000] | 3 times the limit against one seed -0.0006 [-0.0011, -0.0002] | 3 times the limit against seed 0 -0.0005 [-0.0009, -0.0001] | best of three against 3 times the limit +0.0005 [+0.0001, +0.0009]
+    log posterior of 3 times the limit less the best of three: over 1 nat higher 5 , over 1 nat lower 1 | mean reference seconds: three seeds together 310.0 , 3 times the limit 239.1

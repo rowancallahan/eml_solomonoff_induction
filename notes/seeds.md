@@ -37,3 +37,42 @@ About 30 to 60 minutes per part, more on a slow or drifting host. The same comma
 
 ## Read by the auditor (25 December), before any fit
 Driver and runner: go, unchanged (67081fe2a1b0ddf7, dc69902d710d1b88); both blocks are open and the draw was repeated. The report was changed after that, before any row existed: the rule for "cut" and the comparison with seed 0, both asked for by the auditor.
+
+# RESULT (25 December, report run once as fixed; rows hashed at 786e3b2f before it)
+240 of 240 fits, none crashed; time-4, time-6, cfix-7, cfix-8. Longest fit 108% of its limit. results/seeds/report.txt, graded.jsonl. 80% intervals.
+
+| | all 60 | family, 30 | 1,800 rows, 30 |
+|---|---|---|---|
+| (a) equation differs, form | 6 = 10% [6, 16] | 1 | 5 = 17% [10, 27] |
+| (a) differs as a function | 3 = 5% [2, 10] | 1 | 2 = 7% [3, 15] |
+| (b) log posterior over 1 nat apart | 6 = 10% [6, 16] | 1 | 5 = 17% [10, 27] |
+| (c) right: seed 0 / 1 / 2 | 44 / 43 / 44 | 23 / 23 / 23 | 21 / 20 / 21 |
+| best of three by log posterior | 44 | 23 | 21 |
+| right in any of the three | 44 | 23 | 21 |
+| seed 0 with 3 times the limit | **46** | 23 | **23** |
+| reference seconds: three seeds / 3 times the limit | 203 / 138 | 96 / 37 | 310 / 239 |
+
+| change in right answers, points | all 60 | 1,800 rows |
+|---|---|---|
+| best of three against one seed (mean) | +0.6 [+0.1, +1.3] | +1.1 [+0.1, +2.5] |
+| 3 times the limit against one seed (mean) | +3.9 [+1.4, +7.0] | +7.8 [+2.8, +14.0] |
+| 3 times the limit against seed 0 | +3.3 [+0.9, +6.4] | +6.7 [+1.8, +12.8] |
+| **best of three against 3 times the limit** | **-3.3 [-6.4, -0.9]** | **-6.7 [-12.8, -1.8]** |
+
+**Laws at the limit apart** (a seed was cut on 30, 5 of them family; right answers counted after the report):
+| | equation differs | over 1 nat apart | right: seeds 0 / 1 / 2 | best of three | 3 times the limit |
+|---|---|---|---|---|---|
+| 30 laws, a seed cut | 5 | 5 | 21 / 20 / 21 | 21 | 23 |
+| 30 laws, none cut | 1 | 1 | 23 / 23 / 23 | 23 | 23 |
+
+## Reading
+1. **The answer seldom depends on the seed.** Where the clock had no say, 1 of 30 laws gave another equation (870,919; wrong with every seed). Right or wrong changed with the seed on 1 of 60 (870,964).
+2. **Best of three seeds finds nothing that seed 0 did not:** the same 44 laws. No law of the 60 is right with one of the other seeds only.
+3. **More time helped more than more seeds, on two laws:** 870,821 and 870,937, both wrong with all three seeds, right with three times the limit, with far better scores (402 and 31 nats). No law was lost by the longer limit. It also cost less time than three seeds, because fits that finish stop early.
+4. So these data give no reason to run several seeds. They do not show that the limit should be raised: that costs time and was not the question.
+
+## Limits
+- **The intervals of the comparisons look surer than they are.** All rest on 1 or 2 laws, and the bootstrap over laws cannot give an interval that contains 0 when every difference has the same sign. Computed after the report with the audit's other rule for right answers (posterior.rate): best of three against 3 times the limit -2.9 [-6.8, -0.3], against seed 0 0.0 [-1.7, +1.7].
+- The seed can matter a lot on single laws (870,821: 867 nats between two seeds, both wrong); 870,915 and 871,066, which started this, were chosen because they had changed. Here the laws were drawn blindly.
+- At the limit seed and clock are mixed, so the 5 of 30 there are not the seed's alone.
+- One long run per law, one seed. Laws used in earlier tests.
