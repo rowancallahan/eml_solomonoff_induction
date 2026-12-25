@@ -59,3 +59,17 @@ The topic is closed; whether the line goes into the output is the owner's decisi
 # The rates in main-next 3 (written 25 December, before any fit)
 Suggested by the auditor. **Description only, no mark**; the topic stays closed, nothing about the note changes by the outcome. Question: do the 59% (equations not right) and 10% (right ones) hold with the present default?
 The same 148 laws (SEMI_BASE = 841,000, open since they were graded), the same runner and grader (near_run.py, unchanged), 120 reference seconds, 4 at a time; version main_next3 (infer.py 5e8f56a09b370a60, near.py f6c3188fc3f7f7c3). Counted: the lines without the clock, as in the confirmation; fits that the output would leave without a note (lognormal or exp output) are named. **Not fresh:** these laws confirmed the note, and the 37 tables are those of the choice of its limit. Differences to the confirmation mix the new prior share, the search and the clock.
+
+## Result (25 December; 148 fits, 146 laws graded: 88 right, 58 not; results/near_ties/near841_next3.jsonl, near841_next3_graded.json)
+| the note speaks | confirmation (old prior share) | main_next3 | 80% Wilson, laws | 80%, tables resampled |
+|---|---|---|---|---|
+| equations not right | 35 of 59 = 59% | **36 of 58 = 62%** | 54 to 70% | 52 to 72% |
+| fully right equations | 9 of 87 = 10% | **6 of 88 = 7%** | 4 to 11% | 2 to 12% |
+
+- **The rates hold in main_next3 on these laws.** They are not fresh, so this shows that the change of version did not break the note; it is no new confirmation.
+- Where it speaks the equation is not right in 36 of 42 laws (86%); where it is silent it is right in 82 of 104 (79%). Silence is still no confirmation: 22 of the 58 wrong equations carry no line.
+- It still does not point to the truth: a shown alternative is a missed true term in 7 of 58 wrong laws (12%).
+- 5 of the 6 right laws with a line only have lines on exact copies of an input.
+- It speaks on 38 laws in both versions, on 6 only in the old and 4 only in the new one. Right answers 87 -> 88 (gained 18, 32, 143, lost 20, 102).
+- All 148 reported equations have normal noise without the exp output, so the output shows the note for all of them. Lines per equation: median 0, 90% 2, max 5. Seconds without the clock: median .02, max 3.8.
+- The first start stopped after 6 laws (package rdata not on the path); these rows are kept. Speed factor 1.69 for them, 1.75 for the others, 1.70 at the end.
