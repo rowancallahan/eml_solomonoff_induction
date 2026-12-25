@@ -1,0 +1,6 @@
+# trial of family_host.sh on open development sets (810,040-810,059); no sealed set.  block  shard  job  host
+# driver 8fb433ad
+# blocks d2012e73 data_family_trial
+dev_02 0/4 sym synthesis
+dev_02 0/4 lin synthesis
+END
