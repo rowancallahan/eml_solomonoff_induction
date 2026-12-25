@@ -12,14 +12,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); WT = f"{NL}/wt"; REF, BUDGET,
 METHODS = tuple(os.environ.get("METHODS", "ours pysr operon pysr_big").split()); SIZE = dict(pysr=30, operon=30, pysr_big=120); assert set(METHODS) <= {"ours", *SIZE}
 CODE = dict(ours="a331ec8e55416e81169177b7ee5ca248ddc38194", pysr="656966a3dd016d9c3fb3ea99d4289abbabe91eae", operon="7a6c50a83d36558cf1af1452b605bffcb5f5ae1b", host="b3ada3167ea2cc996b2cea248d161fef34eec10d")  # host: rand_like.py, the reference job
 def sh(*a, **k): return subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
-PATCH, PSHA = f"{ROOT}/notes/main_next.patch", "ce44464459d9e48d"  # ours = a331ec8 + this patch, in a worktree of its own (NEXT), so that a plain a331ec8 of an earlier run is not touched
-NEXT = f"ours_{PSHA[:8]}"; FILES = {'bench_unified.py': 'f6a5de98659ca17c', 'check_split.py': '0173f2d96e154f77', 'infer.py': '2721ab4223848235', 'model.py': '7bf5d9371f612b32', 'new_forms.py': '98968a720e712155', 'new_forms_report.py': '2b31d50127eb60f2', 'speed_bench.py': 'ef46a1357c78e6a4', 'tools_speed/rand_lite.py': 'fb40c9009e869da3', 'tools_speed/seeds.py': 'ee1478c2bf052cb7'}  # every file the patch changes, after it
+PATCH, PSHA = f"{ROOT}/notes/main_next3.patch", "cddf69f06966f71e"  # ours = a331ec8 + this patch, in a worktree of its own (NEXT), so that an earlier version is not touched
+NEXT = f"ours_{PSHA[:8]}"; FILES = {'bench_unified.py': '693ac486db63446d', 'check_main_next.py': 'f267d2ecc823cb23', 'check_split.py': '0173f2d96e154f77', 'infer.py': '5e8f56a09b370a60', 'model.py': '7bf5d9371f612b32', 'near.py': 'f6c3188fc3f7f7c3', 'new_forms.py': '98968a720e712155', 'new_forms_report.py': '2b31d50127eb60f2', 'speed_bench.py': 'ef46a1357c78e6a4', 'tools_speed/rand_lite.py': 'fb40c9009e869da3', 'tools_speed/seeds.py': 'ee1478c2bf052cb7'}  # every file the patch changes or adds, after it
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 def setup():
     assert sha(PATCH)[:16] == PSHA, "another patch"
     for m, c in CODE.items():
         d = f"{WT}/{NEXT if m == 'ours' else m}"
-        if not os.path.exists(d): sh("git", "-C", ROOT, "worktree", "add", "--detach", d, c); m == "ours" and sh("git", "-C", d, "apply", PATCH)
+        if not os.path.exists(d): sh("git", "-C", ROOT, "worktree", "add", "--detach", d, c); m == "ours" and sh("git", "-C", d, "apply", "--index", PATCH)
         assert sh("git", "-C", d, "rev-parse", "HEAD").startswith(c), m; changed = sh("git", "-C", d, "diff", "HEAD", "--name-only").split(); assert {f: sha(f"{d}/{f}")[:16] for f in changed} == (FILES if m == "ours" else {}), (m, changed)
 def check(block): h = sha(block); assert json.load(open(block.rsplit("_", 1)[0] + "_sha256.json"))[os.path.basename(block)]["file"] == h, "not the exported file"; return h
 def data(block, s): check(block); Z = np.load(block); return Z[f"{s}_X"], Z[f"{s}_y"]
@@ -91,7 +91,7 @@ def run(block, shard, out):
             part = out + ".part"; R = [json.loads(l) for l in open(part)] if os.path.exists(part) else []; assert all(r["driver"] == drv and r["block"] == blk for r in R), "rows of another version"
             F = R[0]["host_factor"] if R else cal(P); have = {(r["seed"], r["method"]) for r in R}; J = [(m, block, s, F) for s in S for m in METHODS if (s, m) not in have]; print("host factor", round(F, 3), len(J), "runs", flush=True)
             for r in P.imap_unordered(lambda j: job(*j), J, chunksize=1):
-                r |= dict(file=os.path.basename(block), size=SIZE.get(r["method"]), host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")] + f"+main_next:{PSHA}" * (r["method"] == "ours"), driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
+                r |= dict(file=os.path.basename(block), size=SIZE.get(r["method"]), host=os.environ["HOST"], shard=shard, host_factor=F, code=CODE[r["method"].removesuffix("_big")] + f"+main_next3:{PSHA}" * (r["method"] == "ours"), driver=drv, block=blk, versions=V); R.append(r); open(part, "a").write(json.dumps(r) + "\n"); print(r["seed"], r["method"], r["status"], r["secs"], r["peak_gb"], flush=True)  # no equation in the log: nobody reads results before the grading
             G = cal(P); R = [r | dict(host_factor_after=G) for r in R]; bad = abs(G / F - 1) > .2; dst = f"{out}.drift.{int(time.time())}" if bad else out
             open(dst, "w").write("".join(json.dumps(r) + "\n" for r in R)); os.remove(part); print("host factor after", round(G, 3), "DRIFT: the whole shard runs again" if bad else "DONE", flush=True)
             if not bad: return
