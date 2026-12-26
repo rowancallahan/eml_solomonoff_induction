@@ -95,3 +95,8 @@ Ten of the 28 older development sets turned out to be simulated. So for the TEST
 - **Grader now** `audit/real_grade.py` 46f14212bb141776 (these two changes only).
 - **Export:** `data_real_test/`, 21 files, hash list d0b090455e9da4ff, made by real_block.py aac435d94511cfc5 from the cleaned sets with their recorded hashes, compared array by array; arrays X, y (training), Z (held-out inputs), c (column numbers) only. 11 sets with p <= 50: 00 02 04 06 07 09 11 12 13 14 18. The auditor has seen names and sizes, no value.
 - In the family test 4 fits of PySR 120 took 126 to 140 s and counted as failures (3 would pass at 135). It is not PySR's best pick there; no verdict depends on them, that result stays as it is.
+
+## Lasso's timeout on wide sets, before any fit (question of the coordinating session, 26 December)
+Not a fault of the wrapper: scikit-learn's LassoCV follows 100 penalties down to 1/1000 of the largest, and about nine tenths of the time go into the far end. Measured on development sets: QSAR-TID-8 65-75 s against 6 s with a path down to 1/100, held-out error the same to .001; riboflavin the same or lower; cellulose 82 against 12 s, but there the best penalty is the last of the short path (.264 against .270). glmnet stops at 1/100 when there are more columns than rows.
+**Rule for every LassoCV call of this run:** more columns than training rows: the short path first; if its last penalty is chosen, the full path as before. Otherwise unchanged. It can only help lasso. The driver changes for this alone; its new hash follows with the job list.
+In the family test no lasso fit ran out of time; nothing changes there.
