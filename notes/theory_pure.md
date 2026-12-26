@@ -50,7 +50,7 @@ A word is a network with holes for its arguments. An equation written with words
     P1(T) = sum over all spellings d of T of 2^-L1(d),      L1(d) = sum of the prices of its symbols.
 
 - **[T] Valid for every table of prices whose shares sum to at most 1.** Then all spellings sum to at most 1 (m_(d+1) <= sum of share * m_d^(arguments) <= 1 at every depth d), and every spelling writes out to one network, so adding up the spellings of each network keeps the total. Overlapping and nested words need no special rule: they are different spellings and are added.
-- **[A]** The program keeps the shortest spelling it meets, not the sum. So its probability of a network is too low, never too high.
+- **[A]** The program keeps the shortest spelling it meets, not the sum. So prior x evidence is a lower bound for every network. After dividing by the sum a stated share can be off either way: what has many spellings loses, the rest gains.
 - **[T] As rewards.** For a spelling of T:
 
       L1(d) = L0(T) - sum over the symbols of [ r + (c_i - 1) L0(argument i) for every argument i ]
@@ -117,7 +117,7 @@ Networks that compute the same function have the same evidence, so the probabili
 
 ## The end is the program
 **Checked (P):** 500 random equations without inner numbers (2 to 8 inputs, up to 3 terms, repeated parts, both tops) were written out in pure eml; from their length the changes 1, 3 and 4 were taken off one by one; the result is `Model.lprior` of model.py to 1e-6. The largest moved by 6,854 bits. The end formula with the prices printed above, for 1,000 more equations, most of them with numbers inside terms: equal to `Model.lprior` within .01 bits.
-**[T] Every pure network T is still possible,** as the only term of an equation: `1`, the inputs and eml keep their prices. It got longer by at most 2.12 bits per symbol and 3.2 at the top, hence L_end <= 2.42 L0 + 3.2. Proof: eml went from 1 to 3.12, an input by less than 2.12, the number 1 by at most 2.12; the top adds 2 + .32 + .82. T has 2n + 1 symbols and L0 >= 3n + 2.
+**[T] Every pure network T is still possible in the prior,** as the only term of an equation (the program itself refuses a term that is constant on the data, as it equals a): `1`, the inputs and eml keep their prices. It got longer by at most 2.12 bits per symbol and 3.2 at the top, hence L_end <= 2.42 L0 + 3.2. Proof: eml went from 1 to 3.12, an input by less than 2.12, the number 1 by at most 2.12; the top adds 2 + .32 + .82. T has 2n + 1 symbols and L0 >= 3n + 2.
 **The other way there is no such factor.** With words that use each argument once L0 is at most a constant times L_end. Words that repeat their argument, and parts met before, can double the network at every use: L0 can grow exponentially with L_end.
 **[T] The data overrule the path.** For a fixed equation all these changes are a fixed number of bits, while the evidence against a wrong equation grows in proportion to N (theorem 3).
 
@@ -150,14 +150,15 @@ An equation that lacks a true term has rss larger by a fixed factor above 1 and 
 
 ## What the path does not reach
 1. **Coefficients: reached only given the inputs and the noise level.** b ~ N(0, N s^2 (Z'Z)^-1), Z the centred terms (Zellner's g-prior, g = N). Proper, so step 2 applies, but it uses the values of the terms on the data.
-2. **The constant a (flat) and the noise level s (1 / s) are not probabilities:** they have no finite total and are no limit of priors on eml numbers with a fixed total. All equations under one noise model with a plain sum share them, so they cancel there. Between noise models they do not: "the family with the larger sum" is a convention.
-3. **Free numbers inside a term have no prior at all.** The formula charges about 1/2 ln N nats, as if the density were centred on the fitted value. That uses y. Proper densities were tried and lost right answers (0 : 3 and 0 : 5 on 50 laws, notes/laws_constants.md). The honest name is an approximation that works.
+2. **The constant a (flat) and the noise level s (1 / s) are not probabilities:** they have no finite total and are no limit of priors on eml numbers with a fixed total. All equations under one noise model with a plain sum share them, so they cancel there. Between noise models they do not: "the family with the larger sum" is a convention. **Nor between the two tops under one noise model:** a is flat on the scale of y for a plain sum and on the scale of ln y below exp, and two flat densities on different scales have no defined ratio. So the odds plain sum : exp are not only 4/5 : 1/5, they contain a convention. The large gaps to the exact reference in cases 3 and 4 of notes/theory.md come from here.
+3. **Free numbers inside a term have no prior at all.** The formula charges about 1/2 ln N nats, as if the density were centred on the fitted value. That uses y. Two Cauchy densities (scale 5 and 25) were tried, by ranking the equations found without them again: right answers won : lost 0 : 3 and 0 : 5 on 50 laws chosen for having such numbers, 0 : 1 and 1 : 2 on 559 open sets (notes/laws_constants.md, notes/theory.md). The honest name is an approximation that works.
 4. **exp on top with normal noise, and counts:** the evidence is borrowed from the plain sum, or BIC.
 5. **"Finite on the range of the inputs"** removes equations given X. As a condition on the prior this is allowed; the program applies it after the search and at fitted numbers.
 6. **The test whether a = 0** comes after the fit, outside the rule.
 7. **A second hypothesis stands beside the equations.** The line "many small effects" (`dense`) gives every input an independent small coefficient; `linear_only` (class Linear) has its own prior on sets of inputs, 1 / ((k+1)(k+2)) and then all sets of k alike. Neither is a point on the path: two hypotheses side by side, compared by evidence, with no prior odds between them in the theory. The program needs them because of theorem 4 and because all of 100 inputs cost 341 bits under the main prior.
 
 ## Rules of the program that the theory does not contain
+Known faults with examples: notes/theory.md, "Known faults of the current version", and known_faults.py on branch true-sampler.
 - The exp output is tried only if more than half of the y are positive: a rule that looks at y.
 - Two terms that the data cannot tell apart, or terms that add up to a third: refused (smallest singular value below 1e-5 of the largest). Terms without free numbers that differ only by a + b t count once, in the shortest form.
 - Refused as numbers: a column that is not finite or above 1e12 at the start of a fit; a fit whose mean turns negative under Poisson noise or noise on ln y. The latter can hit an equation that has a proper fit.
@@ -173,13 +174,15 @@ An equation that lacks a true term has rss larger by a fixed factor above 1 and 
 | `nest` = 0 | step 1, reward for not nesting | exact |
 | fraction in c * t, c + t | step 1, an eml number with a name | exact |
 | free number in c * t, c + t: .42 bits + about 1/2 ln N | step 2 | price exact; density **missing** (3 above) |
-| K + 1 bits; w = 1/2; exp 1/5 | step 3 | exact |
+| K + 1 bits; w = 1/2; exp 1/5 | step 3 | exact as prior; the odds plain : exp also hold the convention on a (2 above) |
 | K! | step 4, the orders | exact for different terms; with pointers the price of the sorted order stands for all |
-| one tree per function | step 4 | approximated: shortest form |
+| one tree per function | step 4 | approximated: the shortest form in the library of the current search stage; a longer one can stay (ln(sqrt x) for ln x, 3.5 nats) |
+| "no term" scored twice, plain and exp | step 4 | **fault**: one function counted twice (17% of the found probability in reference case 1) |
 | evidence, no inner number, normal noise on y (or on ln y with exp on top) | the rule, numbers averaged out | exact, given 1 and 2 above |
 | evidence, else | the same | approximated (Laplace; BIC for counts) |
+| a fit whose mean turns negative (counts, ln y noise, plain sum) gets probability 0 | - | **fault**: a valid fit can exist |
 | shares on the scored equations | theorem 1 | exact on that set |
-| never scored | theorem 2, m | unknown |
+| never scored | theorem 2, m | unknown; holds all exp outputs when at most half of y is positive |
 | reported equation | largest p(G given y), then numbers rounded on the same score | exact on the scored set |
 | prediction by that equation | not the average over the posterior | choice; the median over equations was equal within noise (origin/predict-avg) |
 | finite on the range | condition on the prior | allowed; applied late |
