@@ -7,7 +7,10 @@ import numpy as np, model as M; from scipy.special import stdtr, stdtrit, ndtr, 
 LEVELS = (.8, .95)
 def jac(m, st):  # d (fitted value in the space of the residuals) / d v
     K, v = len(st.trees), st.v; D = m.design(st.trees, v[1 + K:]); c, th = v[:1 + K], v[1 + K:]; eta = D @ c; h = 1e-6 * (1 + np.abs(eta)); g = -(m.res(st.top, eta + h) - m.res(st.top, eta - h)) / (2 * h); J = [g[:, None] * D]
-    for i in range(len(th)): d = np.zeros(len(th)); d[i] = 1e-5 * (1 + abs(th[i])); J.append((g * ((m.design(st.trees, th + d) - m.design(st.trees, th - d)) @ c) / (2 * d[i]))[:, None])
+    for i in range(len(th)):
+        d = np.zeros(len(th)); d[i] = 1e-5 * (1 + abs(th[i])); v_ = (m.design(st.trees, th + d) - m.design(st.trees, th - d)) @ c / (2 * d[i])
+        if not np.isfinite(v_).all(): d[i] = 1e-7 * (1 + abs(th[i])); v_ = (m.design(st.trees, th + d) - D) @ c / d[i]  # a constant on the edge of its range, sqrt(c + x) with c = 0 = min x: the one-sided step of Model.fit
+        J.append((g * v_)[:, None])
     return np.hstack(J), m.res(st.top, eta)
 def given(m, st, prior="N"):  # -> [(weight, centre, sd, nu)], intercept in?, exact?     prior on the coefficients: "N": g = N; "hyper": hyper-g/n, a mixture over g; "flat": g -> infinity, the classical interval
     K, icept = len(st.trees), bool(st.v[0] != 0 or st.top or not len(st.trees)); J, r = jac(m, st); J = J[:, not icept:]; n = np.linalg.norm(J, axis=0); C = np.diag(np.linalg.inv((J / n).T @ (J / n))) / n ** 2; at = np.array(st.v, float); full = lambda V: np.sqrt(V if icept else np.r_[0., V]); linear = (m.noise, st.top) in (("normal", 0), ("lognormal", 1)); exact = linear and not any(map(M.nth, st.trees))
@@ -24,7 +27,7 @@ def given(m, st, prior="N"):  # -> [(weight, centre, sd, nu)], intercept in?, ex
     return out, icept, exact
 def ends(P):  # P: weights, centres, sds, degrees of freedom of a mixture of t's -> {level: (low, high)}
     a, c, sd, nu = (np.array(x, float) for x in P); a = a / a.sum(); T = lambda p: stdtrit(nu, p) if np.isfinite(nu).all() else ndtri(p) * np.ones(len(a)); F = lambda x: a @ (stdtr(nu, (x - c) / sd) if np.isfinite(nu).all() else ndtr((x - c) / sd))
-    def at(p): x = c + sd * T(p); return float(x[0]) if len(x) == 1 or np.ptp(x) == 0 else brentq(lambda v: F(v) - p, x.min(), x.max(), xtol=1e-12 * (1 + np.abs(x).max()))  # the quantile of a mixture lies between those of its parts
+    def at(p): x = c + sd * T(p); return float(x[0]) if len(x) == 1 or np.ptp(x) == 0 else brentq(lambda v: F(v) - p, x.min() - 1e-9 * sd.max(), x.max() + 1e-9 * sd.max(), xtol=1e-12 * (1 + np.abs(x).max()))  # the quantile of a mixture lies between those of its parts
     return {l: (at((1 - l) / 2), at((1 + l) / 2)) for l in LEVELS}
 def part(G, j): return [g[0] for g in G], [g[1][j] for g in G], [g[2][j] for g in G], [g[3] for g in G]
 def intervals(m, st, prior=None):  # -> [(name, value, {level: (low, high)})], exact?     prior None: the one of the score

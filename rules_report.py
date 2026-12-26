@@ -30,7 +30,9 @@ def no_icept(m, q):  # log Bayes factor of "no intercept" (Model.icept, constant
     return -np.inf if l == -np.inf else log(1 + m.N) / 2 - m.N / 2 * (np.log1p(m.N * r(np.r_[0., u]) / z) - np.log1p(m.N * r(v) / z))
 Z = {int(q[:-2]): f for f in sorted(glob.glob(sys.argv[1] + "/*.npz")) for q in np.load(f).files if q.endswith("_X")}; ch, ex, big = collections.Counter(), collections.defaultdict(list), collections.Counter(); F = sorted(glob.glob(sys.argv[2] + "/*.pkl"))
 for f in F:
-    s = int(os.path.basename(f)[:-4]); R = pickle.load(open(f, "rb")); z = np.load(Z[s]); X, y = z[f"{s}_X"], z[f"{s}_y"]; w = max(R, key=lambda n: R[n]["logZ"]); r = R[w]; m = M.Model(X, y, w); A = r["kept"]; C = [q for q in A if q[5]]; lp = np.array([q[2] + q[3] for q in C]); i0 = int(np.argmax(lp)); p = X.shape[1]
+    s = int(os.path.basename(f)[:-4]); R = pickle.load(open(f, "rb")); z = np.load(Z[s]); X, y = z[f"{s}_X"], z[f"{s}_y"]; w = max(R, key=lambda n: R[n]["logZ"]); r = R[w]; m = M.Model(X, y, w); A = r["kept"]; C = [q for q in A if q[5]]; big["sets without a finite equation kept, left out"] += not C
+    if not C: continue
+    lp = np.array([q[2] + q[3] for q in C]); i0 = int(np.argmax(lp)); p = X.shape[1]
     def rule(name, new, D=C):
         i = int(np.argmax(new)); d = D[i][:2] != C[i0][:2]; ch[name] += d
         if d: a, b = (judge(q[1], s) if not q[0] else (False, -len(q[1])) for q in (C[i0], D[i])); good[name]["better" if b > a else "worse" if b < a else "same"] += 1; good[name]["right won"] += b[0] and not a[0]; good[name]["right lost"] += a[0] and not b[0]

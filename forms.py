@@ -21,10 +21,11 @@ def short(e, pos):  # -> a cheaper equal tree or None
 import reference; infer_same = reference.same
 c = collections.Counter(); ex = collections.Counter(); chg = []
 for f in sorted(glob.glob(sys.argv[2] + "/*.pkl")):
-    s = int(os.path.basename(f)[:-4]); R = pickle.load(open(f, "rb")); w = max(R, key=lambda n: R[n]["logZ"]); C = [q for q in R[w]["kept"] if q[5]]; X = np.load(Z[s])[f"{s}_X"]; p = X.shape[1]; lo = X.min(0); new = {}; sh = np.exp([q[2] + q[3] - max(a[2] + a[3] for a in C) for q in C]); sh /= sh.sum(); hit = []; c["sets"] += 1
+    s = int(os.path.basename(f)[:-4]); R = pickle.load(open(f, "rb")); w = max(R, key=lambda n: R[n]["logZ"]); C = [q for q in R[w]["kept"] if q[5]]; X = np.load(Z[s])[f"{s}_X"]; p = X.shape[1]; lo = X.min(0); new = {}; sh = np.exp([q[2] + q[3] - max(a[2] + a[3] for a in C) for q in C]); sh /= max(sh.sum(), 1e-300); hit = []; c["sets"] += 1
     for q, a in zip(C, sh):
         g = [short(e, bool(all(lo[j] > 0 for j in ins(e)))) for e in q[1]]; T = tuple(sorted((b or e for b, e in zip(g, q[1])), key=repr)); top = q[0] * bool(q[1]); long = any(g); c["equations"] += 1; c["in a longer form"] += long; c["exp output without a term"] += q[0] and not q[1]; hit.append(long); [ex.update([f"{M.show(e)} -> {M.show(b)}"]) for b, e in zip(g, q[1]) if b and p < 0 or b]
         gain = L2 * (M.bits(q[1], p, .5) - M.bits(T, p, .5)) if long and len(set(T)) == len(T) or long and any(map(M.nth, T)) else 0.; k = (top, T); v = q[2] + q[3] + gain; new[k] = max(new.get(k, -np.inf), v)
+    if not C: c["sets without a finite equation kept"] += 1; continue
     c["sets with one"] += any(hit); i = int(np.argmax(sh)); c["the answer itself"] += hit[i]; c["probability in longer forms, sum over sets"] += float(sh[np.array(hit)].sum()); q = C[i]; g = [short(e, bool(all(lo[j] > 0 for j in ins(e)))) for e in q[1]]; mine = (q[0] * bool(q[1]), tuple(sorted((b or e for b, e in zip(g, q[1])), key=repr))); best = max(new, key=new.get)
     if best != mine: chg.append((s, new[best] - new[mine], " + ".join(map(M.show, mine[1]))[:90], "->", " + ".join(map(M.show, best[1]))[:90]))
 print(dict(c)); print("most frequent:", ex.most_common(12)); print("answers that would change:", len(chg)); [print("  ", *a) for a in chg]
