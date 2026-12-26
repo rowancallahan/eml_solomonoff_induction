@@ -35,7 +35,7 @@ def draw(mode, s, X, G, lpr, W):
         th = []
         for e in S:
             if M.nth(e): v = M.ev(e[1][1], X, None); t = R.SCALE * np.tan(pi * (rng.random() - .5)); th.append(t / np.ptp(v) if e[1][0] == "sc" else t * np.abs(v).mean())
-        if not all(M.finite(e, lo, hi, iter(th[sum(map(M.nth, S[:j])):])) for j, e in enumerate(S)): continue
+        if not all(M.finite(e, lo, hi, th[sum(map(M.nth, S[:j])):]) for j, e in enumerate(S)): continue
         it = iter(th); F = np.array([M.ev(e, X, it) for e in S]).T; F = F / np.abs(F).max(0); Z = F - F.mean(0); f = np.sqrt(N) * np.linalg.svd(Z / np.linalg.norm(Z, axis=0), full_matrices=False)[0] @ rng.standard_normal(len(S)); break
     return i, f + rng.standard_normal(N), rng
 def exact(mode, X, y, G, W, C, lpr, full=False):  # -> log evidence of every equation, largest change to a finer grid among the leaders
