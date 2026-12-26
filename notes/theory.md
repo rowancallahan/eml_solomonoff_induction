@@ -59,9 +59,9 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 | K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts; 0 of 560 answers |
 | pointers between roots | [C] | keep: pointers inside one tree only would cost up to 17 nats | 48 equations |
 | finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | without it 5 of 560 answers change, 2 worse, 0 better |
-| intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T]; put into the score, 1 : 1, 45 of 560 answers change: 4 better, 10 worse, 31 equal |
+| intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T]; put into the score, 1 : 1, 45 of 560 answers change: 4 better, 10 worse, 31 equal. **Kept outside: a stated deviation from the theory** |
 | free constants: 1/2 log N | [A] exact only for the linearised model, prior centred at the fit | keep, state the error | **-2.1 to +.8 nats** on 10 cases, no better with less noise (check_theory.py integrates over 9 standard deviations only and shows -1.5; ln(x + c) has a longer tail) |
-| exp output, normal noise; Poisson | [C] formula of the linear case, or BIC | keep, say so | not measured |
+| exp output, normal noise; Poisson | [C] formula of the linear case, or BIC | keep, say so | exp output: integral right to .15 nats, the prior is the choice (case 4 below); Poisson not measured |
 | 4/5 : 1/5, 2^-(K+1), prices, w, g = N | [C] | move to the user's table | none |
 | noise family with the largest sum | [C] | keep; show both shares. The families have improper priors on different scales, so their ratio is a convention | shortest equation instead of the sum: 1 of 560 answers |
 | linear_only, "many small effects" | two other priors, not cases of this one (linear_only sums to 1) | keep apart, name them so | none |
@@ -98,6 +98,24 @@ Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
 | + Cauchy prior on the free constant = exact | **.390** |
 Nearly all of it is the PRICE OF THE CONSTANT, 2.74 nats: today's formula places the prior of c around the fitted value, the reference spreads it over 5 units of 1 / range(x). It is a choice of prior, not a fault of the search; with scale 1 or 25 the share is .20 or .22.
 The missing equations matter only after this change: .025 of the probability at today's scores, .148 at exact ones (on the scored equations alone the exact share is .457). The largest: ln x + cos(ln x) + x (.016), x^2 + 1/x + x (.016), sqrt x + sin(sqrt x) + x (.012), x^(1/4) + sqrt x + x (.010); the first twelve hold .082 together. All their terms are in the search's pool. They were not scored because the search follows good scores: each lies 5.9 to 7.9 nats behind the best at today's score, and usually none of the equations with one term less had been scored either, so no step led there.
+
+**Case 4, exp output, today 49 nats below the reference (exp_power.py).** Both judge y itself, against the same equation without terms, so the scale is not the reason. Split for exp(e^x2 + x1) and, for comparison, case 3 (x2^2 + x1) and case 8 (x1):
+| | reference - today | penalty of the signal | volume of the prior | rest |
+|---|---|---|---|---|
+| case 4 | +49.3 | +56.3 | -3.8 | -3.2 |
+| case 3 | +2.7 | +3.6 | -.3 | -.6 |
+| case 8 | +.1 | +.1 | +.1 | -.2 |
+With today's prior kept, an accurate integral moves these scores by only .02 to .15 nats (evidence.py): **Laplace is not the problem, the prior is.** Today the signal is charged (tss - rss) / (1 + N) in the sum of squares. The reference charges exp(2a) b'Z'Zb / N, with exp(a) the level at the centre of the terms. For a steep exp that level is far below the spread of y, so almost nothing is charged.
+Consequence for reading the reference: it lifts this charge for exp output only, not for linear output. That is one possible prior, not the truth; at low noise it favours exp output over linear.
+**Can today's formula cost right answers?** Expected scores of known truths against the best linear-output rival we could construct (up to 25 terms; noise 1, 3, 10%; 60 and 300 rows; the rival's gain from fitting noise is left out; the rival search is not exhaustive, so leads are upper limits):
+| truth | today's lead of the truth, nats | the same with a prior on g |
+|---|---|---|
+| exp(x1 - x2^2) | 49 to 315 | 69 to 813 |
+| exp(.5 x1 - .5 x2), exp(.5 x1 - .4 x2^2), exp(.3 x1 + .3 x2 - .3 x3) | 20 to 142 | 33 to 527 |
+| exp(.2 x1 + .2 x2) | 9 to 37 | 21 to 132 |
+| exp(.05 x1 + .05 x2), nearly linear, 60 rows | **-.6 to -.1** | .7 to 47 |
+| the same, 300 rows | 8 to 24 | 11 to 116 |
+So: no, except where the exp is nearly linear and rows are few. The reference's prior does not help there (-.8 to -.5). What costs power is the cap of g = N, for linear and exp output alike: once rss / tss is below 1 / N, a better fit is hardly rewarded. A prior on g removes the cap, but on the 560 sets it won 7 and lost 8 right answers. This is no reason of its own for the 50 new laws: none of them has a true exp output.
 
 **The reference (part B, new aim).** Exact on a finite space, any run time, small problems: every equation enumerated, every integral by quadrature or importance sampling with its error stated; then a sampler with the convergence proof below on a larger space. Where today's score has no proper model, the reference uses the smallest addition:
 - exp output: m = exp(a) has the flat prior that the intercept has in the linear case, the coefficients the g-prior of the model linearised at b = 0 (sd ~ sigma / m). No new number. For calibration m is drawn from 0 to 200 sigma.
