@@ -1,0 +1,8 @@
+# Second trial, final drivers, DEVELOPMENT sets only
+# driver dd467a51
+# blocks dd467a51 data_real_trial
+rdev_00 1/2 sym synthesis
+rdev_06 1/5 lin synthesis
+rdev_06 1/5 tab synthesis
+rdev_00 0/1 side synthesis
+END
