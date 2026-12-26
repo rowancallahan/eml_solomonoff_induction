@@ -1,0 +1,9 @@
+refused by score, not two ways to write one function: 457; regular optimum from another start: 211
+by noise and output: {('normal', 'plain'): 28, ('normal', 'exp'): 23, ('lognormal', 'plain'): 38, ('lognormal', 'exp'): 38, ('poisson', 'plain'): 39, ('poisson', 'exp'): 45}
+behind the best of its set, nats: 0 within 3, 0 above the best
+  3.60 (2, 20, 'normal', 'plain') plain (('cos', ('x', 0)), ('exp', ('c*', ('x', 1))))
+  3.82 (1, 200, 'normal', 'plain') plain (('+', ('ln', ('c+', ('x', 0))), ('x', 0)),)
+  5.14 (2, 20, 'normal', 'plain') plain (('sqrt', ('x', 0)), ('exp', ('c*', ('x', 1))))
+  5.73 (2, 20, 'poisson', 'exp') exp (('exp', ('c*', ('x', 0))),)
+  6.72 (2, 60, 'lognormal', 'plain') exp (('x', 0), ('square', ('c+', ('x', 1))))
+  7.12 (2, 60, 'poisson', 'exp') plain (('ln', ('x', 1)), ('ln', ('c+', ('x', 0))))

@@ -27,3 +27,9 @@
 - exp on top is never proposed when at most half of y is positive (a rule of the search).
 - The networks of the words are not on the page, only their sizes: a reader cannot rebuild the "bits in eml". "Parts so far" counts operators only, not inputs: not said.
 - 1 / s: the code has d(s^2) / s^2, twice that; matters only between counts and the other families.
+
+## Second round, c84c5d2 (answers of the author; `pure_text2.py`)
+All five points and the missing items are in the text now, as written above. Tested again from the new text:
+- Networks of the 13 words, rebuilt from the page's formulas: nodes, bits for 3 and 100 inputs and values (5 points, also negative arguments) all equal.
+- Evidence formulas with their constants, three noise models: 23 of 24 equations equal to 1e-5 nats; the 24th is refused by the program although a fit exists (part2.md, mismatch 4). The page says a missed optimum makes the evidence "too low"; it can also make it 0.
+- Prices: as before (3,000 equations, 1e-14 nats). Still thin, as the author says: rounding of constants, the 4 starts, the text order.

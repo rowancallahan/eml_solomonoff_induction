@@ -14,8 +14,9 @@ def exact_degenerate(t, X):  # rank lost at arbitrary constants: two ways to wri
         if not np.isfinite(J).all(): continue
         J = J / np.maximum(np.linalg.norm(J, axis=0), 1e-300); sv = np.linalg.svd(J, compute_uv=False); lo = min(lo, sv[-1] / sv[0])
     return lo < 1e-6
+def exact_degenerate_(t, X, y, noise): global m; m = M.Model(X, y, noise); return exact_degenerate(t, X)
 K = Counter(); ex = {}
-for q in ref:
+for q in ref if __name__ == "__main__" else ():
     X, y = data(q[0]); m = M.Model(X, y, C.CFG[q[0]][2]); t = tuple(sorted(map(C.tr, L(q[1])), key=repr)); why = set()
     if exact_degenerate(t, X): K["two ways to write one function (named in the text)"] += 1; continue
     for d in range(4):
@@ -25,4 +26,4 @@ for q in ref:
         if v is None: why.add("start above 1e12"); continue
         rr = m.res(q[2], m.design(t, v[1 + len(t):]) @ v[:1 + len(t)]); why.add("mean outside the range of the noise model" if (np.abs(rr) >= m.big).any() else "constant ran to a limit (rank lost at the fit)" if J is not None and np.isfinite(J).all() else "derivative not finite")
     k = " / ".join(sorted(why)); K[k] += 1; ex.setdefault(k, []).append((C.CFG[q[0]], q[2], q[1]))
-print(len(ref), "refused"); [print(v, k, *ex.get(k, [])[:2]) for k, v in K.most_common()]
+if __name__ == "__main__": print(len(ref), "refused"); [print(v, k, *ex.get(k, [])[:2]) for k, v in K.most_common()]

@@ -1,0 +1,17 @@
+| word | nodes, page | here | bits 3 / 100 inputs, page | here | largest error of the value |
+|---|---|---|---|---|---|
+| exp | 1 | 1 | 4 / 9 | 4.0 / 8.7 | 0e+00 |
+| ln | 3 | 3 | 12 / 26 | 12.0 / 26.0 | 4e-17 |
+| sub | 5 | 5 | 17 / 36 | 17.0 / 35.6 | 1e-16 |
+| mul | 8 | 8 | 29 / 62 | 29.0 / 61.6 | 7e-16 |
+| div | 8 | 8 | 29 / 62 | 29.0 / 61.6 | 1e-15 |
+| sq | 8 | 8 | 29 / 62 | 29.0 / 61.6 | 6e-16 |
+| neg | 8 | 8 | 32 / 69 | 32.0 / 69.3 | 4e-16 |
+| inv | 8 | 8 | 32 / 69 | 32.0 / 69.3 | 3e-16 |
+| add | 13 | 13 | 49 / 105 | 49.0 / 104.9 | 1e-16 |
+| cube | 16 | 16 | 58 / 123 | 58.0 / 123.2 | 8e-16 |
+| root | 25 | 25 | 100 / 216 | 100.0 / 216.5 | 2e-16 |
+| cos | 142 | 142 | 565 / 1222 | 565.0 / 1221.8 | 6e-16 |
+| sin | 183 | 183 | 729 / 1577 | 729.0 / 1576.8 | 9e-16 |
+differs by inf: lognormal 0 (('exp', ('c*', ('x', 0))),)
+evidence with its constants, 24 equations over the three noise models: largest difference inf nats
