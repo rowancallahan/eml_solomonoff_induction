@@ -39,3 +39,14 @@ for n in (1, 5, 30, len(S)):
 print(f"T8 intercept left out of the score: error of a score between {-log(2):.2f} and {.5 * log(1 + N) - log(2):.2f} nats at N = {N}")
 # R1 pointer price depends on the order of the roots
 A, B_, C_ = ("mul", ("x", 0), ("x", 1)), ("exp", ("mul", ("x", 0), ("x", 1))), ("ln", ("x", 0)); print("R1 bits of one set in its 6 orders:", sorted({round(float(M.bits(list(q), 2, .5)), 3) for q in itertools.permutations((A, B_, C_))}))
+# G2 the sampler's bound, on a small space: q = the normalised prior, a share eps of independence proposals from it, the rest a symmetric walk; TV(n) <= (1 - eps Z / M)^n; G1 max evidence
+eps = .1; keep = [(q, s) for k in range(3) for q in itertools.combinations(T, k) if np.isfinite((s := mod.score(0, list(q))).lp)]; lev = np.array([s.lev for _, s in keep]) - s0 * 0; null = mod.score(0, []).lev; K = np.array([len(q) for q, _ in keep]); assert (lev - null <= (N - 1 - K) / 2 * log(1 + N) + 1e-9).all()
+pr = np.exp([s.lpr for _, s in keep]); pr /= pr.sum(); L = np.exp(lev - lev.max()); pi = pr * L; Zq = pi.sum(); pi /= Zq; n = len(pi); P = np.zeros((n, n))
+for share, Q in ((eps, np.tile(pr, (n, 1))), (1 - eps, (np.eye(n, k=1) + np.eye(n, k=-1)) / 2)): A = Q * np.minimum(1, np.where(Q > 0, pi[None] * Q.T / np.where(Q > 0, pi[:, None] * Q, 1), 0)); np.fill_diagonal(A, 0); P += share * (A + np.diag(1 - A.sum(1)))
+assert np.allclose(pi @ P, pi) and np.allclose(pi[:, None] * P, (pi[:, None] * P).T) and (P >= eps * Zq * pi[None] - 1e-15).all(); R_ = np.linalg.matrix_power(P, 200); tv = abs(R_ - pi).sum(1).max() / 2; assert tv <= (1 - eps * Zq) ** 200 + 1e-12
+print(f"G2 {n} graphs, eps = .1: Z / M = {Zq:.2e} with M the largest evidence here; after 200 steps TV = {tv:.3f} <= bound {(1 - eps * Zq) ** 200:.3f}; with the general bound M = (1 + N)^((N - 1) / 2) the rate is 10^{(log(Zq) + lev.max() - null - (N - 1) / 2 * log(1 + N)) / log(10):.0f}")
+# G6 growing N, linear terms: log odds of the true equation {x1} against a smaller, a wrong and a larger one
+for N_ in (50, 500, 5000, 50000):
+    D_ = []
+    for _ in range(40): X_ = rng.uniform(.5, 2.5, (N_, 2)); m_ = M.Model(X_, 1 + .3 * X_[:, 0] + rng.standard_normal(N_)); f = lambda *j: m_.score(0, [("x", i) for i in j]).lev; D_.append((f(0) - f(), f(0) - f(1), f(0) - f(0, 1)))
+    a_ = np.median(D_, 0); print(f"G6 N = {N_:5}, median of 40: true minus none {a_[0]:8.1f}, minus wrong input {a_[1]:8.1f}, minus one term too many {a_[2]:5.1f} (log(N) / 2 = {log(N_) / 2:.1f})")
