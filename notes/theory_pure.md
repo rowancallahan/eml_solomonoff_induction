@@ -151,7 +151,7 @@ N rows; d = K + the number of free numbers inside terms; rss = squared error at 
 - **Normal noise, exp on top:** the same formula with the errors of y around exp(sum) [A].
 - **Normal noise on ln y:** the same formula for ln y around ln(mean), tss of ln y, minus sum of ln y (so that it is a density of y). Exact with exp on top and no free inner number, else [A].
 - **Counts (Poisson):** ln p(y | best fit) - (d+1)/2 ln N [A]. The mean is the plain sum itself, or exp of it.
-- The best fit starts from 4 fixed starts if there are free inner numbers; a missed optimum makes the evidence too low [A].
+- The best fit starts from 4 fixed starts if there are free inner numbers; a missed optimum makes the evidence too low [A], or 0: see the faults in the table.
 
 ## Theorems on the answer
 **1. The closest answer on a scored set [T] (9).** S scored, P the posterior, P(S) the share of S. For any distribution q on S: KL(q || P) = KL(q || P restricted to S) - ln P(S). The first part is 0 only for the renormalised posterior. So this answer is the closest, its distance is -ln P(S), and scoring more never makes it worse.
@@ -201,6 +201,7 @@ Known faults with examples: notes/theory.md, "Known faults of the current versio
 | evidence, no inner number, normal noise on y (or on ln y with exp on top) | the rule, numbers averaged out | exact, given 1 and 2 above |
 | evidence, else | the same | approximated (Laplace; BIC for counts) |
 | a fit whose mean turns negative (counts, ln y noise, plain sum) gets probability 0 | - | **fault**: a valid fit can exist |
+| all 4 starts of a free number end where the data do not fix it: the rule for terms that cannot be told apart gives probability 0 | - | **fault**: a regular optimum can exist (theory-check: 211 of 5,184 equations with a free number, none within 3 nats of the best) |
 | shares on the scored equations | theorem 1 | exact on that set |
 | never scored | theorem 2, m | unknown; holds all exp outputs when at most half of y is positive |
 | reported equation | largest p(G given y), then numbers rounded on the same score | exact on the scored set |
