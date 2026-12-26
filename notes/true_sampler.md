@@ -5,7 +5,7 @@
 - No sampler can promise to find a lone good equation in 2^40 candidates. A guarantee is possible only on the part that is scanned completely; beyond it we can test, not prove.
 
 ## Model (normal noise first; lognormal with exp output is the same on ln y; Poisson not planned)
-- Space: at most 8 roots, each a canonical tree of at most 40 bits (more only if today's prior allows a cheaper form), one tree per class a + b t. exp output only with a root. Prior as today, 2^-bits, restricted to this space.
+- Space: fewer than N / 2 roots (a limit that must never bind: shown in stage 3), each a canonical tree of at most 40 bits (more only if today's prior allows a cheaper form), one tree per class a + b t. exp output only with a root. Prior as today, 2^-bits, restricted to this space.
 - In the prior: finite on the box at its constants, column below 1e12, intercept in or out (1/2 each).
 - sigma: 1/sigma. Intercept: N(0, t^2 sigma^2), t = 1, 10, 100, 1000 with 1/4 each. Coefficients: g-prior, g = N, on centred columns (not centred without intercept). exp output: m = exp(a) has the half-normal of the same mixture, coefficients the g-prior of the linearised model, sd ~ sigma / m.
 - Free constants: Cauchy(0, 5), in units of the range (c * t) or size (c + t) of their subtree. Everything is proper but sigma, and sigma is a pure scale: calibration at sigma = 1 is exact.
@@ -30,6 +30,12 @@
 | 2 missed mode | the truth IS an exact draw from the posterior. The sampler is not told it. Share of truths never scored at most the stated unseen mass + 2.6 errors. Power: with the truth's mode hidden from the sampler in 20% of the sets the test must fail |
 | 3 chains | 2 from C, 2 from empty, on open data: certified = R-hat of lp at most 1.05 and inclusion probabilities within .1. At least 80% certified (up to 10 inputs), 50% (more). Of 40 certified sets, a run 10 times longer finds a new graph with share above .05 in at most 2 |
 | 3 time | 200 x 50, 10 sets: at most 120 s each, search included |
-| 3 answers | every fifth of the 560 open sets (112), against final-v3-fix with the same 120 s: right terms at most 2 sets fewer, median ratio of squared errors at most 1.02 |
+| 3 answers | every fifth of the 560 open sets (112), against final-v3-fix with the same 120 s: right terms at most 2 sets fewer, median ratio of squared errors at most 1.02; mean of the squared errors capped at 1 at most .01 worse, paired |
 
 If stage 1 or 2 fails, the answer to the owner is no, with the numbers. If only "certified" fails, the result is a true posterior for small problems and a warning for the rest.
+
+**Changed on 26 December after the coordinator's answer, before any run:** no limit of 8 roots; the mean capped error is a mark, because our known fault is a few very large misses. Also:
+- Part A (notes/theory.md) comes first. Every change of the target is measured by itself with the search unchanged; the plainest prior that does the job wins, and if importance sampling hardly moves the answers, Laplace stays, called an approximation, with its error.
+- The largest N and p for which a posterior is claimed are stated with the results. Beyond them the output is "share among the equations found".
+- If a search cut to 60 s costs right terms, the search keeps the full time and the sampler is an option of its own.
+- Stage 1 may run; stages 2 and 3 only after the coordinator's word.

@@ -2,6 +2,7 @@
   G = (top, S):  mu = a + sum_{k in S} b_k root_k   (top = 0)   or   mu = exp(a + sum b_k root_k) = eml(., 1)   (top = 1)
   root = tree over x_j with node types U, B (proven EML subgraphs), sc = c * ., sh = c + .  (c: a free real or a rational). S is a SET of canonical trees (commutative arguments sorted; one with free constants may repeat).
 PRIOR  p(G) = P(top) P(K) K! prod_k P(root_k), over K! per repeated tree
+  All numbers below are the defaults of ONE table, PRIOR; the user changes any of them with prior = dict(...), checked by class Prior. Why this is a prior, and what is choice or approximation: notes/theory.md.
   1 top: 4/5 linear output, 1/5 exp output.
   2 K = number of roots: 2^-(K + 1).
   3 w = prior probability that a root is a plain input x_j, 1/p for each j. The one free choice: default 1/2 (SHARE), an argument of Model and fast. A larger w: more plain linear terms, fewer symbolic ones.
@@ -13,7 +14,7 @@ PRIOR  p(G) = P(top) P(K) K! prod_k P(root_k), over K! per repeated tree
   9 Not in the prior: the intercept test on the reported equation (infer.Model.icept), and the condition that G is finite on the box of the inputs (infer.Model.finite).
  10 linear_only has its own prior over subsets (infer.Linear); w is not used there.
 Noise is SET per run: normal N(mu, sigma) | lognormal LogN(ln mu, sigma) | poisson Poisson(mu). Evidence: closed form when the mean is linear (normal + top 0, lognormal + top 1), otherwise Gauss-Newton (LM) from a working-LS start + Laplace.
-Model(X, y, noise, w).score(top, trees).lp = log p(y | G, noise) + log p(G).  The search over graphs is infer.py."""
+Model(X, y, noise, w, prior).score(top, trees).lp = log p(y | G, noise) + log p(G).  The search over graphs is infer.py."""
 import numpy as np; from math import log, lgamma; from fractions import Fraction
 from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln
 np.seterr(all="ignore"); LN2, INF = log(2), np.inf
@@ -21,23 +22,37 @@ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4
 U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
 B = dict(add=np.add, sub=np.subtract, mul=np.multiply, div=np.divide, eml=lambda a, b: np.exp(a) - np.log(b))
 COMM, RANK = ("add", "mul"), 1e-5
-ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); CF, CR, NST = np.log2(4 / 3), 2 + np.log2(1.061), 4
+ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); RSUM = 1.061; CF, CR, NST = np.log2(4 / 3), 2 + np.log2(RSUM), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 SHARE, W0 = .5, 2. ** -(LZ + 1)  # prior share of plain inputs among the roots: the default w, and the grammar's own
+PRIOR = dict(w=SHARE, exp_output=1 / 5, stop=1 / 2, free=3 / 4, rational=1 / 4, bits={o: float(LZ + b) for o, b in ({"x": 1, "1": 2, "pointer": 1} | BITS).items()})
+class Prior:
+    """The user's prior, every number of it; an entry left out keeps the default PRIOR.  w: share of plain inputs among the roots; exp_output: share of equations with the exp output; stop: P(K roots) = stop (1 - stop)^K;
+    free, rational: shares of the two kinds of constants (a rational also pays rat_bits); bits: FULL code length of every symbol at a node, nothing is added (x and pointer: plus log2 of the number of candidates).
+    Any table that passes the asserts is a valid prior: the sum over all equations is at most 1 (notes/theory.md)."""
+    def __init__(s, **kw):
+        assert set(kw) <= set(PRIOR) and set(kw.get("bits", {})) <= set(PRIOR["bits"]), f"unknown entry of the prior: {kw}"
+        s.__dict__.update(PRIOR | kw); s.bits = PRIOR["bits"] | kw.get("bits", {}); q = s.w, s.exp_output, s.stop, s.free, s.rational; n = sum(2. ** -b for b in s.bits.values())
+        assert all(0 < v < 1 for v in q), f"every share must lie strictly between 0 and 1: {q}"
+        assert all(0 < b < INF for b in s.bits.values()), f"every code length must be positive and finite: {s.bits}"
+        assert n <= 1 + 1e-12, f"the shares 2^-bits of the symbols sum to {n:.6f}, above 1: not a code"
+        assert s.free + s.rational <= 1 + 1e-12, f"free + rational = {s.free + s.rational}, above 1"
+        s.key = *q, *sorted(s.bits.items()); s.W0 = 2. ** -s.bits["x"]; s.cf, s.cr, s.root = -np.log2(s.free), np.log2(RSUM) - np.log2(s.rational), -np.log2(1 - s.stop)
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
 def skel(e): return e if e[0] in ("x", "1") else (e[0], *[skel(c) for c in kids(e)])  # structure with every constant freed
 def nth(e): return free(e) + sum(nth(c) for c in kids(e))
 def canon(e): return e if e[0] in ("x", "1") else (e[0], *(sorted(a, key=repr) if e[0] in COMM else a)) if (a := [canon(c) if isinstance(c, tuple) else c for c in e[1:]]) else e
-def bits(trees, p, w):  # w: share of plain inputs among the roots (W0: the bare prices). Description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
-    seen = set()
+def bits(trees, p, w, P=None):  # P: the Prior (None: the default); w: share of plain inputs among the roots (W0: the bare prices). Description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
+    seen = set(); P = P or STD; L, W0 = P.bits, P.W0
     def b(e):
-        if e[0] in ("x", "1"): return LZ + (1 + np.log2(p) if e[0] == "x" else 2.)
-        if e in seen: return LZ + 1 + np.log2(len(seen))
+        if e[0] in ("x", "1"): return L["x"] + np.log2(p) if e[0] == "x" else L["1"]
+        if e in seen: return L["pointer"] + np.log2(len(seen))
         if not nth(e): seen.add(e)
-        return LZ + BITS[e[0]] + (0 if e[0] not in ("sc", "sh") else CF if len(e) == 2 else CR + rat_bits(e[2])) + sum(b(c) for c in kids(e))
+        return L[e[0]] + (0 if e[0] not in ("sc", "sh") else P.cf if len(e) == 2 else P.cr + rat_bits(e[2])) + sum(b(c) for c in kids(e))
     return sum(b(e) + (np.log2(W0 / w) if e[0] == "x" else np.log2((1 - W0) / (1 - w))) for e in trees)
+STD = Prior()
 def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
     o = e[0]
     if o in ("x", "1"): return X[:, e[1]] if o == "x" else np.ones(len(X))
@@ -100,8 +115,8 @@ class State:
     def items(s):  # [(tree, its fitted constants)]
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
-    def __init__(s, X, y, noise="normal", w=SHARE):
-        assert 0 < w < 1, w; s.X, s.y, s.noise, s.w, s.th0 = X, np.asarray(y, float), noise, w, {}; s.N, s.p = N, p = X.shape
+    def __init__(s, X, y, noise="normal", w=SHARE, prior={}):
+        s.P = Prior(**{"w": w} | prior); s.X, s.y, s.noise, s.w, s.th0 = X, np.asarray(y, float), noise, s.P.w, {}; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
@@ -137,7 +152,7 @@ class Model:
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
-        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p, s.w))  # top: 4/5 and 1/5
+        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) + log(s.P.stop) + log(s.P.exp_output if top else 1 - s.P.exp_output) - LN2 * (K * s.P.root + bits(trees, s.p, s.w, s.P))
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]

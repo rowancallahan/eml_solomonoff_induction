@@ -35,13 +35,12 @@ Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Numbers: `python
 | linear_only, "many small effects" | two other priors, not cases of this one (linear_only sums to 1) | keep apart, name them so | none |
 
 ## The user's prior, in one place
-One table in model.py, passed to `fast(X, y, prior=...)`; the defaults give today's numbers:
+One table in model.py (`PRIOR`, class `Prior`); pass only what you change, the rest keeps today's value:
 
-    PRIOR = dict(w=.5, exp_output=1/5, stop=1/2, constant=dict(free=3/4, rational=1/4),
-                 bits=dict(x=3.12, one=4.12, pointer=3.12, eml=3.12, add=4.12, mul=4.12, exp=4.12, ln=4.12, sin=5.62, ...))
+    fast(X, y, prior=dict(w=.3, exp_output=.1, stop=.5, free=3/4, rational=1/4, bits=dict(sin=8, mul=4.2)))
 
-Full lengths, nothing added behind the user's back (today 2.12 bits per symbol are). x and pointer add log2 of the number of candidates. Checked at the start, by assert: every price positive and finite; symbols sum to <= 1; free + rational <= 1; w, exp_output and stop strictly between 0 and 1. Any table that passes is a valid prior, by the theorem above; one that fails stops with its sum.
+`bits` are full lengths; nothing is added behind the user's back (before, 2.12 bits per symbol were). x and pointer add log2 of the number of candidates. Checked at the start by assert: every length positive and finite; symbols sum to <= 1; free + rational <= 1; every share strictly between 0 and 1; no unknown entry. A table that passes is a valid prior, by the theorem above; one that fails stops and prints its sum. Making one symbol cheaper therefore means making others dearer. Not covered: `linear_only` has its own prior and ignores the table.
 
 ## Plan and marks (fixed now, nothing run)
 1. Table and asserts, no other change. Mark: the scores of 300 stored graphs equal to 1e-9; 12 full fits without a time limit give the same equation and constants; 5 invalid tables stop.
-2. The three repairs (c!, 1e12, pointer), together, in a shorter model.py. Mark: against final-v3-fix on every fifth of the 560 open sets (112 pairs, same host, 120 s): right terms at most 2 sets fewer; median ratio of squared errors at most 1.02; no set above 1.5 without being listed. If it fails: only step 1 stays, the repairs are listed as known deviations.
+2. The three repairs (c!, 1e12, pointer), together, in a shorter model.py. Mark: against final-v3-fix on every fifth of the 560 open sets (112 pairs, same host, 120 s): right terms at most 2 sets fewer; median ratio of squared errors at most 1.02; mean of the squared errors capped at 1 at most .01 worse, paired. If it fails: only step 1 stays, the repairs are listed as known deviations.
