@@ -1,7 +1,7 @@
 """One arm of step 2 on every fifth seed of the open sets.   python step2_run.py ARMS OPEN OUT k/n     jobs: (set, arm) in a fixed order; settings as rules_run.py.  Prices: operators' relative prices +1 / -1 bit, then all lengths renormalised (-1 alone is not a code: the symbols already sum to 1)."""
 import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import sys, json, glob, subprocess, numpy as np
-ARMS = dict(start=("start", {}), all=("all", {}), plus1=("base", "+1"), minus1=("base", "-1"), w3=("base", dict(w=.3)), w7=("base", dict(w=.7))); SEEDS = [*range(820000, 820360, 5), *range(830000, 830100, 5), *range(845000, 845100, 5)]
+ARMS = dict(start=("start", {}), all=("all", {}), plus1=("base", "+1"), minus1=("base", "-1"), w3=("base", dict(w=.3)), w7=("base", dict(w=.7)), nest1=("base", dict(nest=1.)), nest2=("base", dict(nest=2.)), nest4=("base", dict(nest=4.))); SEEDS = [*range(820000, 820360, 5), *range(830000, 830100, 5), *range(845000, 845100, 5)]
 if len(sys.argv) == 5:
     A, OPEN, OUT = sys.argv[1:4]; k, n = map(int, sys.argv[4].split("/")); os.makedirs(OUT, exist_ok=True)
     for a, s in [(a, s) for s in SEEDS for a in ARMS][k::n]:

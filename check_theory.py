@@ -10,6 +10,11 @@ x = l = leaf
 for _ in range(5000): x = l + u * x + b * x * x
 assert near(x, m(leaf)); print(f"T1 symbols sum to {.5 * Z + leaf + u + b:.12f}; children per node {u + 2 * b:.4f}\nT2 all trees sum to {m(leaf):.4f} without pointers, at most {m(leaf + .5 * Z):.4f} with them")
 for w in (.3, M.SHARE, .7): r = w + (1 - w) / (1 - M.W0) * (m(leaf) - M.W0); print(f"   w = {w}: a root sums to {r:.3f}, so each one pays {-np.log2(r):.2f} hidden bits; normalised: stop {1 - r / 2:.2f}, share of plain inputs {w / r:.2f}")
+# T2b the share of symbolic trees by Prior.symbolic, against iterating the depth (constants counted in full); valid and falling for every nest >= 0; and a draw of 200,000 trees
+for d in (0., 1., 2., 4., 20.):
+    P = M.Prior(nest=d); L = {o: 2. ** -b for o, b in P.bits.items()}; lf, cc, uu, bb = L["x"] + L["1"], L["sc"] + L["sh"], sum(L[o] for o in M.U), sum(L[o] for o in M.B); m1 = m0 = 0.
+    for _ in range(20000): m0, m1 = lf + cc * m0 + uu * m1 + bb * m1 * m1, lf + cc * m1 + (uu * m1 + bb * m1 * m1) / 2 ** d
+    assert near(P.symbolic(), (m0 - L["x"]) / (1 - L["x"]), 1e-3) and m0 < 1; print(f"   nest = {d:4}: trees sum to {m0:.4f}; default w, stop mean plain {P.plain:.3f}, ends {P.ends:.3f}")
 # T3 w: a true mixture v / p + (1 - v) grammar is the package's prior at w = v + (1 - v) W0
 for p, v in itertools.product((1, 7, 50), (0, .3, .9)):
     w = v + (1 - v) * M.W0; X, T = ("x", 0), ("sin", ("x", 0)); G = lambda e: 2. ** -M.bits([e], p, M.W0); assert near(2. ** -M.bits([X], p, w), v / p + (1 - v) * G(X)) and near(2. ** -M.bits([T], p, w), (1 - v) * G(T))

@@ -14,6 +14,10 @@ if sys.argv[2] == "scores":
     assert max(d) < 1e-9; print(f"scores: {len(d)} equal, largest difference {max(d):.1e}")
 elif sys.argv[2] == "tables":
     for kw in (dict(bits=dict(sin=.5)), dict(bits=dict(sin=-1.)), dict(free=.9), dict(w=1.), dict(stop=0.), dict(bits=dict(tan=9.))): print(" stops:", stop(**kw))
+    for kw in (dict(nest=-1.), dict(w=.3, plain=.5), dict(plain=.5, ends=.5)): print(" stops:", stop(**kw))
+    a, b = model.STD, model.Prior(plain=model.STD.plain, ends=model.STD.ends); assert abs(a.w - b.w) < 1e-12 and abs(a.stop - b.stop) < 1e-12; h = model.Prior(plain=.5, ends=.6); print(f"default: plain {a.plain:.4f}, ends {a.ends:.4f}; plain = .5, ends = .6 needs w {h.w:.4f}, stop {h.stop:.4f}")
+    x, y_ = ("x", 0), ("x", 1); ln, d = lambda e: ("ln", e), model.Prior(nest=3.); n = lambda *T: round(float(model.bits(T, 4, .5, d) - model.bits(T, 4, .5)), 9) / 3
+    for T, k in (((x,), 0), ((ln(x), ("sin", y_)), 0), ((("sin", ln(x)),), 1), ((("sin", ("sc", ln(x))),), 1), ((("sc", ln(x)),), 0), ((("sin", ("sc", x)),), 0), ((("mul", ("mul", x, y_), ("x", 2)),), 1), ((ln(x), ("sin", ln(x))), 1), ((("mul", ln(x), ln(x)),), 2), ((("sq", ("sin", ln(x))),), 2)): assert n(*T) == k, (T, n(*T), k)
     P = dict(w=.3, exp_output=.4, stop=.7, free=.5, rational=.2, bits=dict(sin=9., mul=5., x=3.5)); X = np.random.default_rng(0).uniform(.5, 2, (30, 3)); y = X[:, 0] + 1; m = model.Model(X, y, prior=P); L = model.PRIOR["bits"]; W0 = 2 ** -3.5; oth = log(.7 / (1 - W0)); ln2 = log(2)
     hand = log(.7) + 2 * log(.3) + log(.4) + log(2) + log(.3 / 3) + oth - ln2 * (9 + L["sc"] - np.log2(.5) + 3.5 + np.log2(3)); assert abs(m.lprior(1, (("sin", ("sc", ("x", 1))), ("x", 0))) - hand) < 1e-9
     T = [("x", j) for j in range(3)]; T += [("mul", a, b) for a, b in itertools.combinations_with_replacement(T, 2)] + [(u, a) for u in model.U for a in T + [("1",)]] + [("mul", ("1",), a) for a in T] ; s = sum(np.exp(m.lprior(t, (e,))) for t in (0, 1) for e in T); assert s < .7 * .3; print(f"tables: hand-written score equal; one root, {len(T)} trees: prior {s:.4f} < {.7 * .3:.2f}")

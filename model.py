@@ -25,19 +25,29 @@ COMM, RANK = ("add", "mul"), 1e-5
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); RSUM = 1.061; CF, CR, NST = np.log2(4 / 3), 2 + np.log2(RSUM), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 SHARE, W0 = .5, 2. ** -(LZ + 1)  # prior share of plain inputs among the roots: the default w, and the grammar's own
-PRIOR = dict(w=SHARE, exp_output=1 / 5, stop=1 / 2, free=3 / 4, rational=1 / 4, bits={o: float(LZ + b) for o, b in ({"x": 1, "1": 2, "pointer": 1} | BITS).items()})
+PRIOR = dict(w=SHARE, exp_output=1 / 5, stop=1 / 2, free=3 / 4, rational=1 / 4, nest=0., plain=None, ends=None, bits={o: float(LZ + b) for o, b in ({"x": 1, "1": 2, "pointer": 1} | BITS).items()})
 class Prior:
     """The user's prior, every number of it; an entry left out keeps the default PRIOR.  w: share of plain inputs among the roots; exp_output: share of equations with the exp output; stop: P(K roots) = stop (1 - stop)^K;
     free, rational: shares of the two kinds of constants (a rational also pays rat_bits); bits: FULL code length of every symbol at a node, nothing is added (x and pointer: plus log2 of the number of candidates).
+    nest: extra bits for every operator, or pointer to one, that stands inside another operator of the same root; c * . and c + . are not operators here and are looked through; the exp output does not count.
+    plain, ends: w and stop by what they MEAN after the prior is made to sum to 1 (it loses mass in trees that never end and in pointers): plain = share of plain inputs among the roots, ends = P(no further root). Today's w = .5, stop = .5 are plain = .79, ends = .68; each replaces w or stop.
     Any table that passes the asserts is a valid prior: the sum over all equations is at most 1 (notes/theory.md)."""
     def __init__(s, **kw):
         assert set(kw) <= set(PRIOR) and set(kw.get("bits", {})) <= set(PRIOR["bits"]), f"unknown entry of the prior: {kw}"
-        s.__dict__.update(PRIOR | kw); s.bits = PRIOR["bits"] | kw.get("bits", {}); q = s.w, s.exp_output, s.stop, s.free, s.rational; n = sum(2. ** -b for b in s.bits.values())
+        assert not {"w", "plain"} <= set(kw) and not {"stop", "ends"} <= set(kw), "give w or plain, stop or ends, not both"
+        s.__dict__.update(PRIOR | kw); s.bits = PRIOR["bits"] | kw.get("bits", {}); k = s.symbolic(); assert 0 <= s.nest < INF, f"nest must be at least 0: {s.nest}"
+        if s.plain is not None: assert 0 < s.plain < 1, s.plain; s.w = s.plain * k / (1 - s.plain + s.plain * k)
+        r = s.w + (1 - s.w) * k
+        if s.ends is not None: assert 1 - r < s.ends < 1, f"ends must lie between {1 - r:.3f} and 1 at this w"; s.stop = 1 - (1 - s.ends) / r
+        s.plain, s.ends = s.w / r, 1 - (1 - s.stop) * r; q = s.w, s.exp_output, s.stop, s.free, s.rational; n = sum(2. ** -b for b in s.bits.values())
         assert all(0 < v < 1 for v in q), f"every share must lie strictly between 0 and 1: {q}"
         assert all(0 < b < INF for b in s.bits.values()), f"every code length must be positive and finite: {s.bits}"
         assert n <= 1 + 1e-12, f"the shares 2^-bits of the symbols sum to {n:.6f}, above 1: not a code"
         assert s.free + s.rational <= 1 + 1e-12, f"free + rational = {s.free + s.rational}, above 1"
-        s.key = *q, *sorted(s.bits.items()); s.W0 = 2. ** -s.bits["x"]; s.cf, s.cr, s.root = -np.log2(s.free), np.log2(RSUM) - np.log2(s.rational), -np.log2(1 - s.stop)
+        s.key = *q, s.nest, *sorted(s.bits.items()); s.W0 = 2. ** -s.bits["x"]; s.cf, s.cr, s.root = -np.log2(s.free), np.log2(RSUM) - np.log2(s.rational), -np.log2(1 - s.stop)
+    def symbolic(s):  # what the trees other than plain inputs really sum to, as a share of what they could (no pointers): inside an operator m = leaf + c m + (u m + b m^2) / 2^nest, at the root the same without nest
+        L = {o: 2. ** -b for o, b in s.bits.items()}; leaf = L["x"] + L["1"]; c = (L["sc"] + L["sh"]) * (s.free + s.rational); b = sum(L[o] for o in B); u = sum(L[o] for o in U); f = 2. ** -s.nest
+        h = 1 - c - u * f; m = 2 * leaf / (h + np.sqrt(h * h - 4 * b * f * leaf)); return ((leaf + u * m + b * m * m) / (1 - c) - L["x"]) / (1 - L["x"])
 rat_bits = lambda r: 1 + 2 * np.log2(float(abs(Fraction(r).numerator)) + 1) + 2 * np.log2(float(Fraction(r).denominator))
 kids = lambda e: [c for c in e[1:] if isinstance(c, tuple)]
 free = lambda e: e[0] in ("sc", "sh") and len(e) == 2
@@ -46,13 +56,13 @@ def nth(e): return free(e) + sum(nth(c) for c in kids(e))
 def canon(e): return e if e[0] in ("x", "1") else (e[0], *(sorted(a, key=repr) if e[0] in COMM else a)) if (a := [canon(c) if isinstance(c, tuple) else c for c in e[1:]]) else e
 def bits(trees, p, w, P=None):  # P: the Prior (None: the default); w: share of plain inputs among the roots (W0: the bare prices). Description length of the DAG under the Kraft-normalised code (+LZ per symbol); a constant-free subgraph seen before costs a pointer
     seen = set(); P = P or STD; L, W0 = P.bits, P.W0
-    def b(e):
+    def b(e, inside=False):  # inside: below an operator
         if e[0] in ("x", "1"): return L["x"] + np.log2(p) if e[0] == "x" else L["1"]
-        if e in seen: return L["pointer"] + np.log2(len(seen))
+        if e in seen: return L["pointer"] + np.log2(len(seen)) + P.nest * inside
         if not nth(e): seen.add(e)
-        return L[e[0]] + (0 if e[0] not in ("sc", "sh") else P.cf if len(e) == 2 else P.cr + rat_bits(e[2])) + sum(b(c) for c in kids(e))
+        c = e[0] in ("sc", "sh")
+        return L[e[0]] + (P.nest * inside if not c else P.cf if len(e) == 2 else P.cr + rat_bits(e[2])) + sum(b(k, inside or not c) for k in kids(e))
     return sum(b(e) + (np.log2(W0 / w) if e[0] == "x" else np.log2((1 - W0) / (1 - w))) for e in trees)
-STD = Prior()
 def ev(e, X, th):  # th: iterator over the free constants, depth first, a node's own constant before its child's
     o = e[0]
     if o in ("x", "1"): return X[:, e[1]] if o == "x" else np.ones(len(X))
@@ -110,13 +120,14 @@ def variants(e, X, ctx=None, cap=16, memo=None):
             out += [(c * v, (c, *th)) if o == "sc" else (c + v, (c, *th)) for c in cs if o == "sc" or lo + c > 0]
     out = [(v, th) for v, th in out if np.abs(v).max() < 1e12]  # (nan compares False)
     memo[e, ctx] = out if len(out) <= cap else [out[i] for i in sorted(np.random.default_rng(len(out)).choice(len(out), cap, replace=False))]; return memo[e, ctx]
+STD = Prior()
 class State:
     def __init__(s, top, trees, lev, lpr, v): s.top, s.trees, s.lev, s.lpr, s.v, s.lp = top, trees, lev, lpr, v, lev + lpr
     def items(s):  # [(tree, its fitted constants)]
         i = np.cumsum([1 + len(s.trees)] + [nth(e) for e in s.trees]); return [(e, tuple(s.v[i[k]:i[k + 1]])) for k, e in enumerate(s.trees)]
 class Model:
     def __init__(s, X, y, noise="normal", w=SHARE, prior={}):
-        s.P = Prior(**{"w": w} | prior); s.X, s.y, s.noise, s.w, s.th0 = X, np.asarray(y, float), noise, s.P.w, {}; s.N, s.p = N, p = X.shape
+        assert w == SHARE or not {"w", "plain"} & set(prior), "w is given twice"; s.P = Prior(**(prior if {"w", "plain"} & set(prior) else {"w": w} | prior)); s.X, s.y, s.noise, s.w, s.th0 = X, np.asarray(y, float), noise, s.P.w, {}; s.N, s.p = N, p = X.shape
         assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
