@@ -29,11 +29,11 @@ for f in F:
     def rule(name, new, D=C):
         i = int(np.argmax(new)); d = D[i][:2] != C[i0][:2]; ch[name] += d
         if d: ex[name].append((s, round(float(new[i] - new[[q[:2] for q in D].index(C[i0][:2])]), 2) if C[i0][:2] in [q[:2] for q in D] else None))
-    assert abs(m.lprior(*C[i0][:2]) - C[i0][3]) < 1e-9; near = np.flatnonzero(lp > lp[i0] - 12)
-    rule("c! deleted", lp + [sum(lgamma(q[1].count(e) + 1) for e in set(q[1])) for q in C]); rule("pointer: finished parts", lp + [LN2 * (bits(q[1], p, False) - bits(q[1], p, True)) for q in C]); rule("sum over the orders", lp + [orders(q[1], p) for q in C])
+    rep = lambda T: sum(lgamma(T.count(e) + 1) for e in set(T)); assert abs(m.lprior(*C[i0][:2]) - rep(C[i0][1]) - C[i0][3]) < 1e-9; near = np.flatnonzero(lp > lp[i0] - 12)
+    rule("c! deleted", lp + [rep(q[1]) for q in C]); rule("pointer: finished parts", lp + [LN2 * (bits(q[1], p, False) - bits(q[1], p, True)) for q in C]); rule("sum over the orders", lp + [orders(q[1], p) for q in C])
     rule("limit 1e12 at the end too", np.where([width(m, q) >= 1e12 for q in C], -np.inf, lp)); N = C + [(*q, True) for q in r["nolimit"] if np.isfinite(q[2])]; N = N[:len(C)] + [q for q in N[len(C):] if all(M.finite(e, X.min(0), X.max(0), iter(th)) for e, th in M.State(*q[:5]).items())]; rule("no limit at the start", np.array([q[2] + q[3] for q in N]), N); big["graphs stopped by the start limit"] += r["dead"]; big["sets with such graphs"] += r["dead"] > 0
     al = np.array([q[2] + q[3] for q in A]); rule("no condition of finiteness on the box", al, A); b = lp.copy(); b[near] += [np.logaddexp(0, no_icept(m, C[i])) - LN2 for i in near]; b[np.setdiff1d(np.arange(len(C)), near)] = -np.inf; rule("intercept in the score, 1 : 1", b)
-    for d in (1., 2., 4.): Pd = M.Prior(nest=d); rule(f"nest = {d:.0f}", np.array([q[2] + q[3] - LN2 * (M.bits(q[1], p, .5, Pd) - M.bits(q[1], p, .5)) for q in C]))
+    for d in (1., 2., 4., 12.): Pd = M.Prior(nest=d); rule(f"nest = {d:.0f}", np.array([q[2] + q[3] - LN2 * (M.bits(q[1], p, .5, Pd) - M.bits(q[1], p, .5)) for q in C]))
     if w != "poisson":  # the prior on g: rss / tss is read back from the score
         N_, nd = m.N, np.array([len(q[1]) + sum(map(M.nth, q[1])) for q in C]); e = np.expm1(((N_ - 1 - nd) * np.log1p(N_) - 2 * (np.array([q[2] for q in C]) - m.c0)) / (N_ - 1)) / N_
         rule("prior on g (hyper-g/n)", np.array([m.c0 + (M.hyper(N_, N_ - 1, d, min(max(a, 1e-15), 1.))[2] if d else 0.) + q[3] for a, d, q in zip(e, nd, C)]))

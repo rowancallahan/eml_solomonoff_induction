@@ -1,7 +1,7 @@
 """ONE model: posterior over EML graphs  p(G | y, noise) ~ p(G) p(y | G, noise).
   G = (top, S):  mu = a + sum_{k in S} b_k root_k   (top = 0)   or   mu = exp(a + sum b_k root_k) = eml(., 1)   (top = 1)
   root = tree over x_j with node types U, B (proven EML subgraphs), sc = c * ., sh = c + .  (c: a free real or a rational). S is a SET of canonical trees (commutative arguments sorted; one with free constants may repeat).
-PRIOR  p(G) = P(top) P(K) K! prod_k P(root_k), over K! per repeated tree
+PRIOR  p(G) = P(top) P(K) K! prod_k P(root_k).  K! also when trees repeat: the orders of c equal trees are fewer by c!, but their constants have c! equal optima, of which the evidence counts one (notes/theory.md)
   All numbers below are the defaults of ONE table, PRIOR; the user changes any of them with prior = dict(...), checked by class Prior. Why this is a prior, and what is choice or approximation: notes/theory.md.
   1 top: 4/5 linear output, 1/5 exp output.
   2 K = number of roots: 2^-(K + 1).
@@ -167,7 +167,7 @@ class Model:
         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
-        K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) + log(s.P.stop) + log(s.P.exp_output if top else 1 - s.P.exp_output) - LN2 * (K * s.P.root + bits(trees, s.p, s.w, s.P))
+        K = len(trees); return lgamma(K + 1) + log(s.P.stop) + log(s.P.exp_output if top else 1 - s.P.exp_output) - LN2 * (K * s.P.root + bits(trees, s.p, s.w, s.P))
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
             V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]

@@ -13,11 +13,12 @@ if sys.argv[1] == "rows":
     for s in SEEDS:
         R = pickle.load(open(f"{sys.argv[2]}/{s}.pkl", "rb")); w = max(R, key=lambda n: R[n]["logZ"]); top, T, _, _, v = R[w]["st"]; out.append(dict(seed=s, arm="base", secs=sum(r["secs"] for r in R.values()), status="ok", expr=text(top, T, v), trees=repr((top, T)), big=[]))
     for f in sorted(glob.glob(sys.argv[3] + "/*.json")): r = json.load(open(f)); T = eval(r["trees"], dict(Fraction=Fraction)); out.append(dict(seed=r["seed"], arm=r["arm"], secs=r["secs"], status="ok", expr=text(r["top"], T, r["v"]), trees=repr((r["top"], T)), big=r["big"]))
-    n = collections.Counter(r["arm"] for r in out); assert set(n.values()) == {112} and len(n) == 11, n; open(sys.argv[4], "w").write("".join(json.dumps(r) + "\n" for r in out)); print(dict(n))
+    n = collections.Counter(r["arm"] for r in out); assert set(n.values()) == {112} and n["base"] == 112, n; open(sys.argv[4], "w").write("".join(json.dumps(r) + "\n" for r in out)); print(dict(n))
 else:
     E = {(r["arm"], r["seed"]): r for r in map(json.loads, open(sys.argv[2]))}; Q = {(q["arm"], q["seed"]): q for f in sys.argv[3:] for q in map(json.loads, open(f))}; assert set(E) == set(Q), (len(E), len(Q))
     m = lambda a, k: np.array([Q[a, s][k] for s in SEEDS], float); b, r0 = m("base", "mse_in"), m("base", "right"); print("| arm | other equation | right terms (base %d) | lost : gained | median ratio of errors | mean capped error minus base (base %.4f) | error more than .05 worse : better | longest fit, s |\n|" % (r0.sum(), b.mean()) + "---|" * 8)
-    for a in ("start", "all", "plus1", "minus1", "w3", "w7", "nest1", "nest2", "nest4", "hyper"):
+    for a in ("start", "all", "plus1", "minus1", "w3", "w7", "nest1", "nest2", "nest4", "nest12", "hyper"):
+        if (a, SEEDS[0]) not in E: continue
         e, r = m(a, "mse_in"), m(a, "right"); d = e - b; print(f"| {a} | {sum(E[a, s]['trees'] != E['base', s]['trees'] for s in SEEDS)} | {r.sum():.0f} | {(r < r0).sum()} : {(r > r0).sum()} | {np.median((e + 1e-12) / (b + 1e-12)):.4f} | {d.mean():+.4f} | {(d > .05).sum()} : {(d < -.05).sum()} | {max(E[a, s]['secs'] for s in SEEDS):.0f} |")
-        if a in ("start", "all", "nest1", "nest2", "nest4", "hyper"): print("   mark:", "MET" if r.sum() >= r0.sum() - 2 and np.median((e + 1e-12) / (b + 1e-12)) <= 1.02 and d.mean() <= .01 else "FAILED")
-    print("changed answers with a column above 1e6 (arm, set, largest column, error, base error, equation):"); [print("  ", a, s, f"{max(E[a, s]['big']):.1e} {Q[a, s]['mse_in']:.3f} {Q['base', s]['mse_in']:.3f}", E[a, s]["expr"][:300]) for a in ("start", "all") for s in SEEDS if E[a, s]["trees"] != E["base", s]["trees"] and max(E[a, s]["big"], default=0) > 1e6]
+        if a in ("start", "all", "nest1", "nest2", "nest4", "nest12", "hyper"): print("   mark:", "MET" if r.sum() >= r0.sum() - 2 and np.median((e + 1e-12) / (b + 1e-12)) <= 1.02 and d.mean() <= .01 else "FAILED")
+    print("changed answers with a column above 1e6 (arm, set, largest column, error, base error, equation):"); [print("  ", a, s, f"{max(E[a, s]['big']):.1e} {Q[a, s]['mse_in']:.3f} {Q['base', s]['mse_in']:.3f}", E[a, s]["expr"][:300]) for a in ("start", "all") for s in SEEDS if (a, s) in E and E[a, s]["trees"] != E["base", s]["trees"] and max(E[a, s]["big"], default=0) > 1e6]

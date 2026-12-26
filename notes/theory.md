@@ -1,5 +1,7 @@
 # The theory behind the method (part A)
 
+**In short.** One network of exp(x) - ln(y) nodes; a dictionary of named pieces, each with a price chosen by us; prior = 2^-(length); numbers integrated out. The posterior is exact in principle. We compute it on the equations we find: the best possible answer on that set (theorem), an approximation of the whole with two measurable errors, missing equations and approximate evidence. The last section lists every term of the code with its place in the theory.
+
 Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Numbers: `python check_theory.py` (8 s), or counted on the 1,291 reported equations of the stored grid (without the suite `real`).
 
 ## One network, one prior
@@ -17,6 +19,17 @@ Numbers, sine, products, terms and coefficients are not further ingredients. The
 | **equal functions** | networks that compute the same function are one hypothesis | **[T]** they have the same evidence, so the posterior of the function is the sum over all of them. **[A]** today: the shortest one only, a lower bound |
 
 eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/x 8/6, product 8/8, ratio 8/6, sum 13/8, square 8/8, cube 16/16, root 25/15 (value, nodes and depth checked in check_theory.py), sin 183/42, cos 142/48 (sizes from the Lean table). Shorter networks may exist.
+
+**The dictionary is the prior knowledge.** A symbol of physics (sine, root, product) is a pattern that people found important enough to name. Giving it one word says: expect it more often. In Solomonoff's terms this is the choice of the reference language.
+- **[T] Invariance.** With another dictionary the length of an equation changes by at most a fixed amount per word used (the length of that word written in the other language). So with growing N, where the evidence grows like N, the choice is overruled for equations that fit differently. For equations that fit equally well, and for small N, it is not: the bound is hundreds of bits for sine, and there the prices decide.
+- **Do our prices look like published formulas?** The Bayesian machine scientist (Guimera et al., Science Advances 6, 2020, eaav6971) fitted one cost per operator to 4,080 expressions from Wikipedia. Values as stored in the package autora-theorist-bms 1.0.6 ("Guimera2020"), nats turned into bits; the paper's own table was not read. They are costs in a maximum-entropy model, not frequencies, and the level depends on how their trees are counted, so only the ORDER can be compared. Nothing was refitted.
+
+| | square | negative | ln | root | exp | * | cos | + | / | sin | cube |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| published formulas (BMS), bits | 4.8 | 4.8 | 6.8 | 6.9 | 6.9 | 7.2 | 7.9 | 8.4 | 8.5 | 8.6 | 8.6 |
+| ours, bits | 4.6 | 6.1 | 4.1 | 5.1 | 4.1 | 4.1 | 5.6 | 4.1 | 4.6 | 5.6 | 6.1 |
+
+  Rank correlation 0.22; without "negative" (we make it dear because the sign of b_k already covers it) 0.51. So the order agrees only in part: square is cheap and cube and sine are dear in both, but we make +, * and / much cheaper than they do. In our model a sum of terms and the powers in it are mostly built by the top, so + inside a term is not the same event as + in their trees.
 
 **What this does not give.** The price of a name does NOT follow from its network. We tried: with every macro priced by its true eml size, 111 instead of 211 of 240 classic laws were found (grammar-ablation notes; sine then costs hundreds of bits). So the prices are choices about which parts of the network we expect to meet, and they belong in the user's table. Seen this way, `bits` is the price of a collapsed piece and `nest` the price of every piece that is not at the top of its term, i.e. of depth in the collapsed network.
 **Same as today:** all scores and answers. This section only says what they are.
@@ -39,7 +52,7 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 ## Rules that do not follow from the theory
 | rule | status | proposal | effect |
 |---|---|---|---|
-| repeated trees: division by c! | **error [T]**: the c! equal modes of the constants cancel it | delete the term | + ln c!; 0 of 1,291 equations |
+| repeated trees: division by c! | **was an error [T]**: the c! equal modes of the constants cancel it | **repaired** | + ln c!; 0 of 1,291 equations |
 | start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | not measured; expected rare |
 | a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations |
 | K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts |
@@ -62,12 +75,38 @@ One table in model.py (`PRIOR`, class `Prior`); pass only what you change, the r
 
 Making one symbol cheaper therefore means making others dearer. Not covered: `linear_only` has its own prior and ignores the table.
 
+## Fast = exact + two errors
+Our method approximates the exact posterior on a stated space (all equations of the language up to a stated length). It makes two errors and no others:
+(a) it scores only a set S; the rest has probability m (the missing mass);
+(b) its evidence is off by at most e nats on S: |log L^(G) - log L(G)| <= e (Laplace, missed optima; e = 0 for linear terms).
+Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
+- **[T]** (1 - m) exp(-2e) s(G) <= P(G) <= (1 - m) exp(2e) s(G) for every G in S.
+  Proof: P(G) = p(G) L(G) / Z and sum_S p L = (1 - m) Z, so P(G) / s(G) = (1 - m) * [L(G) / L^(G)] * [sum_S p L^ / sum_S p L]; each bracket lies between exp(-e) and exp(e).
+- **[T]** Odds between two equations of S are off by at most a factor exp(2e).
+- **[T] When the reported equation is certainly the best of the whole space:** its lead over the second of S is more than 2e nats, and (1 - m) exp(-2e) s > m. (No equation outside S has more than m.)
+- e and m are known only where a reference is computed. In general we can say: true probability <= exp(2e) times the stated share, and not how much less.
+- Known so far on toy cases, from two samplers that failed their own precision marks (notes/final_stage.md on branch synthesis): best equation unchanged, stated shares up to 2.7 times too high.
+
+**The reference (part B, new aim).** Exact on a finite space, any run time, small problems: every equation enumerated, every integral by quadrature or importance sampling with its error stated; then a sampler with the convergence proof below on a larger space. Where today's score has no proper model, the reference uses the smallest addition:
+- exp output: m = exp(a) has the flat prior that the intercept has in the linear case, the coefficients the g-prior of the model linearised at b = 0 (sd ~ sigma / m). No new number. For calibration m is drawn from 0 to 200 sigma.
+- free constants: a Cauchy density of scale 5, in units of the range (c * t) or size (c + t) of what they act on. One new number [C].
+
 ## Plan and marks (fixed now, nothing run)
 1. Table and asserts, no other change. Mark: the scores of 300 stored graphs equal to 1e-9; 12 full fits without a time limit give the same equation and constants; 5 invalid tables stop.
-2. The three repairs in a shorter model.py. Arms on the same 112 sets (every fifth seed of each block): the start limit deleted alone; all three together. Mark, against today's version, same host, 120 s: right terms at most 2 sets fewer; median ratio of squared errors at most 1.02; mean of the squared errors capped at 1 at most .01 worse, paired. Every changed answer with a column above 1e6 is listed with its error; more spikes or worse large misses: the limit stays, or moves to the END constants as a stated part of the prior. If a mark fails, only step 1 stays and the repairs are listed as known deviations.
+2. Optional changes; the default is to keep what we do. Arms on the same 112 sets (every fifth seed of each block): the start limit deleted alone; start limit and pointer together (the c! repair is in every arm but the base, which is final-v3-fix). Mark, against today's version, same host, 120 s: right terms at most 2 sets fewer; median ratio of squared errors at most 1.02; mean of the squared errors capped at 1 at most .01 worse, paired. Every changed answer with a column above 1e6 is listed with its error; more spikes or worse large misses: the limit stays, or moves to the END constants as a stated part of the prior. If a mark fails, only step 1 stays and the repairs are listed as known deviations.
 3. Sensitivity, no mark: operator prices +1 and -1 bit, w = .3 and .7, same sets. Since the symbols already sum to 1, -1 bit alone is not a valid code; both changes are renormalised, which leaves operators .37 dearer and inputs .63 cheaper (+1), or operators .22 cheaper and inputs .78 dearer (-1).
 
-4. Nesting, a proposal of the owner: nest = 0, 1, 2, 4 on the same 112 sets with the marks of step 2, and on open nested laws, which must pay for it; first the stored equations ranked again. Expected effect, by the prices (10 inputs, 200 rows): sin x1 + ln x1 costs 33.9 bits, sin(ln x1) 21.8, so a second term is 12 bits dearer than one nesting; nest = 4 narrows the gap, it does not turn it round. Adoption would need a new sealed test.
+4. Nesting, a proposal of the owner ("k separate terms before one term that nests the same k pieces"): nest = 0, 2, 12 (then 1, 4) on the same 112 sets with the marks of step 2, and on open nested laws, which must pay for it: every third of the 360 laws 850000-850359, and the classic formulas (seed 0, both noise levels). Adoption would need a new sealed test. The smallest nest (bits) at which the separate form is the cheaper one:
+
+| separate v nested | 10 inputs, 200 rows | 10 inputs, 2000 rows | 100 inputs, 200 rows | 100 inputs, 2000 rows |
+|---|---|---|---|---|
+| x1 + x2 + x3 v x1 * x2 * x3 | 0.0 | 0.0 | 0.0 | 0.0 |
+| sin x1 + ln x1 v sin(ln x1) | 11.1 | 12.7 | 14.4 | 16.1 |
+| sin x1 + ln x2 v sin x1 * ln x2 | 0.3 | 1.1 | 0.3 | 1.1 |
+| sin x1 + ln x2 + exp x3 v their product | 0.1 | 0.9 | 0.1 | 0.9 |
+| x1 x2 + x3 v x1 x2 x3 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+   So today (nest = 0) plain inputs already come first, products of symbolic pieces are close, and nest = 2 puts the separate form first in every pair but one. The exception is a composition of one input, sin(ln x1): it names the input once, the separate form twice, and it saves a coefficient. That takes 11 to 16 bits; nest = 12 does it with 10 inputs and 200 rows only.
 5. Prior on g: arm hyper, same sets, marks of step 2.
 
 ## What the output says (post.py; search, score and equation unchanged)
@@ -96,3 +135,45 @@ Making one symbol cheaper therefore means making others dearer. Not covered: `li
 4. **Certificate per answer (certificate.py).** No single addition, deletion or swap over the inputs, all u(x_j), all x_i x_j and x_i / x_j raises the exact score. [T] for linear output without free constants (prices without pointers); otherwise the 40 best neighbours are scored exactly, which can find a gain but not exclude one. It says "local optimum", not "best".
 5. **Two-sided bound on simulated data.** If the truth is drawn from the prior, it is an exact draw from the posterior of its own data. Annealed chains from the prior give log Z a lower bound on average, the same chains run backwards from the truth an upper one; the gap bounds the error of the sampler (Grosse, Ghahramani, Adams, arXiv 1511.02543; KL version: Grosse, Ancha, Roy 2016; abstracts read). It needs only reversible moves, so it fits our discrete space. It needs a model one can draw from: linear output without free constants qualifies (the evidence depends only on quantities that no longer contain the intercept and sigma). Free constants and exp output do not, until they have proper priors. Use: a mark of part B.
 6. **Growing N, linear terms [T].** Fixed finite list of equations, normal noise, one true and smallest equation in it, Z'Z / N -> a positive definite matrix for all terms together. Log odds of the true equation against another one: = (extra terms / 2) log(1 + N) + (N - 1) / 2 * log((1 + N rss' / tss) / (1 + N rss / tss)). If the other lacks a true term, rss' / rss stays above 1 and the odds grow like exp(c N). If it only adds terms, the second part stays bounded in probability and the odds grow like N^(extra / 2). So the posterior probability of the truth goes to 1. Slow for extra terms: about 5 nats per term at N = 50,000 in the check. (Fernandez, Ley, Steel 2001 treat general g; text not opened, conditions not compared.) Nothing is claimed for free constants, exp output, or p growing with N. That the SEARCH finds the truth is not part of the theorem.
+
+## Theory and code, item by item
+Written and checked by theory_table.py: every term of the score is in the first table, every item of the theory in the second, and nothing is left over.
+<!-- table: theory_table.py -->
+| code | theory | status |
+|---|---|---|
+| model.py:170 `lgamma(K + 1)` | the K! orders of a sum are one equation; with equal trees the c! optima of their constants make up for the missing orders | T; A for the sorted order (pointer prices) |
+| model.py:170 `log(s.P.stop)` | P(no further root), once per equation | C |
+| model.py:170 `K * s.P.root` | P(a further root), once per root | C |
+| model.py:170 `log(s.P.exp_output if top else 1 - s.P.exp_output)` | is the top node eml(., 1)? | C |
+| model.py:170 `bits(trees, s.p, s.w, s.P)` | code length of the roots, below | T: a sum over roots |
+| model.py:170 `- LN2 *` | bits to natural logs | T |
+| model.py:61 `L["x"] + np.log2(p) if e[0] == "x"` | input: one word, then which of the p | C, T (uniform) |
+| model.py:61 `L["1"]` | the constant 1 | C |
+| model.py:62 `L["pointer"] + np.log2(len(seen))` | a part written before: one word, then which one | C; counts unfinished parts too: still sums to <= 1 (T) |
+| model.py:62 `P.nest * inside` | price of a piece below the top of its term (default 0) | C |
+| model.py:65 `L[e[0]]` | a word of the dictionary: a collapsed eml network | C (price), T (it is one) |
+| model.py:65 `P.cf if len(e) == 2` | constant: free | C |
+| model.py:65 `P.cr + rat_bits(e[2])` | constant: a fraction, cheap ones shorter | C, T (sums to <= 1) |
+| model.py:65 `sum(b(k, inside or not c) for k in kids(e))` | code of a tree = its node, then its parts | T (prefix code) |
+| model.py:66 `np.log2(W0 / w) if e[0] == "x" else np.log2((1 - W0) / (1 - w))` | root: plain input with share w, or the grammar | C (w), T (a mixture of two codes) |
+| model.py:149 `s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)` | evidence: intercept, coefficients (g = N) and sigma integrated out | T for linear terms; A for free constants and exp output |
+| model.py:147 `s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)` | Poisson evidence | A (BIC) |
+| model.py:148 `s.c0 + hyper(s.N, s.N - 1, d, max(rss / s.zz, 1e-15))[2] if d else s.c0` | the same with a prior on g (not the default) | C (prior), T (integral) |
+| model.py:153 `not (np.isfinite(D).all() and np.abs(D).max() < 1e12)` | columns above 1e12 at the start are refused | C, numerical; not in the theory |
+| model.py:168 `sv[-1] > RANK * sv[0]` | two ways to write one function: refused | C, numerical stand-in for T (equal functions) |
+| model.py:179 `for d in range(NST if any(map(nth, trees)) else 1):` | best of 4 fixed starts for free constants | A: a missed optimum lowers the evidence |
+
+| theory | code | how |
+|---|---|---|
+| network of eml nodes | model.U, model.B | each name evaluated as an eml network: check_theory.py T9 |
+| prior sums to at most 1 | Prior.__init__ | asserts on the table; check_theory.py T1, T2 |
+| dictionary and prices | PRIOR | the user's table |
+| posterior shares on the scored set S | post.shares | exp(lp) / sum |
+| lower bound log sum_S p(y, G) | bench_unified.fit1 | logZ |
+| reported equation = shortest total description | bench_unified.fit1 | max lp, then rounding of constants on the same score, then the intercept test (C, outside the score) |
+| equal functions: the shortest form | infer.Model.state | one tree per class a + b t (A) |
+| finite on the box: part of the prior | infer.Model.finite | applied to S after the search (T: same as renormalising the prior; A: at fitted constants) |
+| choice of S | infer.fast | peel, chains, polish: no effect on validity (T) |
+| credible intervals | post.given | T for linear terms, else A |
+| noise family with the larger sum | bench_unified.fit | C |
+<!-- end -->

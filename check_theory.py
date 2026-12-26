@@ -68,3 +68,8 @@ for o, s in E_.items():
     for x_, y_ in ((.7, 1.3), (2.2, .4)): v, n_, d_ = net(F(s), x_, y_); w_ = M.U[o](x_) if o in M.U else M.B[o](x_, y_); assert abs(v - w_) < 1e-9, (o, v, w_)
     print(f"{o} {n_}/{d_}", end=", ")
 print("sin 183/42, cos 142/48 (sizes from the Lean table, not run here)")
+# E fast = exact + two errors: shares on a subset with evidence off by up to e, against the exact posterior; the bound and the certificate of the best equation
+for t in range(3000):
+    n_ = rng.integers(3, 12); L_ = rng.normal(0, 3, n_); P_ = np.exp(L_ - logsumexp(L_)); k_ = rng.integers(2, n_); e_ = rng.choice([0., .1, 1.]); i_ = rng.permutation(n_)[:k_]; h_ = L_[i_] + rng.uniform(-e_, e_, k_); s_ = np.exp(h_ - logsumexp(h_)); mm = 1 - P_[i_].sum(); lo, hi = (1 - mm) * np.exp(-2 * e_) * s_, (1 - mm) * np.exp(2 * e_) * s_
+    assert (lo <= P_[i_] + 1e-12).all() and (P_[i_] <= hi + 1e-12).all(); b_ = int(np.argmax(s_)); g_ = np.sort(h_)[-1] - np.sort(h_)[-2]; assert not (g_ > 2 * e_ and lo[b_] > mm) or i_[b_] == np.argmax(P_)
+print("E shares within exp(+-2e) (1 - m), and the best equation when the certificate holds: 3,000 random cases")
