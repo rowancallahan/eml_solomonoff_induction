@@ -23,7 +23,7 @@ p(y | G) is the evidence: the probability of the data with coefficients and nois
     p(G) = 2^-(K+1)  *  K!  *  product of 2^-L(t)  *  (4/5 for a plain sum, 1/5 for exp of it)
     L(t) = 1 + log2 p for a plain input, else .8 + the prices of its words.
 
-All p(G) together sum to at most 1.
+All p(G) together sum to at most 1 (proved for equations without repeated parts).
 
 **What is reported:** the most probable equation, that is the shortest description of equation and data together. **What is predicted:** its value.
 
@@ -42,7 +42,7 @@ All p(G) together sum to at most 1.
 P0(T) = 2^-L0(T), L0 = n + (n + 1)(1 + log2(p + 1)) for a network with n nodes; it has n + 1 ends.
 **[T] The total is exactly 1.** Let m be the total of all finite networks. The first place is an end with 1/2 or a node with two networks below, so m = 1/2 + m^2/2, and m = 1 is the only solution. (Check 0: networks of up to n nodes hold 1 - 1 / sqrt(pi n) for large n.)
 This branching is exactly critical: with any more nodes than ends some networks would never end. That matters in step 1.
-Networks are evaluated in complex numbers with the principal logarithm: ln, product and sine pass through them. A word agrees with its network except at isolated points of its arguments (proofs in lean/).
+Networks are evaluated in complex numbers with the principal logarithm: ln, difference, product and sine pass through them. The program computes in real numbers: a word gives the right value, but a network written in bare eml nodes is refused where a logarithm inside it meets a negative number (x1 - x2 in bare eml at (-2, 1): complex -3, program: no value). A word agrees with its network except at isolated points of its arguments (proofs in lean/).
 
 ## 1. Names
 A word is a network with holes for its arguments. An equation written with words is a **spelling** d; writing every word out gives a pure network T = <d>. In the new prior every place holds an end, a node or a word, with share 2^-price:
@@ -85,13 +85,29 @@ The table (check 1), 3 / 100 inputs. The reward is our belief in numbers:
 **Every price, exactly:** fee 2.1151 + 1 for eml, for an input (and log2 p) and for a part met before; + 2 for the number 1, +, product, exp, ln, "c *" and "c +"; + 2.5 for -, ratio, square; + 3 for 1/x, root; + 3.5 for sine, cosine; + 4 for cube, negative. A free number: .4150 more. A fraction: 2.0854 + 1 + 2 log2(|numerator| + 1) + 2 log2(denominator) more. This is the whole dictionary.
 
 These are the networks we know, not the shortest ones: the rewards are upper limits. **The prices do not follow from depth.** With true eml sizes as prices 111 instead of 211 of 240 classic laws were found (notes/theory.md). The rewards ARE the knowledge that is added.
-- **Parts met before.** A part that starts with a word or eml, holds no free number and was already written costs 3.12 + log2(number of different such parts so far), always, also when writing it again were shorter. The terms are read in a fixed order (sorted as text in the program's notation); this moves such a price a little. This is one more kind of spelling: it writes out to a copy, so P1 stays valid. (Parts begun but not finished are counted too; the shares still sum to at most 1.)
+- **Parts met before.** A part that starts with a word or eml, holds no free number and was already written costs 3.12 + log2(number of different such parts so far; inputs and the number 1 are not such parts), always, also when writing it again were shorter. The terms are read in a fixed order (sorted as text in the program's notation); this moves such a price a little. This is one more kind of spelling: it writes out to a copy, so P1 stays valid. (Parts begun but not finished are counted too; the shares still sum to at most 1.)
 - **`nest`**: a further charge for a word inside a word, so "rather separate than nested". A negative reward; valid for every nest >= 0. Today 0.
+
+**The networks behind the words**, so that the table can be rebuilt. Reverse Polish: E takes the two entries before it, eml(left, right); a, b = arguments; <word: ..> = that word's network with its arguments filled in. Each value was checked at three points.
+
+    exp      a1E
+    ln       11aE1EE
+    a - b    11aE1EEb1EE
+    -a       111a1EEE1EE11E1EE
+    a b      1111bEE1EEaE1EE1E
+    a / b    111bEE1EE1aE1EE1E
+    1/a      111aEE1EE11E1EE1E
+    a + b    <a - (-b)>
+    a^2      <a a>;  a^3 = <a (a^2)>
+    -1       11111EEE1EE11E1EE;  2 = <1 - (-1)>
+    root     <exp: <ln a / 2>>
+    i        <negative: <exp: <ln(-1) / 2>>>  (or -i, by the side of the cut; sine and cosine are the same)
+    e        <exp: <a i>>, a helper;  sine = <(e - 1/e) / (2 i)>, cosine = <(e + 1/e) / 2>
 
 ## 2. Numbers
 A part without inputs is a number: an eml number. The list of these is countable.
 - **[T] Every fraction is an eml number:** 1, -1, sum, product and ratio are networks. A fraction c in c * t or c + t is therefore an ordinary word, price as above. That is step 1 again.
-- **[T] A free number is a limit, not a reward.** Give the fractions with denominator n weights proportional to a continuous density f. As n grows, the evidence averaged over them tends to the integral of p(y | c) f(c), if f is a proper density and the evidence is bounded and continuous in c but for a set of measure 0. (These weights tend to f in distribution; check 2.) But no finite reward does it: f gives every single number probability 0, the start gives each eml number more than 0.
+- **[T] A free number is a limit, not a reward.** Give the fractions with denominator n weights proportional to a continuous density f that lies below some integrable function falling in |c|. As n grows, the evidence averaged over them tends to the integral of p(y | c) f(c), if the evidence is bounded and continuous in c but for a set of measure 0. (Under the condition on f the sums of f(i/n)/n tend to its integral, so the weights tend to f in distribution; check 2. Without it this fails: a density with ever narrower spikes at the integers is a counterexample.) But no finite reward does it: f gives every single number probability 0, the start gives each eml number more than 0.
 - So this step changes the space: values are added as new ends. Price of a free number: 4.12 + .42 for "c *" or "c +", and then its density. The networks made of 1 and eml alone stay possible; none is removed.
 - Which density: see "What the path does not reach". Coefficients have a proper one, numbers inside a term do not.
 
@@ -111,8 +127,8 @@ With steps 1 and 2 alone a + b_1 t_1 + .. + b_K t_K is a tree of "+" and "c *". 
 
 ## 4. The same function
 Networks that compute the same function have the same evidence, so the probability of a function is the sum over all its networks **[T]**.
-- The K! orders of a sum are counted: the factor K!. **[T]** With different terms, K! * product <= (sum of 2^-L)^K, so the total stays at most 1. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
-- All other equal forms: only the shortest is kept **[A]**, a lower bound.
+- The K! orders of a sum are counted: the factor K!. **[T]** With different terms and no part shared between them, K! * product is the sum over the orders, at most (sum of 2^-L)^K, so the total stays at most 1. **Not proved with shared parts:** the price then depends on the order, the program takes K! times that of the sorted order, up to 1.5 times the true sum in the cases tried. On a finite set of scored equations this changes shares, not the validity of dividing by the sum. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
+- All other equal forms: only the shortest is kept **[A]**, a lower bound. Forms with free numbers are not compared: sin(c + x) and cos(c + x) both count.
 - **Not merged, though it is the same function:** "no term" and "exp of no term" are both a constant, with prior 4/5 : 1/5, and both are scored. This makes "nothing here" up to 5/4 times as probable as one form of it.
 
 ## The end is the program
@@ -175,7 +191,7 @@ Known faults with examples: notes/theory.md, "Known faults of the current versio
 | fraction in c * t, c + t | step 1, an eml number with a name | exact |
 | free number in c * t, c + t: .42 bits + about 1/2 ln N | step 2 | price exact; density **missing** (3 above) |
 | K + 1 bits; w = 1/2; exp 1/5 | step 3 | exact as prior; the odds plain : exp also hold the convention on a (2 above) |
-| K! | step 4, the orders | exact for different terms; with pointers the price of the sorted order stands for all |
+| K! | step 4, the orders | exact for different terms without shared parts; else approximated by the sorted order, no proof that the total stays at most 1 |
 | one tree per function | step 4 | approximated: the shortest form in the library of the current search stage; a longer one can stay (ln(sqrt x) for ln x, 3.5 nats) |
 | "no term" scored twice, plain and exp | step 4 | **fault**: one function counted twice (17% of the found probability in reference case 1) |
 | evidence, no inner number, normal noise on y (or on ln y with exp on top) | the rule, numbers averaged out | exact, given 1 and 2 above |
@@ -196,7 +212,7 @@ Only step 3 changes. Today two shares at the top are fixed at 1/2: "one more ter
 
 - 100 inputs, bits for 1, 2, 3, 100 plain terms: 10.2, 17.4, 23.6, 20 (4), against 9.6, 17.3, 24.3, 341 today. **[T]** No equation gets less than 4/9 of its present probability, .81 nats (8).
 - With no other terms allowed this is class Linear's prior on sets, but for a factor 1 / (K + 1) (5).
-- Theorem 4 then needs another coefficient prior: independent, variance min(1, r / K) of the noise on standardised terms, r averaged over .1 .. 30. For one term or uncorrelated terms its largest size equals today's prior; **for correlated terms it shifts scores by tens of nats at low noise** (6). So it is not a small change.
+- Theorem 4 then needs another coefficient prior: independent, variance min(1, r / K) of the noise on standardised terms (class Linear has r (N-1) / (N K): the same but for N-1), r averaged over .1 .. 30. For one term or uncorrelated terms its largest size equals today's prior; **for correlated terms it shifts scores by tens of nats at low noise** (6). So it is not a small change.
 - Predict by averaging. With exp on top the average is infinite once the noise level is averaged too; the median exists (11).
 - Toy, plain inputs only (60 inputs, 8 data sets per cell, `pure_2x2.py`, results/pure_2x2.txt), error / signal variance of the averages: 60 small effects, 100 rows: today .86, adaptive .28, all inputs shrunk .27; with 40 rows 1.05, .80, .68; 3 large effects, 100 rows: .010, .011, .31. Changing the prior on sets alone, or the coefficients alone, brings only part. With few rows the gain comes from very many medium-sized equations, which the present search does not collect. With 40 rows and 3 large effects the best single equation looked worse (.45 against .17, large scatter).
 - Open: a few large AND many small effects have two sizes of coefficients, which this setting does not describe; when many inputs act the most probable equation is long. Not tested with other terms or on real data.
