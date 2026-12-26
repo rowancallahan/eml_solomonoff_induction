@@ -25,3 +25,7 @@ Only: (1) "SHARDS START" with the time, or the last 30 lines of the log if the s
 
 ## Collecting
 `python family_collect.py status` counts from the branches; `collect DIR` stops unless all 224 jobs are there from the hosts named, with the frozen drivers, every row once and no drift; it writes the files and their hashes for the auditor. Neither shows an equation or an error.
+
+## Course of the run
+- **25 December, 18:22 to 26 December, 01:37 UTC: nothing ran.** The new hosts could not download Julia (address blocked by the network settings); no fit was made. The owner allowed julialang-s3.julialang.org; no file was changed; all hosts were started again.
+- **26 December, 02:15 UTC: the owner asked for at most 15 sessions at a time.** The coordinating session archived 18 hosts at about 02:17 (01 04 06 09 10 13 15 16 17 19 21 to 28; the spares 29 and 30 before) and kept ten (02 03 05 07 08 11 12 14 18 20), chosen by the number of pushed jobs only. These hosts have gone by the owner's order, not by the one-hour rule. **No result was known to anybody.** Jobs already pushed without drift stay with the host that made them; every other job of the archived hosts moved to the ten in one commit, evenly by the work left; their unfinished rows are lost and do not count.

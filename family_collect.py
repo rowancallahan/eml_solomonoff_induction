@@ -11,7 +11,7 @@ def rows(b, s, j, h):  # the checked rows of one shard
 done = [l for l in L if name(*l[:3]) + ".jsonl" in tree[l[3]]]; bad = collections.Counter(); A = {}
 for l in done: raw, R = rows(*l); A[tuple(l[:3])] = raw, R; bad.update((r.get("method") or r["arm"], r["status"][:12]) for r in R if r["status"] != "ok")
 if __name__ == "__main__":
-    for h in H: M = [l for l in L if l[3] == h]; d = [l for l in M if l in done]; f = [R[0]["host_factor"] for k, (_, R) in A.items() if R[0]["host"] == h]; print(h, f"{len(d)} of {len(M)}", "speed factor", f"{min(f):.2f}-{max(f):.2f}" if f else "-", "drifted runs", sum(".jsonl.drift." in t for t in tree[h]))
+    for h in H: M = [l for l in L if l[3] == h]; d = [l for l in M if l in done]; f = [R[0]["host_factor"] for k, (_, R) in A.items() if R[0]["host"] == h]; print(h, f"{len(d)} of {len(M)}", "speed factor", f"{min(f):.2f}-{max(f):.2f}" if f else "-", "drifted runs", sum(t.startswith("results/family_") and ".jsonl.drift." in t for t in tree[h]))
     print("ALL", len(done), "of", len(L), "| fits not ok:", dict(bad))
     if sys.argv[1] == "collect":
         assert len(done) == len(L), "not complete: nothing is collected"; d = sys.argv[2]; os.makedirs(d); X = {}
