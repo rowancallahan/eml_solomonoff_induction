@@ -80,3 +80,10 @@ Ten of the 28 older development sets turned out to be simulated. So for the TEST
 - Whatever comes out is reported in the first sentence, a lead of a rival included. There is no second TEST: afterwards these 21 sets are development data.
 
 **Still to be entered before the go:** hashes of the exported files; real_block.py, the drivers, the assignment and the TabPFN set-up; the auditor's trial of all of them on development sets only (at least one wide set of over 1,000 inputs, one with y of few distinct values, one R set).
+
+## Review of the programs, 26 December (synthesis dd467a5; no sealed set exported yet)
+- **Read and accepted:** real_block.py aac435d94511cfc5, real_drive.py c1fa21203293c50e, real_lin.py fa163932280769c6, real_tab.py dab5b7ac91659679, real_side.py 4c8ea809b64fdc6c, real_host.sh fa53ab1698c4b54f, real_collect.py 25ba2c5557d3733c. The frozen family drivers are imported unchanged and checked by hash; a fit can open only the arrays of its own fold, stores which it read, and the collector asks for exactly these.
+- **Grader:** `audit/real_grade.py` acd151eb39da1f1f. Held-out y from the auditor's own cleaned sets, the export is compared array by array. Tried on the development trial (fold 0 of 5 sets): export identical, 34 of 34 usable equations give the same held-out error in separate code (relative difference 3e-11), late and not finite fits count as the training mean. Added as a secondary line, no verdict: "ours+line", the prediction of "many small effects" where that line leads.
+- **Known from development sets before the freeze:** lasso on the term library runs into the 120 s at 1,000 to 1,200 inputs; that is its failure by the rule. TabPFN took 371 reference seconds at 1,023 inputs.
+- R sets: the pinned builds of r_packages.json were fetched again, hashes right; two development sets exported with R 4.5.2 give the recorded CSV hashes.
+- Open: second trial with these drivers, Acute_Myeloid_Leukemia as stand-in for the largest set, assignment. Then export, then the go.
