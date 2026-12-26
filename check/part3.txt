@@ -1,0 +1,17 @@
+M1 same form, plain linear, largest difference 2.7e-10 nats
+M2 best found: 157 of 160
+| group | sets | best of the union found | largest gap, nats | stated share, mean | true, mean | stated - true: median, 90%, largest | missing mass: median, 90%, largest | stated - true <= .05 |
+|---|---|---|---|---|---|---|---|---|
+| two | 40 | 39 | 10.55 | 0.71 | 0.68 | 0.011, 0.076, 0.470 | 0.017, 0.213, 1.000 | 33 |
+| five | 40 | 38 | 1.66 | 0.71 | 0.67 | 0.004, 0.063, 0.682 | 0.005, 0.107, 0.394 | 34 |
+| const | 40 | 40 | 0.00 | 0.65 | 0.61 | 0.021, 0.133, 0.216 | 0.052, 0.199, 0.384 | 28 |
+| exp | 40 | 40 | 0.00 | 0.72 | 0.70 | 0.001, 0.023, 0.176 | 0.003, 0.059, 0.392 | 37 |
+M3 linear best, no value differs: 83 sets, largest |true - (1 - m) stated| 0.0001, above .001: 0
+M4 stated - true <= .05: 67 of 80; median m 0.011
+M6 polish changes the function: 0; intercept dropped: 3
+M7 counted twice above .01: 62 sets, largest 0.244; sets where 'no term' is best: 31, there counted twice: median 0.239
+cheaper or dearer form of the same function than mine: [(0, -3.545496, 'ln(sqrt(x1))', '["(\'ln\', (\'x\', 0))"]'), (2, -3.971829, 'mul(sq(x1), x1)', '["(\'cube\', (\'x\', 0))"]'), (10, -3.198922, 'cos(x1) + sq(sin(x1)) + x1', '["(\'x\', 0)", "(\'cos\', (\'x\', 0))", "(\'square\', (\'cos\', (\'x\', 0)))"]'), (18, -3.971829, 'mul(sq(x1), x1)', '["(\'cube\', (\'x\', 0))"]'), (21, -6.744417, 'sub(exp(x1), ln(x5))', '["(\'eml\', (\'x\', 0), (\'x\', 4))"]'), (32, -3.545496, 'ln(inv(x1))', '["(\'ln\', (\'x\', 0))"]'), (33, -5.581267, 'mul(sq(x4), x4) + x3', '["(\'x\', 2)", "(\'cube\', (\'x\', 3))"]'), (38, 3.198922, 'sin(x1) + sq(sin(x1)) + x1', '["(\'x\', 0)", "(\'sin\', (\'x\', 0))", "(\'square\', (\'cos\', (\'x\', 0)))"]'), (51, -2.505775, 'mul(x2, x2) + x2', '["(\'x\', 1)", "(\'square\', (\'x\', 1))"]'), (54, 3.198922, 'sq(sq(inv(x1))) + x1', '["(\'x\', 0)", "(\'/\', (\'inv\', (\'x\', 0)), (\'cube\', (\'x\', 0)))"]'), (60, 1.039721, 'eml(x2, exp(sq(x2)))', '["(\'sub\', (\'exp\', (\'x\', 1)), (\'square\', (\'x\', 1)))"]'), (62, 1.039721, 'eml(ln(sq(x1)), x1) + x1', '["(\'x\', 0)", "(\'sub\', (\'ln\', (\'x\', 0)), (\'square\', (\'x\', 0)))"]')]
+not found:
+  set 8 two, 30 rows: 10.55 nats; reported exp: x1 (stated 0.47, true 0.00), better: ["('x', 0)", "('x', 1)", "('cos', ('exp', ('x', 1)))"]
+  set 13 five, 200 rows: 0.51 nats; reported cube(x1) + exp(x3) (stated 0.20, true 0.12), better: ["('exp', ('x', 2))", "('eml', ('x', 0), ('x', 0))"]
+  set 21 five, 200 rows: 1.66 nats; reported exp(x1) + x5 (stated 0.83, true 0.15), better: ["('eml', ('x', 0), ('x', 4))"]
