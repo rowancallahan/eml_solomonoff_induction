@@ -11,7 +11,9 @@ An equation G is a set of K terms, k of them plain:  **mean of y = a + b_1 t_1 +
     p(G) = (1 - h) h^K  *  C(K, k) w^k (1 - w)^(K - k)  *  1 / C(p, k)  *  (K - k)! * product of 2^-L(t) over the formed t
            how many        plain or formed                which inputs   which formed terms
 
-times 4/5 for a plain sum or 1/5 for exp of the sum. All p(G) together sum to at most 1. Each coefficient b has a normal prior centred at 0; its size is measured in units of the noise, on standardised terms.
+times 4/5 for a plain sum or 1/5 for exp of the sum. All p(G) together sum to at most 1. 
+
+**Coefficients.** Terms are standardised (mean 0, variance 1 on the data). Every b is normal with mean 0 and variance tau times the noise variance, tau = min(1, r / K): one coefficient is about as large as the noise, and K of them together carry a signal of at most r times the noise. r is unknown: .1, .3, 1, 3, 10 or 30, equally likely, averaged out. The intercept a is flat, the noise level s has density 1 / s. This works for any K, also with more terms than rows.
 
 **Posterior.** p(G | y) = p(G) p(y | G) / (the same summed over all G). The evidence p(y | G) is the probability of the data with a, b and the noise level averaged out, not tuned.
 
@@ -29,7 +31,7 @@ times 4/5 for a plain sum or 1/5 for exp of the sum. All p(G) together sum to at
 
 | k | 0 | 1 | 2 | 3 | 5 | 10 | 30 | 100 |
 |---|---|---|---|---|---|---|---|---|
-| few | 1.0 | 9.6 | 17.3 | 24.3 | 37.3 | 65.6 | 153 | 341 |
-| unknown | 1.0 | 10.2 | 17.4 | 23.6 | 34.1 | 54.5 | 100 | 20 |
+| few | 1.0 | 9.6 | 17.3 | 24.3 | 37.2 | 65.0 | 146 | 201 |
+| unknown | 1.0 | 10.2 | 17.4 | 23.6 | 34.1 | 54.5 | 99.5 | 20.0 |
 
-Up to three terms the two priors agree within 1 bit. "Few" all but forbids that every input has a small effect; "unknown" allows it for 20 bits.
+Up to three plain terms the two priors agree within 1 bit. "Few" all but forbids that every input has a small effect; "unknown" allows it for 20 bits.
