@@ -1,0 +1,91 @@
+
+**all: 50 laws**
+| arm | right | changed answers | won : lost | mean error (median) | change of the mean (error) | better : worse by .001 |
+|---|---|---|---|---|---|---|
+| today | 19 | 0 | 0 : 0 | 0.0203 (0.00014) | +0.0000 (0.0000) | 0 : 0 |
+| cauchy 5 | 16 | 13 | 0 : 3 | 0.0193 (0.00018) | -0.0011 (0.0008) | 3 : 0 |
+| cauchy 25 | 14 | 17 | 0 : 5 | 0.0193 (0.00018) | -0.0011 (0.0008) | 3 : 0 |
+| nest 2 | 19 | 6 | 0 : 0 | 0.0193 (0.00013) | -0.0010 (0.0008) | 2 : 0 |
+| nest 4 | 19 | 8 | 0 : 0 | 0.0192 (0.00014) | -0.0012 (0.0010) | 2 : 0 |
+| hyper | 20 | 15 | 2 : 1 | 0.0201 (0.00007) | -0.0002 (0.0001) | 2 : 0 |
+
+**truth with at most 1 inner operator: 14 laws**
+| arm | right | changed answers | won : lost | mean error (median) | change of the mean (error) | better : worse by .001 |
+|---|---|---|---|---|---|---|
+| today | 8 | 0 | 0 : 0 | 0.0004 (0.00005) | +0.0000 (0.0000) | 0 : 0 |
+| cauchy 5 | 7 | 2 | 0 : 1 | 0.0004 (0.00006) | +0.0000 (0.0000) | 0 : 0 |
+| cauchy 25 | 7 | 3 | 0 : 1 | 0.0004 (0.00006) | +0.0000 (0.0000) | 0 : 0 |
+| nest 2 | 8 | 0 | 0 : 0 | 0.0004 (0.00005) | +0.0000 (0.0000) | 0 : 0 |
+| nest 4 | 8 | 0 | 0 : 0 | 0.0004 (0.00005) | +0.0000 (0.0000) | 0 : 0 |
+| hyper | 8 | 4 | 0 : 0 | 0.0004 (0.00006) | -0.0000 (0.0000) | 0 : 0 |
+
+**truth with 2 or more: 36 laws**
+| arm | right | changed answers | won : lost | mean error (median) | change of the mean (error) | better : worse by .001 |
+|---|---|---|---|---|---|---|
+| today | 11 | 0 | 0 : 0 | 0.0281 (0.00034) | +0.0000 (0.0000) | 0 : 0 |
+| cauchy 5 | 9 | 11 | 0 : 2 | 0.0266 (0.00023) | -0.0015 (0.0012) | 3 : 0 |
+| cauchy 25 | 7 | 14 | 0 : 4 | 0.0266 (0.00023) | -0.0015 (0.0012) | 3 : 0 |
+| nest 2 | 11 | 6 | 0 : 0 | 0.0267 (0.00018) | -0.0014 (0.0011) | 2 : 0 |
+| nest 4 | 11 | 8 | 0 : 0 | 0.0265 (0.00022) | -0.0016 (0.0014) | 2 : 0 |
+| hyper | 12 | 11 | 2 : 1 | 0.0278 (0.00010) | -0.0002 (0.0002) | 2 : 0 |
+
+right form not first but among the best 60 scored: [(850042, 7, 6.1), (850049, 20, 6.8), (850050, 1, 2.7), (850118, 59, 7.9), (850193, 1, 0.6), (850226, 16, 5.7)] ; right form never among them: 25 ; scores kept because of the integral's error: {'cauchy 5': 187, 'cauchy 25': 199}
+850003 hyper: exp(x1) + mul(x1, x2) + x1 -> mul(x1, x2) + sq(exp(x1)) + x1; right 0 -> 0, error 0.00019 -> 0.00016; truth ((x1 * x2) - cos((x1 - 0.774))) + 4.497479573282777*x1
+850008 cauchy 5: div(x1, (c + add(add(x3, x4), x2))) + x1 -> div(x1, (c + add(add(x2, x3), x4))) + x1; right 1 -> 1, error 0.00002 -> 0.00002; truth (x1 / (((0.88 - x3) - x2) - x4)) + 0.22475663441384866*x1
+850008 cauchy 25: div(x1, (c + add(add(x3, x4), x2))) + x1 -> div(x1, (c + add(add(x2, x3), x4))) + x1; right 1 -> 1, error 0.00002 -> 0.00002; truth (x1 / (((0.88 - x3) - x2) - x4)) + 0.22475663441384866*x1
+850023 cauchy 5: div((c + ln(x2)), x1) + x1 -> inv(x1) + mul(inv(x1), ln(x2)) + x1; right 1 -> 1, error 0.00006 -> 0.00006; truth (log((square(x2) * 0.658)) / x1) + 0.6899359591768935*x1
+850023 cauchy 25: div((c + ln(x2)), x1) + x1 -> inv(x1) + mul(inv(x1), ln(x2)) + x1; right 1 -> 1, error 0.00006 -> 0.00006; truth (log((square(x2) * 0.658)) / x1) + 0.6899359591768935*x1
+850028 nest 2: cube(x1) + sq(sin(x1)) + x1 -> exp: exp(x1) + sq(x1) + x1; right 0 -> 0, error 0.00037 -> 0.00014; truth (x1 / ((1.36 + cos(x1)) + sqrt(x1))) + 0.3486130245252465*x1
+850028 nest 4: cube(x1) + sq(sin(x1)) + x1 -> exp: exp(x1) + sq(x1) + x1; right 0 -> 0, error 0.00037 -> 0.00014; truth (x1 / ((1.36 + cos(x1)) + sqrt(x1))) + 0.3486130245252465*x1
+850049 hyper: ln(x1) + x1 -> add(ln(x1), x1); right 0 -> 0, error 0.00003 -> 0.00004; truth sqrt((x1 - 0.406)) + 0.3682642937766051*x1
+850050 hyper: div(cos(x2), add(mul(x1, x3), x1)) + x1 -> div(cos(x2), add(mul(c*x1, x3), x1)) + x1; right 0 -> 1, error 0.00014 -> 0.00002; truth (cos(x2) / ((x1 * (x3 + 0.903)) * 2.47)) + 0.04168623974501357*x1
+850057 cauchy 5: div(cos(c*inv(x2)), cube(add(c*x1, x2))) + div(sin(c*div(x1, x2)), (c + x2)) + div(x1, x2) + inv(x2) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + x1 + x2 -> div(cos(c*inv(x2)), cube(add(c*x1, x2))) + div(sin(c*div(x1, x2)), cube(x2)) + div(x1, x2) + inv(sqrt(x2)) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + x1 + x2; right 0 -> 0, error 0.09811 -> 0.09353; truth (cos(exp((1.47 / x2))) * (x1 + x2)) + 1.5547385791263268*x1
+850057 cauchy 25: div(cos(c*inv(x2)), cube(add(c*x1, x2))) + div(sin(c*div(x1, x2)), (c + x2)) + div(x1, x2) + inv(x2) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + x1 + x2 -> div(cos(c*inv(x2)), cube(add(c*x1, x2))) + div(sin(c*div(x1, x2)), cube(x2)) + div(x1, x2) + inv(sqrt(x2)) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + x1 + x2; right 0 -> 0, error 0.09811 -> 0.09353; truth (cos(exp((1.47 / x2))) * (x1 + x2)) + 1.5547385791263268*x1
+850062 cauchy 5: sin((c + c*ln(x1))) + x1 -> sin(c*(c + ln(x1))) + x1; right 0 -> 0, error 0.00304 -> 0.00304; truth sin(square((0.833 / (log(x1) - x1)))) + 0.155458130243173*x1
+850062 cauchy 25: sin((c + c*ln(x1))) + x1 -> sin(c*(c + ln(x1))) + x1; right 0 -> 0, error 0.00304 -> 0.00304; truth sin(square((0.833 / (log(x1) - x1)))) + 0.155458130243173*x1
+850067 cauchy 5: sin((c + add(c*sq(x1), x1))) + x1 -> sin((1 + add(c*sq(x1), x1))) + x1; right 0 -> 0, error 0.00034 -> 0.00036; truth cos(((x1 / sqrt((x1 + 0.875))) * x1)) + 0.5496386782523909*x1
+850067 cauchy 25: sin((c + add(c*sq(x1), x1))) + x1 -> sin((1 + add(c*sq(x1), x1))) + x1; right 0 -> 0, error 0.00034 -> 0.00036; truth cos(((x1 / sqrt((x1 + 0.875))) * x1)) + 0.5496386782523909*x1
+850067 hyper: sin((c + add(c*sq(x1), x1))) + x1 -> sin((c + add(c*sq(x1), x1))) + sq(x1) + x1; right 0 -> 0, error 0.00034 -> 0.00034; truth cos(((x1 / sqrt((x1 + 0.875))) * x1)) + 0.5496386782523909*x1
+850083 cauchy 25: inv(x1) + sin(c*x1) + x1 -> inv(x1) + neg(sin(c*x1)) + x1; right 1 -> 1, error 0.00000 -> 0.00000; truth (sin((x1 * 2.2)) - (1.17 / x1)) + 0.5319480190286221*x1
+850102 cauchy 5: div(x3, (c + x1)) + x1 + x2 -> div(x3, sqrt(x1)) + x1 + x2; right 1 -> 0, error 0.00007 -> 0.00052; truth (x2 + (x3 / ((x1 + 1.51) * 0.883))) + 1.0726079413483676*x1
+850102 cauchy 25: div(x3, (c + x1)) + x1 + x2 -> div(x3, sqrt(x1)) + x1 + x2; right 1 -> 0, error 0.00007 -> 0.00052; truth (x2 + (x3 / ((x1 + 1.51) * 0.883))) + 1.0726079413483676*x1
+850104 cauchy 25: inv((c + div(ln(x2), x1))) + x1 -> inv((2 + div(ln(x2), x1))) + x1; right 1 -> 0, error 0.00041 -> 0.00085; truth (x1 / (x1 + (0.487 * log(x2)))) + 0.11369322576396751*x1
+850104 hyper: inv((c + div(ln(x2), x1))) + x1 -> inv((2 + div(ln(x2), x1))) + x1; right 1 -> 0, error 0.00041 -> 0.00085; truth (x1 / (x1 + (0.487 * log(x2)))) + 0.11369322576396751*x1
+850110 cauchy 25: sin(add(mul((c + add(c*inv(x2), x3)), x2), x1)) + x1 -> sin(add(mul((c + add(2/3*inv(x2), x3)), x2), x1)) + x1; right 1 -> 0, error 0.00003 -> 0.00003; truth sin(((2.48 - x1) - ((x3 - 0.723) * x2))) + 0.5470810845857896*x1
+850118 cauchy 5: sqrt(x1) + x1 -> exp: ln((c + ln(x1))); right 0 -> 0, error 0.00011 -> 0.00021; truth (log(x1) + (0.723 + sqrt((x1 + 0.583)))) + 0.7376118838911194*x1
+850118 cauchy 25: sqrt(x1) + x1 -> exp: ln((c + ln(x1))); right 0 -> 0, error 0.00011 -> 0.00021; truth (log(x1) + (0.723 + sqrt((x1 + 0.583)))) + 0.7376118838911194*x1
+850129 cauchy 5: exp(c*add(add(add(x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1 -> exp(add(add(add(c*x1, x2), c*exp(c*x2)), c*mul(sq(x2), x1))) + x1; right 0 -> 0, error 0.00795 -> 0.00024; truth exp((x2 - ((exp(x2) + 0.822) * x1))) + 0.030323290775265625*x1
+850129 cauchy 25: exp(c*add(add(add(x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1 -> exp(add(add(add(c*x1, x2), c*exp(c*x2)), c*mul(sq(x2), x1))) + x1; right 0 -> 0, error 0.00795 -> 0.00024; truth exp((x2 - ((exp(x2) + 0.822) * x1))) + 0.030323290775265625*x1
+850129 nest 2: exp(c*add(add(add(x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1 -> exp(add(add(c*x1, x2), c*mul(sq(x2), x1))) + x1; right 0 -> 0, error 0.00795 -> 0.00148; truth exp((x2 - ((exp(x2) + 0.822) * x1))) + 0.030323290775265625*x1
+850129 nest 4: exp(c*add(add(add(x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1 -> exp(add(add(c*x1, x2), c*mul(sq(x2), x1))) + x1; right 0 -> 0, error 0.00795 -> 0.00148; truth exp((x2 - ((exp(x2) + 0.822) * x1))) + 0.030323290775265625*x1
+850129 hyper: exp(c*add(add(add(x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1 -> exp(c*add(add(add(c*x1, x2), mul(sq(x2), x1)), c*cos(c*x2))) + x1; right 0 -> 0, error 0.00795 -> 0.00210; truth exp((x2 - ((exp(x2) + 0.822) * x1))) + 0.030323290775265625*x1
+850147 hyper: div(sin(x2), x1) + x1 -> div(sin(x2), (c + x1)) + x1; right 0 -> 0, error 0.00021 -> 0.00005; truth sin(((sin(x2) / 2.98) / x1)) + 0.12188761023818658*x1
+850156 nest 2: cos(x1) + inv(exp(x1)) -> cos(x1) + ln(x1) + x1; right 0 -> 0, error 0.00687 -> 0.00588; truth exp(sin(cos((x1 * 0.598)))) + 0.4805192573189068*x1
+850156 nest 4: cos(x1) + inv(exp(x1)) -> cos(x1) + ln(x1) + x1; right 0 -> 0, error 0.00687 -> 0.00588; truth exp(sin(cos((x1 * 0.598)))) + 0.4805192573189068*x1
+850193 hyper: div(sqrt(x1), x2) + x1 + x2 -> sqrt(div((c + x1), x2)) + x1; right 0 -> 1, error 0.00093 -> 0.00004; truth sqrt(((x1 + 0.748) / x2)) + 0.3730551686952523*x1
+850212 cauchy 5: div(exp(add(c*inv(x3), x1)), x2) + x1 -> mul(div((c + inv(x3)), x2), exp(x1)) + x1; right 1 -> 0, error 0.00000 -> 0.00006; truth (exp((((0.324 - x3) / x3) + x1)) / x2) + 9.228520594012346*x1
+850212 cauchy 25: div(exp(add(c*inv(x3), x1)), x2) + x1 -> mul(div((c + inv(x3)), x2), exp(x1)) + x1; right 1 -> 0, error 0.00000 -> 0.00006; truth (exp((((0.324 - x3) / x3) + x1)) / x2) + 9.228520594012346*x1
+850213 nest 4: sq(sq(x1)) + sq(x1) + x1 -> cube(x1) + sin(x1) + x1; right 0 -> 0, error 0.00570 -> 0.00490; truth sin((x1 + exp((1.4 - (x1 / 2.29))))) + 0.1581729527270593*x1
+850216 hyper: cos(x1) + ln(x2) + x1 -> add(cos(x1), ln(x2)) + x1; right 1 -> 1, error 0.00003 -> 0.00001; truth log((x2 / (0.674 / exp(cos(x1))))) + 0.6302693420752477*x1
+850226 hyper: cos(x1) + sqrt(x2) + x1 -> sub(cos(x1), sqrt(x2)) + x1; right 0 -> 0, error 0.00008 -> 0.00007; truth ((sqrt(x2) - cos((x1 / 0.999))) + 0.759) + 0.54553440457312*x1
+850253 nest 2: sqrt(exp(div(sq(x1), exp(x1)))) -> exp(c*x1) + sqrt(x1) + x1; right 0 -> 0, error 0.00033 -> 0.00032; truth (cos(x1) / (1.06 + exp(x1))) + 0.06872507838996539*x1
+850253 nest 4: sqrt(exp(div(sq(x1), exp(x1)))) -> exp(c*x1) + sqrt(x1) + x1; right 0 -> 0, error 0.00033 -> 0.00032; truth (cos(x1) / (1.06 + exp(x1))) + 0.06872507838996539*x1
+850259 cauchy 5: mul(sin(c*exp(x2)), x1) + mul(sin(c*exp(x2)), x2) + x1 -> div(x1, x2) + mul(sin(c*exp(x2)), x1) + mul(sin(c*exp(x2)), x2) + x1; right 1 -> 0, error 0.00001 -> 0.00001; truth ((x1 - x2) * sin((1.34 * exp(x2)))) + 0.9542431419174902*x1
+850259 cauchy 25: mul(sin(c*exp(x2)), x1) + mul(sin(c*exp(x2)), x2) + x1 -> div(x1, x2) + mul(sin(c*exp(x2)), x1) + mul(sin(c*exp(x2)), x2) + x1; right 1 -> 0, error 0.00001 -> 0.00001; truth ((x1 - x2) * sin((1.34 * exp(x2)))) + 0.9542431419174902*x1
+850273 cauchy 5: mul(exp(c*x1), x2) + x1 + x2 -> mul(exp(sqrt(x1)), x2) + x1 + x2; right 0 -> 0, error 0.00010 -> 0.00018; truth ((1.11 * (x2 * x1)) * (x1 / (1.47 + x1))) + 3.5007656557557416*x1
+850273 cauchy 25: mul(exp(c*x1), x2) + x1 + x2 -> mul(exp(sqrt(x1)), x2) + x1 + x2; right 0 -> 0, error 0.00010 -> 0.00018; truth ((1.11 * (x2 * x1)) * (x1 / (1.47 + x1))) + 3.5007656557557416*x1
+850273 nest 4: mul(exp(c*x1), x2) + x1 + x2 -> ln(x1) + mul(x1, x2) + x1 + x2; right 0 -> 0, error 0.00010 -> 0.00022; truth ((1.11 * (x2 * x1)) * (x1 / (1.47 + x1))) + 3.5007656557557416*x1
+850273 hyper: mul(exp(c*x1), x2) + x1 + x2 -> mul(sub(x1, sqrt(x1)), x2) + x1 + x2; right 0 -> 0, error 0.00010 -> 0.00005; truth ((1.11 * (x2 * x1)) * (x1 / (1.47 + x1))) + 3.5007656557557416*x1
+850283 cauchy 5: cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3 -> eml(ln(x1), x2) + exp(cos(sub(x1, c*mul(x2, x3)))) + ln(x3); right 0 -> 0, error 0.17672 -> 0.13524; truth cos((((x2 - 0.401) / x1) * x3)) + 0.5433159191920209*x1
+850283 cauchy 25: cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3 -> eml(ln(x1), x2) + exp(cos(sub(x1, c*mul(x2, x3)))) + ln(x3); right 0 -> 0, error 0.17672 -> 0.13524; truth cos((((x2 - 0.401) / x1) * x3)) + 0.5433159191920209*x1
+850283 nest 2: cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3 -> eml(ln(x1), x2) + exp(cos(sub(x1, c*mul(x2, x3)))) + ln(x3); right 0 -> 0, error 0.17672 -> 0.13524; truth cos((((x2 - 0.401) / x1) * x3)) + 0.5433159191920209*x1
+850283 nest 4: cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3 -> inv((1 + sq(sub(x1, c*mul(x2, x3))))) + ln(x2) + sqrt(x3) + x1; right 0 -> 0, error 0.17672 -> 0.12737; truth cos((((x2 - 0.401) / x1) * x3)) + 0.5433159191920209*x1
+850288 cauchy 25: div(inv(add(div(x2, x1), c*x1)), x1) + x1 -> div(inv(add(c*div(x2, x1), x1)), x1) + x1; right 1 -> 1, error 0.00007 -> 0.00007; truth (1.16 / (((x1 * 0.78) * x1) + x2)) + 0.12542528714105927*x1
+850320 hyper: mul(x1, x2) + x1 + x2 -> mul(exp(c*x1), x2) + x1 + x2; right 0 -> 0, error 0.00171 -> 0.00037; truth ((x1 / ((1.05 + x1) / x2)) - (x2 * x1)) + 3.44890669393311*x1
+850325 cauchy 5: exp(c*mul(sin((c + x2)), x1)) + x1 -> exp: cube(x2) + ln(x1) + sq(exp(x2)) + x2; right 0 -> 0, error 0.00039 -> 0.00013; truth (sin((x2 + 0.368)) * (x1 * (x2 + 2.23))) + 9.273139132237212*x1
+850325 cauchy 25: exp(c*mul(sin((c + x2)), x1)) + x1 -> exp: cube(x2) + ln(x1) + sq(exp(x2)) + x2; right 0 -> 0, error 0.00039 -> 0.00013; truth (sin((x2 + 0.368)) * (x1 * (x2 + 2.23))) + 9.273139132237212*x1
+850325 nest 2: exp(c*mul(sin((c + x2)), x1)) + x1 -> exp: cube(x2) + ln(x1) + sq(exp(x2)) + x2; right 0 -> 0, error 0.00039 -> 0.00013; truth (sin((x2 + 0.368)) * (x1 * (x2 + 2.23))) + 9.273139132237212*x1
+850325 nest 4: exp(c*mul(sin((c + x2)), x1)) + x1 -> exp: cube(x2) + ln(x1) + sq(exp(x2)) + x2; right 0 -> 0, error 0.00039 -> 0.00013; truth (sin((x2 + 0.368)) * (x1 * (x2 + 2.23))) + 9.273139132237212*x1
+850325 hyper: exp(c*mul(sin((c + x2)), x1)) + x1 -> mul(mul(add(cos(c*x2), c*x2), x2), x1) + x1; right 0 -> 0, error 0.00039 -> 0.00007; truth (sin((x2 + 0.368)) * (x1 * (x2 + 2.23))) + 9.273139132237212*x1
+850333 hyper: cos(c*x1) + sq(x1) + x1 -> sub(cos(c*x1), sq(x1)) + x1; right 1 -> 1, error 0.00060 -> 0.00038; truth (cos((x1 / 0.391)) - square(x1)) + 5.494482491768474*x1
+850349 hyper: mul(sqrt(div(x4, x2)), x1) + x1 + x3 -> mul(sqrt(div(x4, x2)), x1) + x1 + x2 + x3; right 0 -> 0, error 0.00051 -> 0.00040; truth ((sqrt(((x4 + 0.329) / x2)) * x1) + x3) + 1.874817364151065*x1
