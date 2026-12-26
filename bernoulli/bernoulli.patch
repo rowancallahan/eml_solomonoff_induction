@@ -1,0 +1,223 @@
+diff --git a/bench_unified.py b/bench_unified.py
+index 32f4149e..2a01e1c7 100644
+--- a/bench_unified.py
++++ b/bench_unified.py
+@@ -13,6 +13,7 @@ def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "i
+ def shard(it): k, n = map(int, os.environ.get("SHARD", "0/1").split("/")); return [x for i, x in enumerate(it) if i % n == k]
+ def key(st): return ("exp: " if st.top else "") + " + ".join(G.show(e) for e in st.trees)
+ def pred(st, X, v=None): v = st.v if v is None else v; K = len(st.trees); eta = G.Model.design(None, st.trees, v[1 + K:], X) @ v[:1 + K]; return np.exp(eta) if st.top else eta
++def prob(st, X): return 1 / (1 + np.exp(-pred(st, X)))  # bernoulli: P(y = 1); pred gives the logit
+ 
+ def fit1(X, y, noise, **kw):
+     t = time.time(); m, tr = G.fast(X, y, noise, **kw); ok = m.finite(); b = max(ok, key=lambda s: s.lp); st = m.polish(b); st0 = st if m.finite([st]) else b; st = m.icept(st0); assert m.finite([st]) and abs(st.lpr - m.lprior(st.top, st.trees)) < 1e-9; lp = np.array([s.lp for s in ok])
+@@ -25,7 +26,7 @@ def fit1(X, y, noise, **kw):
+ RIGHT = ((50, .93), (30, .93), (20, .92), (10, .90), (5, .84), (0, .79))  # share of leads above so many nats where many small effects were the truth: 200 sets with a short law and 100 without, weighed 1 : 1, w = 1/2: estimated on these sets, held on 300 fresh sets, on ln y only just; y -> exp(y), the lower of the two scales (notes/together.md)
+ def say(r, known=True):
+     """The equation, always; then which of the two hypotheses won, and by what odds; how often that was right is estimated for equal prior odds and the default share of plain inputs only."""
+-    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = "".join([f"{st.v[0]:.4g}"] * bool(st.v[0] != 0 or not st.trees) + [f" {'+-'[int(b < 0)]} {abs(b):.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); eq = eq[3:] if eq[:3] == " + " else "-" + eq[3:] if eq[:3] == " - " else eq; eq = f"equation ({r['noise']} noise): " + (f"exp({eq})" if st.top else eq)
++    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = "".join([f"{st.v[0]:.4g}"] * bool(st.v[0] != 0 or not st.trees) + [f" {'+-'[int(b < 0)]} {abs(b):.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); eq = eq[3:] if eq[:3] == " + " else "-" + eq[3:] if eq[:3] == " - " else eq; eq = f"equation ({r['noise']} noise): " + (f"exp({eq})" if st.top else f"P(y = 1) = 1 / (1 + exp(-({eq})))" if r["noise"] == "bernoulli" else eq)
+     if "dense" not in r: return eq  # Poisson, linear_only
+     s, n = r["dense"]; odds = "more than 1,000" if abs(n) > np.log(1000) else f"about {float(f'{np.exp(abs(n)):.2g}'):g}"
+     more = f" On simulated data about {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: {46 if s.top else 38} of 200 simulated sets with one gave this answer too." if n > 0 and known else " A short law may still be true."
+@@ -33,10 +34,10 @@ def say(r, known=True):
+ def fit(X, y, noise, dense=1., **kw):
+     """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood.
+     dense: prior odds of "many small effects" against the equations; 0: not computed. It never changes the search or the equation. The second result gets dense = (its State, log posterior odds against all scored graphs) and say = the two lines of the output. "near" = the lines on terms that are not settled (near.py), only for normal noise without the exp output, where they were tested; they end by the clock as the other last steps do: with the time that is left, at least 2% of the budget. Not for Poisson, nor for linear_only, where all inputs together are already one of the equations compared: there say is the equation alone."""
+-    two = y.min() > 0 and noise != "poisson"; B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
++    two = y.min() > 0 and noise not in ("poisson", "bernoulli"); B = kw.pop("budget", G.INF); r = {noise: fit1(X, y, noise, budget=B / (1 + two), **kw)}  # budget (seconds): half per noise model, the second gets what is left
+     if two: o = "lognormal" if noise == "normal" else "normal"; r[o] = fit1(X, y, o, budget=B - r[noise]["secs"], **kw)
+     w = max(r, key=lambda n: r[n]["logZ"])
+-    if noise == "poisson" or kw.get("linear_only"): r[w]["say"] = say(r[w])
++    if noise in ("poisson", "bernoulli") or kw.get("linear_only"): r[w]["say"] = say(r[w])
+     elif dense:
+         s = max((G.dense(q["m"]) for q in r.values()), key=lambda s: s.lev); r[w] = r[w] | dict(dense=(s, float(s.lev - r[w]["logZ"] + np.log(dense))))
+         if w == "normal" and not r[w]["st"].top: t, left = time.time(), []; r[w]["near"] = near.text(near.note(r[w]["m"], r[w]["st"], r[w]["m"].late(), left, r[w]["st0"])) + [f"Not checked for lack of time, whether settled: {'any term' if len(left) == len(r[w]['st'].trees) else ', '.join(left)}."] * bool(left); r[w]["near_secs"] = time.time() - t
+diff --git a/infer.py b/infer.py
+index ed2d9387..54f8dbd3 100644
+--- a/infer.py
++++ b/infer.py
+@@ -61,7 +61,7 @@ class Model(model.Model):
+         """The reported equation with or without its intercept (additive output; normal noise, lognormal on log y; not Poisson, not the exp output: there the constant is the scale). Not part of the score or the search.
+         Bayes factor of the constant as one more column of the g-prior, g = N, y not centred, equal odds: it is dropped if N/2 (ln(1 + N rss0 / z'z) - ln(1 + N rss / z'z)) <= ln(1 + N) / 2, rss0 from a full refit. No time left: it stays."""
+         K, z, t, best = len(st.trees), s.z @ s.z, s.late(), None
+-        if st.top or not K or s.noise == "poisson": return st
++        if st.top or not K or s.known: return st
+         rss = lambda v: (r := s.res(0, s.design(st.trees, v[1 + K:]) @ v[:1 + K])) @ r
+         for d in range(-1, model.NST if any(map(nth, st.trees)) else 0):  # starts: the constants found, then those of Model.score
+             if time.time() > t: return st
+@@ -90,7 +90,7 @@ class Model(model.Model):
+             st = best
+     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
+     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
+-        if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
++        if s.known: return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
+         return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+     def build(s, vs=None, level=None, keep=None, T=600):  # s.extra: trees found by peel, always in the pool
+         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
+@@ -99,7 +99,7 @@ class Model(model.Model):
+         if L is None or late(): return
+         ents, rep, s.Pf = L; s.rep = rep | s.rep; ents = ents + [(("x", j), (), s.X[:, j], 1 + np.log2(p)) for j in range(p) if j not in vs]
+         new = {canon(e): th for e, th in s.extra}; ents = [l for l in ents if l[0] not in new] + [(e, th, None, bits([e], p, s.w)) for e, th in new.items()]
+-        s.tops, s.W, s.T = ((0, 1) if s.exp and (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
++        s.tops, s.W, s.T = ((0, 1) if s.exp and s.noise != "bernoulli" and (s.y > 0).mean() > .5 else (0,)), {}, T; lb = np.array([l[3] for l in ents])  # exp top is only proposed when most of y is positive (its prior mass elsewhere is negligible)
+         def space(t, mu=None): w, r = s.work(t, mu); W = NS(sw=np.sqrt(w), wm=w / w.sum()); W.tc = W.sw * (r - r @ W.wm); W.zz = W.tc @ W.tc; s.W[t] = W
+         def gram(t): W = s.W[t]; W.Pc = s.cen(t, Phi[o]); W.G = W.Pc @ W.Pc.T; W.xy = W.Pc @ W.tc; W.gd = np.diag(W.G).copy()
+         [space(t) for t in s.tops]
+@@ -138,7 +138,7 @@ class Model(model.Model):
+                 gram(t); s.I[t] = I = s.tables(t, s.state(t, []), 1.); top = np.r_[np.argsort(-I[2])[:20], len(I[2]) + np.argsort(-I[3].ravel())[:20]]
+                 ex = [s.state(*s.dec(i, t)) for i in top]; b = max(ex, key=lambda st: st.lp); K = len(b.trees)
+                 eta = s.design(b.trees, b.v[1 + K:]) @ b.v[:1 + K] if np.isfinite(b.lp) else None  # refresh the pilot only if it fits well (IRLS is local)
+-                if pas == 0 and eta is not None and (r := s.res(t, eta)) @ r < .01 * s.zz * (1 if s.noise != "poisson" else s.N / s.zz): space(t, np.exp(np.minimum(eta, 700)) if t else eta)
++                if pas == 0 and eta is not None and (s.noise == "bernoulli" or (r := s.res(t, eta)) @ r < .01 * s.zz * (1 if s.noise != "poisson" else s.N / s.zz)): space(t, np.exp(np.minimum(eta, 700)) if t else eta)
+             best += ex
+         s.best = max(best + [s.state(0, [])] * int(time.time() > s.t_end), key=lambda st: st.lp)  # starting state: the best exactly scored screen entry over both tops
+     def greedy(s, kmax):  # forward selection on the fast scores (top 0): the exact states along the path (initialisation only)
+@@ -335,15 +335,16 @@ def rows(W, C):  # (W * C).sum(1) for few columns, column by column: the same su
+     for j in range(1, W.shape[1]): b += W[:, j] * C[:, j]
+     return b
+ class Peel:
+-    def __init__(s, m, vs, rows=1000, single=False, extra=()):
++    def __init__(s, m, vs, rows=1000, single=False, extra=(), st=None):  # st: the current equation; bernoulli works on the linearised data and weights there, as normal data with known weights, and is linearised anew at every Peel
+         s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, m.w, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
+-        s.w = {"normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, m.noise)
++        s.noise = "normal" if m.noise == "bernoulli" else m.noise; w, z = m.work(0, m.design(st.trees, st.v[1 + len(st.trees):]) @ st.v[:1 + len(st.trees)]) if m.noise == "bernoulli" else (None, None); s.y = s.y if z is None else z[ix]
++        s.w = {"bernoulli": lambda: w[ix], "normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, s.noise); s.q = s.one if w is None else s.sw
+         I = [i for i, e in enumerate(() if single else s.E) if has(e, "x") or e[0] in U and has(e[1], "x")]; T = [(o, s.E[i], s.V[i] ** (1 if o == "mul" else -1), LN2 * (s.pr[i] + BITS[o] + LZ)) for i in I for o in ("mul", "div") if not (o == "div" and has(s.E[i], "inv", "exp"))]
+         s.f = [t for t in T if np.isfinite(t[2]).all()]; s.fv, s.fc = np.array([t[2] for t in s.f]), np.array([t[3] for t in s.f])
+     def at(s, mu):  # square roots of the weights at the fit mu (the noise model's variance function; normal: 1)
+-        return s.one if s.m.noise == "normal" else 1 / np.sqrt(np.maximum(mu, .5)) if s.m.noise == "poisson" else 1 / np.maximum(mu, .05 * np.median(s.y))
++        return s.q if s.noise == "normal" else 1 / np.sqrt(np.maximum(mu, .5)) if s.noise == "poisson" else 1 / np.maximum(mu, .05 * np.median(s.y))
+     def wy(s, mu):  # the working data at the fit mu: mu + (score / weight); lognormal errors are linear in ln y, not in y
+-        if s.m.noise != "lognormal" or mu is None: return s.y
++        if s.noise != "lognormal" or mu is None: return s.y
+         k = np.maximum(mu, .05 * np.median(s.y)); return k * (1 + np.log(s.y / k))
+     def col(s, e):
+         if e not in s.memo: s.memo[e] = ev(e, s.X, None)
+@@ -395,13 +396,13 @@ class Peel:
+         best, lin = None, all(has(c, "mul", "div") and c[2] == 0 for c in ctx)
+         def lin_at(g, b, sw=s.sw, mu=None): v, d = s.fwd(ctx, g); return s.wy(mu) - b * v + b * d * g, sw, b * d, Q0 if sw is s.sw else np.linalg.qr((Z * sw).T)[0]
+         T = (s.y, s.sw, s.fwd(ctx, s.one)[1], Q0) if lin else (pilot[1], pilot[2], s.one, Q0[:, :0]) if pilot[0] == "data" else lin_at(*pilot[1:])
+-        for k in range(1 + it if not lin or s.m.noise != "normal" else 1):
++        for k in range(1 + it if not lin or s.noise != "normal" else 1):
+             if not all(np.isfinite(z).all() for z in T) or not (sol := s.solve(*T, kmax)): break
+             g = np.array([s.one if i == 0 else s.V[i - 1] for i, _ in sol]).T @ [b for _, b in sol]; v, d = s.fwd(ctx, g)
+             if not (np.abs(v).max() < 1e12 and np.isfinite(d).all()): break  # the bound of Model.fit: a larger column has no score, and times the weights it can overflow
+-            H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; A = (H * sw).T; assert np.isfinite(A).all(); be = np.linalg.lstsq(A, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu); c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
++            H = np.r_[Z, v[None]]; sw = T[1] if len(T[1]) and k else s.sw; A = (H * sw).T; assert np.isfinite(A).all(); be = np.linalg.lstsq(A, s.y * sw, rcond=None)[0]; mu = be @ H; r = s.sm.res(0, mu) * s.q; c = base + s.cost(r @ r) + sum(s.L + LN2 * (6. if i == 0 else s.pr[i - 1]) for i, _ in sol)
+             if best is None or c < best["c"]: best = dict(T=T, c=c, base=base, ctx=ctx, sol=sol, u=s.y - be[:-1] @ Z, F=be[-1] * d, r=s.y - mu + be[-1] * d * g, sw=s.at(mu))
+-            T = lin_at(g, be[-1], s.sw if s.m.noise == "normal" else s.at(mu), mu)
++            T = lin_at(g, be[-1], s.sw if s.noise == "normal" else s.at(mu), mu)
+         return best
+     def pilots(s, o, u, icpt, first, rest):  # rough data for the hole below o: the rest's fit taken off, as they are, and with an unknown offset (just outside the range); ln: unknown scale. The next regression, at the fit, corrects them
+         P = [u] + [s.y] * bool(rest) + [s.y - s.y.min() + .1 * np.ptp(s.y), s.y - s.y.max() - .1 * np.ptp(s.y)] * bool(icpt and first and o != "ln"); return P if o != "ln" else [(v - v.mean()) / (k * v.std()) for v in P for k in (.4, 1, 2.5, -.4, -1, -2.5)]
+@@ -413,7 +414,7 @@ class Peel:
+             if time.time() > s.m.t_end: break
+             for e in sorted(front, key=lambda e: e["c"])[:beam] if d < depth else ():
+                 if time.time() > s.m.t_end: break
+-                ctx, base = e["ctx"], e["base"]; sw = e["sw"]; Q = Q0 if s.m.noise == "normal" else np.linalg.qr((Z * sw).T)[0]; rr = e["r"] * sw; rr = rr - Q @ (Q.T @ rr); cand += [(v + base, ctx + ((*s.f[i][:2], 0),), base + s.fc[i], None) for i, v in enumerate(s.table(rr, e["F"], Q, sw))]
++                ctx, base = e["ctx"], e["base"]; sw = e["sw"]; Q = Q0 if s.noise == "normal" else np.linalg.qr((Z * sw).T)[0]; rr = e["r"] * sw; rr = rr - Q @ (Q.T @ rr); cand += [(v + base, ctx + ((*s.f[i][:2], 0),), base + s.fc[i], None) for i, v in enumerate(s.table(rr, e["F"], Q, sw))]
+                 for o in GROW:
+                     if ctx and (ctx[-1][0], o) in (("inv", "inv"), ("sq", "sqrt"), ("sqrt", "sq"), ("exp", "ln"), ("ln", "exp")): continue
+                     for u in s.pilots(o, e["u"], icpt, d == 0, len(rest)):
+@@ -448,7 +449,7 @@ class Peel:
+         if k in s.gs: return s.gs[k]
+         A = np.array([s.one] + [c[0] for c in C]); t, sw = (s.y, s.sw) if not top else s.back((("exp",),), s.y) or (s.y, None); s.gs[k] = -INF
+         if sw is None or not all(np.isfinite(c).all() for c in C): return -INF
+-        for _ in range(3 if s.m.noise == "lognormal" and not top else 1): b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); t = s.wy(mu)
++        for _ in range(3 if s.noise == "lognormal" and not top else 1): b = np.linalg.lstsq((A * sw).T, t * sw, rcond=None)[0]; eta = b @ A; mu = np.exp(eta) if top else eta; sw = s.at(mu); t = s.wy(mu)
+         d = mu if top else s.one; J = np.array([*A, *[b[1 + i] * c for i, c in enumerate(C) for c in c[1:]]]) * d * sw
+         if not np.isfinite(J).all(): return -INF
+         r = (s.wy(mu) - mu) * sw; r = r - J.T @ np.linalg.lstsq(J.T, r, rcond=1e-8)[0]; T = tuple(sorted((split(e)[0] for e in R), key=repr)); s.gs[k] = s.m.lev(r @ r * s.N / s.n, len(J) - 1) + s.m.lprior(top, T); return s.gs[k]
+@@ -532,13 +533,13 @@ def pick(m, st, big, cap=14):
+ def xv(e): return {e[1]} if e[0] == "x" else set().union(*map(xv, kids(e)))
+ def peel(m, st, rounds=5, few=6):
+     """-> the best state reached from st, and every state scored on the way. The inputs: all (p <= 12) or those picked; then the few of the best states, with the longer list"""
+-    big, tab, done = m.p > 12 and Peel(m, range(m.p), single=True), {}, set()
++    big, tab, done = m.p > 12 and Peel(m, range(m.p), single=True, st=st), {}, set()
+     for r in range(rounds):
+         new = st
+         for k in (0, 1):
+             use = dict.fromkeys(j for x in [new, *sorted(tab.values(), key=lambda x: -x.lp)[:20]] for e in x.trees for j in sorted(xv(e))); vs, extra = (sorted(list(use)[:few]), ()) if k else pick(m, st, big) if big else (range(m.p), ()); vs = tuple(vs)
+             if time.time() > m.t_end or not vs: continue
+-            P = Peel(m, vs, extra=extra); P.tab = tab
++            P = Peel(m, vs, extra=extra, st=new); P.tab = tab
+             S = [new]  # every pilot's answer is improved, not only the best of them: the way to the truth can start at the second best
+             if vs not in done: done.add(vs); S = [max(new, P.pursue(), key=lambda x: x.lp)] + [P.best(P.peel(**a)) for a in (dict(rest=[("x", j) for j in vs]), {}, dict(icpt=False))]
+             new = max([P.climb(x) for x in dict.fromkeys(S)], key=lambda x: x.lp)
+diff --git a/model.py b/model.py
+index 430b9c73..ba66fbe4 100644
+--- a/model.py
++++ b/model.py
+@@ -12,10 +12,10 @@ PRIOR  p(G) = P(top) P(K) K! prod_k P(root_k), over K! per repeated tree
+   8 a, b_k: Zellner's g-prior with g = N, flat on a, 1 / sigma on the noise: 1/2 log N per b_k and, by Laplace, per free constant.
+   9 Not in the prior: the intercept test on the reported equation (infer.Model.icept), and the condition that G is finite on the box of the inputs (infer.Model.finite).
+  10 linear_only has its own prior over subsets (infer.Linear); w is not used there.
+-Noise is SET per run: normal N(mu, sigma) | lognormal LogN(ln mu, sigma) | poisson Poisson(mu). Evidence: closed form when the mean is linear (normal + top 0, lognormal + top 1), otherwise Gauss-Newton (LM) from a working-LS start + Laplace.
++Noise is SET per run: normal N(mu, sigma) | lognormal LogN(ln mu, sigma) | poisson Poisson(mu) | bernoulli y in {0, 1}, P(y = 1) = 1 / (1 + exp(-mu)), top = 0 only (Model.logit, its own prior on b). Evidence: closed form when the mean is linear (normal + top 0, lognormal + top 1), otherwise Gauss-Newton (LM) from a working-LS start + Laplace.
+ Model(X, y, noise, w).score(top, trees).lp = log p(y | G, noise) + log p(G).  The search over graphs is infer.py."""
+ import numpy as np; from math import log, lgamma; from fractions import Fraction
+-from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln
++from scipy.optimize import least_squares; from scipy.special import xlogy, gammaln, expit
+ np.seterr(all="ignore"); LN2, INF = log(2), np.inf
+ BITS = dict(eml=1, add=2, mul=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, cube=4, exp=2, ln=2, sin=3.5, cos=3.5, neg=4, sc=2, sh=2)
+ U = dict(sq=lambda a: a * a, cube=lambda a: a ** 3, sqrt=np.sqrt, inv=lambda a: 1 / a, neg=lambda a: -a, exp=np.exp, ln=np.log, sin=np.sin, cos=np.cos)
+@@ -102,23 +102,27 @@ class State:
+ class Model:
+     def __init__(s, X, y, noise="normal", w=SHARE):
+         assert 0 < w < 1, w; s.X, s.y, s.noise, s.w, s.th0 = X, np.asarray(y, float), noise, w, {}; s.N, s.p = N, p = X.shape
+-        assert noise in ("normal", "lognormal", "poisson") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300)
++        assert noise in ("normal", "lognormal", "poisson", "bernoulli") and (noise == "normal" or y.min() >= (noise == "lognormal") * 1e-300); s.known = noise in ("poisson", "bernoulli")  # known: no noise scale to estimate
++        assert noise != "bernoulli" or set(np.unique(y)) == {0, 1}, "bernoulli: y has to hold 0 and 1, both, and nothing else"
+         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
+-        s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
++        s.c0 = 0. if noise == "bernoulli" else np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
+             lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi * s.zz) - np.log(N) / 2 - (np.log(s.y).sum() if noise == "lognormal" else 0)
+     def work(s, top, mu=None):  # IRLS weights and working response around a pilot mean (default: y itself): there the mean is linear; fast scores, LM starts
++        if s.noise == "bernoulli": m = np.full(s.N, log(s.y.mean() / (1 - s.y.mean()))) if mu is None else np.clip(mu, -4, 4); q = expit(m); w = q * (1 - q); return w, m + (s.y - q) / w  # mu: the logit; clipped, as this only steers the search
+         y = s.y; m = np.maximum(y if mu is None else mu, 1e-6 * np.abs(y).max()) if s.noise == "normal" else (y + .5 * (s.noise == "poisson") if mu is None else mu)
+         return {("normal", 0): (1 + 0 * y, y), ("normal", 1): (m * m, np.log(m) + (y - m) / m), ("lognormal", 0): (m ** -2., m * (1 + s.z - np.log(m))),
+                 ("lognormal", 1): (1 + 0 * y, s.z), ("poisson", 0): (1 / m, y), ("poisson", 1): (m, np.log(m) + (y - m) / m)}[s.noise, top]
+     def res(s, top, eta):
++        if s.noise == "bernoulli": return np.sign(s.y - .5) * np.sqrt(2 * np.logaddexp(0, np.where(s.y > .5, -eta, eta)))
+         mu = np.exp(np.minimum(eta, 700)) if top else eta
+         r = s.y - mu if s.noise == "normal" else s.z - (eta if top else np.log(mu)) if s.noise == "lognormal" else np.sign(s.y - mu) * np.sqrt(2 * (xlogy(s.y, s.y / mu) - s.y + mu))
+         return np.where(np.isfinite(r), r, s.big)
+     def lev(s, rss, d):  # d = number of collapsed reals besides the intercept (b's + free constants)
+-        if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
++        if s.known: return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
+         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
+     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
+     def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
++        if s.noise == "bernoulli": return s.logit(trees, np.array(th0, float)) if not top else (-INF, None, None)
+         K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0)[:, 1 - a:]; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
+         def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
+@@ -136,6 +140,28 @@ class Model:
+         rr, J = f(v), jac(v); nJ = np.linalg.norm(J, axis=0)
+         if not (np.isfinite(J).all() and (nJ > 0).all() and (np.abs(rr) < s.big).all()): return -INF, v, J
+         sv = np.linalg.svd(J / nJ, compute_uv=False); return (s.lev(rr @ rr, K + n) if sv[-1] > RANK * sv[0] else -INF), v, J
++    def logit(s, trees, th0, tol=1e-8, steps=50):
++        """Bernoulli: the mode by Newton steps (Fisher weights, halved until the posterior rises), then Laplace.  eta = a + F b, F centred; flat on a; b ~ N(0, N / w0 (F'F)^-1), w0 = m (1 - m), m = mean of y: the g-prior with g = N on the information at the constant model.
++        It is proper, so a term that separates 0 and 1 keeps a finite b.  A free constant enters by its tangent column with the density of that prior, as in the other noise models."""
++        K = len(trees); own = np.repeat(range(K), [nth(e) for e in trees]); w0 = (q := s.y.mean()) * (1 - q) / s.N; v = np.r_[np.log(q / (1 - q)), np.zeros(K), th0]; pos = 2 * s.y - 1; D = s.design(trees, th0)
++        if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
++        def post(v): D = s.design(trees, v[1 + K:]); e = D @ v[:1 + K]; r = e - e.mean(); return (-np.logaddexp(0, -pos * e).sum() - w0 / 2 * (r @ r) if np.isfinite(e).all() else -INF), D, e
++        v[1:1 + K] = np.linalg.lstsq(D[:, 1:] - D[:, 1:].mean(0), s.y - q, rcond=None)[0] / (q * (1 - q)); l, D, e = post(v); l = l if np.isfinite(l) else -INF
++        for it in range(steps):
++            J = np.column_stack([D, np.zeros((s.N, len(own)))])
++            for i, k in enumerate(own): h = 1e-6 * (1 + abs(v[1 + K + i])); t2 = v[1 + K:].copy(); t2[i] += h; J[:, 1 + K + i] = v[1 + k] * (s.design(trees, t2)[:, 1 + k] - D[:, 1 + k]) / h
++            if not np.isfinite(J).all(): return -INF, v, J
++            C = J[:, 1:] - J[:, 1:].mean(0); n = np.linalg.norm(C, axis=0)
++            if not (n > 1e-9 * np.linalg.norm(J[:, 1:], axis=0)).all(): return -INF, v, J
++            C = C / n; q = expit(e); w = q * (1 - q); A = np.c_[np.ones(s.N), C]; P = np.zeros((len(v),) * 2); P[1:, 1:] = w0 * C.T @ C; H = (A * w[:, None]).T @ A + P; g = A.T @ (s.y - q); g[1:] -= w0 * C.T @ (e - e.mean())
++            u = np.linalg.solve(H + 1e-12 * np.trace(H) * np.eye(len(H)), g); gain = g @ u
++            if gain < tol: break
++            d = np.r_[u[0] - (J[:, 1:].mean(0) / n) @ u[1:], u[1:] / n]; a = 1.
++            while a > 1e-6 and not (new := post(v + a * d))[0] > l: a /= 2
++            if a <= 1e-6: break
++            v = v + a * d; l, D, e = new
++        sv = np.linalg.svd(C, compute_uv=False) if len(v) > 1 else np.ones(1); S = P[1:, 1:]
++        return (l + np.linalg.slogdet(S)[1] / 2 - np.linalg.slogdet(H)[1] / 2 + log(2 * np.pi) / 2 if gain < 1e-3 and sv[-1] > RANK * sv[0] else -INF), v, J
+     def lprior(s, top, trees):  # trees: sorted tuple (a multiset: a tree with free constants may repeat)
+         K = len(trees); return lgamma(K + 1) - sum(lgamma(trees.count(e) + 1) for e in set(trees)) - LN2 * (K + 1 + 2 * top + np.log2(1.25) + bits(trees, s.p, s.w))  # top: 4/5 and 1/5
+     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
