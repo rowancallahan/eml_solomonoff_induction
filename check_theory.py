@@ -9,6 +9,7 @@ assert near(.5 * Z + leaf + u + b, 1) and 2. ** -M.CF + 2. ** -M.CR * R <= 1 and
 x = l = leaf
 for _ in range(5000): x = l + u * x + b * x * x
 assert near(x, m(leaf)); print(f"T1 symbols sum to {.5 * Z + leaf + u + b:.12f}; children per node {u + 2 * b:.4f}\nT2 all trees sum to {m(leaf):.4f} without pointers, at most {m(leaf + .5 * Z):.4f} with them")
+for w in (.3, M.SHARE, .7): r = w + (1 - w) / (1 - M.W0) * (m(leaf) - M.W0); print(f"   w = {w}: a root sums to {r:.3f}, so each one pays {-np.log2(r):.2f} hidden bits; normalised: stop {1 - r / 2:.2f}, share of plain inputs {w / r:.2f}")
 # T3 w: a true mixture v / p + (1 - v) grammar is the package's prior at w = v + (1 - v) W0
 for p, v in itertools.product((1, 7, 50), (0, .3, .9)):
     w = v + (1 - v) * M.W0; X, T = ("x", 0), ("sin", ("x", 0)); G = lambda e: 2. ** -M.bits([e], p, M.W0); assert near(2. ** -M.bits([X], p, w), v / p + (1 - v) * G(X)) and near(2. ** -M.bits([T], p, w), (1 - v) * G(T))
