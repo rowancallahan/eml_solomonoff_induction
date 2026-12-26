@@ -31,7 +31,7 @@
 | every input, small coefficients, on y | .514 | +.007 [-.011, +.040] | 91% |
 | **posterior average over the linear equations** | **.506** | **+.002 [-.009, +.012]** | **98%** |
 
-- The present line does little because under lognormal noise it is fitted to ln y and its exponential runs away (ames_housing .853 v .206 on y, Allstate .737 v .544, pdgfr and SAT11 too).
+- Why the present line closes only 22% where every input on y closes 91%: nearly all of the difference is three sets. ames_housing (.853 v .206, one fold) and Allstate (.737 v .544): lognormal noise, the line is fitted to ln y and its exponential runs away. NIR (1.000 v .170): the evidence keeps the equation, which runs away in one fold.
 - Linear-only reaches lasso, it does not pass it, and loses our curves (tecator .046 v .013). For p <= 50 it would cost our lead.
 
 ## What follows (proposals, nothing changed)
