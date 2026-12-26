@@ -378,3 +378,9 @@ notes/family_shards.tsv b84e791bc262da8a, rule for moving in notes/family_run.md
 - Trial, statuses reported by search-additive: 40 of 40 fits ok for each package, none late, all printed equations give the package's own error. **So both can be compared fairly at these sizes.**
 - **Grading:** the frozen grader stops when an arm lacks sets of a block, as these always do. side_grade.py replaces "all sets" by "all sets with p <= 50" and calls the same functions; checked on dev_00 with made-up rows: same grades as the main grader, stops at a missing set and at a set too many. Only the two main goals.
 - **Host:** search-additive's own, although that session also works on our method: the method, the driver and the list (28 files, one run each) are frozen, its log shows statuses and times only, no row is opened, and a file is repeated only after drift.
+
+### Departure during the run, 26 December, about 02:17 UTC: fewer hosts
+Owner, 02:17:01 UTC in the coordinator's chat: "See if you can lower the total sessions to 15. I want to free up some." The coordinating session archived final-01, 04, 06, 09, 10, 13, 15, 16, 17, 19 and 21-28 and kept 02, 03, 05, 07, 08, 11, 12, 14, 18, 20. The rule says "gone" after an hour without an answer; here a host is gone by order.
+- Chosen by the number of pushed jobs, that is by how fast a host was. Nobody had opened a row, and no set, package or result played a part.
+- Jobs already pushed by an archived host count as they are. An unfinished job is repeated whole, with every method of that job, on a kept host; its partial rows are lost and never compared.
+- The list of moves is one commit of synthesis; at the grading each move is checked against the pushes: no job that was pushed complete may move.
