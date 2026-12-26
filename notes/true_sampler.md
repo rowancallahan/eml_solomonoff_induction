@@ -39,3 +39,21 @@ If stage 1 or 2 fails, the answer to the owner is no, with the numbers. If only 
 - The largest N and p for which a posterior is claimed are stated with the results. Beyond them the output is "share among the equations found".
 - If a search cut to 60 s costs right terms, the search keeps the full time and the sampler is an option of its own.
 - Stage 1 may run; stages 2 and 3 only after the coordinator's word.
+
+# The true sampler, as built (sampler.py, sampler_free.py)
+Metropolis-Hastings; the target is the exact posterior of reference.py, prior x evidence. One step in ten draws a fresh equation from the prior and takes it with probability min(1, evidence ratio). The other steps add, delete or swap a term or flip the exp output, each corrected by the ratio of the ways forth and back.
+**It converges, provably.** Each step leaves the posterior unchanged (checked for every pair of equations). A jump reaches equation G with probability at least (Z / Lmax) times its posterior, so after n steps the distance is at most (1 - Z / (10 Lmax))^n. Distance = total variation: the largest error in the probability of any statement about the equation.
+
+**Case 3 (12,883 equations; the case where the fast answer names the wrong equation).** Second column: computed from the transition probabilities, no simulation. Plot-ready: results/true_sampler/sampler_3.csv.
+| steps | distance of the chain's distribution | proved: at most | 8 chains, distance of the visited shares |
+|---|---|---|---|
+| 1 | 1.00 | 1.00 | 1.00 |
+| 100 | .80 | 1.00 | 1.00 |
+| 1,000 | .29 | 1.00 | .59 |
+| 3,162 | .034 | .99 | .23 |
+| 10,000 | .0002 | .97 | .13 |
+| 100,000 | - | .75 | .026 |
+
+- The chain gets there much faster than the proof promises. The proof uses jumps only; the local steps do most of the work.
+- Two different errors. After 10,000 steps WHERE the chain is has the right distribution; the visited SHARES still carry the noise of a finite, correlated sample and need 100,000 steps and 8 chains.
+- Without the list one does not know Lmax. With the only bound known in advance the guarantee per step is about 5e-9 here and 1e-23 to 1e-92 in cases 1 and 5: true, and useless.

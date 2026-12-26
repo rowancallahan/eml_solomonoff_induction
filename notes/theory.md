@@ -1,4 +1,39 @@
-# The theory behind the method (part A)
+# The method on one page
+**The object.** An equation is a network of one kind of node, eml(x, y) = exp(x) - ln(y), with the inputs and 1 at the bottom. Sums, products, sine and numbers can all be written with it.
+
+**The dictionary.** Nobody reads such networks, so useful pieces get a name: +, *, exp, ln, square, sine .. Each name has a price in bits. The prices are ours; they say what we expect to meet. You can change them in one table (`prior=dict(..)`).
+
+**The prior.** Probability of an equation before the data = 2^-(its length in bits). Long equations are unlikely. All these probabilities together sum to at most 1 (proved).
+
+**The posterior.** Probability after the data = prior x evidence / (the same summed over all equations). Evidence = how well the equation predicts y when its coefficients, intercept and noise level are averaged over instead of tuned. This is where Bayes punishes needless terms.
+
+**What the program does.** It cannot score all equations, so it searches for good ones and shares the probability among those it has scored. Hence
+
+    fast answer = exact posterior + two errors:  (1) equations never scored,  (2) evidence computed by a formula that is exact for linear terms only.
+
+Among all statements that use only the scored equations, this one is the closest to the exact posterior (proved).
+
+**How good is it?** On eight small problems we listed every equation and computed the exact posterior. "Share" is the probability of the program's best equation.
+
+| problem | program's best equation | exact best the same? | share stated | exact share | never scored |
+|---|---|---|---|---|---|
+| 1 weak signal | no term | yes | .84 | .84 | .01 |
+| 2 product of two inputs | x1 + x2 | yes | .76 | .75 | .02 |
+| 3 exp output | exp(x1 + x2) | **no**: exp(x1 + x2^2) | .55 | .41 | .07 |
+| 4 exp output, ten inputs | exp(x1 + e^x2) | yes | .65 | .97 | .00 |
+| 5 linear, ten inputs | x1 + x2 | yes | .63 | .61 | .03 |
+| 6 saturation | ln x | yes | .74 | .74 | .03 |
+| 7 sine with a free frequency | sin(c x) | yes | .87 | .39 | .15 |
+| 8 exponential decay | exp(x) | yes | .97 | .94 | .03 |
+
+(Coefficients left out. In problems 1, 2, 4, 5 and 6 the exact best is not the true equation either: the data do not settle it.) The large gaps, 3, 4 and 7, come from exp outputs and constants inside a term: there the evidence rests on one more choice of prior.
+
+**Guaranteed:** the prior is valid; the shares are the best possible on the scored equations; for a GIVEN linear equation with normal noise its probability intervals are exact under our prior.
+**Not guaranteed:** that the best equation was found; that a stated share is right when constants or an exp output are involved; that intervals hold after the equation was chosen on the same data (95% intervals held in 88-94% of cases, and in 78-84% on data that break our assumptions).
+
+**The true sampler** (sampler.py, sampler_free.py) has no such gaps in principle: its visited shares move towards the exact posterior, whatever the start. The price is time and small problems. See "The true sampler" in notes/true_sampler.md.
+
+# The theory in full (part A)
 
 **In short.** One network of exp(x) - ln(y) nodes; a dictionary of named pieces, each with a price chosen by us; prior = 2^-(length); numbers integrated out. The posterior is exact in principle. We compute it on the equations we find: the best possible answer on that set (theorem), an approximation of the whole with two measurable errors, missing equations and approximate evidence. Exact today, given an equation: its evidence and its credible intervals, if the output is linear, the noise normal and no constant is free; everything else is approximate. The prices are ours: some disagree with published formulas (+, * and / are cheaper with us). The last section lists every term of the code with its place in the theory.
 

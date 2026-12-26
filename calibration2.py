@@ -38,8 +38,10 @@ def draw(mode, s, X, G, lpr, W):
         if not all(M.finite(e, lo, hi, th[sum(map(M.nth, S[:j])):]) for j, e in enumerate(S)): continue
         it = iter(th); F = np.array([M.ev(e, X, it) for e in S]).T; F = F / np.abs(F).max(0); Z = F - F.mean(0); f = np.sqrt(N) * np.linalg.svd(Z / np.linalg.norm(Z, axis=0), full_matrices=False)[0] @ rng.standard_normal(len(S)); break
     return i, f + rng.standard_normal(N), rng
+def dense(S, X, y, n, C):  # one free constant: n points on the quantiles of its prior; cos(c x) at large c is a fine comb that few points miss
+    f, c = [e for e in S if M.nth(e)], [e for e in S if not M.nth(e)]; assert len(f) == 1; F, w = C.setdefault((f[0], n), None) or C.__setitem__((f[0], n), R.grid(f[0], X, n, R.SCALE)) or C[f[0], n]; v = M.ev(c[0], X, None)[None] if c else None; l = R.linear(F, None if v is None else v - v.mean(), y - y.mean(), len(y), len(y)); return float(logsumexp((l if v is None else l[:, 0]) + w))
 def exact(mode, X, y, G, W, C, lpr, full=False):  # -> log evidence of every equation, largest change to a finer grid among the leaders
-    if mode == "c": E = np.array([R.exact(*q, X, y, 0, C[0]) for q in G]); near = np.argsort(-(lpr + E))[:6]; return E, max(abs(E[i] - R.exact(*G[i], X, y, 1, C[1])) for i in near)
+    if mode == "c": one = [sum(map(M.nth, S)) == 1 for _, S in G]; E = np.array([dense(q[1], X, y, 60000, C[0]) if a else R.exact(*q, X, y, 1, C[1]) for q, a in zip(G, one)]); near = np.argsort(-(lpr + E))[:6]; return E, max(abs(E[i] - (dense(G[i][1], X, y, 41000, C[0]) if one[i] else R.exact(*G[i], X, y, 0, C[1]))) for i in near)
     r = [crude(W[S], y) for _, S in G]; E = np.array([a for a, _ in r]); near = np.flatnonzero(lpr + E > (lpr + E).max() - 30)  # the crude sum misses sharp peaks by some nats
     for i in near: E[i] = fine(W[G[i][1]], y, r[i][1], *((201, 10.) if len(G[i][1]) == 1 else (41, 9.)))
     lead = near[np.argsort(-(lpr + E)[near])[:4]]; return E, max(abs(E[i] - fine(W[G[i][1]], y, r[i][1], *((601, 13.) if len(G[i][1]) == 1 else (81, 12.)))) for i in lead)

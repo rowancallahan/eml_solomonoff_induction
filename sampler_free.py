@@ -76,8 +76,10 @@ elif __name__ == "__main__" and sys.argv[1] == "run":  # one chain; shares of th
     case, k = int(sys.argv[2]), int(sys.argv[3]); X, y = R.data(case); m = Machine(X, y); rng = np.random.default_rng(1000 * case + k); n = int(os.environ.get("STEPS", 200_000)); g = fresh(m, rng); lg = m.L(g); C = [collections.Counter(), collections.Counter()]; show = {}
     for i in range(n):
         g, lg = m.step(g, lg, rng)
-        if i >= n // 10: a = m.name(g); C[i % n * 2 >= n * 1.1].update([a]); show.setdefault(a, ("exp: " * g[0] + " + ".join(map(M.show, g[1]))) or "no term")
-    print(json.dumps(dict(case=case, chain=k, steps=n, functions=len(m.memo), halves=[{str(a): v for a, v in c.items()} for c in C], show={str(a): b for a, b in show.items()})))
+        if i >= n // 10:
+            a = m.name(g); C[i >= n * .55].update([a]); b = sum(map(m.bits, g[1]))  # shown: the shortest form met
+            if a not in show or b < show[a][0]: show[a] = b, ("exp: " * g[0] + " + ".join(map(M.show, g[1]))) or "no term"
+    print(json.dumps(dict(case=case, chain=k, steps=n, functions=len(m.memo), halves=[{str(a): v for a, v in c.items()} for c in C], show={str(a): b[1] for a, b in show.items()})))
 elif __name__ == "__main__" and sys.argv[1] == "bounds":  # both sides of log Z on data drawn from the model: linear output, inputs of case 1
     k = int(sys.argv[2]); X, _ = R.data(1); rng = np.random.default_rng(7_400_000 + k); m0 = Machine(X, X[:, 0] + X[:, 1] ** 2, linear=True); g = fresh(m0, rng); Z = np.array([M.ev(t, X, None) for t in g[1]]).T.reshape(len(X), -1); Z = Z - Z.mean(0); y = rng.standard_normal(len(X)) + (np.sqrt(len(X)) * np.linalg.svd(Z / np.linalg.norm(Z, axis=0), full_matrices=False)[0] @ rng.standard_normal(Z.shape[1]) if Z.shape[1] else 0)
     m = Machine(X, y, linear=True); r = dict(seed=k, truth=" + ".join(map(M.show, g[1])) or "no term")
