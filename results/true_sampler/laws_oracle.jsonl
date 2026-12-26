@@ -1,0 +1,25 @@
+{"seed": 850125, "mode": "all", "secs": 110, "best_minus_truth": -156.6, "today": -52.0, "list": 138, "best": "cos(sub(x2, c*ln(x1))) + mul(sin((c + add(c*x1, x2))), x1) + mul(sin(sub(c*x1, x2)), x1) + sin((c + add(c*cos(c*x1), x2))) + sin((c + add(c*x1, x2))) + x1"}
+{"seed": 850283, "mode": "all", "secs": 111, "best_minus_truth": -530.1, "today": -530.1, "list": 267, "best": "cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3"}
+{"seed": 850015, "mode": "all", "secs": 81, "best_minus_truth": -7.0, "today": -5.4, "list": 267, "best": "div(div(ln((c + sqrt(x2))), x2), x1) + x1"}
+{"seed": 850129, "mode": "all", "secs": 111, "best_minus_truth": -42.8, "today": -31.1, "list": 138, "best": "div(exp(c*add(add(mul(cube(x2), x1), c*x1), mul(cube(x1), x2))), cube(x1)) + x1"}
+{"seed": 850090, "mode": "all", "secs": 3, "best_minus_truth": -658.8, "today": -658.8, "list": 267, "best": "x1"}
+{"seed": 850067, "mode": "all", "secs": 111, "best_minus_truth": -7.8, "today": -11.2, "list": 267, "best": "sin(c*(c + sqrt(cube(x1)))) + x1"}
+{"seed": 850140, "mode": "all", "secs": 111, "best_minus_truth": -514.3, "today": -514.3, "list": 268, "best": "cos(div(mul(add(c*x1, x2), x1), x3)) + cos(x2) + exp(inv(x1)) + inv(x1) + x1 + x3"}
+{"seed": 850068, "mode": "all", "secs": 78, "best_minus_truth": -32.2, "today": -47.1, "list": 440, "best": "exp: div(mul(ln(x2), x4), x3) + ln(div(x3, x4)) + ln(x1) + ln(x2)"}
+{"seed": 850210, "mode": "all", "secs": 83, "best_minus_truth": -17.0, "today": -17.0, "list": 50, "best": "sin(c*add(add(exp(c*x1), c*x1), c*cube(x1))) + x1"}
+{"seed": 850057, "mode": "all", "secs": 113, "best_minus_truth": -301.3, "today": -270.0, "list": 138, "best": "div(cos(c*inv(x2)), cube(x2)) + div(sin(c*div(x1, x2)), cube(x2)) + inv(x2) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + mul(x1, x2) + x1 + x2"}
+{"seed": 850125, "mode": "none", "secs": 111, "best_minus_truth": -52.0, "today": -52.0, "list": 110, "best": "sin(c*add(add(add(c*sin(c*x1), c*x2), cos(c*x1)), c*cos(c*x1))) + x1"}
+{"seed": 850283, "mode": "none", "secs": 100, "best_minus_truth": -530.1, "today": -530.1, "list": 201, "best": "cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3"}
+{"seed": 850015, "mode": "none", "secs": 49, "best_minus_truth": -5.4, "today": -5.4, "list": 201, "best": "div(div(sqrt((c + x2)), x2), x1) + x1 + x2"}
+{"seed": 850129, "mode": "none", "secs": 111, "best_minus_truth": -28.4, "today": -31.1, "list": 110, "best": "exp(add(add(c*x1, x2), c*mul((c + x1), sq(x2)))) + x1"}
+{"seed": 850090, "mode": "none", "secs": 3, "best_minus_truth": -658.8, "today": -658.8, "list": 201, "best": "x1"}
+{"seed": 850067, "mode": "none", "secs": 96, "best_minus_truth": -11.2, "today": -11.2, "list": 201, "best": "sin((c + add(c*sq(x1), x1))) + x1"}
+{"seed": 850140, "mode": "none", "secs": 111, "best_minus_truth": -514.3, "today": -514.3, "list": 202, "best": "cos(div(mul(x1, x2), x3)) + exp(inv(x1)) + inv(x1) + x1 + x2 + x3"}
+{"seed": 850068, "mode": "none", "secs": 84, "best_minus_truth": -47.1, "today": -47.1, "list": 316, "best": "exp: div(x4, x2) + inv(x4) + ln(x1) + sqrt(div(x3, x2))"}
+{"seed": 850210, "mode": "none", "secs": 111, "best_minus_truth": -17.0, "today": -17.0, "list": 43, "best": "sin(c*add(add(exp(c*x1), c*x1), c*cube(x1))) + x1"}
+{"seed": 850057, "mode": "none", "secs": 110, "best_minus_truth": -270.0, "today": -270.0, "list": 110, "best": "div(cos(c*inv(x2)), cube(add(c*x1, x2))) + div(sin(c*div(x1, x2)), (c + x2)) + div(x1, x2) + inv(x2) + mul(div(x1, x2), sin(c*inv(x2))) + mul(div(x1, x2), sin((c + c*ln(x2)))) + x1 + x2"}
+{"seed": 850125, "mode": "own", "secs": 110, "best_minus_truth": -156.6, "today": -52.0, "list": 111, "best": "cos(sub(x2, c*ln(x1))) + mul(sin((c + add(c*x1, x2))), x1) + mul(sin(sub(c*x1, x2)), x1) + sin((c + add(c*cos(c*x1), x2))) + sin((c + add(c*x1, x2))) + x1"}
+{"seed": 850283, "mode": "own", "secs": 96, "best_minus_truth": -530.1, "today": -530.1, "list": 202, "best": "cos(sub(c*sqrt(x1), c*mul(x2, x3))) + cos(sub(x1, c*mul(x2, x3))) + div(cos(c*cube(x2)), sq(x1)) + ln(x2) + sin(c*add(mul(x2, x3), c*exp(x1))) + x1 + x3"}
+{"seed": 850129, "mode": "own", "secs": 110, "best_minus_truth": -5.7, "today": -31.1, "list": 111, "best": "exp(sub(x2, add(mul(exp(x2), x1), c*x1))) + x1"}
+{"seed": 850140, "mode": "own", "secs": 111, "best_minus_truth": -516.4, "today": -514.3, "list": 203, "best": "cos(div(mul(x1, x2), x3)) + cos(x2) + inv(exp(x1)) + sqrt(inv(x1)) + x3"}
+{"seed": 850210, "mode": "own", "secs": 111, "best_minus_truth": -6.6, "today": -17.0, "list": 44, "best": "sin((c + add(mul(exp(c*x1), x1), c*x1))) + x1"}
