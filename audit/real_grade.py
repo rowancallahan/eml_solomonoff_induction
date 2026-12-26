@@ -1,8 +1,9 @@
 """Grades the run on the real sets (notes/real_test_plan.md).  Held-out y come from the auditor's own checkout RD of real-data, not from the block files.
 usage: real_grade.py grade BLOCKDIR TAG RD OUT.json ARMS.jsonl ROWS.jsonl ..   ARMS: family_arms.py's rows (ours, PySR, Operon); ROWS: real_lin, real_tab, real_side rows with their _own files beside them, and real_sym rows, of which only ours is read, as arm ours+line: "many small effects" where that line leads, else the equation (secondary).  TEST needs FROZEN.  --trial: folds that no arm has are left out
        real_grade.py report OUT.json [MEASURED.txt]     tables; with the list of measured sets the claims rest on these alone
-Set error = held-out squared (absolute) error over all folds / that of the training means (medians), capped at 1.  A fold counts as the training mean (median) if the fit failed, was late (over 125 s; not TabPFN), or is not finite somewhere."""
+Set error = held-out squared (absolute) error over all folds / that of the training means (medians), capped at 1.  A fold counts as the training mean (median) if the fit failed, was late (over LATE = 135 s: the search ends at 120, packages need some seconds more on wide sets; not TabPFN), or is not finite somewhere."""
 import os, sys, json, glob, collections, multiprocessing, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]
+LATE = 135.
 def val(r, Z):  # -> predictions for the held-out inputs, size of the equation
     import sympy as sp, new_law_run as R, family_block as FB
     if r["arm"] == "ours+line" and r["lead"] > 0: d = r["dense"]; v = d["b0"] + Z @ np.array(d["b"]); return np.exp(v) if d["ln"] else v, None
@@ -15,7 +16,7 @@ def val(r, Z):  # -> predictions for the held-out inputs, size of the equation
 def one(a):
     r, p, z, m, md = a; Z = np.load(p)[f"{r['seed']}_Z"]; tab = r["arm"].startswith("tabpfn"); v, n = None, None
     with np.errstate(all="ignore"):
-        if r["status"] == "ok" and (tab or r["secs"] <= 125): v, n = val(r, Z)
+        if r["status"] == "ok" and (tab or r["secs"] <= LATE): v, n = val(r, Z)
     ok = v is not None and np.isrealobj(v) and v.shape == z.shape and bool(np.isfinite(v).all()); v = np.asarray(v, float) if ok else None
     return dict(seed=r["seed"], arm=r["arm"], ok=ok, size=n, sq=float(((v - z) ** 2).sum()) if ok else None, ab=float(np.abs(v - z).sum()) if ok else None, status=r["status"], secs=r["secs"])
 def ridge(p, s):  # family_floor.py's ridge: penalty by 5-fold cross-validation inside the training rows
@@ -47,5 +48,9 @@ def report(f, marks=None):
                 K = [n for n in S if n in E[a]]
                 if not K: continue
                 v = PO.show(PO.error([c(a, n) - c("ours", n) for n in K]), "error", .95) if a != "ours" and len(K) >= 5 else " | ".join("-" * 5); print(f"| {a} | {len(K)} | {np.mean([c(a, n) for n in K]):.4f} | {np.median([E[a][n] for n in K]):.4f} | {sum(E[a][n] > 1 for n in K)} | {bad[a]} | {int(np.median(size[a])) if size[a] else '-'} | {v} |")
-    E = table(G, "sq"); A = ["ours", "operon", "operon_default", "pysr_pick", "pysr_pick_big", "boom5_x", "lasso_min_x_own", "ridge_own", "tabpfn_own"]; print("\n| set | " + " | ".join(A) + " |\n|" + "---|" * (len(A) + 1)); [print(f"| {n} | " + " | ".join(f"{E[a][n]:.3f}" if n in E.get(a, {}) else "-" for a in A) + " |") for n in names]
+    E = table(G, "sq"); lost = collections.defaultdict(set); [lost[q["arm"]].add(G["base"][str(q["seed"])]["name"]) for q in G["rows"] if not q["ok"]]; print("\n## Beside it, no verdict: squared error on the sets where neither the rival nor ours lost a fold\n| arm | sets | ours | it | ours better by [95%] |\n|---|---|---|---|---|")
+    for a in sorted(E):
+        K = [n for n in M if n in E[a] and n not in lost[a] | lost["ours"]]
+        if a != "ours" and lost[a] | lost["ours"] and len(K) >= 5: u, v = (np.array([min(1., E[q][n]) for n in K]) for q in ("ours", a)); z = np.percentile(PO.error(v - u), [50, 2.5, 97.5]); print(f"| {a} | {len(K)} | {u.mean():.4f} | {v.mean():.4f} | {z[0]:+.3f} [{z[1]:+.3f}, {z[2]:+.3f}] |")
+    A = ["ours", "operon", "operon_default", "pysr_pick", "pysr_pick_big", "boom5_x", "lasso_min_x_own", "ridge_own", "tabpfn_own"]; print("\n| set | " + " | ".join(A) + " |\n|" + "---|" * (len(A) + 1)); [print(f"| {n} | " + " | ".join(f"{E[a][n]:.3f}" if n in E.get(a, {}) else "-" for a in A) + " |") for n in names]
 if __name__ == "__main__": dict(grade=grade, report=report)[sys.argv[1]](*[a for a in sys.argv[2:]])

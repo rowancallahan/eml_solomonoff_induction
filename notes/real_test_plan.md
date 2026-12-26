@@ -87,3 +87,11 @@ Ten of the 28 older development sets turned out to be simulated. So for the TEST
 - **Known from development sets before the freeze:** lasso on the term library runs into the 120 s at 1,000 to 1,200 inputs; that is its failure by the rule. TabPFN took 371 reference seconds at 1,023 inputs.
 - R sets: the pinned builds of r_packages.json were fetched again, hashes right; two development sets exported with R 4.5.2 give the recorded CSV hashes.
 - Open: second trial with these drivers, Acute_Myeloid_Leukemia as stand-in for the largest set, assignment. Then export, then the go.
+
+## Second trial passed; limit changed and data exported BEFORE any fit (26 December, 08:25 UTC)
+- **Trial 2 and the wide stand-in** (1,200 x 4,251, synthesis dd467a5, programs unchanged): ours, Operon, PySR, susieR and spike-and-slab on x finished. Out of time: lasso on x, and lasso, susieR and spike-and-slab on the library; none by memory.
+- **CHANGE, late = over 135 s instead of 125, for every method** (proposed by synthesis, decided before any sealed fit). Every search stops at 120 s, but on wide sets PySR needs 5 to 9 s more to finish (128 and 129 s at 4,251 inputs, 126 at 1,023). Counting that as a failure would hand us its wide sets. Ours ended at 105 s there and gains nothing. The linear packages have no answer before they are done and are stopped at 120 s by their own program, as in every earlier run.
+- **Added, no verdict:** each rival also on the sets where neither it nor ours lost a fold, because a package that runs out of time on the one very wide set (03) counts as the training mean there.
+- **Grader now** `audit/real_grade.py` 46f14212bb141776 (these two changes only).
+- **Export:** `data_real_test/`, 21 files, hash list d0b090455e9da4ff, made by real_block.py aac435d94511cfc5 from the cleaned sets with their recorded hashes, compared array by array; arrays X, y (training), Z (held-out inputs), c (column numbers) only. 11 sets with p <= 50: 00 02 04 06 07 09 11 12 13 14 18. The auditor has seen names and sizes, no value.
+- In the family test 4 fits of PySR 120 took 126 to 140 s and counted as failures (3 would pass at 135). It is not PySR's best pick there; no verdict depends on them, that result stays as it is.

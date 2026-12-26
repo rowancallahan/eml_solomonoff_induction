@@ -1,0 +1,128 @@
+{
+ "real_00.npz": {
+  "file": "8cd6fb5f1185e5bdc728fa76f2f2e0c91a7ef0312e0504bc1f33aaa02f789e4a",
+  "n": 1232,
+  "p": 9,
+  "side": true
+ },
+ "real_01.npz": {
+  "file": "0f86019c382fd02c051c8b546d094f3612c09bad63cad6e662c541b269be9fd7",
+  "n": 166,
+  "p": 235,
+  "side": false
+ },
+ "real_02.npz": {
+  "file": "ef992e85aef8b7a043fd1ce177dc00607b9e71ce53d679fdb244ca07d5a79ec2",
+  "n": 397,
+  "p": 6,
+  "side": true
+ },
+ "real_03.npz": {
+  "file": "387b4bd8a4300c3ebf51a8130956af6592d8cfb849b090616b26e6532939c75d",
+  "n": 1500,
+  "p": 4443,
+  "side": false
+ },
+ "real_04.npz": {
+  "file": "0d5970fa652c2beb40f01586943cb1dd2292e8dcd02a0378eb511533288fc6a0",
+  "n": 1500,
+  "p": 7,
+  "side": true
+ },
+ "real_05.npz": {
+  "file": "45bc3bbe2f45d0746a84dd1a30583e26f3cb0cf16b81536903eaf3f845be21c8",
+  "n": 201,
+  "p": 68,
+  "side": false
+ },
+ "real_06.npz": {
+  "file": "b75b429b5f4233716372bd68a07f76668333df3066810458c0bdb1570cce6246",
+  "n": 60,
+  "p": 41,
+  "side": true
+ },
+ "real_07.npz": {
+  "file": "7af3a52be27708d5911e0b0dc2dbf1a305b6392f79f078046b0d42b18e41cc22",
+  "n": 534,
+  "p": 16,
+  "side": true
+ },
+ "real_08.npz": {
+  "file": "2308b3188b02465f74ec969e876727dc9f03152092bb7ac13de89492a8a83d41",
+  "n": 1500,
+  "p": 378,
+  "side": false
+ },
+ "real_09.npz": {
+  "file": "6b4be0539a27295e63ae86deae10b0d4b44785153ff21a9098f4a09340fe3143",
+  "n": 72,
+  "p": 41,
+  "side": true
+ },
+ "real_10.npz": {
+  "file": "a2e208ffba9575c83d7fddedac12c774f4555eabe63e2a532414cff1b2dbc9eb",
+  "n": 131,
+  "p": 441,
+  "side": false
+ },
+ "real_11.npz": {
+  "file": "0c56a193050af6188a710a904d7e5bd59943ffe4e98f077ee63c3d2c38bac51d",
+  "n": 1018,
+  "p": 43,
+  "side": true
+ },
+ "real_12.npz": {
+  "file": "aa970fc99fa2ceb32c3fe554412e4a9dac71df01241b538145d19eaaf0c1b82c",
+  "n": 282,
+  "p": 15,
+  "side": true
+ },
+ "real_13.npz": {
+  "file": "286e6704cca6a35853bc7312f6be9878f22c43284d696195a0b93962af3a04b2",
+  "n": 1500,
+  "p": 21,
+  "side": true
+ },
+ "real_14.npz": {
+  "file": "00b837cf597cb5636474f97ce494724726e1a6f839d9b7337293c1427657822b",
+  "n": 209,
+  "p": 6,
+  "side": true
+ },
+ "real_15.npz": {
+  "file": "d3fbd8046d6e6cc8a73e08b79b5065304ed111af4f1bba5451fea2b614df58be",
+  "n": 1500,
+  "p": 202,
+  "side": false
+ },
+ "real_16.npz": {
+  "file": "bf155756c79e09c76c338c4717ce1a4e5bc74be32cab0f1cf7f2945f23efbebf",
+  "n": 95,
+  "p": 200,
+  "side": false
+ },
+ "real_17.npz": {
+  "file": "037cf0c613f19c64dd345d565b9ed4958bdec93aaf4c3e0b4429937a1f58275b",
+  "n": 79,
+  "p": 304,
+  "side": false
+ },
+ "real_18.npz": {
+  "file": "e9f96bc5a9b4f8cdb0ca28aeca1d3bf860c89a52f5607641039a86fe5121c637",
+  "n": 329,
+  "p": 8,
+  "side": true
+ },
+ "real_19.npz": {
+  "file": "6481c40202414bc5f8a4a0e8a389cdf3c32bdbea6aeb9cbb1b968ca48874c7c9",
+  "n": 186,
+  "p": 58,
+  "side": false
+ },
+ "real_20.npz": {
+  "file": "e63722a9f1729761b016c1c38dc8f5874b7b2ace2b9be6172c72261636e122ff",
+  "n": 542,
+  "p": 106,
+  "side": false
+ }
+}
