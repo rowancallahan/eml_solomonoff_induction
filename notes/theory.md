@@ -52,18 +52,18 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 ## Rules that do not follow from the theory
 | rule | status | proposal | effect |
 |---|---|---|---|
-| repeated trees: division by c! | **was an error [T]**: the c! equal modes of the constants cancel it | **repaired** | + ln c!; 0 of 1,291 equations |
-| start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | not measured; expected rare |
-| a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations |
+| repeated trees: division by c! | **was an error [T]**: the c! equal modes of the constants cancel it | **repaired** | + ln c!; 0 of 1,291 equations; 0 of 560 answers change |
+| start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | 49 equations in 20 of 560 sets were refused; without the limit no answer changes. The limit at the end too: 1 answer, worse |
+| a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations; 0 of 560 answers |
 | the constant counted twice: no term, linear output, and no term, exp output | the same function: a duplicate in the implementation | count first; leave out the second | 17% of the found probability in reference case 1, where no term is the answer |
-| K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts |
+| K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts; 0 of 560 answers |
 | pointers between roots | [C] | keep: pointers inside one tree only would cost up to 17 nats | 48 equations |
-| finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | none |
-| intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T] |
+| finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | without it 5 of 560 answers change, 2 worse, 0 better |
+| intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T]; put into the score, 1 : 1, 45 of 560 answers change: 4 better, 10 worse, 31 equal |
 | free constants: 1/2 log N | [A] exact only for the linearised model, prior centred at the fit | keep, state the error | **-2.1 to +.8 nats** on 10 cases, no better with less noise (check_theory.py integrates over 9 standard deviations only and shows -1.5; ln(x + c) has a longer tail) |
 | exp output, normal noise; Poisson | [C] formula of the linear case, or BIC | keep, say so | not measured |
 | 4/5 : 1/5, 2^-(K+1), prices, w, g = N | [C] | move to the user's table | none |
-| noise family with the largest sum | [C] | keep; show both shares. The families have improper priors on different scales, so their ratio is a convention | none on the equation |
+| noise family with the largest sum | [C] | keep; show both shares. The families have improper priors on different scales, so their ratio is a convention | shortest equation instead of the sum: 1 of 560 answers |
 | linear_only, "many small effects" | two other priors, not cases of this one (linear_only sums to 1) | keep apart, name them so | none |
 
 ## The user's prior, in one place
@@ -89,6 +89,16 @@ Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
 - e and m are known only where a reference is computed. In general we can say: true probability <= exp(2e) times the stated share, and not how much less.
 - Known so far on toy cases, from two samplers that failed their own precision marks (notes/final_stage.md on branch synthesis): best equation unchanged, stated shares up to 2.7 times too high.
 
+**Case 7, the largest gap (sin(c x), stated .87, exact .39; gap.py 7).** Same best equation in both.
+| step | share of the best |
+|---|---|
+| fast answer, scored equations of the space | .866 |
+| + the 26,718 equations never scored, at today's score | .844 |
+| + accurate integral, same prior (Laplace error) | .849 |
+| + Cauchy prior on the free constant = exact | **.390** |
+Nearly all of it is the PRICE OF THE CONSTANT, 2.74 nats: today's formula places the prior of c around the fitted value, the reference spreads it over 5 units of 1 / range(x). It is a choice of prior, not a fault of the search; with scale 1 or 25 the share is .20 or .22.
+The missing equations matter only after this change: .025 of the probability at today's scores, .148 at exact ones (on the scored equations alone the exact share is .457). The largest: ln x + cos(ln x) + x (.016), x^2 + 1/x + x (.016), sqrt x + sin(sqrt x) + x (.012), x^(1/4) + sqrt x + x (.010); the first twelve hold .082 together. All their terms are in the search's pool. They were not scored because the search follows good scores: each lies 5.9 to 7.9 nats behind the best at today's score, and usually none of the equations with one term less had been scored either, so no step led there.
+
 **The reference (part B, new aim).** Exact on a finite space, any run time, small problems: every equation enumerated, every integral by quadrature or importance sampling with its error stated; then a sampler with the convergence proof below on a larger space. Where today's score has no proper model, the reference uses the smallest addition:
 - exp output: m = exp(a) has the flat prior that the intercept has in the linear case, the coefficients the g-prior of the model linearised at b = 0 (sd ~ sigma / m). No new number. For calibration m is drawn from 0 to 200 sigma.
 - free constants: a Cauchy density of scale 5, in units of the range (c * t) or size (c + t) of what they act on. One new number [C].
@@ -108,6 +118,7 @@ Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
 | sin x1 + ln x2 + exp x3 v their product | 0.1 | 0.9 | 0.1 | 0.9 |
 | x1 x2 + x3 v x1 x2 x3 | 0.0 | 0.0 | 0.0 | 0.0 |
 
+   Re-ranking the stored equations of the 560 sets (no new search): nest 1, 2, 4, 12 change 5, 8, 16, 24 answers; better : worse 1 : 0, 3 : 0, 6 : 0, 10 : 1; right terms won : lost 1 : 0, 1 : 0, 2 : 0, 4 : 0. This is a one-sided test: hardly any truth here is nested, so a price on nesting cannot lose. What it costs on nested laws needs the paired run (on hold).
    So today (nest = 0) plain inputs already come first, products of symbolic pieces are close, and nest = 2 puts the separate form first in every pair but one. The exception is a composition of one input, sin(ln x1): it names the input once, the separate form twice, and it saves a coefficient. That takes 11 to 16 bits; nest = 12 does it with 10 inputs and 200 rows only.
 5. Prior on g: arm hyper, same sets, marks of step 2.
 
@@ -131,6 +142,8 @@ Prepared, not started (the owner decides on new fits): laws_targeted.json, all 5
 - (b) reported equation, right terms, test1: not more than .05 (or 2.6 errors) below 80% and 95%.
 - (c) all reported equations: no mark, reported. Same for the blocks breadth (three quarters of it is not normal noise) and dense (many small effects, not our model).
 - Term shares, test1, in the bins .01, .2, .5, .8, .95, .99, 1: hit rate within .05 or 2.6 errors of the mean stated share.
+**Result (notes/coverage.md).** All interval marks met. **Three of six marks on term shares failed**, the bins below .8: stated .04, .34, .67, true .21, .56, .84. Not recalibrated; the output says so.
+**Decided:** g = N for everything, for the choice and for the intervals; no prior on g (re-ranked: 49 answers change, 13 better, 12 worse, right terms won 7, lost 8), no flat interval. The averaged interval is printed beside the one given the equation (post.text, printed by `bench_unified.py data`).
 
 ## Guarantees
 1. **Bound [T].** log sum_S p(y, G) never falls as S grows; its distance to log p(y) is the KL of our answer and the log of the missing mass.
@@ -140,6 +153,8 @@ Prepared, not started (the owner decides on new fits): laws_targeted.json, all 5
    In numbers: Z / M is about 10^-29 in a case with 40 rows. It proves convergence, not that any run is long enough. (Mengersen and Tweedie, Ann. Stat. 24, 1996, 101-121, treat the general case; their text could not be opened here, the proof above does not need it.)
 3. **Not guaranteed.** That the reported equation is the best one. Finding the sparsest linear fit within a given error is NP-hard (Natarajan, SIAM J. Comput. 24, 1995, 227-234; abstract read). Today's search can stop without ever scoring some equations, so theorem 2 does not apply to it: its answer has no limit guarantee.
 4. **Certificate per answer (certificate.py).** No single addition, deletion or swap over the inputs, all u(x_j), all x_i x_j and x_i / x_j raises the exact score. [T] for linear output without free constants (prices without pointers); otherwise the 40 best neighbours are scored exactly, which can find a gain but not exclude one. It says "local optimum", not "best".
+   **On the 560 open sets:** 11 equations can be improved by one step (5 of the 74 runs stopped by the clock at 110 s, 6 of the other 486), by .01 to 8.6 nats; 549 cannot. All 11 are among the 506 linear ones, where the check is a proof; for the 54 others it only found nothing. Time: median .15 s (.7% of the run), 95% below 8.3 s, largest 69 s.
+   Repeated until no step gains (1 to 13 steps, up to 86 nats): squared error in range lower in 6 sets, higher in 4, equal in 1 (mean .190 -> .186); right terms 6 -> 5 (won 1, lost 2); one more false term in 5 sets. The clear gains (845032: .018 -> .005; 820301: .101 -> .060) are runs that hit the time limit: steps the search would have made. The small gains (< 1.3 nats) are ties and go either way. So it is worth having as a last step when the clock stopped the search, not as a repair of the search itself (table: results/true_sampler/certificate_gain.txt).
 5. **Two-sided bound on simulated data.** If the truth is drawn from the prior, it is an exact draw from the posterior of its own data. Annealed chains from the prior give log Z a lower bound on average, the same chains run backwards from the truth an upper one; the gap bounds the error of the sampler (Grosse, Ghahramani, Adams, arXiv 1511.02543; KL version: Grosse, Ancha, Roy 2016; abstracts read). It needs only reversible moves, so it fits our discrete space. It needs a model one can draw from: linear output without free constants qualifies (the evidence depends only on quantities that no longer contain the intercept and sigma). Free constants and exp output do not, until they have proper priors. Use: a mark of part B.
 6. **Growing N, linear terms [T].** Fixed finite list of equations, normal noise, one true and smallest equation in it, Z'Z / N -> a positive definite matrix for all terms together. Log odds of the true equation against another one: = (extra terms / 2) log(1 + N) + (N - 1) / 2 * log((1 + N rss' / tss) / (1 + N rss / tss)). If the other lacks a true term, rss' / rss stays above 1 and the odds grow like exp(c N). If it only adds terms, the second part stays bounded in probability and the odds grow like N^(extra / 2). So the posterior probability of the truth goes to 1. Slow for extra terms: about 5 nats per term at N = 50,000 in the check. (Fernandez, Ley, Steel 2001 treat general g; text not opened, conditions not compared.) Nothing is claimed for free constants, exp output, or p growing with N. That the SEARCH finds the truth is not part of the theorem.
 

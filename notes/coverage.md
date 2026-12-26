@@ -25,4 +25,6 @@ Marks were fixed before the run (theory.md). A first pass stopped in two of four
 - High shares can be trusted on test1. **Low and middle shares are too low:** the prior expects fewer terms than these truths have (up to 40), and many true terms are small. A share is a statement under OUR prior; these truths were not drawn from it.
 - breadth: too HIGH in the upper bins (.89 stated, .69 true; .98 stated, .82 true). dense: nearly every term is true by construction.
 
+Decided afterwards: g = N everywhere, the averaged interval printed beside, no recalibration of the shares; the printed text names the misses (95% intervals after a choice, both columns: 88-94% here, 78-84% on the two other blocks).
+
 Limits: shares use at most the 400 best equations kept per set; the limit was reached in 151 sets, where the first one left out is at least 5.4 nats below the best. One set (830067) has no finite equation among those kept. A term counts as true only in the same form.

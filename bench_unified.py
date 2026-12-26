@@ -1,5 +1,5 @@
 """Benchmarks for the single graph model v2 (graph_eml.py). usage: python bench_unified.py SUITE [names...] > results/fast_SUITE.jsonl   (SHARD=k/n to split)
-  python bench_unified.py data FILE.csv [noise]: fit your own data (y in the last column) and print the equation.
+  python bench_unified.py data FILE.csv [noise]: fit your own data (y in the last column) and print the equation, credible intervals and shares (post.py).
   SUITE in plot (minimal figure), sanity, linreg, classic. wide / autofe / single / ode and the sympy export: bench_suites.py.
 Noise: every run uses the generating noise (`noise`); when y > 0 the model is also run with the other of normal / lognormal and the domain rule
 (higher log marginal likelihood) is reported as `rule_*`. Recovery = the MAP structure, free constants refit to the noiseless target (snapped rationals
@@ -42,7 +42,7 @@ def fit(X, y, noise, dense=1., **kw):
         if w == "normal" and not r[w]["st"].top: t, left = time.time(), []; r[w]["near"] = near.text(near.note(r[w]["m"], r[w]["st"], r[w]["m"].late(), left, r[w]["st0"])) + [f"Not checked for lack of time, whether settled: {'any term' if len(left) == len(r[w]['st'].trees) else ', '.join(left)}."] * bool(left); r[w]["near_secs"] = time.time() - t
         r[w]["say"] = say(r[w], dense == 1 and r[w]["m"].w == G.SHARE)
     return r[noise], r[w]
-def data(a): """python bench_unified.py data FILE.csv [noise]: one header line, y in the last column -> the equation and the line on many small effects"""; D = np.loadtxt(a[0], delimiter=",", skiprows=1); print(fit(D[:, :-1], D[:, -1], *(a[1:] or ["normal"]))[1]["say"])
+def data(a): """python bench_unified.py data FILE.csv [noise]: one header line, y in the last column -> the equation, the line on many small effects, and the intervals and shares of post.py"""; D = np.loadtxt(a[0], delimiter=",", skiprows=1); r = fit(D[:, :-1], D[:, -1], *(a[1:] or ["normal"]))[1]; print(r["say"]); import post; print(post.text(r["m"], r["st"], r["m"].finite()))
 
 def check(r, Xg, fg, tol):
     """Refit the MAP structure to the noiseless target (with an intercept: one that was dropped must come out ~ 0); exact match, no root ~ 0, no cancelling roots, no constant ~ 0. Also 90% Laplace intervals vs the refit values."""

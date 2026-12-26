@@ -1,0 +1,17 @@
+820301 steps 6 gain 4.72 secs 5.6 out ['x73'] in ['x465', 'x111', 'x69', 'x30', 'x120', 'x119']
+830006 steps 1 gain 0.23 secs 1.8 out [] in ['exp(x67)']
+830022 steps 1 gain 0.08 secs 0.1 out ['x46'] in ['sq(x46)']
+845028 steps 2 gain 2.21 secs 0.6 out ['x160', 'x5'] in ['mul(x160, x5)']
+845032 steps 13 gain 85.76 secs 0.7 out [] in ['x41', 'x2', 'x31', 'x5', 'x7', 'x30', 'x8', 'x27', 'x23', 'x1', 'x46', 'x26']
+845037 steps 1 gain 0.01 secs 0.7 out ['x69'] in ['x70']
+845038 steps 4 gain 4.60 secs 39.7 out ['x448', 'x102', 'x789'] in ['sq(x102)', 'x107', 'exp(x789)', 'x446']
+845050 steps 1 gain 0.46 secs 0.3 out ['x41'] in ['ln(x41)']
+845051 steps 3 gain 2.06 secs 0.5 out ['x82', 'x10'] in ['x11', 'x86']
+845081 steps 1 gain 0.42 secs 0.4 out [] in ['x14']
+845095 steps 3 gain 1.66 secs 0.8 out [] in ['x20', 'x60', 'x12']
+test1 before 1 right 0 variables 0 mse_in 0.1006 mse_ex 0.0830
+test1 after 1 right 0 variables 0 mse_in 0.0603 mse_ex 0.0450
+breadth before 2 right 1 variables 1 mse_in 0.5521 mse_ex 0.5493
+breadth after 2 right 0 variables 1 mse_in 0.5550 mse_ex 0.6325
+dense before 8 right 5 variables 7 mse_in 0.1108 mse_ex 0.2392
+dense after 8 right 5 variables 7 mse_in 0.1096 mse_ex 0.1886
