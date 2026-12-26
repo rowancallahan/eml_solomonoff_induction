@@ -16,3 +16,5 @@ as one tracked background task. COMMIT = the commit of the programs, c70c689b (r
 **End:** all 95 jobs in, `real_collect.py collect`, commit with sha256.json to the auditor, line END in the list.
 
 ## Course of the run
+- Start: real-1 09:53 UTC, real-2 to real-5 10:02 UTC (26 December).
+- Move 1, 11:40 UTC: lin real_13 0/1 from real-4 to real-1. It drifted twice on real-4 (10:26 and 10:33; both .drift files are on its branch). Real-1 is the first host to have finished its own 13 jobs.
