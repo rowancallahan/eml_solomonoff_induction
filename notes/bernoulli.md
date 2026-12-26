@@ -15,3 +15,32 @@ Tried before this was written: 4 single laws and 1 separated case, to get the co
 2. Normal, lognormal and Poisson: every score, chain and answer identical bit by bit to 9db21775 (`check_off.py`).
 3. 60 simulated sets (`bern_sim.py`): (a) right terms more often than today's normal noise on 0 / 1 and than every logistic lasso; (b) on the 40 sets with a curved term or product a lower log loss than the best lasso; (c) on the 20 linear sets a log loss at most .005 above the best lasso.
 4. A false curved term or product in at most 2 of 40 purely linear sets.
+
+# Results: ALL MARKS MET
+**Size:** 51 lines added, 23 removed, in model.py, infer.py and bench_unified.py; about 25 of them are the fit itself (`Model.logit`).
+**1. Evidence:** largest error of Laplace .110 nats (60 ordinary cases; mean -.07 at N = 30, -.01 at N = 200, always a little too low), .087 in 20 separated cases. Tested for terms without a free constant only.
+**2. Other noise models:** 10 of 10 data sets identical bit by bit.
+**3 and 4. Simulation**, 60 s per fit, median 14 s (results/bernoulli/sim_report.md):
+| | sets | bernoulli | normal on 0 / 1 (today) | lasso x | lasso x, 1 se | lasso library | lasso library, 1 se | true law |
+|---|---|---|---|---|---|---|---|---|
+| right terms, linear | 20 | **20** | 18 | 1 | 11 | 0 | 0 | |
+| right terms, one curve | 20 | 8 | 8 | 0 | 0 | 0 | 0 | |
+| right terms, one product | 20 | **19** | 16 | 0 | 0 | 0 | 1 | |
+| right terms, all | 60 | **47** | 42 | 1 | 11 | 0 | 1 | |
+| log loss, all | 60 | **.4042** | .4216 | .4545 | .4679 | .4219 | .4268 | .3940 |
+| Brier, all | 60 | **.1298** | .1353 | .1489 | .1529 | .1358 | .1366 | |
+| false curve or product | 40 linear | 0 | 4 | - | - | 40 | 39 | |
+| any term where there is no signal | 10 | 0 | 0 | 10 | 10 | 10 | 10 | |
+
+Mark 3a: 47 against 42 and 11. 3b: -.016 against the best lasso, better in 34 of 40. 3c: .005 BELOW the best lasso. 4: 0 of 40.
+
+## What the numbers do not show, and known faults
+- **Right terms against today's normal noise is a small lead:** 8 sets won, 3 lost. The clear gain is in the probabilities.
+- **Curves are hard to see in yes / no data:** 8 of 20, no better than normal noise. In all 13 misses the equation found scores HIGHER than the truth (.2 to 6.3 nats), so the search is not at fault: mostly a plain x where ln, sin, 1/x, exp or a square was true, 8 of the 13 with 200 rows. It then reports a straight line with no word that a curve is open; the near-tie note does not run for this noise.
+- The simulated laws are of our own kind (a few strong terms from the library, independent uniform inputs). Lasso is judged on exact selection, which it is not built for; log loss is the fair comparison.
+- `pred` returns the logit; the probability is `bench_unified.prob(st, X)`.
+- y has to be exactly 0 and 1, both present; anything else stops with an assert. Rare classes, correlated inputs, missing values and more than 20 inputs are untested.
+- No line on "many small effects", no intercept test. Rows are taken as independent; grouped rows (families on the Titanic, compounds of one element) make it too sure.
+- The evidence is comparable between equations of this noise only, not with normal noise.
+
+**Use:** `git apply bernoulli/bernoulli.patch` in a checkout of 9db21775, then `bench_unified.fit(X, y, "bernoulli", budget=120.)[1]["say"]`.
