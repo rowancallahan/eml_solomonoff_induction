@@ -18,3 +18,5 @@ print("\nmean error / signal variance (cap 2), both correlations together\n| tru
 for t in ("sparse", "dense", "mixed"):
     for s in (.3, 3, 100, 10000):
         for r in (.5, 1, 2, 3, 10, 30, 100): D = C[t, r, s, 0] + C[t, r, s, .7]; print("| %s | %g | %g | %s | %.1f |" % (t, s, r, " | ".join("%.2g" % get(D, a).mean() for a in A), np.mean([d["adaptive"]["k"] for d in D])))
+print("\ncells worse than the better of ridge and lasso (rule of the marks)\n| arm | S/N .3 and 3 (84 cells) | S/N 100 and 10,000 (84 cells) |\n|---|---|---|")
+for a in A[:7]: print("| %s | %d | %d |" % (" ".join(a), *[sum(worse(D, a, two(D)) for k, D in C.items() if (k[2] <= 3) == lo) for lo in (True, False)]))

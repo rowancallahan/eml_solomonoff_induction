@@ -1,0 +1,357 @@
+A1 same inputs as today 98.8% of 960 sets; right inputs adaptive 95.0%, today 94.9%: met
+A2 reported, sparse, many rows, v today: 0 of 24 cells fail: met
+A3 dense v ridge / lasso: 27 of 56 cells fail: FAILED
+    dense, 0.5 rows per input, S/N 100, rho 0: 0.892 v 0.687 ridge
+    dense, 0.5 rows per input, S/N 100, rho 0.7: 0.796 v 0.571 ridge
+    dense, 0.5 rows per input, S/N 10000, rho 0.7: 0.829 v 0.630 ridge
+    dense, 1 rows per input, S/N 100, rho 0: 0.638 v 0.257 ridge
+    dense, 1 rows per input, S/N 100, rho 0.7: 0.411 v 0.199 ridge
+    dense, 1 rows per input, S/N 10000, rho 0: 0.691 v 0.200 ridge
+    dense, 1 rows per input, S/N 10000, rho 0.7: 0.402 v 0.096 ridge
+    dense, 10 rows per input, S/N 0.3, rho 0: 0.425 v 0.266 ridge
+    dense, 10 rows per input, S/N 0.3, rho 0.7: 0.354 v 0.249 ridge
+    dense, 10 rows per input, S/N 3, rho 0: 0.047 v 0.041 ridge
+    dense, 2 rows per input, S/N 100, rho 0: 0.029 v 0.013 lasso
+    dense, 2 rows per input, S/N 100, rho 0.7: 0.044 v 0.012 lasso
+    dense, 2 rows per input, S/N 10000, rho 0: 0.023 v 0.000 lasso
+    dense, 2 rows per input, S/N 10000, rho 0.7: 0.037 v 0.000 ridge
+    dense, 2 rows per input, S/N 3, rho 0: 0.529 v 0.342 ridge
+    dense, 2 rows per input, S/N 3, rho 0.7: 0.311 v 0.227 ridge
+    dense, 3 rows per input, S/N 0.3, rho 0: 0.845 v 0.640 ridge
+    dense, 3 rows per input, S/N 0.3, rho 0.7: 0.662 v 0.507 ridge
+    dense, 3 rows per input, S/N 100, rho 0: 0.007 v 0.005 lasso
+    dense, 3 rows per input, S/N 100, rho 0.7: 0.015 v 0.006 ridge
+    dense, 3 rows per input, S/N 10000, rho 0: 0.003 v 0.000 lasso
+    dense, 3 rows per input, S/N 10000, rho 0.7: 0.008 v 0.000 lasso
+    dense, 3 rows per input, S/N 3, rho 0: 0.285 v 0.177 ridge
+    dense, 3 rows per input, S/N 3, rho 0.7: 0.178 v 0.139 ridge
+    dense, 30 rows per input, S/N 0.3, rho 0: 0.120 v 0.094 ridge
+    dense, 30 rows per input, S/N 0.3, rho 0.7: 0.112 v 0.098 ridge
+    dense, 30 rows per input, S/N 3, rho 0.7: 0.013 v 0.011 ridge
+A4 sparse, few rows, v ridge / lasso: 12 of 32 cells fail: FAILED
+    sparse, 0.5 rows per input, S/N 100, rho 0: 0.838 v 0.415 lasso
+    sparse, 0.5 rows per input, S/N 100, rho 0.7: 0.803 v 0.535 lasso
+    sparse, 0.5 rows per input, S/N 10000, rho 0: 0.848 v 0.345 lasso
+    sparse, 0.5 rows per input, S/N 10000, rho 0.7: 0.824 v 0.469 lasso
+    sparse, 1 rows per input, S/N 100, rho 0: 0.061 v 0.010 lasso
+    sparse, 1 rows per input, S/N 100, rho 0.7: 0.132 v 0.020 lasso
+    sparse, 1 rows per input, S/N 10000, rho 0: 0.025 v 0.000 lasso
+    sparse, 1 rows per input, S/N 10000, rho 0.7: 0.080 v 0.002 lasso
+    sparse, 2 rows per input, S/N 0.3, rho 0.7: 0.785 v 0.669 ridge
+    sparse, 2 rows per input, S/N 10000, rho 0: 0.002 v 0.000 lasso
+    sparse, 2 rows per input, S/N 10000, rho 0.7: 0.003 v 0.000 lasso
+    sparse, 3 rows per input, S/N 10000, rho 0.7: 0.001 v 0.000 lasso
+A5 mixed v ridge / lasso: 29 of 56 cells fail: FAILED
+    mixed, 0.5 rows per input, S/N 100, rho 0.7: 0.849 v 0.644 ridge
+    mixed, 0.5 rows per input, S/N 10000, rho 0: 0.905 v 0.784 ridge
+    mixed, 0.5 rows per input, S/N 10000, rho 0.7: 0.787 v 0.612 lasso
+    mixed, 0.5 rows per input, S/N 3, rho 0.7: 0.832 v 0.714 ridge
+    mixed, 1 rows per input, S/N 100, rho 0: 0.497 v 0.155 lasso
+    mixed, 1 rows per input, S/N 100, rho 0.7: 0.316 v 0.113 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0: 0.537 v 0.131 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0.7: 0.320 v 0.086 lasso
+    mixed, 1 rows per input, S/N 3, rho 0: 0.769 v 0.655 ridge
+    mixed, 1 rows per input, S/N 3, rho 0.7: 0.697 v 0.547 ridge
+    mixed, 10 rows per input, S/N 0.3, rho 0: 0.339 v 0.273 lasso
+    mixed, 10 rows per input, S/N 0.3, rho 0.7: 0.335 v 0.275 ridge
+    mixed, 10 rows per input, S/N 3, rho 0: 0.046 v 0.036 ridge
+    mixed, 10 rows per input, S/N 3, rho 0.7: 0.042 v 0.035 lasso
+    mixed, 100 rows per input, S/N 0.3, rho 0: 0.042 v 0.036 ridge
+    mixed, 100 rows per input, S/N 0.3, rho 0.7: 0.038 v 0.033 ridge
+    mixed, 2 rows per input, S/N 100, rho 0: 0.038 v 0.012 lasso
+    mixed, 2 rows per input, S/N 100, rho 0.7: 0.048 v 0.010 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0: 0.028 v 0.000 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0.7: 0.026 v 0.000 ridge
+    mixed, 2 rows per input, S/N 3, rho 0: 0.331 v 0.255 lasso
+    mixed, 3 rows per input, S/N 0.3, rho 0: 0.876 v 0.748 ridge
+    mixed, 3 rows per input, S/N 100, rho 0: 0.010 v 0.005 ridge
+    mixed, 3 rows per input, S/N 100, rho 0.7: 0.011 v 0.005 ridge
+    mixed, 3 rows per input, S/N 10000, rho 0: 0.004 v 0.000 lasso
+    mixed, 3 rows per input, S/N 10000, rho 0.7: 0.008 v 0.000 lasso
+    mixed, 3 rows per input, S/N 3, rho 0.7: 0.199 v 0.149 ridge
+    mixed, 30 rows per input, S/N 3, rho 0: 0.013 v 0.012 ridge
+    mixed, 30 rows per input, S/N 3, rho 0.7: 0.012 v 0.010 ridge
+A6 all v linear_only average: 56 of 168 cells fail: FAILED
+    dense, 0.5 rows per input, S/N 100, rho 0: 0.892 v 0.786 linear_only
+    dense, 0.5 rows per input, S/N 100, rho 0.7: 0.796 v 0.659 linear_only
+    dense, 0.5 rows per input, S/N 10000, rho 0.7: 0.829 v 0.698 linear_only
+    dense, 0.5 rows per input, S/N 3, rho 0.7: 0.826 v 0.697 linear_only
+    dense, 1 rows per input, S/N 100, rho 0: 0.638 v 0.478 linear_only
+    dense, 1 rows per input, S/N 100, rho 0.7: 0.411 v 0.255 linear_only
+    dense, 1 rows per input, S/N 10000, rho 0: 0.691 v 0.474 linear_only
+    dense, 1 rows per input, S/N 10000, rho 0.7: 0.402 v 0.274 linear_only
+    dense, 1 rows per input, S/N 3, rho 0: 0.868 v 0.779 linear_only
+    dense, 1 rows per input, S/N 3, rho 0.7: 0.604 v 0.467 linear_only
+    dense, 2 rows per input, S/N 100, rho 0: 0.029 v 0.018 linear_only
+    dense, 2 rows per input, S/N 100, rho 0.7: 0.044 v 0.024 linear_only
+    dense, 2 rows per input, S/N 10000, rho 0: 0.023 v 0.008 linear_only
+    dense, 2 rows per input, S/N 10000, rho 0.7: 0.037 v 0.019 linear_only
+    dense, 3 rows per input, S/N 100, rho 0.7: 0.015 v 0.009 linear_only
+    dense, 3 rows per input, S/N 10000, rho 0: 0.003 v 0.001 linear_only
+    dense, 3 rows per input, S/N 10000, rho 0.7: 0.008 v 0.003 linear_only
+    mixed, 0.5 rows per input, S/N 100, rho 0: 0.905 v 0.796 linear_only
+    mixed, 0.5 rows per input, S/N 100, rho 0.7: 0.849 v 0.682 linear_only
+    mixed, 0.5 rows per input, S/N 10000, rho 0: 0.905 v 0.771 linear_only
+    mixed, 0.5 rows per input, S/N 10000, rho 0.7: 0.787 v 0.615 linear_only
+    mixed, 0.5 rows per input, S/N 3, rho 0.7: 0.832 v 0.715 linear_only
+    mixed, 1 rows per input, S/N 100, rho 0: 0.497 v 0.287 linear_only
+    mixed, 1 rows per input, S/N 100, rho 0.7: 0.316 v 0.161 linear_only
+    mixed, 1 rows per input, S/N 10000, rho 0: 0.537 v 0.277 linear_only
+    mixed, 1 rows per input, S/N 10000, rho 0.7: 0.320 v 0.176 linear_only
+    mixed, 1 rows per input, S/N 3, rho 0: 0.769 v 0.636 linear_only
+    mixed, 1 rows per input, S/N 3, rho 0.7: 0.697 v 0.520 linear_only
+    mixed, 2 rows per input, S/N 100, rho 0: 0.038 v 0.029 linear_only
+    mixed, 2 rows per input, S/N 100, rho 0.7: 0.048 v 0.020 linear_only
+    mixed, 2 rows per input, S/N 10000, rho 0: 0.028 v 0.014 linear_only
+    mixed, 2 rows per input, S/N 10000, rho 0.7: 0.026 v 0.014 linear_only
+    mixed, 2 rows per input, S/N 3, rho 0: 0.331 v 0.276 linear_only
+    mixed, 3 rows per input, S/N 100, rho 0: 0.010 v 0.008 linear_only
+    mixed, 3 rows per input, S/N 100, rho 0.7: 0.011 v 0.008 linear_only
+    mixed, 3 rows per input, S/N 10000, rho 0: 0.004 v 0.002 linear_only
+    mixed, 3 rows per input, S/N 10000, rho 0.7: 0.008 v 0.003 linear_only
+    mixed, 3 rows per input, S/N 3, rho 0.7: 0.199 v 0.168 linear_only
+    sparse, 0.5 rows per input, S/N 100, rho 0: 0.838 v 0.662 linear_only
+    sparse, 0.5 rows per input, S/N 100, rho 0.7: 0.803 v 0.626 linear_only
+    sparse, 0.5 rows per input, S/N 10000, rho 0: 0.848 v 0.676 linear_only
+    sparse, 0.5 rows per input, S/N 10000, rho 0.7: 0.824 v 0.649 linear_only
+    sparse, 0.5 rows per input, S/N 3, rho 0.7: 0.817 v 0.678 linear_only
+    sparse, 1 rows per input, S/N 100, rho 0: 0.061 v 0.009 linear_only
+    sparse, 1 rows per input, S/N 100, rho 0.7: 0.132 v 0.018 linear_only
+    sparse, 1 rows per input, S/N 10000, rho 0: 0.025 v 0.001 linear_only
+    sparse, 1 rows per input, S/N 10000, rho 0.7: 0.080 v 0.008 linear_only
+    sparse, 1 rows per input, S/N 3, rho 0: 0.567 v 0.375 linear_only
+    sparse, 1 rows per input, S/N 3, rho 0.7: 0.495 v 0.353 linear_only
+    sparse, 2 rows per input, S/N 100, rho 0: 0.003 v 0.001 linear_only
+    sparse, 2 rows per input, S/N 100, rho 0.7: 0.004 v 0.001 linear_only
+    sparse, 2 rows per input, S/N 10000, rho 0: 0.002 v 0.000 linear_only
+    sparse, 2 rows per input, S/N 10000, rho 0.7: 0.003 v 0.000 linear_only
+    sparse, 2 rows per input, S/N 3, rho 0: 0.122 v 0.083 linear_only
+    sparse, 3 rows per input, S/N 100, rho 0.7: 0.003 v 0.001 linear_only
+    sparse, 3 rows per input, S/N 10000, rho 0.7: 0.001 v 0.000 linear_only
+(no mark) uniform prior on the count v ridge / lasso: 37 of 168 cells fail: FAILED
+    dense, 1 rows per input, S/N 100, rho 0: 0.332 v 0.257 ridge
+    dense, 1 rows per input, S/N 10000, rho 0: 0.343 v 0.200 ridge
+    dense, 1 rows per input, S/N 10000, rho 0.7: 0.214 v 0.096 ridge
+    dense, 2 rows per input, S/N 100, rho 0: 0.024 v 0.013 lasso
+    dense, 2 rows per input, S/N 100, rho 0.7: 0.039 v 0.012 lasso
+    dense, 2 rows per input, S/N 10000, rho 0: 0.019 v 0.000 lasso
+    dense, 2 rows per input, S/N 10000, rho 0.7: 0.031 v 0.000 ridge
+    dense, 3 rows per input, S/N 100, rho 0: 0.007 v 0.005 lasso
+    dense, 3 rows per input, S/N 100, rho 0.7: 0.014 v 0.006 ridge
+    dense, 3 rows per input, S/N 10000, rho 0: 0.002 v 0.000 lasso
+    dense, 3 rows per input, S/N 10000, rho 0.7: 0.008 v 0.000 lasso
+    dense, 3 rows per input, S/N 3, rho 0: 0.201 v 0.177 ridge
+    dense, 30 rows per input, S/N 0.3, rho 0: 0.105 v 0.094 ridge
+    mixed, 1 rows per input, S/N 100, rho 0: 0.231 v 0.155 lasso
+    mixed, 1 rows per input, S/N 100, rho 0.7: 0.186 v 0.113 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0: 0.252 v 0.131 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0.7: 0.170 v 0.086 lasso
+    mixed, 10 rows per input, S/N 3, rho 0: 0.041 v 0.036 ridge
+    mixed, 2 rows per input, S/N 100, rho 0: 0.027 v 0.012 lasso
+    mixed, 2 rows per input, S/N 100, rho 0.7: 0.035 v 0.010 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0: 0.020 v 0.000 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0.7: 0.020 v 0.000 ridge
+    mixed, 3 rows per input, S/N 100, rho 0: 0.009 v 0.005 ridge
+    mixed, 3 rows per input, S/N 100, rho 0.7: 0.010 v 0.005 ridge
+    mixed, 3 rows per input, S/N 10000, rho 0: 0.003 v 0.000 lasso
+    mixed, 3 rows per input, S/N 10000, rho 0.7: 0.007 v 0.000 lasso
+    mixed, 30 rows per input, S/N 3, rho 0: 0.013 v 0.012 ridge
+    mixed, 30 rows per input, S/N 3, rho 0.7: 0.011 v 0.010 ridge
+    sparse, 0.5 rows per input, S/N 100, rho 0: 0.620 v 0.415 lasso
+    sparse, 0.5 rows per input, S/N 10000, rho 0: 0.605 v 0.345 lasso
+    sparse, 1 rows per input, S/N 100, rho 0: 0.050 v 0.010 lasso
+    sparse, 1 rows per input, S/N 100, rho 0.7: 0.084 v 0.020 lasso
+    sparse, 1 rows per input, S/N 10000, rho 0: 0.024 v 0.000 lasso
+    sparse, 1 rows per input, S/N 10000, rho 0.7: 0.068 v 0.002 lasso
+    sparse, 2 rows per input, S/N 10000, rho 0: 0.002 v 0.000 lasso
+    sparse, 2 rows per input, S/N 10000, rho 0.7: 0.004 v 0.000 lasso
+    sparse, 3 rows per input, S/N 10000, rho 0.7: 0.001 v 0.000 lasso
+(no mark) today, reported equation, v ridge / lasso: 89 of 168 cells fail: FAILED
+    dense, 0.5 rows per input, S/N 100, rho 0: 1.000 v 0.687 ridge
+    dense, 0.5 rows per input, S/N 100, rho 0.7: 1.000 v 0.571 ridge
+    dense, 0.5 rows per input, S/N 10000, rho 0: 1.000 v 0.886 ridge
+    dense, 0.5 rows per input, S/N 10000, rho 0.7: 1.000 v 0.630 ridge
+    dense, 0.5 rows per input, S/N 3, rho 0.7: 1.000 v 0.777 ridge
+    dense, 1 rows per input, S/N 100, rho 0: 0.917 v 0.257 ridge
+    dense, 1 rows per input, S/N 100, rho 0.7: 0.783 v 0.199 ridge
+    dense, 1 rows per input, S/N 10000, rho 0: 0.974 v 0.200 ridge
+    dense, 1 rows per input, S/N 10000, rho 0.7: 0.719 v 0.096 ridge
+    dense, 1 rows per input, S/N 3, rho 0: 1.025 v 0.841 ridge
+    dense, 1 rows per input, S/N 3, rho 0.7: 0.881 v 0.623 ridge
+    dense, 10 rows per input, S/N 0.3, rho 0: 0.852 v 0.266 ridge
+    dense, 10 rows per input, S/N 0.3, rho 0.7: 0.591 v 0.249 ridge
+    dense, 10 rows per input, S/N 100, rho 0.7: 0.002 v 0.001 lasso
+    dense, 10 rows per input, S/N 3, rho 0: 0.087 v 0.041 ridge
+    dense, 10 rows per input, S/N 3, rho 0.7: 0.100 v 0.036 ridge
+    dense, 100 rows per input, S/N 0.3, rho 0: 0.085 v 0.031 ridge
+    dense, 100 rows per input, S/N 0.3, rho 0.7: 0.096 v 0.031 ridge
+    dense, 100 rows per input, S/N 3, rho 0: 0.005 v 0.004 ridge
+    dense, 100 rows per input, S/N 3, rho 0.7: 0.006 v 0.003 ridge
+    dense, 2 rows per input, S/N 0.3, rho 0: 1.130 v 0.872 ridge
+    dense, 2 rows per input, S/N 100, rho 0: 0.429 v 0.013 lasso
+    dense, 2 rows per input, S/N 100, rho 0.7: 0.198 v 0.012 lasso
+    dense, 2 rows per input, S/N 10000, rho 0: 0.533 v 0.000 lasso
+    dense, 2 rows per input, S/N 10000, rho 0.7: 0.222 v 0.000 ridge
+    dense, 2 rows per input, S/N 3, rho 0: 0.839 v 0.342 ridge
+    dense, 2 rows per input, S/N 3, rho 0.7: 0.549 v 0.227 ridge
+    dense, 3 rows per input, S/N 0.3, rho 0: 1.033 v 0.640 ridge
+    dense, 3 rows per input, S/N 0.3, rho 0.7: 0.907 v 0.507 ridge
+    dense, 3 rows per input, S/N 100, rho 0: 0.039 v 0.005 lasso
+    dense, 3 rows per input, S/N 100, rho 0.7: 0.047 v 0.006 ridge
+    dense, 3 rows per input, S/N 10000, rho 0: 0.023 v 0.000 lasso
+    dense, 3 rows per input, S/N 10000, rho 0.7: 0.044 v 0.000 lasso
+    dense, 3 rows per input, S/N 3, rho 0: 0.627 v 0.177 ridge
+    dense, 3 rows per input, S/N 3, rho 0.7: 0.389 v 0.139 ridge
+    dense, 30 rows per input, S/N 0.3, rho 0: 0.341 v 0.094 ridge
+    dense, 30 rows per input, S/N 0.3, rho 0.7: 0.277 v 0.098 ridge
+    dense, 30 rows per input, S/N 3, rho 0: 0.019 v 0.011 lasso
+    dense, 30 rows per input, S/N 3, rho 0.7: 0.026 v 0.011 ridge
+    mixed, 0.5 rows per input, S/N 100, rho 0: 1.000 v 0.848 lasso
+    mixed, 0.5 rows per input, S/N 100, rho 0.7: 1.000 v 0.644 ridge
+    mixed, 0.5 rows per input, S/N 10000, rho 0: 1.000 v 0.784 ridge
+    mixed, 0.5 rows per input, S/N 10000, rho 0.7: 1.000 v 0.612 lasso
+    mixed, 0.5 rows per input, S/N 3, rho 0.7: 1.000 v 0.714 ridge
+    mixed, 1 rows per input, S/N 100, rho 0: 0.745 v 0.155 lasso
+    mixed, 1 rows per input, S/N 100, rho 0.7: 0.588 v 0.113 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0: 0.939 v 0.131 lasso
+    mixed, 1 rows per input, S/N 10000, rho 0.7: 0.644 v 0.086 lasso
+    mixed, 1 rows per input, S/N 3, rho 0: 1.004 v 0.655 ridge
+    mixed, 1 rows per input, S/N 3, rho 0.7: 0.944 v 0.547 ridge
+    mixed, 10 rows per input, S/N 0.3, rho 0: 0.579 v 0.273 lasso
+    mixed, 10 rows per input, S/N 0.3, rho 0.7: 0.472 v 0.275 ridge
+    mixed, 10 rows per input, S/N 100, rho 0: 0.002 v 0.001 ridge
+    mixed, 10 rows per input, S/N 100, rho 0.7: 0.003 v 0.001 ridge
+    mixed, 10 rows per input, S/N 3, rho 0: 0.097 v 0.036 ridge
+    mixed, 10 rows per input, S/N 3, rho 0.7: 0.069 v 0.035 lasso
+    mixed, 100 rows per input, S/N 0.3, rho 0: 0.092 v 0.036 ridge
+    mixed, 100 rows per input, S/N 0.3, rho 0.7: 0.073 v 0.033 ridge
+    mixed, 100 rows per input, S/N 3, rho 0: 0.006 v 0.003 ridge
+    mixed, 100 rows per input, S/N 3, rho 0.7: 0.008 v 0.003 ridge
+    mixed, 2 rows per input, S/N 100, rho 0: 0.139 v 0.012 lasso
+    mixed, 2 rows per input, S/N 100, rho 0.7: 0.177 v 0.010 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0: 0.130 v 0.000 lasso
+    mixed, 2 rows per input, S/N 10000, rho 0.7: 0.081 v 0.000 ridge
+    mixed, 2 rows per input, S/N 3, rho 0: 0.551 v 0.255 lasso
+    mixed, 2 rows per input, S/N 3, rho 0.7: 0.434 v 0.235 ridge
+    mixed, 3 rows per input, S/N 0.3, rho 0: 1.023 v 0.748 ridge
+    mixed, 3 rows per input, S/N 0.3, rho 0.7: 0.999 v 0.717 lasso
+    mixed, 3 rows per input, S/N 100, rho 0: 0.044 v 0.005 ridge
+    mixed, 3 rows per input, S/N 100, rho 0.7: 0.054 v 0.005 ridge
+    mixed, 3 rows per input, S/N 10000, rho 0: 0.040 v 0.000 lasso
+    mixed, 3 rows per input, S/N 10000, rho 0.7: 0.033 v 0.000 lasso
+    mixed, 3 rows per input, S/N 3, rho 0: 0.318 v 0.184 lasso
+    mixed, 3 rows per input, S/N 3, rho 0.7: 0.415 v 0.149 ridge
+    mixed, 30 rows per input, S/N 0.3, rho 0: 0.220 v 0.112 ridge
+    mixed, 30 rows per input, S/N 0.3, rho 0.7: 0.188 v 0.096 ridge
+    mixed, 30 rows per input, S/N 3, rho 0: 0.025 v 0.012 ridge
+    mixed, 30 rows per input, S/N 3, rho 0.7: 0.025 v 0.010 ridge
+    sparse, 0.5 rows per input, S/N 100, rho 0: 1.000 v 0.415 lasso
+    sparse, 0.5 rows per input, S/N 100, rho 0.7: 1.000 v 0.535 lasso
+    sparse, 0.5 rows per input, S/N 10000, rho 0: 1.000 v 0.345 lasso
+    sparse, 0.5 rows per input, S/N 10000, rho 0.7: 1.000 v 0.469 lasso
+    sparse, 0.5 rows per input, S/N 3, rho 0: 1.000 v 0.904 ridge
+    sparse, 1 rows per input, S/N 3, rho 0: 0.802 v 0.506 lasso
+    sparse, 1 rows per input, S/N 3, rho 0.7: 0.765 v 0.497 lasso
+    sparse, 10 rows per input, S/N 0.3, rho 0: 0.300 v 0.199 lasso
+    sparse, 2 rows per input, S/N 0.3, rho 0.7: 0.988 v 0.669 ridge
+    sparse, 3 rows per input, S/N 0.3, rho 0: 0.964 v 0.722 lasso
+    sparse, 3 rows per input, S/N 0.3, rho 0.7: 0.957 v 0.624 ridge
+
+mean error / signal variance (cap 2), both correlations together
+| truth | S/N | rows per input | adaptive best | adaptive avg | uniform avg | today best | today avg | linear_only best | linear_only avg | ridge | lasso | terms, adaptive best |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sparse | 0.3 | 0.5 | 1 | 0.94 | 1.1 | 1 | 0.93 | 1 | 0.95 | 1.2 | 1.2 | 0.0 |
+| sparse | 0.3 | 1 | 1 | 0.91 | 1 | 1 | 0.91 | 1.1 | 1 | 1.2 | 1.3 | 0.0 |
+| sparse | 0.3 | 2 | 1 | 0.81 | 0.67 | 1 | 0.82 | 0.98 | 0.77 | 0.81 | 0.84 | 0.1 |
+| sparse | 0.3 | 3 | 0.94 | 0.72 | 0.54 | 0.96 | 0.75 | 0.94 | 0.69 | 0.68 | 0.68 | 0.2 |
+| sparse | 0.3 | 10 | 0.24 | 0.19 | 0.18 | 0.26 | 0.23 | 0.24 | 0.2 | 0.29 | 0.2 | 1.5 |
+| sparse | 0.3 | 30 | 0.028 | 0.027 | 0.034 | 0.031 | 0.027 | 0.027 | 0.027 | 0.1 | 0.058 | 2.0 |
+| sparse | 0.3 | 100 | 0.0061 | 0.0058 | 0.0072 | 0.0051 | 0.0049 | 0.0055 | 0.0054 | 0.035 | 0.018 | 2.0 |
+| sparse | 3 | 0.5 | 1 | 0.86 | 0.73 | 1 | 0.82 | 0.97 | 0.75 | 0.9 | 0.9 | 0.0 |
+| sparse | 3 | 1 | 0.82 | 0.53 | 0.36 | 0.78 | 0.5 | 0.69 | 0.36 | 0.65 | 0.5 | 0.3 |
+| sparse | 3 | 2 | 0.14 | 0.11 | 0.098 | 0.15 | 0.11 | 0.089 | 0.08 | 0.24 | 0.16 | 1.7 |
+| sparse | 3 | 3 | 0.036 | 0.036 | 0.044 | 0.033 | 0.034 | 0.036 | 0.036 | 0.13 | 0.073 | 2.0 |
+| sparse | 3 | 10 | 0.0064 | 0.0066 | 0.0079 | 0.0061 | 0.0061 | 0.0065 | 0.007 | 0.038 | 0.02 | 2.0 |
+| sparse | 3 | 30 | 0.002 | 0.0021 | 0.0023 | 0.002 | 0.002 | 0.0021 | 0.0021 | 0.012 | 0.0066 | 2.0 |
+| sparse | 3 | 100 | 0.00053 | 0.00052 | 0.00056 | 0.00052 | 0.0005 | 0.00052 | 0.00053 | 0.0033 | 0.0018 | 2.0 |
+| sparse | 100 | 0.5 | 1 | 0.82 | 0.57 | 1 | 0.77 | 0.99 | 0.64 | 0.71 | 0.47 | 0.0 |
+| sparse | 100 | 1 | 0.12 | 0.097 | 0.067 | 0.024 | 0.022 | 0.018 | 0.014 | 0.19 | 0.015 | 1.8 |
+| sparse | 100 | 2 | 0.0028 | 0.003 | 0.0035 | 0.0012 | 0.0012 | 0.0012 | 0.0012 | 0.013 | 0.0043 | 2.0 |
+| sparse | 100 | 3 | 0.002 | 0.002 | 0.0021 | 0.00075 | 0.00075 | 0.00075 | 0.00076 | 0.0054 | 0.0024 | 2.0 |
+| sparse | 100 | 10 | 0.00028 | 0.00029 | 0.0003 | 0.00016 | 0.00016 | 0.00016 | 0.00016 | 0.0013 | 0.00067 | 2.0 |
+| sparse | 100 | 30 | 7.9e-05 | 8.1e-05 | 8.4e-05 | 6.3e-05 | 6.4e-05 | 6.9e-05 | 6.9e-05 | 0.00036 | 0.0002 | 2.0 |
+| sparse | 100 | 100 | 2.2e-05 | 2.2e-05 | 2.3e-05 | 1.9e-05 | 2e-05 | 2.2e-05 | 2e-05 | 0.0001 | 6e-05 | 2.0 |
+| sparse | 10000 | 0.5 | 1 | 0.84 | 0.58 | 1 | 0.79 | 1 | 0.66 | 0.68 | 0.41 | 0.0 |
+| sparse | 10000 | 1 | 0.044 | 0.053 | 0.046 | 0.017 | 0.012 | 0.0053 | 0.0047 | 0.12 | 0.001 | 1.9 |
+| sparse | 10000 | 2 | 0.0025 | 0.0026 | 0.0028 | 1e-05 | 1e-05 | 1e-05 | 1e-05 | 0.00012 | 3.9e-05 | 2.0 |
+| sparse | 10000 | 3 | 0.00091 | 0.00094 | 0.00099 | 8.3e-06 | 8.3e-06 | 8.3e-06 | 8.4e-06 | 5.8e-05 | 2.6e-05 | 2.0 |
+| sparse | 10000 | 10 | 8.9e-05 | 9e-05 | 9e-05 | 2e-06 | 2e-06 | 1.2e-05 | 1e-05 | 1.2e-05 | 5.9e-06 | 2.0 |
+| sparse | 10000 | 30 | 1.3e-05 | 1.3e-05 | 1.3e-05 | 5e-07 | 5e-07 | 4.1e-06 | 3.9e-06 | 3.3e-06 | 1.6e-06 | 2.0 |
+| sparse | 10000 | 100 | 1.2e-06 | 1.2e-06 | 1.2e-06 | 1.6e-07 | 1.6e-07 | 5.6e-07 | 5.4e-07 | 1e-06 | 5e-07 | 2.0 |
+| dense | 0.3 | 0.5 | 1 | 0.97 | 1.2 | 1 | 0.99 | 1 | 1 | 1.2 | 1.2 | 0.0 |
+| dense | 0.3 | 1 | 1 | 0.92 | 0.96 | 1 | 0.94 | 1.1 | 1.1 | 1.2 | 1.3 | 0.0 |
+| dense | 0.3 | 2 | 1 | 0.87 | 0.75 | 1.1 | 0.89 | 1.1 | 0.88 | 0.88 | 1 | 0.1 |
+| dense | 0.3 | 3 | 0.98 | 0.75 | 0.54 | 0.97 | 0.78 | 0.98 | 0.74 | 0.57 | 0.73 | 0.2 |
+| dense | 0.3 | 10 | 0.63 | 0.39 | 0.26 | 0.72 | 0.57 | 0.48 | 0.4 | 0.26 | 0.31 | 2.3 |
+| dense | 0.3 | 30 | 0.14 | 0.12 | 0.1 | 0.31 | 0.25 | 0.11 | 0.11 | 0.096 | 0.1 | 8.5 |
+| dense | 0.3 | 100 | 0.034 | 0.034 | 0.032 | 0.09 | 0.076 | 0.032 | 0.032 | 0.031 | 0.033 | 10.6 |
+| dense | 3 | 0.5 | 1 | 0.88 | 0.7 | 1 | 0.86 | 1 | 0.79 | 0.85 | 0.96 | 0.0 |
+| dense | 3 | 1 | 0.96 | 0.74 | 0.53 | 0.95 | 0.75 | 0.97 | 0.62 | 0.73 | 0.89 | 0.1 |
+| dense | 3 | 2 | 0.63 | 0.42 | 0.28 | 0.69 | 0.53 | 0.59 | 0.38 | 0.28 | 0.33 | 2.2 |
+| dense | 3 | 3 | 0.32 | 0.23 | 0.17 | 0.51 | 0.37 | 0.27 | 0.23 | 0.16 | 0.17 | 5.8 |
+| dense | 3 | 10 | 0.049 | 0.043 | 0.041 | 0.093 | 0.079 | 0.048 | 0.044 | 0.039 | 0.039 | 9.9 |
+| dense | 3 | 30 | 0.012 | 0.012 | 0.012 | 0.022 | 0.02 | 0.012 | 0.012 | 0.011 | 0.011 | 10.8 |
+| dense | 3 | 100 | 0.0037 | 0.0036 | 0.0036 | 0.0054 | 0.0049 | 0.0037 | 0.0036 | 0.0036 | 0.0037 | 11.2 |
+| dense | 100 | 0.5 | 1 | 0.84 | 0.61 | 1 | 0.81 | 1 | 0.72 | 0.63 | 0.82 | 0.0 |
+| dense | 100 | 1 | 0.85 | 0.52 | 0.27 | 0.85 | 0.61 | 0.67 | 0.37 | 0.23 | 0.28 | 0.6 |
+| dense | 100 | 2 | 0.041 | 0.037 | 0.031 | 0.31 | 0.18 | 0.026 | 0.021 | 0.013 | 0.012 | 11.1 |
+| dense | 100 | 3 | 0.011 | 0.011 | 0.01 | 0.043 | 0.03 | 0.0081 | 0.0079 | 0.0057 | 0.0056 | 11.4 |
+| dense | 100 | 10 | 0.0013 | 0.0013 | 0.0013 | 0.0019 | 0.0016 | 0.0015 | 0.0014 | 0.0011 | 0.0011 | 11.6 |
+| dense | 100 | 30 | 0.00037 | 0.00037 | 0.00037 | 0.00044 | 0.00042 | 0.00049 | 0.00047 | 0.00036 | 0.00036 | 11.8 |
+| dense | 100 | 100 | 0.0001 | 0.0001 | 0.0001 | 0.00011 | 0.00011 | 0.00013 | 0.00013 | 0.0001 | 0.0001 | 11.8 |
+| dense | 10000 | 0.5 | 1 | 0.88 | 0.69 | 1 | 0.85 | 1 | 0.78 | 0.76 | 0.86 | 0.0 |
+| dense | 10000 | 1 | 0.82 | 0.55 | 0.28 | 0.85 | 0.62 | 0.71 | 0.37 | 0.15 | 0.23 | 1.2 |
+| dense | 10000 | 2 | 0.025 | 0.03 | 0.025 | 0.38 | 0.24 | 0.019 | 0.014 | 0.00011 | 0.00011 | 11.1 |
+| dense | 10000 | 3 | 0.0046 | 0.0053 | 0.005 | 0.034 | 0.021 | 0.0021 | 0.0019 | 5.6e-05 | 5.5e-05 | 11.9 |
+| dense | 10000 | 10 | 0.00023 | 0.00023 | 0.00023 | 0.00028 | 0.00018 | 0.00023 | 0.00021 | 1.2e-05 | 1.2e-05 | 11.8 |
+| dense | 10000 | 30 | 2.3e-05 | 2.3e-05 | 2.3e-05 | 1.3e-05 | 8.9e-06 | 7e-05 | 7e-05 | 3.3e-06 | 3.4e-06 | 11.9 |
+| dense | 10000 | 100 | 2.9e-06 | 2.9e-06 | 2.9e-06 | 1.4e-06 | 1.3e-06 | 4.4e-05 | 4.4e-05 | 1e-06 | 1.1e-06 | 11.9 |
+| mixed | 0.3 | 0.5 | 1 | 0.95 | 1.2 | 1 | 0.96 | 1 | 1 | 1.2 | 1.3 | 0.0 |
+| mixed | 0.3 | 1 | 1 | 0.93 | 0.95 | 1 | 0.95 | 1.1 | 1 | 1.2 | 1.3 | 0.0 |
+| mixed | 0.3 | 2 | 1 | 0.86 | 0.72 | 1 | 0.87 | 1 | 0.85 | 0.92 | 0.99 | 0.1 |
+| mixed | 0.3 | 3 | 0.98 | 0.8 | 0.61 | 1 | 0.83 | 1 | 0.8 | 0.74 | 0.77 | 0.1 |
+| mixed | 0.3 | 10 | 0.47 | 0.34 | 0.25 | 0.53 | 0.43 | 0.47 | 0.35 | 0.28 | 0.28 | 1.7 |
+| mixed | 0.3 | 30 | 0.15 | 0.11 | 0.1 | 0.2 | 0.17 | 0.15 | 0.12 | 0.1 | 0.11 | 5.1 |
+| mixed | 0.3 | 100 | 0.051 | 0.04 | 0.037 | 0.082 | 0.071 | 0.043 | 0.039 | 0.034 | 0.034 | 6.6 |
+| mixed | 3 | 0.5 | 1 | 0.88 | 0.72 | 1 | 0.85 | 1 | 0.78 | 0.83 | 0.93 | 0.0 |
+| mixed | 3 | 1 | 0.97 | 0.73 | 0.47 | 0.97 | 0.75 | 0.97 | 0.58 | 0.6 | 0.63 | 0.2 |
+| mixed | 3 | 2 | 0.48 | 0.29 | 0.22 | 0.49 | 0.34 | 0.4 | 0.26 | 0.27 | 0.25 | 1.6 |
+| mixed | 3 | 3 | 0.34 | 0.19 | 0.15 | 0.37 | 0.26 | 0.24 | 0.17 | 0.17 | 0.17 | 3.2 |
+| mixed | 3 | 10 | 0.055 | 0.044 | 0.039 | 0.083 | 0.067 | 0.054 | 0.045 | 0.036 | 0.036 | 6.9 |
+| mixed | 3 | 30 | 0.014 | 0.013 | 0.012 | 0.025 | 0.02 | 0.014 | 0.013 | 0.011 | 0.012 | 8.7 |
+| mixed | 3 | 100 | 0.0039 | 0.0037 | 0.0036 | 0.0071 | 0.0059 | 0.0037 | 0.0037 | 0.0034 | 0.0035 | 10.0 |
+| mixed | 100 | 0.5 | 1 | 0.88 | 0.63 | 1 | 0.84 | 1 | 0.74 | 0.75 | 0.78 | 0.0 |
+| mixed | 100 | 1 | 0.72 | 0.41 | 0.21 | 0.67 | 0.43 | 0.51 | 0.22 | 0.19 | 0.13 | 0.7 |
+| mixed | 100 | 2 | 0.081 | 0.043 | 0.031 | 0.16 | 0.089 | 0.04 | 0.025 | 0.012 | 0.011 | 7.8 |
+| mixed | 100 | 3 | 0.012 | 0.011 | 0.0094 | 0.049 | 0.034 | 0.01 | 0.0078 | 0.0053 | 0.0054 | 10.1 |
+| mixed | 100 | 10 | 0.0015 | 0.0015 | 0.0014 | 0.0027 | 0.0022 | 0.0015 | 0.0014 | 0.0012 | 0.0012 | 11.0 |
+| mixed | 100 | 30 | 0.00034 | 0.00034 | 0.00033 | 0.00041 | 0.0004 | 0.00048 | 0.00046 | 0.00031 | 0.00031 | 11.3 |
+| mixed | 100 | 100 | 0.0001 | 0.0001 | 0.0001 | 0.00013 | 0.00012 | 0.00013 | 0.00012 | 9.7e-05 | 9.8e-05 | 11.6 |
+| mixed | 10000 | 0.5 | 1 | 0.85 | 0.6 | 1 | 0.8 | 0.99 | 0.69 | 0.7 | 0.75 | 0.0 |
+| mixed | 10000 | 1 | 0.78 | 0.43 | 0.21 | 0.79 | 0.49 | 0.63 | 0.23 | 0.13 | 0.11 | 0.7 |
+| mixed | 10000 | 2 | 0.039 | 0.027 | 0.02 | 0.11 | 0.074 | 0.028 | 0.014 | 0.00012 | 0.00012 | 7.8 |
+| mixed | 10000 | 3 | 0.0074 | 0.006 | 0.0051 | 0.037 | 0.024 | 0.0043 | 0.0026 | 5.8e-05 | 5.7e-05 | 9.9 |
+| mixed | 10000 | 10 | 0.00023 | 0.00024 | 0.00023 | 0.00042 | 0.00027 | 0.00022 | 0.00018 | 1e-05 | 1.1e-05 | 11.8 |
+| mixed | 10000 | 30 | 2.4e-05 | 2.2e-05 | 2.2e-05 | 1.9e-05 | 1.6e-05 | 8.1e-05 | 7.9e-05 | 3.4e-06 | 3.5e-06 | 11.7 |
+| mixed | 10000 | 100 | 2.6e-06 | 2.6e-06 | 2.6e-06 | 1.3e-06 | 1.3e-06 | 1.6e-05 | 1.6e-05 | 1.1e-06 | 1.2e-06 | 11.9 |
+
+cells worse than the better of ridge and lasso (rule of the marks)
+| arm | S/N .3 and 3 (84 cells) | S/N 100 and 10,000 (84 cells) |
+|---|---|---|
+| adaptive best | 42 | 38 |
+| adaptive avg | 27 | 41 |
+| uniform avg | 5 | 32 |
+| today best | 50 | 39 |
+| today avg | 38 | 36 |
+| linear_only best | 38 | 36 |
+| linear_only avg | 23 | 29 |
