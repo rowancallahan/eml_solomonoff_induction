@@ -384,3 +384,4 @@ Owner, 02:17:01 UTC in the coordinator's chat: "See if you can lower the total s
 - Chosen by the number of pushed jobs, that is by how fast a host was. Nobody had opened a row, and no set, package or result played a part.
 - Jobs already pushed by an archived host count as they are. An unfinished job is repeated whole, with every method of that job, on a kept host; its partial rows are lost and never compared.
 - The list of moves is one commit of synthesis; at the grading each move is checked against the pushes: no job that was pushed complete may move.
+- **Moves checked** (synthesis edbce26c, list f7d0c32fa4c39149, `audit/moves_check.py`, file names only): 224 jobs, each once; 109 moved, all from the 18 stopped hosts to the ten kept; none had been pushed complete by its old host, none was pushed by two hosts.

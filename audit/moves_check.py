@@ -1,0 +1,6 @@
+"""Moves in the sealed run: compares two versions of notes/family_shards.tsv.  usage: moves_check.py OLD NEW    File names only, no row is opened.  Stops if a job is lost or double, or if one moved although its old host had pushed it complete."""
+import sys, subprocess, collections
+L = lambda p: {tuple(l.split()[:3]): l.split()[3] for l in open(p) if l[0] != "#" and l.strip() and l.strip() != "END"}; A, B = map(L, sys.argv[1:3]); assert set(A) == set(B) and len(A) == 224 and sum(l[0] != "#" and len(l.split()) == 4 for l in open(sys.argv[2])) == 224
+tree = lambda h: set(subprocess.run(["git", "ls-tree", "-r", "--name-only", f"origin/{h}", "results/"], capture_output=True, text=True).stdout.split()); T = {h: tree(h) for h in {*A.values(), *B.values()}}; name = lambda k: f"results/family_{k[2]}_{k[0]}_{k[1][0]}.jsonl"
+M = [k for k in A if A[k] != B[k]]; bad = [(k, A[k], B[k]) for k in M if name(k) in T[A[k]]]; two = [(k, [h for h in T if name(k) in T[h]]) for k in B if sum(name(k) in t for t in T.values()) > 1]
+print(len(M), "moved, from", sorted({A[k] for k in M}), "to", sorted({B[k] for k in M})); print("done by the host named now:", sum(name(k) in T[B[k]] for k in B), "of 224"); print("moved although pushed complete:", bad); print("pushed by two hosts:", two); assert not bad and not two
