@@ -1,0 +1,24 @@
+# Trial on DEVELOPMENT sets only
+# driver 5139b54b
+# blocks 5139b54b data_real_trial
+rdev_03 0/5 sym synthesis
+rdev_03 0/5 lin synthesis
+rdev_03 0/5 tab synthesis
+rdev_01 0/5 sym synthesis
+rdev_01 0/5 lin synthesis
+rdev_01 0/5 tab synthesis
+rdev_02 0/5 sym synthesis
+rdev_02 0/5 lin synthesis
+rdev_02 0/5 tab synthesis
+rdev_05 0/5 sym synthesis
+rdev_05 0/5 lin synthesis
+rdev_05 0/5 tab synthesis
+rdev_00 0/5 sym synthesis
+rdev_00 0/5 lin synthesis
+rdev_00 0/5 tab synthesis
+rdev_04 0/5 sym synthesis
+rdev_04 0/5 lin synthesis
+rdev_04 0/5 tab synthesis
+rdev_03 0/1 side synthesis
+rdev_05 0/1 side synthesis
+END
