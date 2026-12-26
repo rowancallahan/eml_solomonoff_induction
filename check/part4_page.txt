@@ -1,0 +1,8 @@
+page: 1.0 9.6 17.3 24.3 37.2 65.0 146 201 | here: 1.0 9.6 17.3 24.3 37.2 65.0 145.6 201.0
+page: 1.0 10.2 17.4 23.6 34.1 54.5 99.5 20.0 | here: 1.0 10.2 17.4 23.6 34.1 54.5 99.5 20.0
+theorem 1, plain terms only, sum over all sets of 12 inputs: few 0.6667 unknown 0.6423
+theorem 4: smallest unknown / few 0.4444 (page 4/9)
+evidence, integral over s written out 0.31292139, formula 0.31292139
+Linear, k = p, 10 rows: program 1.181035, page 1.198029
+Linear, k = p, 30 rows: program 19.320253, page 19.334263
+Linear, k = p, 200 rows: program 174.392456, page 174.394691
