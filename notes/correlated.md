@@ -50,3 +50,7 @@ This agrees with the simulation: which and how many inputs enter matters, not th
 **Excluded:** exp output and ln y noise compete only without a background.
 **Added while the run was going, before any result was seen:** the prior on g alone on the same 112 sets, whatever the first run says, and 10 of today's fits again, because the stored ones were made under another load of the machine. The marks stay as they are, 10% included.
 **First start stopped after 13 sets** (the search proposed an exp output for a model with a background; my assert ended it). Such equations now have no evidence; all 112 sets run again from the start, no result was looked at beyond t of the first sets.
+
+## Second question, marks fixed before the run: add the background AFTER today's search
+On the 112 sets I saw, after reading the marks above, that adding the background to today's unchanged equation keeps 91% of the gain. That was found on these sets, so it is checked on the other 448 open sets, from the stored equations, no new fits (background_after.py .. rest). The equation and so the right terms cannot change; t = its best value given the equation, prior on g.
+Marks: mean capped error in range lower, 80% interval of the paired difference excludes 0; background on in at most 10% of the truly sparse sets (test1, at most 10 terms); no block (test1, breadth, dense) worse by more than .002. Beside it: today's line of many small effects INSTEAD of the equation where it leads.

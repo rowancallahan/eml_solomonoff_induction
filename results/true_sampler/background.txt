@@ -1,0 +1,49 @@
+| arm against today | sets | right won : lost | mean error, today -> arm | difference (error) | 80% interval | better : worse by .001 |
+|---|---|---|---|---|---|---|
+| background | 112 | 6 : 9 | 0.2672 -> 0.1928 | -0.0745 (0.0169) | -0.0965 to -0.0533 | 35 : 7 |
+| hyper | 112 | 4 : 2 | 0.2672 -> 0.2703 | +0.0030 (0.0092) | -0.0074 to +0.0149 | 11 : 3 |
+| today again | 10 | 0 : 0 | 0.3055 -> 0.3055 | +0.0000 (0.0000) | +0.0000 to +0.0000 | 0 : 0 |
+today again, another equation in 0 of 10
+background on in truly sparse sets: 7 of 51 = 14% [(820055, 9, 10.0, 1.0), (820105, 5, 3.0, 1.0), (820185, 7, 1.0, 1.0), (820190, 2, 1.0, 0.262), (820195, 10, 0.3, 0.001), (820295, 8, 10.0, 0.931), (820355, 10, 1.0, 1.0)]
+
+| mean error (right) | sets | today | hyper | background | linear: average | linear: ridge | linear: lasso |
+|---|---|---|---|---|---|---|---|
+| test1, at most 10 terms | 51 | 0.1518 (39) | 0.1503 (42) | 0.1414 (40) | 0.2171 | 0.4155 | 0.2400 |
+| test1, more | 21 | 0.3308 (17) | 0.3206 (18) | 0.2647 (16) | 0.2732 | 0.4050 | 0.2441 |
+| breadth | 20 | 0.0952 (11) | 0.1464 (10) | 0.0938 (10) | 0.0953 | 0.3766 | 0.1052 |
+| dense | 20 | 0.6668 (18) | 0.6474 (17) | 0.3471 (16) | 0.4093 | 0.3803 | 0.4322 |
+| all, background on | 41 | 0.5066 (30) | 0.5159 (30) | 0.3042 (25) | 0.3253 | 0.4006 | 0.3267 |
+| all, background off | 71 | 0.1290 (55) | 0.1284 (57) | 0.1284 (57) | 0.1910 | 0.4001 | 0.2073 |
+820050 0.001 -> 0.008 lost t 100.0 share 1.0 normal
+820060 0.668 -> 0.312 won t 1.0 share 1.0 normal
+820085 0.692 -> 0.511 won t 0.3 share 0.16 normal
+820100 0.241 -> 0.134 lost t 1.0 share 1.0 normal
+820185 0.191 -> 0.141 lost t 1.0 share 1.0 normal
+820265 1.000 -> 0.712  t 1.0 share 1.0 normal
+820275 0.784 -> 0.364  t 1.0 share 1.0 normal
+820285 0.015 -> 0.001 won t 0.0 share 0.0 normal
+820295 0.003 -> 0.006 lost t 10.0 share 0.93 normal
+820305 0.030 -> 0.007 won t 0.0 share 0.0 normal
+820330 0.800 -> 0.761  t 1.0 share 1.0 normal
+820335 0.064 -> 0.022  t 0.0 share 0.0 normal
+820340 0.024 -> 0.042 lost t 1.0 share 0.07 normal
+820355 0.860 -> 0.435 won t 1.0 share 1.0 normal
+830035 0.014 -> 0.017 lost t 10.0 share 0.01 normal
+830045 0.002 -> 0.040  t 0.0 share 0.0 normal
+830055 0.294 -> 0.240  t 1.0 share 1.0 normal
+845000 0.735 -> 0.329  t 3.0 share 1.0 normal
+845005 0.144 -> 0.088 lost t 1.0 share 0.86 normal
+845010 1.000 -> 0.315  t 10.0 share 1.0 normal
+845020 1.000 -> 0.700  t 30.0 share 1.0 normal
+845025 0.702 -> 0.530 lost t 1.0 share 1.0 normal
+845030 1.000 -> 0.522  t 10.0 share 1.0 normal
+845035 0.371 -> 0.068  t 3.0 share 0.24 normal
+845040 0.876 -> 0.055  t 100.0 share 1.0 normal
+845045 0.244 -> 0.237 lost t 3.0 share 0.47 normal
+845055 1.000 -> 0.743  t 3.0 share 1.0 normal
+845060 0.868 -> 0.299  t 1.0 share 1.0 normal
+845065 0.785 -> 0.379  t 0.3 share 0.27 normal
+845070 1.000 -> 0.141  t 10.0 share 1.0 normal
+845075 0.467 -> 0.124  t 1.0 share 1.0 normal
+845080 1.000 -> 0.359  t 100.0 share 1.0 normal
+845085 0.111 -> 0.031 won t 3.0 share 0.19 normal
