@@ -50,7 +50,7 @@ Ten of the 28 older development sets turned out to be simulated. So for the TEST
 ## New development sets against the TEST half (23 December)
 70 candidates (real-data ee15ca4) against the 21 sets, `audit/real_overlap.py`: value sets of all numeric columns, both ways, with a shifted copy as the measure of chance. **No candidate holds the rows of a TEST set; none has to go.** At most two columns of one pair agree by more than 30%, all of them counts or small whole numbers. Not compared by content: six files above 40 MB (taxi trips, insurance claims, music, trees, houses in California, colleges) and one without a usable column (solar flares); by description none is a TEST set. The TEST files were read for this comparison only; no value, summary or fit was printed.
 
-# TEST half: entered on 26 December, 06:30 UTC, before any export or fit (test no. 5)
+# TEST half: entered on 26 December, 06:20 UTC, before any export or fit (test no. 5)
 **Owner's word** (coordinator's chat, 26 December, 06:05:55 UTC, read there by the auditor): "Okay, sounds good. Run it when it's ready.", in answer to: "If the auditor passes the fix, should I run the 21 held-back real datasets once with `final-v3-fix`, TabPFN included?" The fix has passed (notes/family_result.md). **Once, all 21 sets. NO FIT BEFORE THE AUDITOR'S WRITTEN GO:** the hashes of the drivers and the assignment are still missing below.
 
 **Ours:** final-v3-fix 9db21775 (infer.py 5e8f56a09b370a60, model.py 7bf5d9371f612b32, bench_unified.py 934f2d3eac0b1b8b, near.py 447dae67140419d9), defaults, normal noise asked for as in every earlier real run. Verdicts rest on the printed equation alone.
