@@ -1,0 +1,7 @@
+case 8 part 0/1: 26820 equations, zero: {'terms linearly dependent (two ways to write one function)': 1} {'terms linearly dependent (two ways to write one function)': ['eml(x1, x1) + exp(x1) + ln(x1)']}
+case 7 part 0/1: 26820 equations, zero: {'terms linearly dependent (two ways to write one function)': 1} {'terms linearly dependent (two ways to write one function)': ['eml(x1, x1) + exp(x1) + ln(x1)']}
+case 6 part 0/1: 26820 equations, zero: {'terms linearly dependent (two ways to write one function)': 1} {'terms linearly dependent (two ways to write one function)': ['eml(x1, x1) + exp(x1) + ln(x1)']}
+case 3 part 0/1: 12883 equations, zero: {} {}
+case 1 part 0/1: 12883 equations, zero: {} {}
+case 2 part 0/1: 12883 equations, zero: {} {}
+case 4 part 0/1: 50851 equations, zero: {} {}
