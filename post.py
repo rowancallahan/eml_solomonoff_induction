@@ -5,7 +5,10 @@ given(m, st): posterior of the numbers v = (intercept, coefficients, free consta
 averaged(..): given that a term is in the equation, the mixture of these over the scored equations that hold it.  groups, terms, inputs: shares AMONG THE EQUATIONS FOUND; equations never scored are not counted."""
 import numpy as np, model as M; from scipy.special import stdtr, stdtrit, ndtr, ndtri, logsumexp; from scipy.optimize import brentq
 LEVELS = (.8, .95)
-def jac(m, st):  # d (fitted value in the space of the residuals) / d v
+def jac(m, st):  # (with a background: not covered)
+    assert m.H is None
+    return jac_(m, st)
+def jac_(m, st):  # d (fitted value in the space of the residuals) / d v
     K, v = len(st.trees), st.v; D = m.design(st.trees, v[1 + K:]); c, th = v[:1 + K], v[1 + K:]; eta = D @ c; h = 1e-6 * (1 + np.abs(eta)); g = -(m.res(st.top, eta + h) - m.res(st.top, eta - h)) / (2 * h); J = [g[:, None] * D]
     for i in range(len(th)):
         d = np.zeros(len(th)); d[i] = 1e-5 * (1 + abs(th[i])); v_ = (m.design(st.trees, th + d) - m.design(st.trees, th - d)) @ c / (2 * d[i])

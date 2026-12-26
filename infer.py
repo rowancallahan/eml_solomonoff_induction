@@ -62,7 +62,7 @@ class Model(model.Model):
         Bayes factor of the constant as one more column of the g-prior, g = N, y not centred, equal odds: it is dropped if N/2 (ln(1 + N rss0 / z'z) - ln(1 + N rss / z'z)) <= ln(1 + N) / 2, rss0 from a full refit. No time left: it stays."""
         K, z, t, best = len(st.trees), s.z @ s.z, s.late(), None
         if st.top or not K or s.noise == "poisson": return st
-        rss = lambda v: (r := s.res(0, s.design(st.trees, v[1 + K:]) @ v[:1 + K])) @ r
+        rss = lambda v: (r := s.res(0, s.wh(s.design(st.trees, v[1 + K:]) @ v[:1 + K]))) @ r
         for d in range(-1, model.NST if any(map(nth, st.trees)) else 0):  # starts: the constants found, then those of Model.score
             if time.time() > t: return st
             th = [tuple(c for _, q in st.items() for c in q)] if d < 0 else [s.init(e, d + 4 * st.trees[:i].count(e)) for i, e in enumerate(st.trees)]
@@ -88,7 +88,7 @@ class Model(model.Model):
                         c = s.state(st.top, [x if j != k else (rep(canon(e2)), th[:i] + th[i + 1:] if rep(canon(e2)) == e2 else None) for j, x in enumerate(it)]); best = max(best, c, key=lambda x: x.lp)
             if best is st: return st
             st = best
-    def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
+    def cen(s, t, F): W, F = s.W[t], s.wh(F); return (F - (F @ W.wm)[..., None]) * W.sw
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
         e = np.maximum(1 - R / s.W[t].zz, 1e-15)
@@ -249,7 +249,7 @@ def table(m, st):
     """Labels (root k / -1 new, path, subtree / None = delete), fast `gain`, size `pen`: top <= DREP levels of a subtree -> context around a sub-subtree; add leaf / context / clone."""
     if "fs" not in m.__dict__:  # the data rows used by the fast scores; memo of grow()
         ix = np.linspace(0, m.N - 1, min(m.N, SUB)).astype(int); m.Xs, m.fs, m.gm, m.tb = m.X[ix], {}, {}, {}
-        for t_, W in m.W.items(): sw = W.sw[ix]; wm = sw ** 2 / (sw ** 2).sum(); r = W.tc[ix] / sw; tc = (r - r @ wm) * sw; m.fs[t_] = (ix, sw, wm, tc, tc @ tc)
+        for t_, W in m.W.items(): sw = W.sw[ix]; wm = sw ** 2 / (sw ** 2).sum(); r = W.tc[ix] / sw if m.H is None else m.zl[ix]; tc = (r - r @ wm) * sw; m.fs[t_] = (ix, sw, wm, tc, tc @ tc)
     if st in m.tb: return m.tb[st]
     t, K, X = st.top, len(st.trees), m.Xs; it = st.items(); fz = [frz(e, iter(th)) for e, th in it]; nt = [len(th) for _, th in it]; n0 = sum(nt); F = np.array([ev(e, X, None) for e in fz]).reshape(K, len(X))
     T0 = [(("x", j), X[:, j], 1) for j in range(m.p)]; T0 += [((u, a), U[u](w), 2) for u in UN for a, w, _ in T0]; pr = {k: prep(m, t, np.delete(F, k, 0)) for k in range(K)} | {-1: prep(m, t, F)}
@@ -343,7 +343,7 @@ def rows(W, C):  # (W * C).sum(1) for few columns, column by column: the same su
     return b
 class Peel:
     def __init__(s, m, vs, rows=1000, single=False, extra=()):
-        s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.y[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, m.P, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
+        s.m, s.vs = m, list(vs); ix = np.linspace(0, m.N - 1, min(m.N, rows)).astype(int); s.X, s.y, s.N, s.n = m.X[ix], m.yl[ix], m.N, len(ix); s.E, s.V, s.pr = simple(s.X, s.vs, s.N, m.P, single, extra); s.V2 = None if single else s.V ** 2; s.L = log(m.N) / 2; s.tab, s.gs, s.cm, s.memo, s.one = {}, {}, {}, {}, np.ones(s.n)
         s.w = {"normal": lambda: s.one, "lognormal": lambda: 1 / s.y ** 2, "poisson": lambda: 1 / np.maximum(s.y, 1)}[m.noise](); s.sw, s.tot, s.sm = np.sqrt(s.w), (s.w * s.y ** 2).sum(), model.Model(s.X, s.y, m.noise)
         I = [i for i, e in enumerate(() if single else s.E) if has(e, "x") or e[0] in U and has(e[1], "x")]; T = [(o, s.E[i], s.V[i] ** (1 if o == "mul" else -1), LN2 * (s.pr[i] + s.m.P.bits[o])) for i in I for o in ("mul", "div") if not (o == "div" and has(s.E[i], "inv", "exp"))]
         s.f = [t for t in T if np.isfinite(t[2]).all()]; s.fv, s.fc = np.array([t[2] for t in s.f]), np.array([t[3] for t in s.f])
@@ -575,10 +575,10 @@ class Linear(Model):
         return nb + np.repeat([h(1) if K + 1 < s.p else -INF, h(-1), h(0)], [len(s.pt), len(kp), len(nb) - len(s.pt) - len(kp)]), cur + h(0), E, kp  # every input: scored at the start
 def dense(m):  # "many small effects", the hypothesis beside the graphs under the noise model of m: every input with a small normal coefficient (state k = p of class Linear) on y, or on ln y for lognormal noise (top = 1). -> State: v = intercept, coefficients in the order of its trees; lev = log evidence of y
     ln = m.noise == "lognormal"; s = next(iter(Linear(m.X, m.z).cache.values())); return State(int(ln), s.trees, s.lev - ln * m.z.sum(), 0., s.v)
-def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, w=SHARE, prior={}, **kw):
-    """(1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
+def fast(X, y, noise="normal", chains=4, seed=0, budget=INF, max_gb=8, linear_only=False, w=SHARE, prior={}, back=None, **kw):
+    """back: a background (background.py) that whitens the model before the search.  (1) shallow chains: inputs (p <= 12: and their products), early stop; (2) peel from their best state; (3) a state better by T_BF nats with a deeper root -> chains with every move on a pool over its inputs that
     holds the roots peel found, then peel once more. budget: wall-clock seconds. w: prior share of plain inputs among the roots; prior: any other entry of model.PRIOR (class Prior). linear_only: stage 1 over linear equations only (class Linear). -> model, traces"""
-    m = (Linear if linear_only else Model)(X, y, noise, w, prior); m.t_end, m.budget, m.max_gb = time.time() + budget, budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
+    m = (Linear if linear_only else Model)(X, y, noise, w, prior); back and back(m); m.t_end, m.budget, m.max_gb = time.time() + budget, budget, max_gb; big, lp = m.p > 12, lambda s: s.lp; best = lambda: max(m.cache.values(), key=lp)
     tr = run(m, chains, (1.,), seed=seed, mv=dict(informed=1.), stop=M_STOP, vs=() if big else None, level=-1 if big or linear_only else LIN); m.sweeps_shallow, m.sweeps, b = m.sweeps, 0, best(); s0 = b.lp
     def go(st):  # kept: the NTOP best states and, as they may all have a pole on the box, the best one that is proven finite
         st, tab = peel(m, st); T = sorted((x for x in tab.values() if np.isfinite(x.lp)), key=lp)[::-1]; new = m.adopt(st); m.adopt(next((x for x in T if m.finite([x])), st)); t = m.late()

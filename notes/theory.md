@@ -156,6 +156,12 @@ So: no, except where the exp is nearly linear and rows are few. The reference's 
 - exp output: m = exp(a) has the flat prior that the intercept has in the linear case, the coefficients the g-prior of the model linearised at b = 0 (sd ~ sigma / m). No new number. For calibration m is drawn from 0 to 200 sigma.
 - free constants: a Cauchy density of scale 5, in units of the range (c * t) or size (c + t) of what they act on. One new number [C].
 
+## Equation and background (option, off by default)
+y = a + sum_k b_k term_k + sum_j u_j z_j + noise; z_j the standardised inputs, all p of them, u_j ~ N(0, sigma^2 t / p).
+Integrating u out leaves today's model with noise covariance sigma^2 V, V = 1 + (t / p) Z Z' **[T]**. With H = V^(-1/2):  p(y | G, t) = |H| p(Hy | HG), the bracket being today's evidence. H 1 = 1, so the intercept stays.
+Prior: t = 0 with probability 1/2, else uniform on 8 values from .1 to 300 **[C]**. Posterior over (equation, t): p(G, t | y) ~ 2^-L(G) p(t) p(y | G, t), summed over the pairs scored; t = 0 gives today's scores (with the prior on g, which the option needs). Prediction adds the posterior mean of the background given the best pair.
+The background is not a term of the equation: "right terms" are read from the equation alone.
+
 ## Plan and marks (fixed now, nothing run)
 1. Table and asserts, no other change. Mark: the scores of 300 stored graphs equal to 1e-9; 12 full fits without a time limit give the same equation and constants; 5 invalid tables stop.
 2. Optional changes; the default is to keep what we do. Arms on the same 112 sets (every fifth seed of each block): the start limit deleted alone; start limit and pointer together (the c! repair is in every arm but the base, which is final-v3-fix). Mark, against today's version, same host, 120 s: right terms at most 2 sets fewer; median ratio of squared errors at most 1.02; mean of the squared errors capped at 1 at most .01 worse, paired. Every changed answer with a column above 1e6 is listed with its error; more spikes or worse large misses: the limit stays, or moves to the END constants as a stated part of the prior. If a mark fails, only step 1 stays and the repairs are listed as known deviations.
@@ -231,27 +237,27 @@ Written and checked by theory_table.py: every term of the score is in the first 
 <!-- table: theory_table.py -->
 | code | theory | status |
 |---|---|---|
-| model.py:170 `lgamma(K + 1)` | the K! orders of a sum are one equation; with equal trees the c! optima of their constants make up for the missing orders | T; A for the sorted order (pointer prices) |
-| model.py:170 `log(s.P.stop)` | P(no further root), once per equation | C |
-| model.py:170 `K * s.P.root` | P(a further root), once per root | C |
-| model.py:170 `log(s.P.exp_output if top else 1 - s.P.exp_output)` | is the top node eml(., 1)? | C |
-| model.py:170 `bits(trees, s.p, s.w, s.P)` | code length of the roots, below | T: a sum over roots |
-| model.py:170 `- LN2 *` | bits to natural logs | T |
-| model.py:61 `L["x"] + np.log2(p) if e[0] == "x"` | input: one word, then which of the p | C, T (uniform) |
-| model.py:61 `L["1"]` | the constant 1 | C |
-| model.py:62 `L["pointer"] + np.log2(len(seen))` | a part written before: one word, then which one | C; counts unfinished parts too: still sums to <= 1 (T) |
-| model.py:62 `P.nest * inside` | price of a piece below the top of its term (default 0) | C |
-| model.py:65 `L[e[0]]` | a word of the dictionary: a collapsed eml network | C (price), T (it is one) |
-| model.py:65 `P.cf if len(e) == 2` | constant: free | C |
-| model.py:65 `P.cr + rat_bits(e[2])` | constant: a fraction, cheap ones shorter | C, T (sums to <= 1) |
-| model.py:65 `sum(b(k, inside or not c) for k in kids(e))` | code of a tree = its node, then its parts | T (prefix code) |
-| model.py:66 `np.log2(W0 / w) if e[0] == "x" else np.log2((1 - W0) / (1 - w))` | root: plain input with share w, or the grammar | C (w), T (a mixture of two codes) |
-| model.py:149 `s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)` | evidence: intercept, coefficients (g = N) and sigma integrated out | T for linear terms; A for free constants and exp output |
-| model.py:147 `s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)` | Poisson evidence | A (BIC) |
-| model.py:148 `s.c0 + hyper(s.N, s.N - 1, d, max(rss / s.zz, 1e-15))[2] if d else s.c0` | the same with a prior on g (not the default) | C (prior), T (integral) |
-| model.py:153 `not (np.isfinite(D).all() and np.abs(D).max() < 1e12)` | columns above 1e12 at the start are refused | C, numerical; not in the theory |
-| model.py:168 `sv[-1] > RANK * sv[0]` | two ways to write one function: refused | C, numerical stand-in for T (equal functions) |
-| model.py:179 `for d in range(NST if any(map(nth, trees)) else 1):` | best of 4 fixed starts for free constants | A: a missed optimum lowers the evidence |
+| model.py:174 `lgamma(K + 1)` | the K! orders of a sum are one equation; with equal trees the c! optima of their constants make up for the missing orders | T; A for the sorted order (pointer prices) |
+| model.py:174 `log(s.P.stop)` | P(no further root), once per equation | C |
+| model.py:174 `K * s.P.root` | P(a further root), once per root | C |
+| model.py:174 `log(s.P.exp_output if top else 1 - s.P.exp_output)` | is the top node eml(., 1)? | C |
+| model.py:174 `bits(trees, s.p, s.w, s.P)` | code length of the roots, below | T: a sum over roots |
+| model.py:174 `- LN2 *` | bits to natural logs | T |
+| model.py:63 `L["x"] + np.log2(p) if e[0] == "x"` | input: one word, then which of the p | C, T (uniform) |
+| model.py:63 `L["1"]` | the constant 1 | C |
+| model.py:64 `L["pointer"] + np.log2(len(seen))` | a part written before: one word, then which one | C; counts unfinished parts too: still sums to <= 1 (T) |
+| model.py:64 `P.nest * inside` | price of a piece below the top of its term (default 0) | C |
+| model.py:67 `L[e[0]]` | a word of the dictionary: a collapsed eml network | C (price), T (it is one) |
+| model.py:67 `P.cf if len(e) == 2` | constant: free | C |
+| model.py:67 `P.cr + rat_bits(e[2])` | constant: a fraction, cheap ones shorter | C, T (sums to <= 1) |
+| model.py:67 `sum(b(k, inside or not c) for k in kids(e))` | code of a tree = its node, then its parts | T (prefix code) |
+| model.py:68 `np.log2(W0 / w) if e[0] == "x" else np.log2((1 - W0) / (1 - w))` | root: plain input with share w, or the grammar | C (w), T (a mixture of two codes) |
+| model.py:153 `s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)` | evidence: intercept, coefficients (g = N) and sigma integrated out | T for linear terms; A for free constants and exp output |
+| model.py:151 `s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)` | Poisson evidence | A (BIC) |
+| model.py:152 `s.c0 + hyper(s.N, s.N - 1, d, max(rss / s.zz, 1e-15))[2] if d else s.c0` | the same with a prior on g (not the default) | C (prior), T (integral) |
+| model.py:157 `not (np.isfinite(D).all() and np.abs(D).max() < 1e12)` | columns above 1e12 at the start are refused | C, numerical; not in the theory |
+| model.py:172 `sv[-1] > RANK * sv[0]` | two ways to write one function: refused | C, numerical stand-in for T (equal functions) |
+| model.py:183 `for d in range(NST if any(map(nth, trees)) else 1):` | best of 4 fixed starts for free constants | A: a missed optimum lowers the evidence |
 
 | theory | code | how |
 |---|---|---|

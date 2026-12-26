@@ -21,7 +21,7 @@ def slope(m, trees, v):  # Jacobian of the residuals at v = (a, b, constants), n
     for i, k in enumerate(own): h = 1e-7 * (1 + abs(th[i])); J[:, 1 + K + i] = -v[1 + k] * (m.design(trees, th + h * (np.arange(len(th)) == i))[:, 1 + k] - D[:, 1 + k]) / h
     return J
 def note(m, st, stop=INF, left=None, st0=None):  # st0: the state before the intercept test (its constants gave the score); st itself if none
-    K, L, out, cost = len(st.trees), np.log(ODDS), [], 0.; late = lambda: time.time() + cost > stop  # cost: the slowest refit so far, so that no new one runs far past the end
+    assert m.H is None, "not for equations with a background"; K, L, out, cost = len(st.trees), np.log(ODDS), [], 0.; late = lambda: time.time() + cost > stop  # cost: the slowest refit so far, so that no new one runs far past the end
     def fit(*a): nonlocal cost; t = time.time(); r = m.fit(*a); cost = max(cost, time.time() - t); return r
     v, base, t = (st0 or st).v, st.lp, time.time(); J = slope(m, st.trees, v); cost = 10 * (time.time() - t)  # no refit of the reported equation: it may end elsewhere, without a score; a refit takes about 10 slopes
     assert st.top == 0 and np.isfinite(base) and np.isfinite(J).all() and (np.abs(J).max(0) > 0).all(), "the reported equation has no finite score"

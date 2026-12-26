@@ -25,13 +25,15 @@ COMM, RANK = ("add", "mul"), 1e-5
 ZOP = sum(2. ** -b for b in BITS.values()); LZ = np.log2(1.25 + ZOP); RSUM = 1.061; CF, CR, NST = np.log2(4 / 3), 2 + np.log2(RSUM), 4
 # Kraft: per node, leaves x_j 1/2 + '1' 1/4 + pointers <= 1/2 + ops ZOP, all / 2^LZ; a constant is free (3/4, CF bits) or rational (1/4, CR + rat_bits; sum_r 2^-rat_bits <= 1.061); NST starts per fit
 SHARE, W0 = .5, 2. ** -(LZ + 1)  # prior share of plain inputs among the roots: the default w, and the grammar's own
-PRIOR = dict(w=SHARE, exp_output=1 / 5, stop=1 / 2, free=3 / 4, rational=1 / 4, nest=0., g="N", plain=None, ends=None, bits={o: float(LZ + b) for o, b in ({"x": 1, "1": 2, "pointer": 1} | BITS).items()})
+PRIOR = dict(w=SHARE, exp_output=1 / 5, stop=1 / 2, free=3 / 4, rational=1 / 4, nest=0., g="N", plain=None, ends=None, background=0., bits={o: float(LZ + b) for o, b in ({"x": 1, "1": 2, "pointer": 1} | BITS).items()})
+BGRID = (.1, .3, 1., 3., 10., 30., 100., 300.)  # variance of the background in units of the noise
 class Prior:
     """The user's prior, every number of it; an entry left out keeps the default PRIOR.  w: share of plain inputs among the roots; exp_output: share of equations with the exp output; stop: P(K roots) = stop (1 - stop)^K;
     free, rational: shares of the two kinds of constants (a rational also pays rat_bits); bits: FULL code length of every symbol at a node, nothing is added (x and pointer: plus log2 of the number of candidates).
     nest: extra bits for every operator, or pointer to one, that stands inside another operator of the same root; c * . and c + . are not operators here and are looked through; the exp output does not count.
     g: scale of the g-prior on the coefficients: "N" (fixed), or "hyper": g has the prior 1 / (2 N) (1 + g / N)^-1.5 (hyper-g/n of Liang et al. 2008) and is integrated out; then the credible intervals do not widen artificially at low noise (post.py). Not for Poisson.
     plain, ends: w and stop by what they MEAN after the prior is made to sum to 1 (it loses mass in trees that never end and in pointers): plain = share of plain inputs among the roots, ends = P(no further root). Today's w = .5, stop = .5 are plain = .79, ends = .68; each replaces w or stop.
+    background: share of the equations that come with a BACKGROUND, a small effect of every input, u_j ~ N(0, s^2 t / p) on standardised inputs, t uniform on BGRID (0: off). Used by background.py; normal noise, linear output only.
     Any table that passes the asserts is a valid prior: the sum over all equations is at most 1 (notes/theory.md)."""
     def __init__(s, **kw):
         assert set(kw) <= set(PRIOR) and set(kw.get("bits", {})) <= set(PRIOR["bits"]), f"unknown entry of the prior: {kw}"
@@ -45,7 +47,7 @@ class Prior:
         assert all(0 < b < INF for b in s.bits.values()), f"every code length must be positive and finite: {s.bits}"
         assert n <= 1 + 1e-12, f"the shares 2^-bits of the symbols sum to {n:.6f}, above 1: not a code"
         assert s.free + s.rational <= 1 + 1e-12, f"free + rational = {s.free + s.rational}, above 1"
-        assert s.g in ("N", "hyper"), s.g; s.key = *q, s.nest, s.g, *sorted(s.bits.items()); s.W0 = 2. ** -s.bits["x"]; s.cf, s.cr, s.root = -np.log2(s.free), np.log2(RSUM) - np.log2(s.rational), -np.log2(1 - s.stop)
+        assert 0 <= s.background < 1, s.background; assert s.g in ("N", "hyper"), s.g; s.key = *q, s.nest, s.g, *sorted(s.bits.items()); s.W0 = 2. ** -s.bits["x"]; s.cf, s.cr, s.root = -np.log2(s.free), np.log2(RSUM) - np.log2(s.rational), -np.log2(1 - s.stop)
     def symbolic(s):  # what the trees other than plain inputs really sum to, as a share of what they could (no pointers): inside an operator m = leaf + c m + (u m + b m^2) / 2^nest, at the root the same without nest
         L = {o: 2. ** -b for o, b in s.bits.items()}; leaf = L["x"] + L["1"]; c = (L["sc"] + L["sh"]) * (s.free + s.rational); b = sum(L[o] for o in B); u = sum(L[o] for o in U); f = 2. ** -s.nest
         h = 1 - c - u * f; m = 2 * leaf / (h + np.sqrt(h * h - 4 * b * f * leaf)); return ((leaf + u * m + b * m * m) / (1 - c) - L["x"]) / (1 - L["x"])
@@ -135,6 +137,8 @@ class Model:
         s.z = np.log(s.y) if noise == "lognormal" else s.y; zc = s.z - s.z.mean(); s.zz = zc @ zc; s.big = 1e3 * np.sqrt(s.zz)
         s.c0 = np.sum(xlogy(s.y, s.y) - s.y - gammaln(s.y + 1)) if noise == "poisson" else \
             lgamma((N - 1) / 2) - (N - 1) / 2 * np.log(np.pi * s.zz) - np.log(N) / 2 - (np.log(s.y).sum() if noise == "lognormal" else 0)
+        s.H, s.yl, s.zl = None, s.y, s.z  # H: whitening matrix of a background (background.py), None: none; yl, zl: the data that starts and proposals look at
+    def wh(s, F): return F if s.H is None else F @ s.H  # columns as rows of F (last axis: data rows)
     def work(s, top, mu=None):  # IRLS weights and working response around a pilot mean (default: y itself): there the mean is linear; fast scores, LM starts
         y = s.y; m = np.maximum(y if mu is None else mu, 1e-6 * np.abs(y).max()) if s.noise == "normal" else (y + .5 * (s.noise == "poisson") if mu is None else mu)
         return {("normal", 0): (1 + 0 * y, y), ("normal", 1): (m * m, np.log(m) + (y - m) / m), ("lognormal", 0): (m ** -2., m * (1 + s.z - np.log(m))),
@@ -149,17 +153,17 @@ class Model:
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
     def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
-        K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0)[:, 1 - a:]; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+        K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.wh(s.design(trees, th0)[:, 1 - a:].T).T; assert s.H is None or top == 0; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
             if not np.array_equal(th, at[0]):
-                for k in set(own): D[:, a + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
+                for k in set(own): D[:, a + k] = s.wh(ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]])))
                 at[0] = th.copy()
             return D
         f = lambda v: s.res(top, des(v[L:]) @ v[:L])
         def jac(v):  # d res / d eta elementwise by a difference; linear part exact; one evaluation of its own tree per free constant
             c, th = v[:L], v[L:]; eta = des(th) @ c; h = 1e-7 * (1 + np.abs(eta)); g = (s.res(top, eta + h) - s.res(top, eta)) / h; J = np.empty((s.N, len(v))); J[:, :L] = g[:, None] * D
-            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, a + k].copy(); D[:, a + k] = ev(trees[k], s.X, iter(t2)); J[:, L + i] = g * (D @ c - eta) / hi; D[:, a + k] = d
+            for i, k in enumerate(own): t2 = th[cut[k]:cut[k + 1]].copy(); hi = 1e-7 * (1 + abs(th[i])); t2[i - cut[k]] += hi; d = D[:, a + k].copy(); D[:, a + k] = s.wh(ev(trees[k], s.X, iter(t2))); J[:, L + i] = g * (D @ c - eta) / hi; D[:, a + k] = d
             return J
         w, t = s.work(top); sw = np.sqrt(w); v = np.r_[np.linalg.lstsq(D * sw[:, None], t * sw, rcond=None)[0], th0]
         if n or (s.noise, top) not in (("normal", 0), ("lognormal", 1)): v = least_squares(f, v, jac, method="lm", xtol=tol, ftol=tol, gtol=tol, max_nfev=(40 if tol > 1e-12 else 400) * (len(v) + 1)).x
@@ -170,7 +174,7 @@ class Model:
         K = len(trees); return lgamma(K + 1) + log(s.P.stop) + log(s.P.exp_output if top else 1 - s.P.exp_output) - LN2 * (K * s.P.root + bits(trees, s.p, s.w, s.P))
     def init(s, e, k=0):  # k-th start for the constants of a tree: its grid variants ranked by correlation with the response (cyclic)
         if e not in s.th0:
-            V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.z)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
+            V = variants(e, s.X) if nth(e) else [(None, ())]; c = [abs(np.corrcoef(v, s.zl)[0, 1]) if np.ptp(v) > 0 else 0 for v, _ in V] if nth(e) else [0]
             s.th0[e] = [V[i][1] for i in np.argsort(-np.array(c), kind="stable")]
         return s.th0[e][k % len(s.th0[e])] if s.th0[e] else None
     def score(s, top, trees):
