@@ -1,0 +1,40 @@
+"""Numbers behind notes/theory.md; its theorems on the prior, the evidence and the bound are asserted here on examples (the proofs are in the note).   python check_theory.py   (about 10 s)"""
+import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
+import itertools, collections, numpy as np, model as M
+from math import log, lgamma, factorial; from scipy.special import logsumexp
+Z = 2. ** -M.LZ; un = [o for o in M.BITS if o not in M.B]; u, b = (Z * sum(2. ** -M.BITS[o] for o in S) for S in (un, M.B)); leaf = .75 * Z; near = lambda a, b, e=1e-9: abs(a - b) <= e * max(1, abs(a), abs(b))
+# T1 one node: the shares of all symbols sum to 1; constants: free or rational, at most 1; T2 trees: smallest root of m = leaf + u m + b m^2
+R = sum(2. ** -M.rat_bits(M.Fraction(s * n, d)) for n in range(1, 400) for d in range(1, 400) if np.gcd(n, d) == 1 for s in (1, -1)); m = lambda l: ((1 - u) - np.sqrt((1 - u) ** 2 - 4 * b * l)) / (2 * b)
+assert near(.5 * Z + leaf + u + b, 1) and 2. ** -M.CF + 2. ** -M.CR * R <= 1 and m(leaf) < 1 and m(leaf + .5 * Z) < 1
+x = l = leaf
+for _ in range(5000): x = l + u * x + b * x * x
+assert near(x, m(leaf)); print(f"T1 symbols sum to {.5 * Z + leaf + u + b:.12f}; children per node {u + 2 * b:.4f}\nT2 all trees sum to {m(leaf):.4f} without pointers, at most {m(leaf + .5 * Z):.4f} with them")
+# T3 w: a true mixture v / p + (1 - v) grammar is the package's prior at w = v + (1 - v) W0
+for p, v in itertools.product((1, 7, 50), (0, .3, .9)):
+    w = v + (1 - v) * M.W0; X, T = ("x", 0), ("sin", ("x", 0)); G = lambda e: 2. ** -M.bits([e], p, M.W0); assert near(2. ** -M.bits([X], p, w), v / p + (1 - v) * G(X)) and near(2. ** -M.bits([T], p, w), (1 - v) * G(T))
+print(f"T3 default w = {M.SHARE} is the mixture with share {(M.SHARE - M.W0) / (1 - M.W0):.4f} of plain inputs")
+# T4 evidence of a linear graph against the integral over b and sigma done numerically; T5 affine invariance; A1 the same integral for a free constant: the formula is exact for the linearised model only
+rng = np.random.default_rng(0); N = 40; X = rng.uniform(.5, 2.5, (N, 2)); g = N; c = lambda v: v - v.mean()
+def grid(y, f, J):  # log p(y | G) / p(y | no roots): parameters q = (b, d), prior q ~ N(0, g s2 (J'J)^-1); s2 in closed form, q on a grid of +- 9 posterior sd
+    yy, A = c(y) @ c(y), J.T @ J; k = len(A); L = np.linalg.inv(np.linalg.cholesky(A * (1 + 1 / g))).T; q0 = np.linalg.solve(A * (1 + 1 / g), J.T @ c(y)); s = np.sqrt(((c(y) - J @ q0) ** 2).sum() / N + q0 @ A @ q0 / g / N)
+    t = np.linspace(-9, 9, 241); E = np.array(np.meshgrid(*[t] * k, indexing="ij")).reshape(k, -1).T; q = q0 + s * E @ L.T; r = np.array([((c(y) - c(f(v))) ** 2).sum() + v @ A @ v / g for v in q])
+    return np.linalg.slogdet(A)[1] / 2 - k / 2 * log(np.pi * g) + lgamma((N - 1 + k) / 2) - lgamma((N - 1) / 2) + (N - 1) / 2 * log(yy) + logsumexp(-(N - 1 + k) / 2 * np.log(r)) + k * log((t[1] - t[0]) * s) + np.linalg.slogdet(L)[1]
+y = 1 + .5 * X[:, 0] - .3 * X[:, 1] + .4 * rng.standard_normal(N); mod = M.Model(X, y); s0 = mod.score(0, []).lev; J = np.c_[c(X[:, 0]), c(X[:, 1])]; a = mod.score(0, [("x", 0), ("x", 1)]).lev - s0; assert near(a, grid(y, lambda v: X @ v, J), 1e-6)
+m2 = M.Model(X * [3., 1.] + [5., 0.], y); assert near(m2.score(0, [("x", 0)]).lev, mod.score(0, [("x", 0)]).lev); print(f"T4 linear evidence {a:.8f} = integral; T5 unchanged under x -> 3 x + 5")
+print("A1 a free constant: formula minus integral (nats), unit-information prior centred at the fit"); D = []
+for name, tree, f, th in (("exp(c x)", ("exp", ("sc", ("x", 0))), lambda x, c: np.exp(c * x), .7), ("ln(x + c)", ("ln", ("sh", ("x", 0))), lambda x, c: np.log(x + c), .5), ("sin(c x)", ("sin", ("sc", ("x", 0))), lambda x, c: np.sin(c * x), 2.)):
+    for snr in (2, 10, 50):
+        v = f(X[:, 0], th); y = v + v.std() / snr * rng.standard_normal(N); mod = M.Model(X, y); st = mod.score(0, [tree]); _, bh, t = st.v; h = 1e-5; F = lambda q: np.nan_to_num(q[0] * f(X[:, 0], t + q[1]), nan=1e3); J = np.c_[c(f(X[:, 0], t)), bh * c(f(X[:, 0], t + h) - f(X[:, 0], t - h)) / (2 * h)]
+        D.append(st.lev - mod.score(0, []).lev - grid(y, F, J)); print(f"   {name:10} snr {snr:2}: {D[-1]:+.3f}")
+# T6 repeated trees: for any prior that treats the copies alike the integral has c! equal modes, one of which is fitted
+y = 2 * np.sin(2 * X[:, 0]) + np.sin(5 * X[:, 0]) + .2 * rng.standard_normal(N); t = np.linspace(.2, 7, 120); yy = c(y) @ c(y)
+def lr(a, b): V = np.c_[c(np.sin(a * X[:, 0])), c(np.sin(b * X[:, 0]))]; q = np.linalg.lstsq(V, c(y), rcond=None)[0]; return -(N - 1) / 2 * np.log1p(g * ((c(y) - V @ q) ** 2).sum() / yy)
+W = np.array([[lr(a, b) if a != b else -np.inf for b in t] for a in t]); lo = logsumexp(W[np.triu_indices(120, 1)]); assert near(logsumexp(W) - lo, log(2)); print("T6 two equal trees: whole integral = 2! x the half with c1 < c2")
+# T7 variational identity and T8 bound, on every graph of up to 2 of 40 small trees
+T = [t for t in [("x", 0), ("x", 1)] + [(o, ("x", j)) for o in M.U if o != "neg" for j in (0, 1)] + [(o, ("x", 0), ("x", 1)) for o in ("mul", "div", "eml")]]; y = 1 + X[:, 0] * X[:, 1] * .3 + .4 * rng.standard_normal(N); mod = M.Model(X, y); S = np.array([mod.score(0, list(q)).lp for k in range(3) for q in itertools.combinations(T, k)]); S = S[np.isfinite(S)]; Zt = logsumexp(S); p = np.exp(S - Zt); last = -np.inf
+for n in (1, 5, 30, len(S)):
+    i = rng.permutation(len(S))[:n] if n < 30 else np.arange(n); q = np.exp(S[i] - logsumexp(S[i])); kl = (q * np.log(q / p[i])).sum(); bound = logsumexp(S[i]); assert near(kl, -log(p[i].sum()), 1e-9) and near(bound, Zt + log(p[i].sum())) and all((r * np.log(r / p[i])).sum() >= kl - 1e-12 for r in rng.dirichlet(np.ones(n), 200)); print(f"T7 {n:3} of {len(S)} graphs: KL = -log p(S|y) = {kl:.4f}, bound - log p(y) = {bound - Zt:.4f}")
+# T8 the intercept: dropping it gains at most log(1 + N) / 2
+print(f"T8 intercept left out of the score: error of a score between {-log(2):.2f} and {.5 * log(1 + N) - log(2):.2f} nats at N = {N}")
+# R1 pointer price depends on the order of the roots
+A, B_, C_ = ("mul", ("x", 0), ("x", 1)), ("exp", ("mul", ("x", 0), ("x", 1))), ("ln", ("x", 0)); print("R1 bits of one set in its 6 orders:", sorted({round(float(M.bits(list(q), 2, .5)), 3) for q in itertools.permutations((A, B_, C_))}))
