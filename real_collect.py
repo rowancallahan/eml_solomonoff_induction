@@ -3,13 +3,13 @@ Counts, statuses, speed factors and hashes only: no equation, prediction or erro
 import sys, os, json, hashlib, subprocess, collections
 sh = lambda *a: subprocess.run(a, check=True, stdout=subprocess.PIPE).stdout; LIST = os.environ.get("LIST", "notes/real_shards.tsv"); sh("git", "fetch", "-q", "origin", "synthesis"); T = sh("git", "show", f"origin/synthesis:{LIST}").decode().splitlines(); L = [l.split() for l in T if l and l[0] != "#" and l != "END"]; assert len({tuple(l[:3]) for l in L}) == len(L), "a job is listed twice"
 COMMIT = next(l for l in T if l.startswith("# driver ")).split()[2]; code = lambda f, c: hashlib.sha256(sh("git", "show", f"{c}:{f}")).hexdigest()[:16]
-ARMS = dict(sym=4, lin=14, tab=1, side=2); DRIVER = dict(sym=code("real_drive.py", COMMIT), lin=code("real_lin.py", COMMIT), tab=code("real_tab.py", COMMIT), side="8e5e5b5c8d36ce95"); H = sorted({l[3] for l in L}); tree = {}
+ARMS = dict(sym=4, lin=14, tab=1, side=2); DRIVER = dict(sym=code("real_drive.py", COMMIT), lin=code("real_lin.py", COMMIT), tab=code("real_tab.py", COMMIT), side=code("real_side.py", COMMIT)); H = sorted({l[3] for l in L}); tree = {}
 for h in H: ok = subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{h}:refs/remotes/origin/{h}"], stderr=subprocess.DEVNULL).returncode == 0; tree[h] = set(sh("git", "ls-tree", "-r", "--name-only", f"origin/{h}", "results/").decode().split()) if ok else set()
 name = lambda b, s, j: f"results/real_{j}_{b}_{s.split('/')[0]}"
 def rows(b, s, j, h):
     raw = sh("git", "show", f"origin/{h}:{name(b, s, j)}.jsonl"); R = [json.loads(l) for l in raw.splitlines()]; k, n = map(int, s.split("/")); q = int(b.rsplit("_", 1)[1]); S = {q * 10 + i for i in range(5)[k::n]}
     assert {r["seed"] for r in R} == S and len(R) == len(S) * ARMS[j] == len({(r["seed"], r.get("arm") or r["method"]) for r in R}), (b, s, j, "rows missing or double"); assert {r["driver"] for r in R} == {DRIVER[j]} and {(r["file"], r.get("shard", "0/1"), r["host"]) for r in R} == {(b + ".npz", s, h)} and len({r["block"] for r in R}) == 1, (b, s, j, "another driver, file, shard or host")
-    assert j == "tab" or all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 for r in R), (b, s, j, "drift"); return raw, R
+    assert all(set(r["keys"]) == {f"{r['seed']}_{a}" for a in ("XyZ" if j == "tab" else "Xy")} for r in R if r["status"] == "ok"), (b, s, j, "read other arrays"); assert j == "tab" or all(abs(r["host_factor_after"] / r["host_factor"] - 1) <= .2 for r in R), (b, s, j, "drift"); return raw, R
 done = [l for l in L if name(*l[:3]) + ".jsonl" in tree[l[3]]]; bad = collections.Counter(); A = {}
 for l in done: raw, R = rows(*l); A[tuple(l[:3])] = raw, R; bad.update((r.get("arm") or r["method"], r["status"][:12]) for r in R if r["status"] != "ok")
 B = collections.defaultdict(set); [B[k[0]].add(R[0]["block"]) for k, (_, R) in A.items()]; assert all(len(v) == 1 for v in B.values()), "a set was split differently on two hosts"

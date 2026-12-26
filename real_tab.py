@@ -1,12 +1,12 @@
 """TabPFN (package 10.5.0, weights v2, defaults, CPU, one thread) on the files of real_block.py: a reference without an equation.  usage: $NL/tab/bin/python real_tab.py run TAG_qq.npz K/N OUT.jsonl      env NL, HOST
-Rows like family_drive.py; predictions for the held-out rows (inputs _Z) in OUT_own.npz, key SEED|tabpfn_own|out.  Its time is not limited to 120 s but by CAP = 30 minutes of the reference host (then status timeout, a failure); late = over 120 s: marked, counted.  beyond_limit: over 500 inputs, every member sees a subset (package default)."""
+Rows like family_drive.py, field keys = the arrays read (_X, _y, _Z of its own fold); predictions for the held-out rows (inputs _Z) in OUT_own.npz, key SEED|tabpfn_own|out.  Its time is not limited to 120 s but by CAP = 30 minutes of the reference host (then status timeout, a failure); late = over 120 s: marked, counted.  beyond_limit: over 500 inputs, every member sees a subset (package default)."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
 os.environ["TABPFN_DISABLE_TELEMETRY"] = "1"
 import sys, json, time, signal, tempfile, subprocess, numpy as np, real_block as B; from multiprocessing.pool import ThreadPool
 NL, REF, CAP, GB = os.environ["NL"], 20.3, float(os.environ.get("CAP", 1800)), 8; NPROC = 2  # 2 at a time: memory
 def one(p, s, out):
-    import torch, resource; from tabpfn import TabPFNRegressor; from tabpfn.constants import ModelVersion; torch.set_num_threads(1); B.check(p); D = np.load(p); X, y, Xt = (D[f"{s}_{q}"] for q in "XyZ"); t = time.time()
+    B.watch(sys.modules[__name__], p, s, "XyZ"); import torch, resource; from tabpfn import TabPFNRegressor; from tabpfn.constants import ModelVersion; torch.set_num_threads(1); B.check(p); D = np.load(p); X, y, Xt = (D[f"{s}_{q}"] for q in "XyZ"); t = time.time()
     m = TabPFNRegressor.create_default_for_version(ModelVersion.V2, device="cpu", ignore_pretraining_limits=True, random_state=0).fit(X, y); v = np.asarray(m.predict(Xt), float); assert v.shape == (len(Xt),) and np.isfinite(v).all(); np.save(out, v)
     print("ROW " + json.dumps(dict(secs_raw=time.time() - t, n=len(y), p=X.shape[1], beyond_limit=X.shape[1] > 500, members=int(m.n_estimators_), peak_gb=round(resource.getrusage(0).ru_maxrss / 2 ** 20, 2))))
 def cal(P):

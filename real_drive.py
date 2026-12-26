@@ -1,6 +1,6 @@
-"""family_drive.py (frozen, e5a20f5939f5bb97, imported unchanged) on the files of real_block.py, with final-v3-fix (9db2177) as ours.  usage, rows and rules as there; only _X and _y are read, never _Z.  Field code: "+main_next3:included" = the commit holds that patch.
+"""family_drive.py (frozen, e5a20f5939f5bb97, imported unchanged) on the files of real_block.py, with final-v3-fix (9db2177) as ours.  usage, rows and rules as there; a fit can read only the _X and _y of its own fold (real_block.watch; field keys).  Field code: "+main_next3:included" = the commit holds that patch.
 Rows of ours have more: lead (log odds of "many small effects" over the equation), say (the whole printed output with the notes on near ties), dense = that State: b0, b (one coefficient per input), ln (True: exp of the sum)."""
-import sys, os, family_drive as F
+import sys, os, family_drive as F, real_block as B
 FIX = "9db21775da2431c0c27b08b31e726b0331b6a7f2"; assert F.sha(F.__file__)[:16] == "e5a20f5939f5bb97"
 F.CODE["ours"], F.NEXT, F.PSHA, F.__file__ = FIX, "ours_" + FIX[:7], "included", os.path.abspath(__file__)
 def setup():
@@ -19,5 +19,5 @@ def ours():
     return fit
 F.setup, F.ours = setup, ours
 if __name__ == "__main__":
-    c, *a = sys.argv[1:]; assert c in ("one", "run", "setup"); getattr(F, c)(*a)
+    c, *a = sys.argv[1:]; assert c in ("one", "run", "setup"); c == "one" and B.watch(F, a[1], a[2]); getattr(F, c)(*a)
     if c == "setup": print(F.json.dumps(F.versions()))
