@@ -1,0 +1,10 @@
+fee: page 2.12, log2 of the sum of raw shares 2.1151
+end formula against lprior: 3000 equations, 527 with a free number, 580 with a fraction: largest difference 1.4e-14 nats
+start, networks up to 100 nodes: 0.94393, page 0.94358
+start, networks up to 20000 nodes: 0.99601, page 0.99601
+identity of step 1: 500 random spellings, largest relative difference 3.8e-16
+bound L_end <= 2.42 L0 + 3.2: largest excess -0.81 bits (must be <= 0)
+step 2, spikes of height 1 and width 4^-j at the integers j: integral 0.3333; sum of f(i / n) over 0 < i / n <= 10, 20, 39 at n = 7: 10.9 20.9 39.9, no limit
+K! x sorted order / sum over the orders: up to 1.50, e.g. neg(div(exp(x2), exp(x2))) + sub(exp(x2), mul(cos(1), x1))
+complex or real: x1 - x2 = eml(ln x1, exp x2) with ln z = eml(1, eml(eml(1, z), 1)); x1 = -2, x2 = 1
+  complex: (-3+0j); model.ev: nan; the word sub: -3.0
