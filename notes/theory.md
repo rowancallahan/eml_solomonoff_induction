@@ -2,12 +2,30 @@
 
 Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Numbers: `python check_theory.py` (8 s), or counted on the 1,291 reported equations of the stored grid (without the suite `real`).
 
-## The whole theory
-1. **Language [C].** An equation G is a set of trees over one node, eml(x, y) = exp(x) - ln(y). Mul, ln, sin .. are abbreviations with their own code word. Output: a + sum b_k tree_k, or exp of it.
-2. **Prior.** p(G) = 2^-L(G), L = code length in bits.
-3. **Evidence.** p(y | G): coefficients and noise integrated out (g-prior, g = N).
-4. **Posterior.** p(G | y) = 2^-L(G) p(y | G) / p(y). The equation reported is the one with the smallest L(G) - log2 p(y | G): the shortest total description.
-5. **Inference.** Score a set S of equations; give each its share within S. **[T]** Among all distributions q on S this one is closest to the posterior in KL(q || p), and
+## One network, one prior
+**There is one object: a network whose every node is eml(x, y) = exp(x) - ln(y), with the inputs and 1 at the bottom.** A prior on such networks, and Bayes' rule, are the whole model:
+
+    p(network | y) = 2^-L(network) p(y | network) / p(y),      L = code length in bits.
+
+Numbers, sine, products, terms and coefficients are not further ingredients. They are parts of this network that we COLLAPSE, because nobody wants to search inside them:
+
+| collapse | what happens | status |
+|---|---|---|
+| **macros**: exp, ln, +, x, /, square, sin .. | a named subnetwork becomes one symbol with one price | **[T]** each is an eml network (proofs in lean/, sin and cos through complex numbers and outside isolated points; table below). **[T]** a prior on the short names gives a prior on networks: write every name out and add up the shares; the sum stays at most 1. **[C]** the price of a name |
+| **numbers**: a, b_k, constants inside a term | a subnetwork without inputs is a number; instead of listing them we integrate over a density | **[T]** these numbers include all fractions, so they come as close as one likes to any real number; and for any density there are priors on fractions whose evidence tends to the integral (the evidence is continuous and bounded). **[C]** which density: g-prior, 1/2 log N |
+| **the top**: a + sum of b_k term_k, or exp of it | sums and products of the network's last levels, a and b_k integrated out; the exp output is one more node, eml(., 1) | **[T]** closed form for normal noise; **[A]** exp output and constants inside |
+| **equal functions** | networks that compute the same function are one hypothesis | **[T]** they have the same evidence, so the posterior of the function is the sum over all of them. **[A]** today: the shortest one only, a lower bound |
+
+eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/x 8/6, product 8/8, ratio 8/6, sum 13/8, square 8/8, cube 16/16, root 25/15 (value, nodes and depth checked in check_theory.py), sin 183/42, cos 142/48 (sizes from the Lean table). Shorter networks may exist.
+
+**What this does not give.** The price of a name does NOT follow from its network. We tried: with every macro priced by its true eml size, 111 instead of 211 of 240 classic laws were found (grammar-ablation notes; sine then costs hundreds of bits). So the prices are choices about which parts of the network we expect to meet, and they belong in the user's table. Seen this way, `bits` is the price of a collapsed piece and `nest` the price of every piece that is not at the top of its term, i.e. of depth in the collapsed network.
+**Same as today:** all scores and answers. This section only says what they are.
+
+## Prior, evidence, inference
+1. **Prior.** p(G) = 2^-L(G) on collapsed networks G: a set of trees over the names, L from the user's table.
+2. **Evidence.** p(y | G): a, b_k and the noise integrated out (g-prior, g = N).
+3. **Answer.** The equation reported has the smallest L(G) - log2 p(y | G): the shortest total description.
+4. **Inference.** Score a set S of equations; give each its share within S. **[T]** Among all distributions q on S this one is closest to the posterior in KL(q || p), and
    KL = -log p(S | y) = the missing mass on a log scale,  log sum_S p(y, G) = log p(y) - KL.
    Proof: for q on S, KL(q || p) = KL(q || p(. | S, y)) - log p(S | y), and the first term is 0 only at the renormalised posterior.
    So a new equation only raises the bound. Peel, chains and polish only choose S; none can make the answer invalid. **Our method is the variational case with point masses; a sampler is the case where S is visited at random.** How large the missing mass is, this theory does not say.
@@ -18,7 +36,7 @@ Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Numbers: `python
 - **[T] w.** Today's rule equals the true mixture v * "a plain input" + (1 - v) * grammar with v = (w - W0) / (1 - W0). Default w = .5 is v = .435, not .5.
 - Not claimed: Solomonoff's optimality. Our language has no loops, so it is not universal; and we take the shortest form of a function, not the sum over all its forms [C].
 
-## Rules that do not follow from 1-5
+## Rules that do not follow from the theory
 | rule | status | proposal | effect |
 |---|---|---|---|
 | repeated trees: division by c! | **error [T]**: the c! equal modes of the constants cancel it | delete the term | + ln c!; 0 of 1,291 equations |
@@ -50,6 +68,7 @@ Making one symbol cheaper therefore means making others dearer. Not covered: `li
 3. Sensitivity, no mark: operator prices +1 and -1 bit, w = .3 and .7, same sets. Since the symbols already sum to 1, -1 bit alone is not a valid code; both changes are renormalised, which leaves operators .37 dearer and inputs .63 cheaper (+1), or operators .22 cheaper and inputs .78 dearer (-1).
 
 4. Nesting, a proposal of the owner: nest = 0, 1, 2, 4 on the same 112 sets with the marks of step 2, and on open nested laws, which must pay for it; first the stored equations ranked again. Expected effect, by the prices (10 inputs, 200 rows): sin x1 + ln x1 costs 33.9 bits, sin(ln x1) 21.8, so a second term is 12 bits dearer than one nesting; nest = 4 narrows the gap, it does not turn it round. Adoption would need a new sealed test.
+5. Prior on g: arm hyper, same sets, marks of step 2.
 
 ## What the output says (post.py; search, score and equation unchanged)
 - **Given the equation. [T]** Linear output, normal noise, no free constant: integrating sigma out of the g-prior posterior gives for the coefficients a Student t with nu = N - 1 degrees of freedom,
@@ -59,7 +78,9 @@ Making one symbol cheaper therefore means making others dearer. Not covered: `li
 - **Coverage [T].** If the coefficients are drawn from the g-prior, coverage is exact (4,000 data sets: 95.0-95.8%). For FIXED coefficients it is not: S contains (tss - rss) / (1 + N), which does not fall with the noise. The intervals get too wide when the noise is low: at N = 40 by 1.10, 1.86 and 5.4 times for noise .3, .1 and .03 of the signal. With a flat prior on the coefficients of the given equation (S = rss, nu = N - fitted numbers) coverage is exact for every truth. **Proposal:** keep g = N to choose the equation, print the flat-prior interval. It is a second prior, a choice [C]; the coverage run shows both.
 - **Over the found equations.** Shares p(G) / sum over S; share of a term or input = sum over the equations that hold it; its interval = the mixture of the t's, given that the term is in. All "among the equations found". The averages use equations with intercept.
 
-**Coverage run: marks, fixed before it.** Data: the 560 open sets, scored equations of the stored run; no fresh seeds. Errors are between sets.
+- **One prior for both, the purer way (`g="hyper"`).** Give g itself a prior, 1 / (2 N) (1 + g / N)^-1.5 (hyper-g/n of Liang, Paulo, Molina, Clyde, Berger, JASA 2008; their theorems not read here), and integrate it out: one integral per score, for the choice of equations and for the intervals. Why it repairs the width: at low noise the posterior of g settles where g rss / tss = (N - 1 - K) / K, so S / (N - 1) = rss / (N - 1 - K), the classical variance [A, derived at the mode]. Checked: coverage of the 95% interval 93-96%, width 1.00 to 1.01 of the classical one at noise 1 to .03. Its effect on the choice of equations is an arm of step 2.
+
+**Coverage run: marks, fixed before it.** (Added before the run: "hyper" has the same marks as the flat interval.) Data: the 560 open sets, scored equations of the stored run; no fresh seeds. Errors are between sets.
 - (a) true equation given, block test1 (normal noise): flat-prior intervals within .03 or 2.6 errors of 80% and 95%. g-prior: not below that; its width is reported.
 - (b) reported equation, right terms, test1: not more than .05 (or 2.6 errors) below 80% and 95%.
 - (c) all reported equations: no mark, reported. Same for the blocks breadth (three quarters of it is not normal noise) and dense (many small effects, not our model).

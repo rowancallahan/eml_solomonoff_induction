@@ -55,3 +55,16 @@ for N_ in (50, 500, 5000, 50000):
     D_ = []
     for _ in range(40): X_ = rng.uniform(.5, 2.5, (N_, 2)); m_ = M.Model(X_, 1 + .3 * X_[:, 0] + rng.standard_normal(N_)); f = lambda *j: m_.score(0, [("x", i) for i in j]).lev; D_.append((f(0) - f(), f(0) - f(1), f(0) - f(0, 1)))
     a_ = np.median(D_, 0); print(f"G6 N = {N_:5}, median of 40: true minus none {a_[0]:8.1f}, minus wrong input {a_[1]:8.1f}, minus one term too many {a_[2]:5.1f} (log(N) / 2 = {log(N_) / 2:.1f})")
+# T9 the eml network behind every macro (E = one node; the templates are those of macro_eml.py, proved in lean/): value, nodes, depth
+NEG = "111{a}1EEE1EE11E1EE"; ML = "1111{b}EE1EE{a}E1EE1E"; LN = "11{a}E1EE"; DV = "111{b}EE1EE1{a}E1EE1E"; SB = LN + "{b}1EE"; F = lambda t, a="x", b="y": t.replace("{a}", a).replace("{b}", b); SQ = F(ML, "x", "x"); E_ = dict(eml="{a}{b}E", exp="{a}1E", ln=LN, sub=SB, neg=NEG, inv="111{a}EE1EE11E1EE1E", mul=ML, div=DV, add=LN + F(NEG, "{b}") + "1EE", sq=SQ, cube=F(ML, "x", SQ), sqrt=F("{a}1E", F(DV, LN, F(SB, "1", "11111EEE1EE11E1EE"))))
+def net(s, x, y):
+    st = []
+    for q in s:
+        if q == "E": (r, i, j), (l, n, d) = st.pop(), st.pop(); st.append((np.exp(l) - np.log(r), i + n + 1, 1 + max(j, d)))
+        else: st.append(({"1": 1., "x": x, "y": y}[q] + 0j, 0, 0))
+    assert len(st) == 1; return st[0]
+print("T9 macro: eml nodes / depth: ", end="")
+for o, s in E_.items():
+    for x_, y_ in ((.7, 1.3), (2.2, .4)): v, n_, d_ = net(F(s), x_, y_); w_ = M.U[o](x_) if o in M.U else M.B[o](x_, y_); assert abs(v - w_) < 1e-9, (o, v, w_)
+    print(f"{o} {n_}/{d_}", end=", ")
+print("sin 183/42, cos 142/48 (sizes from the Lean table, not run here)")

@@ -91,7 +91,14 @@ class Model(model.Model):
     def cen(s, t, F): W = s.W[t]; return (F - (F @ W.wm)[..., None]) * W.sw
     def pre(s, t, R, d):  # fast log evidence (up to a constant) from the explained working sum of squares R
         if s.noise == "poisson": return -(s.W[t].zz - R) / 2 - d / 2 * np.log(s.N)
-        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * np.maximum(1 - R / s.W[t].zz, 1e-15))
+        e = np.maximum(1 - R / s.W[t].zz, 1e-15)
+        if s.P.g == "hyper":  # interpolated in log(rss / tss), one table per number of coefficients (proposals only; scores integrate)
+            e, d = np.broadcast_arrays(np.asarray(e, float), d); T = s.__dict__.setdefault("hg", {}); x = np.linspace(np.log(1e-15), 0, 2000); out = np.empty(e.shape)
+            for k in np.unique(d).astype(int):
+                if k not in T: T[k] = np.array([model.hyper(s.N, s.N - 1, k, q, 150)[2] for q in np.exp(x)]) if k > 0 else 0 * x
+                i = d == k; out[i] = np.interp(np.log(np.minimum(e[i], 1.)), x, T[k])
+            return out
+        return (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * e)
     def build(s, vs=None, level=None, keep=None, T=600):  # s.extra: trees found by peel, always in the pool
         p = s.p; vs = list(range(p)) if vs is None else list(vs); level = (2 if len(vs) <= 4 else 1 if len(vs) <= 12 else 0) if level is None else level; keep = keep or (600 if p <= 2 else 900)
         late = lambda: "pt" in s.__dict__ and time.time() > s.t_end  # past the deadline the pool that exists is kept (the first one is always built)

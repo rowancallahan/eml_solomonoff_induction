@@ -17,15 +17,15 @@ for l in post.LEVELS: h = np.mean(hit[l], 0); assert np.abs(h - l).max() < 3.5 *
 # Laplace: a free constant, against the integral on a grid of (b, c) with the prior of the linearised model
 for name, t, f, c0 in (("exp(c x)", ("exp", ("sc", ("x", 0))), lambda c: np.exp(c * X[:, 0]), .7), ("sin(c x)", ("sin", ("sc", ("x", 0))), lambda c: np.sin(c * X[:, 0]), 2.)):
     for snr in (2, 10):
-        v = f(c0); y = v + v.std() / snr * rng.standard_normal(N); m = M.Model(X, y); st = m.score(0, (t,)); Q, ex = post.intervals(m, st); assert not ex; at, C, nu, *_ = post.given(m, st); J = post.jac(m, st)[0]; J = (J - J[:, :1] * (J.mean(0) / 1))[:, 1:]; A = J.T @ J; yc = y - y.mean(); sb, sc = np.sqrt(np.diag(C))[1:]
+        v = f(c0); y = v + v.std() / snr * rng.standard_normal(N); m = M.Model(X, y); st = m.score(0, (t,)); Q, ex = post.intervals(m, st); assert not ex; (_, at, sd_, nu), = post.given(m, st)[0]; J = post.jac(m, st)[0]; J = (J - J[:, :1] * (J.mean(0) / 1))[:, 1:]; A = J.T @ J; yc = y - y.mean(); sb, sc = sd_[1:]
         bs, cs = at[1] + np.linspace(-14, 14, 401) * sb, at[2] + np.linspace(-14, 14, 401) * sc; W = np.empty((401, 401)); fh = f(st.v[2]); 
         for i, c in enumerate(cs): u = f(c); u = u - u.mean(); d = c - st.v[2]; W[:, i] = -(N + 1) / 2 * np.log(((yc[:, None] - np.outer(u, bs)) ** 2).sum(0) + (A[0, 0] * bs ** 2 + 2 * A[0, 1] * bs * d + A[1, 1] * d * d) / g)
         W = np.exp(W - W.max()); W /= W.sum(); out = []
         for i, (P, xs) in ((1, (W.sum(1), bs)), (2, (W.sum(0), cs))): F = np.cumsum(P); lo, hi = Q[i][2][.95]; out.append(float(np.interp(hi, xs, F) - np.interp(lo, xs, F)))
         print(f"Laplace {name:9} snr {snr:2}: its 95% intervals hold {out[0]:.3f} (coefficient) and {out[1]:.3f} (constant) of the integrated posterior")
-# where g = N makes intervals too wide: fixed coefficients, falling noise.  sd ratio = sqrt((rss + explained / (1 + N)) / rss)
-print("fixed coefficients (1.5, -.7), 2,000 data sets per line: coverage of the 95% interval, mean width / classical width")
+# fixed coefficients, falling noise: g = N gets too wide, sd^2 ~ (rss + explained / (1 + N)); a prior on g and the flat prior do not
+K3 = ("N", "hyper", "flat"); print("fixed coefficients (1.5, -.7), 1,000 data sets per line: coverage of the 80% / 95% interval, mean width / classical width")
 for r in (1., .3, .1, .03):
     h = []; Z = np.c_[np.log(X[:, 1]), X[:, 0]]; f = Z @ [1.5, -.7]
-    for _ in range(2000): m = M.Model(X, 7 + f + r * f.std() * rng.standard_normal(N)); st = m.score(0, T); a, b = (post.intervals(m, st, q)[0][1][2][.95] for q in (False, True)); h.append((a[0] < 1.5 < a[1], b[0] < 1.5 < b[1], (a[1] - a[0]) / (b[1] - b[0])))
-    h = np.mean(h, 0); assert abs(h[1] - .95) < 3.5 * np.sqrt(.95 * .05 / 2000); print(f"  noise {r:4} of the signal: g-prior {h[0]:.3f}, flat {h[1]:.3f}, width ratio {h[2]:.2f}")
+    for _ in range(1000): m = M.Model(X, 7 + f + r * f.std() * rng.standard_normal(N)); st = m.score(0, T); E = [post.intervals(m, st, q)[0][1][2] for q in K3]; h.append([[e[.8][0] < 1.5 < e[.8][1], e[.95][0] < 1.5 < e[.95][1], (e[.95][1] - e[.95][0]) / (E[2][.95][1] - E[2][.95][0])] for e in E])
+    h = np.mean(h, 0); assert (abs(h[1:, 1] - .95) < 3.5 * np.sqrt(.95 * .05 / 1000)).all() and (abs(h[1:, 0] - .8) < 3.5 * np.sqrt(.16 / 1000)).all(); print(f"  noise {r:4} of the signal: " + "; ".join(f"{k} {a:.3f} / {b:.3f}, width {w:.2f}" for k, (a, b, w) in zip(K3, h)))
