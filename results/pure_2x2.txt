@@ -1,0 +1,45 @@
+sparse 40 all inputs 0.665
+    Tg best 0.170 average 0.251 (halves differ 0.046) K best 2.6, mean 2.6
+    Ti best 0.327 average 0.234 (halves differ 0.064) K best 2.4, mean 2.7
+    Ag best 0.132 average 0.137 (halves differ 0.044) K best 2.8, mean 3.7
+    Ai best 0.447 average 0.235 (halves differ 0.098) K best 2.0, mean 7.4
+sparse 100 all inputs 0.313
+    Tg best 0.010 average 0.010 (halves differ 0.000) K best 3.0, mean 3.2
+    Ti best 0.011 average 0.011 (halves differ 0.000) K best 3.0, mean 3.2
+    Ag best 0.010 average 0.010 (halves differ 0.000) K best 3.0, mean 3.6
+    Ai best 0.011 average 0.011 (halves differ 0.000) K best 3.0, mean 3.9
+sparse 200 all inputs 0.123
+    Tg best 0.006 average 0.007 (halves differ 0.000) K best 3.0, mean 3.2
+    Ti best 0.006 average 0.007 (halves differ 0.000) K best 3.0, mean 3.2
+    Ag best 0.006 average 0.007 (halves differ 0.000) K best 3.0, mean 3.5
+    Ai best 0.006 average 0.007 (halves differ 0.000) K best 3.0, mean 3.5
+dense 40 all inputs 0.680
+    Tg best 1.102 average 1.047 (halves differ 0.036) K best 0.2, mean 0.6
+    Ti best 1.099 average 1.040 (halves differ 0.039) K best 0.2, mean 0.7
+    Ag best 1.102 average 1.009 (halves differ 0.026) K best 0.2, mean 1.0
+    Ai best 1.099 average 0.798 (halves differ 0.048) K best 0.2, mean 26.6
+dense 100 all inputs 0.265
+    Tg best 1.034 average 0.863 (halves differ 0.027) K best 1.4, mean 2.3
+    Ti best 0.989 average 0.819 (halves differ 0.063) K best 1.6, mean 3.3
+    Ag best 1.012 average 0.791 (halves differ 0.050) K best 1.4, mean 4.7
+    Ai best 0.341 average 0.284 (halves differ 0.022) K best 52.6, mean 45.1
+dense 200 all inputs 0.124
+    Tg best 0.774 average 0.523 (halves differ 0.083) K best 4.5, mean 8.3
+    Ti best 0.491 average 0.340 (halves differ 0.055) K best 14.8, mean 16.8
+    Ag best 0.335 average 0.239 (halves differ 0.016) K best 24.2, mean 27.8
+    Ai best 0.124 average 0.128 (halves differ 0.006) K best 60.0, mean 53.9
+both 40 all inputs 0.580
+    Tg best 1.046 average 0.870 (halves differ 0.057) K best 0.6, mean 1.6
+    Ti best 1.041 average 0.844 (halves differ 0.019) K best 0.6, mean 1.4
+    Ag best 1.021 average 0.834 (halves differ 0.091) K best 1.2, mean 5.4
+    Ai best 0.998 average 0.574 (halves differ 0.059) K best 0.5, mean 28.4
+both 100 all inputs 0.197
+    Tg best 0.478 average 0.391 (halves differ 0.025) K best 5.2, mean 6.4
+    Ti best 0.462 average 0.365 (halves differ 0.030) K best 5.5, mean 7.9
+    Ag best 0.412 average 0.291 (halves differ 0.028) K best 9.2, mean 15.6
+    Ai best 0.197 average 0.197 (halves differ 0.031) K best 60.0, mean 34.7
+both 200 all inputs 0.073
+    Tg best 0.301 average 0.240 (halves differ 0.028) K best 13.1, mean 14.1
+    Ti best 0.260 average 0.193 (halves differ 0.015) K best 16.0, mean 18.8
+    Ag best 0.173 average 0.120 (halves differ 0.011) K best 27.6, mean 32.5
+    Ai best 0.073 average 0.080 (halves differ 0.002) K best 60.0, mean 48.0
