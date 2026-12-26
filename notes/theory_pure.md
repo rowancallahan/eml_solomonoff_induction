@@ -1,149 +1,177 @@
 # The theory on one page
-**Object.** An equation is a network of one node, eml(x, y) = exp(x) - ln(y), with the inputs and 1 at the bottom. We never write such networks out. Parts of them are collapsed and get a name:
-- a **word** is a named part: +, *, exp, ln, sine, square;
-- a **term** t is a tree of words over the inputs: x3, x1 x2, sin(x2). An input alone is a *plain* term, every other term is *formed*;
-- a **number** is a part without inputs. Numbers are not listed but integrated over a density; a number inside a term costs a word plus this integral.
+**One object.** Every equation is a network of one node, eml(x, y) = exp(x) - ln(y), with the inputs x_1 .. x_p and the number 1 at the bottom. Sums, products, sine and numbers are parts of such networks.
 
-An equation G is a set of K terms, k of them plain:  **mean of y = a + b_1 t_1 + .. + b_K t_K**, or exp of this sum (one more node on top).
+**One rule.** Before the data a network is as likely as it is short; after the data,
 
-**Prior.** Toss a coin: with probability h there is one more term, else stop. Each term is plain with probability w, else formed. Plain terms are drawn from the p inputs without repetition. A formed term t has probability 2^-L(t), L its length in bits: the prices of its words added up. The order of the terms does not count. So
+    p(G | y) = 2^-L(G) p(y | G) / (the same summed over all G),      L = length in bits.
 
-    p(G) = (1 - h) h^K  *  C(K, k) w^k (1 - w)^(K - k)  *  1 / C(p, k)  *  (K - k)! * product of 2^-L(t) over the formed t
-           how many        plain or formed                which inputs   which formed terms
+p(y | G) is the evidence: the probability of the data with coefficients and noise level averaged out, not tuned.
 
-times 4/5 for a plain sum or 1/5 for exp of the sum. All p(G) together sum to at most 1.
+**The start knows nothing.** Build a network by tossing a coin at every place: node or end. At an end take one of the p + 1 symbols, all equally likely. This costs 1 bit per node and 1 + log2(p + 1) bits per end. All finite networks together have probability 1.
 
-**Coefficients.** Terms are standardised (mean 0, variance 1 on the data). Every b is normal with mean 0 and variance tau times the noise variance, tau = min(1, r / K): one coefficient is about as large as the noise, and K of them together carry a signal of at most r times the noise. r is unknown: .1, .3, 1, 3, 10 or 30, equally likely, averaged out. The intercept a is flat, the noise level s has density 1 / s. This works for any K, also with more terms than rows.
+**Four changes turn it into our prior.** The rule never changes, only L.
 
-**Posterior.** p(G | y) = p(G) p(y | G) / (the same summed over all G). The evidence p(y | G) is the probability of the data with a, b and the noise level averaged out, not tuned.
+| change | what we say with it | bits |
+|---|---|---|
+| **1 names** | people have met this pattern before: it gets a word | product 29 -> 4, sine 729 -> 6 (3 inputs) |
+| **2 numbers** | a part without inputs is just a number: average over its value | a density in place of a list |
+| **3 the top** | laws are mostly sums of separate terms, and terms mostly plain inputs | each term of a sum 7.7 cheaper; plain input 2.1 cheaper, any other term .8 dearer |
+| **4 same function** | the order of the terms means nothing | log2 K! less for K terms |
 
-**What is reported:** the most probable equation, i.e. the shortest description of the data: bits for G plus bits for y given G.
-**What is predicted:** at a new point every equation gives a value, weighted by its posterior probability. We take the middle of these values (the weighted median). The equation is for reading, the median for predicting. With much data one equation holds nearly all the weight and the two agree.
+**The result: today's prior.** An equation is a + b_1 t_1 + .. + b_K t_K, or exp of this sum:
 
-**What the program does.** It scores a finite set of equations and shares the probability among them. That is the closest possible answer on this set. It has two errors: equations never scored, and evidence that is a formula and not an integral when a number sits inside a term or exp is on top.
+    p(G) = 2^-(K+1)  *  K!  *  product of 2^-L(t)  *  (4/5 for a plain sum, 1/5 for exp of it)
+    L(t) = 1 + log2 p for a plain input, else .8 + the prices of its words.
+
+All p(G) together sum to at most 1.
+
+**What is reported:** the most probable equation, that is the shortest description of equation and data together. **What is predicted:** its value.
+
+**What the program does.** It scores a finite set of equations and shares the probability among them: the closest possible answer on that set. Two errors remain: equations never scored, and evidence that is only approximate when a number sits inside a term or exp is on top.
 
 **Three choices are yours.**
-1. **The words and their prices.** A cheap word says: people have met this pattern in nature before. Making words inside words dearer says: rather several separate terms than one nested one.
-2. **What you know about the number of terms.** *Few*: h = w = 1/2 (today's program, but for the deviations in the settings table below). *Unknown*: h and w may be anything between 0 and 1, all values equally likely, and are averaged out ("adaptive"; proposed, not built).
-3. **The noise:** normal, normal on ln y, or counts.
-
-**Few or unknown?** Bits for an equation of k plain terms, 100 inputs:
-
-| k | 0 | 1 | 2 | 3 | 5 | 10 | 30 | 100 |
-|---|---|---|---|---|---|---|---|---|
-| few | 1.0 | 9.6 | 17.3 | 24.3 | 37.2 | 65.0 | 146 | 201 |
-| unknown | 1.0 | 10.2 | 17.4 | 23.6 | 34.1 | 54.5 | 99.5 | 20.0 |
-
-Up to three plain terms the two priors agree within 1 bit. "Few" all but forbids that every input has a small effect; "unknown" allows it for 20 bits.
+1. **Which patterns to expect:** the words and their prices.
+2. **What a law looks like at the top:** how many terms, how many of them plain inputs, how often exp.
+3. **What noise is:** normal, normal on ln y, or counts.
 
 ---
 # Behind the page
-Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Every formula is checked by `python check_pure.py` (10 s); (n) is the number of the check. Nothing here has been built into model.py or infer.py.
+**[T]** theorem, **[A]** approximation, **[C]** choice. Checks: `python check_path.py` (the derivation, 2 s; numbers P0 to P3) and `python check_pure.py` (the rest, 10 s; numbers 1 to 12). Nothing in model.py or infer.py was changed: the end of the path is the program as it is.
 
-## The formulas in full
-- **Both coins.** Few: (1 - h) h^K = 2^-(K+1) and w^k (1 - w)^(K-k) = 2^-K. Unknown: averaging over h gives 1 / ((K+1)(K+2)), averaging C(K,k) w^k (1-w)^(K-k) over w gives 1 / (K+1), whatever k (1). So
+## 0. The start
+P0(T) = 2^-L0(T), L0 = n + (n + 1)(1 + log2(p + 1)) for a network with n nodes; it has n + 1 ends.
+**[T] The total is exactly 1.** Let m be the total of all finite networks. The first place is an end with 1/2 or a node with two networks below, so m = 1/2 + m^2/2, and m = 1 is the only solution. (P0: networks of up to n nodes hold 1 - 1 / sqrt(pi n) for large n.)
+This branching is exactly critical: with any more nodes than ends some networks would never end. That matters in step 1.
+Networks are evaluated in complex numbers with the principal logarithm: ln, product and sine pass through them. A word agrees with its network except at isolated points of its arguments (proofs in lean/).
 
-      unknown:  p(G) = 1 / ((K+1)^2 (K+2))  *  1 / C(p, k)  *  (K-k)!  *  product of 2^-L(t)      (times 4/5 or 1/5)
+## 1. Names
+A word is a network with holes for its arguments. An equation written with words is a **spelling** d; writing every word out gives a pure network T = <d>. In the new prior every place holds an end, a node or a word, with share 2^-price:
 
-  This removes two numbers from the prior and adds none.
-- **Length of a formed term**, bits: L(t) = sum over its nodes - .18. Node prices today: input 3.12 + log2 p, the constant 1: 4.12, + * exp ln: 4.12, - / square: 4.62, 1/x and root: 5.12, sine and cosine: 5.62, cube and negative: 6.12, eml itself: 3.12; a number inside (c * t or c + t): 4.12, and .42 more if it is free, 2.09 more plus its own length if it is a fraction. A part written before in the equation costs 3.12 + log2(number of parts so far) instead. The -.18 = log2(1 - 2^-3.12) removes plain inputs from this list: they are counted by w.
-- **Evidence** (normal noise; N rows, centred y, Z = the K standardised terms), relative to the equation without terms (6):
+    P1(T) = sum over all spellings d of T of 2^-L1(d),      L1(d) = sum of the prices of its symbols.
 
-      ln E(tau) = -1/2 ln det(1 + tau Z Z')  -  (N-1)/2 ln [ y' (1 + tau Z Z')^-1 y / y'y ],     evidence = mean of E(tau) over the six r
+- **[T] Valid for every table of prices whose shares sum to at most 1.** Then all spellings sum to at most 1 (m_(d+1) <= sum of share * m_d^(arguments) <= 1 at every depth d), and every spelling writes out to one network, so adding up the spellings of each network keeps the total. Overlapping and nested words need no special rule: they are different spellings and are added.
+- **[A]** The program keeps the shortest spelling it meets, not the sum. So its probability of a network is too low, never too high.
+- **[T] As rewards.** For a spelling of T:
 
-  Normal noise on ln y with exp on top: the same on ln y. All else is approximated around the best fit [A].
-- **A free number inside a term** has no proper prior today: the formula charges about 1/2 ln N nats, as if its prior were centred on the fit. The page does not hide this: it is misfit 3.
+      L1(d) = L0(T) - sum over the symbols of [ r + (c_i - 1) L0(argument i) for every argument i ]
 
-## Theorems
-**1. The prior sums to at most 1 [T] (2).** Trees: let the shares 2^-price of the symbols at a node sum to at most 1, and let m_d be the total share of trees of depth at most d. Then m_0 = 0 and m_(d+1) <= phi(m_d) <= phi(1) <= 1, with phi(m) = sum over symbols of share * m^(number of children). Leaving out plain inputs and dividing by 1 - 2^-3.12 keeps this. Sets: K - k draws from the formed terms in any order; a set of different terms has (K-k)! orders, so all sets together have at most (sum of 2^-L)^(K-k) <= 1. The C(p, k) sets of k inputs have 1 / C(p, k) each. The first two factors sum to 1 over k and K. Averages over h and w of priors that sum to at most 1 do so too. (Two equal terms with free numbers are told apart by their numbers: the factor 2 of the orders is cancelled by the two equal optima.)
+  r = price of the word's own nodes and ones in the start language, less its price in our table; c_i = how often the word uses argument i. For words that use each argument once this is a tilt: 2^(r n) for n occurrences. **For square, cube, sine and cosine it is not a constant reward**: the repeated argument is also saved, and that depends on its length.
+- **[T] A reward must be paid for.** Give one word of one argument a share e > 0 and change nothing else: the total m would have to solve m = 1/2 + e m + m^2/2, which has no real solution. The sum is infinite, however small the reward, because the start is critical. So P0 cannot simply be multiplied by rewards and renormalised; the plain symbols must get dearer. Today every price carries the same fee of **2.12 bits**, log2 of the sum of the raw shares, and the shares then sum to 1.
 
-**2. The closest answer on a scored set [T] (9).** S scored, P the posterior, P(S) = its share of S. For any distribution q on S: KL(q || P) = KL(q || P restricted to S) - ln P(S). The first part is 0 only for the renormalised posterior. So this answer is the closest, its distance is -ln P(S), and scoring more never makes it worse.
+The table (P1), 3 / 100 inputs. The reward is our belief in numbers:
 
-**3. Fast = exact + two errors [T] (9).** m = 1 - P(S) is the share never scored; e_G = error of the log evidence of G, at most e in size; s(G) = stated share. Then P(G) = (1 - m) s(G) exp(-e_G) / sum over S of s exp(-e), hence **(1 - m) exp(-2e) s(G) <= P(G) <= (1 - m) exp(2e) s(G)**.
-Proof: write P(G) = prior * evidence / Z and use that S holds (1 - m) Z. The program does not know m; it can state the upper bound only.
-
-**4. "Unknown" can lose little and gain much [T] (8).** For every equation p_unknown(G) >= 4/9 p_few(G). So on ANY data the total probability of the data under "unknown" is at least 4/9 of that under "few" (.81 nats), given the same evidence formula.
-Proof: the ratio unknown / few is 2^(2K+1) / ((K+1)^2 (K+2) C(K, k)). At K = 0, 1, 2, 3, 4 its minimum over k is 1, 2/3, 4/9, 8/15, 128/225. From K to K + 1 the largest C(K, k) at most doubles, so the minimum grows at least by 2 (K+1)^2 / ((K+2)(K+3)), which is above 1 for K >= 3. The gain has no limit: 181 bits for all of 100 inputs.
-This bounds the probability of the data, not the squared error of one prediction; the toy below shows a loss of the latter.
-
-**5. The six sizes r cost little [T] (6).** Evidence >= E(tau = 1) times the share of the r with r >= K. So at most ln 2 nats are lost for K <= 3, ln 3 for K <= 10, ln 6 for K <= 30. (Proof: a mean of positive numbers is at least the part of it with tau = 1.) Above K = 30 tau never reaches 1.
-
-**6. Link to today's coefficients [T] (6).** Today's (Zellner's) prior is b ~ N(0, N s^2 (Z'Z)^-1). For one term, or uncorrelated terms, Z'Z = N * identity, and this IS the page's prior with tau = 1. For correlated terms it is not.
-
-**7. Growing N [T for the assumptions stated; illustrated by (10)].** Finite list of equations without free numbers; normal noise; the true one in the list and, among the equations that contain all true terms, the only one with fewest terms; the correlation matrix of all terms tends to a positive definite one. Then the posterior probability of the true equation tends to 1, for "few" and "unknown".
-Proof: for fixed tau, ln det(1 + tau Z Z') = K ln N + O(1), and y'(1 + tau ZZ')^-1 y = rss + O(1). So ln E = -K/2 ln N - (N-1)/2 ln(rss / y'y) + O(1) in probability, and the mean over six fixed r keeps this. An equation that lacks a true term has rss larger by a fixed factor > 1: it loses at a rate proportional to N. One with extra terms gains only O(1) in the second part and loses 1/2 ln N per term. The prior does not depend on N, so it drops out. For extra terms this is slow: mean probability of the truth .12, .75, .94, .98 at 50, 500, 5,000, 50,000 rows ("unknown"; "few": .12, .86, .97, .99).
-Consequence: report and prediction agree in the limit. Nothing is claimed for p growing with N, nor that a search finds the truth.
-
-**8. More terms than rows [T] (7).** The page's evidence is finite and proper for every K and N: 1 + tau ZZ' is an N x N matrix with all eigenvalues at least 1. Today's prior stops there: it needs Z'Z to be invertible, so K <= N - 1; and at K = N - 1 every y is fitted exactly, rss = 0, and its evidence is (1 + N)^0 = 1 for EVERY y: the data say nothing.
-What p > N does not give: coefficients along directions the rows do not contain stay at their prior, mean 0. Prediction shrinks towards the mean of y; the data cannot name the terms there, and neither prior changes that.
-
-**9. Why the median [T] (11).** With the weights fixed, the weighted mean has the smallest expected squared error, if it exists; the weighted median has the smallest expected absolute error. With exp on top and s unknown, the exponent at a new point is Student t given the data, and E exp(t) is infinite: t has power tails, exp grows faster. One such equation with any weight makes the exact mean infinite. The median always exists. For a sum without exp both exist, and the mean is then the right one for squared error. Using the median everywhere is a choice [C]: one rule.
-(In practice each equation gives its fitted value, not its full distribution: the runaway members of notes/predict_avg.md are the finite trace of the same fact.)
-
-## Separate terms or nesting
-"Unknown" makes a further separate formed term cheaper than "few" does: by .4 bits from 1 to 2 terms, 1.1 from 3 to 4, never more than 2 (12). That is the owner's direction but not its size: sin x1 + ln x1 needs 11 to 16 bits to come before sin(ln x1) (notes/theory.md). So the count of terms cannot replace the price on words inside words (`nest`); that belongs to choice 1. Today it is 0.
-
-## The open problem on a toy
-60 plain inputs, noise 1, signal variance 3 (3 large + 57 small: 6); 8 data sets per cell; `pure_2x2.py`, 3,000 steps at 6 temperatures, output in results/pure_2x2.txt. Numbers: error of the prediction / signal variance, best equation / average over equations. "Coefficients" = the page's in place of today's; "coins" = unknown in place of few.
-| truth, rows | today | coins only | coefficients only | both = "adaptive" | all inputs, page's coefficients |
+| word | nodes | uses of its argument(s) | bits in eml | our price | reward |
 |---|---|---|---|---|---|
-| 3 large, 40 | .170 / .251 | .132 / .137 | .327 / .234 | .447 / .235 | .665 |
-| 3 large, 100 | .010 / .010 | .010 / .010 | .011 / .011 | .011 / .011 | .313 |
-| 3 large, 200 | .006 / .007 | .006 / .007 | .006 / .007 | .006 / .007 | .123 |
-| 60 small, 40 | 1.102 / 1.047 | 1.102 / 1.009 | 1.099 / 1.040 | 1.099 / .798 | .680 |
-| 60 small, 100 | 1.034 / .863 | 1.012 / .791 | .989 / .819 | .341 / .284 | .265 |
-| 60 small, 200 | .774 / .523 | .335 / .239 | .491 / .340 | .124 / .128 | .124 |
-| 3 large + 57 small, 40 | 1.046 / .870 | 1.021 / .834 | 1.041 / .844 | .998 / .574 | .580 |
-| 3 large + 57 small, 100 | .478 / .391 | .412 / .291 | .462 / .365 | .197 / .197 | .197 |
-| 3 large + 57 small, 200 | .301 / .240 | .173 / .120 | .260 / .193 | .073 / .080 | .073 |
+| exp | 1 | 1 | 4 / 9 | 4.1 | 0 / 5 |
+| ln | 3 | 1 | 12 / 26 | 4.1 | 8 / 22 |
+| - | 5 | 1, 1 | 17 / 36 | 4.6 | 12 / 31 |
+| product | 8 | 1, 1 | 29 / 62 | 4.1 | 25 / 57 |
+| ratio | 8 | 1, 1 | 29 / 62 | 4.6 | 24 / 57 |
+| square | 8 | 2 | 29 / 62 | 4.6 | 24 / 57, and the second copy |
+| negative | 8 | 1 | 32 / 69 | 6.1 | 26 / 63 |
+| 1/x | 8 | 1 | 32 / 69 | 5.1 | 27 / 64 |
+| sum | 13 | 1, 1 | 49 / 105 | 4.1 | 45 / 101 |
+| cube | 16 | 3 | 58 / 123 | 6.1 | 52 / 117, and two copies |
+| root | 25 | 1 | 100 / 216 | 5.1 | 95 / 211 |
+| cosine | 142 | 2 | 565 / 1222 | 5.6 | 559 / 1216, and the second copy |
+| sine | 183 | 2 | 729 / 1577 | 5.6 | 723 / 1571, and the second copy |
 
-- **Averaging alone is not enough.** Under today's prior the average is better than the best equation (60 small effects, 100 rows: .86 against 1.03) and still far from what is possible (.27). The prior keeps the weight on 1 to 14 terms.
-- **Both changes are needed.** Coins alone get part of the way at 200 rows and little at 40; coefficients alone get less in most cells. Together they come close to "all inputs" where all inputs act, with 100 rows or more. With 40 rows and 60 small effects a gap stays (.80 against .68).
-- **With 3 large effects** and 100 rows or more nothing is lost. With 40 rows the average is as good as today's within the scatter of 8 sets, but the best single equation is worse (.45 against .17).
-- **Report and prediction part company** when rows are few: with 40 rows and 60 small effects the best equation is nearly empty (0.2 terms) while the average equation has 27. "All inputs" as a single extra equation would not give this average (its log posterior was about 10 nats below the best in a smaller run).
-- Sampler error: the two halves of a chain differ by up to .10 (40 rows) and .02 to .08 elsewhere where many inputs act, so read one digit. Predictions are means over equations here, not medians (no exp on top). No formed terms were in the toy.
-
-## What does not fit
-1. **Adaptive is not free, and one all-inputs state is not enough.** The gain with few rows comes from a great many equations of middle size. A search that keeps the best ones does not collect them: a sampler over sets is needed. Today's search is not one.
-2. **A few large and many small effects at once.** All coefficients of an equation share one size tau. So the many small ones and the few large ones cannot both have their natural size. "Equation + background" (background.py) has two sizes; it is NOT a case of this theory. Folding it in needs a second size per equation, one concept more. In the toy the loss from one size was not visible.
-3. **Free numbers inside a term** have no proper prior. Proper ones were tried and lost right answers (0 : 3 and 0 : 5 on 50 laws, notes/laws_constants.md). Theorems 1 and 7 do not cover these equations.
-4. **Correlated terms: the coefficient prior is not today's.** Score differences at 200 rows, 3 terms, correlation .5: median .4 nats, 5% to 95%: -24 to +14; correlation .9: -73 to +35 (6). They are large when the noise is small. How many answers change is unknown. The page's prior also depends on how a sum is split: x1 (c + x2) and x1 x2 + c x1 are the same functions but score differently; today they score alike. I found no prior that keeps today's scores and works for K >= N.
-5. **The prices do not follow from the network.** One node is a true description of every equation, but the depth or size of the eml network is not the price: with eml sizes as prices 111 instead of 211 of 240 classic laws were found (notes/theory.md). Depth enters only as "each word inside a term costs". The pretty sentence "everything stems from depth" is not what the program does.
-6. **The most probable equation can be unreadable.** If all inputs act and there are rows enough, "unknown" reports all of them. That is the honest answer, but not a short law. A user who wants one must choose "few".
-7. **Two equal functions are two equations here.** Exactly, their probabilities should be added; the program keeps the shortest form.
-8. **Terms are standardised with the data's own mean and spread**, so this prior is a prior given X, and "finite on the range of the inputs" is part of it.
-9. **Choices the page does not offer** but that are there: 4/5 : 1/5, the unit "one coefficient is as large as the noise", the six r, equal odds inside "unknown".
-
-## Today's program = this theory with these settings
-| piece of the theory | today's setting | status |
+| plain symbol | start | now |
 |---|---|---|
-| words and prices | table PRIOR in model.py, nest = 0 | exact |
-| h, w | 1/2, 1/2 | exact (3) |
-| which inputs: 1 / C(p, k) | k! / p^k, drawn with repetition | small contradiction: .2 nats too dear at 7 of 100 inputs, 140 bits at all 100 (3) |
-| formed terms: (K-k)! product 2^-L | the same | exact; a sorted order with pointers is an approximation |
-| exp on top | 1/5 | exact |
-| coefficients | g-prior, g = N | equal at tau = 1 for one or uncorrelated terms, else **contradiction** (misfit 4) |
-| a, s | flat, 1 / s | exact |
-| evidence, no free number, normal noise (or ln y with exp on top) | closed form | exact for its own prior |
-| evidence, else | Laplace; Poisson: BIC | approximated |
-| equal functions | shortest form only | approximated |
-| sum over all equations | sum over those scored | approximated (theorem 3; m unknown) |
-| reported equation | the most probable, then numbers rounded on the same score | exact on the scored set |
-| test whether a = 0 | separate test after the fit | outside the theory |
-| prediction | the reported equation, not the median | approximated; equal within noise on 267 simulated and 28 real sets (origin/predict-avg) |
-| noise family | the one with the larger sum | outside: their densities of s are improper, so the ratio is a convention |
-| `linear_only`, k < p (class Linear) | w = 1, h unknown, inputs without repetition: exactly 1 / ((K+1)(K+2)) / C(p, K) up to a constant (5) | prior on sets exact; coefficients: g-prior, contradiction as above |
-| `linear_only`, k = p; "many small effects" (`dense`) | the same prior on sets at K = p; coefficients exactly the page's (6) | exact |
-| `dense` beside the equations | compared by evidence, printed as a line | a state of "unknown", not of "few"; today it has no price |
-| background | second size of coefficients | outside (misfit 2) |
+| eml node | 1 | 3.12 |
+| an input | 1 + log2(p + 1) | 3.12 + log2 p |
+| the number 1 | 1 + log2(p + 1) | 4.12 |
 
-So the program holds two priors: "few" for equations, and "h unknown" for linear_only and dense. "Unknown" is the one prior of which the second is the part with plain terms only.
+These are the networks we know, not the shortest ones: the rewards are upper limits. **The prices do not follow from depth.** With true eml sizes as prices 111 instead of 211 of 240 classic laws were found (notes/theory.md). The rewards ARE the knowledge that is added.
+- **Parts met before.** A part without free numbers that was already written costs 3.12 + log2(number of parts so far). This is one more kind of spelling: it writes out to a copy, so P1 stays valid. (Unfinished parts are counted too; the shares still sum to at most 1.)
+- **`nest`**: a further charge for a word inside a word, so "rather separate than nested". A negative reward; valid for every nest >= 0. Today 0.
 
-## Proposal "adaptive": what would change in the scores
-1. **Prior of G.** Add ln p_unknown(G) - ln p_few(G) = (2K+1) ln 2 - 2 ln(K+1) - ln(K+2) - ln C(K, k), and ln[p^k / (k! C(p, k))] for the inputs drawn without repetition. The first part is never below -.81 nats and grows by up to 2 bits per term.
-2. **Coefficients.** The page's evidence instead of the g-prior. Without it the change of 1 brings only part of the gain (toy).
-3. **Set S.** Equations of middle size must be summed, by sampling sets of terms, not only listed. This is the costly part.
-4. **Prediction.** The weighted median; the reported equation stays the most probable one.
-Everything else stays. Not tested on any benchmark. The toy says where to look; it does not say that real data gain. Class Linear's average closed 98% of the gap to lasso on 25 wide real sets (origin/synthesis, notes/real_loss.md); that is the plain-terms part of this setting, with today's coefficients for k < p.
+## 2. Numbers
+A part without inputs is a number: an eml number. The list of these is countable.
+- **[T] Every fraction is an eml number:** 1, -1, sum, product and ratio are networks. A fraction c in c * t or c + t is therefore an ordinary word, price 4.12 + 2.09 + 1 + 2 log2(|numerator| + 1) + 2 log2(denominator). That is step 1 again.
+- **[T] A free number is a limit, not a reward.** Give the fractions with denominator n weights proportional to a continuous density f. As n grows, the evidence averaged over them tends to the integral of p(y | c) f(c), if f is a proper density and the evidence is bounded and continuous in c but for a set of measure 0. (These weights tend to f in distribution. P2.) But no finite reward does it: f gives every single number probability 0, the start gives each eml number more than 0.
+- So this step changes the space: values are added as new ends. Price of a free number: 4.12 + .42 for "c *" or "c +", and then its density. The networks made of 1 and eml alone stay possible; none is removed.
+- Which density: see "What the path does not reach". Coefficients have a proper one, numbers inside a term do not.
 
-**Literature.** Averaging over an unknown share of variables is the multiplicity correction of Scott and Berger (Annals of Statistics 38, 2010, 2587-2619; abstract-level reading only, the exact formula 1 / ((p+1) C(p, k)) was not checked there). That a log-t distribution has no finite moments: Fabrizi and Trivisano (Scandinavian J. Statistics 2016; seen in a search result, not read).
+## 3. The top
+With steps 1 and 2 alone a + b_1 t_1 + .. + b_K t_K is a tree of "+" and "c *". We give the last levels their own shares **[C]**:
+
+| at the top | after step 2 | now |
+|---|---|---|
+| K terms with their coefficients and the constant a | 8.66 K + .42, K >= 1 | K + 1, and .32 for "no exp on top" |
+| a plain input as a term | 3.12 + log2 p | 1 + log2 p |
+| any other term t | L1(t) | L1(t) + .82 |
+| exp of the whole | 4.12 | 2.32 |
+
+- So each term costs 7.66 bits less (P3). **That is "more length for less nesting", in numbers**: at the top, not inside terms.
+- The plain input has share 1/2 among the terms; the table of step 1 alone gives it 2^-3.12 = .115.
+- **[T] Valid:** the shares at the top sum to 1: sum over K of 2^-(K+1), 1/2 + 1/2 for the kind of term, 4/5 + 1/5.
+
+## 4. The same function
+Networks that compute the same function have the same evidence, so the probability of a function is the sum over all its networks **[T]**.
+- The K! orders of a sum are counted: the factor K!. **[T]** With different terms, K! * product <= (sum of 2^-L)^K, so the total stays at most 1. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
+- All other equal forms: only the shortest is kept **[A]**, a lower bound.
+
+## The end is the program
+**Checked (P):** 500 random equations without inner numbers (2 to 8 inputs, up to 3 terms, repeated parts, both tops) were written out in pure eml; from their length the changes 1, 3 and 4 were taken off one by one; the result is `Model.lprior` of model.py to 1e-6. The largest moved by 6,854 bits.
+**[T] Every pure network T is still possible,** as the only term of an equation: `1`, the inputs and eml keep their prices. It got longer by at most 2.12 bits per symbol and 3.2 at the top, hence L_end <= 2.42 L0 + 3.2. Proof: eml went from 1 to 3.12, an input by less than 2.12, the number 1 by at most 2.12; the top adds 2 + .32 + .82. T has 2n + 1 symbols and L0 >= 3n + 2.
+**The other way there is no such factor.** With words that use each argument once L0 is at most a constant times L_end. Words that repeat their argument, and parts met before, can double the network at every use: L0 can grow exponentially with L_end.
+**[T] The data overrule the path.** For a fixed equation all these changes are a fixed number of bits, while the evidence against a wrong equation grows in proportion to N (theorem 3).
+
+## Theorems on the answer
+**1. The closest answer on a scored set [T] (9).** S scored, P the posterior, P(S) the share of S. For any distribution q on S: KL(q || P) = KL(q || P restricted to S) - ln P(S). The first part is 0 only for the renormalised posterior. So this answer is the closest, its distance is -ln P(S), and scoring more never makes it worse.
+
+**2. Fast = exact + two errors [T] (9).** m = 1 - P(S), the share never scored; e_G = error of the log evidence of G, at most e in size; s(G) = the stated share. Then P(G) = (1 - m) s(G) exp(-e_G) / sum over S of s exp(-e), hence **(1 - m) exp(-2e) s(G) <= P(G) <= (1 - m) exp(2e) s(G)**.
+Proof: P(G) = prior * evidence / Z, and S holds (1 - m) Z. The program does not know m.
+
+**3. Growing N [T for these assumptions] (10).** A finite list of equations without inner numbers; normal noise; the true one in the list and the only smallest one among those that contain all true terms; the correlation matrix of all terms tends to a positive definite one. Then the probability of the true equation tends to 1.
+Proof: with rss the squared error of the least-squares fit, tss that of the mean, today's evidence relative to "no terms" is
+
+    ln E = (N-1-K)/2 ln(1 + N) - (N-1)/2 ln(1 + N rss / tss) = -K/2 ln N - (N-1)/2 ln(rss / tss) + O(1).
+
+An equation that lacks a true term has rss larger by a fixed factor above 1 and loses in proportion to N. One with extra terms gains O(1) in the second part and loses 1/2 ln N per term. The prior does not depend on N. Nothing is claimed for p growing with N, nor that the search finds the truth.
+
+**4. As many terms as rows [T] (7).** At K = N - 1 every y is fitted exactly, rss = 0, and ln E = 0 for EVERY y: the data say nothing about such an equation. Beyond it the coefficient prior does not exist. Today's prior on equations is a prior for few terms.
+
+## What the path does not reach
+1. **Coefficients: reached only given the inputs and the noise level.** b ~ N(0, N s^2 (Z'Z)^-1), Z the centred terms (Zellner's g-prior, g = N). Proper, so step 2 applies, but it uses the values of the terms on the data.
+2. **The constant a (flat) and the noise level s (1 / s) are not probabilities:** they have no finite total and are no limit of priors on eml numbers with a fixed total. All equations under one noise model with a plain sum share them, so they cancel there. Between noise models they do not: "the family with the larger sum" is a convention.
+3. **Free numbers inside a term have no prior at all.** The formula charges about 1/2 ln N nats, as if the density were centred on the fitted value. That uses y. Proper densities were tried and lost right answers (0 : 3 and 0 : 5 on 50 laws, notes/laws_constants.md). The honest name is an approximation that works.
+4. **exp on top with normal noise, and counts:** the evidence is borrowed from the plain sum, or BIC.
+5. **"Finite on the range of the inputs"** removes equations given X. As a condition on the prior this is allowed; the program applies it after the search and at fitted numbers.
+6. **The test whether a = 0** comes after the fit, outside the rule.
+7. **A second hypothesis stands beside the equations.** The line "many small effects" (`dense`) gives every input an independent small coefficient; `linear_only` (class Linear) has its own prior on sets of inputs, 1 / ((k+1)(k+2)) and then all sets of k alike. Neither is a point on the path: two hypotheses side by side, compared by evidence, with no prior odds between them in the theory. The program needs them because of theorem 4 and because all of 100 inputs cost 341 bits under the main prior.
+
+## The program, term by term
+| program | place in the theory | status |
+|---|---|---|
+| `bits`, table PRIOR | step 1, prices | exact |
+| pointer to a part met before | step 1, one more spelling | exact |
+| `nest` = 0 | step 1, reward for not nesting | exact |
+| fraction in c * t, c + t | step 1, an eml number with a name | exact |
+| free number in c * t, c + t: .42 bits + about 1/2 ln N | step 2 | price exact; density **missing** (3 above) |
+| K + 1 bits; w = 1/2; exp 1/5 | step 3 | exact |
+| K! | step 4, the orders | exact for different terms; with pointers the price of the sorted order stands for all |
+| one tree per function | step 4 | approximated: shortest form |
+| evidence, no inner number, normal noise on y (or on ln y with exp on top) | the rule, numbers averaged out | exact, given 1 and 2 above |
+| evidence, else | the same | approximated (Laplace; BIC for counts) |
+| shares on the scored equations | theorem 1 | exact on that set |
+| never scored | theorem 2, m | unknown |
+| reported equation | largest p(G given y), then numbers rounded on the same score | exact on the scored set |
+| prediction by that equation | not the average over the posterior | choice; the median over equations was equal within noise (origin/predict-avg) |
+| finite on the range | condition on the prior | allowed; applied late |
+| a = 0?, choice of the noise model | - | outside |
+| `dense`, class Linear | - | second hypothesis, outside |
+
+## Another setting of the same theory: "adaptive" (NOT what the program does)
+Only step 3 changes. Today two shares at the top are fixed at 1/2: "one more term" (h) and "a plain input" (w). Let both be unknown, every value in 0..1 equally likely, and average; draw the k plain inputs without repetition. Then
+
+    p(G) = 1 / ((K+1)^2 (K+2))  *  1 / C(p, k)  *  (K-k)!  *  product of 2^-L(t) over the other terms  *  (4/5 or 1/5)
+
+- 100 inputs, bits for 1, 2, 3, 100 plain terms: 10.2, 17.4, 23.6, 20 (4), against 9.6, 17.3, 24.3, 341 today. **[T]** No equation gets less than 4/9 of its present probability, .81 nats (8).
+- With no other terms allowed this is class Linear's prior on sets, but for a factor 1 / (K + 1) (5).
+- Theorem 4 then needs another coefficient prior: independent, variance min(1, r / K) of the noise on standardised terms, r averaged over .1 .. 30. For one term or uncorrelated terms its largest size equals today's prior; **for correlated terms it shifts scores by tens of nats at low noise** (6). So it is not a small change.
+- Predict by averaging. With exp on top the average is infinite once the noise level is averaged too; the median exists (11).
+- Toy, plain inputs only (60 inputs, 8 data sets per cell, `pure_2x2.py`, results/pure_2x2.txt), error / signal variance of the averages: 60 small effects, 100 rows: today .86, adaptive .28, all inputs shrunk .27; with 40 rows 1.05, .80, .68; 3 large effects, 100 rows: .010, .011, .31. Changing the prior on sets alone, or the coefficients alone, brings only part. With few rows the gain comes from very many medium-sized equations, which the present search does not collect. With 40 rows and 3 large effects the best single equation looked worse (.45 against .17, large scatter).
+- Open: a few large AND many small effects have two sizes of coefficients, which this setting does not describe; when many inputs act the most probable equation is long. Not tested with other terms or on real data.
+- Averaging over an unknown share of inputs is the multiplicity correction studied by Scott and Berger (Annals of Statistics 38, 2010, 2587-2619; only search extracts read).

@@ -1,4 +1,4 @@
-"""Checks every formula of notes/theory_pure.md numerically (about 20 s). No benchmark data, nothing in model.py or infer.py is changed.  python check_pure.py"""
+"""Checks the theorems and the setting "adaptive" of notes/theory_pure.md (about 10 s); the derivation itself: check_path.py. few = today, unknown = adaptive, page = coefficients of adaptive. No benchmark data, nothing in model.py or infer.py is changed.  python check_pure.py"""
 import os; os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np; from math import lgamma, log, log2; from itertools import combinations; from scipy.special import logsumexp; from scipy.integrate import quad
 import model as M, infer
@@ -17,7 +17,7 @@ for K in range(6):
 # 2 the prior sums to at most 1 (p = 5, formed terms of 3, 4, 4, 5 bits)
 p, q = 5, [3, 4, 4, 5]
 for f in (few, unknown): t = sum(np.exp(f(p, k, m, sum(b))) * np.exp(lC(p, k)) for k in range(p + 1) for m in range(5) for b in combinations(q, m)); print(f"2 prior sum, {f.__name__}: {t:.3f}"); assert t <= 1
-# 3 today's prior in model.py = few, up to drawing the inputs with repetition: k! / p^k instead of 1 / C(p, k)
+# 3 today's prior in model.py = few (h = w = 1/2), up to drawing the inputs with repetition: k! / p^k instead of 1 / C(p, k)
 X = r.normal(size=(40, 100)) + 5; y = X[:, 0] + r.normal(size=40); m = M.Model(X, y); F = [("sin", ("x", 0)), ("mul", ("x", 1), ("x", 2)), ("ln", ("x", 3))]; big = 0
 for k in range(8):
     for n in range(4):
@@ -49,15 +49,14 @@ for _ in range(2000):
     n, a = 30, r.integers(2, 29); lp = r.normal(size=n) * 3; P = np.exp(lp - logsumexp(lp)); S = P[:a]; m = 1 - S.sum(); q = r.dirichlet(np.ones(a)); kl = lambda q: float(np.sum(q * np.log(q / S)))
     assert near(kl(S / S.sum()), -log(1 - m), 1e-7) and kl(q) >= -log(1 - m) - 1e-12
     e = r.normal(size=a); s = S * np.exp(e); s /= s.sum(); E = np.abs(e).max(); assert np.allclose(P[:a], (1 - m) * s * np.exp(-e) / np.sum(s * np.exp(-e))) and ((1 - m) * np.exp(-2 * E) * s <= P[:a]).all() and (P[:a] <= (1 - m) * np.exp(2 * E) * s).all()
-# 10 growing N: x1 + x2 true among all subsets of 5 correlated inputs, both settings with the page's coefficients
+# 10 growing N: x1 + x2 true among all subsets of 5 correlated inputs, today's coefficients; few = today's shares at the top, unknown = adaptive
 for N in (50, 500, 5000, 50000):
     out = {f.__name__: [] for f in (few, unknown)}
     for _ in range(10):
         Xn = r.normal(size=(N, 5)) + r.normal(size=(N, 1)); y = .3 * Xn[:, 0] + .3 * Xn[:, 1] + r.normal(size=N); Z = (Xn - Xn.mean(0)) / Xn.std(0); y -= y.mean(); C = Z.T @ Z; c = Z.T @ y; J = [c_ for k in range(6) for c_ in combinations(range(5), k)]
-        def lev(j):  # the same evidence in column form (K x K)
-            j = list(j); K = len(j); t = np.minimum(1, R / max(K, 1)); return logsumexp([-np.linalg.slogdet(np.eye(K) + a * C[np.ix_(j, j)])[1] / 2 - (N - 1) / 2 * log(1 - c[j] @ np.linalg.solve(C[np.ix_(j, j)] + np.eye(K) / a, c[j]) / (y @ y)) for a in t]) - log(6) if K else 0.
-        l = np.array([lev(j) for j in J])
-        if N == 50: assert near(l[-1], ev(Z, y), 1e-7)
+        rs = [y @ y - (c[list(j)] @ np.linalg.solve(C[np.ix_(j, j)], c[list(j)]) if j else 0) for j in J]; l = np.array([(N - 1 - len(j)) / 2 * np.log1p(N) - (N - 1) / 2 * np.log1p(N * q / (y @ y)) for j, q in zip(J, rs)])
+        if N == 50: assert near(l[-1], ev_g(Z, y), 1e-7)
+        bic = np.array([-len(j) / 2 * log(N) - (N - 1) / 2 * log(q / (y @ y)) for j, q in zip(J, rs)]); assert np.abs(l - bic).max() < 5  # theorem 3: the O(1)
         for f in (few, unknown): v = l + [f(5, len(j), 0) for j in J]; out[f.__name__].append(np.exp(v[J.index((0, 1))] - logsumexp(v)))
     print("10 rows", N, "mean probability of the true inputs", {a: round(float(np.mean(b)), 3) for a, b in out.items()})
 # 11 exp on top, noise level unknown: E exp(t) is infinite, cut at c it grows without limit; the median is exp(0) = 1
