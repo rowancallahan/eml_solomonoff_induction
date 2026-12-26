@@ -143,6 +143,21 @@ So: no, except where the exp is nearly linear and rows are few. The reference's 
 **Two tests by ranking the stored equations again (no new fits); marks fixed before any look.**
 (a) accurate evidence for the leaders: every found equation within 8 nats of the best with exp output or free constants gets an integral instead of today's formula; prior of the constants: unit information around the fit (it depends on the data, so it is not a proper prior in advance). (b) the same with Cauchy(0, 5) and (0, 25). More than 2 terms or constants: importance sampling around the fit, tested against the grid first; error above .1 nats: the equation keeps today's score and is counted.
 Marks for each, on all 560 open sets: right terms won - lost >= 0; mean of the squared errors capped at 1 at most .002 worse, paired; extra time at most 5 s (median) and 20 s (any set). (b) also: truths with a free constant, right terms lost - won at most 2. Fewer than 5 changed answers: "no measurable effect". **These are no-harm marks: met means "not worse, and nearer to the theory", never "better".**
+**Result: both tests FAILED their marks; today's score stays.** 559 sets (one has no finite equation), 236 of them with an equation to score again, 5,409 equations (rerank.py; every changed answer in results/true_sampler/rerank.txt).
+| | (a) accurate, today's prior | (b) Cauchy 5 | (b) Cauchy 25 | mark |
+|---|---|---|---|---|
+| changed answers | 5 | 13 | 14 | at least 5 |
+| right terms won : lost | **0 : 3** | **0 : 1** | **1 : 2** | won - lost >= 0 |
+| squared error, mean change (error) | .0000 | +.0010 (.0009) | +.0010 (.0009) | at most +.002, met |
+| truths with a free constant, right answers lost - won | - | 1 | 2 | at most 2, met |
+| extra time, median / largest, s | 0 / **77** | 0 / **180** | 0 / **47** | 5 / 20 |
+| change of a score, nats: 5%, median, 95% | -.7, .0, +.1 | -3.9, -1.3, +.3 | -5.1, -2.2, +1.0 | |
+| error above .1 nats, today's score kept | 364 | 147 | 176 | |
+
+- (a) The Laplace formula is good: the median correction is .00. The three lost answers each took a term with a free constant in place of a plain one (sin(c x) for x^3, ln(c + x) for ln x, exp(c x) for x^2).
+- (b) The dearer constant removes needless ones (x1 (c + x2) becomes x1 x2 + x1, the same function: 5 sets) but also true ones: in 820281 a true cosine was lost and the error rose from .0003 to .52.
+- The numbers are small: 1 to 3 answers of 559 are not a proof that the accurate versions are worse. They give no reason to change, and the marks say so.
+- So the exact reference and practice part here: case 7 shows that the stated share of an equation with a free constant can be more than twice too high. **Say so in the output, do not change the score.**
 Prepared, not started (the owner decides on new fits): laws_targeted.json, all 50 of the 360 opened laws 850000-850359 with a constant inside a term. They can test the constants only: every one of these laws is a formula plus b x1, so none has a true exp output.
 
 ## What the output says (post.py; search, score and equation unchanged)

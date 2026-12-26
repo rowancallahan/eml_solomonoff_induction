@@ -1,0 +1,41 @@
+559 sets; with an equation to score again 236, equations 5409; not covered (lognormal, linear) 46
+| arm | changed answers | right terms won : lost | squared error in range, mean change (error) | better : worse by .001 | secs median, all sets / with work, largest | kept today's score (error > .1) | correction, nats: 5%, median, 95% |
+|---|---|---|---|---|---|---|---|
+| a | 5 | 0 : 3 | +0.00000 (0.00000) | 0 : 0 | 0.00 / 0.3, 77 | 364 | -0.69 / +0.00 / +0.13 |
+| b5 | 13 | 0 : 1 | +0.00101 (0.00093) | 1 : 5 | 0.00 / 0.2, 180 | 147 | -3.93 / -1.26 / +0.33 |
+| b25 | 14 | 1 : 2 | +0.00097 (0.00093) | 3 : 4 | 0.00 / 0.2, 47 | 176 | -5.10 / -2.15 / +1.02 |
+a 
+  820049: cube(x10) + mul(x2, x10) + sq(x3) + x6 + x10  ->  mul(x2, x10) + sin(c*x10) + sq(x3) + x6 + x10; error 0.0002 -> 0.0011, right 1 -> 0 
+  820135: mul(add(c*x230, x530), x404) + x349 + x404 + x65  ->  mul(add(c*x530, x230), x404) + x349 + x404 + x65; error 0.0020 -> 0.0020, right 1 -> 1 
+  820163: mul(add(c*x6, x26), x1) + x1 + x46 + x9 + x10  ->  mul(add(c*x26, x6), x1) + x1 + x46 + x9 + x10; error 0.0165 -> 0.0165, right 0 -> 0 
+  820221: ln(x1) + mul(x1, x4) + x1 + x4 + x7  ->  ln((c + x1)) + mul(x1, x4) + x1 + x4 + x7; error 0.0010 -> 0.0011, right 1 -> 0 
+  845098: sq(x10) + x11 + x13 + x14 + x18 + x19 + x20 + x21 + x22 + x23 + x25 + x26 + x27 + x29 + x30 + x4 + x32 + x33 + x34 + x35 + x36 + x38 + x41 + x6 + x9  ->  exp(c*x10) + x11 + x13 + x14 + x18 + x19 + x20 + x21 + x22 + x23 + x25 + x26 + x27 + x29 + x30 + x4 + x32 + x33 + x34 + x35 + x36 + x38 + x41 + x6 + x; error 0.0017 -> 0.0012, right 1 -> 0
+b5 
+  820025: mul((c + x92), x95) + x7  ->  mul(x92, x95) + x7 + x95; error 0.0033 -> 0.0033, right 1 -> 1 
+  820029: cos(c*x11) + exp(sin(x20)) + sin(sin(x20)) + x26  ->  cos(x11) + exp(cos(x11)) + sin(c*(c + x20)) + x20 + x26; error 0.0088 -> 0.0177, right 0 -> 0 
+  820135: mul(add(c*x230, x530), x404) + x349 + x404 + x65  ->  mul(add(c*x530, x230), x404) + x349 + x404 + x65; error 0.0020 -> 0.0020, right 1 -> 1 
+  820217: cos(c*x10) + x1 + x2 + x16 + x17 + x3 + x7  ->  x1 + x2 + x16 + x17 + x3 + x7 + x10; error 0.0494 -> 0.0819, right 0 -> 0 
+  820255: mul((c + x6), x11)  ->  mul(x11, x6) + x11; error 0.0024 -> 0.0024, right 1 -> 1 
+  820281: cos(c*x141) + mul(x249, x33) + x41  ->  cube(cos(x141)) + mul(x249, x33) + x41; error 0.0003 -> 0.5184, right 1 -> 0 
+  820297: mul(add(c*x5, x12), x6) + sqrt(x9) + x1 + x11 + x13 + x3 + x6  ->  mul(x12, x6) + mul(x5, x6) + sqrt(x9) + x1 + x11 + x13 + x3 + x6; error 0.0004 -> 0.0004, right 0 -> 0 
+  820337: mul((c + x3), x4)  ->  mul(x3, x4) + x4; error 0.0009 -> 0.0009, right 1 -> 1 
+  820345: mul((c + x270), x127) + mul(x295, x75) + x103 + x205 + x214 + x270 + x284 + x100  ->  mul(x127, x270) + mul(x295, x75) + x103 + x127 + x205 + x214 + x270 + x284 + x100; error 0.0006 -> 0.0006, right 1 -> 1 
+  830007: cos(c*x1) + sin((c + c*add(c*cos(c*x1), x1))) + sq(x11) + sq(x7) + x1 + x2 + x17 + x18 + x3 + x8  ->  cos(c*x1) + sin((c + add(c*cos(c*x1), c*x1))) + sq(x11) + sq(x7) + x1 + x2 + x17 + x18 + x3 + x8; error 0.0105 -> 0.0105, right 0 -> 0 
+  830011: inv((c + x22)) + sin(c*sqrt(x9)) + sqrt(x17) + x15 + x26 + x6 + x9 + x10  ->  cos(c*exp(c*x9)) + inv((c + x22)) + sqrt(x17) + x15 + x26 + x6 + x9 + x10; error 0.0063 -> 0.0075, right 0 -> 0 
+  830021: exp(c*x205) + sqrt(x355) + x195 + x279 + x293 + x320 + x338  ->  inv(exp(x205)) + sqrt(x355) + x279 + x293 + x320 + x338; error 0.0022 -> 0.0010, right 0 -> 0 
+  830065: sin(c*sin((c + x834))) + x3 + x227 + x315 + x478 + x834  ->  sin(c*sin(x834)) + x3 + x227 + x315 + x478 + x834; error 0.0131 -> 0.0169, right 0 -> 0
+b25 
+  820019: cos(c*x688) + mul(x236, x793) + sq(x824)  ->  exp(cos(x688)) + mul(x236, x793) + sq(x824); error 0.0020 -> 0.0081, right 1 -> 0 
+  820025: mul((c + x92), x95) + x7  ->  mul(x92, x95) + x7 + x95; error 0.0033 -> 0.0033, right 1 -> 1 
+  820029: cos(c*x11) + exp(sin(x20)) + sin(sin(x20)) + x26  ->  cos(x11) + exp(cos(x11)) + sin(c*(c + x20)) + x20 + x26; error 0.0088 -> 0.0177, right 0 -> 0 
+  820217: cos(c*x10) + x1 + x2 + x16 + x17 + x3 + x7  ->  x1 + x2 + x16 + x17 + x3 + x7 + x10; error 0.0494 -> 0.0819, right 0 -> 0 
+  820255: mul((c + x6), x11)  ->  mul(x11, x6) + x11; error 0.0024 -> 0.0024, right 1 -> 1 
+  820277: exp(c*x188) + x109 + x116 + x131 + x139 + x217 + x44  ->  sq(x188) + x109 + x116 + x131 + x139 + x188 + x217 + x44; error 0.0032 -> 0.0020, right 0 -> 1 
+  820281: cos(c*x141) + mul(x249, x33) + x41  ->  cube(cos(x141)) + mul(x249, x33) + x41; error 0.0003 -> 0.5184, right 1 -> 0 
+  820297: mul(add(c*x5, x12), x6) + sqrt(x9) + x1 + x11 + x13 + x3 + x6  ->  mul(x12, x6) + mul(x5, x6) + sqrt(x9) + x1 + x11 + x13 + x3 + x6; error 0.0004 -> 0.0004, right 0 -> 0 
+  820337: mul((c + x3), x4)  ->  mul(x3, x4) + x4; error 0.0009 -> 0.0009, right 1 -> 1 
+  820345: mul((c + x270), x127) + mul(x295, x75) + x103 + x205 + x214 + x270 + x284 + x100  ->  mul(x127, x270) + mul(x295, x75) + x103 + x127 + x205 + x214 + x270 + x284 + x100; error 0.0006 -> 0.0006, right 1 -> 1 
+  830007: cos(c*x1) + sin((c + c*add(c*cos(c*x1), x1))) + sq(x11) + sq(x7) + x1 + x2 + x17 + x18 + x3 + x8  ->  cos(c*x1) + sin((c + add(c*cos(c*x1), c*x1))) + sq(x11) + sq(x7) + x1 + x2 + x17 + x18 + x3 + x8; error 0.0105 -> 0.0105, right 0 -> 0 
+  830021: exp(c*x205) + sqrt(x355) + x195 + x279 + x293 + x320 + x338  ->  inv(exp(x205)) + sqrt(x355) + x279 + x293 + x320 + x338; error 0.0022 -> 0.0010, right 0 -> 0 
+  830025: sin(add(c*sin(c*x78), c*sin(c*x78))) + x11 + x119 + x174 + x210 + x92  ->  sin(add(c*sin(c*x78), c*sin(c*x78))) + x11 + x119 + x144 + x174 + x210 + x92 + x96; error 0.0096 -> 0.0100, right 0 -> 0 
+  830041: div(x239, x305) + ln(x263) + sin(c*x293) + x123 + x171 + x181 + x92  ->  div(x239, x305) + ln(x263) + sq(x293) + x123 + x171 + x181 + x293 + x92; error 0.0318 -> 0.0102, right 0 -> 0
