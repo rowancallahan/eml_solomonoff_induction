@@ -3,7 +3,7 @@ prior "unit": the likelihood in full, the prior that today's formula implies: qu
 prior = a number: every free constant has a Cauchy density of that scale, in units of 1 / range (c * t) or mean size (c + t) of what it acts on; the coefficients the g-prior given the constants (linear output) or the quadratic prior above without the constants (exp output).
 Intercept (exp output: exp(a)), linear coefficients and sigma are integrated by formula, the rest (exp output: coefficients and constants; linear: constants) by importance sampling: t with 4 degrees of freedom around the fit, a part of it 3 times as wide, and for the Cauchy prior a part drawn from the prior itself."""
 import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
-import sys, numpy as np, model as M; from math import lgamma, log, pi; from scipy.special import logsumexp
+import sys, numpy as np, model as M, post; from math import lgamma, log, pi; from scipy.special import logsumexp
 def units(e, X, th):  # natural unit of every free constant of a tree, at the fitted inner constants; order of model.ev
     if e[0] in ("x", "1"): return []
     t = list(th); own = M.free(e) if e[0] in ("sc", "sh") else False; rest, out = t[own:], []
@@ -19,9 +19,10 @@ def twins(e, root=True):  # equal functions at other constants, per free constan
 class Integrand:
     def __init__(s, m, st, prior):
         K, L = len(st.trees), 1 + len(st.trees); s.lin = (m.noise, st.top) in (("normal", 0), ("lognormal", 1)); assert s.lin or (m.noise, st.top) == ("normal", 1), "Poisson, and linear output with lognormal noise: not covered"
-        l, v, J = m.fit(st.top, st.trees, st.v[L:]); assert np.isfinite(l) and l > st.lev - 1e-3, (l, st.lev); s.v, s.K, s.n, s.g, s.N, s.trees, s.X, s.prior = v, K, len(v) - L, m.N, m.N, st.trees, m.X, prior; s.y = m.z; s.lev = l
-        q = J[:, 0] / np.linalg.norm(J[:, 0]); J = -(J - np.outer(q, q @ J))[:, 1:]; r = m.res(st.top, m.design(st.trees, v[L:]) @ v[:L]); s.rss, s.tss = r @ r, m.zz; f = J[:, :K] @ v[1:L]; f = f * np.sqrt((s.tss - s.rss) / (f @ f)) if not s.lin else f
-        s.Jb, s.Jc, s.f = J[:, :K], J[:, K:], f; s.yy = m.zz if s.lin else s.y @ s.y; s.S = s.rss + (s.tss - s.rss) / (1 + s.g); s.D = s.n + K * (not s.lin); g1 = 1 + 1 / s.g; s.mu = np.exp(m.design(st.trees, v[L:]) @ v[:L]) if not s.lin else None
+        l = st.lev; v = np.array(st.v, float); J, r = post.jac(m, st); size = np.linalg.norm(m.design(st.trees, v[L:])[:, 1:], axis=0); J[:, 1:L] /= size; v[1:L] *= size; assert np.isfinite(J).all(); s.size = size  # terms scaled to length 1: exp(4.5 x) can exceed 1e12
+        s.v, s.K, s.n, s.g, s.N, s.trees, s.X, s.prior = v, K, len(v) - L, m.N, m.N, st.trees, m.X, prior; s.y = m.z; s.lev = l
+        q = J[:, 0] / np.linalg.norm(J[:, 0]); J = (J - np.outer(q, q @ J))[:, 1:]; s.rss, s.tss = r @ r, m.zz; f = J[:, :K] @ v[1:L]; f = f * np.sqrt((s.tss - s.rss) / (f @ f)) if not s.lin else f
+        s.Jb, s.Jc, s.f = J[:, :K], J[:, K:], f; s.yy = m.zz if s.lin else s.y @ s.y; s.S = s.rss + (s.tss - s.rss) / (1 + s.g); s.D = s.n + K * (not s.lin); g1 = 1 + 1 / s.g; s.mu = np.exp(m.design(st.trees, v[L:]) @ st.v[:L]) if not s.lin else None
         if s.lin: Q = np.linalg.qr(s.Jb)[0]; R = s.Jc - Q @ (Q.T @ s.Jc); s.M = g1 * R.T @ R; s.d0 = np.zeros(s.n); s.h0 = np.linalg.slogdet(g1 * s.Jb.T @ s.Jb)[1]
         else: s.M = g1 * J.T @ J; s.d0 = -np.linalg.solve(J.T @ J, J.T @ f) / (1 + s.g); s.h0 = log(s.mu @ s.mu)
         s.unit = np.array([a for e, th in M.State(st.top, st.trees, 0, 0, v).items() for a in units(e, m.X, th)]) * (prior if prior != "unit" else 1)
@@ -34,7 +35,7 @@ class Integrand:
             for a in range(0, len(U), max(1, 2 ** 21 // (s.N * max(s.K, 1)))): out.append(s.some(U[a:a + max(1, 2 ** 21 // (s.N * max(s.K, 1)))]))
         l = np.concatenate(out); return np.where(np.isnan(l), -np.inf, l)
     def some(s, U):
-        c = U[:, s.D - s.n:]; it = iter((s.v[1 + s.K:] + c).T[:, :, None]); F = np.stack([np.broadcast_to(M.ev(e, s.X, it), (len(U), s.N)) for e in s.trees], 2); ok = np.isfinite(F).all((1, 2)) & (np.abs(F).max((1, 2)) < 1e12); F = np.where(ok[:, None, None], F, 0.); pr = s.cauchy(c)
+        c = U[:, s.D - s.n:]; it = iter((s.v[1 + s.K:] + c).T[:, :, None]); F = np.stack([np.broadcast_to(M.ev(e, s.X, it), (len(U), s.N)) / a for e, a in zip(s.trees, s.size)], 2); ok = np.isfinite(F).all((1, 2)) & (np.abs(F).max((1, 2)) < 1e100); F = np.where(ok[:, None, None], F, 0.); pr = s.cauchy(c)
         if s.lin:
             F = F - F.mean(1, keepdims=True); yc = s.y - s.y.mean(); A = F.transpose(0, 2, 1) @ F; b = yc @ F
             if s.prior == "unit": H = A + s.Jb.T @ s.Jb / s.g; t = c @ s.Jc.T; b = b - t @ s.Jb / s.g; q0 = s.yy + (t * t).sum(1) / s.g
