@@ -1,0 +1,20 @@
+closed form against its definition, largest difference in nats: 6.6e-12 (sigma has the prior d(s^2)/s^2)
+81 data sets, 12636 equations
+prior, page alone, no constant: 7452 equations, within .05 nats 6880, within 1e-9 254, largest 2.800
+prior, page alone, with constant: 5184 equations, within .05 nats 0, within 1e-9 0, largest 8.422
+prior, prices of the code, no constant: 7452 equations, within .05 nats 7354, within 1e-9 7354, largest 0.405
+prior, prices of the code, with constant: 5184 equations, within .05 nats 4708, within 1e-9 4708, largest 10.519
+| noise | output | constant | equations | both refuse | only program refuses | only blind refuses | within .01 | program lower by > .01 | lower by > 1 | higher by > .01 | higher by > 1 | largest - / + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| normal | linear | no | 1242 | 0 | 0 | 0 | 1242 | 0 | 0 | 0 | 0 | -0.00 / 0.00 |
+| normal | linear | yes | 864 | 0 | 496 | 0 | 264 | 47 | 21 | 57 | 21 | -49.62 / 4.28 |
+| normal | exp | no | 1242 | 0 | 0 | 0 | 1242 | 0 | 0 | 0 | 0 | -0.00 / 0.00 |
+| normal | exp | yes | 864 | 0 | 468 | 0 | 267 | 57 | 28 | 72 | 24 | -43.17 / 5.67 |
+| lognormal | linear | no | 1242 | 0 | 2 | 0 | 1240 | 0 | 0 | 0 | 0 | -0.00 / 0.00 |
+| lognormal | linear | yes | 864 | 0 | 301 | 0 | 368 | 81 | 30 | 114 | 34 | -37.35 / 100.28 |
+| lognormal | exp | no | 1242 | 0 | 0 | 0 | 1242 | 0 | 0 | 0 | 0 | -0.00 / 0.00 |
+| lognormal | exp | yes | 864 | 0 | 298 | 0 | 357 | 108 | 42 | 101 | 33 | -41.37 / 91.60 |
+| poisson | linear | no | 1242 | 0 | 32 | 0 | 1208 | 1 | 0 | 1 | 1 | -0.11 / 5.45 |
+| poisson | linear | yes | 864 | 0 | 355 | 0 | 333 | 65 | 29 | 111 | 55 | -4932.91 / 6.25 |
+| poisson | exp | no | 1242 | 0 | 0 | 0 | 1242 | 0 | 0 | 0 | 0 | -0.00 / 0.00 |
+| poisson | exp | yes | 864 | 0 | 365 | 0 | 333 | 56 | 27 | 110 | 56 | -18.04 / 6.12 |

@@ -13,3 +13,5 @@ Not independent: prices of the code; pointers and values of the equations only t
 | M6 | the reported equation is the one with the highest score | how often polish or the intercept test changes it: reported without a mark |
 | M7 | one equation is one hypothesis | probability counted twice for the same function (constant-free forms): reported; above .01 in any set = a finding |
 A set that stops with an error is a finding, not dropped.
+
+Before the run (instrument only, marks unchanged): W0 taken exactly; `eml` and x + x added to my words; M1 compares equations written in the same form, other forms are listed (`worst`). Trial seeds 7490000-7490003, and by mistake 7510000-7510003, outside my range (not sealed); none counts.

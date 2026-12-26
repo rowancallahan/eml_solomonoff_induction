@@ -6,12 +6,12 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.p
 import blind as B, model as M, infer as G
 from compare import tr, prog
 from multiprocessing import Pool
-B.BITS.update(prog | {k: M.PRIOR["bits"][k] for k in ("sub", "inv")}); B.F.update(sub=np.subtract, inv=lambda a: 1 / a)     # the two words the page does not price
+B.BITS.update(prog | {k: M.PRIOR["bits"][k] for k in ("sub", "inv", "eml")}); B.W0 = M.W0; B.F.update(sub=np.subtract, inv=lambda a: 1 / a, eml=lambda a, b: np.exp(a) - np.log(b))     # the two words the page does not price
 GROUPS = {"two": (2, (30, 100), 2, False), "five": (5, (100, 200), 1, False), "const": (1, (40, 100), 2, True), "exp": (2, (30, 100), 1, False)}   # inputs, rows, depth, constants
 key = lambda v: tuple(np.round((lambda z: z * np.sign(z[np.argmax(np.abs(z) > 1e-3)]))((v - v.mean()) / v.std())[:16], 5))
 def pool_of(X, depth, consts):
-    p = X.shape[1]; x = [("x", j) for j in range(p)]; U = [f for f in B.F if f not in ("+", "*", "/", "sub")]
-    def up(T, A): return [(u, a) for u in U for a in T] + [(b, a, c) for b in ("+", "*", "/", "sub") for a in A for c in A if a != c and (b not in B.COM or a < c)]
+    p = X.shape[1]; x = [("x", j) for j in range(p)]; U = [f for f in B.F if f not in ("+", "*", "/", "sub", "eml")]
+    def up(T, A): return [(u, a) for u in U for a in T] + [(b, a, c) for b in ("+", "*", "/", "sub", "eml") for a in A for c in A if (a != c or b in ("+", "eml")) and (b not in B.COM or a <= c)]
     T1 = x + up(x, x); T = T1 + (up(T1, T1) if depth == 2 else [(b, a, c) for b in "*/" for a in T1[p:] if len(a) == 2 for c in x if c != a[1] if b == "/" or True])
     out = {}
     for b, e in sorted(((B.bits([e], p), e) for e in dict.fromkeys(T)), key=lambda t: (t[0], str(t[1]))):
@@ -51,11 +51,13 @@ def one(i):
         k = [repr(M.skel(e)) if M.nth(e) else key(M.ev(e, X, None)) for e in s.trees]; return s.top * bool(k), tuple(sorted(str(a) for a in k) if any(isinstance(a, str) for a in k) else sorted(k))
     found = {}; dup = 0.
     for s in F: k = name(s); dup += math.exp(s.lp - b.lp) * (k in found); found[k] = max(found.get(k, -math.inf), s.lp - null)
+    form = {}
+    for q in F: k = name(q); form[k] = max(form.get(k, (-math.inf, '')), (q.lp - null, ' + '.join(map(M.show, q.trees))))
     fin = {k: v[0] for k, v in own.items() if np.isfinite(v[0])}; common = [(k, found[k] - fin[k]) for k in found if k in fin]; ref = found | {k: max(v, found.get(k, -math.inf)) for k, v in fin.items()}
     w = np.array(list(ref.values())); lz = w.max() + math.log(np.exp(w - w.max()).sum()); fv = np.array(list(found.values())); lf = fv.max() + math.log(np.exp(fv - fv.max()).sum()); bk = max(found, key=found.get); rk = max(ref, key=ref.get)
     lead = [(k, d) for k, d in common if ref[k] > w.max() - 9]; plain = lambda k: k[0] == 0 and not any(isinstance(a, str) and "s" in a for a in k[1]); show = lambda k: ("exp: " if k[0] else "") + str([str(L[a][0]) if isinstance(a, int) else str(a) for a in own[k][1]]) if k in own else "outside"
     return dict(i=i, group=g, n=n, truth=truth, space=count, scored=len(found), behind=float(w.max() - found[bk]), same=bk == rk, best=" + ".join(map(M.show, b.trees)), exp=b.top, ref_best=show(rk), stated=float(math.exp(found[bk] - lf)), true=float(math.exp(ref[bk] - lz)), missing=float(1 - math.exp(np.logaddexp.reduce([ref[k] for k in found]) - lz)), dup=dup / float(np.exp(fv - fv.max()).sum()),
-                dplain=float(max([abs(d) for k, d in lead if plain(k)], default=0)), dother_low=float(min([d for k, d in lead if not plain(k)], default=0)), dother_high=float(max([d for k, d in lead if not plain(k)], default=0)), polished=name(st) != name(b), dropped=bool(end.v[0] == 0 and len(end.trees) > 0 and not end.top), secs=round(secs, 1))
+                worst=sorted(((round(d, 6), form[k][1], show(k)) for k, d in lead if plain(k) and abs(d) > 1e-6), key=lambda z: -abs(z[0]))[:4], dplain=float(max([abs(d) for k, d in lead if plain(k) and set(form[k][1].split(" + ")) == {M.show(tr(L[a][0])) for a in own[k][1] if isinstance(a, int)}], default=0)), dother_low=float(min([d for k, d in lead if not plain(k)], default=0)), dother_high=float(max([d for k, d in lead if not plain(k)], default=0)), polished=name(st) != name(b), dropped=bool(end.v[0] == 0 and len(end.trees) > 0 and not end.top), secs=round(secs, 1))
 if __name__ == "__main__":
     a, b = map(int, sys.argv[1:3])
     with Pool(4) as P:
