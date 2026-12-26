@@ -57,3 +57,15 @@ Not done either: the reference sampler on the enumerated spaces and beyond (tota
 Truths from the prior restricted to a class; shares computed inside the same class. c: 200 sets, a free constant. d: 100 sets, exp output made visible by its level m, uniform on (0, 2 sigma); by design, before any draw, the curvature is then at least about a quarter of the noise. The class is known here and not to a user, so this tests the evidence formula, not a user's shares.
 Marks, exact shares: rank uniform KS p > .01; stated minus right within .05 or 2.6 errors; grid change of the leaders at most .05 nats. Today's score on the whole class, and the fast answer's equations of the class, are held against the same .05 or 2.6 errors as a finding: failing it is a result about the formula, not an error of the test.
 **Changes before a valid run.** (1) c: one free constant now on 60,000 grid points; with 3,000 cos(c x) was off by up to .5 nats. (2) d: a first run of 65 sets is thrown away. The reference missed the sharp peak of the true equation in 4 sets (truths at m near 0 rise above e^30, rounding ate the residuals). Now: residuals computed directly, least-squares fit as second start, and m uniform on (.1, 2) sigma instead of (0, 2). The prior has the same limits, so the statement stays valid. New seeds 7_350_000 + i. Same marks.
+
+**Result** (results/true_sampler/calibration2.txt). Stated share of the best equation inside the class, and how often it was the truth:
+| shares | c, free constant (200): stated / right | d, visible exp output (100): stated / right |
+|---|---|---|
+| exact | .278 / .295, rank KS p .57 | .940 / .930, rank KS p .60 |
+| today's score on every equation of the class | **.354 / .175**, rank KS p < .001 | .951 / .920, rank KS p .44 |
+| the fast answer's own equations of the class | **.662 / .144** | **.981 / .920** |
+
+- Exact shares: marks on calibration met in both. **The mark on the grid (.05 nats) FAILED in 5 of 200 sets of c** (.11, .11, .14, .22, .89), met in d (.02). Without those 5: .275 / .292, KS p .44, the same picture.
+- **c: today's formula is too sure, about twice, and names another best equation than the exact posterior in 144 of 200 sets;** it is right in 17.5%, the exact one in 29.5%. It treats every constant alike, whatever its size; the reference expects sizes near the range of x. Two limits: the truths were drawn from the reference's own prior, which must favour the reference; and on the 560 open sets the same prior did not give more right answers (test b, 0 won, 1 lost).
+- d: today's formula holds up, with the same best equation in 98 of 100. It is an easy test: 91 of 100 truths are plain exp(x), the cheapest equation of the class.
+- The last row is no share a user sees: the package was not told the class. Its best equation lay in the class in 2% (c) and 40% (d) of the sets; otherwise it preferred an equation outside, mostly a cheaper one that these noisy data do not contradict. In c it had scored 30% of the exact probability of the class.

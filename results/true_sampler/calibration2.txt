@@ -1,0 +1,12 @@
+## c: 200 data sets; largest grid change 0.893 nats; the fast answer is in the class 0.02; truth scored by the search 0.29; exact probability never scored 0.70
+| shares in the class | sets | stated | right | difference (error) | exact share of that equation | within .05 or 2.6 errors | rank uniform, KS p |
+|---|---|---|---|---|---|---|---|
+| exact | 200 | 0.278 | 0.295 | -0.017 (0.029) | 0.278 | yes | 0.571 |
+| today | 200 | 0.354 | 0.175 | +0.179 (0.031) | 0.173 | NO | 0.000 |
+| fast | 181 | 0.662 | 0.144 | +0.518 (0.031) | 0.160 | NO | - |
+## d: 100 data sets; largest grid change 0.021 nats; the fast answer is in the class 0.40; truth scored by the search 0.95; exact probability never scored 0.04
+| shares in the class | sets | stated | right | difference (error) | exact share of that equation | within .05 or 2.6 errors | rank uniform, KS p |
+|---|---|---|---|---|---|---|---|
+| exact | 100 | 0.940 | 0.930 | +0.010 (0.021) | 0.940 | yes | 0.604 |
+| today | 100 | 0.951 | 0.920 | +0.031 (0.021) | 0.930 | yes | 0.444 |
+| fast | 100 | 0.981 | 0.920 | +0.061 (0.012) | 0.930 | NO | - |
