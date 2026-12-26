@@ -1,9 +1,9 @@
 """Total of today's prior WITH parts shared between terms (notes/theory_pure.md, step 4), about 30 s.  python check_sum.py
-Total = sum over sets S of K! 2^-L(S in sorted order) = sum over ordered sequences s of 2^-L(sorted s) = mean over draws s ~ q of 2^-L(sorted s) / q(s), for any q that reaches every s. Unbiased; q = the program's shares, pointers uniform over the finished parts."""
+Total = sum over sets S of K! 2^-L(S in sorted order) = sum over ordered sequences s of 2^-L(sorted s) = mean over draws s ~ q of 2^-L(sorted s) / q(s), for any q that reaches every s. Unbiased but for trees above CAP symbols and fractions beyond 59; q = the program's shares, pointers uniform over the finished parts."""
 import numpy as np; from math import log2, gcd; from multiprocessing import Pool
 import model as M
 B = M.PRIOR["bits"]; SY = list(B); PS = np.cumsum([2. ** -B[o] for o in SY]); CAP = 300
-RAT = [(f"{a}/{b}" if b > 1 else str(a), 2. ** -(1 + 2 * log2(a + 1) + 2 * log2(b)) / M.RSUM) for a in range(1, 60) for b in range(1, 60) if gcd(a, b) == 1]; RC = np.cumsum([v for _, v in RAT]); assert RC[-1] <= 1
+RAT = [(f"{a}/{b}" if b > 1 else str(a), 2. ** -(1 + 2 * log2(abs(a) + 1) + 2 * log2(b)) / M.RSUM) for a in [k * g for k in range(1, 60) for g in (1, -1)] for b in range(1, 60) if gcd(a, b) == 1]; RC = np.cumsum([v for _, v in RAT]); assert RC[-1] <= 1
 class Dead(Exception): pass  # a draw outside the space: weight 0
 def draw(r, p, fin, lg, left, root=False):
     """one tree; fin: finished parts without free numbers; lg[0] += log2 q"""
