@@ -40,6 +40,6 @@ def report(f):
     print("\n| set, p > 50 | N | p | noise folds normal | background on | C leads | " + " | ".join(N) + " |\n|" + "---|" * 12); [print(f"| {v[0]['set'][:30]} | {v[0]['n']} | {v[0]['p']} | {sum(r['noise'] == 'normal' and not r['top'] for r in v)} | {sum(r['t'] > 0 for r in v)} | {sum(r['lead'] > 0 for r in v)} | " + " | ".join(f"{g[a][i]:.3f}" for a in N) + " |") for i, v in enumerate(V[1][1])]
 if __name__ == "__main__":
     if sys.argv[1] == "report": report(sys.argv[2]); sys.exit()
-    J = jobs(); J = J[:: int(sys.argv[3])] if len(sys.argv) > 3 else J; print(len(J), "folds", flush=True)
-    with get_context("spawn").Pool(4, maxtasksperchild=1) as Q, open(sys.argv[2], "w") as o:
+    J = jobs(); J = J[:: int(sys.argv[3])] if len(sys.argv) > 3 else J; F = sys.argv[2]; done = {(r["set"], r["fold"]) for r in map(json.loads, open(F))} if os.path.exists(F) else set(); J = [j for j in J if (j[0], j[4]) not in done]; print(len(J), "folds to do", flush=True)
+    with get_context("spawn").Pool(4, maxtasksperchild=1) as Q, open(F, "a") as o:
         for r in Q.imap_unordered(job, J, chunksize=1): o.write(json.dumps(r) + "\n"); o.flush()
