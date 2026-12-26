@@ -54,3 +54,39 @@ This agrees with the simulation: which and how many inputs enter matters, not th
 ## Second question, marks fixed before the run: add the background AFTER today's search
 On the 112 sets I saw, after reading the marks above, that adding the background to today's unchanged equation keeps 91% of the gain. That was found on these sets, so it is checked on the other 448 open sets, from the stored equations, no new fits (background_after.py .. rest). The equation and so the right terms cannot change; t = its best value given the equation, prior on g.
 Marks: mean capped error in range lower, 80% interval of the paired difference excludes 0; background on in at most 10% of the truly sparse sets (test1, at most 10 terms); no block (test1, breadth, dense) worse by more than .002. Beside it: today's line of many small effects INSTEAD of the equation where it leads.
+
+# Results
+**1. Background inside the search, 112 sets, against today: TWO OF THREE MARKS FAILED.**
+| arm | right won : lost | mean error, today -> arm | difference (error) |
+|---|---|---|---|
+| background and prior on g | **6 : 9 (failed)** | .267 -> .193 (met) | -.075 (.017) |
+| prior on g alone | 4 : 2 | .267 -> .270 | +.003 (.009) |
+| today again, 10 sets | 0 : 0, no equation differs | same | 0 |
+
+- Background on in 7 of 51 truly sparse sets = **14%, mark 10%: failed.**
+- The loss is the background's, not the prior on g's: against that arm it is 4 : 9. The background swallows the equation: in 24 of the 41 sets where it is on no term is left; of 540 detectable true terms 447 are found, today 509. That is the opposite of one readable equation.
+- Means, 20 dense sets: today .667, background .347, average over linear equations .409, ridge .380, lasso .432. Times are within the limit (median 16 s, largest 111 s).
+
+**2. Background added AFTER today's search, the other 448 open sets, no new fits: ALL MARKS MET.** The equation is today's, so are the right terms.
+| sets | n | background on | today | + background | difference (error) |
+|---|---|---|---|---|---|
+| all | 448 | 27% | .214 | .169 | -.045 (.006), 80% interval -.053 to -.038 |
+| test1, at most 10 terms | 226 | **5%** (mark 10%) | .094 | .090 | -.005 (.002) |
+| test1, more | 62 | 48% | .255 | .208 | -.047 (.012) |
+| breadth | 80 | 20% | .229 | .206 | -.023 (.009) |
+| dense | 80 | 82% | .508 | .326 | -.182 (.022) |
+
+Better in 108 sets by more than .001, worse in 2 (at most .006). Outside the range: .352 -> .328.
+**How much of this is new?** Little. Today's line of many small effects, used INSTEAD of the equation where it leads, already gives -.038. The background gives .0075 (.003) more, and it keeps equation and prediction together. That line brought only .008 on the real sets, so a large gain there is not to be expected.
+
+**3. Simulated correlated inputs through the package (6 sets per line, error at noise .1 / .5):**
+| inputs | today | background after | in the search | instead | ridge | lasso |
+|---|---|---|---|---|---|---|
+| spectra, 3 substances | .221 / .091 | .221 / .091 | .220 / .090 | .221 / .084 | .209 / .060 | .273 / .118 |
+| spectra, 3 inputs | .0005 / .025 | .0004 / .015 | .0006 / .015 | .0009 / .016 | .0008 / .017 | .0006 / .016 |
+| 200 small effects, correlation .9 | .519 / .287 | .230 / .210 | .206 / .177 | .247 / .177 | .203 / .174 | .302 / .231 |
+| 5 effects, correlation .9 | .001 / .051 | .001 / .051 | .001 / .059 | .001 / .057 | .167 / .160 | .002 / .049 |
+
+**Correction to phase 1:** on spectra of 3 substances the package is NOT behind lasso; the gap shown there came from my small stepwise search, which finds worse equations than the package. For many small effects the gap is real.
+
+**Conclusion.** The background inside the search is rejected. Added after the search it is safe and useful on these data, but mostly a tidier form of what exists. All of this is development data.
