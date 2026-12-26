@@ -218,13 +218,13 @@ Tags of the exported files: `test1` (820,000-820,359, 18 files), `breadth` (830,
 | 2 | entered 25 Dec, before the draw | family TEST 1 (main test) | 820,000-820,359 | final-v3, 9990795c | right terms: AHEAD of all; error: ahead of all, of spike-and-slab by a small amount |
 | 3 | entered 25 Dec, before the draw | breadth block, read with no. 2 | 830,000-830,099 | final-v3, 9990795c | ahead of PySR and Operon at both goals; OPEN against spike-and-slab at both, against lasso and susieR in error |
 | 4 | entered 25 Dec, before the draw | dense block, read with no. 2 | 845,000-845,099 | final-v3, 9990795c | right terms: ahead of all; error: ahead of PySR and Operon, BEHIND ridge, lasso, susieR |
+| 5 | entered 26 Dec, before export and fits | real data, TEST half, 21 sets, one use (notes/real_test_plan.md) | - | final-v3-fix, 9db21775 | not run yet |
 
 Prepared, not run (they count from the day a version is entered above; the order may differ):
 
 | test | data | sealed since | plan |
 |---|---|---|---|
 | random laws TEST 1, side test | 880,000-880,359 | 23 Dec | this file |
-| real data TEST, one use only | 21 sets | 23 Dec | notes/real_test_plan.md |
 
 ## Lognormal development block 843,000-843,199 (23 December, before any draw)
 No open block has multiplicative noise: family.py, family_dense.py and new_laws.py all add normal noise. real-data writes a generator on top of family.py; the auditor reads it before the first counted fit. Conditions:

@@ -49,3 +49,34 @@ Ten of the 28 older development sets turned out to be simulated. So for the TEST
 
 ## New development sets against the TEST half (23 December)
 70 candidates (real-data ee15ca4) against the 21 sets, `audit/real_overlap.py`: value sets of all numeric columns, both ways, with a shifted copy as the measure of chance. **No candidate holds the rows of a TEST set; none has to go.** At most two columns of one pair agree by more than 30%, all of them counts or small whole numbers. Not compared by content: six files above 40 MB (taxi trips, insurance claims, music, trees, houses in California, colleges) and one without a usable column (solar flares); by description none is a TEST set. The TEST files were read for this comparison only; no value, summary or fit was printed.
+
+# TEST half: entered on 26 December, 06:30 UTC, before any export or fit (test no. 5)
+**Owner's word** (coordinator's chat, 26 December, 06:05:55 UTC, read there by the auditor): "Okay, sounds good. Run it when it's ready.", in answer to: "If the auditor passes the fix, should I run the 21 held-back real datasets once with `final-v3-fix`, TabPFN included?" The fix has passed (notes/family_result.md). **Once, all 21 sets. NO FIT BEFORE THE AUDITOR'S WRITTEN GO:** the hashes of the drivers and the assignment are still missing below.
+
+**Ours:** final-v3-fix 9db21775 (infer.py 5e8f56a09b370a60, model.py 7bf5d9371f612b32, bench_unified.py 934f2d3eac0b1b8b, near.py 447dae67140419d9), defaults, normal noise asked for as in every earlier real run. Verdicts rest on the printed equation alone.
+
+| group | arms | settings |
+|---|---|---|
+| equations | ours; Operon (both picks); PySR 30 and PySR 120 (both picks each) | exactly those of the family test |
+| equations, side group, sets with p <= 50 after cleaning | BMS; SISSO++ (both picks) | those of family_side.py 8e5e5b5c8d36ce95 |
+| linear packages | lasso, susieR, spike-and-slab on x and on the library, the 14 arms of the family test | the same, but the library WITH 1/x: written in family_lib.py on 23 December ("keep inv=True for real data") |
+| ridge | 5-fold penalty inside the training rows, `family_floor.ridge_cv`'s rule | computed by the auditor, no choice in it |
+| reference, outside every ranking | TabPFN 10.5.0, weights v2, defaults, CPU, one thread | no 120 s limit: a late fit counts and is marked; stopped after 30 minutes, then it is a failure; above 500 inputs marked |
+
+- **Data:** cleaned by real_sets.py as fixed on 23 December, at most 1,500 rows; folds of `audit/real_folds.py`. The auditor exports. On the host each file is split by the fold numbers; a package gets the training rows only, TabPFN also the held-out inputs, nobody the held-out y. Columns constant in the training rows are removed, the same for all. 21 x 5 = 105 training sets.
+- **Limits:** 120 reference seconds (TabPFN excepted), 8 GB, one thread, four fits side by side, host factor before and after, over 20% apart: the shard runs again; moving rule of notes/family_run.md. Late over 125 s, failed or not finite on a held-out row: the training mean (squared error) or training median (absolute error) counts for that fold, for every method alike. No error is trimmed, no prediction clipped.
+
+## What is read, fixed now
+1. **Main number: squared error**, all held-out rows / that of the training means, capped at 1 per set, mean over the MEASURED sets. Paired posterior over sets, 95% interval, minimum .01, as everywhere. Main comparison: ours against PySR and Operon; "ahead" needs all their picks.
+2. **Beside it, same rule:** ours against each linear package, ridge included; against TabPFN as a distance, no ranking.
+3. **Secondary, no verdict:** absolute error (/ the training median's, capped at 1); median error without a cap; sets worse than the training mean, by name; failed folds; size of the equation; wide / middle / small; ours, share of folds in which the "many small effects" line leads and the error with it (the driver stores lead, line and near-tie note this time).
+4. **Measured or not:** the auditor's marks stay encrypted until every row is graded, then are opened and published. Sets not marked as measured stand in a table of their own and enter no claim.
+5. The rows are opened once, when all are there.
+
+## What 21 sets can say
+- "Ahead" or "BEHIND" only for a regular difference. The 103 development sets, five times as many, gave intervals of about +-.03 against Operon; here expect about +-.07. **"Open" is the likely answer and is not "equal".**
+- Nothing about right terms: nobody knows the truth of a real set.
+- The claim is about this version, these packages at 120 s and one thread, and public tables of at most 1,500 rows. The sets are public: packages, defaults and people may have seen them.
+- Whatever comes out is reported in the first sentence, a lead of a rival included. There is no second TEST: afterwards these 21 sets are development data.
+
+**Still to be entered before the go:** hashes of the exported files; real_block.py, the drivers, the assignment and the TabPFN set-up; the auditor's trial of all of them on development sets only (at least one wide set of over 1,000 inputs, one with y of few distinct values, one R set).
