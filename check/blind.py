@@ -29,7 +29,7 @@ def bits(trees, p, nest=0):
     seen = []
     def b(e, inside):
         if e[0] == "x": return BITS["x"] + math.log2(p)
-        op = not e[0].startswith("c")
+        op = e[0] not in ("c*", "c+")                # part 1 had startswith("c"): cos and cube were priced as constants (own error, found in part 2)
         ptr = BITS["ptr"] + math.log2(len(seen)) if e in seen else math.inf
         if ptr < math.inf: return ptr + nest * inside
         seen.append(e)
