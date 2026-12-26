@@ -385,3 +385,11 @@ Owner, 02:17:01 UTC in the coordinator's chat: "See if you can lower the total s
 - Jobs already pushed by an archived host count as they are. An unfinished job is repeated whole, with every method of that job, on a kept host; its partial rows are lost and never compared.
 - The list of moves is one commit of synthesis; at the grading each move is checked against the pushes: no job that was pushed complete may move.
 - **Moves checked** (synthesis edbce26c, list f7d0c32fa4c39149, `audit/moves_check.py`, file names only): 224 jobs, each once; 109 moved, all from the 18 stopped hosts to the ten kept; none had been pushed complete by its old host, none was pushed by two hosts.
+
+### All rows in, 26 December, 04:50 UTC; settled BEFORE the grading
+- **Main run** (synthesis d2528def, results/family_test, sha256.json 7c43637575211607): 224 jobs, 10,080 rows, 18 arms on all 560 sets. Every file equals the one on its host's branch; every row has the right block and set; no drift over 20%; no job by two hosts. Second move: sym breadth_01 1/4 after two drifts. **Not ok: 1 crash of ours (830079). Over 125 s: 4 fits of PySR 120; they count as failures by the rule.**
+- **Side group** (search-additive 57a2f8d1; test1_02, test1_13, dense_01 on final-11): 356 rows, all ok, none late.
+- **Do the printed equations give the package's own training error?** All 559 of ours, all of Operon and SISSO++; the exceptions:
+  - PySR 820012, 820063, 820101, 820181, 820273: false alarms of the check script, which declares every input positive and turns sqrt(x^2) into x. The grader reads them right (ratio 1.0000).
+  - PySR 120, 845033, default pick: the printed equation has .88 times the package's own error (deeply nested, computed in single precision). Graded as printed; the length pick is right.
+  - BMS 845005: fac of a negative number is 0 in BMS; our reading gamma(z + 1) gave 103 times its own error. Repaired in `audit/side_arms.py` for this row, in BMS's favour, before the grading; it now agrees to 1e-9. No other BMS equation has a factorial.
