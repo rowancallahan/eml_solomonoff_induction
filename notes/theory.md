@@ -1,6 +1,6 @@
 # The theory behind the method (part A)
 
-**In short.** One network of exp(x) - ln(y) nodes; a dictionary of named pieces, each with a price chosen by us; prior = 2^-(length); numbers integrated out. The posterior is exact in principle. We compute it on the equations we find: the best possible answer on that set (theorem), an approximation of the whole with two measurable errors, missing equations and approximate evidence. The last section lists every term of the code with its place in the theory.
+**In short.** One network of exp(x) - ln(y) nodes; a dictionary of named pieces, each with a price chosen by us; prior = 2^-(length); numbers integrated out. The posterior is exact in principle. We compute it on the equations we find: the best possible answer on that set (theorem), an approximation of the whole with two measurable errors, missing equations and approximate evidence. Exact today, given an equation: its evidence and its credible intervals, if the output is linear, the noise normal and no constant is free; everything else is approximate. The prices are ours: some disagree with published formulas (+, * and / are cheaper with us). The last section lists every term of the code with its place in the theory.
 
 Labels: **[T]** theorem, **[A]** approximation, **[C]** choice. Numbers: `python check_theory.py` (8 s), or counted on the 1,291 reported equations of the stored grid (without the suite `real`).
 
