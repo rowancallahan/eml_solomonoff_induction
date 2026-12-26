@@ -49,3 +49,20 @@ Plan, freeze and course of the run: notes/family_plan.md. Full tables: audit/fam
 - PySR and Operon run with one thread and 120 s, at the sizes chosen on development data. VaSST and TabPFN were not in the test.
 - 100 sets show only medium and large differences: "open" is not "equal".
 - These 560 sets are development data from now on.
+
+## Absolute error (planned secondary measure; no verdict, added after the main tables were read)
+Mean distance from the truth, relative to the truth's mean distance from its median, capped at 1. One code only (`MAE=1 audit/family_recount.py`), the one that agreed on the squared error.
+
+| best pick | main test | other kinds of data | many small effects |
+|---|---|---|---|
+| ours | .239 | .285 | .663 |
+| spike-and-slab | .289: +.050 [.034, .067] | .354: +.068 [.016, .121] | .662: -.001 [-.020, .023] |
+| Operon | .294: +.054 [.041, .070] | .341: +.056 [.001, .114] | .728: +.066 [.042, .095] |
+| PySR | .340: +.101 [.081, .123] | .427: +.142 [.084, .203] | .755: +.092 [.062, .130] |
+| lasso | .345: +.105 [.090, .122] | .355: +.070 [.015, .123] | .533: -.130 [-.165, -.094] |
+| susieR | .347: +.107 [.089, .127] | .407: +.122 [.063, .182] | .651: -.012 [-.038, .018] |
+
+On other kinds of data ours is lower than every package here, while the squared error is level with the linear packages: ours is closer on many sets and far off on some, which the square punishes. **The main goal is the squared error; its "open" verdicts stay.**
+
+**Failures and late fits:** ours 1 crash (830079). PySR 120: 4 late (main test 3, other kinds 1). All others none. Side group none.
+**Departures:** 18 hosts stopped by the owner's order (109 open jobs moved), 1 job moved after two drifts, 3 files of the side group moved after two drifts.
