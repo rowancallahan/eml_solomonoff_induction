@@ -1,10 +1,10 @@
 """Measurement for notes/theory.md: every fit once, search and prior as in final-v3-fix; the scored equations are kept, so that each rule can be changed afterwards on the same set.
 python rules_run.py OPEN OUT k/n     OPEN: folder of the open sets; OUT: one pickle per set.  Settings of the family test: 120 s, .92 of it for the fit, half per noise model if y > 0."""
 import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
-import sys, glob, pickle, types, numpy as np, model, bench_unified as U; from scipy.special import logsumexp
+import sys, json, glob, pickle, types, numpy as np, model, bench_unified as U; from scipy.special import logsumexp
 OPENSETS = {*range(820000, 820360), *range(830000, 830100), *range(845000, 845100)}; SRC, OUT = sys.argv[1:3]; k, n = map(int, sys.argv[3].split("/")); os.makedirs(OUT, exist_ok=True)
 src = open(model.__file__).read(); assert src.count("< 1e12") == 2; free = types.ModuleType("free"); exec(src.replace("< 1e12", "< np.inf"), free.__dict__)  # the model without the start limit
-Z = {int(q[:-2]): f for f in sorted(glob.glob(SRC + "/*.npz")) for q in np.load(f).files if q.endswith("_X")}; assert set(Z) == OPENSETS
+Z = {int(q[:-2]): f for f in sorted(glob.glob(SRC + "/*.npz")) for q in np.load(f).files if q.endswith("_X")}; L = set(json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/laws_targeted.json"))) if "new_laws" in SRC else OPENSETS; assert L <= set(Z) and L <= OPENSETS | {*range(850000, 850360)}; Z = {s: f for s, f in Z.items() if s in L}
 def big(m, x):  # does a start of this graph (or its constant-free column) exceed the limit?
     f = free.Model(m.X, m.y, m.noise, m.w); T = [f.init(e, d) for e in x.trees for d in range(model.NST)] if x.trees else []; T = [(x.trees[i // model.NST], th) for i, th in enumerate(T)]; return any(th is not None and np.isfinite(v := model.ev(e, m.X, iter(th))).all() and np.abs(v).max() >= 1e12 for e, th in T)
 for s in sorted(Z)[k::n]:

@@ -111,6 +111,11 @@ Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
    So today (nest = 0) plain inputs already come first, products of symbolic pieces are close, and nest = 2 puts the separate form first in every pair but one. The exception is a composition of one input, sin(ln x1): it names the input once, the separate form twice, and it saves a coefficient. That takes 11 to 16 bits; nest = 12 does it with 10 inputs and 200 rows only.
 5. Prior on g: arm hyper, same sets, marks of step 2.
 
+**Two tests by ranking the stored equations again (no new fits); marks fixed before any look.**
+(a) accurate evidence for the leaders: every found equation within 8 nats of the best with exp output or free constants gets an integral instead of today's formula; prior of the constants: unit information around the fit (it depends on the data, so it is not a proper prior in advance). (b) the same with Cauchy(0, 5) and (0, 25). More than 2 terms or constants: importance sampling around the fit, tested against the grid first; error above .1 nats: the equation keeps today's score and is counted.
+Marks for each, on all 560 open sets: right terms won - lost >= 0; mean of the squared errors capped at 1 at most .002 worse, paired; extra time at most 5 s (median) and 20 s (any set). (b) also: truths with a free constant, right terms lost - won at most 2. Fewer than 5 changed answers: "no measurable effect". **These are no-harm marks: met means "not worse, and nearer to the theory", never "better".**
+Prepared, not started (the owner decides on new fits): laws_targeted.json, the first 100 of the opened laws 850000-850359 with a constant inside that a + b t cannot absorb.
+
 ## What the output says (post.py; search, score and equation unchanged)
 - **Given the equation. [T]** Linear output, normal noise, no free constant: integrating sigma out of the g-prior posterior gives for the coefficients a Student t with nu = N - 1 degrees of freedom,
   centre q b^, scale^2 = q S / nu * diag (Z'Z)^-1,  q = g / (1 + g), g = N,  S = rss + (tss - rss) / (1 + g),  Z centred.
