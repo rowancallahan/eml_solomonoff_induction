@@ -16,11 +16,15 @@ def exact(m, st, k, e, th, fit, late):  # model.score of st with root k replaced
         if late(): return None
         if None not in th0 and ((l := fit(st.top, S, np.array([c for t in th0 for c in t], float)))[0] > lev or v is None): lev, v, _ = l
     return State(st.top, S, lev, m.lprior(st.top, S), v)
-def note(m, st, stop=INF, left=None):
+def slope(m, trees, v):  # Jacobian of the residuals at v = (a, b, constants), normal noise, additive output: as in Model.fit, but without a refit
+    K = len(trees); th = v[1 + K:]; D = m.design(trees, th); J = np.c_[-D, np.empty((m.N, len(th)))]; own = [k for k, e in enumerate(trees) for _ in range(nth(e))]
+    for i, k in enumerate(own): h = 1e-7 * (1 + abs(th[i])); J[:, 1 + K + i] = -v[1 + k] * (m.design(trees, th + h * (np.arange(len(th)) == i))[:, 1 + k] - D[:, 1 + k]) / h
+    return J
+def note(m, st, stop=INF, left=None, st0=None):  # st0: the state before the intercept test (its constants gave the score); st itself if none
     K, L, out, cost = len(st.trees), np.log(ODDS), [], 0.; late = lambda: time.time() + cost > stop  # cost: the slowest refit so far, so that no new one runs far past the end
-    cap = 1e12 if np.abs(m.design(st.trees, st.v[1 + K:])).max() < 1e12 else INF  # the optimiser may have moved a constant of the reported equation past the limit for starts: then its refits may start there too
-    def fit(*a): nonlocal cost; t = time.time(); r = m.fit(*a, cap=cap); cost = max(cost, time.time() - t); return r
-    lev, v, J = fit(st.top, st.trees, st.v[1 + K:]); base = max(st.lp, lev + st.lpr); assert np.isfinite(lev), "the reported equation has no finite score"
+    def fit(*a): nonlocal cost; t = time.time(); r = m.fit(*a); cost = max(cost, time.time() - t); return r
+    v, base, t = (st0 or st).v, st.lp, time.time(); J = slope(m, st.trees, v); cost = 10 * (time.time() - t)  # no refit of the reported equation: it may end elsewhere, without a score; a refit takes about 10 slopes
+    assert st.top == 0 and np.isfinite(base) and np.isfinite(J).all() and (np.abs(J).max(0) > 0).all(), "the reported equation has no finite score"
     rr, cut = m.res(st.top, m.design(st.trees, v[1 + K:]) @ v[:1 + K]), np.cumsum([1 + K] + [nth(e) for e in st.trees]); found = {}
     sd = m.X.std(0); Z = np.divide(m.X - m.X.mean(0), sd, where=sd > 0, out=np.zeros_like(m.X)); R = lambda i: np.abs(Z.T @ Z[:, i]) / m.N  # |correlation| of input i with every input; 0 for a constant one
     for x in m.cache.values():  # scored equations with one other term

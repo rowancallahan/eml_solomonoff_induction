@@ -39,7 +39,7 @@ def fit(X, y, noise, dense=1., **kw):
     if noise == "poisson" or kw.get("linear_only"): r[w]["say"] = say(r[w])
     elif dense:
         s = max((G.dense(q["m"]) for q in r.values()), key=lambda s: s.lev); r[w] = r[w] | dict(dense=(s, float(s.lev - r[w]["logZ"] + np.log(dense))))
-        if w == "normal" and not r[w]["st"].top: t, left = time.time(), []; r[w]["near"] = near.text(near.note(r[w]["m"], r[w]["st"], r[w]["m"].late(), left)) + [f"Not checked for lack of time, whether settled: {'any term' if len(left) == len(r[w]['st'].trees) else ', '.join(left)}."] * bool(left); r[w]["near_secs"] = time.time() - t
+        if w == "normal" and not r[w]["st"].top: t, left = time.time(), []; r[w]["near"] = near.text(near.note(r[w]["m"], r[w]["st"], r[w]["m"].late(), left, r[w]["st0"])) + [f"Not checked for lack of time, whether settled: {'any term' if len(left) == len(r[w]['st'].trees) else ', '.join(left)}."] * bool(left); r[w]["near_secs"] = time.time() - t
         r[w]["say"] = say(r[w], dense == 1 and r[w]["m"].w == G.SHARE)
     return r[noise], r[w]
 def data(a): """python bench_unified.py data FILE.csv [noise]: one header line, y in the last column -> the equation and the line on many small effects"""; D = np.loadtxt(a[0], delimiter=",", skiprows=1); print(fit(D[:, :-1], D[:, -1], *(a[1:] or ["normal"]))[1]["say"])

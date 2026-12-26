@@ -118,9 +118,9 @@ class Model:
         if s.noise == "poisson": return s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
-    def fit(s, top, trees, th0, tol=1e-9, a=1, cap=1e12):  # cap: largest entry of the design at the START constants (near.py lifts it); -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
+    def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
         K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.design(trees, th0)[:, 1 - a:]; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
-        if not (np.isfinite(D).all() and np.abs(D).max() < cap): return -INF, None, None
+        if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
             if not np.array_equal(th, at[0]):
                 for k in set(own): D[:, a + k] = ev(trees[k], s.X, iter(th[cut[k]:cut[k + 1]]))
