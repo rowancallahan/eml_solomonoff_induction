@@ -1,0 +1,12 @@
+import json, os, numpy as np
+R = [json.loads(l) for l in open(os.path.dirname(os.path.abspath(__file__)) + "/full.jsonl")]; assert len(R) == 160 and [r["i"] for r in R] == list(range(160)); med = np.median
+print("M1 same form, plain linear, largest difference %.1e nats" % max(r["dplain"] for r in R)); print("M2 best found: %d of 160" % sum(r["behind"] < 1e-6 for r in R))
+print("| group | sets | best of the union found | largest gap, nats | stated share, mean | true, mean | stated - true: median, 90%, largest | missing mass: median, 90%, largest | stated - true <= .05 |\n" + "|---" * 9 + "|")
+for g in ("two", "five", "const", "exp"):
+    S = [r for r in R if r["group"] == g]; a = np.array([[r[k] for k in ("behind", "stated", "true", "missing", "dup")] for r in S]); d = a[:, 1] - a[:, 2]; f = lambda x: ", ".join("%.3f" % v for v in (med(x), np.quantile(x, .9), x.max()))
+    print("| %s | %d | %d | %.2f | %.2f | %.2f | %s | %s | %d |" % (g, len(S), (a[:, 0] < 1e-6).sum(), a[:, 0].max(), a[:, 1].mean(), a[:, 2].mean(), f(d), f(a[:, 3]), (np.abs(d) <= .05).sum()))
+lin = [r for r in R if not r["exp"] and "c" not in r["best"].replace("cos", "").replace("cube", "") and not r["worst"]]; e = [abs(r["true"] - (1 - r["missing"]) * r["stated"]) for r in lin]; print("M3 linear best, no value differs: %d sets, largest |true - (1 - m) stated| %.4f, above .001: %d" % (len(lin), max(e), sum(x > .001 for x in e)))
+t = [r for r in R if r["group"] in ("two", "five")]; print("M4 stated - true <= .05: %d of %d; median m %.3f" % (sum(abs(r["stated"] - r["true"]) <= .05 for r in t), len(t), med([r["missing"] for r in t])))
+print("M6 polish changes the function: %d; intercept dropped: %d" % (sum(r["polished"] for r in R), sum(r["dropped"] for r in R)))
+D = [r for r in R if r["dup"] > .01]; e = [r["dup"] for r in R if r["best"] == ""]; print("M7 counted twice above .01: %d sets, largest %.3f; sets where 'no term' is best: %d, there counted twice: median %.3f" % (len(D), max(r["dup"] for r in R), len(e), med(e)))
+print("cheaper or dearer form of the same function than mine:", [(r["i"], *w[:2], w[2]) for r in R for w in r["worst"][:1]][:12]); print("not found:"); [print("  set %d %s, %d rows: %.2f nats; reported %s (stated %.2f, true %.2f), better: %s" % (r["i"], r["group"], r["n"], r["behind"], ("exp: " if r["exp"] else "") + r["best"], r["stated"], r["true"], r["ref_best"])) for r in R if r["behind"] >= 1e-6]
