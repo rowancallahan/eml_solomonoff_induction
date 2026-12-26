@@ -38,3 +38,7 @@ Against it: on the real sets the present line of many small effects, used where 
 | real development sets (which ones: the owner's word) | mean capped error lower, 80% interval of the paired difference excludes 0; gap to lasso on sets with more than 50 inputs at least halved |
 | equation with t > 0 on family sets that are truly sparse (normal noise) | at most 10% |
 Passing on development data is no claim: that needs new sealed sets.
+
+## Reported by another session on 117 open real sets, not checked here (branch synthesis, notes/real_loss.md)
+On the inputs our equation already uses, shrinking the linear coefficients changes the error by .000 [-.001, +.002]; with more than 50 inputs by -.001 [-.007, +.001]. The loss on wide sets comes from inputs left out (+.076) and runaway predictions (+.053). All inputs with small independent coefficients close 91% of the gap to lasso there, the posterior average over linear equations 98%.
+This agrees with the simulation: which and how many inputs enter matters, not the size of the chosen coefficients. It also sets the bar: "equation + background" must beat that average, which exists already, or offer something it does not (one readable equation). In the simulation above averaging over the equations met by my small stepwise search helped little; that is not the same average.
