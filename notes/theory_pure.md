@@ -23,7 +23,7 @@ p(y | G) is the evidence: the probability of the data with coefficients and nois
     p(G) = 2^-(K+1)  *  K!  *  product of 2^-L(t)  *  (4/5 for a plain sum, 1/5 for exp of it)
     L(t) = 1 + log2 p for a plain input, else .8 + the prices of its words.
 
-All p(G) together sum to at most 1 (proved for equations without repeated parts).
+All p(G) together have a finite sum (proved; about .7, estimated), which is all the rule needs.
 
 **What is reported:** the most probable equation, that is the shortest description of equation and data together. **What is predicted:** its value.
 
@@ -36,7 +36,7 @@ All p(G) together sum to at most 1 (proved for equations without repeated parts)
 
 ---
 # Behind the page
-**[T]** theorem, **[A]** approximation, **[C]** choice. Checks: `python check_path.py` (the derivation, 2 s; lines 0 to 3, P and E) and `python check_pure.py` (the rest, 10 s; numbers 1 to 12). Nothing in model.py or infer.py was changed: the end of the path is the program as it is.
+**[T]** theorem, **[A]** approximation, **[C]** choice. Checks: `python check_path.py` (the derivation, 2 s; lines 0 to 3, P and E) and `python check_pure.py` (the rest, 10 s; numbers 1 to 12), `python check_sum.py` (the total of the prior, 30 s). Nothing in model.py or infer.py was changed: the end of the path is the program as it is.
 
 ## 0. The start
 P0(T) = 2^-L0(T), L0 = n + (n + 1)(1 + log2(p + 1)) for a network with n nodes; it has n + 1 ends.
@@ -127,7 +127,11 @@ With steps 1 and 2 alone a + b_1 t_1 + .. + b_K t_K is a tree of "+" and "c *". 
 
 ## 4. The same function
 Networks that compute the same function have the same evidence, so the probability of a function is the sum over all its networks **[T]**.
-- The K! orders of a sum are counted: the factor K!. **[T]** With different terms and no part shared between them, K! * product is the sum over the orders, at most (sum of 2^-L)^K, so the total stays at most 1. **Not proved with shared parts:** the price then depends on the order, the program takes K! times that of the sorted order, up to 1.5 times the true sum in the cases tried. On a finite set of scored equations this changes shares, not the validity of dividing by the sum. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
+- The K! orders of a sum are counted: the factor K!. **[T]** With different terms and no part shared between them, K! * product is the sum over the orders, at most (sum of 2^-L)^K, so the total stays at most 1. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
+- **When terms share a part** the price depends on the order, and the program takes K! times the price of the sorted order. What depends on the order is little: every shared part is written out once and pointed to equally often in any order **[T]**; only "number of parts so far" differs.
+  **The sum is finite [T].** Every order is a prefix code, so the prices of all ordered sequences of K terms sum to at most 1. The sorted ones are some of them, so the sets of K terms have at most K!. The coefficient prior exists only for K <= N - 1 (theorem 4). Total <= c = sum over K < N of K! / 2^(K+1).
+  **That is all Bayes' rule needs.** Dividing by a finite sum changes no odds and no posterior share, and the evidence of the plain sum is at most a fixed number for given y (rss = 0), so the posterior has a finite sum too. c is far too large to say more than "finite".
+  **Its size, estimated:** .677, .712 and .727 with 1, 5 and 100 inputs (error .0004), by drawing equations up to 10 terms (`check_sum.py`, unbiased, 120,000 draws for each K; trees above 300 symbols left out). The same sum with the true sum over orders is equal within the error. So "at most 1" holds by a wide margin in the estimate; it is **not proved**, since rare equations with a large excess can escape a sample.
 - All other equal forms: only the shortest is kept **[A]**, a lower bound. Forms with free numbers are not compared: sin(c + x) and cos(c + x) both count.
 - **Not merged, though it is the same function:** "no term" and "exp of no term" are both a constant, with prior 4/5 : 1/5, and both are scored. This makes "nothing here" up to 5/4 times as probable as one form of it.
 
@@ -191,7 +195,7 @@ Known faults with examples: notes/theory.md, "Known faults of the current versio
 | fraction in c * t, c + t | step 1, an eml number with a name | exact |
 | free number in c * t, c + t: .42 bits + about 1/2 ln N | step 2 | price exact; density **missing** (3 above) |
 | K + 1 bits; w = 1/2; exp 1/5 | step 3 | exact as prior; the odds plain : exp also hold the convention on a (2 above) |
-| K! | step 4, the orders | exact for different terms without shared parts; else approximated by the sorted order, no proof that the total stays at most 1 |
+| K! | step 4, the orders | exact for different terms without shared parts; else approximated by the sorted order; total finite [T], about .7 estimated |
 | one tree per function | step 4 | approximated: the shortest form in the library of the current search stage; a longer one can stay (ln(sqrt x) for ln x, 3.5 nats) |
 | "no term" scored twice, plain and exp | step 4 | **fault**: one function counted twice (17% of the found probability in reference case 1) |
 | evidence, no inner number, normal noise on y (or on ln y with exp on top) | the rule, numbers averaged out | exact, given 1 and 2 above |
