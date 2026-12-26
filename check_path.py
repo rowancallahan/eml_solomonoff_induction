@@ -52,6 +52,27 @@ while n < 500:
     l3 = l1 + (K + 1) - lgamma(K + 1) / L2 + sum(-log2(.5 / M.W0) if t[0] == "x" else log2((1 - M.W0) / .5) for t in T) + (log2(5) if top else log2(5 / 4))  # steps 3 and 4 (the K! orders)
     m = object.__new__(M.Model); m.P, m.p, m.w = M.STD, p, .5; assert abs(-l3 * L2 - m.lprior(top, T)) < 1e-6 * (1 + l0 * 1e-6), (T, l3, m.lprior(top, T) / L2); n += 1; far = max(far, l0 - l3)
 print(f"P path: 500 random equations, length after the steps = model.py; largest distance moved {far:.0f} bits")
+# the end formula with fractions and free numbers inside terms, from the text's prices alone
+from fractions import Fraction as Q
+FEE = 2.1151; PR = dict(eml=1, add=2, mul=2, exp=2, ln=2, sub=2.5, div=2.5, sq=2.5, inv=3, sqrt=3, sin=3.5, cos=3.5, cube=4, neg=4)
+def tc(d, p):
+    if d and r.random() < .3: return (str(r.choice(["sc", "sh"])), tc(d - 1, p)) + (() if r.random() < .5 else (str(Q(int(r.integers(1, 9)), int(r.integers(1, 9)))),))
+    if d == 0 or r.random() < .3: return ("x", int(r.integers(p))) if r.random() < .8 else ("1",)
+    o = str(r.choice(list(PR))); return (o, *[tc(d - 1, p) for _ in range(2 if o in M.B else 1)])
+def fr(e): return (e[0] in ("sc", "sh") and len(e) == 2) or any(fr(c) for c in KD(e))  # holds a free number
+def text(e, p, seen):
+    if e[0] == "x": return FEE + 1 + log2(p)
+    if e[0] == "1": return FEE + 2
+    if e in seen: return FEE + 1 + log2(len(seen))
+    if not fr(e): seen.add(e)
+    c = e[0] in ("sc", "sh"); a = (FEE + 2 + (log2(4 / 3) if len(e) == 2 else 2.0854 + 1 + 2 * log2(Q(e[2]).numerator + 1) + 2 * log2(Q(e[2]).denominator))) if c else FEE + PR[e[0]]
+    return a + sum(text(q, p, seen) for q in KD(e))
+h = [0, 0, 0]
+for _ in range(1000):
+    p = int(r.integers(1, 9)); top = int(r.random() < .3); T = tuple(sorted({M.canon(tc(3, p)) for _ in range(int(r.integers(1, 4)))}, key=repr)); K = len(T); seen = set()
+    L = K + 1 - lgamma(K + 1) / L2 + (log2(5) if top else log2(5 / 4)) + sum(1 + log2(p) if t[0] == "x" else log2((1 - 2 ** -(FEE + 1)) / .5) + text(t, p, seen) for t in T)
+    m = object.__new__(M.Model); m.P, m.p, m.w = M.STD, p, .5; assert abs(L + m.lprior(top, T) / L2) < .01, (T, L, m.lprior(top, T) / L2); h[0] += any(map(fr, T)); h[1] += "sc" in repr(T) or "sh" in repr(T); h[2] += 1
+print(f"P end formula from the printed prices = model.py within .01 bits: {h[2]} equations, {h[1]} with numbers inside terms, {h[0]} of them free")
 # step 3 against the words of steps 1 and 2: a + b1 t1 + .. written with 'add', 'c *', 'c +' as one tree
 for K in range(1, 5):
     T = [("x", j) for j in range(K)]; e = ("sc", T[0])
@@ -70,4 +91,12 @@ print(f"0 -> end, pure networks: longest excess over 2.42 L0 + 3.2: {bad:.1f} (m
 # step 2: fractions with denominator n, weights of a density, give the integral of a bounded continuous evidence in the limit
 g = lambda c: np.exp(-8 * (np.sin(3 * c) - .4) ** 2); d = lambda c: np.exp(-c * c / 2) / sqrt(2 * np.pi); u = np.linspace(-9, 9, 2000001); full = np.sum(g(u) * d(u)) * (u[1] - u[0])
 print("2 sum over fractions - integral, denominators 1, 2, 4, 8:", [f"{sum(g(k / n) * d(k / n) for k in range(-9 * n, 9 * n + 1)) / sum(d(k / n) for k in range(-9 * n, 9 * n + 1)) - full:+.1e}" for n in (1, 2, 4, 8)])
+# the three exact or closed evidence formulas of the text = model.py
+from scipy.special import gammaln
+N = 50; X = r.uniform(.5, 2.5, (N, 3)); mu = 1 + X[:, 0] + .5 * X[:, 1]; T = (("sin", ("x", 2)), ("x", 0), ("x", 1)); D = np.c_[np.ones(N), np.sin(X[:, 2]), X[:, 0], X[:, 1]]
+def F(z): e = z - D @ np.linalg.lstsq(D, z, rcond=None)[0]; t = ((z - z.mean()) ** 2).sum(); return lgamma((N - 1) / 2) - (N - 1) / 2 * log(np.pi * t) - log(N) / 2 + (N - 1 - 3) / 2 * np.log1p(N) - (N - 1) / 2 * np.log1p(N * (e @ e) / t)
+y = mu + .3 * r.normal(size=N); assert abs(M.Model(X, y).score(0, T).lev - F(y)) < 1e-8
+y = np.exp(mu + .3 * r.normal(size=N)); assert abs(M.Model(X, y, "lognormal").score(1, T).lev - F(np.log(y)) + np.log(y).sum()) < 1e-8
+y = r.poisson(np.exp(mu)).astype(float); q = M.Model(X, y, "poisson").score(1, T); m = np.exp(D @ q.v); assert abs(q.lev - (y * np.log(m) - m - gammaln(y + 1)).sum() + 2 * log(N)) < 1e-6
+print("E evidence formulas = model.py: normal, normal on ln y with exp, counts with exp")
 print("all asserts passed")

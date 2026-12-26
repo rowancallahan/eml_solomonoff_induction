@@ -36,11 +36,11 @@ All p(G) together sum to at most 1.
 
 ---
 # Behind the page
-**[T]** theorem, **[A]** approximation, **[C]** choice. Checks: `python check_path.py` (the derivation, 2 s; numbers P0 to P3) and `python check_pure.py` (the rest, 10 s; numbers 1 to 12). Nothing in model.py or infer.py was changed: the end of the path is the program as it is.
+**[T]** theorem, **[A]** approximation, **[C]** choice. Checks: `python check_path.py` (the derivation, 2 s; lines 0 to 3, P and E) and `python check_pure.py` (the rest, 10 s; numbers 1 to 12). Nothing in model.py or infer.py was changed: the end of the path is the program as it is.
 
 ## 0. The start
 P0(T) = 2^-L0(T), L0 = n + (n + 1)(1 + log2(p + 1)) for a network with n nodes; it has n + 1 ends.
-**[T] The total is exactly 1.** Let m be the total of all finite networks. The first place is an end with 1/2 or a node with two networks below, so m = 1/2 + m^2/2, and m = 1 is the only solution. (P0: networks of up to n nodes hold 1 - 1 / sqrt(pi n) for large n.)
+**[T] The total is exactly 1.** Let m be the total of all finite networks. The first place is an end with 1/2 or a node with two networks below, so m = 1/2 + m^2/2, and m = 1 is the only solution. (Check 0: networks of up to n nodes hold 1 - 1 / sqrt(pi n) for large n.)
 This branching is exactly critical: with any more nodes than ends some networks would never end. That matters in step 1.
 Networks are evaluated in complex numbers with the principal logarithm: ln, product and sine pass through them. A word agrees with its network except at isolated points of its arguments (proofs in lean/).
 
@@ -58,7 +58,7 @@ A word is a network with holes for its arguments. An equation written with words
   r = price of the word's own nodes and ones in the start language, less its price in our table; c_i = how often the word uses argument i. For words that use each argument once this is a tilt: 2^(r n) for n occurrences. **For square, cube, sine and cosine it is not a constant reward**: the repeated argument is also saved, and that depends on its length.
 - **[T] A reward must be paid for.** Give one word of one argument a share e > 0 and change nothing else: the total m would have to solve m = 1/2 + e m + m^2/2, which has no real solution. The sum is infinite, however small the reward, because the start is critical. So P0 cannot simply be multiplied by rewards and renormalised; the plain symbols must get dearer. Today every price carries the same fee of **2.12 bits**, log2 of the sum of the raw shares, and the shares then sum to 1.
 
-The table (P1), 3 / 100 inputs. The reward is our belief in numbers:
+The table (check 1), 3 / 100 inputs. The reward is our belief in numbers:
 
 | word | nodes | uses of its argument(s) | bits in eml | our price | reward |
 |---|---|---|---|---|---|
@@ -82,14 +82,16 @@ The table (P1), 3 / 100 inputs. The reward is our belief in numbers:
 | an input | 1 + log2(p + 1) | 3.12 + log2 p |
 | the number 1 | 1 + log2(p + 1) | 4.12 |
 
+**Every price, exactly:** fee 2.1151 + 1 for eml, for an input (and log2 p) and for a part met before; + 2 for the number 1, +, product, exp, ln, "c *" and "c +"; + 2.5 for -, ratio, square; + 3 for 1/x, root; + 3.5 for sine, cosine; + 4 for cube, negative. A free number: .4150 more. A fraction: 2.0854 + 1 + 2 log2(|numerator| + 1) + 2 log2(denominator) more. This is the whole dictionary.
+
 These are the networks we know, not the shortest ones: the rewards are upper limits. **The prices do not follow from depth.** With true eml sizes as prices 111 instead of 211 of 240 classic laws were found (notes/theory.md). The rewards ARE the knowledge that is added.
-- **Parts met before.** A part without free numbers that was already written costs 3.12 + log2(number of parts so far). This is one more kind of spelling: it writes out to a copy, so P1 stays valid. (Unfinished parts are counted too; the shares still sum to at most 1.)
+- **Parts met before.** A part that starts with a word or eml, holds no free number and was already written costs 3.12 + log2(number of different such parts so far), always, also when writing it again were shorter. The terms are read in a fixed order (sorted as text in the program's notation); this moves such a price a little. This is one more kind of spelling: it writes out to a copy, so P1 stays valid. (Parts begun but not finished are counted too; the shares still sum to at most 1.)
 - **`nest`**: a further charge for a word inside a word, so "rather separate than nested". A negative reward; valid for every nest >= 0. Today 0.
 
 ## 2. Numbers
 A part without inputs is a number: an eml number. The list of these is countable.
-- **[T] Every fraction is an eml number:** 1, -1, sum, product and ratio are networks. A fraction c in c * t or c + t is therefore an ordinary word, price 4.12 + 2.09 + 1 + 2 log2(|numerator| + 1) + 2 log2(denominator). That is step 1 again.
-- **[T] A free number is a limit, not a reward.** Give the fractions with denominator n weights proportional to a continuous density f. As n grows, the evidence averaged over them tends to the integral of p(y | c) f(c), if f is a proper density and the evidence is bounded and continuous in c but for a set of measure 0. (These weights tend to f in distribution. P2.) But no finite reward does it: f gives every single number probability 0, the start gives each eml number more than 0.
+- **[T] Every fraction is an eml number:** 1, -1, sum, product and ratio are networks. A fraction c in c * t or c + t is therefore an ordinary word, price as above. That is step 1 again.
+- **[T] A free number is a limit, not a reward.** Give the fractions with denominator n weights proportional to a continuous density f. As n grows, the evidence averaged over them tends to the integral of p(y | c) f(c), if f is a proper density and the evidence is bounded and continuous in c but for a set of measure 0. (These weights tend to f in distribution; check 2.) But no finite reward does it: f gives every single number probability 0, the start gives each eml number more than 0.
 - So this step changes the space: values are added as new ends. Price of a free number: 4.12 + .42 for "c *" or "c +", and then its density. The networks made of 1 and eml alone stay possible; none is removed.
 - Which density: see "What the path does not reach". Coefficients have a proper one, numbers inside a term do not.
 
@@ -103,7 +105,7 @@ With steps 1 and 2 alone a + b_1 t_1 + .. + b_K t_K is a tree of "+" and "c *". 
 | any other term t | L1(t) | L1(t) + .82 |
 | exp of the whole | 4.12 | 2.32 |
 
-- So each term costs 7.66 bits less (P3). **That is "more length for less nesting", in numbers**: at the top, not inside terms.
+- So each term costs 7.66 bits less (check 3). **That is "more length for less nesting", in numbers**: at the top, not inside terms.
 - The plain input has share 1/2 among the terms; the table of step 1 alone gives it 2^-3.12 = .115.
 - **[T] Valid:** the shares at the top sum to 1: sum over K of 2^-(K+1), 1/2 + 1/2 for the kind of term, 4/5 + 1/5.
 
@@ -111,12 +113,25 @@ With steps 1 and 2 alone a + b_1 t_1 + .. + b_K t_K is a tree of "+" and "c *". 
 Networks that compute the same function have the same evidence, so the probability of a function is the sum over all its networks **[T]**.
 - The K! orders of a sum are counted: the factor K!. **[T]** With different terms, K! * product <= (sum of 2^-L)^K, so the total stays at most 1. (Equal terms with free numbers: the 2 orders of a pair are cancelled by the 2 equal optima of its numbers.)
 - All other equal forms: only the shortest is kept **[A]**, a lower bound.
+- **Not merged, though it is the same function:** "no term" and "exp of no term" are both a constant, with prior 4/5 : 1/5, and both are scored. This makes "nothing here" up to 5/4 times as probable as one form of it.
 
 ## The end is the program
-**Checked (P):** 500 random equations without inner numbers (2 to 8 inputs, up to 3 terms, repeated parts, both tops) were written out in pure eml; from their length the changes 1, 3 and 4 were taken off one by one; the result is `Model.lprior` of model.py to 1e-6. The largest moved by 6,854 bits.
+**Checked (P):** 500 random equations without inner numbers (2 to 8 inputs, up to 3 terms, repeated parts, both tops) were written out in pure eml; from their length the changes 1, 3 and 4 were taken off one by one; the result is `Model.lprior` of model.py to 1e-6. The largest moved by 6,854 bits. The end formula with the prices printed above, for 1,000 more equations, most of them with numbers inside terms: equal to `Model.lprior` within .01 bits.
 **[T] Every pure network T is still possible,** as the only term of an equation: `1`, the inputs and eml keep their prices. It got longer by at most 2.12 bits per symbol and 3.2 at the top, hence L_end <= 2.42 L0 + 3.2. Proof: eml went from 1 to 3.12, an input by less than 2.12, the number 1 by at most 2.12; the top adds 2 + .32 + .82. T has 2n + 1 symbols and L0 >= 3n + 2.
 **The other way there is no such factor.** With words that use each argument once L0 is at most a constant times L_end. Words that repeat their argument, and parts met before, can double the network at every use: L0 can grow exponentially with L_end.
 **[T] The data overrule the path.** For a fixed equation all these changes are a fixed number of bits, while the evidence against a wrong equation grows in proportion to N (theorem 3).
+
+## The evidence in full
+N rows; d = K + the number of free numbers inside terms; rss = squared error at the best fit, tss = that of the mean.
+- **Normal noise, plain sum.** Flat density on a, d(s^2) / s^2 on the noise, b ~ N(0, N s^2 (Z'Z)^-1) with Z the centred terms:
+
+      ln p(y | G) = lnGamma((N-1)/2) - (N-1)/2 ln(pi tss) - 1/2 ln N + (N-1-d)/2 ln(1 + N) - (N-1)/2 ln(1 + N rss / tss)
+
+  Exact for d = K. With free inner numbers rss is the best fit over them too [A].
+- **Normal noise, exp on top:** the same formula with the errors of y around exp(sum) [A].
+- **Normal noise on ln y:** the same formula for ln y around ln(mean), tss of ln y, minus sum of ln y (so that it is a density of y). Exact with exp on top and no free inner number, else [A].
+- **Counts (Poisson):** ln p(y | best fit) - (d+1)/2 ln N [A]. The mean is the plain sum itself, or exp of it.
+- The best fit starts from 4 fixed starts if there are free inner numbers; a missed optimum makes the evidence too low [A].
 
 ## Theorems on the answer
 **1. The closest answer on a scored set [T] (9).** S scored, P the posterior, P(S) the share of S. For any distribution q on S: KL(q || P) = KL(q || P restricted to S) - ln P(S). The first part is 0 only for the renormalised posterior. So this answer is the closest, its distance is -ln P(S), and scoring more never makes it worse.
@@ -141,6 +156,14 @@ An equation that lacks a true term has rss larger by a fixed factor above 1 and 
 5. **"Finite on the range of the inputs"** removes equations given X. As a condition on the prior this is allowed; the program applies it after the search and at fitted numbers.
 6. **The test whether a = 0** comes after the fit, outside the rule.
 7. **A second hypothesis stands beside the equations.** The line "many small effects" (`dense`) gives every input an independent small coefficient; `linear_only` (class Linear) has its own prior on sets of inputs, 1 / ((k+1)(k+2)) and then all sets of k alike. Neither is a point on the path: two hypotheses side by side, compared by evidence, with no prior odds between them in the theory. The program needs them because of theorem 4 and because all of 100 inputs cost 341 bits under the main prior.
+
+## Rules of the program that the theory does not contain
+- The exp output is tried only if more than half of the y are positive: a rule that looks at y.
+- Two terms that the data cannot tell apart, or terms that add up to a third: refused (smallest singular value below 1e-5 of the largest). Terms without free numbers that differ only by a + b t count once, in the shortest form.
+- Refused as numbers: a column that is not finite or above 1e12 at the start of a fit; a fit whose mean turns negative under Poisson noise or noise on ln y. The latter can hit an equation that has a proper fit.
+- "Finite" is tested over the box between the smallest and largest value of every input in the data.
+- Test for a = 0 (plain sum, not counts): fitted again without a; a is dropped if N/2 [ln(1 + N rss0 / y'y) - ln(1 + N rss / y'y)] <= 1/2 ln(1 + N), rss0 the squared error without a.
+- Noise: if every y > 0 and the noise is not Poisson, normal noise and noise on ln y are both run, and the one with the larger sum of prior times evidence is kept.
 
 ## The program, term by term
 | program | place in the theory | status |
