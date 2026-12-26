@@ -90,3 +90,6 @@ Better in 108 sets by more than .001, worse in 2 (at most .006). Outside the ran
 **Correction to phase 1:** on spectra of 3 substances the package is NOT behind lasso; the gap shown there came from my small stepwise search, which finds worse equations than the package. For many small effects the gap is real.
 
 **Conclusion.** The background inside the search is rejected. Added after the search it is safe and useful on these data, but mostly a tidier form of what exists. All of this is development data.
+
+**Background after the search on 101 open real development sets, reported by another session, not checked here** (synthesis d623f094, notes/real_after.md): .557 -> .547, difference -.009, 80% [-.014, -.006]; more than 50 inputs .647 -> .614, 36% of the gap to lasso closed: **my mark (half) FAILED**. It could act in 252 of 505 folds only (normal noise, linear output); one set worse by .019; none of the 11 runaway folds removed. About three quarters of the remaining wide gap lies in sets where it can act in at most one fold.
+Open, not built: ln y noise WITH exp output is linear in ln y, so the same formula holds exactly there. Behind exp with normal noise, and ln y noise with linear output, it does not.
