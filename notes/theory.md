@@ -90,7 +90,7 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 | repeated trees: division by c! | **was an error [T]**: the c! equal modes of the constants cancel it | **repaired** | + ln c!; 0 of 1,291 equations; 0 of 560 answers change |
 | start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | 49 equations in 20 of 560 sets were refused; without the limit no answer changes. The limit at the end too: 1 answer, worse |
 | a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations; 0 of 560 answers |
-| the constant counted twice: no term, linear output, and no term, exp output | the same function: a duplicate in the implementation | count first; leave out the second | 17% of the found probability in reference case 1, where no term is the answer |
+| the constant counted twice: no term, linear output, and no term, exp output | the same function: a duplicate in the implementation | leave out the second. **Not done: the code still scores and counts both (4/5 and 1/5)** | 17% of the found probability in reference case 1, where no term is the answer |
 | K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts; 0 of 560 answers |
 | pointers between roots | [C] | keep: pointers inside one tree only would cost up to 17 nats | 48 equations |
 | finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | without it 5 of 560 answers change, 2 worse, 0 better |
@@ -110,6 +110,13 @@ One table in model.py (`PRIOR`, class `Prior`); pass only what you change, the r
 - **`nest`** (default 0): extra bits for every operator, or pointer to one, inside another operator of the same term. c * and c + are looked through, the exp output does not count. sin(ln x) pays once, ln x + sin x nothing, x1 * x2 * x3 once. A pointer pays, so writing the inner part once as its own term does not avoid the price. **[T]** valid for every nest >= 0: the shares at a node inside an operator only fall, so phi(1) <= 1 still holds at every depth. The search's own ranking (peel) does not know this price; the exact score does.
 
 Making one symbol cheaper therefore means making others dearer. Not covered: `linear_only` has its own prior and ignores the table.
+
+**What a reader needs to recompute a prior** (gaps found by the independent check, branch theory-check)
+- Full lengths in bits: x 3.12, 1 4.12, pointer 3.12, eml 3.12, add 4.12, mul 4.12, sub 4.62, div 4.62, sq 4.62, inv 5.12, sqrt 5.12, cube 6.12, exp 4.12, ln 4.12, sin 5.62, cos 5.62, neg 6.12, sc 4.12, sh 4.12. x adds log2 p; pointer adds log2 of the number of parts seen so far. A free constant costs its operator (sc or sh, see `BITS` and `bits` in model.py) + 0.42; a fraction m/n + 2.09 + 1 + 2 log2(|m| + 1) + 2 log2 n.
+- A pointer goes only to a part WITHOUT a free constant, and only such parts are counted.
+- The exp output is PROPOSED only if more than half of y is positive (infer.py). The prior does not have this rule: it belongs to error (a), equations never scored.
+- **Known fault, not repaired:** for Poisson and lognormal data with linear output the optimiser can end at a negative mean; the equation then gets evidence 0. A valid fit always exists (all coefficients 0, mean = a > 0), so 0 is wrong: error (b), without a bound. The check found it in 34 of 7,452 equations without constants (32 of the 2,484 Poisson ones); in a small test of mine on Poisson data with an exp truth and terms that do not fit it, 67 of 120. The effect on reported answers is not measured.
+- Missed optima: in the check 6% of the equations with constants scored more than 1 nat below its own optimum, a lower limit.
 
 ## Fast = exact + two errors
 Our method approximates the exact posterior on a stated space (all equations of the language up to a stated length). It makes two errors and no others:
