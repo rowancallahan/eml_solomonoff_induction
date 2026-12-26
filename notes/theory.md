@@ -3,7 +3,7 @@
 
 **The dictionary.** Nobody reads such networks, so useful pieces get a name: +, *, exp, ln, square, sine .. Each name has a price in bits. The prices are ours; they say what we expect to meet. You can change them in one table (`prior=dict(..)`).
 
-**The prior.** Probability of an equation before the data = 2^-(its length in bits). Long equations are unlikely. All these probabilities together sum to at most 1 (proved).
+**The prior.** Probability of an equation before the data = 2^-(its length in bits). Long equations are unlikely. All these probabilities together sum to at most 1 (proved for equations without repeated parts; with them not proved, no violation known).
 
 **The posterior.** Probability after the data = prior x evidence / (the same summed over all equations). Evidence = how well the equation predicts y when its coefficients, intercept and noise level are averaged over instead of tuned. This is where Bayes punishes needless terms.
 
@@ -28,7 +28,7 @@ Among all statements that use only the scored equations, this one is the closest
 
 (Coefficients left out. In problems 1, 2, 4, 5 and 6 the exact best is not the true equation either: the data do not settle it.) The large gaps, 3, 4 and 7, come from exp outputs and constants inside a term: there the evidence rests on one more choice of prior.
 
-**Guaranteed:** the prior is valid; the shares are the best possible on the scored equations; for a GIVEN linear equation with normal noise its probability intervals are exact under our prior.
+**Guaranteed:** the prior is valid (its sum: proved without repeated parts only); the shares are the best possible on the scored equations; for a GIVEN linear equation with normal noise its probability intervals are exact under our prior.
 **Not guaranteed:** that the best equation was found; that a stated share is right when constants or an exp output are involved; that intervals hold after the equation was chosen on the same data (95% intervals held in 88-94% of cases, and in 78-84% on data that break our assumptions).
 
 **The true sampler** (sampler.py, sampler_free.py) has no such gaps in principle: its visited shares move towards the exact posterior, whatever the start. The price is time and small problems. See "The true sampler" in notes/true_sampler.md.
@@ -80,6 +80,7 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 
 ## Does the prior sum to at most 1?
 - **[T] For any prices.** If the shares 2^-price of the symbols at one node sum to at most 1, so do all trees: with m_d the sum over trees of depth d, m_0 = 0 and m_(d+1) = phi(m_d) <= phi(1) <= 1. K roots with share 2^-(K+1) then also sum to at most 1.
+- **Limit of the proof (found by theory-check, part4a.md).** It covers ORDERED equations, with or without pointers. The program instead takes K! times the price of ONE order, the sorted one. Without repeated parts all orders cost the same, so nothing changes. When terms share a part (pointers across terms) the orders have different prices, and K! times the sorted one can exceed the true sum over the orders: up to 1.5 times (.4 nats) in a sample of pairs; that is the largest seen, not a bound. So for the program's prior with repeated parts "at most 1" is NOT proved. No violation was found, nor searched for. The shares on the scored equations are not affected as shares; the prior odds of such equations are off by this factor. Exact repair: sum over the orders.
 - Today: symbols sum to exactly 1. Trees sum to **.35** without pointers, at most **.92** with them (1.024 children per node: some trees never end). Less than 1 is allowed (Solomonoff's prior does the same) and cancels in the posterior. **Hidden choice:** each extra root pays for the gap, .66 bits at w = .5 beyond the printed prices (1.04 at .3, .36 at .7; 1.5 for the grammar alone). Normalised, the default prior says stop = .68, not .5, and 79% plain inputs, not 50%. No new entry is needed: `stop` and `w` already move these, and check_theory.py prints them for any w.
 - **[T] w.** Today's rule equals the true mixture v * "a plain input" + (1 - v) * grammar with v = (w - W0) / (1 - W0). Default w = .5 is v = .435, not .5.
 - Not claimed: Solomonoff's optimality. Our language has no loops, so it is not universal; and we take the shortest form of a function, not the sum over all its forms [C].
@@ -91,7 +92,7 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 | start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | 49 equations in 20 of 560 sets were refused; without the limit no answer changes. The limit at the end too: 1 answer, worse |
 | a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations; 0 of 560 answers |
 | the constant counted twice: no term, linear output, and no term, exp output | the same function: a duplicate in the implementation | leave out the second. **Not done: the code still scores and counts both (4/5 and 1/5)** | 17% of the found probability in reference case 1, where no term is the answer |
-| K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts; 0 of 560 answers |
+| K! times the price of the sorted order | [A] of the sum over orders; can be too high, then "sum at most 1" is not proved | keep, state it | within 1 nat, 48 equations share parts; 0 of 560 answers |
 | pointers between roots | [C] | keep: pointers inside one tree only would cost up to 17 nats | 48 equations |
 | finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | without it 5 of 560 answers change, 2 worse, 0 better |
 | intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T]; put into the score, 1 : 1, 45 of 560 answers change: 4 better, 10 worse, 31 equal. **Kept outside: a stated deviation from the theory** |
@@ -106,7 +107,7 @@ One table in model.py (`PRIOR`, class `Prior`); pass only what you change, the r
 
     fast(X, y, prior=dict(w=.3, exp_output=.1, stop=.5, free=3/4, rational=1/4, bits=dict(sin=8, mul=4.2)))
 
-`bits` are full lengths; nothing is added behind the user's back (before, 2.12 bits per symbol were). x and pointer add log2 of the number of candidates. Checked at the start by assert: every length positive and finite; symbols sum to <= 1; free + rational <= 1; every share strictly between 0 and 1; no unknown entry. A table that passes is a valid prior, by the theorem above; one that fails stops and prints its sum. - **`plain`, `ends`** replace `w`, `stop` by what they mean once the prior sums to 1: today is plain = .79, ends = .68 (P(no further term)). plain = .5 gives half plain inputs (w = .21). `ends` has a floor, .58 at plain = .5: below it an extra term would need a negative price, and the proof that the prior sums to at most 1 would fail. Pointers and merged forms are left out of this conversion [A].
+`bits` are full lengths; nothing is added behind the user's back (before, 2.12 bits per symbol were). x and pointer add log2 of the number of candidates. Checked at the start by assert: every length positive and finite; symbols sum to <= 1; free + rational <= 1; every share strictly between 0 and 1; no unknown entry. A table that passes is a valid prior, by the theorem above (limit: repeated parts across terms); one that fails stops and prints its sum. - **`plain`, `ends`** replace `w`, `stop` by what they mean once the prior sums to 1: today is plain = .79, ends = .68 (P(no further term)). plain = .5 gives half plain inputs (w = .21). `ends` has a floor, .58 at plain = .5: below it an extra term would need a negative price, and the proof that the prior sums to at most 1 would fail. Pointers and merged forms are left out of this conversion [A].
 - **`nest`** (default 0): extra bits for every operator, or pointer to one, inside another operator of the same term. c * and c + are looked through, the exp output does not count. sin(ln x) pays once, ln x + sin x nothing, x1 * x2 * x3 once. A pointer pays, so writing the inner part once as its own term does not avoid the price. **[T]** valid for every nest >= 0: the shares at a node inside an operator only fall, so phi(1) <= 1 still holds at every depth. The search's own ranking (peel) does not know this price; the exact score does.
 
 Making one symbol cheaper therefore means making others dearer. Not covered: `linear_only` has its own prior and ignores the table.
@@ -274,7 +275,7 @@ Written and checked by theory_table.py: every term of the score is in the first 
 | theory | code | how |
 |---|---|---|
 | network of eml nodes | model.U, model.B | each name evaluated as an eml network: check_theory.py T9 |
-| prior sums to at most 1 | Prior.__init__ | asserts on the table; check_theory.py T1, T2 |
+| prior sums to at most 1 | Prior.__init__ | asserts on the table; check_theory.py T1, T2; not proved for parts shared between terms |
 | dictionary and prices | PRIOR | the user's table |
 | posterior shares on the scored set S | post.shares | exp(lp) / sum |
 | lower bound log sum_S p(y, G) | bench_unified.fit1 | logZ |
