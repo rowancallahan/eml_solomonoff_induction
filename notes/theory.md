@@ -55,11 +55,12 @@ eml nodes / depth behind the names: exp 1/1, ln 3/3, minus 5/4, negative 8/6, 1/
 | repeated trees: division by c! | **was an error [T]**: the c! equal modes of the constants cancel it | **repaired** | + ln c!; 0 of 1,291 equations |
 | start limit 1e12, none at the end | not needed [T]: the evidence does not change under a + b t | delete in the score, keep "finite" | not measured; expected rare |
 | a pointer also counts unfinished parts | can't be decoded in order; still sums to <= 1 | count finished parts (one line moves) | at most 1.1 nats, 53 equations |
+| the constant counted twice: no term, linear output, and no term, exp output | the same function: a duplicate in the implementation | count first; leave out the second | 17% of the found probability in reference case 1, where no term is the answer |
 | K! times the price of the sorted order | [A] of the sum over orders | keep, state it | within 1 nat, 48 equations share parts |
 | pointers between roots | [C] | keep: pointers inside one tree only would cost up to 17 nats | 48 equations |
 | finite on the box | part of the prior, given X; [A] at fitted constants | keep, say so | none |
 | intercept test | a second question about the reported equation [C] | keep outside | score error between -.69 and ln(1 + N)/2 - .69 nats [T] |
-| free constants: 1/2 log N | [A] exact only for the linearised model, prior centred at the fit | keep, state the error | **-1.5 to +.8 nats** on 9 cases, no better with less noise |
+| free constants: 1/2 log N | [A] exact only for the linearised model, prior centred at the fit | keep, state the error | **-2.1 to +.8 nats** on 10 cases, no better with less noise (check_theory.py integrates over 9 standard deviations only and shows -1.5; ln(x + c) has a longer tail) |
 | exp output, normal noise; Poisson | [C] formula of the linear case, or BIC | keep, say so | not measured |
 | 4/5 : 1/5, 2^-(K+1), prices, w, g = N | [C] | move to the user's table | none |
 | noise family with the largest sum | [C] | keep; show both shares. The families have improper priors on different scales, so their ratio is a convention | none on the equation |
@@ -82,6 +83,7 @@ Our method approximates the exact posterior on a stated space (all equations of 
 Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
 - **[T]** (1 - m) exp(-2e) s(G) <= P(G) <= (1 - m) exp(2e) s(G) for every G in S.
   Proof (p L stands for prior times evidence): P(G) = p(G) L(G) / Z and sum_S p L = (1 - m) Z, so P(G) / s(G) = (1 - m) * [L(G) / L^(G)] * [sum_S p L^ / sum_S p L]; each bracket lies between exp(-e) and exp(e).
+- **[T] Sharper, per equation.** With its own error e_G for every G of S: P(G) = (1 - m) s(G) exp(-e_G) / sum_S s exp(-e). A shift common to all errors cancels, so 2e may be replaced by d = largest minus smallest e_G. And S may be replaced by any part A of it, e.g. the equations that hold 95% of the stated share; then s is taken within A and m is everything outside A.
 - **[T]** Odds between two equations of S are off by at most a factor exp(2e).
 - **[T] When the reported equation is certainly the best of the whole space:** its lead over the second of S is more than 2e nats, and (1 - m) exp(-2e) s > m. (No equation outside S has more than m.)
 - e and m are known only where a reference is computed. In general we can say: true probability <= exp(2e) times the stated share, and not how much less.

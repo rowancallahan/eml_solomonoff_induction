@@ -54,12 +54,28 @@ def exact(top, T, X, y, fine, cache, scale=SCALE):
     if K == 1: return float(logsumexp(linear(G[0][0], None, yc, N, g) + G[0][1]))
     if c: return float(logsumexp(linear(G[0][0], col(c[0])[None], yc, N, g)[:, 0] + G[0][1]))
     return float(logsumexp(linear(G[0][0], G[1][0], yc, N, g) + G[0][1][:, None] + G[1][1][None])) - log(2) * (f[0] == f[1])  # two equal terms: the prior's K! belongs to one of the 2 equal halves
+def unit(T, X, y, n=4001):  # today's formula taken literally: the exact likelihood of an equation with ONE free constant c, integrated over the coefficients and c under the unit-information prior centred at the fit (data-dependent, not a proper prior in advance).  today - unit = error of Laplace alone
+    m = M.Model(X, y); st = m.score(0, T); N, K, g = len(y), len(T), len(y); yc = y - y.mean(); th = st.v[1 + K]; cen = lambda F: F - F.mean(0)
+    if not np.isfinite(st.lev): return np.nan
+    D = lambda c: cen(m.design(T, np.array([c]))[:, 1:]); h = 1e-5 * (1 + abs(th)); F0 = D(th); J = np.c_[F0, (D(th + h) - D(th - h)) @ st.v[1:1 + K] / (2 * h)]; A = J.T @ J; r = yc - F0 @ st.v[1:1 + K]; S = r @ r + (yc @ yc - r @ r) / (1 + g); sd = np.sqrt(S / N * np.linalg.inv(A)[K, K]); d = np.linspace(-30 * sd, 30 * sd, n); l = np.full(n, -np.inf); nu = (N + K) / 2
+    for i, x in enumerate(d):
+        F = D(th + x)
+        if not (np.isfinite(F).all() and np.abs(F).max() < 1e12): continue
+        H = F.T @ F + A[:K, :K] / g; b = F.T @ yc - A[:K, K] * x / g; q = yc @ yc + A[K, K] * x * x / g - b @ np.linalg.solve(H, b); l[i] = -(nu - K / 2) * log(q) - np.linalg.slogdet(H)[1] / 2
+    return logsumexp(l) + log(d[1] - d[0]) + K / 2 * log(pi) + lgamma(nu - K / 2) - lgamma(nu) + np.linalg.slogdet(A)[1] / 2 - (K + 1) / 2 * log(pi * g) + lgamma(nu) - lgamma((N - 1) / 2) + (N - 1) / 2 * log(yc @ yc)
+def same(e):  # equal forms with a free constant: a minus sign outside, or under c * . , is absorbed; cos(x + c) is sin(x + c')
+    if e[0] == "neg" and M.nth(e): return same(e[1])
+    if e[0] in ("x", "1"): return e
+    a = tuple(same(c) if isinstance(c, tuple) else c for c in e[1:])
+    if e[0] == "sc" and len(e) == 2 and a[0][0] == "neg": a = (a[0][1],)
+    return ("sin" if e[0] == "cos" and a[0][0] == "sh" else e[0], *a)
 def space(X, y, kind, Kmax):
     T, P = terms(X, kind); out = []
     for K in range(Kmax + 1):
         for S in itertools.combinations_with_replacement(sorted(T, key=repr), K):
             if any(S.count(e) > 1 and not M.nth(e) for e in S): continue
             out.append((0, S)); K and y.min() > 0 and not any(map(M.nth, S)) and out.append((1, S))
+    if kind == "const": out += [(0, S) for S in itertools.combinations(sorted((e for e in T if not M.nth(e)), key=repr), 3)]
     return out, T, P
 def test():
     rng = np.random.default_rng(0); N = 30; X = rng.uniform(.5, 2, (N, 2)); C = {}
@@ -74,13 +90,19 @@ def run(case, out):
     lpr = np.array([m.lprior(*q) for q in G]); E = np.array([[exact(top, S, X, y, q, C[q]) for q in (0, 1)] for top, S in G]); te = time.time() - t0; t0 = time.time(); today = np.array([m.score(*q).lev for q in G]) - s0.lev; tt = time.time() - t0  # the fine grid counts
     lp = lpr + E[:, 1]; Z = logsumexp(lp); true = np.exp(lp - Z); lt = lpr + today; own = np.exp(lt - logsumexp(lt[np.isfinite(lt)])); big = true > 1e-4; both = np.isfinite(E).all(1); grid_ = np.abs(E[both & big, 0] - E[both & big, 1]).max(); d = (today - E[:, 1])[big & np.isfinite(today)]
     k = {(top, tuple(sorted(map(str, (key(e, P) for e in S))))): i for i, (top, S) in enumerate(G)}; assert len(k) == len(G)
-    t0 = time.time(); f, _ = infer.fast(X, y, seed=0); F = f.finite(); tf = time.time() - t0; ph = lambda e: ("sin", e[1]) if e[0] == "cos" and e[1][0] == "sh" else e; got = {}; outside = []
+    t0 = time.time(); f, _ = infer.fast(X, y, seed=0); F = f.finite(); tf = time.time() - t0; got = {}; outside = []; Zf = logsumexp([q.lp for q in F]); empty = float(sum(np.exp(q.lp - Zf) for q in F if q.top and not q.trees)); eq = lambda q: ("exp: " if q.top else "") + " + ".join(map(M.show, q.trees))
     for q in F:
-        i = k.get((q.top, tuple(sorted(map(str, (key(ph(e), P) for e in q.trees))))))
-        if i is None: outside.append(q.lp)
+        i = k.get((q.top * bool(q.trees), tuple(sorted(map(str, (key(same(e), P) for e in q.trees))))))
+        if i is None: outside.append((q.lp, eq(q)))
         elif np.isfinite(E[i, 1]) and q.lp - s0.lev > got.get(i, (-np.inf,))[0]: got[i] = q.lp - s0.lev, q.lpr - lpr[i], q.lev - s0.lev - E[i, 1]
     I = np.array(sorted(got)); h, dear, ev_ = np.array([got[i] for i in I]).T; sh_ = true[I] > 1e-4; s = np.exp(h - logsumexp(h)); miss = 1 - true[I].sum(); b = int(I[np.argmax(h)]); eS = np.abs(h - lp[I])[true[I] > 1e-4].max(); lead = np.sort(h)[-1] - np.sort(h)[-2]; cert = bool(lead > 2 * eS and (1 - miss) * np.exp(-2 * eS) * s.max() > miss); show = lambda i: ("exp: " if G[i][0] else "") + " + ".join(map(M.show, G[i][1]))
-    r = dict(case=case, graphs=len(G), terms=len(T), Z=Z, grid=grid_, e95=float(np.percentile(np.abs(d), 95)) if len(d) else 0., emax=float(np.abs(d).max()), missing=float(miss), found=len(I), found_outside=len(outside), outside_share=float(np.exp(logsumexp(outside + [-np.inf]) - s0.lev - np.logaddexp(logsumexp(h), logsumexp(outside + [-np.inf]) - s0.lev))), best_true=show(int(np.argmax(true))), best_fast=show(b), same=bool(b == np.argmax(true)), stated=float(s.max()), true=float(true[b]), today_all=float(own[b]), e_found=float(eS), e_price=float(np.abs(dear[sh_]).max()), e_evidence=float(np.abs(ev_[sh_]).max()), e_best=float(ev_[np.argmax(h)]), today_fails=[(show(int(i)), float(true[i])) for i in np.flatnonzero(big & ~np.isfinite(today))][:6], certificate=cert,
+    order = np.argsort(-s); err = h - lp[I]; B = {}
+    for q in (.95, .99):  # the theorem on the subset A that holds a share q of the stated probability: P = (1 - m_A) s_A exp(-e_G) / sum, so only the spread of the errors matters
+        A = order[:int(np.searchsorted(np.cumsum(s[order]), q)) + 1]; sA = s[A] / s[A].sum(); mA = 1 - true[I[A]].sum(); sp = float(np.ptp(err[A])); assert (true[I[A]] <= (1 - mA) * np.exp(sp) * sA + 1e-9).all() and (true[I[A]] >= (1 - mA) * np.exp(-sp) * sA - 1e-9).all(); assert np.allclose(true[I[A]], (1 - mA) * sA * np.exp(-err[A]) / (sA * np.exp(-err[A])).sum())
+        l2 = np.sort(h[A])[-1] - np.sort(h[A])[-2] if len(A) > 1 else np.inf; B[str(q)] = dict(equations=len(A), mass_outside=float(mA), spread=sp, low=float((1 - mA) * np.exp(-sp) * sA[0]), high=float(min(1, (1 - mA) * np.exp(sp) * sA[0])), surely_best=bool(l2 > sp and (1 - mA) * np.exp(-sp) * sA[0] > mA))
+    U = [(show(int(i)), float(true[i]), float(today[i] - E[i, 1]), float(today[i] - u), float(u - E[i, 1])) for i in np.argsort(-true) if true[i] > 1e-3 and not G[i][0] and sum(map(M.nth, G[i][1])) == 1 for u in [unit(G[i][1], X, y)]][:10]
+    if case == 6: j = G.index((0, (("inv", ("sh", ("x", 0))),))); B["true form"] = dict(true=float(true[j]), today=float(own[j]), found=float(s[I == j][0]) if (I == j).any() else 0.)
+    r = dict(case=case, graphs=len(G), terms=len(T), Z=Z, grid=grid_, e95=float(np.percentile(np.abs(d), 95)) if len(d) else 0., emax=float(np.abs(d).max()), missing=float(miss), found=len(I), found_outside=len(outside), outside_share=float(sum(np.exp(a - Zf) for a, _ in outside)), outside=[(b, float(np.exp(a - Zf))) for a, b in sorted(outside)[::-1][:6]], empty_twice=empty, bounds=B, split=U, best_true=show(int(np.argmax(true))), best_fast=show(b), same=bool(b == np.argmax(true)), stated=float(s.max()), true=float(true[b]), today_all=float(own[b]), e_found=float(eS), e_price=float(np.abs(dear[sh_]).max()), e_evidence=float(np.abs(ev_[sh_]).max()), e_best=float(ev_[np.argmax(h)]), today_fails=[(show(int(i)), float(true[i])) for i in np.flatnonzero(big & ~np.isfinite(today))][:6], certificate=cert,
              tv_today=float(np.abs(np.where(np.isfinite(own), own, 0) - true).sum() / 2), secs=[round(te), round(tt), round(tf)], top=[(show(int(i)), float(true[i]), float(own[i]), int(i) in got) for i in np.argsort(-true)[:12]])
     if kind == "const": r["scales"] = {str(c): [float(np.exp(q[b] - logsumexp(q))), show(int(np.argmax(q)))] for c in (1., 5., 25.) for q in [lpr + np.array([exact(top, S, X, y, 0, C[0], c) for top, S in G])]}
     print(json.dumps(r, indent=1, default=float)); open(f"{out}/case_{case}.json", "w").write(json.dumps(r, default=float))
