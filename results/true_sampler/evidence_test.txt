@@ -1,0 +1,45 @@
+N 40 sin(c x), prior unit: sampled -0.006 (error 0.021), grid -0.004 (two grids differ by 0.0e+00), reference.py -0.004
+N 40 sin(c x), prior 5.0: sampled -2.908 (error 0.038), grid -2.906 (two grids differ by 3.6e-15), reference.py -2.906
+N 40 sin(c x) + x2, prior unit: sampled -0.013 (error 0.021), grid -0.010 (two grids differ by 3.1e-13), reference.py -0.010
+N 40 sin(c x) + x2, prior 5.0: sampled -2.538 (error 0.038), grid -2.536 (two grids differ by 4.8e-10), reference.py -2.536
+N 40 ln(x + c), prior unit: sampled +2.341 (error 0.085), grid +2.350 (two grids differ by 2.9e-04), reference.py +2.350
+N 40 ln(x + c), prior 5.0: sampled -0.540 (error 0.039), grid -0.561 (two grids differ by 9.9e-03), reference.py -0.537
+N 40 1/(x + c) + x2, prior unit: sampled +0.018 (error 0.034), grid +0.015 (two grids differ by 1.8e-12), reference.py +0.015
+N 40 1/(x + c) + x2, prior 5.0: sampled -0.549 (error 0.035), grid -0.563 (two grids differ by 6.6e-03), reference.py -0.545
+N 40 exp(c x), prior unit: sampled -0.114 (error 0.025), grid -0.110 (two grids differ by 7.1e-15), reference.py -0.110
+N 40 exp(c x), prior 5.0: sampled -0.926 (error 0.035), grid -0.923 (two grids differ by 1.4e-14), reference.py -0.923
+N 40 sin(c x) + exp(c x2), prior unit: sampled -0.733 (error 0.026), grid -0.751 (two grids differ by 8.8e-12)
+N 40 sin(c x) + exp(c x2), prior 5.0: sampled -3.766 (error 0.041), grid -3.786 (two grids differ by 1.8e-10), reference.py -3.786
+N 40 exp: x1, prior unit: sampled +0.027 (error 0.022), grid +0.029 (two grids differ by 7.1e-15)
+N 40 exp: x1, prior 5.0: sampled +0.027 (error 0.022), grid +0.029 (two grids differ by 7.1e-15)
+N 40 exp: x1 + x2, prior unit: sampled -0.011 (error 0.028), grid -0.002 (two grids differ by 2.8e-14)
+N 40 exp: x1 + x2, prior 5.0: sampled -0.011 (error 0.028), grid -0.002 (two grids differ by 2.8e-14)
+N 40 exp: x1 + x2 + x3, prior unit: sampled +0.045 (error 0.031), grid +0.028 (two grids differ by 5.1e-10)
+N 40 exp: x1 + x2 + x3, prior 5.0: sampled +0.045 (error 0.031), grid +0.028 (two grids differ by 5.1e-10)
+N 40 exp: sin(c x), prior unit: sampled -0.031 (error 0.028), grid -0.023 (two grids differ by 1.1e-14)
+N 40 exp: sin(c x), prior 5.0: sampled -3.326 (error 0.044), grid -3.350 (two grids differ by 1.5e-13)
+N 200 sin(c x), prior unit: sampled +0.003 (error 0.022), grid +0.005 (two grids differ by 2.8e-14), reference.py +0.005
+N 200 sin(c x), prior 5.0: sampled -3.020 (error 0.039), grid -3.015 (two grids differ by 0.0e+00), reference.py -3.015
+N 200 sin(c x) + x2, prior unit: sampled +0.004 (error 0.022), grid +0.006 (two grids differ by 0.0e+00), reference.py +0.006
+N 200 sin(c x) + x2, prior 5.0: sampled -2.632 (error 0.039), grid -2.628 (two grids differ by 0.0e+00), reference.py -2.628
+N 200 ln(x + c), prior unit: sampled +0.166 (error 0.023), grid +0.153 (two grids differ by 7.4e-07), reference.py +0.153
+N 200 ln(x + c), prior 5.0: sampled -1.126 (error 0.038), grid -1.104 (two grids differ by 5.0e-08), reference.py -1.104
+N 200 1/(x + c) + x2, prior unit: sampled +0.082 (error 0.026), grid +0.073 (two grids differ by 0.0e+00), reference.py +0.073
+N 200 1/(x + c) + x2, prior 5.0: sampled -0.813 (error 0.037), grid -0.799 (two grids differ by 3.2e-08), reference.py -0.799
+N 200 exp(c x), prior unit: sampled -0.030 (error 0.023), grid -0.027 (two grids differ by 0.0e+00), reference.py -0.027
+N 200 exp(c x), prior 5.0: sampled -0.982 (error 0.038), grid -0.980 (two grids differ by 5.7e-14), reference.py -0.980
+N 200 sin(c x) + exp(c x2), prior unit: sampled -0.296 (error 0.035), grid -0.277 (two grids differ by 3.2e-13)
+N 200 sin(c x) + exp(c x2), prior 5.0: sampled -4.658 (error 0.043), grid -4.673 (two grids differ by 3.6e-14), reference.py -4.673
+N 200 exp: x1, prior unit: sampled +0.006 (error 0.022), grid +0.008 (two grids differ by 1.1e-13)
+N 200 exp: x1, prior 5.0: sampled +0.006 (error 0.022), grid +0.008 (two grids differ by 1.1e-13)
+N 200 exp: x1 + x2, prior unit: sampled -0.006 (error 0.028), grid +0.003 (two grids differ by 1.7e-13)
+N 200 exp: x1 + x2, prior 5.0: sampled -0.006 (error 0.028), grid +0.003 (two grids differ by 1.7e-13)
+N 200 exp: x1 + x2 + x3, prior unit: sampled +0.016 (error 0.032), grid +0.006 (two grids differ by 4.3e-14)
+N 200 exp: x1 + x2 + x3, prior 5.0: sampled +0.016 (error 0.032), grid +0.006 (two grids differ by 4.3e-14)
+N 200 exp: sin(c x), prior unit: sampled -0.013 (error 0.028), grid -0.005 (two grids differ by 2.3e-13)
+N 200 exp: sin(c x), prior 5.0: sampled -3.631 (error 0.043), grid -3.648 (two grids differ by 2.3e-13)
+cases off by more than .1 nats: 0
+
+real	0m44.993s
+user	0m39.043s
+sys	0m5.738s
