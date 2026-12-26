@@ -44,3 +44,11 @@ Mark 3a: 47 against 42 and 11. 3b: -.016 against the best lasso, better in 34 of
 - The evidence is comparable between equations of this noise only, not with normal noise.
 
 **Use:** `git apply bernoulli/bernoulli.patch` in a checkout of 9db21775, then `bench_unified.fit(X, y, "bernoulli", budget=120.)[1]["say"]`.
+
+# For the version `next`: the two extra lines (`bernoulli/next.patch`). Marks, written before the runs
+The owner allowed the noise type to be added as a noise family (relayed by the coordinator).
+- **Many small effects:** all inputs at once, b ~ N(0, lam / w0) on the standardised inputs, lam averaged over the same 6 ratios as for normal noise; Newton + Laplace in the span of the inputs. Its evidence is compared with log Z of the equations at equal odds, as before. The sentence "about x% of such leads were right" is left out: it was estimated for the other noise models only.
+- **Near-tie note:** the same procedure, linearised at the fit with known weights; every candidate that is shown has its exact score.
+5. (a) the line leads on at most 3 of the 60 simulated sets with a short law; (b) on at least 14 of 20 sets where all of 20 or 40 inputs have a small effect. The near-tie note gets no mark: how often it names the true term on the 13 misses is reported.
+6. Normal, lognormal and Poisson identical bit by bit: the 10 cases of `check_off.py`, and whole fits on 10 open family sets (`check_old.py`; first 300 rows, no time limit; 2 of them turned into counts for Poisson).
+Tried before: 2 single sets, and the evidence of the small effects against a grid in 4 cases with 1 or 2 inputs (.014 to .039 nats too low).
