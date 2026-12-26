@@ -7,7 +7,7 @@ if len(sys.argv) == 5:
     for a, s in [(a, s) for s in SEEDS for a in ARMS][k::n]:
         if not os.path.exists(f"{OUT}/{a}_{s}.json"): subprocess.run([sys.executable, os.path.abspath(__file__), "one", f"{A}/{ARMS[a][0]}", OPEN, OUT, a, str(s)], check=True)
 else:
-    _, _, code, OPEN, OUT, a, s = sys.argv; sys.path[0] = code; import model as M, bench_unified as U, sympy as sp; assert M.__file__.startswith(code)
+    _, _, code, OPEN, OUT, a, s = sys.argv; sys.path[0] = code; import model as M, bench_unified as U; assert M.__file__.startswith(code)
     f = [f for f in glob.glob(OPEN + "/*.npz") if f"{s}_X" in np.load(f).files]; assert len(f) == 1; z = np.load(f[0]); X, y = z[f"{s}_X"], z[f"{s}_y"]; P = ARMS[a][1]
     if isinstance(P, str): Q = {"x": 1, "1": 2, "pointer": 1} | {o: b + int(P) for o, b in M.BITS.items()}; l = np.log2(sum(2. ** -b for b in Q.values())); P = dict(bits={o: float(b + l) for o, b in Q.items()})
     two = bool(y.min() > 0); B = .92 * 120; R = {}
