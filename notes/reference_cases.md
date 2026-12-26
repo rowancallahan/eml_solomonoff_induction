@@ -25,4 +25,30 @@ Reference sampler on the enumerated spaces: total variation at most .03, 8 chain
 2. At the coordinator's request, cases 6-8 also hold all three-term equations without free constants, linear output. In case 7 this lowered the true share of the best equation from .73 to .39: such sums compete with the sine.
 3. Equal forms are one equation: "exp output without a term" is the constant; a minus sign that a free constant absorbs; cos(x + c) = sin(x + c').
 4. The exp output is in the space when more than half of y is positive, as in the package. The first version asked for all y > 0 and so left it out in cases 4 and 7, by mistake; case 4 then said "best equation not found" although the space lacked it. Both computed again. Case 5 stays at linear output (three-term exp equations are too many).
-5. **Error in the reference, found by a second program (evidence.py):** exp(c x) had probability 0, because the largest c of the grid gave exp(700), whose square overflows. Repaired by scaling each column; `reference.py test` now compares with a direct sum. Cases 1-5 hold no free constants and stay. **Cases 6-8 and the split of case 7 in theory.md are computed again; their numbers above and in results/ are provisional until then.** Calibration set b starts with the repaired code.
+5. **Error in the reference, found by a second program (evidence.py):** exp(c x) had probability 0, because the largest c of the grid gave exp(700), whose square overflows. Repaired by scaling each column; `reference.py test` now compares with a direct sum. Cases 1-5 hold no free constants and stay. **Cases 6-8 computed again: no best equation changed, no share of a best equation moved by more than .006.** Calibration set b ran with the repaired code. Then every equation with probability exactly 0 was counted (zeros.py): none in cases 1, 2, 3, 5; one in each of 6, 7, 8, eml(x, x) + exp(x) + ln(x), rightly, since eml(x, x) = exp(x) - ln(x); case 4: see below.
+
+## Results
+Fast = today's package; exact = the enumerated posterior. m: probability of the equations never scored; e: largest error of today's score among scored equations with share above 1e-4, and its spread among the equations that hold 95% of the stated probability (only the spread matters, theory.md).
+| case | exact best | fast best | same | stated | exact share of that one | m | e, nats | spread, nats | "surely the best" | equations | scored |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 weak | no term | no term | yes | .84 | .84 | .005 | 3.55 | .00 | yes | 12,883 | 25 |
+| 2 present | x1 + x2 | x1 + x2 | yes | .76 | .75 | .024 | .03 | .01 | yes | 12,883 | 21 |
+| 3 exp output | exp: x2^2 + x1 | exp: x1 + x2 | **no** | .55 | .41 | .070 | 2.65 | .42 | no | 12,883 | 18 |
+| 4 ten inputs | exp: e^x2 + x1 | the same | yes | .65 | .97 | .000 | 49.3 | 2.99 | no | 50,851 | 124 |
+| 5 linear | x1 + x2 | x1 + x2 | yes | .63 | .61 | .031 | .00 | .00 | yes | 121,576 | 36 |
+| 6 saturation | ln x | ln x | yes | .74 | .74 | .031 | 1.92 | 2.26 | no | 26,820 | 82 |
+| 7 frequency | sin(c x) | sin(c x) | yes | .87 | **.39** | .148 | 2.71 | 2.71 | no | 26,820 | 102 |
+| 8 rate | exp: x | exp: x | yes | .97 | .94 | .033 | .81 | .00 | yes | 26,820 | 25 |
+
+- Same best equation in 7 of 8. Linear terms: stated and exact share agree to .02. The gaps (3, 4, 7) come from the prior on exp output and on free constants, not from the search and hardly from Laplace (theory.md).
+- The best equation is not always the truth: in cases 2, 4, 5 and 6 the exact posterior itself prefers another one (too few rows, or a truth outside the cheap forms: 2 x / (1.5 + x) has an exact share near .001). No better computation repairs that.
+
+## Calibration (calibration.py): truths drawn from the prior
+| | exact, stated / right | fast, stated / right | rank uniform (KS p) | marks |
+|---|---|---|---|---|
+| a, 300 data sets, space of case 1 | .623 / .633 | .640 / .633 | .84 | met |
+| b, 100 data sets, space of case 6 | .759 / .720 | .778 / .720 | .56 | met (b fast: .058 off, inside 2.6 errors = .107, not inside .05) |
+
+Fast and exact named the same best equation in all 400. The fast answer never scored the truth in 3% (a) and 4% (b).
+**Limits, not foreseen when the marks were set:** the prior draws a free constant in only 1 of the 100 truths of b, so b says nothing about constants. Of the truths of a, 58 have an exp output, and the best equation was right in none of them: with the level drawn from 0 to 200 sigma the curve is mostly invisible under the noise, and the linear form wins. So the calibration checks linear terms and the bookkeeping, not the two places where fast and exact differ. A test of those needs truths drawn given "has a constant" and given "exp output visible"; not done.
+Not done either: the reference sampler on the enumerated spaces and beyond (total variation at most .03).
