@@ -52,3 +52,9 @@ The owner allowed the noise type to be added as a noise family (relayed by the c
 5. (a) the line leads on at most 3 of the 60 simulated sets with a short law; (b) on at least 14 of 20 sets where all of 20 or 40 inputs have a small effect. The near-tie note gets no mark: how often it names the true term on the 13 misses is reported.
 6. Normal, lognormal and Poisson identical bit by bit: the 10 cases of `check_off.py`, and whole fits on 10 open family sets (`check_old.py`; first 300 rows, no time limit; 2 of them turned into counts for Poisson).
 Tried before: 2 single sets, and the evidence of the small effects against a grid in 4 cases with 1 or 2 inputs (.014 to .039 nats too low).
+
+## Result of 5 (results/bernoulli/lines.jsonl; the 60 equations are the same as in the run above)
+- **5a FAILED: the small-effects line leads on 12 of 60 sets with a short law (mark: 3).** Leads up to 7.5 nats, so odds up to about 1,800 : 1, and wrong. 9 of the 12 have only 5 inputs, 2 to 4 of them real: there "all inputs" is nearly the true law. Normal noise has the same weakness (38 of 200 in its own text). The equation still predicts better on these 12 (.400 against .407).
+- 5b met: it leads on 20 of 20 sets with many small effects, by 12 to 66 nats, and predicts better there (.546 against .585).
+- The rule was not changed after this. The output says it in words: "A short law may still be true: 12 of 60 simulated sets with one gave this answer too, mostly where 2 to 4 of only 5 inputs mattered."
+- **Near-tie note:** it appears on 4 of 60 sets, on 1 of the 47 right ones. Of the 13 misses it names the true term in 2. It only lists terms within odds 3 : 1; the other missed curves score lower than that, so silence does NOT mean that a curve is ruled out. Slowest .2 s.

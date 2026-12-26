@@ -1,5 +1,5 @@
 diff --git a/bench_unified.py b/bench_unified.py
-index 32f4149e..2e4db8a6 100644
+index 32f4149e..ab63db54 100644
 --- a/bench_unified.py
 +++ b/bench_unified.py
 @@ -13,6 +13,7 @@ def emit(row): print(json.dumps(row, default=lambda o: o.item() if hasattr(o, "i
@@ -18,7 +18,8 @@ index 32f4149e..2e4db8a6 100644
 +    st = r["st"]; it = iter(st.v[1 + len(st.trees):]); eq = "".join([f"{st.v[0]:.4g}"] * bool(st.v[0] != 0 or not st.trees) + [f" {'+-'[int(b < 0)]} {abs(b):.4g}*{G.show(e, it)}" for b, e in zip(st.v[1:], st.trees)]); eq = eq[3:] if eq[:3] == " + " else "-" + eq[3:] if eq[:3] == " - " else eq; eq = f"equation ({r['noise']} noise): " + (f"exp({eq})" if st.top else f"P(y = 1) = 1 / (1 + exp(-({eq})))" if r["noise"] == "bernoulli" else eq)
      if "dense" not in r: return eq  # Poisson, linear_only
      s, n = r["dense"]; odds = "more than 1,000" if abs(n) > np.log(1000) else f"about {float(f'{np.exp(abs(n)):.2g}'):g}"
-     more = f" On simulated data about {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: {46 if s.top else 38} of 200 simulated sets with one gave this answer too." if n > 0 and known else " A short law may still be true."
+-    more = f" On simulated data about {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: {46 if s.top else 38} of 200 simulated sets with one gave this answer too." if n > 0 and known else " A short law may still be true."
++    more = f" On simulated data about {next(q for t, q in RIGHT if n > t):.0%} of such leads came from many small effects. Go by this share, not by the odds: they are too sure. A short law may still be true: {46 if s.top else 38} of 200 simulated sets with one gave this answer too." if n > 0 and known else " A short law may still be true" + ": 12 of 60 simulated sets with one gave this answer too, mostly where 2 to 4 of only 5 inputs mattered." * (r["noise"] == "bernoulli") + "." * (r["noise"] != "bernoulli")
      return "\n".join([eq] + r.get("near", [])) + "\n" + (f"Many small effects of all {len(s.trees)} inputs{' on ln y' if s.top else ''} are favoured by the evidence over the best equation, odds {odds} : 1.{more}" if n > 0 else f"The equation explains y better than many small effects of all inputs, odds {odds} : 1.")
  def fit(X, y, noise, dense=1., **kw):
      """Run with the generating noise; if y > 0 and that is normal / lognormal also run the other one: the domain rule keeps the higher marginal likelihood.
