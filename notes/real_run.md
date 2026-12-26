@@ -5,7 +5,7 @@ Plan, arms, grading and what counts as a failure: grid-audit `notes/real_test_pl
 
 **One host** (branch name = host name; checkout of the repository):
 `git fetch -q origin synthesis && git show COMMIT:real_host.sh > /tmp/real_host.sh && bash /tmp/real_host.sh real-N`
-as one tracked background task. COMMIT is named in the order to the hosts.
+as one tracked background task. COMMIT = the commit of the programs, c70c689b (real_host.sh fa53ab1698c4b54f).
 1. Real-1 starts alone. The others start when its log (`/tmp/real1/work.log`) shows `SETUP OK` and `START`.
 2. The 2-hour limit of a tracked command stops the work too: give the same command again. Finished fits are kept; a fit that was cut off runs again in full.
 3. Nothing else runs on the machine. Nobody opens a row, a prediction or an `_own` file before the auditor's grading is out.
