@@ -216,7 +216,7 @@ Prepared, not started (the owner decides on new fits): laws_targeted.json, all 5
 ## Guarantees
 1. **Bound [T].** log sum_S p(y, G) never falls as S grows; its distance to log p(y) is the KL of our answer and the log of the missing mass.
 2. **A sampler converges [T], but the theorem gives no useful time.** Space: countable, prior p normalised, Z = sum p(G) L(G), L the evidence relative to the empty equation.
-   L <= M = (1 + N)^((N - 1) / 2), because the formula is largest at rss = 0; this holds for free constants too, as the same formula is used.
+   L <= M = (1 + N)^((N - 1) / 2), because the formula of today is largest at rss = 0, for free constants and exp output too. The reference has no such bound for exp output (case 4 exceeds it): there the chain still converges, without a proved speed.
    Let every move keep the posterior pi, and let a share eps of the steps propose from p. From x to y such a step has probability eps p(y) min(1, L(y) / L(x)) >= eps p(y) L(y) / M = eps (Z / M) pi(y). So from any start, after n steps, total variation <= (1 - eps Z / M)^n -> 0.
    In numbers: Z / M is about 10^-29 in a case with 40 rows. It proves convergence, not that any run is long enough. (Mengersen and Tweedie, Ann. Stat. 24, 1996, 101-121, treat the general case; their text could not be opened here, the proof above does not need it.)
 3. **Not guaranteed.** That the reported equation is the best one. Finding the sparsest linear fit within a given error is NP-hard (Natarajan, SIAM J. Comput. 24, 1995, 227-234; abstract read). Today's search can stop without ever scoring some equations, so theorem 2 does not apply to it: its answer has no limit guarantee.

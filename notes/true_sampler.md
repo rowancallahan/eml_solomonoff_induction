@@ -56,4 +56,20 @@ Metropolis-Hastings; the target is the exact posterior of reference.py, prior x 
 
 - The chain gets there much faster than the proof promises. The proof uses jumps only; the local steps do most of the work.
 - Two different errors. After 10,000 steps WHERE the chain is has the right distribution; the visited SHARES still carry the noise of a finite, correlated sample and need 100,000 steps and 8 chains.
-- Without the list one does not know Lmax. With the only bound known in advance the guarantee per step is about 5e-9 here and 1e-23 to 1e-92 in cases 1 and 5: true, and useless.
+- The proof needs the largest evidence Lmax, known here from the list. For linear output a bound is known in advance, (1 + N)^((N - 1) / 2): the guarantee per step is then 1e-92 in case 5, true and useless. **With exp output that bound does not hold** (in case 4 the evidence is above it), so without a list the chain still converges, but no speed is proved.
+
+**All eight cases**, mark: total variation of 8 chains x 100,000 steps, first tenth dropped, at most .03:
+| case | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 8 chains together | .002 | .019 | .024 | .004 | .016 | .022 | **.057 FAILED** | .007 |
+| worst single chain | .011 | .084 | .18 | .040 | .069 | .085 | .26 | .036 |
+| distribution of the chain after 10,000 steps, exact | 0 | 5e-9 | 2e-4 | .091 | 3e-6 | 7e-10 | .006 | 0 |
+
+Case 7: the chain is where it should be, but it stays long at sin(c x), so its shares need more than 800,000 steps. Case 4 is the slowest to find its answer: ten inputs, and one equation holds .97.
+
+**Without the list (sampler_free.py)**: every written equation up to 40 bits and 3 terms, cases 1-3. A function gets the sum over all its written forms, there are no pointers; so its prior is close to the package's, not equal.
+- Self-test on a small space, all 405 forms listed: distance .004; the machine draws its own prior: .003.
+- First against second half of 8 chains: case 1 .009 (100,000 steps), case 2 .022 (500,000), **case 3 .099 (500,000): not converged, no claim.** Its order of equations agrees with the reference (exp: x2^2 + x1 first, .38; exp: x1 + x2 second, .25).
+- Two-sided bounds on log Z on 40 data sets drawn from the model, linear output: mean gap .01 nats, largest .21 (3,000 steps). Only 9 of the 40 truths had a term, so this is mostly an easy test.
+
+**What this means.** The posterior of the theory can be sampled correctly on small problems, and the sampler names the right best equation where the fast answer does not (case 3). It is not a replacement: 100,000 steps for 2 inputs and 30 rows, against 15 to 30 seconds of the fast search on much larger problems.

@@ -1,0 +1,47 @@
+case 1: 8 chains of 100000 steps; first against second half, all chains 0.009; largest distance of one chain to all 0.011; best: no term 0.835; x1 0.082; x2 0.034; exp: x1 0.020; exp: x2 0.008
+case 2: 8 chains of 500000 steps; first against second half, all chains 0.022; largest distance of one chain to all 0.035; best: x2 + x1 0.709; exp: x2 + x1 0.187; mul(x2, x1) 0.015; x2 + ln(x1) 0.010; sqrt(x1) + x2 0.004
+case 3: 8 chains of 500000 steps; first against second half, all chains 0.099; largest distance of one chain to all 0.177; best: exp: sq(x2) + x1 0.380; exp: x1 + x2 0.250; exp: ln(x2) + x2 + x1 0.053; exp: inv(x2) + x1 + x2 0.025; exp: sub(sq(x2), x1) 0.024
+| log Z between (mean of 8 runs each side) | 300 steps | 3000 steps |
+|---|---|---|
+| no term | -0.21 and -0.17 | -0.22 and -0.20 |
+| no term | -0.17 and -0.20 | -0.20 and -0.21 |
+| x1 + add(x1, x2) | -0.05 and -0.04 | -0.06 and -0.05 |
+| no term | -0.18 and -0.16 | -0.19 and -0.20 |
+| x2 | 6.01 and 6.39 | 6.21 and 6.38 |
+| no term | -0.23 and -0.29 | -0.23 and -0.22 |
+| no term | -0.18 and -0.18 | -0.21 and -0.22 |
+| no term | -0.11 and -0.14 | -0.12 and -0.13 |
+| no term | -0.16 and -0.15 | -0.17 and -0.19 |
+| x2 | 0.12 and 0.12 | 0.10 and 0.09 |
+| x1 | -0.06 and -0.07 | -0.08 and -0.07 |
+| no term | -0.06 and -0.09 | -0.07 and -0.06 |
+| no term | -0.25 and -0.17 | -0.24 and -0.23 |
+| no term | -0.20 and -0.23 | -0.22 and -0.19 |
+| no term | -0.24 and -0.14 | -0.17 and -0.20 |
+| no term | -0.12 and -0.12 | -0.12 and -0.11 |
+| x1 | 0.02 and 0.04 | 0.06 and 0.06 |
+| no term | -0.08 and -0.08 | -0.11 and -0.08 |
+| no term | -0.11 and -0.12 | -0.10 and -0.09 |
+| no term | -0.13 and -0.15 | -0.18 and -0.17 |
+| no term | -0.18 and -0.18 | -0.17 and -0.17 |
+| no term | -0.25 and -0.19 | -0.19 and -0.20 |
+| no term | -0.23 and -0.21 | -0.24 and -0.21 |
+| x1 | -0.17 and -0.19 | -0.19 and -0.17 |
+| no term | -0.21 and -0.16 | -0.20 and -0.19 |
+| no term | -0.22 and -0.18 | -0.22 and -0.19 |
+| no term | -0.25 and -0.20 | -0.21 and -0.22 |
+| x2 | 22.99 and 24.72 | 23.93 and 24.00 |
+| no term | -0.24 and -0.22 | -0.19 and -0.19 |
+| no term | -0.18 and -0.23 | -0.21 and -0.22 |
+| no term | -0.13 and -0.17 | -0.19 and -0.17 |
+| no term | -0.23 and -0.20 | -0.19 and -0.21 |
+| no term | -0.17 and -0.24 | -0.19 and -0.20 |
+| no term | -0.18 and -0.22 | -0.22 and -0.21 |
+| no term | -0.18 and -0.17 | -0.21 and -0.21 |
+| x2 | 18.80 and 19.30 | 19.12 and 19.12 |
+| no term | -0.13 and -0.16 | -0.17 and -0.17 |
+| x1 | 17.22 and 17.15 | 17.18 and 17.39 |
+| no term | -0.27 and -0.20 | -0.22 and -0.23 |
+| no term | -0.03 and -0.06 | -0.04 and -0.04 |
+300 steps: gap mean 0.07, largest 1.73, smallest -0.07 nats
+3000 steps: gap mean 0.01, largest 0.21, smallest -0.03 nats

@@ -89,5 +89,5 @@ if __name__ == "__main__":
     for m in show:
         cnt = [np.bincount(p[:m], minlength=len(pi)) / m for p in paths]; rows.append((m, laws.get(m), min(1., np.exp(m * np.log1p(-gap))), far(np.mean(cnt, 0), pi), float(np.median([far(c, pi) for c in cnt])))); print("| {} | {} | {:.3g} | {:.3f} | {:.3f} |".format(m, "-" if rows[-1][1] is None else f"{rows[-1][1]:.2e}", *rows[-1][2:]))
     end = [np.bincount(p[N // 10:], minlength=len(pi)) / (N - N // 10) for p in paths]; tv = far(np.mean(end, 0), pi)
-    print(f"mark, total variation of 8 chains after the first tenth at most .03: {tv:.4f} {'MET' if tv <= .03 else 'FAILED'}; largest of the single chains {max(far(e, pi) for e in end):.4f}\nZ / Lmax {gap / JUMP:.2e}; without knowing Lmax the guarantee per step would be {worst:.1e}")
+    print(f"mark, total variation of 8 chains after the first tenth at most .03: {tv:.4f} {'MET' if tv <= .03 else 'FAILED'}; largest of the single chains {max(far(e, pi) for e in end):.4f}\nZ / Lmax {gap / JUMP:.2e}; " + (f"without knowing Lmax the guarantee per step would be {worst:.1e}" if not any(g[0] for g in s.G) else "with exp output no bound on the evidence is known in advance"))
     json.dump(dict(case=case, steps_exact_bound_pooled_single=rows, tv=tv, gap=gap, worst=worst), open(f"{DIR}/sampler_{case}.json", "w"))
