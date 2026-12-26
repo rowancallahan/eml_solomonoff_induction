@@ -8,7 +8,7 @@
 | **A. predictive distribution**, one equation | no | nothing in the answer: for an additive output its centre is today's prediction (up to N/(N+1)). It only shows the width s sqrt(1 + h), h = g'(G'G)^-1 g of the new row. Behind exp the mean is infinite once s is integrated (Student tails), so the median, today's answer, has to stay | kept, with a growing width |
 | **B. today's box rule applied to new rows** | no | the 6 outside at best, not the 7 inside. Replacing all outside rows by lasso gains nothing: -.001 [-.018, +.014] | refused or flagged, though it may be right |
 | **C. prior on the range of the mean function** over the box | **yes, through the choice of equation** | those inside whose equation is large somewhere in the box; none outside | kept: a monotone curve takes its extremes at the ends of the data, no charge |
-| D. cut at the range of the training y | no rule about the equation | most | **destroyed**: flat beyond the largest y; mu284 would lose too |
+| D. cut at the range of the training y | no rule about the equation | most | **destroyed**: flat beyond the largest y (mu284's two predictions stay just below it, so they would pass) |
 
 **Proposal: C, with A as the printed width.** rho = (max f - min f over the box) / (max f - min f over the training rows) >= 1, on the scale of y, output included. Prior density rho^-2, proper: charge 2 ln rho. Today's rule "finite on the box" is the case that charges nothing for rho < infinity and forbids infinity; C continues it, no new kind of rule. Like the g-prior it uses the training inputs, not y.
 - f = one plain input, or any monotone curve of one input: rho = 1, charge 0.
