@@ -218,7 +218,7 @@ Tags of the exported files: `test1` (820,000-820,359, 18 files), `breadth` (830,
 | 2 | entered 25 Dec, before the draw | family TEST 1 (main test) | 820,000-820,359 | final-v3, 9990795c | right terms: AHEAD of all; error: ahead of all, of spike-and-slab by a small amount |
 | 3 | entered 25 Dec, before the draw | breadth block, read with no. 2 | 830,000-830,099 | final-v3, 9990795c | ahead of PySR and Operon at both goals; OPEN against spike-and-slab at both, against lasso and susieR in error |
 | 4 | entered 25 Dec, before the draw | dense block, read with no. 2 | 845,000-845,099 | final-v3, 9990795c | right terms: ahead of all; error: ahead of PySR and Operon, BEHIND ridge, lasso, susieR |
-| 5 | entered 26 Dec, before export and fits | real data, TEST half, 21 sets, one use (notes/real_test_plan.md) | - | final-v3-fix, 9db21775 | not run yet |
+| 5 | entered 26 Dec, before export and fits | real data, TEST half, 21 sets, one use (notes/real_test_plan.md) | - | final-v3-fix, 9db21775 | graded 26 Dec: ahead of no package; BEHIND lasso, spike-and-slab, susieR on x and TabPFN; Operon and PySR open (notes/real_test_result.md) |
 
 Prepared, not run (they count from the day a version is entered above; the order may differ):
 

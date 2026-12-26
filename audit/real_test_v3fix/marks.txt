@@ -1,0 +1,4 @@
+TEST sets not counted as measured, from names and documentation only, 23 December, before any result on TEST:
+auction_verification: simulated (OpenML description: each instance is a simulation of an auction, random budgets)
+degelder: powder patterns of crystal structures; documentation does not say measured or calculated, target cell volume is a property of the structure -> origin not documented, shown apart
+all other 19: measured or surveyed according to their description

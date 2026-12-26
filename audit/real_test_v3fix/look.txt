@@ -1,0 +1,12 @@
+sets p>50: 9
+tabpfn_own       ours lower on  1 of 19; mean diff -0.156, median -0.093; p<=50 -0.089 [-0.171,-0.015]; p>50 -0.208 [-0.445,-0.112]; without NIR -0.111 [-0.163,-0.060]
+boom5_x_own      ours lower on  5 of 19; mean diff -0.072, median -0.017; p<=50 -0.032 [-0.080,+0.009]; p>50 -0.093 [-0.323,-0.021]; without NIR -0.030 [-0.060,-0.004]
+lasso_min_x_own  ours lower on  4 of 19; mean diff -0.072, median -0.027; p<=50 -0.014 [-0.037,+0.016]; p>50 -0.116 [-0.343,-0.042]; without NIR -0.029 [-0.050,-0.007]
+susie50_x_own    ours lower on  9 of 19; mean diff -0.047, median -0.006; p<=50 -0.020 [-0.061,+0.023]; p>50 -0.065 [-0.204,-0.005]; without NIR -0.021 [-0.050,+0.008]
+ridge_own        ours lower on  6 of 19; mean diff -0.033, median -0.008; p<=50 +0.020 [-0.025,+0.089]; p>50 -0.073 [-0.312,+0.019]; without NIR +0.010 [-0.020,+0.057]
+lasso_1se_x      ours lower on  9 of 19; mean diff -0.036, median -0.004; p<=50 +0.015 [-0.030,+0.055]; p>50 -0.071 [-0.308,+0.023]; without NIR +0.008 [-0.025,+0.043]
+operon           ours lower on  9 of 19; mean diff -0.009, median -0.000; p<=50 +0.042 [-0.054,+0.266]; p>50 -0.063 [-0.317,+0.030]; without NIR +0.029 [-0.029,+0.161]
+operon_default   ours lower on 10 of 19; mean diff +0.001, median +0.000; p<=50 +0.064 [-0.034,+0.282]; p>50 -0.068 [-0.325,+0.055]; without NIR +0.042 [-0.024,+0.174]
+pysr_pick        ours lower on 12 of 19; mean diff -0.013, median +0.012; p<=50 -0.005 [-0.062,+0.039]; p>50 -0.004 [-0.195,+0.071]; without NIR +0.021 [-0.019,+0.054]
+pysr_big         ours lower on 11 of 19; mean diff -0.005, median +0.025; p<=50 +0.025 [-0.037,+0.076]; p>50 -0.024 [-0.223,+0.081]; without NIR +0.031 [-0.015,+0.077]
+pysr             ours lower on 13 of 19; mean diff +0.018, median +0.067; p<=50 +0.046 [-0.019,+0.107]; p>50 +0.003 [-0.204,+0.101]; without NIR +0.056 [+0.008,+0.102]

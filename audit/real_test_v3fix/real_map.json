@@ -1,0 +1,23 @@
+{
+ "00": "Moneyball",
+ "01": "NIR",
+ "02": "Salaries",
+ "03": "Santander_transaction_value",
+ "04": "auction_verification",
+ "05": "autoHorse",
+ "06": "cocomo_numeric",
+ "07": "cps_85_wages",
+ "08": "ct_slices",
+ "09": "datafls",
+ "10": "degelder",
+ "11": "infrared_thermography",
+ "12": "kdd_coil_2",
+ "13": "kings_county",
+ "14": "machine_cpu",
+ "15": "mtp",
+ "16": "nir",
+ "17": "pdgfr",
+ "18": "places",
+ "19": "triazines",
+ "20": "yeast"
+}
