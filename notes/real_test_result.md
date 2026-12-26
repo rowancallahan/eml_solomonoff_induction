@@ -37,7 +37,7 @@ auction_verification is a simulation; the origin of degelder is not documented. 
 
 ## Checks
 - 95 of 95 jobs, 2,105 rows; every file equal to its host's branch, one driver hash per job type, data hashes equal to the export, speed drift below 20%, no fit read the held-out y (`audit/real_out_check.py`). Moves: 1 after two drifts, 4 to idle hosts, not started before. Our 105 fits: no crash, none late.
-- **Second count with separate code** (`audit/real_recount.py`): the 18 equation arms and own predictions it covers agree to 1e-10, except PySR 120 on autoHorse (.006 on that set: a cosine of a huge number, rounding decides). Not covered: ridge, the own predictions on the library, the second pick of SISSO++, our line.
+- **Second count with separate code** (`audit/real_recount.py`): the 21 arms it covers agree to 1e-10, except PySR 120 on autoHorse (.006 on that set: a cosine of a huge number, rounding decides). Not covered: ridge, the own predictions on the library, the second pick of SISSO++, our line.
 - susieR on the library crashed in 3 folds of degelder: OUR term library made columns up to 1e155 there (cubes of extreme values), and susieR stops on them. A fault of the wrapper, not of susieR; it touches no measured set.
 - Operon's default equation on one fold of machine_cpu does not repeat its training error exactly (.0249 v .0242 of the variance, 32-bit rounding).
 - The sets are public: any package, and TabPFN's makers, may have seen them. TabPFN needs no equation and had no time limit.
