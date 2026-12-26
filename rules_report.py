@@ -1,8 +1,13 @@
-"""Each rule of notes/theory.md changed by itself on the scored equations kept by rules_run.py: how many of the open sets get another equation.   python rules_report.py OPEN OUT
+"""Each rule of notes/theory.md changed by itself on the scored equations kept by rules_run.py: how many of the open sets get another equation.   python rules_report.py OPEN OUT AUDIT
+Better / worse, for the changed answers, against the known truth: first right terms (every detectable true term, nothing false), then found minus false terms; terms are compared by their form as in coverage.py, so another way to write a true term counts as false.
 Equation = best score among the kept, finite ones, as in the package, before rounding of constants and the intercept test.  Kept: scores within 40 nats of the best, at most 400 per noise model.  The search itself is not run again under the changed rule."""
 import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import sys, glob, pickle, itertools, collections, numpy as np, model as M; from math import lgamma, log, factorial; from scipy.special import logsumexp
-P = M.STD; LN2 = log(2)
+P = M.STD; LN2 = log(2); os.environ["FROZEN"] = "9db2177"; sys.path.append(sys.argv[3]); import family, family_b, family_dense, post; GEN = {82: family, 83: family_b, 84: family_dense}
+exec(open(os.path.dirname(os.path.abspath(__file__)) + "/coverage.py").read().split("def tree(t):")[1].split("if sys.argv")[0].join(["def tree(t):", ""]))
+def judge(T, s):  # -> (right terms?, found - false)
+    A = [(tree(t), t["seen"]) for t in GEN[s // 10000].draw(s)["meta"]["terms"]]; true = {post.form(a[0]): q for a, q in A if a}; F = [post.form(e) for e in T]; seen = {f for f, q in true.items() if q}; lost = sum(q and a is None for a, q in A); false = sum(f not in true for f in F); return seen <= set(F) and not false and not lost, len(seen & set(F)) - false
+good = collections.defaultdict(collections.Counter)
 def bits(T, p, done):  # done: pointers count finished parts only
     seen = []
     def b(e):
@@ -28,6 +33,7 @@ for f in F:
     s = int(os.path.basename(f)[:-4]); R = pickle.load(open(f, "rb")); z = np.load(Z[s]); X, y = z[f"{s}_X"], z[f"{s}_y"]; w = max(R, key=lambda n: R[n]["logZ"]); r = R[w]; m = M.Model(X, y, w); A = r["kept"]; C = [q for q in A if q[5]]; lp = np.array([q[2] + q[3] for q in C]); i0 = int(np.argmax(lp)); p = X.shape[1]
     def rule(name, new, D=C):
         i = int(np.argmax(new)); d = D[i][:2] != C[i0][:2]; ch[name] += d
+        if d: a, b = (judge(q[1], s) if not q[0] else (False, -len(q[1])) for q in (C[i0], D[i])); good[name]["better" if b > a else "worse" if b < a else "same"] += 1; good[name]["right won"] += b[0] and not a[0]; good[name]["right lost"] += a[0] and not b[0]
         if d: ex[name].append((s, round(float(new[i] - new[[q[:2] for q in D].index(C[i0][:2])]), 2) if C[i0][:2] in [q[:2] for q in D] else None))
     rep = lambda T: sum(lgamma(T.count(e) + 1) for e in set(T)); assert abs(m.lprior(*C[i0][:2]) - rep(C[i0][1]) - C[i0][3]) < 1e-9; near = np.flatnonzero(lp > lp[i0] - 12)
     rule("c! deleted", lp + [rep(q[1]) for q in C]); rule("pointer: finished parts", lp + [LN2 * (bits(q[1], p, False) - bits(q[1], p, True)) for q in C]); rule("sum over the orders", lp + [orders(q[1], p) for q in C])
@@ -39,4 +45,4 @@ for f in F:
         rule("prior on g (hyper-g/n)", np.array([m.c0 + (M.hyper(N_, N_ - 1, d, min(max(a, 1e-15), 1.))[2] if d else 0.) + q[3] for a, d, q in zip(e, nd, C)]))
     if len(R) == 2: d = R["normal"]["logZ"] - R["lognormal"]["logZ"]; big["two noise models"] += 1; big["their shares within 1 : 20"] += abs(d) < log(20); o = max(R, key=lambda n: max(q[2] + q[3] for q in R[n]["kept"] if q[5])); ch["noise by the best equation, not the sum"] += o != w
     big["exp output"] += C[i0][0]; big["free constant"] += any(map(M.nth, C[i0][1])); big["roots > 8"] += len(C[i0][1]) > 8; big["most roots"] = max(big["most roots"], len(C[i0][1])); big["most roots / N, %"] = max(big["most roots / N, %"], round(100 * len(C[i0][1]) / len(y)))
-print(f"{len(F)} sets\n| rule changed | sets with another equation | (set, lead in nats) |\n|---|---|---|"); [print(f"| {k} | {v} | {ex[k][:6]} |") for k, v in ch.items()]; print(dict(big))
+print(f"{len(F)} sets\n| rule changed | sets with another equation | better : worse : no difference | right terms won : lost | (set, lead in nats) |\n|---|---|---|---|---|"); [print(f"| {k} | {v} | {good[k]['better']} : {good[k]['worse']} : {good[k]['same']} | {good[k]['right won']} : {good[k]['right lost']} | {ex[k][:4]} |") for k, v in ch.items()]; print(dict(big))

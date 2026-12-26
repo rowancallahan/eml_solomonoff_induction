@@ -78,10 +78,10 @@ Making one symbol cheaper therefore means making others dearer. Not covered: `li
 ## Fast = exact + two errors
 Our method approximates the exact posterior on a stated space (all equations of the language up to a stated length). It makes two errors and no others:
 (a) it scores only a set S; the rest has probability m (the missing mass);
-(b) its evidence is off by at most e nats on S: |log L^(G) - log L(G)| <= e (Laplace, missed optima; e = 0 for linear terms).
+(b) its score is off by at most e nats on S. Two sources: the evidence (Laplace, missed optima, the prior on free constants; none for linear terms), and the price, when an equation was scored in a longer form than its shortest one, e.g. ln(sqrt(x)) for ln(x) (3.5 nats, seen in reference case 1).
 Stated share: s(G) = p(G) L^(G) / sum over S. True probability: P(G).
 - **[T]** (1 - m) exp(-2e) s(G) <= P(G) <= (1 - m) exp(2e) s(G) for every G in S.
-  Proof: P(G) = p(G) L(G) / Z and sum_S p L = (1 - m) Z, so P(G) / s(G) = (1 - m) * [L(G) / L^(G)] * [sum_S p L^ / sum_S p L]; each bracket lies between exp(-e) and exp(e).
+  Proof (p L stands for prior times evidence): P(G) = p(G) L(G) / Z and sum_S p L = (1 - m) Z, so P(G) / s(G) = (1 - m) * [L(G) / L^(G)] * [sum_S p L^ / sum_S p L]; each bracket lies between exp(-e) and exp(e).
 - **[T]** Odds between two equations of S are off by at most a factor exp(2e).
 - **[T] When the reported equation is certainly the best of the whole space:** its lead over the second of S is more than 2e nats, and (1 - m) exp(-2e) s > m. (No equation outside S has more than m.)
 - e and m are known only where a reference is computed. In general we can say: true probability <= exp(2e) times the stated share, and not how much less.
