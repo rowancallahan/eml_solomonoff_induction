@@ -1,0 +1,46 @@
+dense: 23 sets with p <= 50
+| part | arm | n | right terms | right variables | strict | found of detectable | false per set | mse_in | mse_ex | failed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | ours | 23 | 21 | 21 | 0 | 24 of 26 | 0.04 | 0.3243 | 0.5108 | 0 |
+| all | bms | 23 | 10 | 16 | 0 | 12 of 26 | 0.39 | 0.5729 | 0.7307 | 0 |
+| all | sissopp | 23 | 11 | 19 | 0 | 18 of 26 | 0.30 | 0.4654 | 0.6685 | 0 |
+| all | sissopp_bic | 23 | 6 | 18 | 0 | 20 of 26 | 1.17 | 0.4101 | 0.6888 | 0 |
+| D | ours | 8 | 8 | 8 | 0 | 0 of 0 | 0.00 | 0.3107 | 0.4665 | 0 |
+| D | bms | 8 | 5 | 8 | 0 | 0 of 0 | 0.38 | 0.5738 | 0.7080 | 0 |
+| D | sissopp | 8 | 5 | 8 | 0 | 0 of 0 | 0.38 | 0.4468 | 0.5538 | 0 |
+| D | sissopp_bic | 8 | 4 | 8 | 0 | 0 of 0 | 1.38 | 0.4426 | 0.5926 | 0 |
+| S | ours | 8 | 6 | 6 | 0 | 16 of 18 | 0.12 | 0.3067 | 0.5338 | 0 |
+| S | bms | 8 | 1 | 3 | 0 | 7 of 18 | 0.50 | 0.5407 | 0.8539 | 0 |
+| S | sissopp | 8 | 2 | 5 | 0 | 11 of 18 | 0.25 | 0.4254 | 0.7886 | 0 |
+| S | sissopp_bic | 8 | 1 | 5 | 0 | 13 of 18 | 0.38 | 0.3069 | 0.7288 | 0 |
+| X | ours | 7 | 7 | 7 | 0 | 8 of 8 | 0.00 | 0.3599 | 0.5351 | 0 |
+| X | bms | 7 | 4 | 5 | 0 | 5 of 8 | 0.29 | 0.6088 | 0.6158 | 0 |
+| X | sissopp | 7 | 4 | 6 | 0 | 7 of 8 | 0.29 | 0.5323 | 0.6622 | 0 |
+| X | sissopp_bic | 7 | 1 | 5 | 0 | 7 of 8 | 1.86 | 0.4908 | 0.7530 | 0 |
+
+RIGHT TERMS, improvement in points of 100; amount 0.03, verdict by the 95% interval
+| rival | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|
+| sissopp | +40.8 | +20.4 to +61.5 | +27.4 to +54.4 | 1.00 | ahead by the amount |
+| sissopp_bic | +61.8 | +39.4 to +80.0 | +47.6 to +74.3 | 1.00 | ahead by the amount |
+| bms | +45.0 | +23.9 to +65.4 | +31.2 to +58.5 | 1.00 | ahead by the amount |
+
+SQUARED ERROR IN RANGE, improvement (positive = ours lower); amount 0.01, verdict by the 95% interval
+| rival | improvement | 95% interval | 80% interval | P(more than the amount) | verdict |
+|---|---|---|---|---|---|
+| sissopp | +0.140 | +0.057 to +0.233 | +0.086 to +0.198 | 1.00 | ahead by the amount |
+| sissopp_bic | +0.084 | -0.008 to +0.190 | +0.027 to +0.147 | 0.95 | open |
+| bms | +0.247 | +0.179 to +0.326 | +0.202 to +0.296 | 1.00 | ahead by the amount |
+
+By part, improvement [95% interval]; described, no verdict
+| part | rival | n | squared error in range | extrapolation | right terms, points of 100 |
+|---|---|---|---|---|---|
+| D | sissopp | 8 | +0.136 [+0.063, +0.207] | +0.083 [-0.151, +0.349] | +31 [-2, +66] |
+| D | sissopp_bic | 8 | +0.131 [+0.075, +0.194] | +0.126 [-0.121, +0.380] | +43 [+5, +76] |
+| D | bms | 8 | +0.263 [+0.161, +0.365] | +0.226 [+0.074, +0.495] | +31 [-2, +66] |
+| X | sissopp | 7 | +0.166 [-0.036, +0.412] | +0.123 [-0.212, +0.464] | +35 [-3, +72] |
+| X | sissopp_bic | 7 | +0.117 [-0.074, +0.404] | +0.203 [+0.010, +0.500] | +74 [+26, +96] |
+| X | bms | 7 | +0.239 [+0.105, +0.445] | +0.084 [-0.214, +0.353] | +35 [-3, +72] |
+| S | sissopp | 8 | +0.120 [-0.007, +0.236] | +0.246 [-0.014, +0.566] | +43 [+5, +76] |
+| S | sissopp_bic | 8 | +0.008 [-0.161, +0.123] | +0.179 [-0.060, +0.522] | +54 [+13, +84] |
+| S | bms | 8 | +0.237 [+0.135, +0.316] | +0.314 [+0.024, +0.643] | +54 [+13, +84] |

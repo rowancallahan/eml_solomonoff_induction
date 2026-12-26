@@ -1,0 +1,51 @@
+# Sealed family test of final-v3: tests 2, 3 and 4 of 4 since 22 December (graded once, 26 December)
+Plan, freeze and course of the run: notes/family_plan.md. Full tables: audit/family_test_v3/. 560 sets nobody had opened, 18 arms, 120 reference seconds, one thread. Improvement of ours, 95% interval; for each package its best pick, as "ahead" needs all of them. **Verdicts by the rule fixed on 23 December.** "Ahead" = by more than the minimum (3 points; .01), "ahead (small)" = above 0, amount open.
+
+## Right terms (points of 100)
+| rival | main test, 360 (ours 270 right) | other kinds of data, 100 (ours 51) | many small effects, 100 (ours 87) |
+|---|---|---|---|
+| Operon | 140: +36 [30, 42] ahead | 24: +26 [17, 36] ahead | 59: +27 [18, 38] ahead |
+| PySR | 132: +38 [33, 44] ahead | 23: +27 [18, 38] ahead | 35: +51 [41, 61] ahead |
+| spike-and-slab | 194: +21 [17, 26] ahead | 44: +7 [-2, 16] **open** | 78: +9 [4, 15] ahead |
+| susieR | 182: +24 [20, 29] ahead | 38: +13 [3, 23] ahead (small) | 78: +9 [3, 16] ahead (small) |
+| lasso | 93: +49 [44, 54] ahead | 15: +35 [24, 47] ahead | 56: +30 [21, 40] ahead |
+
+## Squared error in range (positive = ours lower)
+| rival | main test (ours .144) | other kinds of data (ours .202) | many small effects (ours .539) |
+|---|---|---|---|
+| Operon | .176: +.032 [.020, .047] ahead | .275: +.072 [.009, .140] ahead (small) | .604: +.064 [.037, .099] ahead |
+| PySR | .222: +.078 [.058, .102] ahead | .332: +.130 [.063, .200] ahead | .631: +.090 [.060, .133] ahead |
+| spike-and-slab | .164: +.020 [.004, .038] ahead (small) | .215: +.014 [-.044, .066] **open** | .520: -.019 [-.044, .005] **open** |
+| susieR | .204: +.060 [.042, .079] ahead | .255: +.054 [-.008, .112] **open** | .484: -.056 [-.087, -.021] **BEHIND** |
+| lasso | .196: +.052 [.037, .069] ahead | .190: -.010 [-.073, .044] **open** | .379: -.160 [-.208, -.115] **BEHIND** |
+| ridge | not run | not run | .386: -.153 [-.212, -.096] **BEHIND** |
+
+## What may be said, and what not
+1. **Best at naming the terms in the main test:** ahead by more than the minimum of every rival that ran there, BMS and SISSO++ on their sets included.
+2. **Error in the main test:** ahead of every rival, but of spike-and-slab with the term library only by a small amount. So not "best at predicting by the minimum amount".
+3. **Against PySR and Operon the lead holds in all three blocks and at both goals** (Operon's error on other kinds of data: small).
+4. **Inside our recipe only:** the lead over spike-and-slab at both goals, and the lead in error over lasso and susieR. On other kinds of data they are not shown to be worse. All three linear packages do best there on x alone.
+5. **Many small effects: BEHIND ridge, lasso and susieR in error.** Expected. In 28 of the 40 sets without any large term our equation is a short law for a dense truth (Operon 27, PySR 17-27). Whether the "many small effects" line warned there was not tested.
+6. **Purely linear sets:** the main test's 180: spike-and-slab names the terms as well as we do (157 v 159), and lasso's own fit has .031 [.015, .050] less error. Other kinds, 50 sets: lasso .104 [.041, .189] less. Not shown to be close to lasso and spike-and-slab's own fits. More than 8 linear terms: lasso .195, ours .272.
+7. **Hidden mild terms** (102 sets of the main test): ours finds 111 of 169 with .17 false symbolic terms per set; Operon 71 with .95, PySR 72 with 1.20; spike-and-slab with the library 96 with 1.99. On other kinds 20 of 47, and one linear set in seven gets a false symbolic term (main test: none of 180).
+
+## Side group, added after the draw: sets with p <= 50
+| | main test, 129 sets | other kinds, 26 | many small effects, 23 |
+|---|---|---|---|
+| right: ours / BMS / SISSO++ (better pick) | 101 / 37 / 50 | 12 / 8 / 10 | 21 / 10 / 11 |
+| verdict BMS; SISSO++ | ahead +49 [40, 58]; ahead +39 [30, 48] | open; open | ahead; ahead |
+| error: ours / BMS / SISSO++ | .064 / .200 / .103 | .042 / .254 / .126 | .324 / .573 / .410 |
+| verdict BMS; SISSO++ | ahead; ahead +.038 [.021, .063] | ahead; ahead | ahead; open |
+
+## Checks
+- Rows equal to the hosts' branches; all moves allowed; frozen graders by hash. Two repairs before any grade was seen: one BMS equation read as BMS computes it; reference lines handed over as predictions (`audit/floor_pred.py`), because two frozen scripts did not fit together.
+- **Error, own code** (`audit/family_recount.py`): the same means for all arms and blocks, except PySR 120 on other kinds, .538 v .529: one equation (830052) divides by 0 at 13 points until it is simplified; the grader reads it in PySR's favour. It is not PySR's best pick.
+- **Right terms, own code** (`audit/linear_right.py`): the same count for all 15 equation arms on the 180 linear sets. The mild sets have no second count of their own.
+- **Our one crash (830079) is a defect of the frozen version:** the near-tie note stops with an assertion when a refit of the finished equation has no finite score, and the equation is lost. The auditor had approved near.py without finding this. It counts as a failure here. The repair (print the equation, leave out the note) is a change after the freeze.
+
+## Limits
+- We wrote the recipe of the main test, and laws of unnested terms are the form of our model. The "other kinds" block was written by the auditor before the freeze to test just this, and there the lead over the linear packages is not shown.
+- At most 500 rows and 1,000 inputs. Large laws with many rows, a known weak spot, are not covered. Nothing here is real data.
+- PySR and Operon run with one thread and 120 s, at the sizes chosen on development data. VaSST and TabPFN were not in the test.
+- 100 sets show only medium and large differences: "open" is not "equal".
+- These 560 sets are development data from now on.

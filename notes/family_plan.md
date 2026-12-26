@@ -209,14 +209,15 @@ Tags of the exported files: `test1` (820,000-820,359, 18 files), `breadth` (830,
 
 ## Rule for tests, and the running count
 - One block, one frozen version, one grading. Then the block is development data, and the next test takes 360 new seeds (family: 820,360 onwards; random laws: 880,360 onwards), entered here before the draw.
+- **Result of tests 2 to 4: notes/family_result.md.**
 - **Every test is entered here before it is drawn and reported whatever comes out.** Any claim names the count: "test k of n since 22 December". The verdict is the one by credible interval above.
 
 | no. | date | generator | seeds | frozen version | main result |
 |---|---|---|---|---|---|
 | 1 | 22-23 Dec | random laws + linear term | 850,000-850,359 | a331ec8e | BEHIND PySR and Operon, ahead of BMS and SISSO++ |
-| 2 | entered 25 Dec, before the draw | family TEST 1 (main test) | 820,000-820,359 | final-v3, 9990795c | not graded yet |
-| 3 | entered 25 Dec, before the draw | breadth block, read with no. 2 | 830,000-830,099 | final-v3, 9990795c | not graded yet |
-| 4 | entered 25 Dec, before the draw | dense block, read with no. 2 | 845,000-845,099 | final-v3, 9990795c | not graded yet |
+| 2 | entered 25 Dec, before the draw | family TEST 1 (main test) | 820,000-820,359 | final-v3, 9990795c | right terms: AHEAD of all; error: ahead of all, of spike-and-slab by a small amount |
+| 3 | entered 25 Dec, before the draw | breadth block, read with no. 2 | 830,000-830,099 | final-v3, 9990795c | ahead of PySR and Operon at both goals; OPEN against spike-and-slab at both, against lasso and susieR in error |
+| 4 | entered 25 Dec, before the draw | dense block, read with no. 2 | 845,000-845,099 | final-v3, 9990795c | right terms: ahead of all; error: ahead of PySR and Operon, BEHIND ridge, lasso, susieR |
 
 Prepared, not run (they count from the day a version is entered above; the order may differ):
 
