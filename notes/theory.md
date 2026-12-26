@@ -237,12 +237,12 @@ Written and checked by theory_table.py: every term of the score is in the first 
 <!-- table: theory_table.py -->
 | code | theory | status |
 |---|---|---|
-| model.py:174 `lgamma(K + 1)` | the K! orders of a sum are one equation; with equal trees the c! optima of their constants make up for the missing orders | T; A for the sorted order (pointer prices) |
-| model.py:174 `log(s.P.stop)` | P(no further root), once per equation | C |
-| model.py:174 `K * s.P.root` | P(a further root), once per root | C |
-| model.py:174 `log(s.P.exp_output if top else 1 - s.P.exp_output)` | is the top node eml(., 1)? | C |
-| model.py:174 `bits(trees, s.p, s.w, s.P)` | code length of the roots, below | T: a sum over roots |
-| model.py:174 `- LN2 *` | bits to natural logs | T |
+| model.py:175 `lgamma(K + 1)` | the K! orders of a sum are one equation; with equal trees the c! optima of their constants make up for the missing orders | T; A for the sorted order (pointer prices) |
+| model.py:175 `log(s.P.stop)` | P(no further root), once per equation | C |
+| model.py:175 `K * s.P.root` | P(a further root), once per root | C |
+| model.py:175 `log(s.P.exp_output if top else 1 - s.P.exp_output)` | is the top node eml(., 1)? | C |
+| model.py:175 `bits(trees, s.p, s.w, s.P)` | code length of the roots, below | T: a sum over roots |
+| model.py:175 `- LN2 *` | bits to natural logs | T |
 | model.py:63 `L["x"] + np.log2(p) if e[0] == "x"` | input: one word, then which of the p | C, T (uniform) |
 | model.py:63 `L["1"]` | the constant 1 | C |
 | model.py:64 `L["pointer"] + np.log2(len(seen))` | a part written before: one word, then which one | C; counts unfinished parts too: still sums to <= 1 (T) |
@@ -255,9 +255,9 @@ Written and checked by theory_table.py: every term of the score is in the first 
 | model.py:153 `s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)` | evidence: intercept, coefficients (g = N) and sigma integrated out | T for linear terms; A for free constants and exp output |
 | model.py:151 `s.c0 - rss / 2 - (d + 1) / 2 * np.log(s.N)` | Poisson evidence | A (BIC) |
 | model.py:152 `s.c0 + hyper(s.N, s.N - 1, d, max(rss / s.zz, 1e-15))[2] if d else s.c0` | the same with a prior on g (not the default) | C (prior), T (integral) |
-| model.py:157 `not (np.isfinite(D).all() and np.abs(D).max() < 1e12)` | columns above 1e12 at the start are refused | C, numerical; not in the theory |
-| model.py:172 `sv[-1] > RANK * sv[0]` | two ways to write one function: refused | C, numerical stand-in for T (equal functions) |
-| model.py:183 `for d in range(NST if any(map(nth, trees)) else 1):` | best of 4 fixed starts for free constants | A: a missed optimum lowers the evidence |
+| model.py:158 `not (np.isfinite(D).all() and np.abs(D).max() < 1e12)` | columns above 1e12 at the start are refused | C, numerical; not in the theory |
+| model.py:173 `sv[-1] > RANK * sv[0]` | two ways to write one function: refused | C, numerical stand-in for T (equal functions) |
+| model.py:184 `for d in range(NST if any(map(nth, trees)) else 1):` | best of 4 fixed starts for free constants | A: a missed optimum lowers the evidence |
 
 | theory | code | how |
 |---|---|---|

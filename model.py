@@ -153,7 +153,8 @@ class Model:
         return s.c0 + (s.N - 1 - d) / 2 * np.log1p(s.N) - (s.N - 1) / 2 * np.log1p(s.N * rss / s.zz)
     def design(s, trees, th, X=None): it = iter(th); X = s.X if X is None else X; return np.column_stack([np.ones(len(X))] + [ev(e, X, it) for e in trees])
     def fit(s, top, trees, th0, tol=1e-9, a=1):  # -> log evidence, v = (a, b, theta), Jacobian of the residuals at v; a = 0: without the intercept, v = (b, theta)
-        K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.wh(s.design(trees, th0)[:, 1 - a:].T).T; assert s.H is None or top == 0; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+        K, n = len(trees), len(th0); L = K + a; nt = [nth(e) for e in trees]; cut = np.cumsum([0] + nt); D = s.wh(s.design(trees, th0)[:, 1 - a:].T).T; own = np.repeat(range(K), nt); at = [np.array(th0, float)]
+        if top and s.H is not None: return -INF, None, None  # exp output has no background: outside this prior
         if not (np.isfinite(D).all() and np.abs(D).max() < 1e12): return -INF, None, None
         def des(th):  # D is kept at the last constants asked for (f and jac meet at the same point); only the columns with free constants change
             if not np.array_equal(th, at[0]):
