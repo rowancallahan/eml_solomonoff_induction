@@ -1,0 +1,44 @@
+{
+ "rdev_00.npz": {
+  "file": "396564a7e6b5973c39627fe0b4ee37622b7d53cae6ee9e1d38aaa4d1ff85e443",
+  "n": 546,
+  "p": 11,
+  "side": true
+ },
+ "rdev_01.npz": {
+  "file": "24dcc2c55b261bd2040531d5a83185c7ae628b72241f8468febb29b74a09b1d7",
+  "n": 1500,
+  "p": 1023,
+  "side": false
+ },
+ "rdev_02.npz": {
+  "file": "dcaec8843b256bb909bd711656185ce575b404f23aa4b82639a57868c24cf26c",
+  "n": 180,
+  "p": 1201,
+  "side": false
+ },
+ "rdev_03.npz": {
+  "file": "738e48e97886c6dc4078ecd13e8adf835c0f52e30b9e0d685734c6b75392d9d8",
+  "n": 60,
+  "p": 15,
+  "side": true
+ },
+ "rdev_04.npz": {
+  "file": "21900b573fed0c0fb9590fc05e0126deea7685a834a7a41cf0e9e3d8f86fd0c1",
+  "n": 71,
+  "p": 4088,
+  "side": false
+ },
+ "rdev_05.npz": {
+  "file": "fcd56cf5a7dbd8f1ee24ad6714221436ced4bc6513464554cd26b4b05499e35e",
+  "n": 576,
+  "p": 11,
+  "side": true
+ },
+ "rdev_06.npz": {
+  "file": "13fc0e16733ebd8163692624a0b55a727055d0971b9163c7e7c69ec8a1005853",
+  "n": 240,
+  "p": 122,
+  "side": false
+ }
+}
