@@ -33,3 +33,7 @@ All five points and the missing items are in the text now, as written above. Tes
 - Networks of the 13 words, rebuilt from the page's formulas: nodes, bits for 3 and 100 inputs and values (5 points, also negative arguments) all equal.
 - Evidence formulas with their constants, three noise models: 23 of 24 equations equal to 1e-5 nats; the 24th is refused by the program although a fit exists (part2.md, mismatch 4). The page says a missed optimum makes the evidence "too low"; it can also make it 0.
 - Prices: as before (3,000 equations, 1e-14 nats). Still thin, as the author says: rounding of constants, the 4 starts, the text order.
+
+## Third round, e5cda9e: the total of the prior with shared parts (`total.py`)
+- **The proof that it is finite holds.** Sorted sequences are part of all sequences, these sum to at most 1 for each K, so sets of K terms hold at most K!; K <= N - 1. "Written once, pointed to equally often in any order": 0 exceptions in 3,000 lists, all orders.
+- **The estimate is slightly low.** `check_sum.py` draws positive fractions only (list RAT; a negative one ends the draw with weight 0). With both signs: .680, .717, .732 for 1, 5, 100 inputs (error .001; 8 x 120,000 draws each, own estimator) instead of .677, .712, .727. Without negative fractions mine gives .677, .713, .728, the page's values within about 2 errors. The conclusion does not change: far below 1, not proved (single weights up to 440 were drawn, so the stated error is itself optimistic).
