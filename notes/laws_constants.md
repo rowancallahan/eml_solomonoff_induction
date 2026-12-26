@@ -1,0 +1,4 @@
+# 50 opened laws with constants (laws_targeted.json, seeds 850000-850359): marks before the run
+Fits: today's version once per law (rules_run.py, 120 s). Then the stored equations are ranked again, one rule changed at a time: (1) Cauchy(0, 5) and (0, 25) on free constants, (2) nest = 2, 4 (today 0), (3) prior on g.
+Marks (coordinator): right won - lost >= +3 "better", >= 0 "no harm". Beside it the squared error on new points. Truths apart by the number of inner operators (at most 1; 2 or more), counted as `nest` counts them.
+"Right" = the FORM refitted to the noiseless law fits everywhere within 1e-4 (as in our classic benchmark), not the auditor's judge, whose code needs files that are not here. The 50 laws were chosen because they have a constant inside a term: no statement about laws in general.
