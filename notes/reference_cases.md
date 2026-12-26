@@ -19,3 +19,9 @@ Main table, for the UNCHANGED model (g = N): missing mass m, evidence error e, s
 Cases 1-3 are those of verify_small.py (12,884 graphs), case 4 is like the law with 10 inputs on which tempered SMC failed. For each: e = largest and 95% error of today's evidence among equations with share above 1e-4; missing mass m of a normal fit; same best equation or not; stated against true share of the best; whether the certificate "surely the best" holds.
 Calibration: 300 truths drawn from the prior on the space of case 1, and 100 on case 6: rank of the truth uniform (KS p > .01); stated share of the best against its hit rate within .05 or 2.6 errors.
 Reference sampler on the enumerated spaces: total variation at most .03, 8 chains; then on cases 1-3 without the limit on symbols (up to 40 bits), where two-sided bounds (theory.md, Guarantees 5) are the check for linear output.
+
+## Changes after the first results (all stated here)
+1. sin(x + c) integrated over one period: precision only.
+2. At the coordinator's request, cases 6-8 also hold all three-term equations without free constants, linear output. In case 7 this lowered the true share of the best equation from .73 to .39: such sums compete with the sine.
+3. Equal forms are one equation: "exp output without a term" is the constant; a minus sign that a free constant absorbs; cos(x + c) = sin(x + c').
+4. The exp output is in the space when more than half of y is positive, as in the package. The first version asked for all y > 0 and so left it out in cases 4 and 7, by mistake; case 4 then said "best equation not found" although the space lacked it. Both computed again. Case 5 stays at linear output (three-term exp equations are too many).

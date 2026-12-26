@@ -70,11 +70,11 @@ def same(e):  # equal forms with a free constant: a minus sign outside, or under
     if e[0] == "sc" and len(e) == 2 and a[0][0] == "neg": a = (a[0][1],)
     return ("sin" if e[0] == "cos" and a[0][0] == "sh" else e[0], *a)
 def space(X, y, kind, Kmax):
-    T, P = terms(X, kind); out = []
+    T, P = terms(X, kind); out = []; exp = kind != "unary" and (y > 0).mean() > .5  # as in the package (infer.build); case 5: linear output only
     for K in range(Kmax + 1):
         for S in itertools.combinations_with_replacement(sorted(T, key=repr), K):
             if any(S.count(e) > 1 and not M.nth(e) for e in S): continue
-            out.append((0, S)); K and y.min() > 0 and not any(map(M.nth, S)) and out.append((1, S))
+            out.append((0, S)); K and exp and not any(map(M.nth, S)) and out.append((1, S))
     if kind == "const": out += [(0, S) for S in itertools.combinations(sorted((e for e in T if not M.nth(e)), key=repr), 3)]
     return out, T, P
 def test():
