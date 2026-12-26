@@ -1,0 +1,40 @@
+# Why do strongly correlated inputs hurt us?  Phase 1: theory, simulation, the 560 open sets
+**Not done: the diagnosis on the 124 real sets.** The rules of this work forbid the real TEST half; that it is open now was only reported by another session, and the permission check refused to unpack it. The owner has to say so. Everything below uses simulated inputs or the 560 open sets.
+
+**Hypothesis:** today's prior on the coefficients (G: b ~ N(0, N s^2 (Z'Z)^-1)) lets large opposite coefficients of correlated inputs go free; an independent prior (I: b_k ~ N(0, s^2 tau) on standardised columns) would charge them and close the gap.
+**Result: the mechanism is real, but it does not explain the loss.** Changing the prior closes none of the gap in simulation. What is missing is the many small contributions.
+
+## Theory
+- Evidence of I, closed form: -1/2 log|1 + tau Z'Z| - (N-1)/2 log(y'(1 + tau ZZ')^-1 y / y'y). For uncorrelated columns tau = 1 is exactly today's prior. tau integrated over (1 + tau)^-1.5 / 2 is the hyper-g/n prior in other words. Cost K^3 per score, small; the fast rank-1 scores need Z'Z + 1/tau in place of Z'Z.
+- G charges nothing for size: right. But I charges little: the size enters through a logarithm once tau is integrated. Two columns, y = their difference: at correlation .99 I takes 5 nats off, at .9999 (coefficients of 70) 9 nats, out of about 150. And I makes a nearly equal column cheaper to add (3.0 instead of 5.3 nats).
+- For new rows of the same kind, large opposite coefficients of a GIVEN linear equation do not hurt: the expected extra error of least squares is about s^2 K / N, whatever the correlation. They do hurt when the new rows are unlike the old ones, or behind an exp output, where an error in the exponent is multiplied. That fits the reported NIR fold, which we have not checked.
+- Lost with I: the score then depends on how a sum is split into terms. x1 (c + x2) and x1 x2 + c x1 are one function with one score today; under I not. The scale of a term is taken from the data (standard deviation of its column).
+
+## Simulation (indep_prior.py; 130 rows, 200-235 plain inputs, 15 sets per line, noise .1 / .5; table: results/true_sampler/indep_prior.txt)
+Error on 2,000 new rows / variance of the signal:
+| inputs | today | same equation, coefficients under I | equation AND coefficients under I | averaged over equations (G) | **equation + background** | ridge | lasso |
+|---|---|---|---|---|---|---|---|
+| spectra, 3 substances | .388 / .459 | .388 / .460 | .418 / .478 | .382 / .445 | **.169 / .258** | .051 / .176 | .136 / .171 |
+| spectra, 3 inputs | .003 / .021 | .003 / .021 | .003 / .021 | .003 / .020 | .001 / .017 | .001 / .018 | .001 / .017 |
+| 200 small effects, correlation .5 | .758 / .677 | .757 / .675 | .757 / .674 | .712 / .618 | **.280 / .381** | .272 / .400 | .425 / .511 |
+| 200 small effects, correlation .9 | .292 / .347 | .291 / .346 | .290 / .340 | .274 / .314 | **.123 / .209** | .115 / .212 | .182 / .257 |
+| 5 effects, correlation 0 | .0006 / .035 | .0006 / .035 | .0006 / .035 | .0006 / .033 | .0016 / .036 | .363 / .619 | .002 / .057 |
+| 5 effects, correlation .9 | .135 / .125 (*) | the same | .134 / .123 | .134 / .115 | .001 / .049 | .161 / .141 | .003 / .043 |
+
+- Largest coefficient of today's equations: about 1 in every row. The huge coefficients did not even arise, because the prior on the NUMBER of terms keeps equations at 1 to 3 terms. Lasso uses 10 to 100.
+- Lasso's own terms with least squares are worse than lasso: with many terms shrinkage does matter. With our few terms it does not.
+- (*) My small stepwise search got stuck in 3 of 30 sets (64 to 227 nats below the truth). The package's search did not: on the 8 worst or first sets it reached at least the score of the truth each time.
+
+## The 560 open sets: only the coefficients of our stored equations changed to I (507 linear equations)
+Error in range: test1 .0932 -> .0927, breadth .1686 -> .1679, dense .3855 -> .3836. **Shrinkage alone closes less than 1% of the error.** Right terms do not change by construction. The chosen terms are little correlated there (smallest eigenvalue, median .5 to .7).
+
+## Proposal, ONE change (nothing started)
+**y = equation + background + noise.** Background: a small effect of EVERY input, u_j ~ N(0, s^2 t). It is the "many small effects" model we already compute, but together with the equation instead of against it. Proper prior, closed form: the noise covariance becomes 1 + t XX', so one multiplication of y and of every column brings back today's formula, prior and search. t from a short grid with its own prior; t = 0 is today's method. The equation keeps its meaning; the output adds one line ("background: x% of the variance").
+Against it: on the real sets the present line of many small effects, used where it leads, gained only .008 (grid-audit notes); clean sparse sets lose a little (.0006 -> .0016 above); the search runs once per t, or t is set first; exp output and the noise model for ln y need their own treatment.
+**Marks, before any run**, same time limit, paired against today's version:
+| data | mark |
+|---|---|
+| 560 family sets | right terms won - lost >= 0; mean capped error in range at most .002 worse |
+| real development sets (which ones: the owner's word) | mean capped error lower, 80% interval of the paired difference excludes 0; gap to lasso on sets with more than 50 inputs at least halved |
+| equation with t > 0 on family sets that are truly sparse (normal noise) | at most 10% |
+Passing on development data is no claim: that needs new sealed sets.
